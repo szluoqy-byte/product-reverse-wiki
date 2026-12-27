@@ -1,0 +1,4800 @@
+{
+  "format": "review.v1",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "reference_digest": "be2f120011a43ddd58e3838fa42d071f05ba6c8dd4cb01535b7226ca27cbe458",
+  "knowledge_digest": "cc570d42bde3abe4193c1f209eb0154cf16d515b90c4304a8fae1b07a12e1afd",
+  "decisions": {
+    "cap.001": {
+      "status": "partial",
+      "ids": [
+        "host.booking.open"
+      ],
+      "note": "根地址和 /booking 标为可内嵌，未明确支持接入方在其他页面用 iframe 嵌入。"
+    },
+    "cap.002": {
+      "status": "partial",
+      "ids": [
+        "host.booking.choose"
+      ],
+      "note": "有选择服务的入口，未说明按服务分类分组浏览候选。"
+    },
+    "cap.003": {
+      "status": "missing",
+      "ids": [],
+      "note": "选择服务的条目没有介绍顾客可查看的时长、价格或地点。"
+    },
+    "cap.004": {
+      "status": "hit",
+      "ids": [
+        "host.booking.choose",
+        "host.slots.providers"
+      ],
+      "note": "选择服务后按该服务列出可选人员，向导提供 Provider 选择框。"
+    },
+    "cap.005": {
+      "status": "hit",
+      "ids": [
+        "host.slots.any"
+      ],
+      "note": "Any Provider 先合并可约时刻，登记时分配空闲人员。所引 search_any_provider 核对所选小时。"
+    },
+    "cap.006": {
+      "status": "hit",
+      "ids": [
+        "host.booking.choose",
+        "host.catalog.link"
+      ],
+      "note": "专属预约链接由服务或已分配人员处取得，访客向导明确接受 service、provider 链接参数。"
+    },
+    "cap.007": {
+      "status": "hit",
+      "ids": [
+        "host.booking.info"
+      ],
+      "note": "预约人信息项明确列出联系方式和新预约 URL 预填，脚本读入邮箱及电话等参数。"
+    },
+    "cap.008": {
+      "status": "hit",
+      "ids": [
+        "host.slots.dates",
+        "host.slots.hours",
+        "host.booking.time"
+      ],
+      "note": "切月查出不可约日期，再按所选日期获取可选时刻。所引日期控件与查时请求相接。"
+    },
+    "cap.009": {
+      "status": "partial",
+      "ids": [
+        "host.booking.time"
+      ],
+      "note": "日期选择列出 date 查询参数，但没有说明链接会预选月历中的可用日期。"
+    },
+    "cap.010": {
+      "status": "hit",
+      "ids": [
+        "host.booking.time",
+        "host.slots.hours"
+      ],
+      "note": "按日期取得可选时间，客户可点时刻按钮选定当日时段。"
+    },
+    "cap.011": {
+      "status": "hit",
+      "ids": [
+        "host.booking.time",
+        "host.slots.hours"
+      ],
+      "note": "查当日可选时间时提供 Timezone 选择，客户端把时刻换算到所选时区。"
+    },
+    "cap.012": {
+      "status": "hit",
+      "ids": [
+        "host.booking.info"
+      ],
+      "note": "预约人录入明确包含联系方式、自定义项和 Notes，表单分别提供输入控件。"
+    },
+    "cap.013": {
+      "status": "partial",
+      "ids": [
+        "host.booking.remember",
+        "host.booking.info"
+      ],
+      "note": "联系方式所在的预约人资料步骤可记住、再读或清除信息，未说明记忆保存在浏览器内。"
+    },
+    "cap.014": {
+      "status": "partial",
+      "ids": [
+        "host.booking.review"
+      ],
+      "note": "有最终核对和返回修改步骤，未说明能核对服务、人员、时段和费用。"
+    },
+    "cap.015": {
+      "status": "hit",
+      "ids": [
+        "host.booking.consent"
+      ],
+      "note": "查看并确认条款对应预约最终页的条款链接及同意框。"
+    },
+    "cap.016": {
+      "status": "hit",
+      "ids": [
+        "host.booking.consent"
+      ],
+      "note": "查看并确认同意信息明确包括最终页的隐私复选框，所引模板连接隐私政策弹窗。"
+    },
+    "cap.017": {
+      "status": "hit",
+      "ids": [
+        "host.booking.consent"
+      ],
+      "note": "访客预约入口中列出 Cookie 提示及声明弹窗，脚本将提示链接指向告知弹窗。"
+    },
+    "cap.018": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有客户从预约页访问法律声明和网站主体链接的能力，Cookie 弹窗是另一入口。"
+    },
+    "cap.019": {
+      "status": "hit",
+      "ids": [
+        "host.booking.challenge",
+        "host.access.challenge"
+      ],
+      "note": "预约最终页的 CAPTCHA 刷新、输入和 Verify 操作分别对应图形验证与 ALTCHA 小部件。"
+    },
+    "cap.020": {
+      "status": "hit",
+      "ids": [
+        "host.booking.save"
+      ],
+      "note": "新预约经确认页 Confirm 提交至 booking/register，接收方保存预约。"
+    },
+    "cap.021": {
+      "status": "hit",
+      "ids": [
+        "host.booking.confirmation"
+      ],
+      "note": "预约确认页显示登记结果并有 Go To Booking Page 返回入口。"
+    },
+    "cap.022": {
+      "status": "partial",
+      "ids": [
+        "host.booking.confirmation"
+      ],
+      "note": "列出了确认页 Add to Google Calendar，未说明打开的日历页面已预填本次预约。"
+    },
+    "cap.023": {
+      "status": "hit",
+      "ids": [
+        "host.booking.open",
+        "host.booking.info",
+        "host.booking.reschedule"
+      ],
+      "note": "原预约链接可读取已有预约，预约人资料也明确支持管理页载入。"
+    },
+    "cap.024": {
+      "status": "hit",
+      "ids": [
+        "host.booking.reschedule"
+      ],
+      "note": "客户通过原预约链接改选时间并 Update，提交时保留原预约编号与链接标识。"
+    },
+    "cap.025": {
+      "status": "hit",
+      "ids": [
+        "host.booking.cancel"
+      ],
+      "note": "管理页取消步骤包括填原因并确认，提交到该预约标识对应的取消入口。"
+    },
+    "cap.026": {
+      "status": "hit",
+      "ids": [
+        "host.booking.privacy"
+      ],
+      "note": "管理页明确提供本人资料删除确认及请求入口，模板与接收端均受自助删除开关控制。"
+    },
+    "cap.027": {
+      "status": "hit",
+      "ids": [
+        "host.booking.consent"
+      ],
+      "note": "区分独立的 POST /consents/save 与预约登记内部记同意，接收端可独立保存。"
+    },
+    "cap.028": {
+      "status": "partial",
+      "ids": [
+        "host.access.login"
+      ],
+      "note": "有登录进入后台的目标和入口，未写出登录凭据为用户名和密码。"
+    },
+    "cap.029": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有把已关联的 LDAP 账户与后台登录联系起来，目录检索和导入不涉及登录。"
+    },
+    "cap.030": {
+      "status": "hit",
+      "ids": [
+        "host.access.logout"
+      ],
+      "note": "后台姓名菜单 Log Out 和 logout 直达入口均对应销毁当前会话。"
+    },
+    "cap.031": {
+      "status": "partial",
+      "ids": [
+        "host.access.request"
+      ],
+      "note": "忘记密码后可请求重置链接，但未交代申请所用的用户名和邮箱。"
+    },
+    "cap.032": {
+      "status": "hit",
+      "ids": [
+        "host.access.reset"
+      ],
+      "note": "明确从邮件的带 token 链接进入重设密码页，服务端以该 token 更新密码。"
+    },
+    "cap.033": {
+      "status": "partial",
+      "ids": [
+        "host.access.save"
+      ],
+      "note": "Account 可更改个人资料并保存，未点明姓名和联系方式。"
+    },
+    "cap.034": {
+      "status": "partial",
+      "ids": [
+        "host.access.save",
+        "host.access.username"
+      ],
+      "note": "支持更改登录资料，在 Username 改动失焦时检查可用性，未写出重名时给用户的提示。"
+    },
+    "cap.035": {
+      "status": "partial",
+      "ids": [
+        "host.access.save"
+      ],
+      "note": "提到在 Account 更改登录信息，未指明可修改密码。邮件找回是另一路径。"
+    },
+    "cap.036": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列明在账户中保存个人语言及时区偏好，页脚改变当前界面语言不等于保存两项偏好。"
+    },
+    "cap.037": {
+      "status": "missing",
+      "ids": [],
+      "note": "个人设置没有提到默认日历视图，直接切换日历视图不能证明设置个人默认值。"
+    },
+    "cap.038": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述个人账户页的预约通知接收开关。"
+    },
+    "cap.039": {
+      "status": "hit",
+      "ids": [
+        "host.access.language"
+      ],
+      "note": "预约页和后台页脚可 Select Language，触发当前页面切换语言并重载。"
+    },
+    "cap.040": {
+      "status": "hit",
+      "ids": [
+        "host.portal.about"
+      ],
+      "note": "About 的系统信息明确以版本为别名，引用模板展示当前版本。"
+    },
+    "cap.041": {
+      "status": "hit",
+      "ids": [
+        "host.portal.about"
+      ],
+      "note": "About 的动态明确指向博客，所引页面列出最新博文标题和链接。"
+    },
+    "cap.042": {
+      "status": "hit",
+      "ids": [
+        "host.customers.search"
+      ],
+      "note": "Customers 明列关键词搜索，客户页按关键词请求并列出匹配档案。"
+    },
+    "cap.043": {
+      "status": "hit",
+      "ids": [
+        "host.customers.add"
+      ],
+      "note": "Customers 的 Add、Save 对应新档案录入，未匹配已有客户时创建记录。"
+    },
+    "cap.044": {
+      "status": "hit",
+      "ids": [
+        "host.customers.edit"
+      ],
+      "note": "可点客户行或进入 Edit 修改并保存，更新时沿用该客户编号。"
+    },
+    "cap.045": {
+      "status": "hit",
+      "ids": [
+        "host.customers.remove"
+      ],
+      "note": "已有客户编辑区有 Delete 与二次确认，按所选编号删除客户。"
+    },
+    "cap.046": {
+      "status": "hit",
+      "ids": [
+        "host.customers.show"
+      ],
+      "note": "客户详情列出其预约并可点标题转到日历，链接带对应预约的 hash。"
+    },
+    "cap.047": {
+      "status": "partial",
+      "ids": [
+        "host.catalog.category_list"
+      ],
+      "note": "可从 Categories 搜索分类并加载更多，未标明按关键词检索。"
+    },
+    "cap.048": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.category_new"
+      ],
+      "note": "分类页 Add 后可 Save，分类保存端支持插入新分类。"
+    },
+    "cap.049": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.category_edit"
+      ],
+      "note": "已有服务分类可选中修改后保存，update 处理选中的分类。"
+    },
+    "cap.050": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.category_delete"
+      ],
+      "note": "明确从分类页确认删除，destroy 接收并删除该服务分类编号。"
+    },
+    "cap.051": {
+      "status": "partial",
+      "ids": [
+        "host.catalog.service_list"
+      ],
+      "note": "服务列表有搜索按钮及更多结果入口，缺少关键词这一查询方式。"
+    },
+    "cap.052": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.service_new"
+      ],
+      "note": "服务页新增并保存服务项目，store 返回新增项目的编号。"
+    },
+    "cap.053": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.service_edit"
+      ],
+      "note": "项目可选中后编辑保存，服务模型按原编号更新。"
+    },
+    "cap.054": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.service_delete"
+      ],
+      "note": "Services 中可确认删除选中服务，所引脚本按该项目编号调用删除。"
+    },
+    "cap.055": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.group"
+      ],
+      "note": "可在服务详情选择 Category，保存时提交相应的分类编号。"
+    },
+    "cap.056": {
+      "status": "missing",
+      "ids": [],
+      "note": "服务的新增或修改未写到设置价格及币种。"
+    },
+    "cap.057": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明后台可编辑供客户查看的服务描述和地点。"
+    },
+    "cap.058": {
+      "status": "partial",
+      "ids": [
+        "host.catalog.color"
+      ],
+      "note": "服务页可选择颜色，未写明该颜色在日历中作为预约的默认色。"
+    },
+    "cap.059": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有设置项目时长及可选时刻间隔的能力表述。"
+    },
+    "cap.060": {
+      "status": "missing",
+      "ids": [],
+      "note": "未提到服务项目的同时接待人数设置。"
+    },
+    "cap.061": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有将项目设为私有并从公开预约候选隐藏的操作或效果。"
+    },
+    "cap.062": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.assign"
+      ],
+      "note": "服务页明确可分配提供者，保存时把勾选的人员编号写入服务关联。"
+    },
+    "cap.063": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.link",
+        "host.staff.assign",
+        "host.booking.choose"
+      ],
+      "note": "服务标题与人员分配处可取得专属预约链接，向导按链接的 service 或 provider 参数选择。"
+    },
+    "cap.064": {
+      "status": "hit",
+      "ids": [
+        "host.staff.admin_list"
+      ],
+      "note": "管理员列表明确有关键词筛选，搜索以管理员关键词获取匹配行。"
+    },
+    "cap.065": {
+      "status": "hit",
+      "ids": [
+        "host.staff.admin_new"
+      ],
+      "note": "Admins 的 Add、Save 是独立的管理员新增流程，store 保存新账户。"
+    },
+    "cap.066": {
+      "status": "hit",
+      "ids": [
+        "host.staff.admin_edit"
+      ],
+      "note": "能从管理员行直接修改或点 Edit 后保存，更新作用于该管理员。"
+    },
+    "cap.067": {
+      "status": "hit",
+      "ids": [
+        "host.staff.admin_delete"
+      ],
+      "note": "编辑中可确认删除所选管理员，所引模型允许删除并保留至少一名管理员。"
+    },
+    "cap.068": {
+      "status": "hit",
+      "ids": [
+        "host.staff.secretary_list"
+      ],
+      "note": "Secretaries 对应关键词旁的筛选按钮，名单由秘书搜索请求返回。"
+    },
+    "cap.069": {
+      "status": "hit",
+      "ids": [
+        "host.staff.secretary_new"
+      ],
+      "note": "秘书页可 Add 并 Save，新建请求保存秘书资料并返回编号。"
+    },
+    "cap.070": {
+      "status": "hit",
+      "ids": [
+        "host.staff.secretary_edit"
+      ],
+      "note": "选中秘书可编辑和保存，脚本为已有秘书携带原编号。"
+    },
+    "cap.071": {
+      "status": "hit",
+      "ids": [
+        "host.staff.secretary_delete"
+      ],
+      "note": "秘书编辑状态可 Delete 并确认，删除请求按该秘书编号执行。"
+    },
+    "cap.072": {
+      "status": "hit",
+      "ids": [
+        "host.staff.support"
+      ],
+      "note": "秘书的 Providers 选项可调整负责人员，勾选编号写入秘书与服务人员关联。"
+    },
+    "cap.073": {
+      "status": "hit",
+      "ids": [
+        "host.staff.provider_list"
+      ],
+      "note": "Providers 可用关键词筛选服务人员，脚本以关键词查询并显示人员行。"
+    },
+    "cap.074": {
+      "status": "hit",
+      "ids": [
+        "host.staff.provider_new"
+      ],
+      "note": "服务人员管理可 Add 后保存，新档案提交至人员创建端。"
+    },
+    "cap.075": {
+      "status": "hit",
+      "ids": [
+        "host.staff.provider_edit"
+      ],
+      "note": "点服务人员行或 Edit 后保存资料，更新按原人员编号写入。"
+    },
+    "cap.076": {
+      "status": "hit",
+      "ids": [
+        "host.staff.provider_delete"
+      ],
+      "note": "服务人员编辑区提供删除确认，所选编号被送入人员删除请求。"
+    },
+    "cap.077": {
+      "status": "missing",
+      "ids": [],
+      "note": "服务人员编辑没有说明可设置登录名或改密码，个人账户的登录信息维护主体不同。"
+    },
+    "cap.078": {
+      "status": "missing",
+      "ids": [],
+      "note": "目录导入和字段映射均未说明在人员资料里关联 LDAP DN。"
+    },
+    "cap.079": {
+      "status": "missing",
+      "ids": [],
+      "note": "未提及可在服务人员档案中控制是否接收通知。"
+    },
+    "cap.080": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有设为私有或在公开预约列表隐藏人员的说明。"
+    },
+    "cap.081": {
+      "status": "partial",
+      "ids": [
+        "host.staff.schedule"
+      ],
+      "note": "Providers 下能维护个人工作时段，未说明工作计划按周设置。"
+    },
+    "cap.082": {
+      "status": "hit",
+      "ids": [
+        "host.staff.schedule"
+      ],
+      "note": "个人 Working Plan 明确提供 Add Break，可安排工间休息。"
+    },
+    "cap.083": {
+      "status": "partial",
+      "ids": [
+        "host.staff.schedule"
+      ],
+      "note": "有个人计划的 Reset Plan，未说明重置后采用公司工作计划。"
+    },
+    "cap.084": {
+      "status": "partial",
+      "ids": [
+        "host.staff.schedule",
+        "host.timeoff.except_save"
+      ],
+      "note": "人员计划或单人日历中可新增排班例外，未说明可指定起止日期范围。"
+    },
+    "cap.085": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.except_save"
+      ],
+      "note": "单人日历例外事件可 Edit 并保存。所引日历编辑弹窗保留例外编号，支持修改已有例外。"
+    },
+    "cap.086": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.except_remove"
+      ],
+      "note": "工作例外事件提供 Delete，按例外编号删除该人员的排班例外。"
+    },
+    "cap.087": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有将例外标为停工日或另设临时工作时段和休息的说明，普通计划的 Add Break 不涵盖例外。"
+    },
+    "cap.088": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.regular"
+      ],
+      "note": "标准日历直接列出 Day、Week、Month 三个日程视图。"
+    },
+    "cap.089": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.table"
+      ],
+      "note": "表格日历写明按人员和日期显示并提供人员列，所引 createDateColumn 在每个日期下分列人员。"
+    },
+    "cap.090": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.regular"
+      ],
+      "note": "日历筛选明确列出 All、Providers、Services 三种范围。"
+    },
+    "cap.091": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述在人员日历展示非工作时间和工间休息。维护个人计划或查看手工不可用事件是其他目标。"
+    },
+    "cap.092": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.show"
+      ],
+      "note": "可查看日历中的全局封锁事件详情，未说明包含起止时段与备注。"
+    },
+    "cap.093": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.show"
+      ],
+      "note": "能打开预约事件详情，未具体写出时间、状态和相关人员。"
+    },
+    "cap.094": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有从预约详情打开客户或服务人员地址地图的操作。"
+    },
+    "cap.095": {
+      "status": "missing",
+      "ids": [],
+      "note": "预约详情条目未提及用拨号或邮件应用联系客户。"
+    },
+    "cap.096": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列出从预约打开所附会议链接的能力，会议集成设置不涉及打开链接。"
+    },
+    "cap.097": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.open",
+        "host.calendar.edit"
+      ],
+      "note": "定位入口含 /calendar/reschedule/{hash}，编辑项也明确后台预约链接直接预填 Edit Appointment。"
+    },
+    "cap.098": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.new"
+      ],
+      "note": "从日历加号或所选时段打开 New Appointment 后可保存新预约。"
+    },
+    "cap.099": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.new",
+        "host.calendar.pick",
+        "host.customers.search"
+      ],
+      "note": "新建预约弹窗可筛选并选用已有客户，所引点击结果逻辑回填该客户资料。"
+    },
+    "cap.100": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.pick",
+        "host.calendar.new"
+      ],
+      "note": "创建预约的客户区有 New，但只说明清空客户，未说明可随预约一并登记新客户。"
+    },
+    "cap.101": {
+      "status": "partial",
+      "ids": [
+        "host.sync.switch",
+        "host.calendar.edit"
+      ],
+      "note": "写明编辑已有预约时改选服务人员并保存，未交代可更换服务项目。"
+    },
+    "cap.102": {
+      "status": "missing",
+      "ids": [],
+      "note": "列出维护可选状态的后台设置，缺少给具体预约选择状态的操作。"
+    },
+    "cap.103": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有后台给单次预约填写备注的说明，访客页的 Notes 主体不同。"
+    },
+    "cap.104": {
+      "status": "missing",
+      "ids": [],
+      "note": "只见服务和公司层面的颜色设置，未提到单次预约的日历颜色。"
+    },
+    "cap.105": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明可在预约窗口手填地点及会议链接。"
+    },
+    "cap.106": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.saved"
+      ],
+      "note": "预约保存时可选 Yes 发通知，未写清也可不发送而完成保存。"
+    },
+    "cap.107": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.conflict"
+      ],
+      "note": "新建或编辑保存时有服务人员冲突检查，Scheduling Conflict 可选 Cancel 或 Proceed。"
+    },
+    "cap.108": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.drop"
+      ],
+      "note": "可把整条普通预约拖到日历新位置，所引拖放处理对起止时间应用相同位移。"
+    },
+    "cap.109": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.resize"
+      ],
+      "note": "拖动普通预约末端调节时长，所引调整函数修改结束时间。"
+    },
+    "cap.110": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.undo"
+      ],
+      "note": "预约操作中明确可在日历更新成功提示点 Undo，撤销已保存的拖动或时长调整。"
+    },
+    "cap.111": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.delete",
+        "host.delivery.deleted"
+      ],
+      "note": "有日历删除预约和选 Yes 发送删除通知的操作，未说明后台可附带取消原因。"
+    },
+    "cap.112": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.away_save",
+        "host.sync.away"
+      ],
+      "note": "日历加号可创建人员不可用事件，未说明新增时可以指定人员。"
+    },
+    "cap.113": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.away_save"
+      ],
+      "note": "自定义不可用事件支持 Edit，但没有列出可改的人员和备注。"
+    },
+    "cap.114": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.away_save"
+      ],
+      "note": "不可用事件明确支持拖动。所引拖放处理保存位移后的日程，回调同时涉及起止时间。"
+    },
+    "cap.115": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.away_save"
+      ],
+      "note": "列出不可用事件的拖动及长度调整，未指明时长可以通过拖动边界改变。"
+    },
+    "cap.116": {
+      "status": "missing",
+      "ids": [],
+      "note": "不可用事件条目未说明可撤销移位或改时长。预约操作的 Undo 仅引普通预约处理。"
+    },
+    "cap.117": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有不可用时段发生冲突仍可继续保存的说明。预约冲突选项没有覆盖这一类事件。"
+    },
+    "cap.118": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.away_remove"
+      ],
+      "note": "自定义不可用事件可在日历点 Delete，按该不可用事件编号移除。"
+    },
+    "cap.119": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.block_list"
+      ],
+      "note": "有 Blocked Periods 的后台查询和 search 入口，未点明可按关键词查找。"
+    },
+    "cap.120": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.block_new"
+      ],
+      "note": "封锁时段页 Add 对应 blocked_periods/store，保存新的全局封锁。"
+    },
+    "cap.121": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.block_edit"
+      ],
+      "note": "能选中既有封锁时段并编辑，更新请求携带该记录编号。"
+    },
+    "cap.122": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.block_delete"
+      ],
+      "note": "选中封锁时段后可确认删除，destroy 删除对应编号。"
+    },
+    "cap.123": {
+      "status": "partial",
+      "ids": [
+        "host.settings.general"
+      ],
+      "note": "通用设置有企业资料保存，未列出机构名称、联系邮箱及网站三项。"
+    },
+    "cap.124": {
+      "status": "partial",
+      "ids": [
+        "host.settings.logo"
+      ],
+      "note": "有公司标志调整和 Remove 操作，未交代上传与预览。"
+    },
+    "cap.125": {
+      "status": "partial",
+      "ids": [
+        "host.settings.logo",
+        "host.settings.general"
+      ],
+      "note": "列出公司配色和一般外观保存，未明确可选择页面主题。"
+    },
+    "cap.126": {
+      "status": "missing",
+      "ids": [],
+      "note": "通用设置未提及日期格式、时间格式或每周起始日。"
+    },
+    "cap.127": {
+      "status": "partial",
+      "ids": [
+        "host.settings.general"
+      ],
+      "note": "系统通用设置包含语言保存，没有写到默认时区。"
+    },
+    "cap.128": {
+      "status": "partial",
+      "ids": [
+        "host.settings.business"
+      ],
+      "note": "公司层面可设置工作计划，未明确每周营业时段及其休息安排。"
+    },
+    "cap.129": {
+      "status": "hit",
+      "ids": [
+        "host.settings.apply"
+      ],
+      "note": "Apply To All Providers 经确认把同一工作计划逐个写入全部服务人员。"
+    },
+    "cap.130": {
+      "status": "missing",
+      "ids": [],
+      "note": "预约业务参数没有具体说明预约、改期所需的最短提前时间。"
+    },
+    "cap.131": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有未来可预约天数上限的设置说明。"
+    },
+    "cap.132": {
+      "status": "hit",
+      "ids": [
+        "host.settings.status"
+      ],
+      "note": "可在 Appointment Status Options 添加、删除并保存候选状态列表。"
+    },
+    "cap.133": {
+      "status": "hit",
+      "ids": [
+        "host.settings.booking"
+      ],
+      "note": "预约字段可分别保存可见和必填规则，所引页面为邮箱等标准字段提供两种开关。"
+    },
+    "cap.134": {
+      "status": "partial",
+      "ids": [
+        "host.settings.booking"
+      ],
+      "note": "有预约字段显示和必填规则，未说明自定义字段也能命名并分别配置。"
+    },
+    "cap.135": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有配置面向客户的预约通知总开关，单次保存时发送通知属于不同操作。"
+    },
+    "cap.136": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明后台可启用按预约关系限制员工查阅客户的设置。"
+    },
+    "cap.137": {
+      "status": "missing",
+      "ids": [],
+      "note": "未提到是否强制客户预约验证的开关。配置 ALTCHA 或完成挑战都不表示可控制是否必需。"
+    },
+    "cap.138": {
+      "status": "missing",
+      "ids": [],
+      "note": "任意服务人员的客户选择能力没有涉及后台控制该选项是否列出。"
+    },
+    "cap.139": {
+      "status": "missing",
+      "ids": [],
+      "note": "可从页脚登录，但没有配置预约页是否展示登录入口的能力。"
+    },
+    "cap.140": {
+      "status": "missing",
+      "ids": [],
+      "note": "自助删除的客户入口已列出，缺少后台显示或隐藏此入口的设置。"
+    },
+    "cap.141": {
+      "status": "hit",
+      "ids": [
+        "host.settings.disable"
+      ],
+      "note": "Disable Booking 和 Display Message 可一同保存，停用时预约入口显示所设消息。"
+    },
+    "cap.142": {
+      "status": "missing",
+      "ids": [],
+      "note": "Cookie 弹窗仅见于访客入口，未说明后台能编辑 Cookie 告知及切换显示。"
+    },
+    "cap.143": {
+      "status": "partial",
+      "ids": [
+        "host.settings.legal"
+      ],
+      "note": "法律内容中可配置条款，未说明可控制预约页是否显示服务条款。"
+    },
+    "cap.144": {
+      "status": "missing",
+      "ids": [],
+      "note": "法律设置未指明可维护隐私政策或开关其展示，客户端同意框不能补足配置能力。"
+    },
+    "cap.145": {
+      "status": "partial",
+      "ids": [
+        "host.settings.legal"
+      ],
+      "note": "列有法律声明配置，未说明是链接，也未涉及网站主体信息网址。"
+    },
+    "cap.146": {
+      "status": "hit",
+      "ids": [
+        "host.customers.retention",
+        "host.settings.legal"
+      ],
+      "note": "法律内容的保留选项明确对应客户 Data Retention Days，前端可填天数并提交保存。"
+    },
+    "cap.147": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.saved"
+      ],
+      "note": "写出新预约和变更通知并说明有邮件发送，未明确客户是收件人及受客户通知开关控制。"
+    },
+    "cap.148": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.saved"
+      ],
+      "note": "有预约保存邮件和收件人选择的说明，未指明按相关工作人员各自的通知偏好发送。"
+    },
+    "cap.149": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.deleted"
+      ],
+      "note": "取消或删除预约会触发删除通知邮件，未说明邮件可包含取消原因。"
+    },
+    "cap.150": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述邮件内的预约起止时间按收件人时区展示。"
+    },
+    "cap.151": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有邮件正文展示预约状态的表述，状态列表维护属于业务设置。"
+    },
+    "cap.152": {
+      "status": "missing",
+      "ids": [],
+      "note": "未提及客户能直接从预约邮件打开会议地址。"
+    },
+    "cap.153": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.invite"
+      ],
+      "note": "预约保存通知明确附 invitation.ics，所引邮件构造将其作为日历邀请文件发送。"
+    },
+    "cap.154": {
+      "status": "partial",
+      "ids": [
+        "host.sync.google_setup"
+      ],
+      "note": "有 Google Calendar 集成配置和保存，未交代同步开关及应用接入信息。"
+    },
+    "cap.155": {
+      "status": "partial",
+      "ids": [
+        "host.sync.google_setup"
+      ],
+      "note": "在 Google 设置项中列出预约完成页的 Add to Google Calendar，未说明可控制是否展示。"
+    },
+    "cap.156": {
+      "status": "hit",
+      "ids": [
+        "host.sync.oauth"
+      ],
+      "note": "默认日历选择一名人员后可启用 Google 授权，回调关联其账户和日历。"
+    },
+    "cap.157": {
+      "status": "hit",
+      "ids": [
+        "host.sync.select"
+      ],
+      "note": "可从 Select Calendar 下拉框选定日历，所选 Google 日历编号保存到该人员名下。"
+    },
+    "cap.158": {
+      "status": "hit",
+      "ids": [
+        "host.sync.sync"
+      ],
+      "note": "选择服务人员后可点 Synchronize，按其编号手工调用 Google 同步。"
+    },
+    "cap.159": {
+      "status": "hit",
+      "ids": [
+        "host.sync.disable"
+      ],
+      "note": "所选人员的 Disable Sync 可确认停用，Google 接收端关闭该人员的同步。"
+    },
+    "cap.160": {
+      "status": "hit",
+      "ids": [
+        "host.sync.away",
+        "host.sync.sync"
+      ],
+      "note": "不可用事件同步明确导入远端忙碌，和 Google 同步项共引 Google.php 420–439，将忙碌事件存为本地不可用。"
+    },
+    "cap.161": {
+      "status": "partial",
+      "ids": [
+        "host.sync.dav_setup"
+      ],
+      "note": "给出 CalDAV 集成设置及保存入口，未说明配置的是允许连接的主机。"
+    },
+    "cap.162": {
+      "status": "hit",
+      "ids": [
+        "host.sync.connect"
+      ],
+      "note": "从指定人员的 Enable Sync 接入 CalDAV Calendar，连接成功后保存所填日历地址到该人员。"
+    },
+    "cap.163": {
+      "status": "hit",
+      "ids": [
+        "host.sync.sync_dav"
+      ],
+      "note": "选定人员后手工点 Synchronize，调用带人员编号的 CalDAV 同步。"
+    },
+    "cap.164": {
+      "status": "hit",
+      "ids": [
+        "host.sync.stop"
+      ],
+      "note": "CalDAV 同步可在人员下拉菜单中停用并确认，接收端关闭该人员连接。"
+    },
+    "cap.165": {
+      "status": "hit",
+      "ids": [
+        "host.sync.away",
+        "host.sync.sync_dav"
+      ],
+      "note": "同步人员不可用事件时导入远端忙碌，与 CalDAV 同步项共引 Caldav.php 351–370，按人员保存本地不可用时段。"
+    },
+    "cap.166": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明同步期间会把 CalDAV 重复日程展开为逐次事件。"
+    },
+    "cap.167": {
+      "status": "hit",
+      "ids": [
+        "host.sync.push"
+      ],
+      "note": "外部日历推送明确由预约保存、新增或改期触发。所引同步逻辑按已启用的日历新增或更新事件。"
+    },
+    "cap.168": {
+      "status": "hit",
+      "ids": [
+        "host.sync.remove"
+      ],
+      "note": "列出删除及公开取消预约时移除外部日历事件，按已关联的远端编号执行。"
+    },
+    "cap.169": {
+      "status": "hit",
+      "ids": [
+        "host.sync.away"
+      ],
+      "note": "外部日历变更传播明确包括 Calendar 新建和编辑人员不可用事件，对应保存同步分支。"
+    },
+    "cap.170": {
+      "status": "hit",
+      "ids": [
+        "host.sync.away"
+      ],
+      "note": "删除人员不可用事件也会同步到外部日历，所引删除处理凭关联编号移除对应事件。"
+    },
+    "cap.171": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明已关联事件在外部改时后会写回本地起止时间，远端忙碌导入不足以表示更新。"
+    },
+    "cap.172": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述 Google 事件删除后移除本地日程，已有删除传播只写了本地向外移除。"
+    },
+    "cap.173": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有 CalDAV 事件取消后删除本地关联日程的能力表述。"
+    },
+    "cap.174": {
+      "status": "missing",
+      "ids": [],
+      "note": "未提及将远端事件标为空闲可以解除本地不可用时段。"
+    },
+    "cap.175": {
+      "status": "missing",
+      "ids": [],
+      "note": "Google 集成设置中没有提及 Meet 链接生成开关。"
+    },
+    "cap.176": {
+      "status": "missing",
+      "ids": [],
+      "note": "预约推送未说明同步时能自动生成 Google Meet 会议链接。"
+    },
+    "cap.177": {
+      "status": "hit",
+      "ids": [
+        "host.settings.meeting"
+      ],
+      "note": "Jitsi 会议链接设置归在“外部能力开关”并提供配置和保存，所引集成页以 Active 开关控制启停。"
+    },
+    "cap.178": {
+      "status": "missing",
+      "ids": [],
+      "note": "Jitsi 设置没有说明启用后由系统给在线预约生成会议链接。"
+    },
+    "cap.179": {
+      "status": "partial",
+      "ids": [
+        "host.staff.ldap_setup"
+      ],
+      "note": "可以编辑并保存 LDAP 连接信息，未写明可启用目录接入。"
+    },
+    "cap.180": {
+      "status": "partial",
+      "ids": [
+        "host.staff.ldap_setup"
+      ],
+      "note": "明确可编辑字段映射，过滤条件只列了重置，没有说明可自定义搜索过滤条件。"
+    },
+    "cap.181": {
+      "status": "hit",
+      "ids": [
+        "host.staff.ldap_setup"
+      ],
+      "note": "过滤条件和字段映射各自有重置操作，所引处理分别恢复系统默认值。"
+    },
+    "cap.182": {
+      "status": "hit",
+      "ids": [
+        "host.staff.ldap_search"
+      ],
+      "note": "LDAP 配置页可按 Keyword 检索人员，返回的目录条目逐项展示。"
+    },
+    "cap.183": {
+      "status": "hit",
+      "ids": [
+        "host.staff.ldap_search",
+        "host.staff.ldap_import"
+      ],
+      "note": "LDAP 检索的目录条目可点 Import 并选择角色再保存，所引弹窗按本地角色提交用户。"
+    },
+    "cap.184": {
+      "status": "partial",
+      "ids": [
+        "host.settings.tracking"
+      ],
+      "note": "支持配置并保存 Google Analytics 统计，未明确为预约页设置统计标识。"
+    },
+    "cap.185": {
+      "status": "partial",
+      "ids": [
+        "host.settings.matomo"
+      ],
+      "note": "有 Matomo 统计配置入口，未说明可设置统计地址和站点编号。"
+    },
+    "cap.186": {
+      "status": "hit",
+      "ids": [
+        "host.settings.challenge",
+        "host.access.challenge"
+      ],
+      "note": "集成页可配置并保存 ALTCHA 验证挑战，表单验证项明确列出 ALTCHA 小部件。"
+    },
+    "cap.187": {
+      "status": "missing",
+      "ids": [],
+      "note": "ALTCHA 的配置与密钥生成没有提到数值上限或有效期。"
+    },
+    "cap.188": {
+      "status": "hit",
+      "ids": [
+        "host.settings.challenge"
+      ],
+      "note": "ALTCHA 设置含 Generate 和 generate_key 请求，所引按钮将新密钥回填到配置框。"
+    },
+    "cap.189": {
+      "status": "partial",
+      "ids": [
+        "host.settings.api"
+      ],
+      "note": "外部 API 访问设置可保存，未说明用于接入的是 API 令牌。"
+    },
+    "cap.190": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.list"
+      ],
+      "note": "Webhooks 有 Filter 和搜索请求，未明确关键词查找。"
+    },
+    "cap.191": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.new"
+      ],
+      "note": "Webhooks 页 Add、Save 后调用 store 创建事件订阅。"
+    },
+    "cap.192": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.edit"
+      ],
+      "note": "选中订阅可直接编辑或点 Edit 后保存，更新请求保留订阅编号。"
+    },
+    "cap.193": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.remove"
+      ],
+      "note": "选中现有 Webhook 行再次确认后可按编号删除。"
+    },
+    "cap.194": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.notify",
+        "host.delivery.edit"
+      ],
+      "note": "订阅配置可编辑且通知匹配业务保存、删除事件，未说明可选择预约、客户等具体对象的事件。"
+    },
+    "cap.195": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.notify"
+      ],
+      "note": "写明向订阅地址 POST 匹配事件通知，未说明同时传递相关业务数据。"
+    },
+    "cap.196": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.availability"
+      ],
+      "note": "有独立的可约时刻查询接口，缺少按项目、人员、日期查询的条件。"
+    },
+    "cap.197": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.appointments_list"
+      ],
+      "note": "仅写接口筛选预约，未交代可用服务名或客户资料等关键词查找。"
+    },
+    "cap.198": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.appointments_list"
+      ],
+      "note": "有预约集合筛选，未说明单日和起止区间两种日期筛选。"
+    },
+    "cap.199": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.appointments_list"
+      ],
+      "note": "允许通过接口筛选预约，未点明可据服务项目、服务人员或客户筛选。"
+    },
+    "cap.200": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.unavailabilities_list"
+      ],
+      "note": "可筛选人员不可用事件，但未说可按关键词搜索。"
+    },
+    "cap.201": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.blocked_periods_list"
+      ],
+      "note": "封锁期接口有筛选能力，缺少指定起止日期范围的说明。"
+    },
+    "cap.202": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.working_plan_exceptions_list"
+      ],
+      "note": "有排班例外筛选，未写明关键词可匹配开始或结束日期。"
+    },
+    "cap.203": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.working_plan_exceptions_list"
+      ],
+      "note": "可经接口筛选工作日例外，未明确按人员和日期区间检索。"
+    },
+    "cap.204": {
+      "status": "missing",
+      "ids": [],
+      "note": "预约集合筛选未说明可以随结果一并取得服务、人员和客户资料。"
+    },
+    "cap.205": {
+      "status": "missing",
+      "ids": [],
+      "note": "读取服务人员的接口没有说明附带其服务项目，后台分配服务不能代替接口联查。"
+    },
+    "cap.206": {
+      "status": "missing",
+      "ids": [],
+      "note": "秘书查询未提到同时返回负责的服务人员名单。"
+    },
+    "cap.207": {
+      "status": "missing",
+      "ids": [],
+      "note": "服务和分类各有读取入口，未说明可随服务记录一并取回所属分类。"
+    },
+    "cap.208": {
+      "status": "missing",
+      "ids": [],
+      "note": "人员不可用事件的查询没有说明可同时取得对应服务人员资料。"
+    },
+    "cap.209": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有 API 按多个字段排序及选取升序、降序的能力。"
+    },
+    "cap.210": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列出外部接口按页读取集合的能力，后台 Load More 属于页面操作。"
+    },
+    "cap.211": {
+      "status": "missing",
+      "ids": [],
+      "note": "接口筛选记录不涉及指定返回字段，未找到精简响应字段的说明。"
+    },
+    "cap.212": {
+      "status": "hit",
+      "ids": [
+        "host.channels.settings_list",
+        "host.channels.settings_show"
+      ],
+      "note": "外部设置接口可列出配置或按名称读取，所引两个 GET 分别过滤和拒绝受保护项，支持读取允许的设置。"
+    },
+    "cap.213": {
+      "status": "hit",
+      "ids": [
+        "host.channels.settings_edit"
+      ],
+      "note": "按名称 PUT 更新配置，所引接收端写入允许修改的值并拒绝受保护名称。"
+    },
+    "io.001": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.appointments_list"
+      ],
+      "note": "调用方 GET 的接收路径含 /api/v1/appointments，筛选后返回预约数组。"
+    },
+    "io.002": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.appointments_show"
+      ],
+      "note": "GET 的 appointmentId 映射预约编号，show 查回并编码单条预约。"
+    },
+    "io.003": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.appointments_new"
+      ],
+      "note": "向预约集合 POST，取新编号对应的预约并以 201 返回。"
+    },
+    "io.004": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.appointments_edit"
+      ],
+      "note": "PUT 以路径预约号定位，保存后重查该预约并回传。"
+    },
+    "io.005": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.appointments_delete"
+      ],
+      "note": "DELETE 将数字路径参数交给预约删除方法，完成后返回 204。"
+    },
+    "io.006": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.admins_list"
+      ],
+      "note": "管理员集合 GET 支持检索分页，响应为管理员数组。"
+    },
+    "io.007": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.admins_show"
+      ],
+      "note": "管理员单项 GET 以 adminId 对应 find 的编号，返回一个账户。"
+    },
+    "io.008": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.admins_new"
+      ],
+      "note": "POST 到 admins 集合，按新增编号重读管理员并以 201 回传。"
+    },
+    "io.009": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.admins_edit"
+      ],
+      "note": "PUT 的 adminId 指定要改的管理员，响应含保存后的账户记录。"
+    },
+    "io.010": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.admins_delete"
+      ],
+      "note": "DELETE 的管理员号对应接收端 delete($id)，正常结果为 204。"
+    },
+    "io.011": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.service_categories_list"
+      ],
+      "note": "GET service_categories 由列表处理器返回服务类别数组。"
+    },
+    "io.012": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.service_categories_show"
+      ],
+      "note": "GET 路径带 serviceCategoryId，按该号返回分类名称等详情。"
+    },
+    "io.013": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.service_categories_new"
+      ],
+      "note": "POST 分类数据，201 正文为带编号的新服务类别。"
+    },
+    "io.014": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.service_categories_edit"
+      ],
+      "note": "PUT 以路径分类号覆盖解码记录的 id，返回重新读取的分类。"
+    },
+    "io.015": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.service_categories_delete"
+      ],
+      "note": "服务分类单项 DELETE 按分类号移除，成功响应无正文。"
+    },
+    "io.016": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.customers_list"
+      ],
+      "note": "GET 客户集合时可按关键词检索，接口返回客户资料数组。"
+    },
+    "io.017": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.customers_show"
+      ],
+      "note": "客户详情 GET 按 customerId 读取，返回单个客户资料。"
+    },
+    "io.018": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.customers_new"
+      ],
+      "note": "POST 客户资料后返回 201 和带编号记录，另标明已有邮箱可能复用原编号。"
+    },
+    "io.019": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.customers_edit"
+      ],
+      "note": "PUT 以路径客户号更新，保存后回读并返回客户。"
+    },
+    "io.020": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.customers_delete"
+      ],
+      "note": "客户单项 DELETE 传入数字编号，控制器删除并返回 204。"
+    },
+    "io.021": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.providers_list"
+      ],
+      "note": "GET providers 集合指定分页等查询项，返回服务人员数组。"
+    },
+    "io.022": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.providers_show"
+      ],
+      "note": "服务人员详情 GET 将 providerId 对应到单条服务人员记录。"
+    },
+    "io.023": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.providers_new"
+      ],
+      "note": "POST 服务人员资料，响应 201 含编码后的新人员和编号。"
+    },
+    "io.024": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.providers_edit"
+      ],
+      "note": "PUT 针对路径指定人员，保存后按编号查出更新记录返回。"
+    },
+    "io.025": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.providers_delete"
+      ],
+      "note": "DELETE 的 providerId 对应被删除人员，响应为空的 204。"
+    },
+    "io.026": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.secretaries_list"
+      ],
+      "note": "秘书列表 GET 对应集合查询，可分页取得秘书数组。"
+    },
+    "io.027": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.secretaries_show"
+      ],
+      "note": "单条 GET 通过 secretaryId 定位，返回一名秘书的详情。"
+    },
+    "io.028": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.secretaries_new"
+      ],
+      "note": "秘书集合接受 POST，取回新增的秘书并以 201 返回。"
+    },
+    "io.029": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.secretaries_edit"
+      ],
+      "note": "PUT 传秘书号更新指定记录，正文给出保存后的秘书数据。"
+    },
+    "io.030": {
+      "status": "hit",
+      "ids": [
+        "host.directory.x.secretaries_delete"
+      ],
+      "note": "单项 DELETE 路径携秘书号，删除对应秘书后回 204。"
+    },
+    "io.031": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.services_list"
+      ],
+      "note": "GET services 由集合接口返回含时长等属性的服务列表。"
+    },
+    "io.032": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.services_show"
+      ],
+      "note": "GET 路径参数 serviceId 对应服务编号，响应为服务单项。"
+    },
+    "io.033": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.services_new"
+      ],
+      "note": "对服务集合 POST，新增后回送编号和编码后的服务，状态 201。"
+    },
+    "io.034": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.services_edit"
+      ],
+      "note": "PUT 按路径服务号保存，响应为按保存结果重新取出的服务。"
+    },
+    "io.035": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.services_delete"
+      ],
+      "note": "DELETE 使用数字服务号，服务删除调用结束后响应 204。"
+    },
+    "io.036": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.unavailabilities_list"
+      ],
+      "note": "对 unavailabilities 集合 GET 得到按人员关联的不可用时段数组。"
+    },
+    "io.037": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.unavailabilities_show"
+      ],
+      "note": "不可用事件单项 GET 按 unavailabilityId 获取时段详情。"
+    },
+    "io.038": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.unavailabilities_new"
+      ],
+      "note": "POST 个人不可用时段，201 回传带编号的新事件。"
+    },
+    "io.039": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.unavailabilities_edit"
+      ],
+      "note": "PUT 以路径事件号更新不可用记录，回传保存后取出的事件。"
+    },
+    "io.040": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.unavailabilities_delete"
+      ],
+      "note": "DELETE 使用不可用事件编号，控制器调用对应删除并回 204。"
+    },
+    "io.041": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.webhooks_list"
+      ],
+      "note": "GET webhooks 集合返回包含地址和事件配置的订阅数组。"
+    },
+    "io.042": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.webhooks_show"
+      ],
+      "note": "单项 GET 将 webhookId 映射到订阅编号，读取一条订阅。"
+    },
+    "io.043": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.webhooks_new"
+      ],
+      "note": "POST 新的事件订阅，201 正文携带订阅资料与编号。"
+    },
+    "io.044": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.webhooks_edit"
+      ],
+      "note": "PUT 用路径订阅号更新，回送保存后重读的 Webhook 配置。"
+    },
+    "io.045": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.webhooks_delete"
+      ],
+      "note": "DELETE 指向编号对应的订阅，删除处理的响应为 204。"
+    },
+    "io.046": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.blocked_periods_list"
+      ],
+      "note": "GET blocked_periods 取封锁期数组，包含名称、起止时间等。"
+    },
+    "io.047": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.blocked_periods_show"
+      ],
+      "note": "GET 单项以 blockedPeriodId 指定要读取的封锁时段。"
+    },
+    "io.048": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.blocked_periods_new"
+      ],
+      "note": "POST 新封锁期，控制器按新增编号查回记录并以 201 返回。"
+    },
+    "io.049": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.blocked_periods_edit"
+      ],
+      "note": "PUT 按路径封锁期编号更新，返回保存后的封锁期记录。"
+    },
+    "io.050": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.blocked_periods_delete"
+      ],
+      "note": "DELETE 按指定编号移除全局封锁期，正常结果 204。"
+    },
+    "io.051": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.working_plan_exceptions_list"
+      ],
+      "note": "GET 排班例外集合，响应为含时间、休息段和人员号的例外数组。"
+    },
+    "io.052": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.working_plan_exceptions_show"
+      ],
+      "note": "GET 中 workingPlanExceptionId 定位单条工作日例外，回传详情。"
+    },
+    "io.053": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.working_plan_exceptions_new"
+      ],
+      "note": "排班例外集合接受 POST，返回 201 和带新编号的例外。"
+    },
+    "io.054": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.working_plan_exceptions_edit"
+      ],
+      "note": "PUT 对指定例外编号保存修改并回读，响应为更新后的例外。"
+    },
+    "io.055": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.working_plan_exceptions_delete"
+      ],
+      "note": "按例外号发起 DELETE，接收端移除该条排班例外并响应 204。"
+    },
+    "io.056": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.settings_list"
+      ],
+      "note": "设置集合 GET 在分页后剔除受保护名称，仅输出可读设置。"
+    },
+    "io.057": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.settings_show"
+      ],
+      "note": "GET 使用路径设置名，读取对应的 name 与 value。"
+    },
+    "io.058": {
+      "status": "hit",
+      "ids": [
+        "host.channels.x.settings_edit"
+      ],
+      "note": "PUT 用路径名称和请求 value 写入同名设置，再回显提交值。"
+    },
+    "io.059": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.x.availability"
+      ],
+      "note": "GET /api/v1/availabilities 以 providerId、serviceId、date 计算并返回可用时刻数组。"
+    },
+    "io.060": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.list"
+      ],
+      "note": "POST appointments/search 传 keyword，预约检索后按角色过滤并返回列表。"
+    },
+    "io.061": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.find"
+      ],
+      "note": "接收端限定 GET，以 appointment_id 查回单条预约，已区分客户端的 POST。"
+    },
+    "io.062": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.store"
+      ],
+      "note": "POST 新增端明确要求 appointment 为 JSON 字符串，解码保存并返回编号，也标出封装未序列化的风险。"
+    },
+    "io.063": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.update"
+      ],
+      "note": "POST 修改端将 appointment 字符串解码为数组，按原编号保存并回送 id。"
+    },
+    "io.064": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.destroy"
+      ],
+      "note": "独立预约删除封装 POST appointment_id，服务按号移除并返回成功。"
+    },
+    "io.065": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.admin_list"
+      ],
+      "note": "管理员页 POST keyword 和上限到 admins/search，返回已过滤的管理员数组。"
+    },
+    "io.066": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.admin_find"
+      ],
+      "note": "Admins.find 按 GET 接收正整数 admin_id，返回一条管理员资料，仅主张接收端。"
+    },
+    "io.067": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.admin_new"
+      ],
+      "note": "新增表单 POST admin 和设置至 admins/store，保存成功回传新编号。"
+    },
+    "io.068": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.admin_edit"
+      ],
+      "note": "管理员修改请求向 update POST 带原 id 的 admin，响应给出保存编号。"
+    },
+    "io.069": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.admin_delete"
+      ],
+      "note": "确认删除发送 POST admin_id，服务检查本人限制后按号删除。"
+    },
+    "io.070": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.category_list"
+      ],
+      "note": "分类页以 POST 提交 keyword，服务按名称或描述检索，返回分类数组。"
+    },
+    "io.071": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.category_find"
+      ],
+      "note": "分类详情接收 GET，以 service_category_id 返回单条记录，未假定点击列表会调用它。"
+    },
+    "io.072": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.category_new"
+      ],
+      "note": "表单将分类名、描述等按 service_category 数组 POST 给 store，成功取得新增编号。"
+    },
+    "io.073": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.category_edit"
+      ],
+      "note": "POST 分类数组至 update，原 service_category.id 对应待改分类，响应含 id。"
+    },
+    "io.074": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.category_delete"
+      ],
+      "note": "POST 选中的 service_category_id 到 destroy，按号处理后返回成功。"
+    },
+    "io.075": {
+      "status": "hit",
+      "ids": [
+        "host.customers.x.search"
+      ],
+      "note": "客户页 POST keyword 到 search，接收方检索后返回可访问的客户及其预约。"
+    },
+    "io.076": {
+      "status": "hit",
+      "ids": [
+        "host.customers.x.find"
+      ],
+      "note": "GET customers/find 校验 customer_id 和访问范围，返回单个客户档案。"
+    },
+    "io.077": {
+      "status": "hit",
+      "ids": [
+        "host.customers.x.add"
+      ],
+      "note": "新增请求 POST customer 至 store，回传最终客户号，另说明旧邮箱可能复用。"
+    },
+    "io.078": {
+      "status": "hit",
+      "ids": [
+        "host.customers.x.edit"
+      ],
+      "note": "POST 至客户 update 时沿用 customer.id，核对访问范围后修改并返回编号。"
+    },
+    "io.079": {
+      "status": "hit",
+      "ids": [
+        "host.customers.x.remove"
+      ],
+      "note": "删除确认向 customers/destroy POST 客户号，接收端校验后按号删除。"
+    },
+    "io.080": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.provider_list"
+      ],
+      "note": "人员页 POST keyword 到 providers/search，查询返回服务人员及服务、设置等。"
+    },
+    "io.081": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.provider_find"
+      ],
+      "note": "按接收端 GET 和 provider_id 读取一名服务人员，单列了页面调用限制。"
+    },
+    "io.082": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.provider_new"
+      ],
+      "note": "POST provider 和服务分工、设置至 store，创建后取得新人员号。"
+    },
+    "io.083": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.provider_edit"
+      ],
+      "note": "人员编辑 POST 带原 provider.id 的资料至 update，按编号保存并回传。"
+    },
+    "io.084": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.provider_delete"
+      ],
+      "note": "providers/destroy 接收 POST provider_id，按选中号删除并返回成功。"
+    },
+    "io.085": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.secretary_list"
+      ],
+      "note": "秘书列表把 keyword POST 给 secretaries/search，结果为含受托人员号的秘书数组。"
+    },
+    "io.086": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.secretary_find"
+      ],
+      "note": "secretaries/find 的 GET 以 secretary_id 获取一名秘书，接收方法与页面封装分开。"
+    },
+    "io.087": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.secretary_new"
+      ],
+      "note": "新增秘书向 store POST secretary 数组和勾选的人员，响应含新编号。"
+    },
+    "io.088": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.secretary_edit"
+      ],
+      "note": "POST 修改请求保留 secretary.id 和人员关联，更新后返回秘书号。"
+    },
+    "io.089": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.secretary_delete"
+      ],
+      "note": "确认后 POST secretary_id 至 destroy，按该编号删除秘书再返回成功。"
+    },
+    "io.090": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.service_list"
+      ],
+      "note": "服务页向 services/search POST keyword，返回匹配的服务项目和人员信息。"
+    },
+    "io.091": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.service_find"
+      ],
+      "note": "GET services/find 用 service_id 返回一个服务，区别于加载人员的列表请求。"
+    },
+    "io.092": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.service_new"
+      ],
+      "note": "服务表单 POST service 数组至 store，包含类别和分工，成功得到新编号。"
+    },
+    "io.093": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.service_edit"
+      ],
+      "note": "通过 POST services/update 发送原 service.id 及更新资料，返回保存编号。"
+    },
+    "io.094": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.x.service_delete"
+      ],
+      "note": "删除确认将 service_id POST 到 services/destroy，移除所选服务后重查。"
+    },
+    "io.095": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_list"
+      ],
+      "note": "独立请求 POST keyword 等参数至不可用时段搜索端，匹配后按人员范围过滤。"
+    },
+    "io.096": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_find"
+      ],
+      "note": "GET 接收端按 unavailability_id 返回单条不可用事件，并明确封装用 POST。"
+    },
+    "io.097": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_new"
+      ],
+      "note": "向 unavailabilities/store POST 无编号的人员时段，保存后返回 success 和新 id。"
+    },
+    "io.098": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_edit"
+      ],
+      "note": "POST 到不可用时段 update，沿用原 id 修改时间、人员等，回传编号。"
+    },
+    "io.099": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_delete"
+      ],
+      "note": "POST 提交 unavailability_id，按原编号删除本地不可用事件并尝试同步。"
+    },
+    "io.100": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.list"
+      ],
+      "note": "订阅检索端接收 POST keyword，按名称、网址或动作搜索 Webhook。"
+    },
+    "io.101": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.find"
+      ],
+      "note": "webhooks/find 仅以接收端 GET 为据，按 webhook_id 取单条订阅。"
+    },
+    "io.102": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.newSave"
+      ],
+      "note": "向 webhooks/store POST 无编号的 webhook 配置，新增后响应成功及订阅号。"
+    },
+    "io.103": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.editSave"
+      ],
+      "note": "POST 至 webhooks/update 的配置含所选订阅号，更新处理返回 success 和 id。"
+    },
+    "io.104": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.remove"
+      ],
+      "note": "确认后 POST webhook_id 到订阅删除端，按号执行删除并返回成功。"
+    },
+    "io.105": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.block_list"
+      ],
+      "note": "封锁页通过 POST 提交 keyword，按名称或备注检索全局封锁时段。"
+    },
+    "io.106": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.block_find"
+      ],
+      "note": "GET 按 blocked_period_id 返回一条封锁记录，注明同名客户端的方法差异。"
+    },
+    "io.107": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.block_new"
+      ],
+      "note": "新增时向 blocked_periods/store POST 名称、起止和备注，不传 id，取得新编号。"
+    },
+    "io.108": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.block_edit"
+      ],
+      "note": "POST blocked_periods/update 带原编号和封锁时间等，保存成功返回该编号。"
+    },
+    "io.109": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.block_delete"
+      ],
+      "note": "POST 选定的 blocked_period_id 至 destroy，按号移除并在页面重查。"
+    },
+    "io.110": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_list"
+      ],
+      "note": "排班例外 search 接收 POST，非空 keyword 用于起止日期匹配，区别于按人员筛选。"
+    },
+    "io.111": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_find"
+      ],
+      "note": "独立 GET 以 working_plan_exception_id 查回单条例外及休息段。"
+    },
+    "io.112": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_new"
+      ],
+      "note": "store 以 POST 接收无编号的 working_plan_exception 数组，含人员和日期，符合新增请求。"
+    },
+    "io.113": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_edit"
+      ],
+      "note": "update 接收 POST 的排班例外数组，已有 id 指定修改目标，明确是独立请求。"
+    },
+    "io.114": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_delete"
+      ],
+      "note": "POST working_plan_exception_id 到独立 destroy 端，按号删除指定例外。"
+    },
+    "io.115": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.by_provider"
+      ],
+      "note": "get_by_provider 以 GET 接收 provider_id，按该人员返回日期对应的排班例外。"
+    },
+    "io.116": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.open"
+      ],
+      "note": "GET /booking 由访客打开，首页提供公开服务和服务人员选项，满足条件进入向导。"
+    },
+    "io.117": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.manage"
+      ],
+      "note": "客户管理链接携 hash，reschedule 转 index 查原预约并注入管理模式及回填数据。"
+    },
+    "io.118": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.dates"
+      ],
+      "note": "日期控件 GET 传所选日期，按所在月返回不可用日或整月不可用标志。"
+    },
+    "io.119": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.hours"
+      ],
+      "note": "POST 到 get_available_hours 的三项关键参数为 service_id、provider_id、selected_date，结果用于重绘可约时刻。"
+    },
+    "io.120": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.save",
+        "host.booking.x.update"
+      ],
+      "note": "两种表单均 POST customer 和 appointment 至 register，以管理标记和原编号、hash 区别登记与改约。"
+    },
+    "io.121": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.confirmation"
+      ],
+      "note": "登记回调把 appointment_hash 放在确认页 URL 第三段，GET 查得对应预约后显示成功页。"
+    },
+    "io.122": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.cancel"
+      ],
+      "note": "管理表单向带 hash 的取消地址 POST cancellation_reason，核对原预约并按号删除。"
+    },
+    "io.123": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.privacy"
+      ],
+      "note": "管理页 POST customer_token，服务从缓存恢复客户号用于删除个人资料。"
+    },
+    "io.124": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.consents"
+      ],
+      "note": "独立端点用 POST 接收 consent 数组，说明重复处理及新增结果，未推断由预约向导调用。"
+    },
+    "io.125": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.open"
+      ],
+      "note": "GET calendar 对应视图切换链接，按 view 或个人 calendar_view 初始化标准或表格日历。"
+    },
+    "io.126": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.target"
+      ],
+      "note": "后台改约 GET 经 reschedule 将 hash 传给 index，命中有权预约后预载编辑资料。"
+    },
+    "io.127": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.regular"
+      ],
+      "note": "标准日历 POST 日期范围、record_id 及 filter_type，按筛选取得预约等日程。"
+    },
+    "io.128": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.table"
+      ],
+      "note": "表格视图专用 POST 发送首末日期，服务按区间返回预约和不可用时段等。"
+    },
+    "io.129": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.check"
+      ],
+      "note": "保存前向冲突检查端 POST 人员号、起止和可选原预约号，响应含 conflict 与消息。"
+    },
+    "io.130": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.new",
+        "host.calendar.x.edit"
+      ],
+      "note": "日历新增及编辑均 POST appointment_data 至保存端，并说明可随同提交 customer_data 先保存客户。"
+    },
+    "io.131": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.x.delete"
+      ],
+      "note": "日历按 appointment_id 发 POST 删除，说明通知选择对应的 notify_users 和取消原因提交差异。"
+    },
+    "io.132": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_save",
+        "host.timeoff.x.away_update"
+      ],
+      "note": "新增或编辑时向日历保存端 POST 人员不可用时段和强制选项，区分冲突与保存成功。"
+    },
+    "io.133": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.away_remove"
+      ],
+      "note": "日历浮层 POST unavailability_id 指定要移除的不可用时段，成功触发重载。"
+    },
+    "io.134": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_save",
+        "host.timeoff.x.except_update"
+      ],
+      "note": "日历例外表单 POST provider_id 和 working_plan_exception，保存后响应明确含例外编号。"
+    },
+    "io.135": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.x.except_remove"
+      ],
+      "note": "日历将 exception_id 及人员号 POST 到删除端，按例外所属人员判权并按例外号删除。"
+    },
+    "io.136": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.login"
+      ],
+      "note": "登录表单 POST username、password 到 login/validate，服务校验凭据并响应登录结果。"
+    },
+    "io.137": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.logout"
+      ],
+      "note": "姓名菜单 GET logout，接收端销毁当前会话并展示退出页。"
+    },
+    "io.138": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.request"
+      ],
+      "note": "申请表向 recovery/perform POST 用户名和邮箱，匹配后产生重设信息并发送链接。"
+    },
+    "io.139": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.open"
+      ],
+      "note": "访问邮件中的 recovery/reset?token 链接，GET 校验令牌，有效时打开重设表单。"
+    },
+    "io.140": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.reset"
+      ],
+      "note": "POST recovery/complete 传链接令牌、password 及 password_confirm，通过核对后替换密码。"
+    },
+    "io.141": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.save"
+      ],
+      "note": "个人页 POST account 及其 settings，服务覆盖为当前会话编号后保存账户与偏好。"
+    },
+    "io.142": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.name"
+      ],
+      "note": "用户名检查 POST username 和可选 user_id 排除本人，回传 is_valid，已注明页端编号来源限制。"
+    },
+    "io.143": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.language"
+      ],
+      "note": "语言菜单 POST 所选 language，关联当前会话，处理成功后重新载入。"
+    },
+    "io.144": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.image"
+      ],
+      "note": "表单或刷新操作 GET captcha，接收端输出 JPEG 并记录本次图形码。"
+    },
+    "io.145": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.alt"
+      ],
+      "note": "验证码组件 GET altcha_challenge，启用才返回质询，停用时为 400。"
+    },
+    "io.146": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.generalWrite"
+      ],
+      "note": "通用页 POST general_settings 名值列表，按名称保存允许修改的设置项。"
+    },
+    "io.147": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.bookingWrite"
+      ],
+      "note": "预约页设置以 booking_settings 数组 POST，处理标签和停用提示后按项保存。"
+    },
+    "io.148": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.businessWrite"
+      ],
+      "note": "POST business_settings 包括公司周计划和预约状态选项，业务设置服务按名处理保存。"
+    },
+    "io.149": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.legalWrite"
+      ],
+      "note": "POST legal_settings 含说明正文、展示选项和保留天数，正文净化后按名称保存。"
+    },
+    "io.150": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.apiSave"
+      ],
+      "note": "API 页 POST api_settings 名值项，包括 api_token，按设置名查找并写入。"
+    },
+    "io.151": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.ldap_save"
+      ],
+      "note": "LDAP 页通过 POST 将 ldap_settings 数组交给 save，逐名匹配记录保存。"
+    },
+    "io.152": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gSave"
+      ],
+      "note": "Google 日历配置页 POST 名值数组，开关取数字，接收端逐项写入站点设置。"
+    },
+    "io.153": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dRead",
+        "host.sync.x.dSave"
+      ],
+      "note": "读取交互明确 caldav_allowed_hosts 绑定文本区，保存交互按同名 data-field 将原值 POST 至 caldav_settings/save。"
+    },
+    "io.154": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.meetingSave"
+      ],
+      "note": "Jitsi 开关映射为 jitsi_enabled，随 jitsi_settings 列表 POST 到保存端。"
+    },
+    "io.155": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.trackingSave"
+      ],
+      "note": "Google Analytics 页面 POST 统计代码，接收端按设置名查找并保存。"
+    },
+    "io.156": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.matomoSave"
+      ],
+      "note": "Matomo 设置端 POST 接收地址和站点号，检查前缀、规范化地址后保存。"
+    },
+    "io.157": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.challengeSave"
+      ],
+      "note": "ALTCHA 页面将开关、密钥等以名值列表 POST 到配置保存端，逐名写入。"
+    },
+    "io.158": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.planAll"
+      ],
+      "note": "确认后 POST 当前工作计划 JSON，遍历所有 provider 更新各自的 working_plan。"
+    },
+    "io.159": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.ldap_search"
+      ],
+      "note": "搜索表单 POST 关键词至 ldap_settings/search，目录查询后返回条目数组。"
+    },
+    "io.160": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.generate"
+      ],
+      "note": "Generate 按钮 POST 请求生成，响应的 hmac_key 用于表单回填，保存需另提交。"
+    },
+    "io.161": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.authorize"
+      ],
+      "note": "日历子窗打开带人员号的 google/oauth 地址，window.open 对应 GET 导航，服务暂存人员后重定向至授权 URL。"
+    },
+    "io.162": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.callback"
+      ],
+      "note": "oauth_callback 以 code 换取令牌，按会话所记人员保存令牌、同步开关和初始日历。"
+    },
+    "io.163": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.list"
+      ],
+      "note": "选择弹窗 POST 当前 provider_id 到 get_google_calendars，返回日历 id、summary 用于选项。"
+    },
+    "io.164": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.select"
+      ],
+      "note": "向 select_google_calendar POST 捕获的人员号及选择的 calendar_id，写入对应人员设置。"
+    },
+    "io.165": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gRun"
+      ],
+      "note": "点击同步走 Google 分支，以 GET 路径传选定人员号，服务按该人员开关和令牌处理。"
+    },
+    "io.166": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gStop"
+      ],
+      "note": "停用确认 POST provider_id，将该人员的 Google 同步关闭并清除相关映射。"
+    },
+    "io.167": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.connect",
+        "host.sync.x.allow",
+        "host.sync.x.testReport"
+      ],
+      "note": "连接与允许主机重试共用同一 POST 端点，传人员和连接资料。重试交互及连接探测明确测试通过后保存人员并启用个人同步。"
+    },
+    "io.168": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dRun"
+      ],
+      "note": "同步按钮 CalDAV 分支 GET caldav/sync/{provider_id}，按路径人员检查同步开关并处理日程。"
+    },
+    "io.169": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dStop"
+      ],
+      "note": "确认停用时 POST 人员号，关闭该人员的 CalDAV 同步并清空对应日历映射。"
+    },
+    "io.170": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.event_appointment_save"
+      ],
+      "note": "以预约保存为例，向匹配动作的订阅 URL 发 POST，JSON 明列 action 和 payload 两个键。"
+    },
+    "io.171": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.savedCustomer",
+        "host.delivery.x.invite"
+      ],
+      "note": "保存通知构造并调用邮件发送，明确共用日历流作为 invitation.ics 附件。"
+    },
+    "io.172": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.x.deletedCustomer"
+      ],
+      "note": "取消通知把预约快照、取消原因传入邮件正文构造并调用 send，模板 reason 与之对应。"
+    },
+    "io.173": {
+      "status": "hit",
+      "ids": [
+        "host.access.x.mail"
+      ],
+      "note": "重设申请将带 token 的链接交给 password_reset_email 模板并调用邮件服务，未承诺送达。"
+    },
+    "io.174": {
+      "status": "partial",
+      "ids": [
+        "host.access.x.ldap"
+      ],
+      "note": "明确登录服务以本地账户关联的目录身份尝试 LDAP bind，但未点明绑定所用的身份是本地保存的 DN。"
+    },
+    "io.175": {
+      "status": "hit",
+      "ids": [
+        "host.staff.x.query"
+      ],
+      "note": "目录客户端绑定后按搜索基准、关键词和模板构造查询，再取 dn 与允许属性，覆盖过滤查询和条目读取。"
+    },
+    "io.176": {
+      "status": "hit",
+      "ids": [
+        "host.portal.x.rss"
+      ],
+      "note": "关于页 GET 产品网站 /feed/，提取标题、链接和发布日期并说明失败回退。"
+    },
+    "io.177": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.trackingUse"
+      ],
+      "note": "预约页统计组件按 UA 前缀加载 analytics.js，明确调用 pageview。"
+    },
+    "io.178": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.trackingUse"
+      ],
+      "note": "统计组件识别 G- 前缀并生成 gtag 加载与配置代码。"
+    },
+    "io.179": {
+      "status": "hit",
+      "ids": [
+        "host.settings.x.matomoUse"
+      ],
+      "note": "页面按配置地址拼接脚本和跟踪地址，设置站点号并发起访问与链接跟踪。"
+    },
+    "io.180": {
+      "status": "hit",
+      "ids": [
+        "host.booking.x.event"
+      ],
+      "note": "从确认页指向 Google calendar/render，action=TEMPLATE 并预填服务、时间、地点和相关邮箱。"
+    },
+    "io.181": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.token"
+      ],
+      "note": "本站 OAuth 回调把 code 交给 Google 客户端调用 fetchAccessTokenWithAuthCode 兑换令牌。"
+    },
+    "io.182": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.message"
+      ],
+      "note": "OAuth 子窗通过 postMessage 向同源原窗口发送 oauth_success，原窗口监听后读取日历。"
+    },
+    "io.183": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.refresh"
+      ],
+      "note": "Google 同步入口取已存 refresh_token，向令牌服务发起 refreshToken。"
+    },
+    "io.184": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.listRemote"
+      ],
+      "note": "Google 客户端以服务人员授权账户请求 calendarList，取日历 id、summary 返回。"
+    },
+    "io.185": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gPrefetch"
+      ],
+      "note": "同步首遍请求 listEvents，按所选日历及人员时间窗提供 timeMin、timeMax。"
+    },
+    "io.186": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gKnown"
+      ],
+      "note": "逐条核对用当前 google_calendar 和已存事件号调用 events.get。"
+    },
+    "io.187": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.googleAdd"
+      ],
+      "note": "预约同步以人员 google_calendar 为目标，调用 events.insert 新建并取得事件编号。"
+    },
+    "io.188": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.googleEdit"
+      ],
+      "note": "按原 id_google_calendar 先取事件再 update，将变更后的预约属性提交至人员日历。"
+    },
+    "io.189": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gDel"
+      ],
+      "note": "预约删除同步按人员当前日历和原外部事件号调用 Google events.delete。"
+    },
+    "io.190": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gAwayAdd"
+      ],
+      "note": "不可用记录无外部事件号时按人员日历执行 insert，标题为 Unavailable。"
+    },
+    "io.191": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gAwayEdit"
+      ],
+      "note": "按原不可用事件号读取，更新其标题、备注和起止并发送至 Google 日历。"
+    },
+    "io.192": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.gADel"
+      ],
+      "note": "不可用事件删除分支以所属人员日历和原事件号调用 events.delete。"
+    },
+    "io.193": {
+      "status": "partial",
+      "ids": [
+        "host.sync.x.googleAdd",
+        "host.sync.x.googleEdit"
+      ],
+      "note": "说明会议版本参数、开启会议后取视频地址等处理，仍未写明随事件提交创建会议的请求。"
+    },
+    "io.194": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.probe"
+      ],
+      "note": "连接测试用 Depth 0 的 PROPFIND 查资源类型，按 calendar 标记和命名空间判断日历集合。"
+    },
+    "io.195": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dSeries"
+      ],
+      "note": "CalDAV 同步用 REPORT 向集合请求时间窗内 VEVENT，起止转 UTC 后传递。"
+    },
+    "io.196": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dFind"
+      ],
+      "note": "按事件 UID 发 REPORT 查询集合，取响应 href 定位实际资源。"
+    },
+    "io.197": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dKnown"
+      ],
+      "note": "以人员集合和已知日历标识 GET 单个 .ics 资源，返回后解析 VEVENT。"
+    },
+    "io.198": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.davPush"
+      ],
+      "note": "向人员 CalDAV 集合 PUT 预约 iCalendar，正文类型 text/calendar，按 UID 定位。"
+    },
+    "io.199": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dAway",
+        "host.sync.x.dAbsent"
+      ],
+      "note": "人员不可用记录 PUT 至集合，单项写入说明 text/calendar 和 UID.ics，专门记录给出标题、备注与时间。"
+    },
+    "io.200": {
+      "status": "hit",
+      "ids": [
+        "host.sync.x.dDel",
+        "host.sync.x.dADel"
+      ],
+      "note": "预约与不可用删除分支均向 CalDAV 资源发 DELETE，默认地址 404 可按 UID 换路径重试。"
+    },
+    "io.201": {
+      "status": "missing",
+      "ids": [],
+      "note": "未见预约详情把地址等字段拼接成 Google Maps 链接并交给浏览器的交互。"
+    },
+    "io.202": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述从预约详情把客户邮箱经 mailto 交给邮件应用，通知邮件发送属于另一操作。"
+    },
+    "io.203": {
+      "status": "missing",
+      "ids": [],
+      "note": "未描述日程浮层使用客户电话构造 tel 链接并发起拨号。"
+    },
+    "io.204": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅见会议地址生成、读取或写进邀请，缺少预约详情用既有 meeting_link 新开页面的交互。"
+    },
+    "ctx.001": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.visit"
+      ],
+      "note": "首页进入条件明确停用时直接输出停用标题与可配置说明，符合消息页分支。"
+    },
+    "ctx.002": {
+      "status": "hit",
+      "ids": [
+        "host.settings.c.public"
+      ],
+      "note": "明确停用前已打开的页面仍发登记时，服务重查开关并以 403 中止。"
+    },
+    "ctx.003": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.visit"
+      ],
+      "note": "任一候选集合为空只显示 No Available Services，两个集合都有数据才渲染向导。"
+    },
+    "ctx.004": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.visit"
+      ],
+      "note": "普通入口在两组各一项时切换到日期页并隐藏首步，另说明需按服务号匹配人员。源码跳步条件本身只检查数量。"
+    },
+    "ctx.005": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.pair",
+        "host.slots.c.any"
+      ],
+      "note": "当前服务有至少两名公开匹配人员并打开 display_any_provider 才提供任意人员选项。"
+    },
+    "ctx.006": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.manage"
+      ],
+      "note": "客户管理链接的 hash 须指向已有普通预约，改期以前提中的原预约为准。"
+    },
+    "ctx.007": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.manage",
+        "host.booking.c.privacy"
+      ],
+      "note": "明确在已有预约的管理模式且允许显示删除按钮时才随取消栏展示该入口。"
+    },
+    "ctx.008": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.proof"
+      ],
+      "note": "最终确认页要求验证且 altcha_enabled 严格为字符串 1 才用 Verify，另区分图形码与免验证。"
+    },
+    "ctx.009": {
+      "status": "hit",
+      "ids": [
+        "host.booking.c.confirmed"
+      ],
+      "note": "成功页按 display_add_to_google_calendar 的字符串 1 展示按钮，缺设置时有相同回退值。"
+    },
+    "obj.001": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.appointment",
+        "host.delivery.o.appointment"
+      ],
+      "note": "插入时另生成 12 位字母数字 hash，通知用它组成预约管理链接。"
+    },
+    "obj.002": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.appointment",
+        "host.booking.o.customer",
+        "host.booking.o.provider"
+      ],
+      "note": "普通预约 is_unavailability 为 false，关联所选服务、复核后的人员及保存返回的客户编号。"
+    },
+    "obj.003": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.customer",
+        "host.booking.o.appointment"
+      ],
+      "note": "写明管理链接原有客户也会在邮箱未命中时新建，原预约改用保存所得客户编号。"
+    },
+    "obj.004": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.appointment"
+      ],
+      "note": "新约取首项或 null，且明确改期写入也使用当时配置首项或 null。"
+    },
+    "obj.005": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.consent"
+      ],
+      "note": "姓名、邮箱和 IP 随记录保存，条款与隐私按两个开关分别写入。"
+    },
+    "obj.006": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.memory"
+      ],
+      "note": "说明当前站点本地存储的联系方式和五个自定义字段，以及恢复时补空的用途。"
+    },
+    "obj.007": {
+      "status": "hit",
+      "ids": [
+        "host.booking.o.token",
+        "host.booking.o.customer"
+      ],
+      "note": "管理页生成 customer_token，关联所载客户编号并缓存 600 秒。"
+    },
+    "rule.001": {
+      "status": "hit",
+      "ids": [
+        "host.booking.r.envelope"
+      ],
+      "note": "管理提交已有编号时须与 hash 联合命中，缺失或未命中均抛错。"
+    },
+    "rule.002": {
+      "status": "hit",
+      "ids": [
+        "host.slots.r.advance"
+      ],
+      "note": "人员当地现在加提前分钟数，候选开始小于或等于该阈值均剔除。"
+    },
+    "rule.003": {
+      "status": "partial",
+      "ids": [
+        "host.slots.r.future"
+      ],
+      "note": "已分清截止与所选日期的两种时区及相等时整日为空，未明确所选日期以零点比较。"
+    },
+    "rule.004": {
+      "status": "hit",
+      "ids": [
+        "host.slots.r.step"
+      ],
+      "note": "单人扣除占用后从各段起点按间隔推进，完整时长恰好到段末仍允许。"
+    },
+    "rule.005": {
+      "status": "hit",
+      "ids": [
+        "host.slots.r.multi"
+      ],
+      "note": "同人同服务按起止严格交叠计数，排除本笔后须严格小于容量。"
+    },
+    "rule.006": {
+      "status": "hit",
+      "ids": [
+        "host.slots.r.multi"
+      ],
+      "note": "同人其他服务一旦重叠就跳过，先于同服务容量判断。"
+    },
+    "rule.007": {
+      "status": "hit",
+      "ids": [
+        "host.slots.r.assign"
+      ],
+      "note": "登记复核公开且匹配的人员，先要求指定时刻可用，再按全天可约数择多。"
+    },
+    "rule.008": {
+      "status": "hit",
+      "ids": [
+        "host.booking.r.repeat"
+      ],
+      "note": "以邮箱匹配客户，已有预约完整包含提交区间即拒绝，等界计入，改期排除自身。"
+    },
+    "rule.009": {
+      "status": "hit",
+      "ids": [
+        "host.booking.r.manage"
+      ],
+      "note": "人员时区下原开始严格早于当前加提前量才锁定，页上给出时限提示。"
+    },
+    "rule.010": {
+      "status": "hit",
+      "ids": [
+        "host.booking.r.consent"
+      ],
+      "note": "确认时逐一检查存在的两个复选框，任一未勾就标错并停止。"
+    },
+    "rule.011": {
+      "status": "hit",
+      "ids": [
+        "host.customers.r.identity"
+      ],
+      "note": "无编号时按非空邮箱在客户中找回编号，再校验更新，空邮箱不参与。"
+    },
+    "bh.001": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.b.link",
+        "host.staff.b.links"
+      ],
+      "note": "链接人员不在当前服务时，先找公开人员及其首项服务，再按实际选项选中人员。"
+    },
+    "bh.002": {
+      "status": "hit",
+      "ids": [
+        "host.slots.b.display"
+      ],
+      "note": "用户选择显示时区后逐项从人员时区转换，只有仍在所选日的按钮可见。"
+    },
+    "bh.003": {
+      "status": "hit",
+      "ids": [
+        "host.slots.b.display"
+      ],
+      "note": "任意人员采用首名匹配人员的时区逐项换算，匹配字段含服务编号。"
+    },
+    "bh.004": {
+      "status": "hit",
+      "ids": [
+        "host.slots.b.any",
+        "host.slots.b.hours"
+      ],
+      "note": "任意人员步骤指定当前服务的公开匹配人员，查日合并多人，小时响应去重并排序。"
+    },
+    "bh.005": {
+      "status": "hit",
+      "ids": [
+        "host.slots.b.dates"
+      ],
+      "note": "整月不可用则查相邻月，继续两个月仍无号即禁用起始整月并显示无时段。"
+    },
+    "bh.006": {
+      "status": "hit",
+      "ids": [
+        "host.booking.b.time"
+      ],
+      "note": "无选中时刻点 Next 会提示先选时间，并留在本步。"
+    },
+    "bh.007": {
+      "status": "hit",
+      "ids": [
+        "host.slots.b.validate"
+      ],
+      "note": "登记针对指定人员复查原始起点，失去该时刻时报时间不可用并停止写入。"
+    },
+    "bh.008": {
+      "status": "partial",
+      "ids": [
+        "host.booking.b.save",
+        "host.settings.b.challengeGet"
+      ],
+      "note": "有 ALTCHA 返回失败、确认页提示和重置重试，未写明重置以工具可用为条件。"
+    },
+    "bh.009": {
+      "status": "hit",
+      "ids": [
+        "host.booking.b.privacy"
+      ],
+      "note": "删除请求按凭据查不到缓存客户号时返回 400 并要求重载重试。"
+    },
+    "bh.010": {
+      "status": "hit",
+      "ids": [
+        "host.booking.b.confirmation",
+        "host.calendar.b.redirect"
+      ],
+      "note": "确认页查无 hash 先转 appointments，旧入口不带参数时继续重定向到 booking。"
+    },
+    "rel.001": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.booking.o.service.catalog.o.service"
+      ],
+      "note": "公开服务候选明确同时排除私有和无提供者关联的服务。"
+    },
+    "rel.002": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.staff.assign.booking.choose"
+      ],
+      "note": "保存分工后按服务编号筛选人员，私有人员仍不可见。"
+    },
+    "rel.003": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.timeoff.except_new.slots.hours"
+      ],
+      "note": "按人员及日期展开的例外优先于周计划，空计划使当日无时段。"
+    },
+    "rel.004": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.timeoff.block_new.slots.hours"
+      ],
+      "note": "明确单条封锁开始不晚于零点、结束至少 23:59 时所有人员原始时段为空。"
+    },
+    "rel.005": {
+      "status": "partial",
+      "ids": [
+        "host.booking.rel.review.save",
+        "host.booking.rel.time.review"
+      ],
+      "note": "有保存前按实际服务重算，开始加服务分钟数仅明确用于页面估算，未说明服务端计算依据。"
+    },
+    "rel.006": {
+      "status": "missing",
+      "ids": [],
+      "note": "有目录地点的展示和预约颜色的继承，未见预约地点为空时沿用服务地点。"
+    },
+    "rel.007": {
+      "status": "hit",
+      "ids": [
+        "host.booking.rel.privacy.consent",
+        "host.customers.rel.edit.erase"
+      ],
+      "note": "删除会替换同意记录中的姓名和邮箱，按客户号及当前非空邮箱匹配，邮箱分支只含无主记录。"
+    },
+    "rel.008": {
+      "status": "hit",
+      "ids": [
+        "host.booking.rel.open.recall",
+        "host.booking.rel.remember.info"
+      ],
+      "note": "普通页先用链接参数预填，命中参数名或框内有值都跳过本地补值，证据中 email 两侧同名。"
+    },
+    "jr.001": {
+      "status": "partial",
+      "ids": [
+        "host.booking.j_book"
+      ],
+      "note": "有错误验证码返回、换图及回到验证步骤重试，少了输入框标为无效这一反馈。"
+    },
+    "jr.002": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_book"
+      ],
+      "note": "从服务和时段到登记，按响应 hash 跳确认页，按钮开启时核对 Google 模板服务和 UTC 起止。"
+    },
+    "jr.003": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_change"
+      ],
+      "note": "原编号和 hash 随新时刻提交，确认后复开原管理地址，比对 hash 并查看新日期和时刻。"
+    },
+    "jr.004": {
+      "status": "partial",
+      "ids": [
+        "host.booking.j_cancel"
+      ],
+      "note": "填原因到删除及已取消页完整，成功后只回普通入口，未重开原改约链接验证不存在。"
+    },
+    "jr.005": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_cancel"
+      ],
+      "note": "空串确认使文本框变红并停在填写步骤，补填后携原因提交并查看取消结果。"
+    },
+    "jr.006": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_cancel"
+      ],
+      "note": "从已加载表单提交非空原因，原 hash 查无普通预约时走 Appointment Not Found 消息页。"
+    },
+    "jr.007": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_forget"
+      ],
+      "note": "管理页确认后以缓存凭据换回客户编号并删除，成功回调导航至站点根地址。"
+    },
+    "jr.008": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_remember"
+      ],
+      "note": "普通预约页勾选写入联系资料，同浏览器重开无干扰参数的预约页，空栏恢复已存值。"
+    },
+    "jr.009": {
+      "status": "hit",
+      "ids": [
+        "host.booking.j_book"
+      ],
+      "note": "必填齐全后发现邮箱格式不合则标错，返回资料步骤更正并再次 Next，验证通过进入确认。"
+    },
+    "ctx.010": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.c.entry"
+      ],
+      "note": "按预约查看权限控制入口，直达时无会话去登录，已登录缺权限返回 403。"
+    },
+    "ctx.011": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.c.target"
+      ],
+      "note": "命中原预约且提供者为本人时才注入 edit_appointment 并打开编辑预填，越界仍可进普通日历。"
+    },
+    "ctx.012": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.c.table"
+      ],
+      "note": "表格视图将秘书范围限定为支持的人员，窗口内的普通预约、不可用两类事件均在其内。"
+    },
+    "ctx.013": {
+      "status": "hit",
+      "ids": [
+        "host.sync.c.editor"
+      ],
+      "note": "日历编辑范围明确秘书限支持对象，改派又要求原、新两名人员均能管理。"
+    },
+    "ctx.014": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.c.special"
+      ],
+      "note": "日历排班例外保存同时要求用户编辑权和对所选人员的管理范围。"
+    },
+    "ctx.015": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.c.entry",
+        "host.sync.c.editor",
+        "host.staff.c.secretary",
+        "host.timeoff.c.special"
+      ],
+      "note": "给出秘书初始预约 15、用户 0、受托范围和例外保存需用户编辑权，未解释权限值 15 包含预约编辑权，仍须自行推导权限差别。"
+    },
+    "ctx.016": {
+      "status": "hit",
+      "ids": [
+        "host.customers.c.direct"
+      ],
+      "note": "按号查看既有客户须有访问权，开启限制时服务人员只能查与本人有预约的客户。"
+    },
+    "ctx.017": {
+      "status": "hit",
+      "ids": [
+        "host.customers.c.browse"
+      ],
+      "note": "客户检索受 limit_customer_access 控制，秘书只可查与受托人员有预约的客户。"
+    },
+    "ctx.018": {
+      "status": "hit",
+      "ids": [
+        "host.customers.c.add"
+      ],
+      "note": "客户页 Add 和接收端同时检查新增权限与限制开关，限制打开时只允许管理员。"
+    },
+    "obj.008": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.o.form",
+        "host.calendar.o.appointment",
+        "host.calendar.o.event"
+      ],
+      "note": "同一预约载荷及重查事件 data 含两个独立字段，编辑弹窗直接使用嵌套预约原始资料。"
+    },
+    "obj.009": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.o.form",
+        "host.calendar.o.customer",
+        "host.calendar.o.appointment"
+      ],
+      "note": "客户区单列备注和自定义项，选已有客户带入其编号，预约按客户编号关联。"
+    },
+    "obj.010": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.o.away",
+        "host.calendar.o.appointment"
+      ],
+      "note": "不可用与普通预约共用事件编号空间并有相反标记，归属人员、起止和备注均明确。"
+    },
+    "obj.011": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.o.block"
+      ],
+      "note": "新建页面写明从今天零点到明天零点。"
+    },
+    "obj.012": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.o.except",
+        "host.staff.o.exception"
+      ],
+      "note": "例外按提供者和起止日区分，时分可以为空，并能带休息段。"
+    },
+    "obj.013": {
+      "status": "hit",
+      "ids": [
+        "host.slots.o.exception"
+      ],
+      "note": "缺开始时刻的日期展开值为 null，替代整日常规排班。"
+    },
+    "obj.014": {
+      "status": "hit",
+      "ids": [
+        "host.customers.o.appointment",
+        "host.customers.o.customer"
+      ],
+      "note": "客户可关联多笔预约，搜索结果数组逐笔补入服务和人员资料。"
+    },
+    "obj.015": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.o.event"
+      ],
+      "note": "重查按预约构造同编号及起止颜色的事件，点击编辑用保留的嵌套原预约字段。"
+    },
+    "rule.012": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.r.overlap"
+      ],
+      "note": "同一人员用双边严格不等判断相交，端点相接不计，并排除本次非空编号。"
+    },
+    "rule.013": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.r.overlap"
+      ],
+      "note": "单独写不可用只对普通预约查冲突，与普通预约保存时的检查范围分明。"
+    },
+    "rule.014": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.r.model"
+      ],
+      "note": "普通预约存储校验引用时差计算和最短时长常量，明确至少五分钟。"
+    },
+    "rule.015": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.r.away"
+      ],
+      "note": "不可用接收校验也要求至少五分钟，起止相同不合格。"
+    },
+    "rule.016": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.r.select"
+      ],
+      "note": "标准视图框选时长不超过 15 分钟且找到服务才按服务时长改结束。"
+    },
+    "rule.017": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.r.block"
+      ],
+      "note": "写出开始严格早于结束及页面顺序检查，未说明相等时前端同时标错两个输入。"
+    },
+    "rule.018": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.r.except"
+      ],
+      "note": "明确起日不晚于止日，允许同日并排除倒置日期。"
+    },
+    "rule.019": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.r.columns"
+      ],
+      "note": "管理员双筛要求人员入选且匹配任一所选服务。参照还须注意提供者及秘书分支会分别重置为本人或支持的人员。"
+    },
+    "bh.011": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.b.pick"
+      ],
+      "note": "按所选行编号取缓存客户并回填联系方式、语言、时区、客户备注及自定义项。"
+    },
+    "bh.012": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.b.pick"
+      ],
+      "note": "关键词远端检索失败后改在本页已加载客户的多个字段上匹配。"
+    },
+    "bh.013": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.b.regular"
+      ],
+      "note": "默认视图 60 秒轮询在浮层打开或正在同步时跳过本轮。"
+    },
+    "bh.014": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.b.drop",
+        "host.calendar.b.undo"
+      ],
+      "note": "拖动保存成功出现 Undo，按相反增量恢复原起止并再次发起保存。"
+    },
+    "bh.015": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.b.new",
+        "host.calendar.b.edit"
+      ],
+      "note": "新增及编辑均先写附带客户，未强制的提交冲突返回失败，预约还未落库。"
+    },
+    "bh.016": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.b.except_save"
+      ],
+      "note": "有在例外弹窗切换非工作日的操作，缺少时刻和休息控件随之禁用的反馈。"
+    },
+    "bh.017": {
+      "status": "hit",
+      "ids": [
+        "host.customers.b.search"
+      ],
+      "note": "等于上限才显示加载更多，点击将当前上限加 20 后重新取数并渲染。"
+    },
+    "bh.018": {
+      "status": "hit",
+      "ids": [
+        "host.customers.b.log"
+      ],
+      "note": "选中客户后传入空预约数组会在预约区域显示 no_records_found。"
+    },
+    "rel.009": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.staff.assign.calendar.open",
+        "host.calendar.rel.open.options"
+      ],
+      "note": "涉及人员分工、角色范围及选服务后筛人员，未明确反向按角色所见人员筛服务。"
+    },
+    "rel.010": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.timeoff.away_save.calendar.regular",
+        "host.calendar.rel.store_away"
+      ],
+      "note": "默认日历按服务筛选不查不可用，改按人员或全部时才纳入。"
+    },
+    "rel.011": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.timeoff.block_new.calendar.table"
+      ],
+      "note": "说明全局封锁按范围进入表格日历，未写每列渲染成不可编辑全天事件。"
+    },
+    "rel.012": {
+      "status": "partial",
+      "ids": [
+        "host.calendar.rel.open.options"
+      ],
+      "note": "说明每次选服务都会按时长重设结束，未说明以已填开始时刻为起点。"
+    },
+    "rel.013": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.rel.notify.new",
+        "host.calendar.rel.notify.edit"
+      ],
+      "note": "新增和编辑均明确 No 略过通知，重读后仍可调用同步和预约保存订阅。"
+    },
+    "rel.014": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.booking.save.customers.show"
+      ],
+      "note": "已区分客户可见与预约可见，仍未说明服务人员只保留由本人承接的记录。"
+    },
+    "rel.015": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.timeoff.away_new.slots.hours"
+      ],
+      "note": "人员不可用写入后按本人和相交日扣除占用，所引单人空闲段计算合并了不可用记录。"
+    },
+    "rel.016": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.customers.remove.booking.open"
+      ],
+      "note": "注明客户删除在外键生效时级联移除该客户的预约，引用客户外键正向迁移。"
+    },
+    "rel.017": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.rel.new_create_preload",
+        "host.calendar.rel.open.pick"
+      ],
+      "note": "限制开启时按更新时间倒序先取最多 50 位，再依当前人员访问关系筛除，预载不保证满额。"
+    },
+    "jr.010": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.j_create"
+      ],
+      "note": "预检冲突可 Proceed，再选 Yes 或 No，通知步骤明确带强制标记，成功提示、关窗并刷新。"
+    },
+    "jr.011": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.j_move"
+      ],
+      "note": "标准视图拖动后选通知方式，保存冲突时 Cancel 进入回退步骤，恢复原位置。"
+    },
+    "jr.012": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.j_create"
+      ],
+      "note": "在原人员和日期窗口创建并重读，以客户和时刻定位，点事件核实客户、服务和起止。"
+    },
+    "jr.013": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.j_conflict"
+      ],
+      "note": "冲突继续后强制重发并关窗刷新，未交代如何在同一人员视图按时间和短备注辨认新事件。"
+    },
+    "jr.014": {
+      "status": "hit",
+      "ids": [
+        "host.timeoff.j_local"
+      ],
+      "note": "选单个人员新增，保存步骤更新本地例外列表，查看步骤明确回调写入返回编号并刷新该人员日历。"
+    },
+    "jr.015": {
+      "status": "partial",
+      "ids": [
+        "host.timeoff.j_block"
+      ],
+      "note": "新增步骤含清空筛选和按返回编号重选，核对名称与起止走独立详情请求，未落实列表内匹配后的回显。"
+    },
+    "jr.016": {
+      "status": "hit",
+      "ids": [
+        "host.customers.j_add"
+      ],
+      "note": "保存带回客户编号，空关键词重查，结果有同号即自动选中并核对姓名、邮箱及电话。"
+    },
+    "jr.017": {
+      "status": "hit",
+      "ids": [
+        "host.customers.j_log"
+      ],
+      "note": "客户详情点预约标题携 hash，日历重查权限和人员范围，默认视图定位起日并回填原预约。"
+    },
+    "jr.018": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.j_delete"
+      ],
+      "note": "从原事件取得编号，选 No 直接发删除请求，成功重载未改筛选并确认原编号消失。"
+    },
+    "ctx.019": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.c.category",
+        "host.catalog.c.service"
+      ],
+      "note": "类别与服务共用 services 资源，两个入口及读取均需 view，两类创建请求均需 add。"
+    },
+    "ctx.020": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.c.entry",
+        "host.calendar.c.standard",
+        "host.catalog.c.service"
+      ],
+      "note": "日历按提供者本人缩小人员和可选服务范围。另列提供者初始 services 为 0，管理页需 services.view。"
+    },
+    "ctx.021": {
+      "status": "hit",
+      "ids": [
+        "host.staff.c.provider",
+        "host.staff.c.secretary",
+        "host.staff.c.admin"
+      ],
+      "note": "三类人员的菜单、页面和实际搜索都指向 users.view，分别引用了各入口及列表接收端。"
+    },
+    "ctx.022": {
+      "status": "partial",
+      "ids": [
+        "host.access.c.account",
+        "host.settings.c.generalRead"
+      ],
+      "note": "明确提供者和秘书初始有个人设置权、系统设置为 0 及姓名菜单门槛，未明确该菜单保留 Account、隐藏 Settings 的分项结果。"
+    },
+    "ctx.023": {
+      "status": "partial",
+      "ids": [
+        "host.settings.c.businessRead"
+      ],
+      "note": "Configure 另需封锁期查看权已明确，只有系统设置权限的初值，遗漏封锁权限本身初始仅管理员有。"
+    },
+    "ctx.024": {
+      "status": "hit",
+      "ids": [
+        "host.staff.c.provider"
+      ],
+      "note": "新建服务人员用页面初始化取得的公司计划，区别于编辑时回填个人计划。"
+    },
+    "ctx.025": {
+      "status": "hit",
+      "ids": [
+        "host.staff.c.provider"
+      ],
+      "note": "新建条件明确语言、时区取站点默认值，引用 Add 调用 resetForm 和两项控件赋值。"
+    },
+    "ctx.026": {
+      "status": "hit",
+      "ids": [
+        "host.calendar.c.entry"
+      ],
+      "note": "明确 display_login_button 开启时页脚随会话状态分别指向 Login 或后台 Calendar。"
+    },
+    "ctx.027": {
+      "status": "hit",
+      "ids": [
+        "host.settings.c.bookingEdit"
+      ],
+      "note": "勾选 Disable Booking 展示独立提示编辑器，取消勾选隐藏，覆盖初始化及点击后的显示条件。"
+    },
+    "obj.016": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.o.service"
+      ],
+      "note": "服务表单分别预填时长 30、间隔 15 分钟、容量 1。"
+    },
+    "obj.017": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.o.service"
+      ],
+      "note": "允许无分类或归属单一分类。服务保存端缺省分类为 null，表单按 id_service_categories 的编号或空串回填。"
+    },
+    "obj.018": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.o.service",
+        "host.catalog.o.assignment"
+      ],
+      "note": "明确服务和提供者双向均可多选，分配表从两侧分别读回编号数组。"
+    },
+    "obj.019": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.o.category",
+        "host.catalog.o.category_editor"
+      ],
+      "note": "类别编号、名称和描述均明确，已有记录用隐藏原编号区分编辑提交。"
+    },
+    "obj.020": {
+      "status": "partial",
+      "ids": [
+        "host.staff.o.secretary",
+        "host.staff.o.support"
+      ],
+      "note": "可保存零到多名提供者的编号列表，缺少编辑后整批替换旧关联的说明。"
+    },
+    "obj.021": {
+      "status": "hit",
+      "ids": [
+        "host.staff.o.provider",
+        "host.staff.o.plan",
+        "host.staff.o.exception"
+      ],
+      "note": "同一人员分别持有个人周计划和按人员编号读回的例外集合。"
+    },
+    "obj.022": {
+      "status": "hit",
+      "ids": [
+        "host.slots.o.plan"
+      ],
+      "note": "按星期键放入开始、结束与休息数组，未勾选日明确存 null。"
+    },
+    "obj.023": {
+      "status": "hit",
+      "ids": [
+        "host.settings.o.status"
+      ],
+      "note": "每行文字按数组位置构成有序列表，业务页可增删并将数组保存为 JSON。"
+    },
+    "obj.024": {
+      "status": "hit",
+      "ids": [
+        "host.settings.o.status"
+      ],
+      "note": "列出的五项初始顺序与缺少配置时的迁移值逐项一致。"
+    },
+    "obj.025": {
+      "status": "hit",
+      "ids": [
+        "host.customers.o.field",
+        "host.customers.o.customer"
+      ],
+      "note": "五个文本框各有编号后缀，分别读取标签、显示与必填配置。"
+    },
+    "rule.020": {
+      "status": "partial",
+      "ids": [
+        "host.catalog.r.values"
+      ],
+      "note": "页面五分钟下限明确，未说明低于下限时会将时长框标为无效。"
+    },
+    "rule.021": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.r.values"
+      ],
+      "note": "有值时价格下限为零，负数不通过。"
+    },
+    "rule.022": {
+      "status": "hit",
+      "ids": [
+        "host.channels.r.servicesFields"
+      ],
+      "note": "非空时隙间隔按整数检查，单位分钟且至少为 1，引用同一服务模型。"
+    },
+    "rule.023": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.r.values"
+      ],
+      "note": "表单要求人数必填，提交后人数至少为 1。"
+    },
+    "rule.024": {
+      "status": "hit",
+      "ids": [
+        "host.staff.r.support",
+        "host.directory.r.secretariesFields"
+      ],
+      "note": "支持名单非空时检查数值，转整数去重后逐一核实人员存在且属提供者角色。"
+    },
+    "rule.025": {
+      "status": "hit",
+      "ids": [
+        "host.staff.r.adminlast"
+      ],
+      "note": "角色总数小于等于一时模型拒删，保障至少一名管理员。"
+    },
+    "rule.026": {
+      "status": "hit",
+      "ids": [
+        "host.settings.r.cleanBreaks"
+      ],
+      "note": "休息开始必须早于结束，整个休息段在工作范围内，允许贴工作边界。"
+    },
+    "rule.027": {
+      "status": "hit",
+      "ids": [
+        "host.settings.r.atLeast"
+      ],
+      "note": "保存前分别计显示和必填勾选数，各自至少一项，缺失即阻止发送。"
+    },
+    "rule.028": {
+      "status": "hit",
+      "ids": [
+        "host.settings.r.gBrand"
+      ],
+      "note": "公司色只接收井号加三位或六位十六进制，不合格式仅跳过该项。"
+    },
+    "bh.019": {
+      "status": "hit",
+      "ids": [
+        "host.staff.b.admin_delete"
+      ],
+      "note": "后台删除目标为本人时明确返回不能删除自己账户的提示。"
+    },
+    "bh.020": {
+      "status": "hit",
+      "ids": [
+        "host.settings.b.fieldEdit"
+      ],
+      "note": "关闭 Display 会取消同组 Require 勾选并禁用该开关。"
+    },
+    "bh.021": {
+      "status": "hit",
+      "ids": [
+        "host.staff.b.reset"
+      ],
+      "note": "重置后本地周表取公司计划、旧例外移除，尚未提交人员资料。"
+    },
+    "bh.022": {
+      "status": "hit",
+      "ids": [
+        "host.staff.b.provider_edit"
+      ],
+      "note": "按这次提交保留的例外编号清理该人员旧项，空列表移除全部旧例外。"
+    },
+    "bh.023": {
+      "status": "hit",
+      "ids": [
+        "host.settings.b.brand"
+      ],
+      "note": "图片读取完成后显示本地预览和 Remove 按钮，尚未要求保存。"
+    },
+    "bh.024": {
+      "status": "hit",
+      "ids": [
+        "host.settings.b.bookingSave"
+      ],
+      "note": "保存预约设置时标签移除标记，证据是按自定义标签名前缀执行 strip_tags。"
+    },
+    "bh.025": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.b.options"
+      ],
+      "note": "初始化单独以空关键词查至多 999 条，重建分类名选项时先保留空项。"
+    },
+    "bh.026": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.b.category_cancel"
+      ],
+      "note": "取消会重置表单恢复筛选，按已有编号从本批缓存选中并回显原详情。"
+    },
+    "rel.018": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.rel.category_delete.service_show"
+      ],
+      "note": "删除分类后服务仍在，重查分类编号为空，符合迁移中的外键置空约束。"
+    },
+    "rel.019": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.catalog.service_delete.calendar.regular"
+      ],
+      "note": "明确服务删除时由生效的外键约束级联删除关联预约。"
+    },
+    "rel.020": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.rel.group.link"
+      ],
+      "note": "有分类时未归类服务单列 Uncategorized，无分类则平铺。"
+    },
+    "rel.021": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.rel.service_show.link"
+      ],
+      "note": "明确标题链接带 service，匹配人员的组合链接再带 provider，由前台按参数匹配候选。"
+    },
+    "rel.022": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.staff.assign.catalog.service_show"
+      ],
+      "note": "人员页替换服务分配后，服务管理重查该服务会读到更新后的人员名单。"
+    },
+    "rel.023": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.settings.apply.slots.hours"
+      ],
+      "note": "全局应用逐人改写常规周计划，取时段时指定日例外仍优先生效。"
+    },
+    "rel.024": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.settings.business.calendar.new"
+      ],
+      "note": "说明业务配置供后台新建预约选择状态，未说明重置后选中首项。"
+    },
+    "rel.025": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.settings.booking.booking.info",
+        "host.connections.rel.settings.booking.customers.add"
+      ],
+      "note": "已关联公开预约及客户管理的字段展示和必填，缺少后台预约弹窗也使用同一配置。"
+    },
+    "rel.026": {
+      "status": "hit",
+      "ids": [
+        "host.settings.rel.legal.booking",
+        "host.settings.rel.legal.disable"
+      ],
+      "note": "两项非空地址分别进入页脚，并明确了法律声明及印记链接各自的空值隐藏条件。"
+    },
+    "rel.027": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.access.save.calendar.open"
+      ],
+      "note": "本次打开若传 view 优先使用，否则采用用户保存的视图。"
+    },
+    "jr.019": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.j_service"
+      ],
+      "note": "新建时选人员、保存重查，以返回编号在批次中匹配后核对服务时长与勾选。"
+    },
+    "jr.020": {
+      "status": "hit",
+      "ids": [
+        "host.catalog.j_category"
+      ],
+      "note": "录入名称和描述，保存成功重搜，匹配返回编号再核对两项详情。"
+    },
+    "jr.021": {
+      "status": "hit",
+      "ids": [
+        "host.staff.j_support"
+      ],
+      "note": "从秘书行修改勾选并保存，重查按返回编号匹配，核对当前选项中仍存在的人员。"
+    },
+    "jr.022": {
+      "status": "hit",
+      "ids": [
+        "host.staff.j_schedule"
+      ],
+      "note": "调整本人周计划并保存，重取列表包含返回编号时按对应人员回读工作周、时段和休息。"
+    },
+    "jr.023": {
+      "status": "hit",
+      "ids": [
+        "host.settings.j_plan"
+      ],
+      "note": "从业务设置全局应用，确认后校验当前周表并逐人覆盖，更新完成显示工作计划已更新。"
+    },
+    "jr.024": {
+      "status": "hit",
+      "ids": [
+        "host.settings.j_plan"
+      ],
+      "note": "保存环节明确勾选日开始不早于结束则双框标红、弹窗报错，返回修改后重试可见保存成功通知。"
+    },
+    "jr.025": {
+      "status": "hit",
+      "ids": [
+        "host.settings.j_off"
+      ],
+      "note": "开启停用并填写可识别的提示，保存成功另访预约入口，核对停用标题与提示正文。"
+    },
+    "jr.026": {
+      "status": "hit",
+      "ids": [
+        "host.settings.j_brand"
+      ],
+      "note": "选图后等待预览，保存成功从通知点 Reload，重新按 company_logo 核对预览值。"
+    },
+    "ctx.028": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.c.mail"
+      ],
+      "note": "已到保存通知环节时，Customer Notifications 为真且客户邮箱非空才向其发信。"
+    },
+    "ctx.029": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.c.mail"
+      ],
+      "note": "秘书须负责该预约的服务人员，个人通知值严格为字符串 0 时跳过，两个条件均具备。"
+    },
+    "ctx.030": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.c.mail"
+      ],
+      "note": "私有服务且链接含 /booking/ 才隐藏改期或取消按钮。普通后台日历地址不含该段，判断实际以整条 URL 为准。"
+    },
+    "ctx.031": {
+      "status": "hit",
+      "ids": [
+        "host.sync.c.ui"
+      ],
+      "note": "默认视图选中可管理人员才显示同步操作，选择全部、服务或本人以外人员时隐藏。"
+    },
+    "ctx.032": {
+      "status": "hit",
+      "ids": [
+        "host.sync.c.dav"
+      ],
+      "note": "连接条件直接给出用户编辑权限或目标编号即会话用户两种情形，未通过不发探测。"
+    },
+    "ctx.033": {
+      "status": "hit",
+      "ids": [
+        "host.sync.c.ui"
+      ],
+      "note": "明确按 Google 功能有效值分流，为真可选 Google 或 CalDAV，为假直接进 CalDAV 表单。"
+    },
+    "ctx.034": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.c.read"
+      ],
+      "note": "经集成目录需系统设置查看权，进入订阅页另需 webhooks.view，初始仅管理员获权。"
+    },
+    "ctx.035": {
+      "status": "hit",
+      "ids": [
+        "host.staff.c.ldap"
+      ],
+      "note": "目录查询同时要求 system_settings 编辑权和已加载 LDAP 扩展，区分于仅查看配置页面。"
+    },
+    "ctx.036": {
+      "status": "hit",
+      "ids": [
+        "host.settings.c.public"
+      ],
+      "note": "预约访客页面按非空统计地址生成 matomo.js 等跟踪调用，空地址不渲染。"
+    },
+    "obj.026": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.o.invite"
+      ],
+      "note": "邀请中事件固定 CONFIRMED，并明确独立于应用业务状态。"
+    },
+    "obj.027": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.o.invite"
+      ],
+      "note": "UID 优先取已有 CalDAV 标识，否则由预约编号生成。"
+    },
+    "obj.028": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.o.invite"
+      ],
+      "note": "两个邮件闹钟同指客户，分别相对预约开始提前 15 及 60 分钟。"
+    },
+    "obj.029": {
+      "status": "partial",
+      "ids": [
+        "host.sync.o.appointment",
+        "host.sync.o.google"
+      ],
+      "note": "列出启用后无编号及已有事件按本地值更新的状态，未说明新建成功后写回远端编号。"
+    },
+    "obj.030": {
+      "status": "hit",
+      "ids": [
+        "host.sync.o.block",
+        "host.sync.o.google"
+      ],
+      "note": "Google 忙碌导入对应单一人员的不可用记录，有外部编号、不关联客户和服务。"
+    },
+    "obj.031": {
+      "status": "hit",
+      "ids": [
+        "host.sync.o.provider"
+      ],
+      "note": "OAuth 成功后人员处于已启用且保存 primary 的状态。"
+    },
+    "obj.032": {
+      "status": "partial",
+      "ids": [
+        "host.sync.o.provider",
+        "host.sync.o.appointment",
+        "host.sync.o.block"
+      ],
+      "note": "明确停用清地址、凭据及预约外部编号，不可用对象仅列编号已清空状态，未说明停用同样清理该人员的不可用记录。"
+    },
+    "obj.033": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.o.webhook"
+      ],
+      "note": "包含名称、URL、备注及以逗号分隔的一个或多个动作。"
+    },
+    "obj.034": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.o.event"
+      ],
+      "note": "外发 JSON 两项为 action 及对应业务记录 payload。"
+    },
+    "obj.035": {
+      "status": "hit",
+      "ids": [
+        "host.staff.o.entry"
+      ],
+      "note": "用本次条目 DN 标识，白名单数组只保留首项。"
+    },
+    "obj.036": {
+      "status": "hit",
+      "ids": [
+        "host.staff.o.import"
+      ],
+      "note": "导入草稿带 ldap_dn，区分后台用户附带登录设置、客户省略设置。"
+    },
+    "rule.029": {
+      "status": "missing",
+      "ids": [],
+      "note": "规则未描述新建 Google 事件添加客户参与者所需的名、姓和邮箱。"
+    },
+    "rule.030": {
+      "status": "hit",
+      "ids": [
+        "host.sync.r.googleTime"
+      ],
+      "note": "在人员时区的读写映射中，全天从当地零点起，结束取排他结束日零点减一分钟。"
+    },
+    "rule.031": {
+      "status": "hit",
+      "ids": [
+        "host.sync.r.googleImport"
+      ],
+      "note": "第二轮拉取按当前人员及事件编号同时查预约和不可用，仅余下事件新建。"
+    },
+    "rule.032": {
+      "status": "hit",
+      "ids": [
+        "host.sync.r.range"
+      ],
+      "note": "按人员设置的前后天数取窗，起止须完整落入首日零点至 CalDAV 末日 23:59:59。"
+    },
+    "rule.033": {
+      "status": "hit",
+      "ids": [
+        "host.sync.r.davMatch"
+      ],
+      "note": "明列取消、透明和零时长三种远端跳过条件。"
+    },
+    "rule.034": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.r.notifyHook"
+      ],
+      "note": "读取所有订阅，按各自拆分后的动作清单严格匹配，逐个命中发送。"
+    },
+    "rule.035": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.r.validHook"
+      ],
+      "note": "页面与模型都要求名称及 URL，模型另查 HTTP 或 HTTPS 地址格式。"
+    },
+    "rule.036": {
+      "status": "hit",
+      "ids": [
+        "host.settings.r.matomo"
+      ],
+      "note": "非空地址须通过 URL 校验，再去掉尾斜杠并补回一个。"
+    },
+    "bh.027": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.b.saved",
+        "host.delivery.b.savedView"
+      ],
+      "note": "读取本次客户语言，逐人构造主题及正文，新增为预约成功，变更为详情已改。"
+    },
+    "bh.028": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.b.saved"
+      ],
+      "note": "顺序先客户再评估服务人员，单封渲染或发送失败记错并继续其他收件方。"
+    },
+    "bh.029": {
+      "status": "hit",
+      "ids": [
+        "host.sync.b.gRun"
+      ],
+      "note": "手工请求 401 显示无效凭据，HTTP 失败本次不触发成功重载。"
+    },
+    "bh.030": {
+      "status": "hit",
+      "ids": [
+        "host.sync.b.dRun"
+      ],
+      "note": "手工同步警告按 400 提示处理地址，按 401 提示修正凭据。"
+    },
+    "bh.031": {
+      "status": "partial",
+      "ids": [
+        "host.sync.b.dImport"
+      ],
+      "note": "有单项校验失败记错、继续并可显示完成提示，未覆盖单条保存抛出的其他异常。"
+    },
+    "bh.032": {
+      "status": "partial",
+      "ids": [
+        "host.sync.b.list"
+      ],
+      "note": "说明排除 reader 并按名称升序显示，未交代按摘要比较时忽略大小写。"
+    },
+    "bh.033": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.b.event_appointment_save"
+      ],
+      "note": "以预约保存事件明确说明一个匹配目标请求抛错只记日志，继续检查其余订阅。"
+    },
+    "bh.034": {
+      "status": "hit",
+      "ids": [
+        "host.staff.b.ldap_search"
+      ],
+      "note": "搜索先清空旧结果，目录返回空集合则显示无记录，区分空关键词跳过请求。"
+    },
+    "bh.035": {
+      "status": "hit",
+      "ids": [
+        "host.staff.b.ldap_open"
+      ],
+      "note": "从卡片读取条目，按当前映射填入姓名、邮箱和电话，缺项留空。"
+    },
+    "rel.028": {
+      "status": "partial",
+      "ids": [
+        "host.delivery.rel.invite.saved"
+      ],
+      "note": "区分正文按收件人时区转换与附件不重算，未明确起止先按服务人员时区解释。"
+    },
+    "rel.029": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.booking.cancel.delivery.deleted",
+        "host.delivery.rel.deleted.notify",
+        "host.connections.rel.settings.booking.delivery.deleted"
+      ],
+      "note": "前台取消原因作为邮件参数传入，客户有接收条件，未指出取消模板有对应原因位置。"
+    },
+    "rel.030": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.settings.meeting.calendar.new",
+        "host.connections.rel.settings.meeting.calendar.edit"
+      ],
+      "note": "日历新增和编辑都按 Jitsi 开关及空值生成，已有非空会议链接不替换。"
+    },
+    "rel.031": {
+      "status": "hit",
+      "ids": [
+        "host.sync.rel.google_setup.push",
+        "host.calendar.rel.meeting_find"
+      ],
+      "note": "新建并启用 Meet 时，取得视频地址后回填同一笔本地预约。"
+    },
+    "rel.032": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.calendar.edit.sync.switch",
+        "host.sync.rel.switch.remove",
+        "host.sync.rel.switch.push",
+        "host.sync.rel.push.remove"
+      ],
+      "note": "改派取旧人员连接，按开关与事件标识清理远端，先清旧关联再按新人员保存。"
+    },
+    "rel.033": {
+      "status": "hit",
+      "ids": [
+        "host.sync.rel.d.away.dedupe",
+        "host.sync.rel.dav.match.away"
+      ],
+      "note": "先按 UID 跳过已有记录，同人起止和拼接备注匹配时原不可用绑定本次 UID。"
+    },
+    "rel.034": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.sync.sync.calendar.regular.delete_sync_appointment_calendar_regular",
+        "host.connections.rel.sync.sync.calendar.regular.delete_sync_block_calendar_regular"
+      ],
+      "note": "同步范围中已关联的 Google 事件被取消，分别覆盖普通预约和不可用的本地删除。"
+    },
+    "rel.035": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.booking.cancel.sync.remove",
+        "host.connections.rel.calendar.delete.sync.remove"
+      ],
+      "note": "前台取消与日历删除均要求开启相应人员同步且有对应远端标识，才请求移除。"
+    },
+    "rel.036": {
+      "status": "hit",
+      "ids": [
+        "host.settings.rel.tracking.booking"
+      ],
+      "note": "公开布局中 UA 加载 analytics.js，G- 加载 Google 标签脚本。"
+    },
+    "rel.037": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.rel.update.invite",
+        "host.delivery.rel.invite.saved"
+      ],
+      "note": "保存后从重读值将非空会议链接写进邀请描述，保存邮件附同一份日历邀请。"
+    },
+    "jr.027": {
+      "status": "hit",
+      "ids": [
+        "host.sync.j_google"
+      ],
+      "note": "保持所选人员授权，主窗接到同源成功消息再取候选，选择目标日历提交成功后提示已选。"
+    },
+    "jr.028": {
+      "status": "hit",
+      "ids": [
+        "host.sync.j_dav"
+      ],
+      "note": "连接失败无主机警告时三个字段标红并保留弹窗，纠正后重试成功会标为启用并关窗。"
+    },
+    "jr.029": {
+      "status": "hit",
+      "ids": [
+        "host.sync.j_dav_busy"
+      ],
+      "note": "手动步骤限定已启用 CalDAV 且无优先 Google，同人同日期重载，按起止及标题中备注前 30 字符核对不可用。"
+    },
+    "jr.030": {
+      "status": "partial",
+      "ids": [
+        "host.sync.j_google_busy"
+      ],
+      "note": "导入读取人员时区，成功后同人重载并核对起止和备注，未明确核对前的时间换算。"
+    },
+    "jr.031": {
+      "status": "hit",
+      "ids": [
+        "host.delivery.j_subscribe"
+      ],
+      "note": "新建勾选预约保存动作，成功重搜，结果含返回编号时自动选中并核对目标 URL 和动作。"
+    },
+    "jr.032": {
+      "status": "partial",
+      "ids": [
+        "host.staff.j_ldap"
+      ],
+      "note": "先保存配置再按关键词检索，结果显示 DN 卡片，未说明过滤器含关键词占位符的条件。"
+    },
+    "jr.033": {
+      "status": "partial",
+      "ids": [
+        "host.staff.j_ldap"
+      ],
+      "note": "共用导入动作虽包含客户保存分支，旅程却限定选后台角色并补登录信息，未形成导入客户的路径。"
+    },
+    "jr.034": {
+      "status": "hit",
+      "ids": [
+        "host.connections.customer_mail"
+      ],
+      "note": "公开服务登记后以实际收到客户邮件为条件，经本次 hash 打开管理链接，未锁定时核对原服务和时刻。"
+    },
+    "ctx.037": {
+      "status": "hit",
+      "ids": [
+        "host.access.c.public"
+      ],
+      "note": "GET 登录页检查会话 user_id，已有该值就直接转后台日历。"
+    },
+    "ctx.038": {
+      "status": "hit",
+      "ids": [
+        "host.access.c.account"
+      ],
+      "note": "保存端先判 user_settings 编辑权限，再用会话 user_id 覆盖提交编号。"
+    },
+    "ctx.039": {
+      "status": "hit",
+      "ids": [
+        "host.access.c.public"
+      ],
+      "note": "本地校验未通过后，LDAP 须启用并按已有本地用户名取得关联 ldap_dn 才尝试绑定。"
+    },
+    "ctx.040": {
+      "status": "hit",
+      "ids": [
+        "host.access.c.request",
+        "host.access.c.public"
+      ],
+      "note": "明确按同一用户编号联查用户名、邮箱才生成并发送链接，用户名对应本地登录设置。"
+    },
+    "ctx.041": {
+      "status": "hit",
+      "ids": [
+        "host.customers.c.cli"
+      ],
+      "note": "客户清理执行到该步骤后，保留天数转整数大于 0 才清理，零及负值均跳过。"
+    },
+    "ctx.042": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.c.appointments"
+      ],
+      "note": "认证条件明确 Bearer 与非空配置相符或管理员账户验证通过，二者均未通过则 401。"
+    },
+    "ctx.043": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.c.time"
+      ],
+      "note": "按人员与服务查询时，缺省日期取服务器当天的 Y-m-d，区别于人员时区的后续运算。"
+    },
+    "ctx.044": {
+      "status": "hit",
+      "ids": [
+        "host.directory.c.providers_create"
+      ],
+      "note": "开放 API 新增服务人员明确要求 POST 同时给 services 和 settings，服务集合允许显式为空。"
+    },
+    "ctx.045": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.c.unavailabilities_id"
+      ],
+      "note": "详情已说明无匹配的不可用事件返回 404，未明确普通预约与不可用按同表标记区分，已有普通预约编号这一边界仍需推断。"
+    },
+    "obj.037": {
+      "status": "hit",
+      "ids": [
+        "host.access.o.session"
+      ],
+      "note": "登录会话保留用户编号、邮箱、用户名、角色、语言和时区，个人时区为空时用应用默认值。"
+    },
+    "obj.038": {
+      "status": "hit",
+      "ids": [
+        "host.access.o.account"
+      ],
+      "note": "以当前会话编号打开个人资料，含语言、时区、日历视图及通知开关，引用覆盖账号页加载回填。"
+    },
+    "obj.039": {
+      "status": "hit",
+      "ids": [
+        "host.access.o.link"
+      ],
+      "note": "用户设置只存一组当前重设凭据及一小时期限，重设成功清空两项。"
+    },
+    "obj.040": {
+      "status": "hit",
+      "ids": [
+        "host.portal.o.feed"
+      ],
+      "note": "关于页动态每项有标题、链接和发布日期，最多十项。"
+    },
+    "obj.041": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.o.appointments"
+      ],
+      "note": "可读取字段列出 id 和三个归属编号，hash 仅说明创建时写入，未说明也由 API 返回或用作链接标识。"
+    },
+    "obj.042": {
+      "status": "partial",
+      "ids": [
+        "host.directory.o.providers"
+      ],
+      "note": "有默认服务编号集合及可展开详情，所引控制器仅见调用 load，缺少 services 展开后原字段换成明细列表的表述和实现依据。"
+    },
+    "obj.043": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.o.working_plan_exceptions"
+      ],
+      "note": "有人员、起止日期及 breaks 缺省空数组，未说明已设置的休息段也按列表返回。"
+    },
+    "obj.044": {
+      "status": "partial",
+      "ids": [
+        "host.channels.o.setting"
+      ],
+      "note": "明确以名称查询并返回 name 和 value，未指出普通设置查无记录的默认值 null。"
+    },
+    "obj.045": {
+      "status": "partial",
+      "ids": [
+        "host.channels.o.services"
+      ],
+      "note": "明确 serviceCategoryId 为可空归属，未说明 with 指定 category 后会附带分类资料，所引控制器只见一般装载调用。"
+    },
+    "rule.037": {
+      "status": "partial",
+      "ids": [
+        "host.access.r.lang"
+      ],
+      "note": "明确有效会话语言优先于请求语言，未点明回退时链接里的语言也须在可用列表内。"
+    },
+    "rule.038": {
+      "status": "hit",
+      "ids": [
+        "host.settings.r.retention"
+      ],
+      "note": "要求客户创建时间严格早于截止点，且无结束于截止点或更晚的关联预约。"
+    },
+    "rule.039": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.r.paging"
+      ],
+      "note": "通用分页长度默认 20，页码和页长均至少 1，偏移按页码减一乘页长。"
+    },
+    "rule.040": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.r.sort"
+      ],
+      "note": "说明逗号分隔多项、负号降序、无符号升序及忽略无映射项，未点明多项按给定顺序优先排序。"
+    },
+    "rule.041": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.r.appointmentsFilter"
+      ],
+      "note": "预约有关键词时走搜索并忽略另构的过滤数组，日期及客户编号等只用于非搜索分支。"
+    },
+    "rule.042": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.r.appointmentsFilter"
+      ],
+      "note": "写明 from 限开始日期下界、till 限结束日期上界，未明确两端相等时均可返回。"
+    },
+    "rule.043": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.r.working_plan_exceptions_window"
+      ],
+      "note": "无关键词查范围时，结束日不早于 from 且开始日不晚于 till，包含两端相接。"
+    },
+    "rule.044": {
+      "status": "missing",
+      "ids": [],
+      "note": "API 写入规则仅述更新不重算，未描述新建时按是否传结束时间决定是否按服务时长补算。"
+    },
+    "rule.045": {
+      "status": "hit",
+      "ids": [
+        "host.booking.r.separate"
+      ],
+      "note": "独立同意入口取同 IP 最新记录，严格晚于前 24 小时阈值即返回成功且无新编号。"
+    },
+    "bh.036": {
+      "status": "hit",
+      "ids": [
+        "host.access.b.name"
+      ],
+      "note": "当前账号改名查重命中后，Username 标记无效，并显示用户名已存在。"
+    },
+    "bh.037": {
+      "status": "hit",
+      "ids": [
+        "host.access.b.request"
+      ],
+      "note": "用户名和邮箱未匹配同一账号时不发邮件，页面仍显示成功提示，不能据此确认发信。"
+    },
+    "bh.038": {
+      "status": "hit",
+      "ids": [
+        "host.access.b.logout"
+      ],
+      "note": "退出销毁整个会话，成功页提供返回预约首页及重新登录两个入口。"
+    },
+    "bh.039": {
+      "status": "hit",
+      "ids": [
+        "host.portal.b.news",
+        "host.portal.b.fallback"
+      ],
+      "note": "拉取或解析失败沿用已有缓存，最终无旧条目可用时显示加载错误。"
+    },
+    "bh.040": {
+      "status": "hit",
+      "ids": [
+        "host.customers.b.purge",
+        "host.settings.b.cleanupSummary"
+      ],
+      "note": "个别失败按编号生成错误后继续，只累计正常返回次数。明确指出最终输出可能覆盖逐项失败信息，符合 response 调用 set_output 的实现。"
+    },
+    "bh.041": {
+      "status": "hit",
+      "ids": [
+        "host.directory.b.customers_show"
+      ],
+      "note": "客户详情将非正编号含零分到 400，正编号无对应客户则 404。"
+    },
+    "bh.042": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.b.appointments_show"
+      ],
+      "note": "明确 fields 限制返回字段且 with 读取三类关联，未指明先裁减后加载。"
+    },
+    "bh.043": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.b.appointments_show"
+      ],
+      "note": "预约详情对无效参数异常返回 400 并携带 message，未说明不支持的关联触发该分支和具体提示。"
+    },
+    "bh.044": {
+      "status": "hit",
+      "ids": [
+        "host.directory.b.providers_new"
+      ],
+      "note": "新建未提供个人周计划时读取 company_working_plan，并在建立人员设置时写入周计划。"
+    },
+    "bh.045": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.b.blocked_periods_list"
+      ],
+      "note": "无关键词按 date 匹配开始日期，因此前一日已开始的跨日封锁不符合该筛选。"
+    },
+    "rel.038": {
+      "status": "partial",
+      "ids": [
+        "host.access.rel.save.language"
+      ],
+      "note": "有个人保存改写会话语言且后续页面优先采用，未涵盖同时更新会话时区。"
+    },
+    "rel.039": {
+      "status": "partial",
+      "ids": [
+        "host.access.rel.language.login"
+      ],
+      "note": "明确预约页脚切换使会话语言生效，但未连接登记时写入客户档案及保存通知择语。"
+    },
+    "rel.040": {
+      "status": "partial",
+      "ids": [
+        "host.connections.rel.settings.legal.customers.retention"
+      ],
+      "note": "法律设置天数供清理取阈值，非正数关闭，未说明页面留空时实际提交零。"
+    },
+    "rel.041": {
+      "status": "hit",
+      "ids": [
+        "host.customers.rel.retention.remove",
+        "host.connections.rel.customers.o.consent.booking.o.consent",
+        "host.booking.rel.privacy.consent"
+      ],
+      "note": "清理复用客户删除模型，说明同意行按客户号或未绑定同邮箱匹配，保留记录并替换姓名及邮箱。"
+    },
+    "rel.042": {
+      "status": "hit",
+      "ids": [
+        "host.connections.rel.exchange.appointments_edit.sync.push",
+        "host.connections.rel.exchange.appointments_edit.delivery.saved",
+        "host.connections.rel.exchange.appointments_edit.delivery.notify"
+      ],
+      "note": "同笔接口更新后按序尝试日历同步、带修改标志的通知及匹配预约保存事件的外发。"
+    },
+    "rel.043": {
+      "status": "hit",
+      "ids": [
+        "host.directory.rel.customers_new.customers_show.reused"
+      ],
+      "note": "POST 命中已有客户非空邮箱后更新，返回 201 和原编号，可按原号核对。"
+    },
+    "rel.044": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.rel.working_plan_exceptions_new.availability"
+      ],
+      "note": "新建非工作日例外，指定人员和日期且无冲突例外时覆盖常规工作日，重查返回空数组。"
+    },
+    "rel.045": {
+      "status": "hit",
+      "ids": [
+        "host.sync.rel.background.sync",
+        "host.sync.rel.background.sync_dav"
+      ],
+      "note": "控制台对每人独立判断 Google 和 CalDAV 开关，调用前者后仍检查后者，双开可依次调用。"
+    },
+    "jr.035": {
+      "status": "partial",
+      "ids": [
+        "host.customers.j_add",
+        "host.access.j_login"
+      ],
+      "note": "客户管理未登录会记住目标并转登录，但该路径到此结束，认证后回原页的旅程仅以个人设置为目标。"
+    },
+    "jr.036": {
+      "status": "hit",
+      "ids": [
+        "host.access.j_recovery"
+      ],
+      "note": "收到邮件后打开过期链接进入失效分支，只显示错误和返回登录页的链接，不展示密码表单。"
+    },
+    "jr.037": {
+      "status": "hit",
+      "ids": [
+        "host.access.j_recovery"
+      ],
+      "note": "有效找回链接下提交两次相同的合规密码，成功后隐藏表单并约两秒后前往登录。"
+    },
+    "jr.038": {
+      "status": "partial",
+      "ids": [
+        "host.access.j_language",
+        "host.booking.j_book"
+      ],
+      "note": "完整核对页脚语言的路径发生在后台账户页，公开预约入口只提到语言菜单可写会话并重载，未在该页核对。"
+    },
+    "jr.039": {
+      "status": "hit",
+      "ids": [
+        "host.access.j_profile"
+      ],
+      "note": "同一会话用户修改通知偏好后保存，重开 Account 读取该用户设置并核对 Receive Notifications。"
+    },
+    "jr.040": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.j_appointments"
+      ],
+      "note": "创建 201 后用返回编号查详情，核对开始时刻及客户、人员、服务。虽列出 end，复核步骤未核对本次结束时刻。"
+    },
+    "jr.041": {
+      "status": "partial",
+      "ids": [
+        "host.exchange.j_edit_appointments"
+      ],
+      "note": "按原编号修改后再 GET，但改动的是起止时间，未走仅改备注、核对新备注与保留原时间的路径。"
+    },
+    "jr.042": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.remove_appointments"
+      ],
+      "note": "按已有预约编号删除，204 后用原编号查详情，无匹配分支核对 404。"
+    },
+    "jr.043": {
+      "status": "hit",
+      "ids": [
+        "host.exchange.j_working_plan_exceptions"
+      ],
+      "note": "提交人员和日期范围，201 后保留例外编号再取详情，比较同一编号、提供者和起止日期。"
+    },
+    "jr.044": {
+      "status": "hit",
+      "ids": [
+        "host.channels.j_orphan_service"
+      ],
+      "note": "先取服务编号及所属分类，删除分类 204 并复核 404，随后按原服务编号读取，核对 serviceCategoryId 为 null。"
+    },
+    "jr.045": {
+      "status": "hit",
+      "ids": [
+        "host.channels.j_settings"
+      ],
+      "note": "取可读普通配置名、提交新值，再以相同名称 GET 核对名称与保存值。"
+    }
+  }
+}

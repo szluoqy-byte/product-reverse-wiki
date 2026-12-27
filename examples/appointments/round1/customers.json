@@ -1,0 +1,5466 @@
+{
+  "format": "revision.v1",
+  "task": "customers",
+  "base_digest": "b0661adf55d64b9f2ab67e0b40074e1362d564db9666528f325fd8f27a96b633",
+  "inspection_digest": "8caeb773f8058719b43c937497d05fe0c8d5b3407ec988bb47fb08379ec06235",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "modalNew": {
+      "repo": "app",
+      "path": "assets/js/components/appointments_modal.js",
+      "start": 510,
+      "end": 527,
+      "anchor": "$newCustomer.on('click', () => {"
+    },
+    "modalSubmit": {
+      "repo": "app",
+      "path": "assets/js/components/appointments_modal.js",
+      "start": 124,
+      "end": 146,
+      "anchor": "const customer = {"
+    },
+    "modalAuth": {
+      "repo": "app",
+      "path": "application/controllers/Calendar.php",
+      "start": 347,
+      "end": 380,
+      "anchor": "authorize_event_write($appointment_data['id'] ?? null, $appointment_data['id"
+    },
+    "modalId": {
+      "repo": "app",
+      "path": "application/controllers/Calendar.php",
+      "start": 398,
+      "end": 415,
+      "anchor": "if (!isset($appointment['id_users_customer'])) {"
+    },
+    "supported": {
+      "repo": "app",
+      "path": "application/models/Secretaries_model.php",
+      "start": 776,
+      "end": 781,
+      "anchor": "public function is_provider_supported(int $secretary_id, int $provider_id): "
+    }
+  },
+  "records": [
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.browse",
+      "fields": {
+        "actor": "查看后台客户档案的用户",
+        "configuration": [
+          "初始管理员、服务人员和秘书 customers=15，客户为 0。按当前角色的 customers.view、add、edit、delete 分别判权。",
+          "预约设置 limit_customer_access 初始关闭。开启后管理员可访问所有客户，服务人员仅限与自己有预约者，秘书仅限与其支持的人员有预约者。",
+          "预约列表另按角色裁剪，与客户限制开关无关。展示按页面日期、时间格式及服务人员时区名称。"
+        ],
+        "prerequisites": [
+          "打开 Customers 和查询服务均须 customers.view。未登录转 login，已登录无权 403。"
+        ],
+        "preparation": [
+          "可按客户姓名或邮箱定位。区分客户是否可见与该客户的哪些预约可见，记录人员编号和秘书支持范围。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前角色具有 customers.view，初始管理员、服务人员、秘书均具备",
+            "then": "显示 Customers 菜单，进入后初始化表单并以空词查询。",
+            "otherwise": "无用户编号先保存目标转到 login，已登录无查看权返回 403。",
+            "refs": [
+              "page",
+              "menu",
+              "init",
+              "reset",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.page"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "会话角色为秘书",
+            "then": "按当前编号读取其支持人员列表并下发页面，供详情显示时二次筛选。",
+            "otherwise": "其他角色初始化为空列表，服务人员另按本人的编号判断。",
+            "refs": [
+              "data",
+              "sec",
+              "support",
+              "visible"
+            ],
+            "behavior_id": "host.customers.b.page"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "名、姓、邮箱、电话、地址、城市、邮编各自 require 开关为真",
+            "then": "对应字段附必填标记，进入编辑时显示星号。每项单独判断，原配置优先于初始值。",
+            "otherwise": "关闭只取消该项必填。此页这七个输入没有用前台 display 开关控制展示。",
+            "refs": [
+              "first",
+              "phone",
+              "city",
+              "lang",
+              "other",
+              "custom",
+              "data",
+              "html",
+              "vars",
+              "click",
+              "defaults",
+              "keep"
+            ],
+            "behavior_id": "host.customers.b.page"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "第 1 至 5 个扩展项中，某项开启 display",
+            "then": "按该项 label 或缺省名称加序号显示，require 开启才附必填标记。",
+            "otherwise": "未开启 display 的项不生成输入框，也没有对应的前端必填检查。",
+            "refs": [
+              "other",
+              "custom",
+              "customdefault",
+              "fieldsconfig",
+              "fieldswrite"
+            ],
+            "behavior_id": "host.customers.b.page"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "LDAP 集成已启用",
+            "then": "生成最长 100 字符的 LDAP DN 框。",
+            "otherwise": "未启用则没有该输入框。",
+            "refs": [
+              "other"
+            ],
+            "behavior_id": "host.customers.b.page"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.view",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "search",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按用户编号重新查到的角色为管理员，或 limit_customer_access 关闭",
+            "then": "放行单个客户的访问范围检查，独立操作权限仍需通过。",
+            "otherwise": "开关开启后服务人员与秘书按预约关联逐个判断，其余非管理员角色不通过。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "defaultlimit"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是服务人员，能按自身编号和客户编号找到预约表记录",
+            "then": "该客户通过范围检查，没有附加日期或状态条件。",
+            "otherwise": "查不到则从本批返回结果移除此客户，不补足本批条数。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "appquery"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是秘书，至少一位当前支持人员与目标客户有预约表记录",
+            "then": "该客户通过范围检查，任意一位满足即可。",
+            "otherwise": "没有支持人员或都不匹配则从本批返回结果移除此客户，不补足本批条数。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "appquery",
+              "support",
+              "sec"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "属于客户角色的用户资料匹配关键词",
+            "then": "按名、姓、拼接姓名、邮箱、电话、手机、地址、城市、州、邮编或备注检索。先取本页，再逐行检查访问范围。",
+            "otherwise": "其他角色和仅自定义字段匹配者不入选。",
+            "refs": [
+              "list",
+              "search",
+              "acl",
+              "access"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "通过客户范围核对后，当前会话为服务人员或秘书",
+            "then": "再查该客户的普通预约。只保留本人或本秘书当前支持的人员所接预约，即使客户访问限制关闭也如此。",
+            "otherwise": "其余获准会话在这里不按人员再筛。没有可见预约的客户仍可有结果行。",
+            "refs": [
+              "appointments",
+              "acl",
+              "appget",
+              "sec",
+              "support"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "角色过滤后的客户数量恰等于本次上限",
+            "then": "显示 Load More，点击后扩大 20 条并重取。",
+            "otherwise": "不足上限不显示继续加载，即使后续可能还有可见客户。零条提示无记录。",
+            "refs": [
+              "results",
+              "postsearch",
+              "limit",
+              "search",
+              "acl"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.view",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "search",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按用户编号重新查到的角色为管理员，或 limit_customer_access 关闭",
+            "then": "放行单个客户的访问范围检查，独立操作权限仍需通过。",
+            "otherwise": "开关开启后服务人员与秘书按预约关联逐个判断，其余非管理员角色不通过。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "defaultlimit"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是服务人员，能按自身编号和客户编号找到预约表记录",
+            "then": "该客户通过范围检查，没有附加日期或状态条件。",
+            "otherwise": "查不到则从本批返回结果移除此客户，不补足本批条数。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "appquery"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是秘书，至少一位当前支持人员与目标客户有预约表记录",
+            "then": "该客户通过范围检查，任意一位满足即可。",
+            "otherwise": "没有支持人员或都不匹配则从本批返回结果移除此客户，不补足本批条数。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "appquery",
+              "support",
+              "sec"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "属于客户角色的用户资料匹配关键词",
+            "then": "按名、姓、拼接姓名、邮箱、电话、手机、地址、城市、州、邮编或备注检索。先取本页，再逐行检查访问范围。",
+            "otherwise": "其他角色和仅自定义字段匹配者不入选。",
+            "refs": [
+              "list",
+              "search",
+              "acl",
+              "access"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "通过客户范围核对后，当前会话为服务人员或秘书",
+            "then": "再查该客户的普通预约。只保留本人或本秘书当前支持的人员所接预约，即使客户访问限制关闭也如此。",
+            "otherwise": "其余获准会话在这里不按人员再筛。没有可见预约的客户仍可有结果行。",
+            "refs": [
+              "appointments",
+              "acl",
+              "appget",
+              "sec",
+              "support"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "角色过滤后的客户数量恰等于本次上限",
+            "then": "显示 Load More，点击后扩大 20 条并重取。",
+            "otherwise": "不足上限不显示继续加载，即使后续可能还有可见客户。零条提示无记录。",
+            "refs": [
+              "results",
+              "postsearch",
+              "limit",
+              "search",
+              "acl"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "页面首次加载或主动提交筛选表单",
+            "then": "以 20 条为本批上限，主动筛选清空原选择和详情。",
+            "otherwise": "Load More 增加上限从头查询，成功后替换原列表。",
+            "refs": [
+              "filter",
+              "reset",
+              "init",
+              "limit",
+              "results"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "省略 limit、offset、order_by",
+            "then": "接收端默认 1000 条、偏移 0、按更新时间降序。",
+            "otherwise": "显式数值分别至少 1 和 0。显式空排序不保证等于省略参数。",
+            "refs": [
+              "search",
+              "postsearch",
+              "list",
+              "order"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "客户缺名、姓或邮箱",
+            "then": "对应位置分别用 [No First Name]、[No Last Name] 或 [No Email] 占位。",
+            "otherwise": "已有值直接显示，非空电话追加在邮箱后。",
+            "refs": [
+              "row",
+              "results"
+            ],
+            "behavior_id": "host.customers.b.search"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "保存返回的最终编号在重取结果内",
+            "then": "按编号定位，无论是新建、邮箱复用或更新。",
+            "otherwise": "清空关键词后仍沿用当前上限。服务只按检索和访问范围返回，编号不在本批时无法核实回显。",
+            "refs": [
+              "saved",
+              "select",
+              "results",
+              "search"
+            ],
+            "behavior_id": "host.customers.b.reload"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "客户筛选按钮可用，点击结果行",
+            "then": "按编号从缓存回填并直接切换编辑模式，启用表单，禁用筛选区按钮。",
+            "otherwise": "已在编辑时点其他行会提前返回。",
+            "refs": [
+              "click",
+              "fill",
+              "results",
+              "toolbar"
+            ],
+            "behavior_id": "host.customers.b.show"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "已存 language 为空",
+            "then": "以 english 回填。",
+            "otherwise": "已存值存在时用原值，不沿用新建时的站点默认值。",
+            "refs": [
+              "fill",
+              "reset"
+            ],
+            "behavior_id": "host.customers.b.show"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "自动回显时当前缓存中确有返回编号",
+            "then": "按该客户资料与关联预约回填。自动选择本身没有执行手动点行的编辑切换。",
+            "otherwise": "未命中时不能从其他同名客户推断本次保存。",
+            "refs": [
+              "saved",
+              "select",
+              "click",
+              "fill",
+              "visible"
+            ],
+            "behavior_id": "host.customers.b.review"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "传入的常规预约数组为空",
+            "then": "显示 no_records_found。",
+            "otherwise": "非空才逐项按页面中的角色和范围筛选，不另补过滤后的空提示。",
+            "refs": [
+              "visible",
+              "history",
+              "appointments",
+              "appget"
+            ],
+            "behavior_id": "host.customers.b.log"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "当前会话是服务人员或秘书",
+            "then": "页面再次检查提供者编号等于本人或位于载入时的秘书支持列表。",
+            "otherwise": "其他可查看客户的角色在此不再按人员筛选。",
+            "refs": [
+              "visible",
+              "data",
+              "cast",
+              "sec",
+              "support",
+              "appointments"
+            ],
+            "behavior_id": "host.customers.b.log"
+          },
+          {
+            "stage": "readback",
+            "kind": "configuration",
+            "when": "预约通过页面筛选",
+            "then": "按已加载的日期、时间格式展示起止时间，另列服务人员的时区名称。",
+            "otherwise": "未通过筛选的行无标题和预约链接。",
+            "refs": [
+              "times",
+              "data",
+              "rows",
+              "enrich"
+            ],
+            "behavior_id": "host.customers.b.log"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "当前客户被附加的预约数组为空",
+            "then": "看到无记录提示，不能由此认定客户没有任何历史预约。",
+            "otherwise": "非空但被本地逐行筛掉时可能留白。",
+            "refs": [
+              "appointments",
+              "visible",
+              "rows"
+            ],
+            "behavior_id": "host.customers.b.no_log"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "page",
+        "data",
+        "html",
+        "vars",
+        "buttons",
+        "toolbar",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "search",
+        "acl",
+        "appointments",
+        "list",
+        "results",
+        "postsearch",
+        "filter",
+        "row",
+        "limit",
+        "init",
+        "appget",
+        "enrich",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "click",
+        "visible",
+        "times",
+        "rows",
+        "history",
+        "cast"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.page",
+      "fields": {
+        "capability_id": "host.customers.search",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.customer",
+        "entry": "后台 Customers 或直达 customers",
+        "before": "持有后台会话或直接访问",
+        "input": "当前用户及角色",
+        "action": "打开 Customers，等待客户列表加载。",
+        "after": "记录目的页，允许访问时预加载角色、时区、语言、日期和电话等字段配置，秘书还预取支持范围。初始化清空详情后请求空关键词。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有查看权",
+            "where": "页面",
+            "what": "显示筛选框、结果区与禁用的详情表单。"
+          },
+          {
+            "outcome": "denied",
+            "when": "未登录",
+            "where": "浏览器",
+            "what": "转 login，保留 customers 目的地址。"
+          },
+          {
+            "outcome": "denied",
+            "when": "登录后无查看权限",
+            "where": "页面",
+            "what": "返回 403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.field",
+            "access": "read",
+            "detail": "读取普通字段必填和扩展字段显示要求。",
+            "fields": [
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "display_custom_field_1",
+              "display_custom_field_2",
+              "display_custom_field_3",
+              "display_custom_field_4",
+              "display_custom_field_5",
+              "require_custom_field_1",
+              "require_custom_field_2",
+              "require_custom_field_3",
+              "require_custom_field_4",
+              "require_custom_field_5",
+              "label_custom_field_1",
+              "label_custom_field_2",
+              "label_custom_field_3",
+              "label_custom_field_4",
+              "label_custom_field_5"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.provider",
+            "access": "read",
+            "detail": "仅秘书身份预取支持的人员编号。",
+            "fields": [
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.ldap",
+            "access": "read",
+            "detail": "由 LDAP 开关控制目录 DN 输入框。",
+            "fields": [
+              "ldap_is_active"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "按七个基本必填、五组扩展项和客户限制决定表单与新增入口。",
+            "fields": [
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "display_custom_field_1",
+              "display_custom_field_2",
+              "display_custom_field_3",
+              "display_custom_field_4",
+              "display_custom_field_5",
+              "require_custom_field_1",
+              "require_custom_field_2",
+              "require_custom_field_3",
+              "require_custom_field_4",
+              "require_custom_field_5",
+              "label_custom_field_1",
+              "label_custom_field_2",
+              "label_custom_field_3",
+              "label_custom_field_4",
+              "label_custom_field_5",
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "取日期、时间格式及默认客户语言、时区供页面使用。",
+            "fields": [
+              "date_format",
+              "time_format",
+              "default_language",
+              "default_timezone"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书打开客户页时预取支持范围。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "按用户编号和角色加载客户页与人员范围。",
+            "fields": [
+              "user_id",
+              "role_slug"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "update",
+            "detail": "在权限分支前写入客户页返回目标。",
+            "fields": [
+              "dest_url"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "create",
+            "detail": "初始化空白详情，预填语言和时区。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "允许查看时只更新目的地址",
+            "observation": 0,
+            "refs": [
+              "page"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "已记住地址，仍需完成登录",
+            "observation": 1,
+            "refs": [
+              "page"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "已有会话但无法查看，仍先写入地址",
+            "observation": 2,
+            "refs": [
+              "page"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "page",
+        "data",
+        "html",
+        "vars",
+        "buttons",
+        "toolbar",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "custom",
+        "init",
+        "reset",
+        "sec",
+        "support",
+        "other",
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "times"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.search",
+      "fields": {
+        "capability_id": "host.customers.search",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.customer",
+        "entry": "Customers → 关键词与筛选按钮",
+        "before": "非编辑状态",
+        "input": "可为空的关键词",
+        "action": "输入姓名、邮箱或联系方式后点放大镜。有 Load More 时可扩大结果范围。",
+        "after": "移除原先选中与详情，重新取数后替换列表及缓存，当前客户可见预约随行一起返回。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有可访问记录",
+            "where": "结果区",
+            "what": "显示名姓、邮箱及存在的电话。缺失值以 [No First Name]、[No Last Name]、[No Email] 占位。"
+          },
+          {
+            "outcome": "empty",
+            "when": "本批可见结果为空",
+            "where": "客户列表",
+            "what": "显示 no_records_found。可能是没有匹配，也可能是本批均不可访问。"
+          },
+          {
+            "outcome": "partial",
+            "when": "返回数量等于当前上限",
+            "where": "结果底部",
+            "what": "出现 Load More。被访问限制过滤后不足上限时不出现。"
+          },
+          {
+            "outcome": "denied",
+            "when": "无查看权",
+            "where": "响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "限定客户角色，依关键词和分页取一批，再移除不可访问的客户。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "mobile_number",
+              "state",
+              "create_datetime",
+              "update_datetime",
+              "id_roles"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "受限时按客户和人员编号检查预约关联。对获准客户再查询普通预约，按当前会话角色裁剪、补全服务及人员。",
+            "fields": [
+              "id",
+              "id_users_customer",
+              "id_users_provider",
+              "id_services",
+              "hash",
+              "start_datetime",
+              "end_datetime",
+              "is_unavailability"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.provider",
+            "access": "read",
+            "detail": "按每条保留的预约补充服务人员。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "timezone"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.service",
+            "access": "read",
+            "detail": "按保留的预约补服务资料。",
+            "fields": [
+              "id",
+              "name"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "逐客户判断访问范围前读取限制开关。",
+            "fields": [
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "按秘书编号读取当前支持的人员，既用于受限的客户匹配，也用于所有秘书会话的预约过滤。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "按当前用户编号过滤客户，按当前角色限制预约范围。",
+            "fields": [
+              "user_id",
+              "role_slug"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.scope",
+          "host.customers.r.page",
+          "host.customers.r.history"
+        ]
+      },
+      "refs": [
+        "search",
+        "acl",
+        "appointments",
+        "list",
+        "results",
+        "postsearch",
+        "filter",
+        "row",
+        "limit",
+        "init",
+        "appget",
+        "enrich",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "reset",
+        "loadmore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.reload",
+      "fields": {
+        "capability_id": "host.customers.search",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.customer",
+        "entry": "保存成功后的自动重载",
+        "before": "获得后台最终编号",
+        "input": "本次响应 id",
+        "action": "等待列表自动更新，检查对应编号是否在当前结果内。",
+        "after": "以空关键词重新搜索，保留当前上限，返回编号仅供页面匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "该编号在新结果中",
+            "where": "列表",
+            "what": "按编号定位并自动选中。"
+          },
+          {
+            "outcome": "empty",
+            "when": "本批可见结果为空",
+            "where": "客户列表",
+            "what": "显示 no_records_found。可能是没有匹配，也可能是本批均不可访问。"
+          },
+          {
+            "outcome": "partial",
+            "when": "该编号不在本批次",
+            "where": "列表与详情",
+            "what": "选择器找不到记录，未见缺失时保护，不能核实回显。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "限定客户角色，依关键词和分页取一批，再移除不可访问的客户。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "mobile_number",
+              "state",
+              "create_datetime",
+              "update_datetime",
+              "id_roles"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "受限时按客户和人员编号检查预约关联。对获准客户再查询普通预约，按当前会话角色裁剪、补全服务及人员。",
+            "fields": [
+              "id",
+              "id_users_customer",
+              "id_users_provider",
+              "id_services",
+              "hash",
+              "start_datetime",
+              "end_datetime",
+              "is_unavailability"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.provider",
+            "access": "read",
+            "detail": "按每条保留的预约补充服务人员。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "timezone"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.service",
+            "access": "read",
+            "detail": "按保留的预约补服务资料。",
+            "fields": [
+              "id",
+              "name"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "逐客户判断访问范围前读取限制开关。",
+            "fields": [
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "按秘书编号读取当前支持的人员，既用于受限的客户匹配，也用于所有秘书会话的预约过滤。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "按当前用户编号过滤客户，按当前角色限制预约范围。",
+            "fields": [
+              "user_id",
+              "role_slug"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.scope",
+          "host.customers.r.page",
+          "host.customers.r.history"
+        ]
+      },
+      "refs": [
+        "search",
+        "acl",
+        "appointments",
+        "list",
+        "results",
+        "postsearch",
+        "filter",
+        "row",
+        "limit",
+        "init",
+        "appget",
+        "enrich",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "saved",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.calendar",
+      "fields": {
+        "actor": "从客户资料进入日历或从预约弹窗选择客户的后台人员",
+        "configuration": [
+          "初始管理员、服务人员和秘书 customers=15，客户为 0。按当前角色的 customers.view、add、edit、delete 分别判权。",
+          "预约设置 limit_customer_access 初始关闭。开启后管理员可访问所有客户，服务人员仅限与自己有预约者，秘书仅限与其支持的人员有预约者。",
+          "进入日历另需 appointments.view。服务人员限本人预约，秘书限已支持人员。"
+        ],
+        "prerequisites": [
+          "进入指定预约须有能看到的预约链接和匹配记录。弹窗联网搜索另需 customers.view。"
+        ],
+        "preparation": [
+          "对照当前客户编号、服务、提供者及起止区间，使用对应预约的链接。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前会话可查看日历预约",
+            "then": "从最近更新的前 50 位客户准备日历初始客户池。",
+            "otherwise": "不能查看预约时先被日历入口拦截。",
+            "refs": [
+              "reschedule",
+              "seed",
+              "get",
+              "script",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "开启客户限制且当前角色为服务人员",
+            "then": "初始池取前 50 位后再按该服务人员的预约关联筛掉无权客户。",
+            "otherwise": "初始载入未对秘书执行同一筛选。输入关键词后的远程客户检索仍查访问范围。",
+            "refs": [
+              "seed",
+              "access",
+              "appquery",
+              "get"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "submit",
+            "kind": "time",
+            "when": "在已有客户的筛选框输入后约一秒内没有新的按键事件",
+            "then": "按小写关键词发送上限 50 条的客户搜索。",
+            "otherwise": "连续按键会取消此前尚未执行的等待，重新计时。",
+            "refs": [
+              "server",
+              "fallback",
+              "postsearch"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "远程客户搜索拥有 customers.view 且客户可访问",
+            "then": "按客户检索规则返回本批可见结果。",
+            "otherwise": "无查看权返回 403。请求失败时页面改用现有本地池按资料字段尝试筛选。",
+            "refs": [
+              "search",
+              "acl",
+              "access",
+              "server",
+              "fallback"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "检索成功且返回未缓存的客户编号",
+            "then": "把新对象加入缓存，以编号选取后填写客户资料。",
+            "otherwise": "同编号不替换缓存。搜索结果中名称可较新而点选时仍用旧资料。",
+            "refs": [
+              "pick",
+              "server",
+              "use"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "点选现有客户并在提交时仍有客户编号",
+            "then": "客户资料 id 与预约 id_users_customer 同时取该编号，服务按编辑客户检查。",
+            "otherwise": "点击 New 清空编号，提交按无编号分支处理，仍可能因同邮箱复用原客户。",
+            "refs": [
+              "controls",
+              "use",
+              "modalNew",
+              "modalSubmit",
+              "modalAuth",
+              "modalId",
+              "exists",
+              "identify"
+            ],
+            "behavior_id": "host.customers.b.picker"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "客户编号已清空且发起预约保存",
+            "then": "页面不附客户 id。服务对客户资料先要求新增权，再按非空邮箱尝试复用。",
+            "otherwise": "保留选中的编号时，页面附带编号并按客户编辑检查。",
+            "refs": [
+              "modalNew",
+              "modalSubmit",
+              "modalAuth",
+              "exists",
+              "identify"
+            ],
+            "behavior_id": "host.customers.b.picker_new"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "具备 appointments.view",
+            "then": "日历接收客户记录上预约链接的 hash。",
+            "otherwise": "无身份先记录带 hash 的日历目标再去登录，有身份无权返回 403。",
+            "refs": [
+              "rows",
+              "reschedule",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.calendar"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "非空 hash 命中普通预约",
+            "then": "对第一条候选核对归属。服务人员限本人，秘书限当前支持人员，其他具查看权的角色通过这一步。",
+            "otherwise": "无匹配时 edit_appointment 保持空，不触发本次预填。",
+            "refs": [
+              "reschedule",
+              "candidate",
+              "appget",
+              "supported",
+              "sec",
+              "support"
+            ],
+            "behavior_id": "host.customers.b.calendar"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "日历有获准预填的预约",
+            "then": "重新加载客户后打开预约弹窗，默认视图定位起日，表格视图设置日期范围。",
+            "otherwise": "人员归属不再符合时不会注入该预约，不能沿用客户页上的旧可见性。",
+            "refs": [
+              "candidate",
+              "enrich",
+              "script",
+              "populate",
+              "goto",
+              "table"
+            ],
+            "behavior_id": "host.customers.b.calendar"
+          }
+        ]
+      },
+      "refs": [
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "reschedule",
+        "candidate",
+        "script",
+        "populate",
+        "goto",
+        "table",
+        "data",
+        "click",
+        "visible",
+        "times",
+        "rows",
+        "history",
+        "appointments",
+        "cast",
+        "appget",
+        "enrich",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "controls",
+        "server",
+        "search"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.picker",
+      "fields": {
+        "capability_id": "host.customers.search",
+        "context_id": "host.customers.c.calendar",
+        "object_id": "host.customers.o.customer",
+        "entry": "日历预约弹窗 → Select",
+        "before": "日历已带入初始客户池",
+        "input": "可选关键词和客户编号",
+        "action": "点击 Select 展开已有客户，输入关键词稍候，再点姓名填入预约。",
+        "after": "打开先用缓存。键入约一秒后按 50 条搜索，成功只追加此前不存在的编号。选择时按编号从缓存回填并收起。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "搜索成功并选中",
+            "where": "预约弹窗",
+            "what": "显示对应客户各项资料及自定义字段。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求失败",
+            "where": "已有客户列表",
+            "what": "尝试改用本地客户池按姓名、邮箱、电话、地址、城市、邮编或备注筛选。"
+          },
+          {
+            "outcome": "partial",
+            "when": "同编号资料已有更新",
+            "where": "预约弹窗",
+            "what": "搜索结果不会替换缓存里同编号的旧对象，选择时可能仍回填旧资料。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "初始池取更新时间倒序前 50 名。初始化仅在开启限制且角色为服务人员时额外过滤。后续远程检索再走客户服务完整权限。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "预载按限制开关及服务人员身份过滤，后续检索再次读取该开关。",
+            "fields": [
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "受限服务人员的预载与受限用户的远程查询按客户和人员编号找预约表关联。",
+            "fields": [
+              "id_users_customer",
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "远程查询时受限秘书按当前支持人员与目标客户有无预约判断。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.calendar.o.form",
+            "access": "update",
+            "detail": "仅向当前预约弹窗填入已有客户编号、联系方式和偏好。保存预约时才发送。",
+            "fields": [
+              "id",
+              "id_users_customer",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "language",
+              "timezone",
+              "notes",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.scope",
+          "host.customers.r.page"
+        ],
+        "changes": [
+          {
+            "object_id": "host.calendar.o.form",
+            "from_state": "新建草稿",
+            "to_state": "新建草稿",
+            "when": "点选后仅替换现有弹窗的客户字段，尚未提交",
+            "observation": 0,
+            "refs": [
+              "use",
+              "modalSubmit"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.calendar.o.form",
+            "from_state": "编辑草稿",
+            "to_state": "编辑草稿",
+            "when": "点选后仅替换现有弹窗的客户字段，尚未提交",
+            "observation": 0,
+            "refs": [
+              "use",
+              "modalSubmit"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "seed",
+        "script",
+        "controls",
+        "pick",
+        "server",
+        "use",
+        "fallback",
+        "search",
+        "acl",
+        "get",
+        "access",
+        "appquery",
+        "sec",
+        "support",
+        "modalSubmit"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.customers.b.picker_new",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.customers.search",
+        "context_id": "host.customers.c.calendar",
+        "object_id": "host.calendar.o.form",
+        "entry": "预约弹窗 → Customer Details → New",
+        "before": "弹窗已有一位选中的客户",
+        "input": "当前预约草稿",
+        "action": "点客户栏 New，检查编号、姓名、联系方式和扩展项是否清空，再输入这次客户信息。",
+        "after": "只清空弹窗的客户部分并恢复默认语言时区，原档案不会因点击而被删除。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "点击 New",
+            "where": "预约弹窗",
+            "what": "原客户编号、姓名、备注及五个扩展项清空，语言和时区取页面默认值。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.calendar.o.form",
+            "access": "update",
+            "fields": [
+              "id_users_customer",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "language",
+              "timezone",
+              "notes",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5"
+            ],
+            "detail": "清空本地客户选择，保持预约本身的草稿身份。"
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "New 恢复日历页面载入的默认语言及默认时区。",
+            "fields": [
+              "default_language",
+              "default_timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.identity"
+        ],
+        "changes": [
+          {
+            "object_id": "host.calendar.o.form",
+            "from_state": "新建草稿",
+            "to_state": "新建草稿",
+            "when": "点击 New 只重置本地客户资料",
+            "observation": 0,
+            "refs": [
+              "modalNew",
+              "controls"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.calendar.o.form",
+            "from_state": "编辑草稿",
+            "to_state": "编辑草稿",
+            "when": "点击 New 只重置本地客户资料",
+            "observation": 0,
+            "refs": [
+              "modalNew",
+              "controls"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "controls",
+        "script",
+        "modalNew",
+        "modalSubmit",
+        "modalAuth",
+        "modalId",
+        "mode",
+        "exists",
+        "identify"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.review",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.customer",
+        "entry": "已自动选中的客户详情",
+        "before": "在重读结果中找到对应编号",
+        "input": "当前批次、返回编号和本次输入",
+        "action": "核实选中行对应的记录编号、姓名、邮箱和电话等本次修改值。",
+        "after": "用重新搜索到的客户回填详情，Edit 可在操作允许时再用。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号匹配",
+            "where": "结果行与详情表单",
+            "what": "看到当前资料和本次角色可见的预约。"
+          },
+          {
+            "outcome": "partial",
+            "when": "新建保存后自动回填，接着只点击 Edit",
+            "where": "操作区",
+            "what": "有权删除时按钮可能已启用却仍被 Add 隐藏，手动点击结果行才会显式恢复。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "回显最新批次中与保存编号相同的客户。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "自动选中时重新渲染当前结果中带回的预约。",
+            "fields": [
+              "id",
+              "id_users_customer",
+              "id_users_provider",
+              "hash",
+              "start_datetime",
+              "end_datetime"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "回填已匹配客户，仍处于只读。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.save",
+          "host.customers.r.history"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "空白只读",
+            "to_state": "已回填待编辑",
+            "when": "在重查结果中找到保存返回的编号，自动回填成功。",
+            "observation": 0,
+            "refs": [
+              "saved",
+              "results",
+              "select",
+              "fill",
+              "reset"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "saved",
+        "select",
+        "fill",
+        "row",
+        "results",
+        "toolbar",
+        "visible",
+        "rows",
+        "appointments",
+        "reset",
+        "click",
+        "add",
+        "edit",
+        "payload",
+        "cancel"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.log",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.appointment",
+        "entry": "同一客户详情内的 Appointments",
+        "before": "已选中客户，详情收到其 appointments 数组",
+        "input": "客户编号与当前角色允许显示的预约",
+        "action": "在 Appointments 中按服务名、服务人员姓名、起止时间和人员时区辨认目标记录。",
+        "after": "随客户详情直接展示。没有额外的展开请求。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有可见记录",
+            "where": "Appointments",
+            "what": "每项按本页日期、时间格式显示开始和结束，另列人员时区名称，标题为可点击链接。"
+          },
+          {
+            "outcome": "empty",
+            "when": "传入空数组",
+            "where": "Appointments",
+            "what": "显示 no_records_found。不能据此推定客户从未预约。"
+          },
+          {
+            "outcome": "partial",
+            "when": "页面支持范围与返回数据不一致",
+            "where": "预约列表",
+            "what": "不匹配人员的行被跳过。原数组非空但全被跳过时未见补充空提示。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "遍历当前客户的可见集合，取每项编号、时间和预约链接。",
+            "fields": [
+              "id",
+              "hash",
+              "start_datetime",
+              "end_datetime",
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.provider",
+            "access": "read",
+            "detail": "显示人员姓名和时区对应文本。",
+            "fields": [
+              "first_name",
+              "last_name",
+              "timezone"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.service",
+            "access": "read",
+            "detail": "预约标题使用服务名。",
+            "fields": [
+              "name"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书在详情显示时以客户页初始化取得的支持人员清单复核每一条。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "页面按所取站点日期、时间格式展示客户预约起止。",
+            "fields": [
+              "date_format",
+              "time_format"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.history"
+        ]
+      },
+      "refs": [
+        "data",
+        "click",
+        "visible",
+        "times",
+        "rows",
+        "history",
+        "appointments",
+        "cast",
+        "appget",
+        "enrich",
+        "aptitle",
+        "sec",
+        "support"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.no_log",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.appointment",
+        "entry": "Appointments 空态",
+        "before": "当前客户返回空预约数组",
+        "input": "已选客户",
+        "action": "查看无记录提示，停止从该档案进入预约。",
+        "after": "没有可点击的预约标题。",
+        "observations": [
+          {
+            "outcome": "empty",
+            "when": "服务传入的预约数组为空",
+            "where": "Appointments",
+            "what": "显示无记录。"
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.history"
+        ]
+      },
+      "refs": [
+        "visible",
+        "rows",
+        "history"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.calendar",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.calendar",
+        "object_id": "host.customers.o.appointment",
+        "entry": "客户预约标题链接",
+        "before": "列表中存在目标预约",
+        "input": "当前行预约 hash",
+        "action": "点击带服务和服务人员姓名的预约标题，在打开的日历里核对预约日期和预填客户。",
+        "after": "日历重新按 hash 查找并判定权限及人员范围，允许时填入预约弹窗。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在匹配且人员范围允许",
+            "where": "日历",
+            "what": "默认视图定位预约起日，表格视图设置日期范围。两者均调用预约弹窗回填。"
+          },
+          {
+            "outcome": "empty",
+            "when": "链接过时或已不属当前人员范围",
+            "where": "日历",
+            "what": "未注入待编辑记录，不能据此打开预填。"
+          },
+          {
+            "outcome": "denied",
+            "when": "登录但无预约查看权",
+            "where": "响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "查找 hash 首个匹配的非不可用预约，还需通过人员范围。",
+            "fields": [
+              "hash",
+              "id",
+              "id_users_provider",
+              "id_users_customer",
+              "start_datetime",
+              "end_datetime"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "为获准的预约加载当前客户，填入预约弹窗。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书点击链接时再次按当前秘书和提供者编号确认支持关系。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "日历视图未被请求覆盖时读取登录人员的个人视图偏好。",
+            "fields": [
+              "id_users",
+              "calendar_view"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "update",
+            "detail": "进入目标日历时保存带预约 hash 的目的地址。",
+            "fields": [
+              "dest_url"
+            ]
+          },
+          {
+            "object_id": "host.calendar.o.form",
+            "access": "update",
+            "detail": "有权预填时将本次预约、服务和客户编号等放到编辑弹窗。",
+            "fields": [
+              "id",
+              "id_users_provider",
+              "id_users_customer",
+              "id_services",
+              "hash",
+              "start_datetime",
+              "end_datetime",
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.calendar"
+        ]
+      },
+      "refs": [
+        "reschedule",
+        "candidate",
+        "script",
+        "populate",
+        "goto",
+        "table",
+        "rows",
+        "appget",
+        "enrich",
+        "supported",
+        "sec",
+        "support",
+        "seed"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.direct",
+      "fields": {
+        "actor": "按编号查看客户的后台客户端",
+        "configuration": [
+          "初始管理员、服务人员和秘书 customers=15，客户为 0。按当前角色的 customers.view、add、edit、delete 分别判权。",
+          "预约设置 limit_customer_access 初始关闭。开启后管理员可访问所有客户，服务人员仅限与自己有预约者，秘书仅限与其支持的人员有预约者。"
+        ],
+        "prerequisites": [
+          "GET 请求，已有正整数客户编号，当前账号有查看权及客户访问权。"
+        ],
+        "preparation": [
+          "核对客户角色及编号。需要预约列表时依据客户搜索响应。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "用 GET 请求并传正整数 customer_id",
+            "then": "先过查看权限，再进行编号及单客户范围核对。",
+            "otherwise": "非 GET 在方法检查处即失败。编号非法时返回 400。",
+            "refs": [
+              "find",
+              "method",
+              "postfind",
+              "error"
+            ],
+            "behavior_id": "host.customers.b.find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.view",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "find",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按用户编号重新查到的角色为管理员，或 limit_customer_access 关闭",
+            "then": "放行单个客户的访问范围检查，独立操作权限仍需通过。",
+            "otherwise": "开关开启后服务人员与秘书按预约关联逐个判断，其余非管理员角色不通过。",
+            "refs": [
+              "find",
+              "access",
+              "defaultlimit"
+            ],
+            "behavior_id": "host.customers.b.find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是服务人员，能按自身编号和客户编号找到预约表记录",
+            "then": "该客户通过范围检查，没有附加日期或状态条件。",
+            "otherwise": "查不到则不通过返回 403。",
+            "refs": [
+              "find",
+              "access",
+              "appquery"
+            ],
+            "behavior_id": "host.customers.b.find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是秘书，至少一位当前支持人员与目标客户有预约表记录",
+            "then": "该客户通过范围检查，任意一位满足即可。",
+            "otherwise": "没有支持人员或都不匹配则不通过返回 403。",
+            "refs": [
+              "find",
+              "access",
+              "appquery",
+              "support",
+              "sec"
+            ],
+            "behavior_id": "host.customers.b.find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "通过范围检查且编号属于已有客户",
+            "then": "返回单条客户，不附带搜索中的预约数组。",
+            "otherwise": "获准查找但编号不存在或角色不符，返回参数异常。",
+            "refs": [
+              "find",
+              "one",
+              "appointments"
+            ],
+            "behavior_id": "host.customers.b.find"
+          }
+        ]
+      },
+      "refs": [
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "find",
+        "one",
+        "postfind",
+        "appointments"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.find",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.direct",
+        "object_id": "host.customers.o.customer",
+        "entry": "GET customers/find",
+        "before": "可按编号访问后台客户接口",
+        "input": "正整数 customer_id",
+        "action": "直接按客户编号请求并核对客户详情。",
+        "after": "按客户角色与编号读取原始客户记录，没有搜索端追加的预约集合。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号合规、可访问且匹配",
+            "where": "响应",
+            "what": "返回单条客户。"
+          },
+          {
+            "outcome": "denied",
+            "when": "无查看权或无权查看该客户",
+            "where": "响应",
+            "what": "403。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "参数非法，或获准读取但对应客户不存在",
+            "where": "响应",
+            "what": "参数异常 400。"
+          },
+          {
+            "outcome": "failure",
+            "when": "实际调用封装的 POST find",
+            "where": "响应",
+            "what": "服务要求 GET，方法检查不通过。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "严格按客户角色和 id 读取。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "mobile_number",
+              "state",
+              "create_datetime",
+              "update_datetime",
+              "id_roles"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "逐客户判断访问范围前读取限制开关。",
+            "fields": [
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书受限时按秘书编号取支持的服务人员，核对其与客户的预约关系。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "仅在访问限制要求匹配时按客户和人员编号查预约表，有记录即通过相应范围判断。",
+            "fields": [
+              "id_users_customer",
+              "id_users_provider"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.scope"
+        ]
+      },
+      "refs": [
+        "find",
+        "one",
+        "postfind",
+        "method",
+        "ajax",
+        "error",
+        "mask",
+        "access",
+        "appquery",
+        "support",
+        "sec"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.customers.o.customer",
+      "fields": {
+        "name": "客户档案",
+        "identity": [
+          "users.id，且 id_roles 对应 customer",
+          "未提供编号时可先通过非空邮箱找到原客户"
+        ],
+        "attributes": [
+          "first_name 最多 100、last_name 和 email 各 120、phone_number 最多 60、address、city、zip_code 各 120，另有 notes、timezone、language。以上长度来自此页文本框。",
+          "语言、时区在新建时取默认配置，已保存资料回填时缺语言则取 english。仅 LDAP 启用时出现 ldap_dn，限 100。",
+          "custom_field_1 至 custom_field_5 逐项按显示及必填配置呈现，文本框各限 120。",
+          "搜索还覆盖 mobile_number、state。客户页无对应输入，后台允许字段含 state、不含 mobile_number。",
+          "create_datetime 保留创建时间，update_datetime 每次保存更新。"
+        ],
+        "states": [
+          "尚未建立",
+          "已保存",
+          "按编号保存",
+          "按邮箱复用",
+          "已删除"
+        ],
+        "associations": [
+          {
+            "target_id": "host.customers.o.appointment",
+            "description": "一名客户可有零至多条预约，按 id_users_customer 关联。删除客户时关联预约表行级联删除。"
+          },
+          {
+            "target_id": "host.customers.o.consent",
+            "description": "按 id_users 关联同意记录。早期或无编号记录仅在非空邮箱匹配时一并去标识。"
+          },
+          {
+            "target_id": "host.customers.o.field",
+            "description": "每位客户有五个可配置扩展字段槽。"
+          },
+          {
+            "target_id": "host.customers.o.event",
+            "description": "后台保存或手动删除触发对应客户事件。"
+          },
+          {
+            "target_id": "host.customers.o.editor",
+            "description": "表单含本地草稿和当前批次的显示资料。"
+          }
+        ]
+      },
+      "refs": [
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill",
+        "allowed",
+        "list",
+        "mode",
+        "identify",
+        "insert",
+        "patch",
+        "delete",
+        "roleid",
+        "mandatory",
+        "duplicate",
+        "saved",
+        "one",
+        "toolbar",
+        "click",
+        "add",
+        "edit",
+        "cancel",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.add",
+      "fields": {
+        "actor": "录入客户的后台用户",
+        "configuration": [
+          "初始管理员、服务人员和秘书 customers=15，客户为 0。按当前角色的 customers.view、add、edit、delete 分别判权。",
+          "预约设置 limit_customer_access 初始关闭。开启后管理员可访问所有客户，服务人员仅限与自己有预约者，秘书仅限与其支持的人员有预约者。",
+          "未有既存配置时名、姓、邮箱、电话默认必填，地址、城市、邮编默认选填。5 个自定义字段初始均不显示、不必填、标签为空。",
+          "只有 customers.add 且限制关闭或为管理员才显示 Add，服务端同样检查。"
+        ],
+        "prerequisites": [
+          "从页面新建还需 view。填写本页当前必填项。若要新建独立记录，不要使用另一客户的非空邮箱。"
+        ],
+        "preparation": [
+          "记住本次姓名、邮箱、电话或备注。可选此前未被任何客户使用的邮箱来辨别新增和复用。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "已具 customers.add 且客户限制关闭或当前角色为管理员",
+            "then": "显示 Add。",
+            "otherwise": "缺少新增权或限制开启且非管理员时没有 Add。",
+            "refs": [
+              "buttons",
+              "data",
+              "vars",
+              "defaultlimit",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.begin"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "点击 Add",
+            "then": "清空编号和预约区，按站点默认值选取时区、语言，显示已配置的星号与 Save、Cancel，隐藏 Delete。",
+            "otherwise": "点已有结果行时从缓存填原资料，并按删除权显示删除操作。",
+            "refs": [
+              "buttons",
+              "toolbar",
+              "add",
+              "reset",
+              "data",
+              "click",
+              "fill"
+            ],
+            "behavior_id": "host.customers.b.begin"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "尚未发出保存且上次检验未通过",
+            "then": "在原表单更正标错字段，下次保存会先清掉原错误标记再检查。",
+            "refs": [
+              "required",
+              "valid",
+              "payload",
+              "toolbar"
+            ],
+            "behavior_id": "host.customers.b.fix"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "限制开启且会话角色并非管理员",
+            "then": "即使有新增权也先返回 403，未按邮箱查重或复用。",
+            "otherwise": "管理员或未开启限制时通过这一步，仍需具备 customers.add。",
+            "refs": [
+              "store",
+              "defaultlimit",
+              "mode"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "无编号且非空邮箱已属于客户角色用户",
+            "then": "先找回原编号，再按已有客户校验和更新。保留原创建时间。",
+            "otherwise": "未命中邮箱则走新增。空邮箱不匹配，是否可保存仍取决于邮箱必填开关。",
+            "refs": [
+              "mode",
+              "exists",
+              "identify",
+              "patch",
+              "duplicate",
+              "roleid"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "请求走 store 但记录内给了非空编号",
+            "then": "按该编号执行客户角色存在性及更新校验，权限仍在 store 入口检查新增权和限制开关。",
+            "otherwise": "普通 Add 表单编号为空，只有邮箱匹配才会复用。",
+            "refs": [
+              "store",
+              "allowed",
+              "mode",
+              "roleid",
+              "patch"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.add",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "store",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "表单没有已有客户编号",
+            "then": "发送 store 请求。",
+            "otherwise": "表单已有编号则改走 update。",
+            "refs": [
+              "payload",
+              "route",
+              "post",
+              "put"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "本页 required 字段没有空串，提供的邮箱、电话分别通过客户端格式检查",
+            "then": "按表单组装客户。语言无值时组装为 english。",
+            "otherwise": "页面提示原因并停留，未发本次请求。页面的必填检查还覆盖语言、时区和展示且要求填写的扩展项。",
+            "refs": [
+              "payload",
+              "required",
+              "valid",
+              "format",
+              "first",
+              "phone",
+              "city",
+              "lang",
+              "other",
+              "custom",
+              "data",
+              "html",
+              "vars"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按本次保存时读取的七个 require 开关，要求的名、姓、邮箱、电话、地址、城市和邮编都有值",
+            "then": "继续其他客户检查。",
+            "otherwise": "任一要求项被判空则保存前拒绝。此处未复查自定义项、语言和时区是否必填。",
+            "refs": [
+              "store",
+              "allowed",
+              "mandatory",
+              "mode",
+              "defaults",
+              "keep"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提供了非空邮箱",
+            "then": "不论是否必填均要通过邮箱格式和其他客户重名检查。",
+            "otherwise": "空邮箱且未要求邮箱则跳过这两项检查。",
+            "refs": [
+              "store",
+              "mandatory",
+              "duplicate",
+              "mode"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "处理完成并返回客户编号",
+            "then": "显示保存成功，退出编辑，清空关键词后按当前上限重查。",
+            "otherwise": "请求被拦截或返回错误时不运行该成功回调。",
+            "refs": [
+              "store",
+              "saved",
+              "results",
+              "select"
+            ],
+            "behavior_id": "host.customers.b.add"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "存在动作列表命中客户保存事件的订阅",
+            "then": "将动作及客户资料发往匹配地址。外部请求异常会被记录。",
+            "otherwise": "未命中则不发送。后台操作成功也不证明对方已收到。",
+            "refs": [
+              "store",
+              "webhook",
+              "send"
+            ],
+            "behavior_id": "host.customers.b.add"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "page",
+        "data",
+        "html",
+        "vars",
+        "buttons",
+        "toolbar",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill",
+        "defaults",
+        "keep",
+        "customdefault",
+        "store",
+        "mode",
+        "exists",
+        "identify"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.begin",
+      "fields": {
+        "capability_id": "host.customers.add",
+        "context_id": "host.customers.c.add",
+        "object_id": "host.customers.o.customer",
+        "entry": "Customers → Add",
+        "before": "有新增入口",
+        "input": "本次联系资料和偏好",
+        "action": "点 Add，填写配置要求的字段，选择 Language 和 Timezone，补齐需填写的自定义字段。",
+        "after": "清空编号和预约区，启用编辑，默认取配置语言和时区，隐藏删除并禁用筛选按钮。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "允许新增",
+            "where": "表单",
+            "what": "显示必填标记、Save 和 Cancel。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺少新增权限，或打开限制且非管理员",
+            "where": "列表",
+            "what": "不显示 Add。"
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.required"
+        ],
+        "effects": [
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "读取新增按钮所用的客户访问限制以及本页当前的必填和自定义设置。",
+            "fields": [
+              "limit_customer_access",
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "display_custom_field_1",
+              "display_custom_field_2",
+              "display_custom_field_3",
+              "display_custom_field_4",
+              "display_custom_field_5",
+              "require_custom_field_1",
+              "require_custom_field_2",
+              "require_custom_field_3",
+              "require_custom_field_4",
+              "require_custom_field_5",
+              "label_custom_field_1",
+              "label_custom_field_2",
+              "label_custom_field_3",
+              "label_custom_field_4",
+              "label_custom_field_5"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "重置时从页面载入的系统默认语言和时区开始填单。",
+            "fields": [
+              "default_timezone",
+              "default_language"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "重置资料和预约，启用新建输入。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "空白只读",
+            "to_state": "新建草稿",
+            "when": "Add 可用且已点击。",
+            "observation": 0,
+            "refs": [
+              "buttons",
+              "reset",
+              "add"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "已回填待编辑",
+            "to_state": "新建草稿",
+            "when": "Add 可用且已点击。",
+            "observation": 0,
+            "refs": [
+              "buttons",
+              "reset",
+              "add"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "page",
+        "data",
+        "html",
+        "vars",
+        "buttons",
+        "toolbar",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "add",
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.add",
+      "fields": {
+        "capability_id": "host.customers.add",
+        "context_id": "host.customers.c.add",
+        "object_id": "host.customers.o.customer",
+        "entry": "Customers → Add → Save",
+        "before": "新增表单，隐藏编号为空。",
+        "input": "新增表单内容",
+        "action": "核对客户邮箱和本次资料。补齐必填项后点 Save。",
+        "after": "客户端校验通过才提交。后台保存客户并返回最终编号，随后重新取数。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "后台通知与列表",
+            "what": "出现客户已保存提示，退出编辑，清空关键词并按返回编号尝试回显。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必填未完成、非空邮箱或电话格式不合规",
+            "where": "表单",
+            "what": "对应字段标错并显示原因，停止提交，可修正后再次保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "权限不足或当前访问范围不允许",
+            "where": "响应",
+            "what": "403，不进入成功回调。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "后台字段校验不通过",
+            "where": "响应及消息框",
+            "what": "返回错误信息，不自动清空表单重查。"
+          },
+          {
+            "outcome": "partial",
+            "when": "新建输入邮箱命中已有客户",
+            "where": "响应与刷新后的详情",
+            "what": "返回已有客户编号并更新该资料，不新建第二位客户。仅该编号位于新一批可见结果时才回显。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "create",
+            "detail": "无编号，未匹配已有非空邮箱且通过校验时建立客户。",
+            "fields": [
+              "id",
+              "id_roles",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "update_datetime",
+              "create_datetime"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "update",
+            "detail": "非空邮箱匹配已有客户时复用其编号，改写本次提交的客户字段。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.event",
+            "access": "publish",
+            "detail": "按最终编号重读客户后触发保存事件。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "无编号时按客户角色和非空邮箱查已有编号，保存后以最终编号重取客户。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.field",
+            "access": "read",
+            "detail": "按本页显示和必填设置检查输入，模型复查七项基本字段。",
+            "fields": [
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "display_custom_field_1",
+              "display_custom_field_2",
+              "display_custom_field_3",
+              "display_custom_field_4",
+              "display_custom_field_5",
+              "require_custom_field_1",
+              "require_custom_field_2",
+              "require_custom_field_3",
+              "require_custom_field_4",
+              "require_custom_field_5",
+              "label_custom_field_1",
+              "label_custom_field_2",
+              "label_custom_field_3",
+              "label_custom_field_4",
+              "label_custom_field_5"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "新增读取限制开关，保存时复查七项必填设置。",
+            "fields": [
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "detail": "调用客户保存事件时读取当前订阅并匹配动作。",
+            "fields": [
+              "id",
+              "url",
+              "actions",
+              "is_ssl_verified"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "本地读取输入并标记错误，成功时重置详情。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.required",
+          "host.customers.r.identity",
+          "host.customers.r.save",
+          "host.customers.r.notify"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "尚未建立",
+            "when": "页面检验拦截，未发请求",
+            "observation": 1,
+            "refs": [
+              "required",
+              "valid",
+              "payload"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "若输入邮箱对应已有客户，页面检验拦截，未发请求",
+            "observation": 1,
+            "refs": [
+              "required",
+              "valid",
+              "payload",
+              "mode",
+              "exists"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "尚未建立",
+            "when": "操作权限或访问检查提前拒绝",
+            "observation": 2,
+            "refs": [
+              "store"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "若输入邮箱对应已有客户，操作权限或访问检查提前拒绝",
+            "observation": 2,
+            "refs": [
+              "store",
+              "mode",
+              "exists"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "尚未建立",
+            "when": "名姓等必填项或邮箱校验未通过，未执行模型写入",
+            "observation": 3,
+            "refs": [
+              "mode",
+              "mandatory",
+              "duplicate"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "若输入邮箱对应已有客户，名姓等必填项或邮箱校验未通过，未执行模型写入",
+            "observation": 3,
+            "refs": [
+              "mode",
+              "mandatory",
+              "duplicate",
+              "exists"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "已保存",
+            "when": "未提供编号且未匹配已有邮箱，通过校验后创建独立客户",
+            "observation": 0,
+            "refs": [
+              "mode",
+              "exists",
+              "insert",
+              "store",
+              "saved"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "按邮箱复用",
+            "when": "未提供编号但邮箱已对应客户，实际以该编号更新",
+            "observation": 4,
+            "refs": [
+              "mode",
+              "exists",
+              "identify",
+              "patch",
+              "store"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "新建草稿",
+            "to_state": "空白只读",
+            "when": "请求成功，已重置但尚未重查回填。",
+            "observation": 0,
+            "refs": [
+              "saved",
+              "reset"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "新建草稿",
+            "to_state": "新建草稿",
+            "when": "前端校验未通过，未发送。",
+            "observation": 1,
+            "refs": [
+              "payload",
+              "required",
+              "valid"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "新建草稿",
+            "to_state": "空白只读",
+            "when": "按邮箱复用原编号后收到成功响应，页面同样先重置。",
+            "observation": 4,
+            "refs": [
+              "saved",
+              "reset",
+              "mode",
+              "exists",
+              "identify"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill",
+        "route",
+        "saved",
+        "allowed",
+        "only",
+        "roleid",
+        "mandatory",
+        "duplicate",
+        "mode",
+        "exists",
+        "identify",
+        "insert",
+        "patch",
+        "webhook",
+        "send",
+        "required",
+        "valid",
+        "format",
+        "add",
+        "post",
+        "store",
+        "ajax",
+        "error",
+        "mask",
+        "one",
+        "data",
+        "html",
+        "vars",
+        "results",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.edit",
+      "fields": {
+        "capability_id": "host.customers.edit",
+        "context_id": "host.customers.c.change",
+        "object_id": "host.customers.o.customer",
+        "entry": "客户详情 → Save",
+        "before": "当前资料已选中，可直接编辑或点 Edit。",
+        "input": "原编号及修改后的资料",
+        "action": "修改当前客户的电话、联系地址或其他资料，核对是否仍属于原客户。补齐必填项后点 Save。",
+        "after": "客户端校验通过才提交。后台保存客户并返回最终编号，随后重新取数。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "后台通知与列表",
+            "what": "出现客户已保存提示，退出编辑，清空关键词并按返回编号尝试回显。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必填未完成、非空邮箱或电话格式不合规",
+            "where": "表单",
+            "what": "对应字段标错并显示原因，停止提交，可修正后再次保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "权限不足或当前访问范围不允许",
+            "where": "响应",
+            "what": "403，不进入成功回调。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "后台字段校验不通过",
+            "where": "响应及消息框",
+            "what": "返回错误信息，不自动清空表单重查。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "修改后邮箱已被另一客户使用",
+            "where": "响应与提示",
+            "what": "报告邮箱已占用，不能把当前资料并入其他编号。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "update",
+            "detail": "按客户角色和给定编号更新允许字段及更新时间，未更换编号。",
+            "fields": [
+              "id",
+              "id_roles",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.event",
+            "access": "publish",
+            "detail": "按最终编号重读客户后触发保存事件。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "按编号和客户角色确认原记录，查同邮箱的其他客户，保存后按原编号重取。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "按限制开关检查客户范围，模型另复查七项基本必填设置。",
+            "fields": [
+              "limit_customer_access",
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书受限时按秘书编号取支持的服务人员，核对其与客户的预约关系。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "仅在访问限制要求匹配时按客户和人员编号查预约表，有记录即通过相应范围判断。",
+            "fields": [
+              "id_users_customer",
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.field",
+            "access": "read",
+            "detail": "按本页显示和必填设置检查输入，模型复查七项基本字段。",
+            "fields": [
+              "require_first_name",
+              "require_last_name",
+              "require_email",
+              "require_phone_number",
+              "require_address",
+              "require_city",
+              "require_zip_code",
+              "display_custom_field_1",
+              "display_custom_field_2",
+              "display_custom_field_3",
+              "display_custom_field_4",
+              "display_custom_field_5",
+              "require_custom_field_1",
+              "require_custom_field_2",
+              "require_custom_field_3",
+              "require_custom_field_4",
+              "require_custom_field_5",
+              "label_custom_field_1",
+              "label_custom_field_2",
+              "label_custom_field_3",
+              "label_custom_field_4",
+              "label_custom_field_5"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "detail": "调用客户保存事件时读取当前订阅并匹配动作。",
+            "fields": [
+              "id",
+              "url",
+              "actions",
+              "is_ssl_verified"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "本地读取输入并标记错误，成功时重置详情。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.required",
+          "host.customers.r.identity",
+          "host.customers.r.save",
+          "host.customers.r.notify",
+          "host.customers.r.scope"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "页面检验拦截，未发请求",
+            "observation": 1,
+            "refs": [
+              "required",
+              "valid",
+              "payload"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "操作权限或访问检查提前拒绝",
+            "observation": 2,
+            "refs": [
+              "update"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "名姓等必填项或邮箱校验未通过，未执行模型写入",
+            "observation": 3,
+            "refs": [
+              "mode",
+              "mandatory",
+              "duplicate"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "按编号保存",
+            "when": "编号属于原客户，保存更新成功",
+            "observation": 0,
+            "refs": [
+              "click",
+              "payload",
+              "update",
+              "patch",
+              "saved"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "另一客户已使用该邮箱，本次修改未能写入",
+            "observation": 4,
+            "refs": [
+              "mode",
+              "duplicate",
+              "patch"
+            ],
+            "outcome": "conflict"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "空白只读",
+            "when": "请求成功，已重置但尚未重查回填。",
+            "observation": 0,
+            "refs": [
+              "saved",
+              "reset"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "选中编辑",
+            "when": "前端校验未通过，未发送。",
+            "observation": 1,
+            "refs": [
+              "payload",
+              "required",
+              "valid"
+            ],
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "refs": [
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill",
+        "route",
+        "saved",
+        "allowed",
+        "only",
+        "roleid",
+        "mandatory",
+        "duplicate",
+        "mode",
+        "exists",
+        "identify",
+        "insert",
+        "patch",
+        "webhook",
+        "send",
+        "required",
+        "valid",
+        "format",
+        "click",
+        "edit",
+        "put",
+        "update",
+        "ajax",
+        "error",
+        "mask",
+        "one",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "data",
+        "html",
+        "vars"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.change",
+      "fields": {
+        "actor": "维护已有客户的后台用户",
+        "configuration": [
+          "初始管理员、服务人员和秘书 customers=15，客户为 0。按当前角色的 customers.view、add、edit、delete 分别判权。",
+          "预约设置 limit_customer_access 初始关闭。开启后管理员可访问所有客户，服务人员仅限与自己有预约者，秘书仅限与其支持的人员有预约者。",
+          "未有既存配置时名、姓、邮箱、电话默认必填，地址、城市、邮编默认选填。5 个自定义字段初始均不显示、不必填、标签为空。",
+          "Edit 和 Delete 分别按操作权限渲染。点行也会直接进入编辑状态，实际更新和删除仍逐项检查。"
+        ],
+        "prerequisites": [
+          "先具备查看权并找到目标。修改另须 customers.edit，删除另须 customers.delete，二者还须通过该客户的访问判断。"
+        ],
+        "preparation": [
+          "保持所选编号，核实当前资料和相关预约，特别留意预约区可能只显示其中一部分。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前有 customers.edit",
+            "then": "页面提供 Edit。自动选中后可以用它开始改，手动点击客户行也会进入编辑。",
+            "otherwise": "Edit 不显示。手动点行触发的表单状态不能替代服务端编辑权限。",
+            "refs": [
+              "toolbar",
+              "click",
+              "edit",
+              "select",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按用户编号重新查到的角色为管理员，或 limit_customer_access 关闭",
+            "then": "放行单个客户的访问范围检查，独立操作权限仍需通过。",
+            "otherwise": "开关开启后服务人员与秘书按预约关联逐个判断，其余非管理员角色不通过。",
+            "refs": [
+              "update",
+              "access",
+              "defaultlimit"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是服务人员，能按自身编号和客户编号找到预约表记录",
+            "then": "该客户通过范围检查，没有附加日期或状态条件。",
+            "otherwise": "查不到则不通过返回 403。",
+            "refs": [
+              "update",
+              "access",
+              "appquery"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是秘书，至少一位当前支持人员与目标客户有预约表记录",
+            "then": "该客户通过范围检查，任意一位满足即可。",
+            "otherwise": "没有支持人员或都不匹配则不通过返回 403。",
+            "refs": [
+              "update",
+              "access",
+              "appquery",
+              "support",
+              "sec"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交非空编号，角色为客户，非空邮箱未占用其他客户",
+            "then": "更新该编号的字段与更新时间，保留创建时间。",
+            "otherwise": "错误编号或非客户身份先拒绝。邮箱与另一客户冲突时拒绝编辑，不并入该客户。",
+            "refs": [
+              "mode",
+              "roleid",
+              "duplicate",
+              "patch"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.edit",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "update",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "表单已带客户编号",
+            "then": "附带该编号发送 update 请求。",
+            "otherwise": "表单编号清空则改走 store。",
+            "refs": [
+              "payload",
+              "route",
+              "post",
+              "put"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "本页 required 字段没有空串，提供的邮箱、电话分别通过客户端格式检查",
+            "then": "按表单组装客户。语言无值时组装为 english。",
+            "otherwise": "页面提示原因并停留，未发本次请求。页面的必填检查还覆盖语言、时区和展示且要求填写的扩展项。",
+            "refs": [
+              "payload",
+              "required",
+              "valid",
+              "format",
+              "first",
+              "phone",
+              "city",
+              "lang",
+              "other",
+              "custom",
+              "data",
+              "html",
+              "vars"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按本次保存时读取的七个 require 开关，要求的名、姓、邮箱、电话、地址、城市和邮编都有值",
+            "then": "继续其他客户检查。",
+            "otherwise": "任一要求项被判空则保存前拒绝。此处未复查自定义项、语言和时区是否必填。",
+            "refs": [
+              "update",
+              "allowed",
+              "mandatory",
+              "mode",
+              "defaults",
+              "keep"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提供了非空邮箱",
+            "then": "不论是否必填均要通过邮箱格式和其他客户重名检查。",
+            "otherwise": "空邮箱且未要求邮箱则跳过这两项检查。",
+            "refs": [
+              "update",
+              "mandatory",
+              "duplicate",
+              "mode"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "处理完成并返回客户编号",
+            "then": "显示保存成功，退出编辑，清空关键词后按当前上限重查。",
+            "otherwise": "请求被拦截或返回错误时不运行该成功回调。",
+            "refs": [
+              "update",
+              "saved",
+              "results",
+              "select"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "存在动作列表命中客户保存事件的订阅",
+            "then": "将动作及客户资料发往匹配地址。外部请求异常会被记录。",
+            "otherwise": "未命中则不发送。后台操作成功也不证明对方已收到。",
+            "refs": [
+              "update",
+              "webhook",
+              "send"
+            ],
+            "behavior_id": "host.customers.b.edit"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "取消时表单有已选客户编号",
+            "then": "清空后从原结果按编号恢复客户和可见预约，不重新读取服务器。",
+            "otherwise": "编号为空直接放弃新建表单，不创建客户。",
+            "refs": [
+              "cancel",
+              "reset",
+              "select",
+              "fill",
+              "visible"
+            ],
+            "behavior_id": "host.customers.b.cancel"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前角色有 customers.delete 且点选已有客户进入编辑",
+            "then": "显示 Delete 入口。",
+            "otherwise": "无删除权不生成这个按钮，新建时也会隐藏。",
+            "refs": [
+              "toolbar",
+              "click",
+              "add",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "确认框中再次选择 Delete",
+            "then": "发送隐藏客户编号，随后关闭确认框。",
+            "otherwise": "Cancel 只关闭确认框，保留当前客户。",
+            "refs": [
+              "confirm",
+              "del"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "会话角色允许 customers.delete",
+            "then": "通过本次操作的权限检查。",
+            "otherwise": "返回 403，尚未进入相应资料操作。",
+            "refs": [
+              "destroy",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "按用户编号重新查到的角色为管理员，或 limit_customer_access 关闭",
+            "then": "放行单个客户的访问范围检查，独立操作权限仍需通过。",
+            "otherwise": "开关开启后服务人员与秘书按预约关联逐个判断，其余非管理员角色不通过。",
+            "refs": [
+              "destroy",
+              "access",
+              "defaultlimit"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是服务人员，能按自身编号和客户编号找到预约表记录",
+            "then": "该客户通过范围检查，没有附加日期或状态条件。",
+            "otherwise": "查不到则不通过返回 403。",
+            "refs": [
+              "destroy",
+              "access",
+              "appquery"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "限制开启且操作者是秘书，至少一位当前支持人员与目标客户有预约表记录",
+            "then": "该客户通过范围检查，任意一位满足即可。",
+            "otherwise": "没有支持人员或都不匹配则不通过返回 403。",
+            "refs": [
+              "destroy",
+              "access",
+              "appquery",
+              "support",
+              "sec"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "传入正整数 customer_id 且通过访问检查后找到该编号的客户",
+            "then": "先取原客户，再由删除方法按客户编号和角色复核。",
+            "otherwise": "非法编号或获准查询但客户不存在，均在写同意记录前拒绝。",
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "删除请求成功",
+            "then": "显示客户已删除提示，重置详情，按当前关键词重查。",
+            "otherwise": "取消确认时不重查也不调用客户删除事件。",
+            "refs": [
+              "destroy",
+              "removed",
+              "results"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "存在动作列表命中客户删除事件的订阅",
+            "then": "将动作及客户资料发往匹配地址。外部请求异常会被记录。",
+            "otherwise": "未命中则不发送。后台操作成功也不证明对方已收到。",
+            "refs": [
+              "destroy",
+              "webhook",
+              "send"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "客户角色和编号匹配，存在按 id_users 绑定的同意记录",
+            "then": "逐批解除用户关联，将这些记录的名、姓和邮箱替换为 [DELETED]。",
+            "otherwise": "角色或编号不符会先抛错，未开始处理同意记录。",
+            "refs": [
+              "destroy",
+              "one",
+              "delete",
+              "consent"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "客户原邮箱非空，另有相同邮箱且 id_users 为空的记录",
+            "then": "姓名和邮箱也被替换。",
+            "otherwise": "邮箱为空跳过邮箱匹配。已有其他用户编号的同邮箱记录不参与此步。",
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "客户行实际删除且预约外键生效",
+            "then": "以该客户编号关联的全部预约表行随之删除，包含普通用户在客户页看不到的记录。",
+            "refs": [
+              "destroy",
+              "one",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "Add 隐藏 Delete 后，同页保存新增、自动回填，再仅点击 Edit",
+            "then": "操作组显示，但没有单独恢复此前被隐藏的 Delete。",
+            "otherwise": "手动点选已有客户行时显式显示有权使用的 Delete。",
+            "refs": [
+              "toolbar",
+              "reset",
+              "click",
+              "add",
+              "edit",
+              "payload",
+              "saved",
+              "cancel",
+              "select",
+              "fill"
+            ],
+            "behavior_id": "host.customers.b.remove"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "page",
+        "data",
+        "html",
+        "vars",
+        "buttons",
+        "toolbar",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "defaultlimit",
+        "scopeconfig",
+        "first",
+        "phone",
+        "city",
+        "lang",
+        "other",
+        "custom",
+        "payload",
+        "reset",
+        "fill",
+        "defaults",
+        "keep",
+        "customdefault",
+        "click",
+        "update",
+        "destroy",
+        "appointments"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.cancel",
+      "fields": {
+        "capability_id": "host.customers.edit",
+        "context_id": "host.customers.c.change",
+        "object_id": "host.customers.o.customer",
+        "entry": "客户表单 Cancel",
+        "before": "正在新建或编辑",
+        "input": "原编号或空编号",
+        "action": "点击 Cancel，确认退出编辑。",
+        "after": "重置表单，原编号存在则从此前列表缓存重新回填，不触发写入。",
+        "observations": [
+          {
+            "outcome": "cancelled",
+            "when": "已有编号",
+            "where": "客户详情",
+            "what": "恢复先前选择及预约显示。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "新建时取消",
+            "where": "客户详情",
+            "what": "清空表单和预约区，不新增客户。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "有编号时通过当前结果恢复本地原资料。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "重置输入，有原编号时恢复缓存。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "取消编辑，未发送修改",
+            "observation": 0,
+            "refs": [
+              "cancel",
+              "select",
+              "fill"
+            ],
+            "outcome": "cancelled"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "尚未建立",
+            "when": "取消未发送的新增",
+            "observation": 1,
+            "refs": [
+              "cancel",
+              "reset"
+            ],
+            "outcome": "cancelled"
+          }
+        ]
+      },
+      "refs": [
+        "cancel",
+        "reset",
+        "select",
+        "fill",
+        "visible"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.remove",
+      "fields": {
+        "capability_id": "host.customers.remove",
+        "context_id": "host.customers.c.change",
+        "object_id": "host.customers.o.customer",
+        "entry": "已选客户 → Delete",
+        "before": "已进入现有客户编辑状态，具有删除权",
+        "input": "目标客户编号",
+        "action": "核对档案和当前可见预约后点 Delete。确认框中再次点 Delete 继续，或点 Cancel 保留。",
+        "after": "服务先获原客户资料，执行客户删除及关联处理，触发删除事件。完成后重置详情，按当前关键词刷新列表。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除成功",
+            "where": "通知、结果列表",
+            "what": "显示已删除并按当前搜索词刷新。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "确认框点 Cancel",
+            "where": "客户页",
+            "what": "只关闭确认框，仍保留当前记录。"
+          },
+          {
+            "outcome": "denied",
+            "when": "无删除权限或客户不属可访问范围",
+            "where": "响应",
+            "what": "403。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "不是正整数，或检查通过后未找到该客户",
+            "where": "响应",
+            "what": "返回参数异常。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "delete",
+            "detail": "校验存在且角色为客户，处理同意记录后删除用户。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "access": "update",
+            "detail": "按客户编号解除关联并替换姓名邮箱。非空原邮箱还匹配未关联的同邮箱记录。",
+            "fields": [
+              "id_users",
+              "first_name",
+              "last_name",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "delete",
+            "detail": "按 id_users_customer 外键级联删除该客户全部预约表行，超出当前人员可见范围的行也在内。",
+            "fields": [
+              "id_users_customer"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.event",
+            "access": "publish",
+            "detail": "将删除前取得的客户资料用于 CUSTOMER_DELETE。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "逐客户判断访问范围前读取限制开关。",
+            "fields": [
+              "limit_customer_access"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "detail": "秘书受限时按秘书编号取支持的服务人员，核对其与客户的预约关系。",
+            "fields": [
+              "id_users_provider",
+              "id_users_secretary"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "read",
+            "detail": "仅在访问限制要求匹配时按客户和人员编号查预约表，有记录即通过相应范围判断。",
+            "fields": [
+              "id_users_customer",
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "detail": "调用客户删除事件时读取当前订阅并匹配动作。",
+            "fields": [
+              "id",
+              "url",
+              "actions",
+              "is_ssl_verified"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "按客户编号和客户角色重新读取实际记录，以当前邮箱执行未关联同意记录匹配。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "删除成功后清空详情及关联预约。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.scope",
+          "host.customers.r.delete",
+          "host.customers.r.notify"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "确认仍为有效客户且删除客户行成功",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "当前人员可见",
+            "to_state": "随客户删除",
+            "when": "同一客户行实际删除并触发预约外键，不再检查服务人员范围",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "因人员范围被筛掉",
+            "to_state": "随客户删除",
+            "when": "同一客户行实际删除并触发预约外键，不再检查服务人员范围",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "客户删除后姓名邮箱已替换",
+            "when": "按客户编号关联且对应更新成功，解除编号时同时覆盖三个个人字段",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "无用户编号",
+            "to_state": "客户删除后姓名邮箱已替换",
+            "when": "无用户编号，与待删客户非空邮箱相同且对应更新成功",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "无用户编号",
+            "to_state": "无用户编号",
+            "when": "历史同意记录无用户编号，但客户邮箱为空或双方邮箱不匹配",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "已关联",
+            "when": "同邮箱却关联其他客户编号，不满足更新条件",
+            "observation": 0,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "取消确认",
+            "observation": 1,
+            "refs": [
+              "confirm"
+            ],
+            "outcome": "cancelled"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "已关联",
+            "when": "取消确认，未进入同意记录更新",
+            "observation": 1,
+            "refs": [
+              "confirm",
+              "delete"
+            ],
+            "outcome": "cancelled"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "当前人员可见",
+            "to_state": "当前人员可见",
+            "when": "取消确认，没有执行外键级联",
+            "observation": 1,
+            "refs": [
+              "confirm",
+              "delete",
+              "cascade"
+            ],
+            "outcome": "cancelled"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "操作权限或该客户访问检查拒绝",
+            "observation": 2,
+            "refs": [
+              "destroy",
+              "access"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "已关联",
+            "when": "操作权限或该客户访问检查拒绝，未进入同意记录更新",
+            "observation": 2,
+            "refs": [
+              "destroy",
+              "access",
+              "delete"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "当前人员可见",
+            "to_state": "当前人员可见",
+            "when": "操作权限或该客户访问检查拒绝，没有执行外键级联",
+            "observation": 2,
+            "refs": [
+              "destroy",
+              "access",
+              "delete",
+              "cascade"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "已关联",
+            "when": "非法编号或目标查找失败，未启动删除，未进入同意记录更新",
+            "observation": 3,
+            "refs": [
+              "destroy",
+              "one",
+              "delete"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "当前人员可见",
+            "to_state": "当前人员可见",
+            "when": "非法编号或目标查找失败，未启动删除，没有执行外键级联",
+            "observation": 3,
+            "refs": [
+              "destroy",
+              "one",
+              "delete",
+              "cascade"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "空白只读",
+            "when": "客户删除成功且走成功回调。",
+            "observation": 0,
+            "refs": [
+              "removed",
+              "reset"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "选中编辑",
+            "when": "确认框取消，没有触发删除回调。",
+            "observation": 1,
+            "refs": [
+              "confirm",
+              "removed"
+            ],
+            "outcome": "cancelled"
+          }
+        ]
+      },
+      "refs": [
+        "toolbar",
+        "click",
+        "confirm",
+        "del",
+        "destroy",
+        "one",
+        "delete",
+        "cascade",
+        "removed",
+        "webhook",
+        "send",
+        "ajax",
+        "error",
+        "mask",
+        "access",
+        "appquery",
+        "support",
+        "sec",
+        "reset"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.cli",
+      "fields": {
+        "actor": "可执行产品清理命令的操作人员",
+        "configuration": [
+          "data_retention_days 转为整数，大于 0 才进行客户资料清理。服务端日期按当前系统时区计算。"
+        ],
+        "prerequisites": [
+          "仅命令行环境允许调用 Console。清理运行到客户步骤后才读取留存期。"
+        ],
+        "preparation": [
+          "以执行时刻倒推界限，核实候选客户完整预约集合，普通后台列表可能因角色裁剪而不完整。"
+        ],
+        "conditions": [
+          {
+            "stage": "background",
+            "kind": "data",
+            "when": "客户角色和编号匹配，存在按 id_users 绑定的同意记录",
+            "then": "逐批解除用户关联，将这些记录的名、姓和邮箱替换为 [DELETED]。",
+            "otherwise": "角色或编号不符会先抛错，未开始处理同意记录。",
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete",
+              "consent"
+            ],
+            "behavior_id": "host.customers.b.purge"
+          },
+          {
+            "stage": "background",
+            "kind": "scope",
+            "when": "客户原邮箱非空，另有相同邮箱且 id_users 为空的记录",
+            "then": "姓名和邮箱也被替换。",
+            "otherwise": "邮箱为空跳过邮箱匹配。已有其他用户编号的同邮箱记录不参与此步。",
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "behavior_id": "host.customers.b.purge"
+          },
+          {
+            "stage": "background",
+            "kind": "scope",
+            "when": "客户行实际删除且预约外键生效",
+            "then": "以该客户编号关联的全部预约表行随之删除，包含普通用户在客户页看不到的记录。",
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "behavior_id": "host.customers.b.purge"
+          },
+          {
+            "stage": "entry",
+            "kind": "scope",
+            "when": "在命令行环境执行 console cleanup",
+            "then": "依次执行会话、日志、缓存和客户清理。",
+            "otherwise": "非命令行访问在控制器入口直接退出。",
+            "refs": [
+              "cli",
+              "usage",
+              "command",
+              "cleanup"
+            ],
+            "behavior_id": "host.customers.b.run"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "执行到客户清理步骤时，当前 data_retention_days 转整数后大于 0",
+            "then": "按运行时刻减对应天数得到截止时间，非空默认时区用于系统日期计算。",
+            "otherwise": "小于或等于 0 则生成停用提示并跳过本次客户清理。",
+            "refs": [
+              "days",
+              "command",
+              "cleanup",
+              "stop",
+              "configread",
+              "tzbase"
+            ],
+            "behavior_id": "host.customers.b.run"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "留存天数转整数不大于 0",
+            "then": "返回停用信息，未进入候选客户查询。",
+            "otherwise": "正数才进入客户筛选。",
+            "refs": [
+              "stop",
+              "output"
+            ],
+            "behavior_id": "host.customers.b.disabled"
+          },
+          {
+            "stage": "background",
+            "kind": "time",
+            "when": "客户创建时间严格早于截止点",
+            "then": "继续检查该客户是否受关联预约保护。",
+            "otherwise": "创建时间等于或晚于截止点的客户保留。这里只检查创建时间，没有用最后更新时间。",
+            "refs": [
+              "cutoff",
+              "stop"
+            ],
+            "behavior_id": "host.customers.b.eligible"
+          },
+          {
+            "stage": "background",
+            "kind": "scope",
+            "when": "预约表中存在关联此客户且结束时间大于或等于截止点的行",
+            "then": "该客户排除在清理集合之外，无日期上限，也没有按预约状态或当前用户范围裁剪。",
+            "otherwise": "没有预约，或全部结束于截止点以前，且客户本身足够早时才进入清理。",
+            "refs": [
+              "cutoff"
+            ],
+            "behavior_id": "host.customers.b.eligible"
+          },
+          {
+            "stage": "background",
+            "kind": "role",
+            "when": "用户所属角色为 customer",
+            "then": "按编号在本批候选中去重。",
+            "otherwise": "非客户角色不参与这次用户删除。",
+            "refs": [
+              "cutoff"
+            ],
+            "behavior_id": "host.customers.b.eligible"
+          },
+          {
+            "stage": "background",
+            "kind": "state",
+            "when": "客户已进入本批候选且删除模型正常返回",
+            "then": "本次计数加一并继续下一条。",
+            "otherwise": "若抛出 Exception，生成失败信息、不增加该项计数，继续其他客户。未见删除过程中全部操作的统一回滚。",
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "behavior_id": "host.customers.b.purge"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "客户循环正常结束",
+            "then": "输出按正常返回累计的总数。单项进度和错误同样写到输出对象，不能保证最后仍能看到每条明细。",
+            "refs": [
+              "remove",
+              "output"
+            ],
+            "behavior_id": "host.customers.b.purge"
+          },
+          {
+            "stage": "background",
+            "kind": "data",
+            "when": "候选查询为空",
+            "then": "没有进入逐项删除，汇总数为 0。",
+            "otherwise": "有候选但均抛出被捕获的异常也可能汇总为 0。",
+            "refs": [
+              "cutoff",
+              "remove",
+              "output"
+            ],
+            "behavior_id": "host.customers.b.none"
+          }
+        ]
+      },
+      "refs": [
+        "days",
+        "cli",
+        "command",
+        "usage",
+        "cleanup",
+        "stop",
+        "cutoff",
+        "remove",
+        "delete",
+        "cascade",
+        "consent",
+        "output",
+        "appointments",
+        "tzbase",
+        "configread"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.purge",
+      "fields": {
+        "capability_id": "host.customers.retention",
+        "context_id": "host.customers.c.cli",
+        "object_id": "host.customers.o.customer",
+        "entry": "客户清理结果",
+        "before": "存在符合条件的旧客户",
+        "input": "候选客户编号及其关联资料",
+        "action": "等待本次清理结束，核对最终删除数量。",
+        "after": "依次调用客户删除逻辑，处理同意记录并级联清除预约。没有调用后台手动删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除方法正常返回",
+            "where": "清理输出",
+            "what": "按成功返回次数累计并输出总数。"
+          },
+          {
+            "outcome": "partial",
+            "when": "个别客户抛出 Exception",
+            "where": "清理输出",
+            "what": "为失败编号生成错误信息后继续，该项不计入成功数。最终汇总不能证明任一指定客户被删。"
+          },
+          {
+            "outcome": "partial",
+            "when": "候选筛选后，在实际删除前按角色和编号已找不到该客户",
+            "where": "清理循环",
+            "what": "此项跳过并报告失败，尚未触及该项同意记录。本批继续。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "delete",
+            "detail": "校验存在且角色为客户，处理同意记录后删除用户。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "access": "update",
+            "detail": "按客户编号解除关联并替换姓名邮箱。非空原邮箱还匹配未关联的同邮箱记录。",
+            "fields": [
+              "id_users",
+              "first_name",
+              "last_name",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "access": "delete",
+            "detail": "按 id_users_customer 外键级联删除该客户全部预约表行，超出当前人员可见范围的行也在内。",
+            "fields": [
+              "id_users_customer"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "按客户编号和客户角色重新读取实际记录，以当前邮箱执行未关联同意记录匹配。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.expiry",
+          "host.customers.r.failure",
+          "host.customers.r.delete",
+          "host.customers.r.notify"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "确认仍为有效客户且删除客户行成功",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "当前人员可见",
+            "to_state": "随客户删除",
+            "when": "同一客户行实际删除并触发预约外键，不再检查服务人员范围",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.appointment",
+            "from_state": "因人员范围被筛掉",
+            "to_state": "随客户删除",
+            "when": "同一客户行实际删除并触发预约外键，不再检查服务人员范围",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete",
+              "cascade",
+              "appointments"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "客户删除后姓名邮箱已替换",
+            "when": "按客户编号关联且对应更新成功，解除编号时同时覆盖三个个人字段",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "无用户编号",
+            "to_state": "客户删除后姓名邮箱已替换",
+            "when": "无用户编号，与待删客户非空邮箱相同且对应更新成功",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "无用户编号",
+            "to_state": "无用户编号",
+            "when": "历史同意记录无用户编号，但客户邮箱为空或双方邮箱不匹配",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "已关联",
+            "to_state": "已关联",
+            "when": "同邮箱却关联其他客户编号，不满足更新条件",
+            "observation": 0,
+            "refs": [
+              "cutoff",
+              "remove",
+              "delete"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.consent",
+            "from_state": "无用户编号",
+            "to_state": "无用户编号",
+            "when": "若当前仍有未绑定编号的同邮箱记录，本项在邮箱匹配前已经抛错",
+            "observation": 2,
+            "refs": [
+              "delete",
+              "remove"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "days",
+        "cli",
+        "command",
+        "usage",
+        "cleanup",
+        "stop",
+        "cutoff",
+        "remove",
+        "delete",
+        "cascade",
+        "consent",
+        "output"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.customers.c.settings",
+      "fields": {
+        "actor": "可修改系统设置的后台用户",
+        "configuration": [
+          "初始管理员有 system_settings 全权限。Legal Contents 查看需 view，显示 Save 和执行保存均需 edit。",
+          "data_retention_days 初始 0，输入框标注最小值 0，留空发送 0。"
+        ],
+        "prerequisites": [
+          "在 Legal Contents 页面保存留存天数。清理操作另经命令行启动。"
+        ],
+        "preparation": [
+          "把留存天数、执行时点和客户创建时间、全部关联预约结束时间放在同一时间基准下。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "拥有 system_settings 查看权限",
+            "then": "按站点设置填入 Legal Contents，Data Retention Days 从同名项读出。",
+            "otherwise": "有身份无权返回 403，未登录先记录目标后转登录。",
+            "refs": [
+              "legal",
+              "legalfill",
+              "legalinit",
+              "input",
+              "configget",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.legal"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "已有查看权且有系统设置编辑权限",
+            "then": "显示 Save 按钮。",
+            "otherwise": "仅能查看时无 Save 按钮。",
+            "refs": [
+              "legal",
+              "legalbtn",
+              "can",
+              "bits"
+            ],
+            "behavior_id": "host.customers.b.legal"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "留存天数框为空",
+            "then": "随法律设置把 data_retention_days 提交为 0。",
+            "otherwise": "有值按框内值送出。数字框最小值标为 0，保存脚本未另做整数范围检查。",
+            "refs": [
+              "input",
+              "legalvalid",
+              "legalsend",
+              "legalpost"
+            ],
+            "behavior_id": "host.customers.b.days"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "当前角色有 system_settings.edit",
+            "then": "逐项检查和保存设置。",
+            "otherwise": "运行时异常返回错误，尚未处理设置。",
+            "refs": [
+              "legalstore",
+              "configsave",
+              "roles",
+              "can",
+              "deny",
+              "bits",
+              "priv"
+            ],
+            "behavior_id": "host.customers.b.days"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交了 data_retention_days 且同名配置已存在",
+            "then": "取同名设置编号更新。该项不属富文本处理范围。",
+            "otherwise": "没有同名记录时按名称创建。若列表未提交此项则没有本次天数写入。",
+            "refs": [
+              "legalstore",
+              "configsave",
+              "configwrite"
+            ],
+            "behavior_id": "host.customers.b.days"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "设置保存完成",
+            "then": "显示设置已保存，重新进入页面按名称回填。清理另需运行命令。",
+            "otherwise": "保存请求失败不显示成功回调。",
+            "refs": [
+              "legalsend",
+              "legalinit",
+              "legalfill",
+              "legalstore",
+              "command",
+              "cleanup"
+            ],
+            "behavior_id": "host.customers.b.days"
+          }
+        ]
+      },
+      "refs": [
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "nav",
+        "legalbtn",
+        "legal",
+        "input",
+        "legalstore",
+        "legalfill",
+        "legalsend",
+        "legalpost",
+        "legalinit",
+        "configsave",
+        "configwrite",
+        "configread",
+        "days",
+        "stop",
+        "cutoff",
+        "command"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.legal",
+      "fields": {
+        "capability_id": "host.customers.retention",
+        "context_id": "host.customers.c.settings",
+        "object_id": "host.customers.o.retention",
+        "entry": "Settings → Legal Contents → Data Retention",
+        "before": "有系统设置查看权",
+        "input": "当前已存留存天数",
+        "action": "进入 Legal Contents，查看 Data Retention Days。",
+        "after": "页面从设置集合按名称回填值。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "能查看",
+            "where": "Legal Contents",
+            "what": "显示已保存的天数，0 对应停用。"
+          },
+          {
+            "outcome": "denied",
+            "when": "只有查看权",
+            "where": "页面",
+            "what": "可读但没有 Save 按钮。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.retention",
+            "access": "read",
+            "detail": "按名称取出既有留存天数。",
+            "fields": [
+              "name",
+              "value"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.legal",
+            "access": "read",
+            "detail": "从法律内容配置中取已保存的留存天数。",
+            "fields": [
+              "data_retention_days"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.expiry"
+        ]
+      },
+      "refs": [
+        "nav",
+        "legalbtn",
+        "legal",
+        "input",
+        "legalstore",
+        "legalfill",
+        "legalsend",
+        "legalpost",
+        "legalinit",
+        "configsave",
+        "configwrite",
+        "configread",
+        "days",
+        "configget",
+        "legaltext",
+        "retentiontext"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.days",
+      "fields": {
+        "capability_id": "host.customers.retention",
+        "context_id": "host.customers.c.settings",
+        "object_id": "host.customers.o.retention",
+        "entry": "Legal Contents → Save",
+        "before": "可编辑系统设置",
+        "input": "非负留存天数",
+        "action": "输入 Data Retention Days，核对同页其他设置后点 Save。留空会提交 0。",
+        "after": "与其他法律设置一起按名称保存，此时没有运行客户清理。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "后台通知",
+            "what": "显示设置已保存，仍需独立执行清理。"
+          },
+          {
+            "outcome": "denied",
+            "when": "无编辑权",
+            "where": "响应",
+            "what": "保存被拒。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.retention",
+            "access": "update",
+            "detail": "复用同名设置 id 保存新值，不存在则创建。",
+            "fields": [
+              "name",
+              "value",
+              "id",
+              "data_retention_days"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.legal",
+            "access": "update",
+            "detail": "本次带有留存天数且设置写入成功时，该值供下次客户清理步骤读取。",
+            "fields": [
+              "data_retention_days"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.expiry"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.retention",
+            "from_state": "停用",
+            "to_state": "启用等待清理",
+            "when": "写入留存天数，转整数为正",
+            "observation": 0,
+            "refs": [
+              "legalsend",
+              "legalstore",
+              "configwrite",
+              "stop"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.retention",
+            "from_state": "启用等待清理",
+            "to_state": "停用",
+            "when": "清空后保存为 0，或写入值转整数不大于 0",
+            "observation": 0,
+            "refs": [
+              "legalsend",
+              "legalstore",
+              "configwrite",
+              "stop"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.retention",
+            "from_state": "停用",
+            "to_state": "停用",
+            "when": "无编辑权限，尚未写任何配置",
+            "observation": 1,
+            "refs": [
+              "legalstore"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.retention",
+            "from_state": "启用等待清理",
+            "to_state": "启用等待清理",
+            "when": "无编辑权限，尚未写任何配置",
+            "observation": 1,
+            "refs": [
+              "legalstore"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "nav",
+        "legalbtn",
+        "legal",
+        "input",
+        "legalstore",
+        "legalfill",
+        "legalsend",
+        "legalpost",
+        "legalinit",
+        "configsave",
+        "configwrite",
+        "configread",
+        "command",
+        "legalvalid"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.run",
+      "fields": {
+        "capability_id": "host.customers.retention",
+        "context_id": "host.customers.c.cli",
+        "object_id": "host.customers.o.retention",
+        "entry": "php index.php console cleanup",
+        "before": "已保存配置，具备命令行使用条件",
+        "input": "执行时的留存天数与系统时刻",
+        "action": "从命令行发起 console cleanup，等待其进入客户清理步骤。",
+        "after": "先处理会话、日志与缓存，再按当前留存天数决定是否处理客户。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "天数转为正整数",
+            "where": "客户清理步骤",
+            "what": "计算执行时刻减留存天数的截止日期时间。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "天数转整数不大于 0",
+            "where": "命令输出",
+            "what": "提示留存已停用，跳过客户删除。"
+          },
+          {
+            "outcome": "denied",
+            "when": "非命令行调用",
+            "where": "入口",
+            "what": "控制器直接退出。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.retention",
+            "access": "read",
+            "detail": "执行时重新按名称取值并转整数。",
+            "fields": [
+              "data_retention_days"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.legal",
+            "access": "read",
+            "detail": "运行到客户清理时取当前留存天数并转为整数。",
+            "fields": [
+              "data_retention_days"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "控制器初始化时若站点配置了默认时区，应用于后续截止时间计算。",
+            "fields": [
+              "default_timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.expiry"
+        ]
+      },
+      "refs": [
+        "days",
+        "cli",
+        "command",
+        "usage",
+        "cleanup",
+        "stop",
+        "cutoff",
+        "remove",
+        "delete",
+        "cascade",
+        "consent",
+        "output",
+        "configread",
+        "tzbase"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.customers.o.editor",
+      "dimension": "objects",
+      "fields": {
+        "name": "客户详情表单",
+        "identity": [
+          "客户页当前选择的详情区，隐藏 id 表示已有编号。"
+        ],
+        "attributes": [
+          "输入与客户预约区同时重置。保存成功会退出编辑，并在搜索返回后尝试按最终编号选中。",
+          "手动点击列表直接进入编辑。自动回填写入资料后保留 Edit 入口，是否有按钮另由权限判断。"
+        ],
+        "states": [
+          "空白只读",
+          "新建草稿",
+          "选中编辑",
+          "已回填待编辑"
+        ],
+        "associations": [
+          {
+            "target_id": "host.customers.o.customer",
+            "description": "本次提交无编号时也有可能按邮箱更新已有客户。"
+          }
+        ]
+      },
+      "refs": [
+        "toolbar",
+        "reset",
+        "click",
+        "add",
+        "edit",
+        "payload",
+        "saved",
+        "cancel",
+        "select",
+        "fill",
+        "mode",
+        "exists",
+        "identify",
+        "results"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.show",
+      "fields": {
+        "capability_id": "host.customers.show",
+        "context_id": "host.customers.c.browse",
+        "object_id": "host.customers.o.customer",
+        "entry": "Customers 列表行",
+        "before": "已有可见结果，筛选按钮可用",
+        "input": "所选行 data-id",
+        "action": "点选目标客户，核实详情区的姓名、邮箱、语言、时区、备注及可见的其他资料。",
+        "after": "按编号从结果缓存回填，立即进入编辑状态，禁用筛选，显示 Save 和 Cancel。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "选中记录",
+            "where": "Details",
+            "what": "根据客户资料回填，语言空值按 english 显示，已保存的可见扩展项回填。"
+          },
+          {
+            "outcome": "denied",
+            "when": "编辑期间点击其他行",
+            "where": "结果区",
+            "what": "筛选按钮禁用时直接返回，不改当前选择。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "detail": "按数字化记录编号取缓存中的客户资料及其预约数组。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "address",
+              "city",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "custom_field_1",
+              "custom_field_2",
+              "custom_field_3",
+              "custom_field_4",
+              "custom_field_5",
+              "ldap_dn",
+              "mobile_number",
+              "state",
+              "create_datetime",
+              "update_datetime",
+              "id_roles",
+              "appointments"
+            ]
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "回填客户资料并启用编辑。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.gate",
+          "host.customers.r.scope"
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "空白只读",
+            "to_state": "选中编辑",
+            "when": "手动点击能够匹配本批客户的行。",
+            "observation": 0,
+            "refs": [
+              "click",
+              "fill"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "已回填待编辑",
+            "to_state": "选中编辑",
+            "when": "手动点击能够匹配本批客户的行。",
+            "observation": 0,
+            "refs": [
+              "click",
+              "fill"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "新建草稿",
+            "to_state": "新建草稿",
+            "when": "编辑期间点击其他行直接返回。",
+            "observation": 1,
+            "refs": [
+              "click",
+              "add"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "选中编辑",
+            "when": "编辑期间点击其他行直接返回。",
+            "observation": 1,
+            "refs": [
+              "click",
+              "add"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "click",
+        "fill",
+        "results",
+        "buttons",
+        "toolbar",
+        "other",
+        "visible"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.customers.b.fix",
+      "fields": {
+        "capability_id": "host.customers.add",
+        "context_id": "host.customers.c.add",
+        "object_id": "host.customers.o.customer",
+        "entry": "客户表单",
+        "before": "本地校验不通过",
+        "input": "仍在编辑的草稿",
+        "action": "按表单提示补齐标星项或纠正邮箱、电话。",
+        "after": "保留当前内容，可以再次 Save。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "完成修正",
+            "where": "表单",
+            "what": "下一次点保存重新校验。"
+          }
+        ],
+        "rule_ids": [
+          "host.customers.r.required"
+        ],
+        "effects": [
+          {
+            "object_id": "host.customers.o.editor",
+            "access": "update",
+            "detail": "在原表单调整未通过校验的字段。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "language",
+              "timezone"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "新建草稿",
+            "to_state": "新建草稿",
+            "when": "在原表单内修正，尚未重新提交。",
+            "observation": 0,
+            "refs": [
+              "required",
+              "valid",
+              "payload"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.editor",
+            "from_state": "选中编辑",
+            "to_state": "选中编辑",
+            "when": "在原表单内修正，尚未重新提交。",
+            "observation": 0,
+            "refs": [
+              "required",
+              "valid",
+              "payload"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "valid",
+        "required",
+        "payload",
+        "toolbar"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [],
+  "notes": [
+    {
+      "tickets": [
+        "Q-902d35f6e732a910"
+      ],
+      "ids": [
+        "host.customers.c.browse",
+        "host.customers.b.page",
+        "host.customers.b.search",
+        "host.customers.b.reload"
+      ],
+      "reason": "核对模板、角色、配置与加载顺序。客户按分页后逐个核对范围，普通预约独立过滤。补预约配置、秘书支持关系、登录目标和角色等读写。"
+    },
+    {
+      "tickets": [],
+      "ids": [
+        "host.customers.c.calendar",
+        "host.customers.b.picker",
+        "host.customers.b.picker_new"
+      ],
+      "reason": "核对预约弹窗初始 50 位客户、远程检索和缓存回填是三种范围。增加 New 清空选择与默认值，核实有无客户编号影响下一次预约提交的权限检查。"
+    },
+    {
+      "tickets": [
+        "Q-8622ac3b4d0072b4"
+      ],
+      "ids": [
+        "host.customers.c.browse",
+        "host.customers.b.review",
+        "host.customers.b.log",
+        "host.customers.b.no_log",
+        "host.customers.c.calendar",
+        "host.customers.b.calendar",
+        "host.customers.c.direct",
+        "host.customers.b.find"
+      ],
+      "reason": "区分客户点行、保存后回填、直查和预约链接。逐条核实秘书配置预载与重查的区别，收窄无记录提示的条件。"
+    },
+    {
+      "tickets": [
+        "Q-4abd78d90f26bf83",
+        "Q-ea6b38ac85074a60",
+        "Q-cb92a367fd7b5941"
+      ],
+      "ids": [
+        "host.customers.o.customer",
+        "host.customers.c.add",
+        "host.customers.b.begin",
+        "host.customers.b.add",
+        "host.customers.b.edit",
+        "host.customers.c.change",
+        "host.customers.b.cancel"
+      ],
+      "reason": "查明新增按钮、保存接收、限制和按邮箱复用是不同检查。新增命中已有邮箱写原记录，编辑冲突拒绝。回显取决于重新检索命中。标注表单、站点设置、人员支持与订阅读端。"
+    },
+    {
+      "tickets": [
+        "Q-92c922fd16a53278",
+        "Q-065f9ed6510428aa",
+        "Q-81a648ca403585a8"
+      ],
+      "ids": [
+        "host.customers.c.change",
+        "host.customers.b.remove",
+        "host.customers.c.cli",
+        "host.customers.b.purge"
+      ],
+      "reason": "手动和清理均先重新查客户，再处理绑定或未绑定同意记录，最终按客户外键清预约。区分资料可见与删除范围，保留取消、拒绝和其他用户同邮箱记录。"
+    },
+    {
+      "tickets": [
+        "Q-78a214b417c6c264",
+        "Q-833b59b0f751ef9d"
+      ],
+      "ids": [
+        "host.customers.c.settings",
+        "host.customers.b.legal",
+        "host.customers.b.days",
+        "host.customers.c.cli",
+        "host.customers.b.run",
+        "host.customers.b.purge"
+      ],
+      "reason": "核实留存期在设置保存和命令执行两个时点的取值。补创建和预约结束相等的边界、无预约的旧客户、单项失败与零计数的区别。仅在具体提前终止处说明未写入。"
+    },
+    {
+      "tickets": [
+        "Q-cb92a367fd7b5941"
+      ],
+      "ids": [
+        "host.customers.o.editor",
+        "host.customers.o.customer",
+        "host.customers.b.page",
+        "host.customers.b.begin",
+        "host.customers.b.show",
+        "host.customers.b.review",
+        "host.customers.b.cancel",
+        "host.customers.b.remove",
+        "host.customers.b.fix",
+        "host.customers.b.add",
+        "host.customers.b.edit",
+        "host.customers.c.change"
+      ],
+      "reason": "将本地客户编辑、取消与重查状态同持久资料分开。清楚标记自动回填后 Delete 的可用性与实际可见性。合并同一编辑动作对客户限制与必填设置的读取。"
+    }
+  ]
+}

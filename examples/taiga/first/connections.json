@@ -1,0 +1,1518 @@
+{
+  "format": "semantic.v2",
+  "snapshot_id": "S-5cf4ffc952b984fb2fe0",
+  "sources": {
+    "connections_53fb22a269b0e65": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 220,
+      "end": 240,
+      "anchor": "$scope.saveDescription = $qqueue.bindAdd (description, cb) ->"
+    },
+    "connections_8290b6bbe8d18a2": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 44,
+      "end": 53,
+      "anchor": "def search_wiki_pages(project, text):"
+    },
+    "connections_45be73b227d5122": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/models.py",
+      "start": 30,
+      "end": 33,
+      "anchor": "slug = models.SlugField(max_length=500, db_index=True, null=False, blank=Fal"
+    },
+    "connections_af736c3cd8af1b4": {
+      "repo": "back",
+      "path": "taiga/searches/api.py",
+      "start": 48,
+      "end": 51,
+      "anchor": "if user_has_perm(request.user, \"view_wiki_pages\", project):"
+    },
+    "connections_d5b01d0f6ed34ed": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/models.py",
+      "start": 67,
+      "end": 71,
+      "anchor": "def save(self, *args, **kwargs):"
+    },
+    "connections_aa1e1c78f2a87fb": {
+      "repo": "back",
+      "path": "taiga/front/sitemaps/wiki.py",
+      "start": 18,
+      "end": 39,
+      "anchor": "class WikiPagesSitemap(Sitemap):"
+    },
+    "connections_ad72fa347d87e2e": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/models.py",
+      "start": 26,
+      "end": 33,
+      "anchor": "related_name=\"wiki_pages\","
+    },
+    "connections_0b7f396b0d35509": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 139,
+      "end": 155,
+      "anchor": "delete: ->"
+    },
+    "connections_ff4a2e20412b8df": {
+      "repo": "front",
+      "path": "app/partials/includes/modules/search-results/search-result-table-wiki.jade",
+      "start": 8,
+      "end": 20,
+      "anchor": "div.search-result-table-container(ng-class=\"{'hidden': !wikipages.length}\", "
+    },
+    "connections_7bb3e9c7dfb20a5": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 91,
+      "end": 114,
+      "anchor": "loadWiki: =>"
+    },
+    "connections_4e25130657d968c": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/api.py",
+      "start": 53,
+      "end": 58,
+      "anchor": "@list_route(methods=[\"GET\"])"
+    },
+    "connections_183621484ab6bbd": {
+      "repo": "front",
+      "path": "app/coffee/modules/search.coffee",
+      "start": 122,
+      "end": 131,
+      "anchor": "text = $el.find(\"#search-text\").val()"
+    },
+    "connections_ec7708a1c6b3c64": {
+      "repo": "front",
+      "path": "app/coffee/modules/search.coffee",
+      "start": 84,
+      "end": 96,
+      "anchor": "loadSearchData: (term = \"\") ->"
+    },
+    "connections_be6e32fd66c44aa": {
+      "repo": "front",
+      "path": "app/coffee/modules/search.coffee",
+      "start": 266,
+      "end": 272,
+      "anchor": "link = ($scope, $el, $attrs) ->"
+    },
+    "connections_10e8a8ca9d3ed9b": {
+      "repo": "front",
+      "path": "app/coffee/modules/search.coffee",
+      "start": 234,
+      "end": 244,
+      "anchor": "$scope.$watch \"searchResults\", (data) ->"
+    },
+    "connections_4b921d79be694e1": {
+      "repo": "back",
+      "path": "taiga/searches/api.py",
+      "start": 89,
+      "end": 92,
+      "anchor": "def _search_wiki_pages(self, project, text):"
+    },
+    "connections_0139450abfc1735": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 95,
+      "end": 119,
+      "anchor": "comment_versions = history_entry.comment_versions or []"
+    },
+    "connections_d380ccab2d109fd": {
+      "repo": "back",
+      "path": "taiga/webhooks/signal_handlers.py",
+      "start": 29,
+      "end": 64,
+      "anchor": "def on_new_history_entry(sender, instance, created, **kwargs):"
+    },
+    "connections_996169beaad4428": {
+      "repo": "back",
+      "path": "taiga/webhooks/apps.py",
+      "start": 13,
+      "end": 17,
+      "anchor": "def connect_webhooks_signals():"
+    },
+    "connections_25a8b750c1b3bd3": {
+      "repo": "back",
+      "path": "taiga/webhooks/apps.py",
+      "start": 24,
+      "end": 29,
+      "anchor": "class WebhooksAppConfig(AppConfig):"
+    },
+    "connections_5b9052234d160ad": {
+      "repo": "back",
+      "path": "taiga/webhooks/tasks.py",
+      "start": 157,
+      "end": 166,
+      "anchor": "def change_webhook(webhook_id, url, key, by, date, obj, change):"
+    },
+    "connections_1f56d33ce3bf5d7": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 51,
+      "end": 54,
+      "anchor": "def _get_new_mentions(self, obj: object, old_comment: str, new_comment: str)"
+    },
+    "connections_ec108920cdbd006": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 105,
+      "end": 117,
+      "anchor": "new_mentions = self._get_new_mentions(obj, history_entry.comment, comment)"
+    },
+    "connections_f2467e9cd444d84": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/apps.py",
+      "start": 26,
+      "end": 33,
+      "anchor": "from . import signals as handlers"
+    },
+    "connections_a117b49102a6162": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/signals.py",
+      "start": 98,
+      "end": 110,
+      "anchor": "def on_mentions(sender, user, obj, mentions, **kwargs):"
+    },
+    "connections_ac3479fd9fa855b": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/signals.py",
+      "start": 28,
+      "end": 46,
+      "anchor": "def _push_to_web_notifications(event_type, data, recipients,"
+    },
+    "connections_d56a17b6ad1ccd9": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/api.py",
+      "start": 56,
+      "end": 77,
+      "anchor": "def list(self, request):"
+    },
+    "connections_e3093b1fd9db6cb": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/models.py",
+      "start": 115,
+      "end": 123,
+      "anchor": "created = models.DateTimeField(default=timezone.now, db_index=True)"
+    },
+    "connections_37a656e4592d105": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/api.py",
+      "start": 60,
+      "end": 66,
+      "anchor": "queryset = models.WebNotification.objects\\"
+    },
+    "connections_4ab925b784ae6f5": {
+      "repo": "back",
+      "path": "taiga/projects/notifications/api.py",
+      "start": 60,
+      "end": 75,
+      "anchor": "queryset = models.WebNotification.objects\\"
+    },
+    "connections_05b1bbfe28fe0c9": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 105,
+      "end": 119,
+      "anchor": "new_mentions = self._get_new_mentions(obj, history_entry.comment, comment)"
+    },
+    "connections_5eafe0ac7c53330": {
+      "repo": "front",
+      "path": "app/modules/notifications/notifications.service.coffee",
+      "start": 71,
+      "end": 76,
+      "anchor": "obj_name: (notification) ->"
+    },
+    "connections_5fc3f2565e20643": {
+      "repo": "front",
+      "path": "app/modules/notifications/notifications.service.coffee",
+      "start": 131,
+      "end": 141,
+      "anchor": "_getDetailObjUrl: (notification, contentType) ->"
+    },
+    "connections_8a18b17ccccf3c9": {
+      "repo": "front",
+      "path": "app/modules/notifications/notifications.controller.coffee",
+      "start": 73,
+      "end": 80,
+      "anchor": "setAsRead: (notification, url) ->"
+    },
+    "connections_575ece3d400dd72": {
+      "repo": "back",
+      "path": "taiga/base/api/mixins.py",
+      "start": 81,
+      "end": 96,
+      "anchor": "def create(self, request, *args, **kwargs):"
+    },
+    "connections_af9632331270439": {
+      "repo": "back",
+      "path": "taiga/projects/epics/api.py",
+      "start": 94,
+      "end": 100,
+      "anchor": "def pre_save(self, obj):"
+    },
+    "connections_ce1d8a30a36752a": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 16,
+      "end": 20,
+      "anchor": "def search_epics(project, text):"
+    },
+    "connections_69463941b99a7d2": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 56,
+      "end": 65,
+      "anchor": "def _search_items(queryset, table, text):"
+    },
+    "connections_089fcc3d37abea7": {
+      "repo": "front",
+      "path": "app/partials/includes/modules/search-results/search-result-table-epics.jade",
+      "start": 17,
+      "end": 22,
+      "anchor": "href=\"\""
+    },
+    "connections_7112994d2e08b2a": {
+      "repo": "back",
+      "path": "taiga/projects/mixins/by_ref.py",
+      "start": 18,
+      "end": 37,
+      "anchor": "@list_route(methods=[\"GET\"])"
+    },
+    "connections_2b4a723f5f48d76": {
+      "repo": "back",
+      "path": "taiga/projects/epics/api.py",
+      "start": 57,
+      "end": 64,
+      "anchor": "def get_serializer_class(self, *args, **kwargs):"
+    },
+    "connections_40fa4d97be0929b": {
+      "repo": "back",
+      "path": "taiga/projects/userstories/api.py",
+      "start": 186,
+      "end": 199,
+      "anchor": "def pre_conditions_on_save(self, obj):"
+    },
+    "connections_a0324ab79536a06": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 23,
+      "end": 27,
+      "anchor": "def search_user_stories(project, text):"
+    },
+    "connections_4e861f0c05abcbe": {
+      "repo": "front",
+      "path": "app/partials/includes/modules/search-results/search-result-table-us.jade",
+      "start": 17,
+      "end": 28,
+      "anchor": "div.user-stories"
+    },
+    "connections_0a54edd7168e9f9": {
+      "repo": "back",
+      "path": "taiga/projects/userstories/api.py",
+      "start": 94,
+      "end": 105,
+      "anchor": "def get_serializer_class(self, *args, **kwargs):"
+    },
+    "connections_f8159dcaea7fc31": {
+      "repo": "back",
+      "path": "taiga/projects/tasks/api.py",
+      "start": 98,
+      "end": 111,
+      "anchor": "def pre_conditions_on_save(self, obj):"
+    },
+    "connections_0e192d2c6eca4e8": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 30,
+      "end": 34,
+      "anchor": "def search_tasks(project, text):"
+    },
+    "connections_be0c4ea3bdecb9e": {
+      "repo": "front",
+      "path": "app/partials/includes/modules/search-results/search-result-table-tasks.jade",
+      "start": 17,
+      "end": 23,
+      "anchor": "div.user-story-name"
+    },
+    "connections_1ed73e4877c3f97": {
+      "repo": "back",
+      "path": "taiga/projects/tasks/api.py",
+      "start": 75,
+      "end": 82,
+      "anchor": "def get_serializer_class(self, *args, **kwargs):"
+    },
+    "connections_b9caf34824046ef": {
+      "repo": "back",
+      "path": "taiga/projects/issues/api.py",
+      "start": 153,
+      "end": 180,
+      "anchor": "def pre_save(self, obj):"
+    },
+    "connections_3d600aaaa1618a2": {
+      "repo": "back",
+      "path": "taiga/searches/services.py",
+      "start": 37,
+      "end": 41,
+      "anchor": "def search_issues(project, text):"
+    },
+    "connections_d60bc8b1477e15c": {
+      "repo": "front",
+      "path": "app/partials/includes/modules/search-results/search-result-table-issues.jade",
+      "start": 17,
+      "end": 23,
+      "anchor": "div.user-story-name"
+    },
+    "connections_4a4df76045686ed": {
+      "repo": "back",
+      "path": "taiga/projects/issues/api.py",
+      "start": 80,
+      "end": 87,
+      "anchor": "def get_serializer_class(self, *args, **kwargs):"
+    },
+    "connections_72348b15bde449f": {
+      "repo": "back",
+      "path": "taiga/projects/tasks/api.py",
+      "start": 231,
+      "end": 242,
+      "anchor": "@list_route(methods=[\"GET\"])"
+    },
+    "connections_8e469660bf685ba": {
+      "repo": "back",
+      "path": "taiga/hooks/event_hooks.py",
+      "start": 180,
+      "end": 199,
+      "anchor": "def _create_issue(self, data):"
+    },
+    "connections_577e7df762afac7": {
+      "repo": "back",
+      "path": "taiga/export_import/api.py",
+      "start": 371,
+      "end": 386,
+      "anchor": "project = services.store_project_from_dict(dump, request.user)"
+    },
+    "connections_2f34d4b83d2aff6": {
+      "repo": "front",
+      "path": "app/modules/projects/create/import/import-project.service.coffee",
+      "start": 25,
+      "end": 38,
+      "anchor": "importSuccess: (result) ->"
+    },
+    "connections_971e2fc35e59363": {
+      "repo": "back",
+      "path": "taiga/projects/models.py",
+      "start": 162,
+      "end": 190,
+      "anchor": "class Project(ProjectDefaults, TaggedMixin, TagsColorsMixin, models.Model):"
+    },
+    "connections_fc7da762ffbabfc": {
+      "repo": "front",
+      "path": "app/coffee/app.coffee",
+      "start": 315,
+      "end": 320,
+      "anchor": "$routeProvider.when(\"/project/:pslug/admin/project-profile/details\","
+    },
+    "connections_68162969a02efb6": {
+      "repo": "front",
+      "path": "app/coffee/modules/admin/project-profile.coffee",
+      "start": 72,
+      "end": 102,
+      "anchor": "loadProject: ->"
+    },
+    "connections_b7132e16964f6e5": {
+      "repo": "front",
+      "path": "app/coffee/modules/resources/projects.coffee",
+      "start": 182,
+      "end": 196,
+      "anchor": "data = new FormData()"
+    },
+    "connections_a4c605ac13836b2": {
+      "repo": "back",
+      "path": "taiga/export_import/api.py",
+      "start": 325,
+      "end": 334,
+      "anchor": "self.check_permissions(request, \"load_dump\", None)"
+    },
+    "connections_51a41e3b2b9ca6b": {
+      "repo": "back",
+      "path": "taiga/searches/api.py",
+      "start": 74,
+      "end": 77,
+      "anchor": "def _search_user_stories(self, project, text):"
+    }
+  },
+  "records": [
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.wiki",
+      "fields": {
+        "from_id": "host.collab.c.edit",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "正文是项目 Wiki 检索的字段之一。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.edit",
+            "object_id": "host.collab.o.page",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.collab.o.page",
+            "access": "read"
+          },
+          "scope": "同一项目内的文档页面",
+          "when": "正文保存成功且读者有该类查看权限",
+          "timing": "随后按词查询",
+          "result": "新正文可以参与搜索匹配与排序。",
+          "refs": {
+            "write": [
+              "connections_53fb22a269b0e65"
+            ],
+            "read": [
+              "connections_8290b6bbe8d18a2"
+            ],
+            "link": [
+              "connections_45be73b227d5122",
+              "connections_8290b6bbe8d18a2",
+              "connections_af736c3cd8af1b4"
+            ]
+          },
+          "except": "按查询表达式、结果上限和可见性决定本页是否展示。"
+        }
+      },
+      "refs": [
+        "connections_53fb22a269b0e65",
+        "connections_8290b6bbe8d18a2"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.newpage",
+      "fields": {
+        "from_id": "host.collab.c.create",
+        "to_id": "host.bridge.c.sitemapWiki",
+        "kind": "data_consumer",
+        "reason": "新建页面可以作为已启用地图的候选。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.create",
+            "object_id": "host.collab.o.page",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.bridge.b.sitemapWiki",
+            "object_id": "host.collab.o.page",
+            "access": "read"
+          },
+          "scope": "相同项目与页面标识",
+          "when": "地图服务启用且项目符合文档分区条件",
+          "timing": "地图重新生成时",
+          "result": "新页面的 slug 参与生成站点地图地址。",
+          "refs": {
+            "write": [
+              "connections_d5b01d0f6ed34ed",
+              "connections_53fb22a269b0e65"
+            ],
+            "read": [
+              "connections_aa1e1c78f2a87fb"
+            ],
+            "link": [
+              "connections_aa1e1c78f2a87fb",
+              "connections_ad72fa347d87e2e"
+            ]
+          },
+          "except": "站点地图默认关闭，缓存存在时不会立即更新。"
+        }
+      },
+      "refs": [
+        "connections_ad72fa347d87e2e",
+        "connections_aa1e1c78f2a87fb"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.gone",
+      "fields": {
+        "from_id": "host.collab.c.remove",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "文档搜索直接以当前项目的页面查询集为基础。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.remove",
+            "object_id": "host.collab.o.page",
+            "access": "delete"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.collab.o.page",
+            "access": "read"
+          },
+          "scope": "同一项目文档集合",
+          "when": "页面删除成功",
+          "timing": "删除后重新执行搜索",
+          "result": "已删除页面不再进入候选。",
+          "refs": {
+            "write": [
+              "connections_0b7f396b0d35509"
+            ],
+            "read": [
+              "connections_8290b6bbe8d18a2"
+            ],
+            "link": [
+              "connections_ad72fa347d87e2e",
+              "connections_8290b6bbe8d18a2"
+            ]
+          },
+          "except": "不表示已打开的搜索结果即时刷新。"
+        }
+      },
+      "refs": [
+        "connections_0b7f396b0d35509",
+        "connections_8290b6bbe8d18a2"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.open",
+      "fields": {
+        "from_id": "host.social.c.tabs",
+        "to_id": "host.collab.c.detail",
+        "kind": "navigation",
+        "reason": "文档搜索结果携带项目和页面标识打开页面。"
+      },
+      "refs": [
+        "connections_ff4a2e20412b8df",
+        "connections_7bb3e9c7dfb20a5",
+        "connections_4e25130657d968c"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.hookEdit",
+      "fields": {
+        "from_id": "host.collab.c.revise",
+        "to_id": "host.bridge.c.auto",
+        "kind": "data_consumer",
+        "reason": "编辑评论保存原历史条目，会进入已连接的历史保存监听器。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.revise",
+            "object_id": "host.collab.o.entry",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.bridge.b.auto",
+            "object_id": "host.collab.o.entry",
+            "access": "read"
+          },
+          "scope": "对应项目中已有的可见变更历史条目",
+          "when": "编辑成功保存，监听器已连接、开关开启、原对象存在且项目有接收配置",
+          "timing": "保存后的事务提交回调",
+          "result": "变更通知使用当前对象和更新后的历史条目构造消息。",
+          "refs": {
+            "write": [
+              "connections_0139450abfc1735"
+            ],
+            "read": [
+              "connections_d380ccab2d109fd"
+            ],
+            "link": [
+              "connections_996169beaad4428",
+              "connections_25a8b750c1b3bd3",
+              "connections_d380ccab2d109fd",
+              "connections_5b9052234d160ad"
+            ]
+          },
+          "except": "开关默认关闭，消息构建不能保证成功投递。"
+        }
+      },
+      "refs": [
+        "connections_0139450abfc1735",
+        "connections_996169beaad4428",
+        "connections_d380ccab2d109fd"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.mention",
+      "fields": {
+        "from_id": "host.collab.c.revise",
+        "to_id": "host.social.c.mention",
+        "kind": "notification",
+        "reason": "编辑时只有实际识别出新提及者才发送普通提及信号。"
+      },
+      "refs": [
+        "connections_1f56d33ce3bf5d7",
+        "connections_ec108920cdbd006",
+        "connections_f2467e9cd444d84",
+        "connections_a117b49102a6162"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.mentions",
+      "fields": {
+        "from_id": "host.social.c.mention",
+        "to_id": "host.social.c.inbox",
+        "kind": "data_consumer",
+        "reason": "提及通知与其他站内消息使用相同的接收人存储。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.social.b.mention",
+            "object_id": "host.social.o.message",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.social.b.inbox",
+            "object_id": "host.social.o.message",
+            "access": "read"
+          },
+          "scope": "同一收件人",
+          "when": "写入提及通知并提交成功",
+          "timing": "此后加载相应通知列表时",
+          "result": "符合筛选的提及事件可进入查询结果。",
+          "refs": {
+            "write": [
+              "connections_ac3479fd9fa855b"
+            ],
+            "read": [
+              "connections_d56a17b6ad1ccd9"
+            ],
+            "link": [
+              "connections_e3093b1fd9db6cb",
+              "connections_37a656e4592d105"
+            ]
+          },
+          "except": "权限、偏好和分页均可能影响可见的内容。"
+        }
+      },
+      "refs": [
+        "connections_ac3479fd9fa855b",
+        "connections_4ab925b784ae6f5"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.searche",
+      "fields": {
+        "from_id": "host.work.c.eadd",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "史诗按项目写入并作为该项目的搜索来源。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.work.b.eadd",
+            "object_id": "host.work.o.e",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.work.o.e",
+            "access": "read"
+          },
+          "scope": "同一项目内的史诗",
+          "when": "创建成功，且访问者可以搜索该类别",
+          "timing": "下一次在项目中发起检索",
+          "result": "新建史诗的主题、编号、标签和描述可以参与匹配。",
+          "refs": {
+            "write": [
+              "connections_575ece3d400dd72",
+              "connections_af9632331270439"
+            ],
+            "read": [
+              "connections_ce1d8a30a36752a",
+              "connections_69463941b99a7d2"
+            ],
+            "link": [
+              "connections_ce1d8a30a36752a",
+              "connections_69463941b99a7d2"
+            ]
+          },
+          "except": "仅返回匹配查询并在结果上限之内的条目。"
+        }
+      },
+      "refs": [
+        "connections_575ece3d400dd72",
+        "connections_af9632331270439",
+        "connections_ce1d8a30a36752a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.detaile",
+      "fields": {
+        "from_id": "host.social.c.tabs",
+        "to_id": "host.work.c.edetail",
+        "kind": "navigation",
+        "reason": "搜索结果将史诗的项目路径名与引用号传入对应详情。"
+      },
+      "refs": [
+        "connections_089fcc3d37abea7",
+        "connections_7112994d2e08b2a",
+        "connections_2b4a723f5f48d76"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.searchu",
+      "fields": {
+        "from_id": "host.work.c.uadd",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "用户故事按项目写入并作为该项目的搜索来源。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.work.b.uadd",
+            "object_id": "host.work.o.u",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.work.o.u",
+            "access": "read"
+          },
+          "scope": "同一项目内的用户故事",
+          "when": "创建成功，且访问者可以搜索该类别",
+          "timing": "下一次在项目中发起检索",
+          "result": "新建用户故事的主题、编号、标签和描述可以参与匹配。",
+          "refs": {
+            "write": [
+              "connections_575ece3d400dd72",
+              "connections_40fa4d97be0929b"
+            ],
+            "read": [
+              "connections_a0324ab79536a06",
+              "connections_69463941b99a7d2"
+            ],
+            "link": [
+              "connections_a0324ab79536a06",
+              "connections_69463941b99a7d2"
+            ]
+          },
+          "except": "仅返回匹配查询并在结果上限之内的条目。"
+        }
+      },
+      "refs": [
+        "connections_575ece3d400dd72",
+        "connections_40fa4d97be0929b",
+        "connections_a0324ab79536a06"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.detailu",
+      "fields": {
+        "from_id": "host.social.c.tabs",
+        "to_id": "host.work.c.udetail",
+        "kind": "navigation",
+        "reason": "搜索结果将用户故事的项目路径名与引用号传入对应详情。"
+      },
+      "refs": [
+        "connections_4e861f0c05abcbe",
+        "connections_7112994d2e08b2a",
+        "connections_0a54edd7168e9f9"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.msgu",
+      "fields": {
+        "from_id": "host.social.c.read",
+        "to_id": "host.work.c.udetail",
+        "kind": "navigation",
+        "reason": "选择用户故事通知的对象链接，标记成功后定位对应项目与引用号。"
+      },
+      "refs": [
+        "connections_5eafe0ac7c53330",
+        "connections_5fc3f2565e20643",
+        "connections_8a18b17ccccf3c9",
+        "connections_7112994d2e08b2a",
+        "connections_0a54edd7168e9f9"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.searcht",
+      "fields": {
+        "from_id": "host.work.c.tadd",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "任务按项目写入并作为该项目的搜索来源。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.work.b.tadd",
+            "object_id": "host.work.o.t",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.work.o.t",
+            "access": "read"
+          },
+          "scope": "同一项目内的任务",
+          "when": "创建成功，且访问者可以搜索该类别",
+          "timing": "下一次在项目中发起检索",
+          "result": "新建任务的主题、编号、标签和描述可以参与匹配。",
+          "refs": {
+            "write": [
+              "connections_575ece3d400dd72",
+              "connections_f8159dcaea7fc31"
+            ],
+            "read": [
+              "connections_0e192d2c6eca4e8",
+              "connections_69463941b99a7d2"
+            ],
+            "link": [
+              "connections_0e192d2c6eca4e8",
+              "connections_69463941b99a7d2"
+            ]
+          },
+          "except": "仅返回匹配查询并在结果上限之内的条目。"
+        }
+      },
+      "refs": [
+        "connections_575ece3d400dd72",
+        "connections_f8159dcaea7fc31",
+        "connections_0e192d2c6eca4e8"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.detailt",
+      "fields": {
+        "from_id": "host.social.c.tabs",
+        "to_id": "host.work.c.tdetail",
+        "kind": "navigation",
+        "reason": "搜索结果将任务的项目路径名与引用号传入对应详情。"
+      },
+      "refs": [
+        "connections_be0c4ea3bdecb9e",
+        "connections_7112994d2e08b2a",
+        "connections_1ed73e4877c3f97"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.msgt",
+      "fields": {
+        "from_id": "host.social.c.read",
+        "to_id": "host.work.c.tdetail",
+        "kind": "navigation",
+        "reason": "选择任务通知的对象链接，标记成功后定位对应项目与引用号。"
+      },
+      "refs": [
+        "connections_5eafe0ac7c53330",
+        "connections_5fc3f2565e20643",
+        "connections_8a18b17ccccf3c9",
+        "connections_7112994d2e08b2a",
+        "connections_1ed73e4877c3f97"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.searchi",
+      "fields": {
+        "from_id": "host.work.c.iadd",
+        "to_id": "host.social.c.find",
+        "kind": "data_consumer",
+        "reason": "问题按项目写入并作为该项目的搜索来源。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.work.b.iadd",
+            "object_id": "host.work.o.i",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.social.b.find",
+            "object_id": "host.work.o.i",
+            "access": "read"
+          },
+          "scope": "同一项目内的问题",
+          "when": "创建成功，且访问者可以搜索该类别",
+          "timing": "下一次在项目中发起检索",
+          "result": "新建问题的主题、编号、标签和描述可以参与匹配。",
+          "refs": {
+            "write": [
+              "connections_575ece3d400dd72",
+              "connections_b9caf34824046ef"
+            ],
+            "read": [
+              "connections_3d600aaaa1618a2",
+              "connections_69463941b99a7d2"
+            ],
+            "link": [
+              "connections_3d600aaaa1618a2",
+              "connections_69463941b99a7d2"
+            ]
+          },
+          "except": "仅返回匹配查询并在结果上限之内的条目。"
+        }
+      },
+      "refs": [
+        "connections_575ece3d400dd72",
+        "connections_b9caf34824046ef",
+        "connections_3d600aaaa1618a2"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.detaili",
+      "fields": {
+        "from_id": "host.social.c.tabs",
+        "to_id": "host.work.c.idetail",
+        "kind": "navigation",
+        "reason": "搜索结果将问题的项目路径名与引用号传入对应详情。"
+      },
+      "refs": [
+        "connections_d60bc8b1477e15c",
+        "connections_7112994d2e08b2a",
+        "connections_4a4df76045686ed"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.msgi",
+      "fields": {
+        "from_id": "host.social.c.read",
+        "to_id": "host.work.c.idetail",
+        "kind": "navigation",
+        "reason": "选择问题通知的对象链接，标记成功后定位对应项目与引用号。"
+      },
+      "refs": [
+        "connections_5eafe0ac7c53330",
+        "connections_5fc3f2565e20643",
+        "connections_8a18b17ccccf3c9",
+        "connections_7112994d2e08b2a",
+        "connections_4a4df76045686ed"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.report",
+      "fields": {
+        "from_id": "host.work.c.tadd",
+        "to_id": "host.bridge.c.download",
+        "kind": "data_consumer",
+        "reason": "项目任务是任务清单下载的直接来源。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.work.b.tadd",
+            "object_id": "host.work.o.t",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.bridge.b.download",
+            "object_id": "host.work.o.t",
+            "access": "read"
+          },
+          "scope": "同一项目，报表地址仍然可用",
+          "when": "创建成功，下载时任务仍属于项目",
+          "timing": "下载时取当前数据",
+          "result": "新增任务进入按引用号排列的导出输入集合。",
+          "refs": {
+            "write": [
+              "connections_575ece3d400dd72",
+              "connections_f8159dcaea7fc31"
+            ],
+            "read": [
+              "connections_72348b15bde449f"
+            ],
+            "link": [
+              "connections_72348b15bde449f"
+            ]
+          },
+          "except": "链接失效或项目不可用时没有这份报表。"
+        }
+      },
+      "refs": [
+        "connections_f8159dcaea7fc31",
+        "connections_72348b15bde449f"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.incoming",
+      "fields": {
+        "from_id": "host.bridge.c.sync",
+        "to_id": "host.work.c.idetail",
+        "kind": "data_consumer",
+        "reason": "外部问题在项目内建立为有外部引用的本地问题。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.bridge.b.sync",
+            "object_id": "host.work.o.i",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.work.b.idetail",
+            "object_id": "host.work.o.i",
+            "access": "read"
+          },
+          "scope": "接收事件的项目及创建的问题",
+          "when": "外部事件进入新建分支并保存成功，用户可访问本地问题",
+          "timing": "随后用本地编号打开时",
+          "result": "详情可以按项目及本地编号读取该问题。",
+          "refs": {
+            "write": [
+              "connections_8e469660bf685ba"
+            ],
+            "read": [
+              "connections_7112994d2e08b2a",
+              "connections_4a4df76045686ed"
+            ],
+            "link": [
+              "connections_8e469660bf685ba",
+              "connections_4a4df76045686ed",
+              "connections_7112994d2e08b2a"
+            ]
+          },
+          "except": "外部地址和本地编号为不同标识。"
+        }
+      },
+      "refs": [
+        "connections_8e469660bf685ba",
+        "connections_7112994d2e08b2a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.proj",
+      "fields": {
+        "from_id": "host.bridge.o.project",
+        "to_id": "host.space.o.project",
+        "kind": "representation_of",
+        "reason": "文件导入返回重新按项目 ID 查询得到的项目序列化结果，可用其中的项目 slug 定位资料。"
+      },
+      "refs": [
+        "connections_577e7df762afac7",
+        "connections_2f34d4b83d2aff6",
+        "connections_971e2fc35e59363"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.connections.l.settings",
+      "fields": {
+        "from_id": "host.bridge.c.open",
+        "to_id": "host.space.detail",
+        "kind": "navigation",
+        "reason": "同步导入成功回调使用新项目 slug 跳转资料管理页，管理页读取当前项目资料。"
+      },
+      "refs": [
+        "connections_2f34d4b83d2aff6",
+        "connections_fc7da762ffbabfc",
+        "connections_68162969a02efb6"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.connections.j.wiki",
+      "goal": "从项目搜索进入匹配的知识页面",
+      "start": "有文档可见权限的项目",
+      "end": "按被选中的文档链接读取页面。",
+      "steps": [
+        {
+          "step_id": "term",
+          "behavior_id": "host.social.b.enter",
+          "needs": [],
+          "provides": [
+            "项目搜索词"
+          ],
+          "next": [
+            {
+              "to_step": "results",
+              "when": "搜索表单提交到项目搜索页",
+              "refs": [
+                "connections_183621484ab6bbd",
+                "connections_ec7708a1c6b3c64",
+                "connections_be6e32fd66c44aa"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "results",
+          "behavior_id": "host.social.b.find",
+          "needs": [
+            "项目搜索词"
+          ],
+          "provides": [
+            "分组结果"
+          ],
+          "next": [
+            {
+              "to_step": "pick",
+              "when": "返回了可访问的文档记录",
+              "refs": [
+                "connections_10e8a8ca9d3ed9b",
+                "connections_af736c3cd8af1b4",
+                "connections_4b921d79be694e1"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pick",
+          "behavior_id": "host.social.b.tabs",
+          "needs": [
+            "分组结果"
+          ],
+          "provides": [
+            "目标文档的项目及 slug"
+          ],
+          "next": [
+            {
+              "to_step": "wiki",
+              "when": "在文档分类点击页面链接",
+              "refs": [
+                "connections_ff4a2e20412b8df",
+                "connections_7bb3e9c7dfb20a5",
+                "connections_4e25130657d968c"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "wiki",
+          "behavior_id": "host.collab.b.open",
+          "needs": [
+            "目标文档的项目及 slug"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "页面可能在搜索和打开之间已变更或移除。"
+      ]
+    },
+    {
+      "id": "host.connections.j.mention",
+      "goal": "在已发的评论中补充提及并由接收人打开消息",
+      "start": "已发布的工作项评论，操作者有编辑权限",
+      "end": "收件人选择已收到的通知，请求打开对应页面。",
+      "steps": [
+        {
+          "step_id": "edit",
+          "behavior_id": "host.collab.b.revise",
+          "needs": [],
+          "provides": [
+            "新提及名单"
+          ],
+          "next": [
+            {
+              "to_step": "event",
+              "when": "编辑后识别出新增提及并保存成功",
+              "refs": [
+                "connections_1f56d33ce3bf5d7",
+                "connections_05b1bbfe28fe0c9",
+                "connections_f2467e9cd444d84"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "event",
+          "behavior_id": "host.social.b.mention",
+          "needs": [
+            "新提及名单"
+          ],
+          "provides": [
+            "个人提及消息"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "通知保存成功，收件人打开包含该条记录的个人通知列表",
+              "refs": [
+                "connections_a117b49102a6162",
+                "connections_ac3479fd9fa855b",
+                "connections_4ab925b784ae6f5"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.social.b.inbox",
+          "needs": [
+            "个人提及消息"
+          ],
+          "provides": [
+            "通知编号与地址"
+          ],
+          "next": [
+            {
+              "to_step": "jump",
+              "when": "接收人选择消息里的工作项链接",
+              "refs": [
+                "connections_5eafe0ac7c53330",
+                "connections_5fc3f2565e20643",
+                "connections_8a18b17ccccf3c9"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "jump",
+          "behavior_id": "host.social.b.read",
+          "needs": [
+            "通知编号与地址"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "只包括新提及被正确解析且符合对象范围与项目偏好的分支，未确认编辑后一律通知。"
+      ]
+    },
+    {
+      "id": "host.connections.j.settings",
+      "goal": "同步导入备份后进入新项目的管理资料",
+      "start": "有可读的项目文件，满足项目额度与管理员条件",
+      "end": "管理页取到新项目的项目资料与分类选项。",
+      "steps": [
+        {
+          "step_id": "upload",
+          "behavior_id": "host.bridge.b.file",
+          "needs": [],
+          "provides": [
+            "备份文件"
+          ],
+          "next": [
+            {
+              "to_step": "process",
+              "when": "文件上传请求到达服务",
+              "refs": [
+                "connections_b7132e16964f6e5",
+                "connections_a4c605ac13836b2"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "process",
+          "behavior_id": "host.bridge.b.load",
+          "needs": [
+            "备份文件"
+          ],
+          "provides": [
+            "新项目资料"
+          ],
+          "next": [
+            {
+              "to_step": "jump",
+              "when": "创建完成，返回 201",
+              "refs": [
+                "connections_577e7df762afac7",
+                "connections_2f34d4b83d2aff6"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "jump",
+          "behavior_id": "host.bridge.b.open",
+          "needs": [
+            "新项目资料"
+          ],
+          "provides": [
+            "目标项目 slug"
+          ],
+          "next": [
+            {
+              "to_step": "details",
+              "when": "刷新个人项目列表后打开新项目管理页，访问者有管理权限",
+              "refs": [
+                "connections_2f34d4b83d2aff6",
+                "connections_fc7da762ffbabfc",
+                "connections_68162969a02efb6"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "details",
+          "behavior_id": "host.space.b.details",
+          "needs": [
+            "目标项目 slug"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "资料页先读取当前项目模型，不能据此证明跳转后界面每个字段与原文件完全相同。"
+      ]
+    },
+    {
+      "id": "host.connections.j.story",
+      "goal": "从项目检索结果查看用户故事及其归属",
+      "start": "进入允许查看故事的项目",
+      "end": "详情显示目标故事的主题和已有信息。",
+      "steps": [
+        {
+          "step_id": "term",
+          "behavior_id": "host.social.b.enter",
+          "needs": [],
+          "provides": [
+            "项目查询表达式"
+          ],
+          "next": [
+            {
+              "to_step": "find",
+              "when": "提交搜索词，打开结果页",
+              "refs": [
+                "connections_183621484ab6bbd",
+                "connections_ec7708a1c6b3c64",
+                "connections_be6e32fd66c44aa"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "find",
+          "behavior_id": "host.social.b.find",
+          "needs": [
+            "项目查询表达式"
+          ],
+          "provides": [
+            "分组结果"
+          ],
+          "next": [
+            {
+              "to_step": "list",
+              "when": "检索结果含用户故事",
+              "refs": [
+                "connections_a0324ab79536a06",
+                "connections_51a41e3b2b9ca6b",
+                "connections_10e8a8ca9d3ed9b"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "list",
+          "behavior_id": "host.social.b.tabs",
+          "needs": [
+            "分组结果"
+          ],
+          "provides": [
+            "项目和故事引用号"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "点击故事条目的主题链接",
+              "refs": [
+                "connections_4e861f0c05abcbe",
+                "connections_7112994d2e08b2a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.work.b.udetail",
+          "needs": [
+            "项目和故事引用号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "从结果链接到详情仍依赖项目和故事可访问。"
+      ]
+    },
+    {
+      "id": "host.connections.j.issue",
+      "goal": "从站内消息打开对应问题",
+      "start": "收件箱有含关联问题的通知",
+      "end": "在对应项目查看问题详情。",
+      "steps": [
+        {
+          "step_id": "inbox",
+          "behavior_id": "host.social.b.inbox",
+          "needs": [],
+          "provides": [
+            "通知编号与问题链接"
+          ],
+          "next": [
+            {
+              "to_step": "mark",
+              "when": "点选问题内容链接",
+              "refs": [
+                "connections_5eafe0ac7c53330",
+                "connections_5fc3f2565e20643",
+                "connections_8a18b17ccccf3c9"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "mark",
+          "behavior_id": "host.social.b.read",
+          "needs": [
+            "通知编号与问题链接"
+          ],
+          "provides": [
+            "项目与本地问题编号"
+          ],
+          "next": [
+            {
+              "to_step": "item",
+              "when": "已读请求成功并转向相应问题页或重载当前页",
+              "refs": [
+                "connections_5fc3f2565e20643",
+                "connections_8a18b17ccccf3c9",
+                "connections_7112994d2e08b2a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "item",
+          "behavior_id": "host.work.b.idetail",
+          "needs": [
+            "项目与本地问题编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "接收人已失去项目权限或问题被移除时，不能从旧通知推知详情仍然可见。"
+      ]
+    }
+  ]
+}

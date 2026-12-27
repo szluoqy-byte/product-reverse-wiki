@@ -1,0 +1,1308 @@
+{
+  "format": "revision.v1",
+  "task": "settings",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "ed361297ab97d01a89288c5ef70d2a79a8522b1f6aded87c2c71f61729a230bd",
+  "inspection_digest": "b10e8a0066fccf6ccc4fe70025a0cc590de88c6c4bc5fb5667329219a57016aa",
+  "sources": {
+    "s3DecideTitle": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 53,
+      "end": 77,
+      "anchor": "const getTitleManuallyEditedValue = (): boolean => {"
+    },
+    "s3TitleChange": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 143,
+      "end": 155,
+      "anchor": "// Handlers for post input changes"
+    },
+    "s3CacheTitle": {
+      "repo": "site",
+      "path": "public/pages/Home/components/PostCache.ts",
+      "start": 11,
+      "end": 33,
+      "anchor": "export const getCachedTitle = (): string => {"
+    },
+    "s3AsText": {
+      "repo": "site",
+      "path": "public/services/markdown.ts",
+      "start": 150,
+      "end": 157,
+      "anchor": "export const plainText = (input: string): string => {"
+    },
+    "s3SubmitTitle": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 228,
+      "end": 232,
+      "anchor": "const isAuthenticated = fider.session.isAuthenticated || justVerified"
+    },
+    "s3SubmitButton": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 315,
+      "end": 322,
+      "anchor": "<div className=\"c-share-feedback__content\">"
+    },
+    "s3MenuChoice": {
+      "repo": "site",
+      "path": "public/components/common/form/Select.tsx",
+      "start": 32,
+      "end": 47,
+      "anchor": "const [selected, setSelected] = React.useState<SelectOption | undefined>(getOption(pro"
+    },
+    "s3MenuInput": {
+      "repo": "site",
+      "path": "public/components/common/form/Select.tsx",
+      "start": 53,
+      "end": 81,
+      "anchor": "<div className=\"c-form-field\">"
+    },
+    "s3ManagePermission": {
+      "repo": "site",
+      "path": "app/actions/tenant.go",
+      "start": 209,
+      "end": 215,
+      "anchor": "// IsAuthorized returns true if current user is authorized to perform this action"
+    },
+    "s3WorkerUse": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 16,
+      "end": 21,
+      "anchor": "func routes(r *web.Engine) *web.Engine {"
+    },
+    "s3TaskSetup": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 49,
+      "end": 56,
+      "anchor": "trx, err := dbx.BeginTx(c)"
+    },
+    "s3TaskResult": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 66,
+      "end": 83,
+      "anchor": "//Execute the chain"
+    },
+    "s3WorkerLoop": {
+      "repo": "site",
+      "path": "app/pkg/worker/worker.go",
+      "start": 65,
+      "end": 78,
+      "anchor": "//Run initializes the worker loop"
+    },
+    "s3CompanyRequest": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 210,
+      "end": 245,
+      "anchor": "func pushUserListUpdate(obj interface{}, ctx context.Context) error {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.settings.rule.draft",
+      "fields": {
+        "subject": "草稿生命周期",
+        "layer": "本地表单",
+        "when": "编辑新建议描述",
+        "effect": "非空描述写入当前浏览器，清空或只留空白会移除描述项，标签、附件和待提交标记仍独立保留。标题缓存键不会一同移除，但在自动生成模式下清空描述会让标题另行写成空字符串。模板预填或手动编辑过标题时则不再跟随描述。关闭再打开同页弹窗可保留这次编辑的空正文，重新初始化才重判模板。提交成功，包括等待审核的成功响应，才清理整组，返回字段错误保留供改正。"
+      },
+      "refs": [
+        "Sh168_177",
+        "Sh200_209",
+        "Ch19_33",
+        "Ch52_54",
+        "Sc29_42",
+        "homeMount",
+        "Sh104_112",
+        "tagCache",
+        "postKeys",
+        "cacheClear",
+        "submitPost",
+        "postSwitch",
+        "s3DecideTitle",
+        "Sh114_128",
+        "s3TitleChange",
+        "s3CacheTitle",
+        "s3AsText",
+        "s3SubmitTitle",
+        "s3SubmitButton"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.settings.obj.draft",
+      "fields": {
+        "name": "浏览器中的新建议草稿",
+        "identity": [
+          "同源浏览器本地记录",
+          "PostInput-Description、PostInput-Title"
+        ],
+        "states": [
+          "无缓存",
+          "已有草稿",
+          "模板预填",
+          "已清空"
+        ],
+        "attributes": [
+          "标题与描述分开保存",
+          "标签和附件另存",
+          "描述只含空白按无草稿处理",
+          "本地缓存分为标题、描述、附件、标签短名和待提交标记。最多 3 个附件。标签按缓存与地址中 tags 的并集去重后只取当前可选项。",
+          "打开或关闭弹窗由父页状态控制。模板优先级在新建议组件初始化时判定，切换弹窗可见性本身不重建它。",
+          "标题项为空串和描述项已清除可以同时出现。初始化时如果没有预填模板，是否跟随描述取决于已缓存的标题与描述原文是否相同。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.settings.obj.site",
+            "description": "使用页面携带的站点描述模板作为候选初值。"
+          },
+          {
+            "target_id": "host.curation.o.draft",
+            "description": "本地标签草稿是同一新建议的一部分，按当前候选标签的 slug 恢复。"
+          }
+        ]
+      },
+      "refs": [
+        "Ch3_33",
+        "Ch52_54",
+        "Sc29_42",
+        "Sh60_76",
+        "Sh168_177",
+        "Sh200_209",
+        "tagCache",
+        "draftState",
+        "cacheClear",
+        "postKeys",
+        "homeMount",
+        "submitPost",
+        "s3DecideTitle",
+        "Sh114_128",
+        "s3TitleChange",
+        "s3CacheTitle",
+        "s3AsText",
+        "s3SubmitTitle",
+        "s3SubmitButton"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.settings.act.draft",
+      "fields": {
+        "capability_id": "host.settings.template",
+        "context_id": "host.settings.ctx.idea",
+        "object_id": "host.settings.obj.draft",
+        "entry": "新建议 → 描述",
+        "before": "新建议弹窗已打开",
+        "input": "修改后的描述",
+        "action": "编辑描述保存为草稿，或清空并关闭弹窗。",
+        "rule_ids": [
+          "host.settings.rule.draft",
+          "host.settings.rule.template"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "再次加载后的表单",
+            "when": "留下非空内容",
+            "what": "会优先恢复刚才的描述。"
+          },
+          {
+            "outcome": "empty",
+            "where": "本地描述草稿",
+            "when": "清空或仅留空白",
+            "what": "移除描述缓存，保留标签和附件。同页重开可仍为空，重载后重新判定模板。若标题正跟随正文，清空描述还会将标题值另写为空，使已登录者的提交按钮不可用。若正在编辑预填模板或已经手动改过标题，清空描述本身不会重写该标题。"
+          }
+        ],
+        "after": "修改仅留在当前浏览器，未发布建议。",
+        "effects": [
+          {
+            "object_id": "host.settings.obj.draft",
+            "access": "update",
+            "detail": "缓存非空描述。"
+          },
+          {
+            "object_id": "host.settings.obj.draft",
+            "access": "delete",
+            "detail": "描述清空时移除该缓存项。"
+          },
+          {
+            "object_id": "host.settings.obj.draft",
+            "access": "update",
+            "detail": "仍处于自动生成模式时，描述变化还会单独更新标题值，清空描述可把标题写成空串。"
+          }
+        ]
+      },
+      "refs": [
+        "Sh104_112",
+        "Sh168_177",
+        "Sh247_259",
+        "Ch19_33",
+        "Sc29_42",
+        "homeMount",
+        "draftState",
+        "cacheClear",
+        "postKeys",
+        "submitPost",
+        "s3DecideTitle",
+        "Sh114_128",
+        "s3TitleChange",
+        "s3CacheTitle",
+        "s3AsText",
+        "s3SubmitTitle",
+        "s3SubmitButton"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.settings.act.locale",
+      "fields": {
+        "capability_id": "host.settings.locale",
+        "context_id": "host.settings.ctx.owner",
+        "object_id": "host.settings.obj.site",
+        "entry": "General → Locale",
+        "before": "当前管理员已打开本站 General",
+        "input": "语言选项的代码",
+        "action": "选择语言，若不是英语可查看社区翻译说明，保留其他常规设置并点 Save。",
+        "rule_ids": [
+          "host.settings.rule.edit",
+          "host.settings.rule.errors",
+          "host.settings.rule.general",
+          "host.settings.rule.company",
+          "host.settings.rule.languages",
+          "host.settings.rule.translate"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "保存后的首页",
+            "when": "整组配置通过校验",
+            "what": "页面按站点语言重新加载。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "General 表单",
+            "when": "有任一字段未通过校验",
+            "what": "显示输入错误，保留当前选择或填写内容，可以更正后再次 Save。"
+          },
+          {
+            "outcome": "denied",
+            "where": "管理操作",
+            "when": "当前账号为协作者",
+            "what": "协作者可在当前页面换选 Locale，非英语说明随之变化。Save 禁用，直接保存返回 403。未获保存的选择在重新载入时由站点实际语言替代。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "Locale",
+            "when": "语言代码缺失或不受支持",
+            "what": "提示 Locale is invalid."
+          },
+          {
+            "outcome": "failure",
+            "where": "General 的 Save",
+            "when": "网络或 JSON 解析抛错且页面还在",
+            "what": "没有正常的字段错误反馈或自动复位。仅凭提交按钮仍在等待无法判断服务器是否已经保存。"
+          }
+        ],
+        "after": "成功写入当前站点，再完整请求当前主机的首页。外部公司资料更新另行处理。",
+        "effects": [
+          {
+            "object_id": "host.settings.obj.locale",
+            "access": "read",
+            "detail": "取选项所代表的代码。"
+          },
+          {
+            "object_id": "host.settings.obj.site",
+            "access": "update",
+            "detail": "按所选语言更新站点。",
+            "fields": [
+              "语言"
+            ]
+          },
+          {
+            "object_id": "host.settings.obj.company",
+            "access": "publish",
+            "detail": "启用 UserList 且本站事务提交后，连同本次 General 的标题安排公司更新，即使只改了其他字段。",
+            "fields": [
+              "identifier",
+              "name"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "G10_29",
+        "G157_161",
+        "Ts26_39",
+        "R211",
+        "Ad41_65",
+        "Ad68_76",
+        "P76_94",
+        "G132_155",
+        "L8_69",
+        "A260_262",
+        "C162_168",
+        "W158_159",
+        "btn",
+        "btnEvent",
+        "tenantRetry",
+        "httpParse",
+        "httpThrow",
+        "errNotice",
+        "s3MenuChoice",
+        "s3MenuInput",
+        "s3ManagePermission"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.settings.rule.company",
+      "fields": {
+        "subject": "公司资料推送",
+        "layer": "后台与外部服务",
+        "when": "任一 General 保存成功且启用 UserList",
+        "effect": "保存提交完成后安排推送，不要求标题有变化。以站点编号的字符串为 identifier，标题为 name。请求出错或状态码至少 300 记为推送失败。 General 不提供 Plan，所以不发送 plan 属性。本站事务提交失败时不进入任务队列。 后台任务独立开始和结束事务。若任务无法启动，没有发生推送。任务执行失败或外部已经受理后任务提交失败，都不能撤销已完成的本站保存。未见后台循环自动重新投递该任务。"
+      },
+      "refs": [
+        "Ad68_76",
+        "C124_136",
+        "UT43_56",
+        "US24_30",
+        "US160_175",
+        "US210_216",
+        "US240_246",
+        "s3WorkerUse",
+        "s3TaskSetup",
+        "s3TaskResult",
+        "s3WorkerLoop",
+        "s3CompanyRequest"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.settings.act.sync",
+      "fields": {
+        "capability_id": "host.settings.title",
+        "context_id": "host.settings.ctx.company",
+        "object_id": "host.settings.obj.company",
+        "entry": "保存后的公司资料同步",
+        "before": "站点已提交变更",
+        "input": "本站编号与保存时的标题",
+        "action": "查看当前站点对应的公司资料同步结果。",
+        "rule_ids": [
+          "host.settings.rule.company"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "UserList 接收方",
+            "when": "公司更新请求返回低于 300 的状态",
+            "what": "服务已接受带站点编号和名称的请求。"
+          },
+          {
+            "outcome": "failure",
+            "where": "后台更新任务",
+            "when": "投递出错或收到 300 及以上状态",
+            "what": "本次推送失败，General 的成功反馈无法反映外部结果。"
+          },
+          {
+            "outcome": "failure",
+            "when": "公司推送任务未能建立自己的事务",
+            "where": "后台任务",
+            "what": "记录 begin_error，本次未进入推送。站名仍需按原站点核实。"
+          },
+          {
+            "outcome": "partial",
+            "when": "外部请求已返回低于 300 的状态，随后后台任务提交失败",
+            "where": "后台任务与 UserList",
+            "what": "任务记录 commit_error。该结果无法撤回已发出的请求，不能据此推断外部名称一定未变。"
+          }
+        ],
+        "after": "本次同步止于外部请求的处理结果。",
+        "effects": [
+          {
+            "object_id": "host.settings.obj.company",
+            "access": "consume",
+            "detail": "消费本次保存提交的公司更新。",
+            "fields": [
+              "identifier",
+              "name"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Ad68_76",
+        "C124_136",
+        "UT43_56",
+        "US160_175",
+        "US210_216",
+        "US240_246",
+        "s3WorkerUse",
+        "s3TaskSetup",
+        "s3TaskResult",
+        "s3WorkerLoop",
+        "s3CompanyRequest"
+      ],
+      "gaps": [
+        "未见本站可回查外部公司最终名称的操作。"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.settings.draft_template",
+      "goal": "在管理页保存建议模板后打开新建表单并核对已有草稿的优先级",
+      "start": "管理员进入可写的本站 General，区分本次非空模板与原描述草稿。",
+      "end": "重新进入新建议，核对无草稿时的模板以及已有描述的优先级。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.settings.act.general",
+          "needs": [],
+          "provides": [
+            "当前站点"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "管理员从本站 General 编辑当前配置。",
+              "refs": [
+                "G10_29"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.settings.act.template",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "本次模板"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "保存成功后在相同站点打开根地址。",
+              "refs": [
+                "G22_28"
+              ]
+            },
+            {
+              "to_step": "save",
+              "when": "字段错误保留在表单，更正后重新保存。",
+              "refs": [
+                "G10_29"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "save",
+              "when": "描述模板校验失败后表单仍可编辑，更正后再次点 Save。",
+              "refs": [
+                "tenantRetry",
+                "btn",
+                "A256_258"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "checkForm",
+              "when": "请求或解析抛错时按钮状态不能证明提交结果。仍有管理权限时重开本站 General，核对建议描述模板及其余整组配置。",
+              "refs": [
+                "httpThrow",
+                "G10_29",
+                "P76_94"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "首页站点数据"
+          ],
+          "next": [
+            {
+              "to_step": "launch",
+              "when": "完整页面使用本次读取的站点数据。",
+              "refs": [
+                "W170_185",
+                "Hm131_138"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "launch",
+          "behavior_id": "host.settings.act.launch",
+          "needs": [
+            "首页站点数据"
+          ],
+          "provides": [
+            "新建弹窗"
+          ],
+          "next": [
+            {
+              "to_step": "inspect",
+              "when": "允许发帖时打开建议输入框。",
+              "refs": [
+                "Hm131_138",
+                "Sh247_259"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.settings.act.prefill",
+          "needs": [
+            "当前站点",
+            "本次模板",
+            "首页站点数据",
+            "新建弹窗"
+          ],
+          "provides": [
+            "初始描述"
+          ],
+          "next": [
+            {
+              "to_step": "edit",
+              "when": "无非空草稿时可在默认描述上继续编辑。",
+              "refs": [
+                "Sh60_76",
+                "Sh168_177"
+              ]
+            },
+            {
+              "to_step": "edit",
+              "when": "旧草稿优先时，清空描述以移除缓存。",
+              "refs": [
+                "Sh60_76",
+                "Sh168_177"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "edit",
+          "behavior_id": "host.settings.act.draft",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "更新后的草稿状态"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "留下另一段非空描述，重新加载本页以检查应优先恢复哪段文字。",
+              "refs": [
+                "Ch19_33",
+                "Sh168_177"
+              ]
+            },
+            {
+              "to_step": "emptyReload",
+              "when": "描述已清空，核对标题是否仍跟随正文，再完整重开同站首页重新判断模板。",
+              "refs": [
+                "s3TitleChange",
+                "Sh114_128",
+                "Sh168_177",
+                "s3CacheTitle",
+                "homeMount"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点",
+            "更新后的草稿状态"
+          ],
+          "provides": [
+            "重新读取的配置"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "从首页再次打开新建议。",
+              "refs": [
+                "Hm99_101",
+                "Hm131_138"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.settings.act.launch",
+          "needs": [
+            "重新读取的配置"
+          ],
+          "provides": [
+            "再次打开的表单"
+          ],
+          "next": [
+            {
+              "to_step": "result",
+              "when": "核对当前描述。",
+              "refs": [
+                "Sh60_76",
+                "Sh247_259"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "result",
+          "behavior_id": "host.settings.act.prefill",
+          "needs": [
+            "当前站点",
+            "本次模板",
+            "首页站点数据",
+            "重新读取的配置",
+            "更新后的草稿状态",
+            "再次打开的表单"
+          ],
+          "provides": [
+            "对照结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "checkForm",
+          "behavior_id": "host.settings.act.general",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "重新取得的建议描述模板及同组值"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "emptyReload",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点",
+            "本次模板"
+          ],
+          "provides": [
+            "清空后重载的模板配置"
+          ],
+          "next": [
+            {
+              "to_step": "emptyOpen",
+              "when": "同站仍可发帖，重新打开新建议。",
+              "refs": [
+                "homeMount",
+                "Hm131_138"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "emptyOpen",
+          "behavior_id": "host.settings.act.launch",
+          "needs": [
+            "清空后重载的模板配置"
+          ],
+          "provides": [
+            "重新初始化的新建表单"
+          ],
+          "next": [
+            {
+              "to_step": "emptyResult",
+              "when": "核对重新初始化后正文又显示本次模板，标题仍按自己最后的缓存恢复。",
+              "refs": [
+                "s3DecideTitle",
+                "s3CacheTitle",
+                "Sh247_259"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "emptyResult",
+          "behavior_id": "host.settings.act.prefill",
+          "needs": [
+            "当前站点",
+            "本次模板",
+            "重新初始化的新建表单",
+            "清空后重载的模板配置"
+          ],
+          "provides": [
+            "模板与当前标题分别恢复的结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "read",
+        "observe": "result",
+        "scope": [
+          "当前站点"
+        ],
+        "compare": [
+          "本次模板"
+        ],
+        "link": "以 General 中的站点编号和访问主机定位本站。保存后浏览器重开根地址，按该主机重新载入同一站点的默认描述。最终用同一浏览器重新初始化表单，对照模板和草稿。",
+        "ambiguity": "只有非空模板且无描述缓存时，描述与本次去首尾空白的模板一致才可确认。若旧草稿遮住模板，先清空后重新加载。保留非空草稿时只核对优先级。",
+        "refs": {
+          "write": [
+            "P76_94"
+          ],
+          "read": [
+            "P307_319",
+            "P287_298"
+          ],
+          "observe": [
+            "Sh60_76",
+            "Sh247_259"
+          ],
+          "link": [
+            "G22_28",
+            "MT47_69",
+            "PD50_70",
+            "W170_185"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.settings.confirm_locale",
+      "goal": "更换语言后在公开页面核对语言与方向",
+      "start": "管理员进入当前站点的 General。 若本站已公开并启用 Atom，可同时选择一条有可见评论的建议核对两种订阅。",
+      "end": "查看页面语言代码和方向，再看未定制的首页文案。 订阅开放时核对同一帖子的全站条目和单帖评论标题是否采用各自词库。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.settings.act.general",
+          "needs": [],
+          "provides": [
+            "当前站点"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "管理员从本站 General 编辑当前配置。",
+              "refs": [
+                "G10_29"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.settings.act.locale",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "本次语言代码"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "保存成功后在相同站点打开根地址。",
+              "refs": [
+                "G22_28"
+              ]
+            },
+            {
+              "to_step": "save",
+              "when": "字段错误保留在表单，更正后重新保存。",
+              "refs": [
+                "G10_29"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "save",
+              "when": "语言校验失败后表单仍可编辑，更正后再次点 Save。",
+              "refs": [
+                "tenantRetry",
+                "btn",
+                "A260_262"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "checkForm",
+              "when": "请求或解析抛错时按钮状态不能证明提交结果。仍有管理权限时重开本站 General，核对站点语言代码及其余整组配置。",
+              "refs": [
+                "httpThrow",
+                "G10_29",
+                "P76_94"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "checkForm",
+              "when": "当前只能协作，虽然能在下拉框换选但不能保存。重开 General 核实站点实际语言。",
+              "refs": [
+                "G132_155",
+                "G157_161",
+                "G10_29",
+                "s3MenuInput"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "新首页数据"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "页面已按原主机重新取得站点数据。",
+              "refs": [
+                "W170_185",
+                "VIx25_27"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.settings.act.language",
+          "needs": [
+            "当前站点",
+            "本次语言代码",
+            "新首页数据"
+          ],
+          "provides": [
+            "展示结果"
+          ],
+          "next": [
+            {
+              "to_step": "global",
+              "when": "订阅开放且已有可见建议时，等旧缓存过期后读取全站源，检查原帖标题前的票数。",
+              "refs": [
+                "R49_59",
+                "Fe170_207",
+                "LC71_85"
+              ]
+            },
+            {
+              "to_step": "verifyLanguage",
+              "when": "单项客户端文字缺失，用页面根元素的语言和方向、本站设置的语言代码交叉核对。",
+              "refs": [
+                "VA2",
+                "I9_19",
+                "W170_185"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "global",
+          "behavior_id": "host.settings.act.global",
+          "needs": [
+            "当前站点",
+            "本次语言代码"
+          ],
+          "provides": [
+            "原帖编号及对应的订阅地址"
+          ],
+          "next": [
+            {
+              "to_step": "one",
+              "when": "核对同一条目的帖子编号，使用条目中提供的单帖 self 地址。",
+              "refs": [
+                "Fe199_202",
+                "Fe218_250",
+                "s2PostFeed",
+                "s2CommentFeed"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "one",
+          "behavior_id": "host.settings.act.comments",
+          "needs": [
+            "当前站点",
+            "本次语言代码",
+            "原帖编号及对应的订阅地址"
+          ],
+          "provides": [
+            "原帖与评论的本地化标题"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "verifyLanguage",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点",
+            "本次语言代码"
+          ],
+          "provides": [
+            "重新载入的站点语言与方向"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "checkForm",
+          "behavior_id": "host.settings.act.general",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "重新取得的站点语言代码及同组值"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "当前站点"
+        ],
+        "compare": [
+          "本次语言代码"
+        ],
+        "link": "以 General 中的站点编号和访问主机定位本站。保存后浏览器重开根地址，按该主机重新载入同一站点的本次语言代码。查看页面语言代码和方向，再看未定制的首页文案。",
+        "ambiguity": "公共部分的语言与后台语言可能不同。单项翻译缺失也可能回退，需核对语言代码。",
+        "refs": {
+          "write": [
+            "P76_94"
+          ],
+          "read": [
+            "P307_319",
+            "P287_298"
+          ],
+          "observe": [
+            "VA2",
+            "Fn71_76",
+            "Hm84"
+          ],
+          "link": [
+            "G22_28",
+            "MT47_69",
+            "PD50_70",
+            "W170_185"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.settings.rename",
+      "goal": "更改看板名称并在首页核对新名称",
+      "start": "管理员准备不同于原名的站点标题。 如部署启用 UserList 且能查看任务结果，同时按站点编号追踪这次公司更新。",
+      "end": "重新加载首页时核对标题与品牌区。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.settings.act.general",
+          "needs": [],
+          "provides": [
+            "当前站点"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "管理员从本站 General 编辑当前配置。",
+              "refs": [
+                "G10_29"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.settings.act.name",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "本次站点名称"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "保存成功后在相同站点打开根地址。",
+              "refs": [
+                "G22_28"
+              ]
+            },
+            {
+              "to_step": "save",
+              "when": "字段错误保留在表单，更正后重新保存。",
+              "refs": [
+                "G10_29"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "save",
+              "when": "标题校验失败后表单仍可编辑，更正后再次点 Save。",
+              "refs": [
+                "tenantRetry",
+                "btn",
+                "A240_246"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "checkForm",
+              "when": "请求或解析抛错时按钮状态不能证明提交结果。仍有管理权限时重开本站 General，核对完整站名及其余整组配置。",
+              "refs": [
+                "httpThrow",
+                "G10_29",
+                "P76_94"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "company",
+              "when": "已启用集成并提交本站事务，另按本次站点编号与标题检查后台公司推送。无需等待推送即可打开本站。",
+              "refs": [
+                "Ad68_76",
+                "C124_136",
+                "UT43_56"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.settings.act.home",
+          "needs": [
+            "当前站点",
+            "本次站点名称"
+          ],
+          "provides": [
+            "首页实际名称"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "checkForm",
+          "behavior_id": "host.settings.act.general",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "重新取得的完整站名及同组值"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "company",
+          "behavior_id": "host.settings.act.sync",
+          "needs": [
+            "当前站点",
+            "本次站点名称"
+          ],
+          "provides": [
+            "本次外部请求结果"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "推送已被受理，仍用同站首页核对实际站名。",
+              "refs": [
+                "US240_246",
+                "H43_46",
+                "W140_159"
+              ]
+            },
+            {
+              "to_step": "read",
+              "when": "外部请求失败，重开本站首页独立核对已提交的站名。",
+              "refs": [
+                "UT43_56",
+                "US240_246",
+                "C124_136"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "任务不能启动，按首页实际标题核实本站保存。",
+              "refs": [
+                "s3TaskSetup",
+                "C124_136",
+                "W140_159"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "任务晚于推送报错，先独立确认本站名称，不将本地结果当作外部最终状态。",
+              "refs": [
+                "s3TaskResult",
+                "C124_136",
+                "W140_159"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "当前站点"
+        ],
+        "compare": [
+          "本次站点名称"
+        ],
+        "link": "以 General 中的站点编号和访问主机定位本站。保存后浏览器重开根地址，按该主机重新载入同一站点的站名。对照页头名称及浏览器标题。",
+        "ambiguity": "其他站点也可同名，核对主机和站点编号后比较去空白的新标题。",
+        "refs": {
+          "write": [
+            "P76_94"
+          ],
+          "read": [
+            "P307_319",
+            "P287_298"
+          ],
+          "observe": [
+            "W140_159",
+            "H43_46"
+          ],
+          "link": [
+            "G22_28",
+            "MT47_69",
+            "PD50_70",
+            "W170_185"
+          ]
+        }
+      },
+      "gaps": [
+        "外部公司接收结果独立于首页回查。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-ebb84246d189569f",
+        "Q-ec221b7c40b91f7c"
+      ],
+      "ids": [
+        "host.settings.rule.draft",
+        "host.settings.obj.draft",
+        "host.settings.act.draft",
+        "host.settings.draft_template"
+      ],
+      "reason": "区分删除描述缓存与标题联动更新。补充清空后完整重开首页的独立分支，不把同页关闭弹窗当成重新初始化。"
+    },
+    {
+      "tickets": [
+        "Q-1cd343eed7666c78",
+        "Q-4427bcbd78bf8dea"
+      ],
+      "ids": [
+        "host.settings.act.locale",
+        "host.settings.confirm_locale"
+      ],
+      "reason": "下拉控件和保存按钮的权限不同。只允许本地换选时，重新进入 General 对照实际配置。"
+    },
+    {
+      "tickets": [
+        "Q-0be274dbf206272c",
+        "Q-3b5adb7a3a1aeaf6"
+      ],
+      "ids": [
+        "host.settings.act.sync",
+        "host.settings.rule.company",
+        "host.settings.rename"
+      ],
+      "reason": "按站点编号区分本地提交、公司请求及后台任务的三种结果。回查只能核实本站已保存的名称，不能推断外部最终状态或自动重试。"
+    }
+  ]
+}

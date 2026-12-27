@@ -1,0 +1,87 @@
+{
+  "web": "ca185ae6221dbe365f683bf5f339e8e949eb7000",
+  "api": "226abcdc12baa65f2f1cf4f49f2733d4319b7324",
+  "buttons": [
+    {
+      "label": "Back",
+      "line": 73,
+      "inputs": [],
+      "outputs": [
+        [
+          "click",
+          "gotoOwnerDetail()"
+        ]
+      ]
+    },
+    {
+      "label": "Add Visit",
+      "line": 74,
+      "inputs": [
+        [
+          "disabled",
+          "visitForm().invalid()"
+        ]
+      ],
+      "outputs": []
+    }
+  ],
+  "formUses": [
+    {
+      "file": "src/app/visits/visit-add/visit-add.component.ts",
+      "line": 78,
+      "declaration": "src/app/visits/visit-form.ts",
+      "definedAt": 15
+    },
+    {
+      "file": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "line": 87,
+      "declaration": "src/app/visits/visit-form.ts",
+      "definedAt": 15
+    }
+  ],
+  "openapi": {
+    "version": "3.0.1",
+    "paths": 19,
+    "required": [
+      "date",
+      "description"
+    ],
+    "operations": [
+      {
+        "path": "/owners/{ownerId}/pets/{petId}/visits",
+        "verb": "post",
+        "operation": "addVisitToOwner",
+        "schema": "VisitFields"
+      },
+      {
+        "path": "/visits",
+        "verb": "post",
+        "operation": "addVisit",
+        "schema": "Visit"
+      },
+      {
+        "path": "/visits/{visitId}",
+        "verb": "put",
+        "operation": "updateVisit",
+        "schema": "VisitFields"
+      }
+    ]
+  },
+  "clientCandidates": [
+    {
+      "method": "addVisit",
+      "line": 65,
+      "verb": "post",
+      "path": "/owners/{ownerId}/pets/{petId}/visits",
+      "operation": "addVisitToOwner"
+    },
+    {
+      "method": "updateVisit",
+      "line": 72,
+      "verb": "put",
+      "path": "/visits/{visitId}",
+      "operation": "updateVisit"
+    }
+  ],
+  "ambiguityCheck": "unknown on duplicate providers or missing path"
+}

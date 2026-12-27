@@ -1,0 +1,2304 @@
+{
+  "format": "revision.v1",
+  "task": "webhooks",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "b4ab61a72f2640eae0e131087034f5f10efed64a14294b1fd6c08d46bad46de8",
+  "inspection_digest": "03d4e2b2383583585f775964523beb8092099cd3f119b65cf2f4488bebf6dfa0",
+  "sources": {
+    "propsUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/webhook/WebhookTemplateInfoModal.tsx",
+      "start": 160,
+      "end": 176,
+      "anchor": "</div>"
+    },
+    "model": {
+      "repo": "site",
+      "path": "app/services/webhook/dummy_props.go",
+      "start": 44,
+      "end": 54,
+      "anchor": "func dummyTriggerProps(c context.Context, webhookType enum.WebhookType) webhook.Props "
+    },
+    "types": {
+      "repo": "site",
+      "path": "app/services/webhook/dummy_props.go",
+      "start": 54,
+      "end": 69,
+      "anchor": "case enum.WebhookNewPost:"
+    },
+    "parse": {
+      "repo": "site",
+      "path": "app/pkg/tpl/text.go",
+      "start": 15,
+      "end": 28,
+      "anchor": "func GetTextTemplate(name string, rawText string) (*template.Template, error) {"
+    },
+    "formResult": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/webhook/WebhookForm.tsx",
+      "start": 96,
+      "end": 124,
+      "anchor": "const calculatePreview = () => {"
+    },
+    "itemResult": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+      "start": 50,
+      "end": 64,
+      "anchor": "export const WebhookListItem = (props: WebhookListItemProps) => {"
+    },
+    "choice": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+      "start": 90,
+      "end": 107,
+      "anchor": "const renderDeleteMode = () => {"
+    },
+    "itemMode": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+      "start": 114,
+      "end": 142,
+      "anchor": "<HStack>"
+    },
+    "localData": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageWebhooks.page.tsx",
+      "start": 64,
+      "end": 97,
+      "anchor": "const startWebhookEditing = (webhook: Webhook) => {"
+    },
+    "typeIds": {
+      "repo": "site",
+      "path": "app/models/enum/webhook_type.go",
+      "start": 17,
+      "end": 40,
+      "anchor": "var webhookTypeIDs = map[WebhookType]string{"
+    },
+    "statusIds": {
+      "repo": "site",
+      "path": "app/models/enum/webhook_status.go",
+      "start": 15,
+      "end": 36,
+      "anchor": "var webhookStatusIDs = map[WebhookStatus]string{"
+    },
+    "nothing": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/webhook.go",
+      "start": 27,
+      "end": 39,
+      "anchor": "func listAllWebhooks(ctx context.Context, q *query.ListAllWebhooks) error {"
+    },
+    "dbSave": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/webhook.go",
+      "start": 78,
+      "end": 99,
+      "anchor": "func createEditWebhook(ctx context.Context, q *query.CreateEditWebhook) error {"
+    },
+    "dbDelete": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/webhook.go",
+      "start": 103,
+      "end": 109,
+      "anchor": "func deleteWebhook(ctx context.Context, q *query.DeleteWebhook) error {"
+    },
+    "handler": {
+      "repo": "site",
+      "path": "app/handlers/webhook.go",
+      "start": 58,
+      "end": 88,
+      "anchor": "func UpdateWebhook() web.HandlerFunc {"
+    },
+    "endpoint": {
+      "repo": "site",
+      "path": "app/handlers/webhook.go",
+      "start": 92,
+      "end": 122,
+      "anchor": "func DeleteWebhook() web.HandlerFunc {"
+    },
+    "getProps": {
+      "repo": "site",
+      "path": "app/services/webhook/webhook.go",
+      "start": 182,
+      "end": 184,
+      "anchor": "func getWebhookProps(ctx context.Context, c *cmd.GetWebhookProps) error {"
+    },
+    "loop": {
+      "repo": "site",
+      "path": "app/services/webhook/webhook.go",
+      "start": 61,
+      "end": 75,
+      "anchor": "func triggerWebhooks(ctx context.Context, c *cmd.TriggerWebhooks) error {"
+    },
+    "fail": {
+      "repo": "site",
+      "path": "app/services/webhook/webhook.go",
+      "start": 159,
+      "end": 179,
+      "anchor": "func resultWithError(ctx context.Context, message, error string, result *dto.WebhookTr"
+    },
+    "deleteOrder": {
+      "repo": "site",
+      "path": "app/tasks/delete_post.go",
+      "start": 27,
+      "end": 48,
+      "anchor": "// Webhook"
+    },
+    "tokens": {
+      "repo": "site",
+      "path": "app/pkg/webhook/props.go",
+      "start": 37,
+      "end": 73,
+      "anchor": "// SetPost describe the post prefixed by \"keyPrefix\""
+    },
+    "plain": {
+      "repo": "site",
+      "path": "app/tasks/new_post.go",
+      "start": 100,
+      "end": 117,
+      "anchor": "// Webhook targets aren't moderation-aware, so wait until the post is approved"
+    },
+    "note": {
+      "repo": "site",
+      "path": "app/tasks/new_comment.go",
+      "start": 98,
+      "end": 118,
+      "anchor": "if !comment.IsApproved || !post.IsApproved {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.webhooks.o.hook",
+      "fields": {
+        "name": "Webhook 配置",
+        "identity": [
+          "所属站点和回调 id"
+        ],
+        "attributes": [
+          "name 名称默认空，type 默认 New Post，status 默认 Enabled。",
+          "url 和 content 默认为空。http_method 默认 POST，http_headers 初始是空映射。",
+          "列表含 id、名称、类型与状态。编辑使用该行完整配置，服务按站点和 id 更新。",
+          "四类事件在请求中为 new_post、new_comment、change_status、delete_post。状态为 enabled、disabled 或 failed。列表按本站取回包含方法和请求头的完整保存值。"
+        ],
+        "states": [
+          "Enabled",
+          "Disabled",
+          "Failed",
+          "已删除"
+        ],
+        "associations": [
+          {
+            "target_id": "host.webhooks.o.event",
+            "description": "一个事件类型可匹配多个已启用回调，每条配置只绑定一种类型。"
+          },
+          {
+            "target_id": "host.webhooks.o.attempt",
+            "description": "一个已保存的回调可被测试或按真实事件多次调用。"
+          }
+        ]
+      },
+      "refs": [
+        "init",
+        "items",
+        "state",
+        "db",
+        "write",
+        "patch",
+        "removed",
+        "typeIds",
+        "statusIds",
+        "nothing"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.webhooks.o.header",
+      "fields": {
+        "name": "回调请求头条目",
+        "identity": [
+          "所在回调和当前输入的头名称"
+        ],
+        "attributes": [
+          "一项名称对应一个值。新增时按字符串匹配重复项，提交表单发送整份映射。",
+          "新头的名称和值均不能为空。已有项处于编辑中时按 Save 才将值交给表单。"
+        ],
+        "states": [
+          "待添加",
+          "已在本地列表",
+          "正在编辑",
+          "已移出映射"
+        ],
+        "associations": [
+          {
+            "target_id": "host.webhooks.o.hook",
+            "description": "回调保存可携带多项请求头。删除本地项尚未更新已保存回调。"
+          }
+        ]
+      },
+      "refs": [
+        "headers",
+        "hmap",
+        "method",
+        "W_WebhookForm_191_200",
+        "submit",
+        "deliver"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.headers",
+      "fields": {
+        "capability_id": "host.webhooks.headers",
+        "context_id": "host.webhooks.c.admin",
+        "object_id": "host.webhooks.o.hook",
+        "entry": "HTTP Method / HTTP Headers",
+        "before": "已进入站点管理。",
+        "input": "HTTP Method、Header、Value",
+        "action": "填写方法，为每个请求头输入名称和值并添加。用行内控件修改值或移除。",
+        "after": "保存时把方法和头映射一并提交。",
+        "observations": [
+          {
+            "outcome": "invalid",
+            "when": "空名称、空值或重复名称",
+            "where": "新增控件",
+            "what": "不能添加该项。"
+          },
+          {
+            "outcome": "success",
+            "when": "添加后",
+            "where": "请求头区域",
+            "what": "输入项清空，已配置的名称和值显示为行。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "update",
+            "detail": "改动表单内的方法和请求头集合，保存前不代表已写入。",
+            "fields": [
+              "http_method",
+              "http_headers"
+            ]
+          },
+          {
+            "object_id": "host.webhooks.o.header",
+            "access": "update",
+            "detail": "Add、Save 或移除先变更表单内映射；保存回调后才对真实请求生效。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.headers",
+          "host.webhooks.r.repeat"
+        ]
+      },
+      "refs": [
+        "headers",
+        "hmap",
+        "W_WebhookForm_191_200",
+        "submit",
+        "method"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.create",
+      "fields": {
+        "capability_id": "host.webhooks.create",
+        "context_id": "host.webhooks.c.admin",
+        "object_id": "host.webhooks.o.hook",
+        "entry": "Add new webhook → Save",
+        "before": "已进入站点管理。",
+        "input": "已填配置",
+        "action": "点击 Save，记下列表新行的 #编号和名称。",
+        "after": "新建表单关闭，新行按名称插入当前列表。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "服务返回 id",
+            "where": "管理列表",
+            "what": "用返回编号和原输入在本地追加一行，没有重新读取整张列表。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "字段校验或启用模板检查失败",
+            "where": "表单",
+            "what": "保存回调返回字段错误，不进入添加成功分支。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "create",
+            "detail": "把模板与方法、状态保存到当前站点。",
+            "fields": [
+              "name",
+              "type",
+              "status",
+              "url",
+              "content",
+              "http_method",
+              "http_headers"
+            ]
+          },
+          {
+            "object_id": "host.webhooks.o.header",
+            "access": "update",
+            "detail": "连同回调把当前整份映射存入 http_headers。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.limits",
+          "host.webhooks.r.body",
+          "host.webhooks.r.type",
+          "host.webhooks.r.compile",
+          "host.webhooks.r.headers"
+        ]
+      },
+      "refs": [
+        "submit",
+        "pv",
+        "list",
+        "act",
+        "make",
+        "write",
+        "a",
+        "url",
+        "method",
+        "hmap",
+        "dbSave"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.edit",
+      "fields": {
+        "capability_id": "host.webhooks.edit",
+        "context_id": "host.webhooks.c.edit",
+        "object_id": "host.webhooks.o.hook",
+        "entry": "Edit → Save",
+        "before": "已有目标配置。",
+        "input": "修改的名称、事件、模板与方法",
+        "action": "在目标行点 Edit，核对原值，修改后点 Save。",
+        "after": "本地更新该行并按名称重新排序。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "更新成功",
+            "where": "列表",
+            "what": "按已提交的值更新对应配置；更换类型会改变后续匹配。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "服务拒绝字段",
+            "where": "编辑表单",
+            "what": "调用返回错误，未进入成功更新分支。"
+          },
+          {
+            "outcome": "partial",
+            "when": "列表加载后目标已消失，服务返回成功",
+            "where": "当前列表",
+            "what": "仅据本地变化不能确认服务端更新或删除确实命中。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径编号无法解析为整数",
+            "where": "接口",
+            "what": "返回失败。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "用户取消编辑",
+            "where": "表单",
+            "what": "关闭编辑行，不提交本次改动。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "update",
+            "detail": "按本站和编号替换设置。",
+            "fields": [
+              "name",
+              "type",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.webhooks.o.header",
+            "access": "update",
+            "detail": "连同回调把当前整份映射存入 http_headers。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.limits",
+          "host.webhooks.r.body",
+          "host.webhooks.r.type",
+          "host.webhooks.r.compile",
+          "host.webhooks.r.status",
+          "host.webhooks.r.headers",
+          "host.webhooks.r.missing"
+        ]
+      },
+      "refs": [
+        "items",
+        "local",
+        "init",
+        "fields",
+        "submit",
+        "patch",
+        "write",
+        "act",
+        "hmap",
+        "dbSave",
+        "handler",
+        "endpoint",
+        "dbDelete",
+        "localData",
+        "itemResult",
+        "formResult"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.test",
+      "fields": {
+        "capability_id": "host.webhooks.test",
+        "context_id": "host.webhooks.c.edit",
+        "object_id": "host.webhooks.o.attempt",
+        "entry": "列表中的 Test",
+        "before": "已有目标配置。",
+        "input": "已保存的回调编号",
+        "action": "在列表目标行点 Test，等候外发后查看提示。",
+        "after": "以本次返回值和列表保存状态分别判断试发结果与是否参与正常投递。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "请求正常且结果 success 为真",
+            "where": "消息提示",
+            "what": "Successfully triggered webhook。"
+          },
+          {
+            "outcome": "failure",
+            "when": "返回带有失败详情的结果",
+            "where": "列表",
+            "what": "显示失败消息，当前行标记为 Failed，并提供详情入口。"
+          },
+          {
+            "outcome": "partial",
+            "when": "试发前已有 Disabled 或 Failed 状态，此次试发成功",
+            "where": "列表",
+            "what": "可收到成功提示，未见自动切换至 Enabled。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径编号无法解析为整数",
+            "where": "试发接口",
+            "what": "处理失败，没有正常结果可核对。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "按编号重新取得已保存的配置。"
+          },
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "create",
+            "detail": "向实际地址发出使用示例数据的请求。"
+          },
+          {
+            "object_id": "host.webhooks.o.header",
+            "access": "read",
+            "detail": "使用从回调编号取到的已保存请求头。"
+          },
+          {
+            "object_id": "host.webhooks.o.inputs",
+            "access": "read",
+            "detail": "按当前用户、站点和所选类型组合示例属性。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.sample",
+          "host.webhooks.r.result",
+          "host.webhooks.r.failed",
+          "host.webhooks.r.formatting"
+        ]
+      },
+      "refs": [
+        "items",
+        "send",
+        "local",
+        "test",
+        "act",
+        "read",
+        "sample",
+        "format",
+        "deliver",
+        "err",
+        "model",
+        "types",
+        "getProps",
+        "parse",
+        "itemMode",
+        "endpoint",
+        "handler"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.webhooks.o.inputs",
+      "fields": {
+        "name": "回调示例属性集合",
+        "identity": [
+          "当前站点、当前操作人及选择的事件类型"
+        ],
+        "attributes": [
+          "模板示例沿用当前用户和站点信息，帖子主体是预置数据。",
+          "新帖只提供基本帖子字段；评论样例给出 comment、comment_id 和 comment_parent_id，状态示例增加 post_old_status，删除示例提供删除状态和示例说明。"
+        ],
+        "states": [],
+        "associations": [
+          {
+            "target_id": "host.webhooks.o.sample",
+            "description": "预览以示例属性运行模板，试发也使用示例而不等待真实事件。"
+          },
+          {
+            "target_id": "host.webhooks.o.event",
+            "description": "实际业务事件不一定有所有示例字段，例如顶层评论没有父评论编号。"
+          }
+        ]
+      },
+      "refs": [
+        "model",
+        "types",
+        "getProps",
+        "sample",
+        "build",
+        "tokens",
+        "plain",
+        "note"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.webhooks.o.event",
+      "fields": {
+        "name": "待外发的业务事件",
+        "identity": [
+          "站点、事件类别、帖子编号，评论事件另有评论 id"
+        ],
+        "attributes": [
+          "post_id 与 post_number 含义不同，模板还可选帖子标题、地址、提交人和站点信息。",
+          "评论回复可含上级评论编号；状态变更可含旧状态。模板决定实际送出的字段。",
+          "新帖事件区分 post_id、post_number、post_slug 等基础值，未要求填充扩展状态。评论、状态变化及删除还会填充状态、计数等，回应和原帖资料有各自条件。"
+        ],
+        "states": [
+          "条件未满足",
+          "已匹配回调"
+        ],
+        "associations": [
+          {
+            "target_id": "host.webhooks.o.hook",
+            "description": "按站点与事件找可用回调。"
+          },
+          {
+            "target_id": "host.posts.post",
+            "description": "事件的 post_id 和 post_number 对应同一站点建议的内部 ID 与公开编号。"
+          },
+          {
+            "target_id": "host.discussion.obj_comment",
+            "description": "评论事件有 comment_id，回复另带 comment_parent_id。"
+          }
+        ]
+      },
+      "refs": [
+        "props",
+        "p",
+        "comment",
+        "c",
+        "d",
+        "active",
+        "tokens",
+        "plain",
+        "note"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.webhooks.r.formatting",
+      "fields": {
+        "subject": "模板正文函数",
+        "layer": "渲染",
+        "when": "在地址或正文中使用格式函数",
+        "effect": "plaintext 把 Markdown 转为纯文本；markdown 在纯文本基础上再做 HTML 转义。预览、试发以及实际触发均需区分当前输入和已保存模板。"
+      },
+      "refs": [
+        "parse",
+        "format",
+        "build",
+        "sample",
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.help",
+      "fields": {
+        "capability_id": "host.webhooks.help",
+        "context_id": "host.webhooks.c.admin",
+        "object_id": "host.webhooks.o.sample",
+        "entry": "URL 或 Content 的帮助图标",
+        "before": "已进入站点管理。",
+        "input": "所选事件",
+        "action": "在 URL 或 Content 旁打开格式帮助，查看属性与示例值。",
+        "after": "获得当前类型可用的模板信息。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "打开帮助并取到数据",
+            "where": "Webhook template formatting help",
+            "what": "可对照函数提示和属性表中的示例值。"
+          },
+          {
+            "outcome": "pending",
+            "when": "初始化或者变更类型且属性还未加载",
+            "where": "帮助弹窗",
+            "what": "此时可能已显示 Failed to load help data。"
+          },
+          {
+            "outcome": "failure",
+            "when": "收到非成功结果，属性为 null",
+            "where": "帮助弹窗",
+            "what": "界面反而显示 Loading help data。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.sample",
+            "access": "read",
+            "detail": "取出示例属性。"
+          },
+          {
+            "object_id": "host.webhooks.o.inputs",
+            "access": "read",
+            "detail": "按当前用户、站点和所选类型组合示例属性。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.helpState"
+        ]
+      },
+      "refs": [
+        "fields",
+        "help",
+        "hprops",
+        "webhook_182",
+        "act",
+        "model",
+        "types",
+        "getProps",
+        "propsUI",
+        "typeIds"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.preview",
+      "fields": {
+        "capability_id": "host.webhooks.preview",
+        "context_id": "host.webhooks.c.admin",
+        "object_id": "host.webhooks.o.sample",
+        "entry": "URL / Content → Preview",
+        "before": "已进入站点管理。",
+        "input": "当前类型和模板",
+        "action": "输入 URL 或 Content，等待 Preview 出现，分别核对地址与正文。",
+        "after": "能查看示例或错误原因，尚未向目标发出模板请求。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "成功解析",
+            "where": "Preview",
+            "what": "可见 URL 和 Content 的示例结果。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "某个模板无法解析",
+            "where": "对应字段",
+            "what": "看到该项的具体错误与说明。"
+          },
+          {
+            "outcome": "failure",
+            "when": "预览数据不可用",
+            "where": "Preview",
+            "what": "显示 Failed to load preview。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.sample",
+            "access": "read",
+            "detail": "读取当前输入对应的预览值及错误。"
+          },
+          {
+            "object_id": "host.webhooks.o.inputs",
+            "access": "read",
+            "detail": "按当前用户、站点和所选类型组合示例属性。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.preview",
+          "host.webhooks.r.formatting"
+        ]
+      },
+      "refs": [
+        "delayed",
+        "pv",
+        "build",
+        "act",
+        "preview",
+        "atype",
+        "model",
+        "types",
+        "getProps",
+        "parse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.webhooks.r.helpState",
+      "fields": {
+        "subject": "帮助弹窗加载文案",
+        "layer": "页面",
+        "when": "打开帮助或切换回调事件类型",
+        "effect": "初始化或切换时重设为 undefined，页面此时显示 Failed to load help data；收到非成功响应设为 null 时却显示 Loading help data。不能只凭文案判断网络请求阶段。"
+      },
+      "refs": [
+        "help",
+        "propsUI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.webhooks.x.help",
+      "fields": {
+        "behavior_id": "host.webhooks.b.help",
+        "operation": "GET /_api/admin/webhook/props/:type",
+        "sender": "Webhooks 管理页",
+        "receiver": "配置与试发服务",
+        "mode": "sync",
+        "correlation": [
+          "站点与回调类型或编号"
+        ],
+        "mapping": [
+          "选中的事件类型"
+        ],
+        "result": "按当前类型获取示例。成功后展示示例属性与函数，非成功结果的页面状态和实际请求阶段不同。",
+        "rule_ids": []
+      },
+      "refs": [
+        "help",
+        "hprops",
+        "webhook_182",
+        "routes",
+        "act",
+        "model",
+        "types",
+        "propsUI",
+        "typeIds",
+        "getProps"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.webhooks.r.missing",
+      "fields": {
+        "subject": "目标记录已消失",
+        "layer": "存储与页面",
+        "when": "以非零回调编号编辑或删除，数据库执行无错但没有命中本站对应行",
+        "effect": "两种操作都没有用影响行数判失败。页面会按成功结果修改本地项。应重新加载并按编号查验。若更新入口传入编号 0，存储分支改走新增，普通编辑页面未见以 0 作为已保存编号。"
+      },
+      "refs": [
+        "dbSave",
+        "dbDelete",
+        "handler",
+        "endpoint",
+        "localData",
+        "itemResult"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.delete",
+      "fields": {
+        "capability_id": "host.webhooks.delete",
+        "context_id": "host.webhooks.c.edit",
+        "object_id": "host.webhooks.o.hook",
+        "entry": "Delete → Delete webhook",
+        "before": "已有目标配置。",
+        "input": "目标编号",
+        "action": "点 Delete，核对编号和名称，再点 Delete webhook。",
+        "after": "成功后当前行移除。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除成功",
+            "where": "列表",
+            "what": "本地过滤掉该行。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "退出确认",
+            "where": "原列表项",
+            "what": "回到普通显示，未提交删除。"
+          },
+          {
+            "outcome": "partial",
+            "when": "列表加载后目标已消失，服务返回成功",
+            "where": "当前列表",
+            "what": "仅据本地变化不能确认服务端更新或删除确实命中。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径编号无法解析为整数",
+            "where": "接口",
+            "what": "返回失败。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回非成功",
+            "where": "当前行",
+            "what": "未执行成功回调，不会经成功分支移除行，可取消确认。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "delete",
+            "detail": "按本站编号移除配置。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.missing"
+        ]
+      },
+      "refs": [
+        "items",
+        "drop",
+        "W_WebhookListItem_58",
+        "local",
+        "act",
+        "remove",
+        "removed",
+        "handler",
+        "endpoint",
+        "dbSave",
+        "dbDelete",
+        "localData",
+        "itemResult",
+        "choice",
+        "itemMode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.list",
+      "fields": {
+        "capability_id": "host.webhooks.list",
+        "context_id": "host.webhooks.c.admin",
+        "object_id": "host.webhooks.o.hook",
+        "entry": "Site Settings → Webhooks · /admin/webhooks",
+        "before": "已进入站点管理。",
+        "input": "当前站点",
+        "action": "打开 Site Settings 的 Webhooks，按编号辨认回调。",
+        "after": "看到当前站点的回调与 Add new webhook。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "加载完成",
+            "where": "列表",
+            "what": "按名称排序，显示状态、编号、类型和名称。"
+          },
+          {
+            "outcome": "empty",
+            "when": "本站尚未保存回调",
+            "where": "列表",
+            "what": "无配置行，可选择 Add new webhook。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "列出本站配置。",
+            "fields": [
+              "name",
+              "type",
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": []
+      },
+      "refs": [
+        "routes",
+        "h_webhook_16_28",
+        "db",
+        "order",
+        "list",
+        "items",
+        "buttons",
+        "state",
+        "nothing",
+        "itemMode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.failure",
+      "fields": {
+        "capability_id": "host.webhooks.failure",
+        "context_id": "host.webhooks.c.edit",
+        "object_id": "host.webhooks.o.attempt",
+        "entry": "Click to show failure details",
+        "before": "已有目标配置。",
+        "input": "当前测试结果",
+        "action": "点击失败行的详情图标，核对 Message、Error、URL、Content、Status code 和 Properties，点 Close 退出。",
+        "after": "可定位本次失败的环节。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次测试结果 success 为 false",
+            "where": "Webhook trigger failure details",
+            "what": "显示可用的解析值、错误内容及状态。尚未发出请求时没有实际响应。"
+          },
+          {
+            "outcome": "empty",
+            "when": "重载页面后或试发结果不再是失败",
+            "where": "列表",
+            "what": "本地的试发结果详情入口不再显示。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "read",
+            "detail": "显示当前列表项保存的结果。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.result"
+        ]
+      },
+      "refs": [
+        "show",
+        "items",
+        "send",
+        "err",
+        "format",
+        "deliver",
+        "itemResult",
+        "itemMode"
+      ],
+      "gaps": [
+        "没有证据表明重载后还能打开此前测试的详情。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.webhooks.x.edit",
+      "fields": {
+        "behavior_id": "host.webhooks.b.edit",
+        "operation": "PUT /_api/admin/webhook/:id",
+        "sender": "Webhooks 管理页",
+        "receiver": "配置与试发服务",
+        "mode": "sync",
+        "correlation": [
+          "站点与回调类型或编号"
+        ],
+        "mapping": [
+          "路径取现有 id 并传更新后的配置"
+        ],
+        "result": "正常处理返回空对象。 返回成功时没有分别报告未匹配编号。",
+        "rule_ids": [
+          "host.webhooks.r.missing"
+        ]
+      },
+      "refs": [
+        "patch",
+        "write",
+        "local",
+        "routes",
+        "act",
+        "dbSave",
+        "dbDelete",
+        "handler",
+        "endpoint"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.webhooks.x.delete",
+      "fields": {
+        "behavior_id": "host.webhooks.b.delete",
+        "operation": "DELETE /_api/admin/webhook/:id",
+        "sender": "Webhooks 管理页",
+        "receiver": "配置与试发服务",
+        "mode": "sync",
+        "correlation": [
+          "站点与回调类型或编号"
+        ],
+        "mapping": [
+          "当前行 id"
+        ],
+        "result": "删除处理结果正常时返回空对象。 返回成功时没有分别报告未匹配编号。",
+        "rule_ids": [
+          "host.webhooks.r.missing"
+        ]
+      },
+      "refs": [
+        "removed",
+        "remove",
+        "W_WebhookListItem_58",
+        "routes",
+        "act",
+        "dbSave",
+        "dbDelete",
+        "handler",
+        "endpoint"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.webhooks.r.sequence",
+      "fields": {
+        "subject": "同类型多个接收方",
+        "layer": "投递流程",
+        "when": "同一事件匹配多个启用配置",
+        "effect": "按配置编号依次处理。远端 HTTP 失败可被包装为失败结果继续处理后续项。如果记录失败标记本身报错，则当前批次提前返回。"
+      },
+      "refs": [
+        "loop",
+        "fail",
+        "active",
+        "deliver"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.webhooks.r.payload",
+      "fields": {
+        "subject": "删除说明与渠道",
+        "layer": "事件处理",
+        "when": "删除建议时",
+        "effect": "先触发删除回调，再检查是否有删除说明。没有说明也会到达回调处理，但不继续发相应的删除提醒。"
+      },
+      "refs": [
+        "deleteOrder",
+        "loop",
+        "fail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.post",
+      "fields": {
+        "capability_id": "host.webhooks.post",
+        "context_id": "host.webhooks.c.receiver",
+        "object_id": "host.webhooks.o.event",
+        "entry": "New Post 外部回调",
+        "before": "存在匹配的回调配置。",
+        "input": "本站的 New Post 事件",
+        "action": "接收获批后产生的新帖通知。",
+        "after": "核对发往目标的请求以及接收端返回的结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "模板生成且外部响应状态低于 400",
+            "where": "接收端",
+            "what": "按配置生成 URL、正文和请求头。新帖先过批准条件。新帖属性包括 id、number 和标题，作者和站点另行提供。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求发生错误或响应状态至少为 400",
+            "where": "发送方",
+            "what": "记录失败，是否标记该配置为 Failed 由开关决定。"
+          },
+          {
+            "outcome": "pending",
+            "when": "审核门槛未满足",
+            "where": "任务处理",
+            "what": "当前暂不向外部回调投递。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.event",
+            "access": "consume",
+            "detail": "筛选对应事件并组装当前上下文。"
+          },
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "选择相同站点、事件和启用状态。"
+          },
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "create",
+            "detail": "生成并发送真实事件请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.mod",
+          "host.webhooks.r.result",
+          "host.webhooks.r.failed",
+          "host.webhooks.r.sample",
+          "host.webhooks.r.sequence"
+        ]
+      },
+      "refs": [
+        "p",
+        "request",
+        "props",
+        "format",
+        "deliver",
+        "err",
+        "active",
+        "batch",
+        "loop",
+        "fail"
+      ],
+      "gaps": [
+        "接收端后续如何处理，当前仓库无法证明。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.comment",
+      "fields": {
+        "capability_id": "host.webhooks.comment",
+        "context_id": "host.webhooks.c.receiver",
+        "object_id": "host.webhooks.o.event",
+        "entry": "New Comment 外部回调",
+        "before": "存在匹配的回调配置。",
+        "input": "本站的 New Comment 事件",
+        "action": "核对评论或回复对应的外发请求。",
+        "after": "核对发往目标的请求以及接收端返回的结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "模板生成且外部响应状态低于 400",
+            "where": "接收端",
+            "what": "按配置生成 URL、正文和请求头。评论和帖子皆获批才处理。取 comment、comment_id，回复另带 comment_parent_id。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求发生错误或响应状态至少为 400",
+            "where": "发送方",
+            "what": "记录失败，是否标记该配置为 Failed 由开关决定。"
+          },
+          {
+            "outcome": "pending",
+            "when": "审核门槛未满足",
+            "where": "任务处理",
+            "what": "当前暂不向外部回调投递。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.event",
+            "access": "consume",
+            "detail": "筛选对应事件并组装当前上下文。"
+          },
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "选择相同站点、事件和启用状态。"
+          },
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "create",
+            "detail": "生成并发送真实事件请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.mod",
+          "host.webhooks.r.result",
+          "host.webhooks.r.failed",
+          "host.webhooks.r.sample",
+          "host.webhooks.r.sequence"
+        ]
+      },
+      "refs": [
+        "comment",
+        "props",
+        "format",
+        "deliver",
+        "err",
+        "active",
+        "batch",
+        "loop",
+        "fail"
+      ],
+      "gaps": [
+        "接收端后续如何处理，当前仓库无法证明。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.change",
+      "fields": {
+        "capability_id": "host.webhooks.change",
+        "context_id": "host.webhooks.c.receiver",
+        "object_id": "host.webhooks.o.event",
+        "entry": "Change Status 外部回调",
+        "before": "存在匹配的回调配置。",
+        "input": "本站的 Change Status 事件",
+        "action": "在状态改变后核对上一次状态与当前帖子信息。",
+        "after": "核对发往目标的请求以及接收端返回的结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "模板生成且外部响应状态低于 400",
+            "where": "接收端",
+            "what": "按配置生成 URL、正文和请求头。模板数据包括 post_old_status 和更新后的帖子属性。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求发生错误或响应状态至少为 400",
+            "where": "发送方",
+            "what": "记录失败，是否标记该配置为 Failed 由开关决定。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.event",
+            "access": "consume",
+            "detail": "筛选对应事件并组装当前上下文。"
+          },
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "选择相同站点、事件和启用状态。"
+          },
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "create",
+            "detail": "生成并发送真实事件请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.result",
+          "host.webhooks.r.failed",
+          "host.webhooks.r.sample",
+          "host.webhooks.r.sequence"
+        ]
+      },
+      "refs": [
+        "c",
+        "props",
+        "format",
+        "deliver",
+        "err",
+        "active",
+        "batch",
+        "loop",
+        "fail"
+      ],
+      "gaps": [
+        "接收端后续如何处理，当前仓库无法证明。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.webhooks.b.deletepost",
+      "fields": {
+        "capability_id": "host.webhooks.deletepost",
+        "context_id": "host.webhooks.c.receiver",
+        "object_id": "host.webhooks.o.event",
+        "entry": "Delete Post 外部回调",
+        "before": "存在匹配的回调配置。",
+        "input": "本站的 Delete Post 事件",
+        "action": "在帖子删除通知中核对原帖和操作人信息。",
+        "after": "核对发往目标的请求以及接收端返回的结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "模板生成且外部响应状态低于 400",
+            "where": "接收端",
+            "what": "按配置生成 URL、正文和请求头。删除通知携带帖子、用户及站点属性，接收方可使用模板中配置的字段。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求发生错误或响应状态至少为 400",
+            "where": "发送方",
+            "what": "记录失败，是否标记该配置为 Failed 由开关决定。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.webhooks.o.event",
+            "access": "consume",
+            "detail": "筛选对应事件并组装当前上下文。"
+          },
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "read",
+            "detail": "选择相同站点、事件和启用状态。"
+          },
+          {
+            "object_id": "host.webhooks.o.attempt",
+            "access": "create",
+            "detail": "生成并发送真实事件请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.webhooks.r.result",
+          "host.webhooks.r.failed",
+          "host.webhooks.r.sample",
+          "host.webhooks.r.sequence",
+          "host.webhooks.r.payload"
+        ]
+      },
+      "refs": [
+        "d",
+        "props",
+        "format",
+        "deliver",
+        "err",
+        "active",
+        "batch",
+        "loop",
+        "fail",
+        "deleteOrder"
+      ],
+      "gaps": [
+        "接收端后续如何处理，当前仓库无法证明。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.webhooks.after.onDelete",
+      "fields": {
+        "from_id": "host.webhooks.deletepost",
+        "to_id": "host.notifications.deleted",
+        "kind": "同一操作的不同结果",
+        "reason": "删除回调派发在判断是否附删除说明之前。若任务收到未处理错误则会提前返回。"
+      },
+      "refs": [
+        "deleteOrder",
+        "fail",
+        "loop"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.webhooks.after.help",
+      "fields": {
+        "from_id": "host.webhooks.help",
+        "to_id": "host.webhooks.preview",
+        "kind": "示例属性",
+        "reason": "切换类型时帮助数据跟随类型变化，预览重新请求的触发条件不同，不能据帮助属性判断预览已更新。"
+      },
+      "refs": [
+        "help",
+        "propsUI",
+        "delayed",
+        "model"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.webhooks.after.trial",
+      "fields": {
+        "from_id": "host.webhooks.test",
+        "to_id": "host.webhooks.enable",
+        "kind": "失败后恢复",
+        "reason": "测试按钮按编号读取保存项。试发成功没有自动把失败配置变成 Enabled，仍需编辑状态并保存。"
+      },
+      "refs": [
+        "read",
+        "itemMode",
+        "sample",
+        "send",
+        "localData",
+        "handler",
+        "active"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.webhooks.after.availability",
+      "fields": {
+        "from_id": "host.webhooks.disable",
+        "to_id": "host.webhooks.edit",
+        "kind": "停用状态",
+        "reason": "直接保存既有 Failed 时服务改存 Disabled，要恢复投递须在编辑时明确启用。"
+      },
+      "refs": [
+        "fail",
+        "localData",
+        "handler",
+        "formResult",
+        "active"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.webhooks.repair",
+      "goal": "试发失败后修订配置并检查是否已重新启用",
+      "start": "管理员已保存一项可查到的回调，取得原编号。",
+      "end": "重新加载列表区分活动、失败与禁用状态。可由管理员明确开启并再次查看实际状态。",
+      "steps": [
+        {
+          "step_id": "list",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [],
+          "provides": [
+            "原编号"
+          ],
+          "next": [
+            {
+              "to_step": "test",
+              "when": "按原编号点击 Test。",
+              "refs": [
+                "db",
+                "items",
+                "itemMode"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "test",
+          "behavior_id": "host.webhooks.b.test",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "fail",
+              "when": "本次返回失败信息，查看失败详情。",
+              "refs": [
+                "send",
+                "itemMode",
+                "show"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "试发成功但原配置没有开启，重新加载列表核对。",
+              "refs": [
+                "sample",
+                "read",
+                "itemMode",
+                "localData"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "ok",
+              "when": "成功提示后重读。",
+              "refs": [
+                "send",
+                "db"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "fail",
+          "behavior_id": "host.webhooks.b.failure",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "inspect",
+              "when": "保存本次观察，再重新加载列表按编号核对状态。",
+              "refs": [
+                "show",
+                "localData",
+                "nothing",
+                "state"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.webhooks.b.disable",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "fix",
+              "when": "已实际转为 Failed，开始修改配置，按需修复模板。",
+              "refs": [
+                "fail",
+                "mark",
+                "state",
+                "items"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "ok",
+              "when": "未开启持久化失败开关时回看原有状态。",
+              "refs": [
+                "failed",
+                "db",
+                "active"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.webhooks.b.edit",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "fix",
+              "when": "校验未通过时保留编辑，修正后再保存。",
+              "refs": [
+                "handler",
+                "formResult",
+                "localData"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "enable",
+              "when": "保存处于 Failed 的原项目可能改为 Disabled，编辑并主动开启。",
+              "refs": [
+                "handler",
+                "localData",
+                "formResult"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "enable",
+          "behavior_id": "host.webhooks.b.enable",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "fix",
+              "when": "启用时模板校验不通过，回到编辑内容。",
+              "refs": [
+                "url",
+                "fields",
+                "submit"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "ok",
+              "when": "保存后重载列表核对状态。",
+              "refs": [
+                "patch",
+                "db",
+                "localData"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "ok",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "原编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "只能说明重新符合启用筛选的条件。新的业务事件是否成功送达仍需核对接收方。"
+      ]
+    },
+    {
+      "id": "host.webhooks.delete_check",
+      "goal": "删除或取消删除回调，并在重载后核对原编号",
+      "start": "管理员在本站找到已保存的回调。",
+      "end": "按原编号核对列表；取消确认保留原项。",
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [],
+          "provides": [
+            "站点",
+            "原编号"
+          ],
+          "next": [
+            {
+              "to_step": "remove",
+              "when": "点击原配置行的 Delete。",
+              "refs": [
+                "items",
+                "itemMode",
+                "choice"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "remove",
+          "behavior_id": "host.webhooks.b.delete",
+          "needs": [
+            "站点",
+            "原编号"
+          ],
+          "provides": [
+            "本次移除结果"
+          ],
+          "next": [
+            {
+              "to_step": "refresh",
+              "when": "确认删除且目标存在，成功移除后重载。",
+              "refs": [
+                "removed",
+                "localData",
+                "nothing"
+              ]
+            },
+            {
+              "to_step": "keep",
+              "when": "点击 Cancel 退回，原项仍可操作。",
+              "refs": [
+                "choice",
+                "itemMode"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "state",
+              "when": "目标行已过期时查看服务实际列表。",
+              "refs": [
+                "dbDelete",
+                "endpoint"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "remove",
+              "when": "非成功响应没有关闭确认，核实后可重新请求。",
+              "refs": [
+                "choice",
+                "itemResult"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "refresh",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "站点",
+            "原编号"
+          ],
+          "provides": [
+            "重取列表"
+          ],
+          "next": [
+            {
+              "to_step": "compare",
+              "when": "按原编号查找列表项，不使用原行位置。",
+              "refs": [
+                "db",
+                "order",
+                "items"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "compare",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "重取列表",
+            "站点",
+            "原编号",
+            "本次移除结果"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "state",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "站点",
+            "原编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "keep",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "站点",
+            "原编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "先核实目标存在，无法从本次成功响应区分先前已被删除。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "remove",
+        "read": "refresh",
+        "observe": "compare",
+        "scope": [
+          "站点",
+          "原编号"
+        ],
+        "compare": [
+          "本次移除结果"
+        ],
+        "link": "本站以回调 id 删除，重开管理页重新取当前站点全量配置，核对该 id 是否消失。",
+        "ambiguity": "同名回调和原位置都不能证明删除对象，亦需排除并发删除。",
+        "refs": {
+          "write": [
+            "dbDelete",
+            "endpoint"
+          ],
+          "read": [
+            "db",
+            "h_webhook_16_28"
+          ],
+          "observe": [
+            "items"
+          ],
+          "link": [
+            "removed",
+            "db",
+            "items"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.webhooks.verify",
+      "goal": "新建 Webhook 后重新加载列表，按编号核对配置",
+      "start": "管理员准备可识别的回调配置。",
+      "end": "保存成功后核对编号、名称与事件类型，或取消新建回到列表。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "form",
+          "behavior_id": "host.webhooks.b.draft",
+          "needs": [],
+          "provides": [
+            "回调草稿"
+          ],
+          "next": [
+            {
+              "to_step": "create",
+              "when": "按 Save。",
+              "refs": [
+                "submit",
+                "pv"
+              ]
+            },
+            {
+              "to_step": "leave",
+              "when": "取消新建，关闭添加区域。",
+              "refs": [
+                "buttons",
+                "list",
+                "init"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "create",
+          "behavior_id": "host.webhooks.b.create",
+          "needs": [
+            "回调草稿"
+          ],
+          "provides": [
+            "回调编号",
+            "本次名称",
+            "本次类型"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "重新进入管理页，取得来自服务端的列表。",
+              "refs": [
+                "buttons",
+                "routes",
+                "h_webhook_16_28",
+                "db",
+                "write"
+              ]
+            },
+            {
+              "to_step": "create",
+              "when": "出现校验错误，修正内容后重试提交。",
+              "refs": [
+                "submit",
+                "a",
+                "list"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "回调编号"
+          ],
+          "provides": [
+            "本站配置列表"
+          ],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "按 #编号定位配置并核对列表字段。",
+              "refs": [
+                "items",
+                "db",
+                "order"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [
+            "回调编号",
+            "本次名称",
+            "本次类型",
+            "本站配置列表"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.webhooks.b.list",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "create",
+        "read": "read",
+        "observe": "check",
+        "scope": [
+          "回调编号"
+        ],
+        "compare": [
+          "本次名称",
+          "本次类型"
+        ],
+        "link": "创建返回的 id 与重读当前站点列表中的 id 对齐，再比对列表显示的类型和名称。",
+        "ambiguity": "同名配置可并存，仅看本地追加的配置或排序位置不能证明重读结果。",
+        "refs": {
+          "write": [
+            "make",
+            "write"
+          ],
+          "read": [
+            "db",
+            "h_webhook_16_28"
+          ],
+          "observe": [
+            "items"
+          ],
+          "link": [
+            "list",
+            "db",
+            "write",
+            "items"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.webhooks.previews",
+      "goal": "新增回调时在帮助、输入项和预览之间排查错误",
+      "start": "管理员打开回调配置。",
+      "end": "能够再次检查最新预览，或取消新增。",
+      "steps": [
+        {
+          "step_id": "draft",
+          "behavior_id": "host.webhooks.b.draft",
+          "needs": [],
+          "provides": [
+            "编辑表单"
+          ],
+          "next": [
+            {
+              "to_step": "help",
+              "when": "选定事件后打开格式帮助。",
+              "refs": [
+                "init",
+                "fields",
+                "help"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "help",
+          "behavior_id": "host.webhooks.b.help",
+          "needs": [
+            "编辑表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "headers",
+              "when": "了解可用属性后配置请求。",
+              "refs": [
+                "help",
+                "headers",
+                "fields"
+              ]
+            },
+            {
+              "to_step": "headers",
+              "when": "帮助数据尚未取得，关闭弹窗回到表单。",
+              "refs": [
+                "help",
+                "propsUI",
+                "fields"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "headers",
+              "when": "返回非成功且停留在加载文案时关闭弹窗。",
+              "refs": [
+                "help",
+                "propsUI"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "headers",
+          "behavior_id": "host.webhooks.b.headers",
+          "needs": [
+            "编辑表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "headers",
+              "when": "名称重复或空项不能新增，调整后再按 Add。",
+              "refs": [
+                "headers",
+                "hmap"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "preview",
+              "when": "填写 URL 或内容并等待预览。",
+              "refs": [
+                "delayed",
+                "pv"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "preview",
+          "behavior_id": "host.webhooks.b.preview",
+          "needs": [
+            "编辑表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "done",
+              "when": "观察预览值后确认是否提交。",
+              "refs": [
+                "pv",
+                "submit"
+              ]
+            },
+            {
+              "to_step": "preview",
+              "when": "模板无法执行，改正 URL 或内容触发重新计算。",
+              "refs": [
+                "delayed",
+                "pv"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "预览加载失败，可放弃本次新增。",
+              "refs": [
+                "delayed",
+                "pv",
+                "formResult"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "done",
+          "behavior_id": "host.webhooks.b.create",
+          "needs": [
+            "编辑表单"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.webhooks.b.draft",
+          "needs": [
+            "编辑表单"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "预览成功不保证真实目标可接收。取消时没有创建记录。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-2c2abe92116685ea",
+        "Q-cd116709a8db54b2",
+        "Q-0ebaad1ea60a1622"
+      ],
+      "ids": [
+        "host.webhooks.o.header",
+        "host.webhooks.o.hook",
+        "host.webhooks.b.headers",
+        "host.webhooks.b.create",
+        "host.webhooks.b.edit",
+        "host.webhooks.b.test"
+      ],
+      "reason": "对照头条目、表单、整体保存和调用时使用的映射。事件类型与状态补充实际传输值。comment_by 是周边查询线索，没有作为请求头标识。"
+    },
+    {
+      "tickets": [
+        "Q-3ac53b5af83c18a9",
+        "Q-483e801906d635bf",
+        "Q-bde62335df4827fb",
+        "Q-d318f13d0ef8c0b5",
+        "Q-d74ab89dc38a0952",
+        "Q-dd95994a279a3019",
+        "Q-078c830f66786b63",
+        "Q-1f341b58d8d7c745",
+        "Q-301cec59847c110f",
+        "Q-323b3f716aeb3b47",
+        "Q-7ff053c6e01d34b8",
+        "Q-83f827159d2188ea",
+        "Q-a4e9a533576419c9",
+        "Q-ae6189a691d548ab",
+        "Q-e5e873a4f0fc807d"
+      ],
+      "ids": [
+        "host.webhooks.o.inputs",
+        "host.webhooks.o.event",
+        "host.webhooks.r.formatting",
+        "host.webhooks.r.helpState",
+        "host.webhooks.b.help",
+        "host.webhooks.b.preview",
+        "host.webhooks.b.test",
+        "host.webhooks.x.help"
+      ],
+      "reason": "从评论父编号和事件发布处反向核对，分开样例与真实负载，核实取得帮助前后的显示差异。共用通知模块不表明邮件和回调同一事件或一定同时送达。"
+    },
+    {
+      "tickets": [
+        "Q-aa2b63165f090fd7",
+        "Q-adf71c067b5f6b05",
+        "Q-d4cec9e61be5750e",
+        "Q-0ebaad1ea60a1622",
+        "Q-612dd95aaee49716",
+        "Q-a37fd763076e8fc7",
+        "Q-f831791e7fd0baed"
+      ],
+      "ids": [
+        "host.webhooks.r.missing",
+        "host.webhooks.b.edit",
+        "host.webhooks.b.delete",
+        "host.webhooks.b.list",
+        "host.webhooks.b.failure",
+        "host.webhooks.x.edit",
+        "host.webhooks.x.delete"
+      ],
+      "reason": "顺着列表项消失、旧编号、失败详情以及取消操作核对服务和浏览器的变更。明确返回与实际命中不同。"
+    },
+    {
+      "tickets": [
+        "Q-3ac53b5af83c18a9",
+        "Q-3c961fd5fa4b7e84",
+        "Q-483e801906d635bf",
+        "Q-7cc93e2beb49557a",
+        "Q-9df96e5588f6b28d",
+        "Q-bde62335df4827fb",
+        "Q-cb651303838049b4",
+        "Q-d74ab89dc38a0952",
+        "Q-dd95994a279a3019",
+        "Q-0ebaad1ea60a1622",
+        "Q-a4e9a533576419c9",
+        "Q-f831791e7fd0baed"
+      ],
+      "ids": [
+        "host.webhooks.r.sequence",
+        "host.webhooks.r.payload",
+        "host.webhooks.b.post",
+        "host.webhooks.b.comment",
+        "host.webhooks.b.change",
+        "host.webhooks.b.deletepost",
+        "host.webhooks.after.onDelete",
+        "host.webhooks.after.help",
+        "host.webhooks.after.trial",
+        "host.webhooks.after.availability",
+        "host.webhooks.b.test"
+      ],
+      "reason": "回溯通知生产、删除说明及多配置依次处理逻辑。区分返回失败结果和任务中断。核对成功试发不会重置已失败配置。"
+    },
+    {
+      "tickets": [
+        "Q-0e893d32e68916bd",
+        "Q-2c2abe92116685ea",
+        "Q-3c961fd5fa4b7e84",
+        "Q-80988fd52a8cd17a",
+        "Q-a483a4c205dac96b",
+        "Q-aa2b63165f090fd7",
+        "Q-adf71c067b5f6b05",
+        "Q-c5210d9ec0b10442",
+        "Q-d4cec9e61be5750e",
+        "Q-0ebaad1ea60a1622",
+        "Q-7ff053c6e01d34b8",
+        "Q-a37fd763076e8fc7",
+        "Q-f831791e7fd0baed"
+      ],
+      "ids": [
+        "host.webhooks.repair",
+        "host.webhooks.delete_check",
+        "host.webhooks.verify",
+        "host.webhooks.previews"
+      ],
+      "reason": "从各行、表单和失败详情反向查找可恢复入口，补齐删除取消、错误重试、失败后状态及新建取消路径。"
+    },
+    {
+      "tickets": [
+        "Q-35a6f774453d6b93",
+        "Q-407d187bb4b2db4c"
+      ],
+      "ids": [],
+      "reason": "图片文件和存储动作与评论或帖子产生事件的处理位置有交叠，没有证据表明单独存储一张图片会派发这四类外发事件。"
+    }
+  ]
+}

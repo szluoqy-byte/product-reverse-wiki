@@ -1,0 +1,5206 @@
+{
+  "format": "audit.v1",
+  "snapshot_id": "S-5cf4ffc952b984fb2fe0",
+  "items": [
+    {
+      "id": "Q001",
+      "dimension": "contexts",
+      "label": "顶栏向匿名访客显示登录入口，公开注册开关开启时才同时展示注册入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/navigation-bar/navigation-bar.jade",
+        "start": 31,
+        "end": 44,
+        "anchor": ".nav-right.center(ng-if=\"!vm.isAuthenticated\")"
+      }
+    },
+    {
+      "id": "Q002",
+      "dimension": "capabilities",
+      "label": "忘记密码提供找回入口及携令牌的重设密码页面。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 537,
+        "end": 553,
+        "anchor": "$routeProvider.when(\"/forgot-password\","
+      }
+    },
+    {
+      "id": "Q003",
+      "dimension": "capabilities",
+      "label": "个人资料可上传本地头像，也可通过 Use Gravatar 入口移除自定义头像。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/user-settings/main.coffee",
+        "start": 158,
+        "end": 189,
+        "anchor": "UserAvatarDirective = ($auth, $model, $rs, $confirm) ->"
+      }
+    },
+    {
+      "id": "Q004",
+      "dimension": "capabilities",
+      "label": "导出个人资料可得到 ZIP 下载地址，含资料 CSV 及存在时的照片。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 327,
+        "end": 337,
+        "anchor": "def export(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q005",
+      "dimension": "contexts",
+      "label": "个人存储按键寻址，登录者的查询集限定自己的条目，匿名者查询集为空。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/userstorage/api.py",
+        "start": 26,
+        "end": 35,
+        "anchor": "lookup_field = \"key\""
+      }
+    },
+    {
+      "id": "Q006",
+      "dimension": "contexts",
+      "label": "普通密码登录仅接受密码匹配、启用且非系统用户的账号。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/services.py",
+        "start": 52,
+        "end": 65,
+        "anchor": "def get_and_validate_user(*, username: str, password: str) -> bool:"
+      }
+    },
+    {
+      "id": "Q007",
+      "dimension": "contexts",
+      "label": "公开注册页面受前端开关控制，关闭时跳转未找到，服务端另有独立的公开注册开关。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 346,
+        "end": 350,
+        "anchor": "RegisterDirective = ($auth, $confirm, $location, $navUrls, $config, $routePa"
+      }
+    },
+    {
+      "id": "Q008",
+      "dimension": "contexts",
+      "label": "重发验证邮件要求已登录、邮箱尚未验证、已有令牌且当前邮箱和待验证邮箱相同。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 339,
+        "end": 349,
+        "anchor": "def send_verification_email(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q009",
+      "dimension": "contexts",
+      "label": "普通用户修改自己密码须登录，凭恢复令牌重设密码允许匿名进入。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/permissions.py",
+        "start": 31,
+        "end": 47,
+        "anchor": "class UserPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q010",
+      "dimension": "contexts",
+      "label": "资料页语言选项取自 locales 列表，主题选项仅保留配置和已编译主题的交集。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/user-settings/main.coffee",
+        "start": 59,
+        "end": 66,
+        "anchor": "loadInitialData: ->"
+      }
+    },
+    {
+      "id": "Q011",
+      "dimension": "objects",
+      "label": "用户有唯一用户名和唯一邮箱，并记录账号是否启用。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/models.py",
+        "start": 117,
+        "end": 130,
+        "anchor": "class User(AbstractBaseUser, PermissionsMixin):"
+      }
+    },
+    {
+      "id": "Q012",
+      "dimension": "objects",
+      "label": "用户分别保存密码恢复令牌和邮箱确认令牌，待变更邮箱与当前验证标志也是独立属性。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/models.py",
+        "start": 153,
+        "end": 161,
+        "anchor": "token = models.CharField(max_length=200, null=True, blank=True, default=None"
+      }
+    },
+    {
+      "id": "Q013",
+      "dimension": "objects",
+      "label": "个人存储条目以所有者和键联合唯一，值为可空的 JSON。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/userstorage/models.py",
+        "start": 14,
+        "end": 33,
+        "anchor": "class StorageEntry(models.Model):"
+      }
+    },
+    {
+      "id": "Q014",
+      "dimension": "objects",
+      "label": "登录返回的用户表示含访问令牌 auth_token 和独立的 refresh 令牌。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/auth/services.py",
+        "start": 53,
+        "end": 65,
+        "anchor": "def make_auth_response_data(user):"
+      }
+    },
+    {
+      "id": "Q015",
+      "dimension": "rules",
+      "label": "公开及邀请注册都在分流前检查 accepted_terms，缺失或为 false 会被拒绝。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/auth/api.py",
+        "start": 127,
+        "end": 140,
+        "anchor": "def register(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q016",
+      "dimension": "rules",
+      "label": "注册接口限制姓名最长 36 字符，清洗会改变内容或检测到小写 http、https 紧跟冒号时拒绝。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/auth/serializers.py",
+        "start": 72,
+        "end": 97,
+        "anchor": "class BaseRegisterSerializer(serializers.Serializer):"
+      }
+    },
+    {
+      "id": "Q017",
+      "dimension": "rules",
+      "label": "已登录用户改密时新密码至少六字符，已有密码时还需提供当前密码。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 204,
+        "end": 219,
+        "anchor": "current_password = request.DATA.get(\"current_password\")"
+      }
+    },
+    {
+      "id": "Q018",
+      "dimension": "rules",
+      "label": "注册冲突检测按用户名再按邮箱查重，两者均忽略大小写。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/auth/services.py",
+        "start": 127,
+        "end": 141,
+        "anchor": "def is_user_already_registered(*, username:str, email:str) -> (bool, str):"
+      }
+    },
+    {
+      "id": "Q019",
+      "dimension": "rules",
+      "label": "同一已登录用户再次新增已有的非空键会收到重复键错误。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/userstorage/api.py",
+        "start": 28,
+        "end": 45,
+        "anchor": "def get_queryset(self):"
+      }
+    },
+    {
+      "id": "Q020",
+      "dimension": "behaviors",
+      "label": "登录成功触发事件连接并导航，失败时提示认证出错。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 294,
+        "end": 304,
+        "anchor": "$events.setupConnection()"
+      }
+    },
+    {
+      "id": "Q021",
+      "dimension": "behaviors",
+      "label": "资料修改为合法且未占用的新邮箱时先写待确认邮箱和令牌并向新地址发信，此时原邮箱未改。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 109,
+        "end": 138,
+        "anchor": "new_email = request.DATA.pop('email', None)"
+      }
+    },
+    {
+      "id": "Q022",
+      "dimension": "behaviors",
+      "label": "上传头像时缺少文件或图像无效会被拒绝，保存成功返回用户信息。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 226,
+        "end": 246,
+        "anchor": "def change_avatar(self, request):"
+      }
+    },
+    {
+      "id": "Q023",
+      "dimension": "behaviors",
+      "label": "注销账号会改写用户名与邮箱、停用账号并设置不可用密码，保留注销时间。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/models.py",
+        "start": 270,
+        "end": 290,
+        "anchor": "def cancel(self):"
+      }
+    },
+    {
+      "id": "Q024",
+      "dimension": "relations",
+      "label": "找回密码产生的用户令牌用于后续重置定位账号，重置成功清空令牌。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 157,
+        "end": 193,
+        "anchor": "def password_recovery(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q025",
+      "dimension": "relations",
+      "label": "账号注销波及该用户拥有的项目和成员身份，前者因所有者离开被锁定，后者被删除。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/models.py",
+        "start": 290,
+        "end": 296,
+        "anchor": "self.auth_data.all().delete()"
+      }
+    },
+    {
+      "id": "Q026",
+      "dimension": "relations",
+      "label": "确认邮箱变更还会清理该用户的 dont_ask_premise_newsletter 存储偏好。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 276,
+        "end": 294,
+        "anchor": "old_email = user.email"
+      }
+    },
+    {
+      "id": "Q027",
+      "dimension": "relations",
+      "label": "公开注册生成未验证邮箱、待验证邮箱和令牌，供重发验证邮件使用。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/auth/services.py",
+        "start": 161,
+        "end": 175,
+        "anchor": "user = user_model(username=username,"
+      }
+    },
+    {
+      "id": "Q028",
+      "dimension": "interactions",
+      "label": "普通登录向认证服务提交用户名、密码及 normal 类型，成功后客户端保存访问和刷新令牌。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 165,
+        "end": 179,
+        "anchor": "login: (data, type) ->"
+      }
+    },
+    {
+      "id": "Q029",
+      "dimension": "interactions",
+      "label": "请求刷新时前端用本地 refresh 发 POST，取得新访问令牌后替换原请求的 Bearer 头并重发。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 631,
+        "end": 673,
+        "anchor": "refreshTokenReponse = (responseRefresh) =>"
+      }
+    },
+    {
+      "id": "Q030",
+      "dimension": "interactions",
+      "label": "客户端请求用户资料导出，成功读取响应的 url 并在新窗口打开。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/user-settings/main.coffee",
+        "start": 87,
+        "end": 96,
+        "anchor": "exportProfile: ->"
+      }
+    },
+    {
+      "id": "Q031",
+      "dimension": "interactions",
+      "label": "验证邮箱页将路由中的 email_token 交给变更邮箱接口，后端按该令牌定位用户并置为已验证，清空待变更邮箱及令牌。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 259,
+        "end": 283,
+        "anchor": "def change_email(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q032",
+      "dimension": "journeys",
+      "label": "提交用户名或邮箱找回密码，邮件环节产生的恢复令牌用于提交新密码，成功后页面提示并回登录。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 455,
+        "end": 493,
+        "anchor": "ChangePasswordFromRecoveryDirective = ($auth, $confirm, $location, $params, "
+      }
+    },
+    {
+      "id": "Q033",
+      "dimension": "journeys",
+      "label": "邮箱验证提交成功后，已登录者按自己的用户 ID 重新取资料并返回首页，匿名者转登录。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 606,
+        "end": 632,
+        "anchor": "VerifyEmailDirective = ($repo, $model, $auth, $confirm, $location, $params, "
+      }
+    },
+    {
+      "id": "Q034",
+      "dimension": "journeys",
+      "label": "从注销链接带入取消令牌，提交后服务端注销对应账号，前端退出登录并回首页。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 706,
+        "end": 732,
+        "anchor": "CancelAccountDirective = ($repo, $model, $auth, $confirm, $location, $params"
+      }
+    },
+    {
+      "id": "Q035",
+      "dimension": "journeys",
+      "label": "非登录页单个普通请求遇 401 后尝试刷新，刷新失败则清除令牌和用户缓存并转登录，保留后续跳转目标。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 615,
+        "end": 648,
+        "anchor": "httpResponseError = (response) ->"
+      }
+    },
+    {
+      "id": "Q036",
+      "dimension": "journeys",
+      "label": "公开注册表单校验通过后提交，成功建立本地用户会话并去指定目标或默认首页。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 346,
+        "end": 382,
+        "anchor": "RegisterDirective = ($auth, $confirm, $location, $navUrls, $config, $routePa"
+      }
+    },
+    {
+      "id": "Q037",
+      "dimension": "capabilities",
+      "label": "项目创建区分别提供 Scrum 和 Kanban 新建入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 123,
+        "end": 166,
+        "anchor": "$routeProvider.when(\"/project/new\","
+      }
+    },
+    {
+      "id": "Q038",
+      "dimension": "capabilities",
+      "label": "从现有项目创建副本时可选择源项目及要带入的成员。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/duplicate/duplicate-project.controller.coffee",
+        "start": 33,
+        "end": 58,
+        "anchor": "refreshReferenceProject: (slug) ->"
+      }
+    },
+    {
+      "id": "Q039",
+      "dimension": "capabilities",
+      "label": "可经项目接口将当前项目配置生成具名模板。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 232,
+        "end": 258,
+        "anchor": "def create_template(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q040",
+      "dimension": "capabilities",
+      "label": "所有者能从自己名下多个项目统一移除指定用户，也可仅对私有项目生效。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 1087,
+        "end": 1117,
+        "anchor": "def remove_user_from_all_my_projects(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q041",
+      "dimension": "capabilities",
+      "label": "项目管理中有成员管理和独立的角色管理入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 400,
+        "end": 414,
+        "anchor": "$routeProvider.when(\"/project/:pslug/admin/memberships\","
+      }
+    },
+    {
+      "id": "Q042",
+      "dimension": "capabilities",
+      "label": "项目转让区分向所有者请求转让、所有者发起、接收人接受或拒绝。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/projects-resource.service.coffee",
+        "start": 147,
+        "end": 181,
+        "anchor": "service.transferValidateToken = (projectId, token) ->"
+      }
+    },
+    {
+      "id": "Q043",
+      "dimension": "capabilities",
+      "label": "用户能为单个项目保存个人首页偏好。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/user-settings/user-project-settings.coffee",
+        "start": 41,
+        "end": 50,
+        "anchor": "updateCustomHomePage: (projectSettings) ->"
+      }
+    },
+    {
+      "id": "Q044",
+      "dimension": "contexts",
+      "label": "项目创建要求登录，更改项目和删除项目则按项目管理员权限检查。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/permissions.py",
+        "start": 41,
+        "end": 51,
+        "anchor": "class ProjectPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q045",
+      "dimension": "contexts",
+      "label": "批量加成员要求项目管理权，项目未锁定且发起者已验证邮箱。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 1035,
+        "end": 1054,
+        "anchor": "def bulk_create(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q046",
+      "dimension": "contexts",
+      "label": "发起所有权转让的主体是项目所有者，指定接收人必须已在该项目中。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/permissions.py",
+        "start": 69,
+        "end": 75,
+        "anchor": "create_template_perms = IsSuperUser()"
+      }
+    },
+    {
+      "id": "Q047",
+      "dimension": "contexts",
+      "label": "复制项目时按 slug 取源项目成员，默认选中除自己外的成员，核查人数上限时再加回自己。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/duplicate/duplicate-project.controller.coffee",
+        "start": 33,
+        "end": 50,
+        "anchor": "refreshReferenceProject: (slug) ->"
+      }
+    },
+    {
+      "id": "Q048",
+      "dimension": "contexts",
+      "label": "从项目生成模板要求超级用户权限。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/permissions.py",
+        "start": 69,
+        "end": 69,
+        "anchor": "create_template_perms = IsSuperUser()"
+      }
+    },
+    {
+      "id": "Q049",
+      "dimension": "contexts",
+      "label": "已登录的非成员合并项目公开权限与匿名权限，普通成员还加上角色权限，匿名访问者只取匿名权限。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/permissions/services.py",
+        "start": 89,
+        "end": 110,
+        "anchor": "elif is_member:"
+      }
+    },
+    {
+      "id": "Q050",
+      "dimension": "objects",
+      "label": "项目具有唯一 slug、名称、描述，所有者与经成员记录关联的参与者是不同关系。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 162,
+        "end": 190,
+        "anchor": "class Project(ProjectDefaults, TaggedMixin, TagsColorsMixin, models.Model):"
+      }
+    },
+    {
+      "id": "Q051",
+      "dimension": "objects",
+      "label": "项目成员记录绑定项目与角色，用户可空以容纳待接受邀请，非空用户与项目联合唯一，另有管理员标志。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 53,
+        "end": 109,
+        "anchor": "class Membership(models.Model):"
+      }
+    },
+    {
+      "id": "Q052",
+      "dimension": "objects",
+      "label": "角色从属于项目并存放权限列表和是否参与估点的标志。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/models.py",
+        "start": 299,
+        "end": 331,
+        "anchor": "class Role(models.Model):"
+      }
+    },
+    {
+      "id": "Q053",
+      "dimension": "objects",
+      "label": "个人项目配置以项目和用户联合唯一，首页字段默认时间线。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/settings/models.py",
+        "start": 16,
+        "end": 31,
+        "anchor": "class UserProjectSettings(models.Model):"
+      }
+    },
+    {
+      "id": "Q054",
+      "dimension": "objects",
+      "label": "项目单独存储 Backlog、Kanban、史诗、问题及 Wiki 模块启用状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 191,
+        "end": 208,
+        "anchor": "total_milestones = models.IntegerField(null=True, blank=True,"
+      }
+    },
+    {
+      "id": "Q055",
+      "dimension": "rules",
+      "label": "项目新建表单通常默认公开，公开不可建而私有可建时默认私有。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/create-project-form/create-project-form.controller.coffee",
+        "start": 21,
+        "end": 35,
+        "anchor": "@.projectForm = {"
+      }
+    },
+    {
+      "id": "Q056",
+      "dimension": "rules",
+      "label": "新建或变更私有性时按所有者及目标公开性核查，已有项目数达到上限拒绝，成员数按已确认用户和待接受邮箱分别去重相加，超过上限才拒绝。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/projects.py",
+        "start": 78,
+        "end": 118,
+        "anchor": "def check_if_project_can_be_created_or_updated(project):"
+      }
+    },
+    {
+      "id": "Q057",
+      "dimension": "rules",
+      "label": "转让令牌须与项目当前令牌一致、在七天有效期内且对应接收人 ID。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/transfer.py",
+        "start": 47,
+        "end": 61,
+        "anchor": "def validate_project_transfer_token(token, project, user):"
+      }
+    },
+    {
+      "id": "Q058",
+      "dimension": "rules",
+      "label": "批量邀请中的所有角色 ID 必须属于提交的项目。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/validators.py",
+        "start": 265,
+        "end": 277,
+        "anchor": "class MembersBulkValidator(ProjectExistsValidator, validators.Validator):"
+      }
+    },
+    {
+      "id": "Q059",
+      "dimension": "rules",
+      "label": "管理员离开时若是项目所有者或没有其他活跃管理员会被拒绝。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/members.py",
+        "start": 73,
+        "end": 96,
+        "anchor": "def project_has_valid_admins(project, exclude_user=None):"
+      }
+    },
+    {
+      "id": "Q060",
+      "dimension": "rules",
+      "label": "保存未启用 Backlog 的项目会将总迭代数及总故事点置空。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 301,
+        "end": 310,
+        "anchor": "def save(self, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q061",
+      "dimension": "rules",
+      "label": "缺少 slug 时按项目名生成唯一值，启用默认前缀则先拼入所有者用户名。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 321,
+        "end": 329,
+        "anchor": "if not self.slug:"
+      }
+    },
+    {
+      "id": "Q062",
+      "dimension": "behaviors",
+      "label": "模块配置接口可读现有配置，更新时合并请求字段并保存，返回无内容。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 350,
+        "end": 362,
+        "anchor": "def modules(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q063",
+      "dimension": "behaviors",
+      "label": "删除项目先解除所有者并标记删除中，启用 Celery 时再异步清理，收到无内容响应不能据此认定后台已清完。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 526,
+        "end": 542,
+        "anchor": "def destroy(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q064",
+      "dimension": "behaviors",
+      "label": "接收人拒绝有效转让后项目清空转让令牌，现所有者收到拒绝通知邮件。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/transfer.py",
+        "start": 64,
+        "end": 77,
+        "anchor": "def reject_project_transfer(project, user, token, reason):"
+      }
+    },
+    {
+      "id": "Q065",
+      "dimension": "behaviors",
+      "label": "跨自有项目移除用户前逐项目判断能否离开，任一不允许时列出相关项目并在批量删除前返回错误。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 1101,
+        "end": 1117,
+        "anchor": "memberships = models.Membership.objects.filter(project__owner=request.user, "
+      }
+    },
+    {
+      "id": "Q066",
+      "dimension": "behaviors",
+      "label": "删除角色时找不到替代角色则页面报错并停止，有候选时提示选择替代角色。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/roles.coffee",
+        "start": 110,
+        "end": 123,
+        "anchor": "for role in @scope.roles"
+      }
+    },
+    {
+      "id": "Q067",
+      "dimension": "behaviors",
+      "label": "常规新建项目应用指定或默认模板，所有者按模板角色建立管理员成员记录，找不到指定角色时尝试首个角色。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/signals.py",
+        "start": 41,
+        "end": 75,
+        "anchor": "def project_post_save(sender, instance, created, **kwargs):"
+      }
+    },
+    {
+      "id": "Q068",
+      "dimension": "relations",
+      "label": "删除角色携带 moveTo 时同项目原角色成员改用指定替代角色。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/users/api.py",
+        "start": 466,
+        "end": 474,
+        "anchor": "def pre_delete(self, obj):"
+      }
+    },
+    {
+      "id": "Q069",
+      "dimension": "relations",
+      "label": "修改已有角色会刷新故事估点，有可估点角色时为缺失的角色补空值并删除不再参与估点的角色点数。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 421,
+        "end": 458,
+        "anchor": "def update_role_points(self, user_stories=None):"
+      }
+    },
+    {
+      "id": "Q070",
+      "dimension": "relations",
+      "label": "进入项目根地址会读取个人项目设置，首页偏好决定落地板块，缺失则用时间线。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/project/project-router.controller.coffee",
+        "start": 18,
+        "end": 38,
+        "anchor": "constructor: (@routeParams, @location, @projectService, @rs, @tgSections) ->"
+      }
+    },
+    {
+      "id": "Q071",
+      "dimension": "relations",
+      "label": "保存带用户的成员记录会将该用户本项目顺序调至零，其余项目顺序递增，个人项目设置列表按此顺序读取。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/signals.py",
+        "start": 26,
+        "end": 37,
+        "anchor": "def membership_post_save(sender, instance, using, **kwargs):"
+      }
+    },
+    {
+      "id": "Q072",
+      "dimension": "relations",
+      "label": "成员保存后若已关联用户，项目与用户的通知策略会按需创建。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/signals.py",
+        "start": 26,
+        "end": 29,
+        "anchor": "def membership_post_save(sender, instance, using, **kwargs):"
+      }
+    },
+    {
+      "id": "Q073",
+      "dimension": "relations",
+      "label": "修改公开性会重设基础访问权，转私有清空匿名及公开权限，转公开则把匿名权限集并入两者。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/permissions/services.py",
+        "start": 132,
+        "end": 141,
+        "anchor": "def set_base_permissions_for_project(project):"
+      }
+    },
+    {
+      "id": "Q074",
+      "dimension": "interactions",
+      "label": "批量邀请接口提交 project_id、bulk_memberships 及可选的邀请附言。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/memberships.coffee",
+        "start": 34,
+        "end": 37,
+        "anchor": "service.bulkCreateMemberships = (projectId, data, invitation_extra_text) ->"
+      }
+    },
+    {
+      "id": "Q075",
+      "dimension": "interactions",
+      "label": "复制请求以源项目 ID 定位，前端将入选成员 ID 包装成对象数组，后端取 users 中的 id 进行配额核查。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/projects-resource.service.coffee",
+        "start": 20,
+        "end": 34,
+        "anchor": "service.duplicate = (projectId, data) ->"
+      }
+    },
+    {
+      "id": "Q076",
+      "dimension": "interactions",
+      "label": "发起转让按项目 ID 提交目标用户和原因，服务端查找该用户并核实成员身份。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/projects-resource.service.coffee",
+        "start": 174,
+        "end": 181,
+        "anchor": "service.transferStart = (projectId, userId, reason) ->"
+      }
+    },
+    {
+      "id": "Q077",
+      "dimension": "interactions",
+      "label": "新建成员后有用户关联时向该用户发成员通知，无用户时向邀请邮箱发邀请信。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/invitations.py",
+        "start": 20,
+        "end": 29,
+        "anchor": "def send_invitation(invitation):"
+      }
+    },
+    {
+      "id": "Q078",
+      "dimension": "interactions",
+      "label": "重发邀请按成员记录 ID 发 POST，服务端重新发信并返回无内容。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/memberships.coffee",
+        "start": 30,
+        "end": 32,
+        "anchor": "service.resendInvitation = (id) ->"
+      }
+    },
+    {
+      "id": "Q079",
+      "dimension": "interactions",
+      "label": "复制项目时后端按选中用户 ID 读取源成员，保留管理员标志并经角色 slug 关联新项目角色。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/projects.py",
+        "start": 311,
+        "end": 329,
+        "anchor": "Membership = apps.get_model(\"projects\", \"Membership\")"
+      }
+    },
+    {
+      "id": "Q080",
+      "dimension": "journeys",
+      "label": "新建项目由所选类型带入模板，同时填好名称和描述才提交，成功进入新项目并刷新个人项目列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/create-project-form/create-project-form.controller.coffee",
+        "start": 31,
+        "end": 45,
+        "anchor": "if @.type == 'scrum'"
+      }
+    },
+    {
+      "id": "Q081",
+      "dimension": "journeys",
+      "label": "按 slug 载入复制来源并挑选成员，以源 ID 发起复制，成功后用返回的新 slug 进入副本并重载项目列表。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/duplicate/duplicate-project.controller.coffee",
+        "start": 33,
+        "end": 61,
+        "anchor": "refreshReferenceProject: (slug) ->"
+      }
+    },
+    {
+      "id": "Q082",
+      "dimension": "journeys",
+      "label": "已有账号打开邀请链接取得项目资料，登录时带入邀请令牌，关联成员后页面进入受邀项目。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 511,
+        "end": 556,
+        "anchor": "InvitationDirective = ($auth, $confirm, $location, $config, $params, $navUrl"
+      }
+    },
+    {
+      "id": "Q083",
+      "dimension": "journeys",
+      "label": "新用户沿邀请令牌进行私有注册，后端把新账号绑定到该邀请的成员记录，成功后前端转至邀请对应的项目。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 562,
+        "end": 588,
+        "anchor": "$scope.dataRegister = {token: token}"
+      }
+    },
+    {
+      "id": "Q084",
+      "dimension": "journeys",
+      "label": "在角色管理中选择替代角色后删除，传递 moveTo 迁移成员，成功后重载角色列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/roles.coffee",
+        "start": 110,
+        "end": 131,
+        "anchor": "for role in @scope.roles"
+      }
+    },
+    {
+      "id": "Q085",
+      "dimension": "journeys",
+      "label": "转让接收人凭邮件所用令牌接受，必要时升为管理员，项目换主并清除令牌，前端重取项目后进入管理详情。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/transfer.py",
+        "start": 80,
+        "end": 104,
+        "anchor": "def accept_project_transfer(project, user, token, reason):"
+      }
+    },
+    {
+      "id": "Q086",
+      "dimension": "journeys",
+      "label": "打开邀请页时先按路由令牌加载邀请，取不到时中止接受流程，转登录并提示邀请未找到。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/auth.coffee",
+        "start": 511,
+        "end": 524,
+        "anchor": "InvitationDirective = ($auth, $confirm, $location, $config, $params, $navUrl"
+      }
+    },
+    {
+      "id": "Q087",
+      "dimension": "capabilities",
+      "label": "史诗仪表板提供列表浏览及新建史诗弹窗入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/dashboard/epics-dashboard.controller.coffee",
+        "start": 48,
+        "end": 72,
+        "anchor": "loadInitialData: () ->"
+      }
+    },
+    {
+      "id": "Q088",
+      "dimension": "capabilities",
+      "label": "史诗的关联故事区支持选择已有故事和批量新建关联故事两种来源。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/related-userstories/related-userstories-create/related-userstories-create.controller.coffee",
+        "start": 35,
+        "end": 81,
+        "anchor": "saveRelatedUserStory: (selectedUserstoryId, onSavedRelatedUserstory) ->"
+      }
+    },
+    {
+      "id": "Q089",
+      "dimension": "capabilities",
+      "label": "Backlog 提供按团队速度预测故事范围的入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 244,
+        "end": 256,
+        "anchor": "toggleVelocityForecasting: ->"
+      }
+    },
+    {
+      "id": "Q090",
+      "dimension": "capabilities",
+      "label": "Backlog 可将故事排入迭代，也可将迭代中的故事移回待办列表。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 523,
+        "end": 566,
+        "anchor": "moveUs: (ctx, usList, newUsIndex, newSprintId, previousUs, nextUs) ->"
+      }
+    },
+    {
+      "id": "Q091",
+      "dimension": "capabilities",
+      "label": "看板支持移动一组故事卡片并变更目标状态与泳道。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 596,
+        "end": 629,
+        "anchor": "moveUs: (ctx, usList, newStatusId, newSwimlaneId, index, previousCard, nextC"
+      }
+    },
+    {
+      "id": "Q092",
+      "dimension": "capabilities",
+      "label": "可设置状态级在制品上限，也可独立修改特定泳道下状态的上限。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/wip-limit-selector/wip-limit-selector.controller.coffee",
+        "start": 19,
+        "end": 26,
+        "anchor": "submitSwimlaneNewStatus: () ->"
+      }
+    },
+    {
+      "id": "Q093",
+      "dimension": "capabilities",
+      "label": "用户故事详情可查看关联任务和所处迭代。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/userstories/detail.coffee",
+        "start": 190,
+        "end": 222,
+        "anchor": "return @rs.userstories.getByRef(@scope.projectId, @params.usref).then (us) ="
+      }
+    },
+    {
+      "id": "Q094",
+      "dimension": "contexts",
+      "label": "史诗仪表板未启用时走未找到，已启用但无 view_epics 时转拒绝访问，创建另查 add_epic。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/dashboard/epics-dashboard.controller.coffee",
+        "start": 48,
+        "end": 60,
+        "anchor": "loadInitialData: () ->"
+      }
+    },
+    {
+      "id": "Q095",
+      "dimension": "contexts",
+      "label": "关联已有故事时项目候选来自当前用户未锁定的项目，按选定项目和查询词筛故事。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/related-userstories/related-userstories-create/related-userstories-create.controller.coffee",
+        "start": 24,
+        "end": 32,
+        "anchor": "loadProjects: () ->"
+      }
+    },
+    {
+      "id": "Q096",
+      "dimension": "contexts",
+      "label": "史诗关联排序按 modify_epic 检查，界面展示关联区另看 view_epics 或已有故事。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/epics/permissions.py",
+        "start": 32,
+        "end": 41,
+        "anchor": "class EpicRelatedUserStoryPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q097",
+      "dimension": "contexts",
+      "label": "Backlog 与 Kanban 各自检查项目对应模块开关，未开时触发权限拒绝处理。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 469,
+        "end": 474,
+        "anchor": "loadProject: ->"
+      }
+    },
+    {
+      "id": "Q098",
+      "dimension": "contexts",
+      "label": "普通用户批量建故事要已登录且拥有 add_us 或 add_us_to_project，项目锁定时仍会被拒。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/permissions.py",
+        "start": 14,
+        "end": 28,
+        "anchor": "class UserStoryPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q099",
+      "dimension": "contexts",
+      "label": "看板常规取数默认排除归档状态，缩放级别达到 2 时一并请求任务和附件。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 423,
+        "end": 436,
+        "anchor": "loadUserstoriesParams: () ->"
+      }
+    },
+    {
+      "id": "Q100",
+      "dimension": "contexts",
+      "label": "跨项目更新故事前分别按原故事删除权和目标项目创建权检查。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 310,
+        "end": 327,
+        "anchor": "def update(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q101",
+      "dimension": "objects",
+      "label": "史诗有项目、引用号、状态、主题和颜色等属性。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/epics/models.py",
+        "start": 23,
+        "end": 60,
+        "anchor": "class Epic(OCCModelMixin, WatchedModelMixin, BlockedMixin, TaggedMixin, mode"
+      }
+    },
+    {
+      "id": "Q102",
+      "dimension": "objects",
+      "label": "史诗与故事为多对多，通过带排序值的关联记录连接，故事与史诗配对唯一。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/epics/models.py",
+        "start": 74,
+        "end": 76,
+        "anchor": "user_stories = models.ManyToManyField(\"userstories.UserStory\", related_name="
+      }
+    },
+    {
+      "id": "Q103",
+      "dimension": "objects",
+      "label": "用户故事属于项目，可不在任何迭代中，并分别保存 Backlog、迭代、看板顺序。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/models.py",
+        "start": 70,
+        "end": 99,
+        "anchor": "ref = models.BigIntegerField(db_index=True, null=True, blank=True, default=N"
+      }
+    },
+    {
+      "id": "Q104",
+      "dimension": "objects",
+      "label": "估点记录连接用户故事、角色和点值，同一故事及角色的组合唯一。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/models.py",
+        "start": 25,
+        "end": 54,
+        "anchor": "class RolePoints(models.Model):"
+      }
+    },
+    {
+      "id": "Q105",
+      "dimension": "objects",
+      "label": "故事状态属于项目，归档、关闭是分开的标记，另有可空 WIP 上限。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 592,
+        "end": 614,
+        "anchor": "class UserStoryStatus(models.Model):"
+      }
+    },
+    {
+      "id": "Q106",
+      "dimension": "objects",
+      "label": "泳道与故事状态的组合对应独立记录，拥有自己的可空 WIP 上限。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 935,
+        "end": 963,
+        "anchor": "class SwimlaneUserStoryStatus(models.Model):"
+      }
+    },
+    {
+      "id": "Q107",
+      "dimension": "objects",
+      "label": "故事既有单一主指派人又有多用户关联，还可以保留来源问题或任务的独立引用。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/models.py",
+        "start": 111,
+        "end": 145,
+        "anchor": "assigned_to = models.ForeignKey("
+      }
+    },
+    {
+      "id": "Q108",
+      "dimension": "rules",
+      "label": "史诗保存时传入的状态必须属于该史诗项目。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/epics/api.py",
+        "start": 79,
+        "end": 84,
+        "anchor": "def pre_conditions_on_save(self, obj):"
+      }
+    },
+    {
+      "id": "Q109",
+      "dimension": "rules",
+      "label": "故事无状态时判为未关闭，无任务时看故事状态，有任务且故事有状态时要求全部任务都有关闭状态。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/services.py",
+        "start": 455,
+        "end": 470,
+        "anchor": "def calculate_userstory_is_closed(user_story):"
+      }
+    },
+    {
+      "id": "Q110",
+      "dimension": "rules",
+      "label": "故事总点数累加非空角色点值，全部为空时总点数也为空。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/models.py",
+        "start": 178,
+        "end": 189,
+        "anchor": "def get_total_points(self):"
+      }
+    },
+    {
+      "id": "Q111",
+      "dimension": "rules",
+      "label": "保存故事估点要求角色是该故事已有的可估点角色，所选点值必须属于同项目，否则返回对应字段错误。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 264,
+        "end": 284,
+        "anchor": "if self._role_points:"
+      }
+    },
+    {
+      "id": "Q112",
+      "dimension": "rules",
+      "label": "项目有多个泳道时不能删除默认泳道。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 676,
+        "end": 678,
+        "anchor": "def pre_delete(self, obj):"
+      }
+    },
+    {
+      "id": "Q113",
+      "dimension": "rules",
+      "label": "看板定位故事时不能同时给出前后两个锚点，指定 before 的故事须处于同项目、目标状态及目标泳道范围。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/validators.py",
+        "start": 220,
+        "end": 242,
+        "anchor": "def validate_before_userstory_id(self, attrs, source):"
+      }
+    },
+    {
+      "id": "Q114",
+      "dimension": "rules",
+      "label": "跨项目更新故事时传入的原状态按 slug 在目标项目匹配，找不到时改用目标默认状态，目标外的迭代及泳道 ID 置空。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 321,
+        "end": 336,
+        "anchor": "sprint_id = request.DATA.get('milestone', None)"
+      }
+    },
+    {
+      "id": "Q115",
+      "dimension": "behaviors",
+      "label": "选择关联故事时按已有故事 ID 排除重复候选。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/related-userstories/related-userstories-create/related-userstories-create.controller.coffee",
+        "start": 28,
+        "end": 32,
+        "anchor": "filterUss: (selectedProjectId, filterText) ->"
+      }
+    },
+    {
+      "id": "Q116",
+      "dimension": "behaviors",
+      "label": "看板改指派名单时若主指派人不再入选则改用首个入选者，名单清空时同时清空主指派人。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 339,
+        "end": 350,
+        "anchor": "changeUsAssignedUsers: (id) =>"
+      }
+    },
+    {
+      "id": "Q117",
+      "dimension": "behaviors",
+      "label": "批量新增故事按输入分行生成主题，未指定状态时用项目默认状态并返回新建故事列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 394,
+        "end": 406,
+        "anchor": "user_stories = services.create_userstories_in_bulk("
+      }
+    },
+    {
+      "id": "Q118",
+      "dimension": "behaviors",
+      "label": "非归档状态的 WIP 标线区分差一张、已达及超出上限，超出时标线留在上限对应卡片之后。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 815,
+        "end": 846,
+        "anchor": "KanbanWipLimitDirective = ($timeout) ->"
+      }
+    },
+    {
+      "id": "Q119",
+      "dimension": "behaviors",
+      "label": "故事从开放转为关闭时写入完成时间，再打开时清空。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/services.py",
+        "start": 473,
+        "end": 487,
+        "anchor": "def close_userstory(us):"
+      }
+    },
+    {
+      "id": "Q120",
+      "dimension": "behaviors",
+      "label": "预测时逐条加入故事，在速度为正且累计点数超过速度后停止，触发超出的那一条已包含在预测中。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 444,
+        "end": 467,
+        "anchor": "calculateForecasting: ->"
+      }
+    },
+    {
+      "id": "Q121",
+      "dimension": "behaviors",
+      "label": "正常新建泳道时为项目各故事状态生成配置，首泳道复制状态的 WIP 上限，后续泳道上限初始为空。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/signals.py",
+        "start": 79,
+        "end": 99,
+        "anchor": "def create_swimlane_user_story_statuses_on_swimalne_post_save(sender, instan"
+      }
+    },
+    {
+      "id": "Q122",
+      "dimension": "relations",
+      "label": "编辑已有故事调整迭代时，会把不同迭代的下属任务同步到故事所在迭代。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/signals.py",
+        "start": 49,
+        "end": 54,
+        "anchor": "def update_milestone_of_tasks_when_edit_us(sender, instance, created, **kwar"
+      }
+    },
+    {
+      "id": "Q123",
+      "dimension": "relations",
+      "label": "从问题或任务生成故事并新增成功后，源记录写入含新故事引用号与主题的历史并触发通知。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 290,
+        "end": 307,
+        "anchor": "def create(self, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q124",
+      "dimension": "relations",
+      "label": "维护故事状态或任务状态会重新判断关联故事的开闭状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/signals.py",
+        "start": 139,
+        "end": 160,
+        "anchor": "def try_to_close_or_open_user_stories_when_edit_us_status(sender, instance, "
+      }
+    },
+    {
+      "id": "Q125",
+      "dimension": "relations",
+      "label": "项目首个泳道创建后成为默认泳道，并接纳项目的全部已有故事。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 663,
+        "end": 675,
+        "anchor": "def post_save(self, object, created=False):"
+      }
+    },
+    {
+      "id": "Q126",
+      "dimension": "relations",
+      "label": "泳道折叠状态按项目保存到前端存储，重新加载该看板时恢复。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 328,
+        "end": 334,
+        "anchor": "toggleSwimlane: (id) ->"
+      }
+    },
+    {
+      "id": "Q127",
+      "dimension": "relations",
+      "label": "批量移动看板卡片后会重算故事是否关闭并记录历史，关闭标志变化且有迭代才继续重算迭代。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/services.py",
+        "start": 361,
+        "end": 398,
+        "anchor": "bulk_userstories_objects = project.user_stories.filter(id__in=bulk_userstori"
+      }
+    },
+    {
+      "id": "Q128",
+      "dimension": "relations",
+      "label": "史诗内批量新建关联故事会先保存故事再写关联，并为这些新故事补角色估点。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/epics/services.py",
+        "start": 102,
+        "end": 121,
+        "anchor": "userstories = get_userstories_from_bulk(bulk_data, **additional_fields)"
+      }
+    },
+    {
+      "id": "Q129",
+      "dimension": "interactions",
+      "label": "绑定已有故事时 POST 提交 epic 和 user_story，后端新建关联时用路径中的史诗 ID。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/epics-resource.service.coffee",
+        "start": 57,
+        "end": 65,
+        "anchor": "service.addRelatedUserstory = (epicId, userstoryId) ->"
+      }
+    },
+    {
+      "id": "Q130",
+      "dimension": "interactions",
+      "label": "批量建关联故事按路径指定史诗，请求体指定项目和故事文本，后端返回该史诗全部关联。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/epics-resource.service.coffee",
+        "start": 74,
+        "end": 82,
+        "anchor": "service.bulkCreateRelatedUserStories = (epicId, projectId, bulk_userstories)"
+      }
+    },
+    {
+      "id": "Q131",
+      "dimension": "interactions",
+      "label": "批量创建用户故事传入项目、分行文本、状态及泳道，接收端以请求用户为所有者。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/userstories.coffee",
+        "start": 64,
+        "end": 74,
+        "anchor": "service.bulkCreate = (projectId, status, bulk, swimlane) ->"
+      }
+    },
+    {
+      "id": "Q132",
+      "dimension": "interactions",
+      "label": "请求指定项目且 milestone 为 null 字符串时，故事接口在响应头提供项目未排期故事数供 Backlog 读取。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/userstories/api.py",
+        "start": 154,
+        "end": 176,
+        "anchor": "def _add_taiga_info_headers(self):"
+      }
+    },
+    {
+      "id": "Q133",
+      "dimension": "interactions",
+      "label": "待办排序请求按项目发送故事 ID 列表和可选迭代，指定相邻故事时优先发送 after，否则取 before。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/userstories.coffee",
+        "start": 92,
+        "end": 105,
+        "anchor": "service.bulkUpdateBacklogOrder = (projectId, milestoneId, afterUserstoryId, "
+      }
+    },
+    {
+      "id": "Q134",
+      "dimension": "interactions",
+      "label": "看板拖放将虚拟泳道 -1 转为空，提交排序时省略泳道参数，服务端按无泳道处理。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 604,
+        "end": 625,
+        "anchor": "apiNewSwimlaneId = newSwimlaneId"
+      }
+    },
+    {
+      "id": "Q135",
+      "dimension": "interactions",
+      "label": "有泳道状态记录 ID 时用其更新泳道状态上限，否则按普通故事状态 ID 更新，两者都 PATCH wip_limit。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/wip-limit-selector/wip-limit-selector.controller.coffee",
+        "start": 19,
+        "end": 26,
+        "anchor": "submitSwimlaneNewStatus: () ->"
+      }
+    },
+    {
+      "id": "Q136",
+      "dimension": "journeys",
+      "label": "选项目搜索故事，选择已有故事后把故事 ID 与史诗 ID 一并提交，成功重取关联列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/related-userstories/related-userstories-create/related-userstories-create.controller.coffee",
+        "start": 28,
+        "end": 57,
+        "anchor": "filterUss: (selectedProjectId, filterText) ->"
+      }
+    },
+    {
+      "id": "Q137",
+      "dimension": "journeys",
+      "label": "新建带附件的史诗先取得已创建史诗及项目 ID，再逐个上传附件，等待上传后触发列表重载。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/epics.service.coffee",
+        "start": 57,
+        "end": 72,
+        "anchor": "createEpic: (epicData, attachments, projectId) ->"
+      }
+    },
+    {
+      "id": "Q138",
+      "dimension": "journeys",
+      "label": "确认解除史诗与故事的关联，按两端 ID 删除关联，成功重读关联列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/epics/related-userstories/related-userstory-row/related-userstory-row.controller.coffee",
+        "start": 31,
+        "end": 51,
+        "anchor": "onDeleteRelatedUserstory: () ->"
+      }
+    },
+    {
+      "id": "Q139",
+      "dimension": "journeys",
+      "label": "快速连续拖动待办故事时后续移动入队，前一请求返回后按故事 ID 更新本地迭代信息，再处理队首移动。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 597,
+        "end": 629,
+        "anchor": "@scope.visibleUserStories = _.map @scope.userstories, (it) ->"
+      }
+    },
+    {
+      "id": "Q140",
+      "dimension": "journeys",
+      "label": "从项目及故事引用号加载详情，随后用所得故事 ID 拉取任务，已有迭代时另取迭代信息。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/userstories/detail.coffee",
+        "start": 190,
+        "end": 222,
+        "anchor": "return @rs.userstories.getByRef(@scope.projectId, @params.usref).then (us) ="
+      }
+    },
+    {
+      "id": "Q141",
+      "dimension": "journeys",
+      "label": "拖放故事至目标状态与泳道，批量调整服务端位置及归属，前端在成功后重绘 WIP，选中状态筛选时重新加载内容。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 596,
+        "end": 632,
+        "anchor": "moveUs: (ctx, usList, newStatusId, newSwimlaneId, index, previousCard, nextC"
+      }
+    },
+    {
+      "id": "Q142",
+      "dimension": "journeys",
+      "label": "保存泳道级 WIP 上限后触发泳道重载，普通状态上限保存后触发项目重载。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/wip-limit-selector/wip-limit-selector.controller.coffee",
+        "start": 19,
+        "end": 26,
+        "anchor": "submitSwimlaneNewStatus: () ->"
+      }
+    },
+    {
+      "id": "Q143",
+      "dimension": "capabilities",
+      "label": "迭代表单可新建和编辑计划，也提供确认删除入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/lightboxes.coffee",
+        "start": 54,
+        "end": 70,
+        "anchor": "estimated_start = $('.date-start').val()"
+      }
+    },
+    {
+      "id": "Q144",
+      "dimension": "capabilities",
+      "label": "任务板可按类型选择将未完成的故事、独立任务和问题移动到另一迭代。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/move-to-sprint/move-to-sprint.controller.coffee",
+        "start": 39,
+        "end": 86,
+        "anchor": "openLightbox: () ->"
+      }
+    },
+    {
+      "id": "Q145",
+      "dimension": "capabilities",
+      "label": "迭代任务板可单建和批量添加任务，可带入父故事。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 666,
+        "end": 675,
+        "anchor": "addNewTask: (type, us) ->"
+      }
+    },
+    {
+      "id": "Q146",
+      "dimension": "capabilities",
+      "label": "任务板能解除问题与本次迭代的关联，保留问题本身。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 604,
+        "end": 623,
+        "anchor": "removeIssueFromSprint: (id) ->"
+      }
+    },
+    {
+      "id": "Q147",
+      "dimension": "capabilities",
+      "label": "项目问题列表提供分页浏览、单建和批量新增。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/list.coffee",
+        "start": 353,
+        "end": 392,
+        "anchor": "loadIssues: =>"
+      }
+    },
+    {
+      "id": "Q148",
+      "dimension": "capabilities",
+      "label": "问题和任务均有提升为用户故事的确认入口，其中任务提升后移除原任务。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/promote-to-us/promote-to-us.directive.coffee",
+        "start": 13,
+        "end": 39,
+        "anchor": "save = (item, askResponse) ->"
+      }
+    },
+    {
+      "id": "Q149",
+      "dimension": "capabilities",
+      "label": "可通过 resolver 按项目 slug 及对象引用号或板块 slug 解析内部 ID。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/references/api.py",
+        "start": 24,
+        "end": 54,
+        "anchor": "validator = ResolverValidator(data=request.QUERY_PARAMS)"
+      }
+    },
+    {
+      "id": "Q150",
+      "dimension": "contexts",
+      "label": "迭代编辑弹窗根据 delete_milestone 权限显示删除选项。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/lightboxes.coffee",
+        "start": 190,
+        "end": 206,
+        "anchor": "$scope.$on \"sprintform:edit\", (ctx, sprint) ->"
+      }
+    },
+    {
+      "id": "Q151",
+      "dimension": "contexts",
+      "label": "移动未完成项时目标候选取本项目未关闭迭代，并排除当前迭代。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/move-to-sprint/move-to-sprint-lb/move-to-sprint-lb.controller.coffee",
+        "start": 61,
+        "end": 64,
+        "anchor": "_loadSprints: () ->"
+      }
+    },
+    {
+      "id": "Q152",
+      "dimension": "contexts",
+      "label": "从迭代接口移动任务时先检查修改迭代权，任务批次非空再检查项目修改任务权。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/permissions.py",
+        "start": 25,
+        "end": 28,
+        "anchor": "move_related_items_perms = HasProjectPerm('modify_milestone')"
+      }
+    },
+    {
+      "id": "Q153",
+      "dimension": "contexts",
+      "label": "任务板依赖项目启用 Backlog，任务状态列取自项目并按顺序排列。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 395,
+        "end": 408,
+        "anchor": "loadProject: ->"
+      }
+    },
+    {
+      "id": "Q154",
+      "dimension": "contexts",
+      "label": "角色权限分支中问题提升要求登录并具备 add_us，任务提升则要求登录并具备 view_tasks。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/permissions.py",
+        "start": 29,
+        "end": 33,
+        "anchor": "upvote_perms = IsAuthenticated() & HasProjectPerm('view_issues')"
+      }
+    },
+    {
+      "id": "Q155",
+      "dimension": "contexts",
+      "label": "问题详情只有具备查看迭代权限且问题有对应迭代时才加载迭代。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/detail.coffee",
+        "start": 156,
+        "end": 170,
+        "anchor": "loadSprint: ->"
+      }
+    },
+    {
+      "id": "Q156",
+      "dimension": "objects",
+      "label": "迭代有项目内唯一的名称和 slug，带预计起止日期以及关闭标志。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/models.py",
+        "start": 24,
+        "end": 66,
+        "anchor": "class Milestone(WatchedModelMixin, models.Model):"
+      }
+    },
+    {
+      "id": "Q157",
+      "dimension": "objects",
+      "label": "迭代统计表示中有总点和完成点，任务总数、完成数及标记为 iocaine 的任务数分别统计。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/api.py",
+        "start": 108,
+        "end": 121,
+        "anchor": "total_points = milestone.total_points"
+      }
+    },
+    {
+      "id": "Q158",
+      "dimension": "objects",
+      "label": "任务属于项目，可挂在故事下或独立存在，迭代引用也可空。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/models.py",
+        "start": 23,
+        "end": 32,
+        "anchor": "class Task(OCCModelMixin, WatchedModelMixin, BlockedMixin, TaggedMixin, DueD"
+      }
+    },
+    {
+      "id": "Q159",
+      "dimension": "objects",
+      "label": "任务分别保存故事内排序和任务板排序，并记录完成时间及 iocaine 标志。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/models.py",
+        "start": 71,
+        "end": 96,
+        "anchor": "modified_date = models.DateTimeField(null=False, blank=False,"
+      }
+    },
+    {
+      "id": "Q160",
+      "dimension": "objects",
+      "label": "问题有独立引用号，关联状态、类型、严重性、优先级并可带迭代。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/models.py",
+        "start": 24,
+        "end": 78,
+        "anchor": "ref = models.BigIntegerField(db_index=True, null=True, blank=True, default=N"
+      }
+    },
+    {
+      "id": "Q161",
+      "dimension": "objects",
+      "label": "通用引用以项目和 ref 联合唯一，通过内容类型和对象 ID 关联真实对象。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/references/models.py",
+        "start": 22,
+        "end": 38,
+        "anchor": "class Reference(models.Model):"
+      }
+    },
+    {
+      "id": "Q162",
+      "dimension": "rules",
+      "label": "迭代模型检查预计开始日晚于结束日时报错，同日不会触发此检查。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/models.py",
+        "start": 74,
+        "end": 77,
+        "anchor": "def clean(self):"
+      }
+    },
+    {
+      "id": "Q163",
+      "dimension": "rules",
+      "label": "迭代关闭要求故事、独立任务和问题合计至少有一项，且这三组对象全部关闭，空迭代不满足。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/services.py",
+        "start": 17,
+        "end": 32,
+        "anchor": "def calculate_milestone_is_closed(milestone):"
+      }
+    },
+    {
+      "id": "Q164",
+      "dimension": "rules",
+      "label": "有开放迭代时新建表单取结束最晚的开放迭代结束日作开始日，再加两周为结束日。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/lightboxes.coffee",
+        "start": 152,
+        "end": 170,
+        "anchor": "lastSprint = getLastSprint()"
+      }
+    },
+    {
+      "id": "Q165",
+      "dimension": "rules",
+      "label": "任务关联故事时保存前沿用故事的迭代。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/api.py",
+        "start": 125,
+        "end": 129,
+        "anchor": "def pre_save(self, obj):"
+      }
+    },
+    {
+      "id": "Q166",
+      "dimension": "rules",
+      "label": "问题跨项目迁移时传入的状态按 slug 匹配，优先级、严重性和类型按名称匹配，找不到匹配记录时分别用目标默认值。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/api.py",
+        "start": 102,
+        "end": 136,
+        "anchor": "status_id = request.DATA.get('status', None)"
+      }
+    },
+    {
+      "id": "Q167",
+      "dimension": "rules",
+      "label": "保存问题时服务端拒绝其他项目的优先级、严重性或类型。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/api.py",
+        "start": 159,
+        "end": 180,
+        "anchor": "def pre_conditions_on_save(self, obj):"
+      }
+    },
+    {
+      "id": "Q168",
+      "dimension": "rules",
+      "label": "迭代每日统计包含起止两日，理想点按起止日差递减，同日起止时每日递减量为零。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/api.py",
+        "start": 122,
+        "end": 136,
+        "anchor": "current_date = milestone.estimated_start"
+      }
+    },
+    {
+      "id": "Q169",
+      "dimension": "behaviors",
+      "label": "任务查询为空且有查询词或筛选条件时，任务板进入过滤无结果状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 463,
+        "end": 480,
+        "anchor": "if @.zoomLevel > 1"
+      }
+    },
+    {
+      "id": "Q170",
+      "dimension": "behaviors",
+      "label": "只留下问题未移动时提示问题未移动，遗漏其他类型时提示迭代仍开放并带已移动数量。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/move-to-sprint/move-to-sprint-lb/move-to-sprint-lb.controller.coffee",
+        "start": 82,
+        "end": 88,
+        "anchor": "@moveItems().then () =>"
+      }
+    },
+    {
+      "id": "Q171",
+      "dimension": "behaviors",
+      "label": "问题关闭时若无完成时间则写入，重新置为开放状态时清空完成时间。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/signals.py",
+        "start": 28,
+        "end": 34,
+        "anchor": "def set_finished_date_when_edit_issue(sender, instance, **kwargs):"
+      }
+    },
+    {
+      "id": "Q172",
+      "dimension": "behaviors",
+      "label": "问题列表并发加载时仅最新发起请求的返回更新页面记录、页码和总数。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/list.coffee",
+        "start": 352,
+        "end": 368,
+        "anchor": "loadIssuesRequests: 0"
+      }
+    },
+    {
+      "id": "Q173",
+      "dimension": "behaviors",
+      "label": "批量创建问题使用项目默认状态、严重性、优先级及类型，成功返回问题列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/api.py",
+        "start": 224,
+        "end": 245,
+        "anchor": "def bulk_create(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q174",
+      "dimension": "behaviors",
+      "label": "转移任务项目时目标项目外的迭代和故事参数会被清空，旧状态按 slug 匹配失败时改用目标默认任务状态。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/api.py",
+        "start": 187,
+        "end": 205,
+        "anchor": "milestone_id = request.DATA.get('milestone', None)"
+      }
+    },
+    {
+      "id": "Q175",
+      "dimension": "relations",
+      "label": "任务改挂另一故事后，新旧两条故事都会重新计算开闭状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/signals.py",
+        "start": 38,
+        "end": 51,
+        "anchor": "def _try_to_close_or_open_us_when_create_or_edit_task(instance):"
+      }
+    },
+    {
+      "id": "Q176",
+      "dimension": "relations",
+      "label": "任务完成日期影响迭代燃尽，每个已完成子任务贡献故事点数除以故事任务总数，早于迭代开始的记在首日。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/milestones/models.py",
+        "start": 120,
+        "end": 158,
+        "anchor": "tasks = self.tasks.\\"
+      }
+    },
+    {
+      "id": "Q177",
+      "dimension": "relations",
+      "label": "通过常规编辑将问题换到其他迭代会重算新旧迭代的关闭状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/signals.py",
+        "start": 52,
+        "end": 68,
+        "anchor": "def _try_to_close_or_open_milestone_when_create_or_edit_issue(instance):"
+      }
+    },
+    {
+      "id": "Q178",
+      "dimension": "relations",
+      "label": "任务提升为故事时将已有投票明细及投票汇总改指向新故事，任务的截止日期和阻塞资料也带过去。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/services/promote.py",
+        "start": 51,
+        "end": 63,
+        "anchor": "if isinstance(source_obj, Task):"
+      }
+    },
+    {
+      "id": "Q179",
+      "dimension": "relations",
+      "label": "删除父故事会级联删除从属任务，删除任务所在的迭代只会清空任务的迭代引用。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/models.py",
+        "start": 24,
+        "end": 31,
+        "anchor": "user_story = models.ForeignKey("
+      }
+    },
+    {
+      "id": "Q180",
+      "dimension": "relations",
+      "label": "常规新建或改换项目时，史诗、故事、任务及问题都会从所在项目的序列取得新引用号，导入分支跳过。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/references/models.py",
+        "start": 101,
+        "end": 132,
+        "anchor": "def attach_sequence(sender, instance, created, **kwargs):"
+      }
+    },
+    {
+      "id": "Q181",
+      "dimension": "relations",
+      "label": "问题列表保存本项目查询参数，按引用号读取问题详情时重新使用这组参数。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/issues.coffee",
+        "start": 24,
+        "end": 37,
+        "anchor": "service.getByRef = (projectId, ref) ->"
+      }
+    },
+    {
+      "id": "Q182",
+      "dimension": "interactions",
+      "label": "迭代列表指定有效项目时返回项目开放与关闭迭代数两个响应头，客户端转为整数使用。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/sprints.coffee",
+        "start": 26,
+        "end": 42,
+        "anchor": "service.list = (projectId, filters) ->"
+      }
+    },
+    {
+      "id": "Q183",
+      "dimension": "interactions",
+      "label": "迭代间移动任务以当前迭代 ID 构造地址，请求体携项目、目标迭代 ID 和任务列表，成功返回无内容。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/sprints.coffee",
+        "start": 49,
+        "end": 52,
+        "anchor": "service.moveTasksMilestone = (currentMilestoneId, projectId, milestoneId, da"
+      }
+    },
+    {
+      "id": "Q184",
+      "dimension": "interactions",
+      "label": "批量新建任务传项目、迭代、故事引用 us_id 和任务文本，未传任务状态时后端取项目默认值。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/tasks.coffee",
+        "start": 49,
+        "end": 52,
+        "anchor": "service.bulkCreate = (projectId, sprintId, usId, data) ->"
+      }
+    },
+    {
+      "id": "Q185",
+      "dimension": "interactions",
+      "label": "任务拖动把额外排序映射放入 set-orders 请求头，服务端重排后经 Taiga-Info-Order-Updated 返回，任务板读取应用。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tasks/api.py",
+        "start": 136,
+        "end": 173,
+        "anchor": "def _reorder_if_needed(self, obj, old_order_key, order_key, order_attr,"
+      }
+    },
+    {
+      "id": "Q186",
+      "dimension": "interactions",
+      "label": "问题批量新增将项目、迭代及 bulk_issues 传给服务端，后端将请求用户作为所有者。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/issues.coffee",
+        "start": 45,
+        "end": 48,
+        "anchor": "service.bulkCreate = (projectId, milestoneId, data) ->"
+      }
+    },
+    {
+      "id": "Q187",
+      "dimension": "interactions",
+      "label": "通用 ref 解析对数字依查看权依次尝试史诗、故事、任务、问题，非数字可按 Wiki slug 解析。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/references/api.py",
+        "start": 56,
+        "end": 86,
+        "anchor": "if data[\"ref\"]:"
+      }
+    },
+    {
+      "id": "Q188",
+      "dimension": "journeys",
+      "label": "迭代创建表单将日期格式化后提交，新建成功关闭弹窗，Backlog 重取迭代及项目统计并提示成功。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/lightboxes.coffee",
+        "start": 54,
+        "end": 91,
+        "anchor": "estimated_start = $('.date-start').val()"
+      }
+    },
+    {
+      "id": "Q189",
+      "dimension": "journeys",
+      "label": "进入任务板先从项目及迭代 slug 解析两项 ID，按 ID 取迭代并按 sprint_order 排故事，再加载本迭代任务和问题。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 482,
+        "end": 517,
+        "anchor": "loadTaskboard: ->"
+      }
+    },
+    {
+      "id": "Q190",
+      "dimension": "journeys",
+      "label": "任务板按项目和问题 ref 重取问题，确认后清空迭代并保存，成功从板上移除，失败走提示分支。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/taskboard/main.coffee",
+        "start": 604,
+        "end": 626,
+        "anchor": "removeIssueFromSprint: (id) ->"
+      }
+    },
+    {
+      "id": "Q191",
+      "dimension": "journeys",
+      "label": "跨迭代移动时按选中类型分别提交，全部完成后广播刷新，含故事时整体初始化，否则按所移任务或问题分别重载。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/move-to-sprint/move-to-sprint-lb/move-to-sprint-lb.controller.coffee",
+        "start": 74,
+        "end": 118,
+        "anchor": "itemsNotMoved = {}"
+      }
+    },
+    {
+      "id": "Q192",
+      "dimension": "journeys",
+      "label": "通过项目和任务引用号进入任务详情，再依据任务携带的关联 ID 加载迭代与所属故事。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/tasks/detail.coffee",
+        "start": 115,
+        "end": 161,
+        "anchor": "return @rs.tasks.getByRef(@scope.projectId, @params.taskref).then (task) =>"
+      }
+    },
+    {
+      "id": "Q193",
+      "dimension": "journeys",
+      "label": "确认提升任务，后端产生故事并删除原任务，客户端用返回首个引用号与项目 slug 转到新故事详情。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/tasks/detail.coffee",
+        "start": 77,
+        "end": 81,
+        "anchor": "initializeEventHandlers: ->"
+      }
+    },
+    {
+      "id": "Q194",
+      "dimension": "journeys",
+      "label": "确认提升问题并取得成功响应，保留源问题，问题详情监听成功事件后重读原问题。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/detail.coffee",
+        "start": 86,
+        "end": 96,
+        "anchor": "initializeEventHandlers: ->"
+      }
+    },
+    {
+      "id": "Q195",
+      "dimension": "capabilities",
+      "label": "项目 Wiki 根入口转到 home，另有全部页面列表和按 slug 的页面入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 272,
+        "end": 286,
+        "anchor": "$routeProvider.when(\"/project/:pslug/wiki\","
+      }
+    },
+    {
+      "id": "Q196",
+      "dimension": "capabilities",
+      "label": "Wiki 导航可新增快捷链接并调整链接顺序。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/nav.coffee",
+        "start": 108,
+        "end": 127,
+        "anchor": "$el.on \"keyup\", \".new input\", (event) ->"
+      }
+    },
+    {
+      "id": "Q197",
+      "dimension": "capabilities",
+      "label": "讨论区支持编辑、删除及恢复评论。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/history/history.controller.coffee",
+        "start": 63,
+        "end": 100,
+        "anchor": "showCommentTab: () ->"
+      }
+    },
+    {
+      "id": "Q198",
+      "dimension": "capabilities",
+      "label": "用户可从单条评论打开历史弹窗查看该评论的过往版本。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/history/comments/comment.controller.coffee",
+        "start": 39,
+        "end": 49,
+        "anchor": "displayCommentHistory: () ->"
+      }
+    },
+    {
+      "id": "Q199",
+      "dimension": "capabilities",
+      "label": "附件区支持添加文件、重排以及切换废弃附件的可见性。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/attachments-full/attachments-full.controller.coffee",
+        "start": 37,
+        "end": 56,
+        "anchor": "addAttachment: (file) ->"
+      }
+    },
+    {
+      "id": "Q200",
+      "dimension": "capabilities",
+      "label": "受保护媒体服务接收附件、项目及用户三类资源路径，认可时给出内部转发位置。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 32,
+        "end": 38,
+        "anchor": "url_map = Map("
+      }
+    },
+    {
+      "id": "Q201",
+      "dimension": "capabilities",
+      "label": "可在项目管理配置史诗、故事、任务和问题的自定义字段。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 376,
+        "end": 394,
+        "anchor": "$routeProvider.when(\"/project/:pslug/admin/project-values/custom-fields\","
+      }
+    },
+    {
+      "id": "Q202",
+      "dimension": "capabilities",
+      "label": "项目标签管理支持选定目标标签后把多个来源标签合并进去。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/project-values.coffee",
+        "start": 1218,
+        "end": 1242,
+        "anchor": "startMixingTags: (tag) =>"
+      }
+    },
+    {
+      "id": "Q203",
+      "dimension": "contexts",
+      "label": "Wiki 页面依赖模块启用，加载失败时仅有新增页面权限者可获得空白编辑对象。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/main.coffee",
+        "start": 80,
+        "end": 86,
+        "anchor": "loadProject: ->"
+      }
+    },
+    {
+      "id": "Q204",
+      "dimension": "contexts",
+      "label": "有新增 Wiki 链接权限即可显示链接区，只有查看权限时还要列表非空。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/main.coffee",
+        "start": 134,
+        "end": 137,
+        "anchor": "checkLinksPerms: ->"
+      }
+    },
+    {
+      "id": "Q205",
+      "dimension": "contexts",
+      "label": "故事、任务和问题的评论可由项目管理员或原作者编辑和删除，恢复时检查管理员或原删除者身份。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/history/permissions.py",
+        "start": 42,
+        "end": 63,
+        "anchor": "class UserStoryHistoryPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q206",
+      "dimension": "contexts",
+      "label": "附件区只要有编辑权或已有附件即可显示。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/attachments-full/attachments-full.controller.coffee",
+        "start": 81,
+        "end": 87,
+        "anchor": "_isEditable: ->"
+      }
+    },
+    {
+      "id": "Q207",
+      "dimension": "contexts",
+      "label": "匹配受保护媒体路由后，仅附件分支验证查询令牌，项目和用户媒体分支直接走内部转发。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 98,
+        "end": 113,
+        "anchor": "def app(environ, start_response):"
+      }
+    },
+    {
+      "id": "Q208",
+      "dimension": "contexts",
+      "label": "截止日期控件在按钮模式或已有日期时可见，对已关闭对象禁用设置。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/due-date/due-date.service.coffee",
+        "start": 24,
+        "end": 28,
+        "anchor": "visible: (options) ->"
+      }
+    },
+    {
+      "id": "Q209",
+      "dimension": "contexts",
+      "label": "服务端史诗自定义字段值的普通角色权限取 view_us 与 modify_us，和故事字段值共用。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/permissions.py",
+        "start": 71,
+        "end": 84,
+        "anchor": "class EpicCustomAttributesValuesPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q210",
+      "dimension": "contexts",
+      "label": "项目合并标签需管理员权限并检查项目是否被锁定。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/permissions.py",
+        "start": 76,
+        "end": 79,
+        "anchor": "create_tag_perms = IsProjectAdmin()"
+      }
+    },
+    {
+      "id": "Q211",
+      "dimension": "objects",
+      "label": "Wiki 页面以项目和 slug 联合唯一，内容可空，分开记录所有者和最后修改者。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/wiki/models.py",
+        "start": 21,
+        "end": 62,
+        "anchor": "class WikiPage(OCCModelMixin, WatchedModelMixin, models.Model):"
+      }
+    },
+    {
+      "id": "Q212",
+      "dimension": "objects",
+      "label": "Wiki 快捷链接有独立标题、href 及排序值，项目和 href 联合唯一。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/wiki/models.py",
+        "start": 74,
+        "end": 93,
+        "anchor": "class WikiLink(models.Model):"
+      }
+    },
+    {
+      "id": "Q213",
+      "dimension": "objects",
+      "label": "历史条目可存评论原文和 HTML、编辑版本、删除时间和删除人。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/history/models.py",
+        "start": 47,
+        "end": 71,
+        "anchor": "type = models.SmallIntegerField(choices=HISTORY_TYPE_CHOICES)"
+      }
+    },
+    {
+      "id": "Q214",
+      "dimension": "objects",
+      "label": "附件归属项目并由内容类型加对象 ID 指向宿主，另有来自评论和已废弃两个独立标记。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/attachments/models.py",
+        "start": 34,
+        "end": 68,
+        "anchor": "project = models.ForeignKey("
+      }
+    },
+    {
+      "id": "Q215",
+      "dimension": "objects",
+      "label": "自定义字段定义按项目管理，含名称、说明、类型、顺序和额外配置。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/models.py",
+        "start": 24,
+        "end": 49,
+        "anchor": "class AbstractCustomAttribute(models.Model):"
+      }
+    },
+    {
+      "id": "Q216",
+      "dimension": "objects",
+      "label": "字段值以可版本化的 JSON 字典保存在独立记录中，史诗或任务各与其值记录一对一。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/models.py",
+        "start": 89,
+        "end": 105,
+        "anchor": "class AbstractCustomAttributesValues(OCCModelMixin, models.Model):"
+      }
+    },
+    {
+      "id": "Q217",
+      "dimension": "objects",
+      "label": "截止信息由可空的日期和可留空的原因组成。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/due_dates/models.py",
+        "start": 12,
+        "end": 18,
+        "anchor": "class DueDateMixin(models.Model):"
+      }
+    },
+    {
+      "id": "Q218",
+      "dimension": "objects",
+      "label": "受保护资源通过类别、五段路径和文件名定位，附件令牌另置查询参数。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 93,
+        "end": 119,
+        "anchor": "def build_path(args):"
+      }
+    },
+    {
+      "id": "Q219",
+      "dimension": "rules",
+      "label": "未提供 href 的 Wiki 导航链接按标题生成项目链接范围内唯一的 href。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/wiki/models.py",
+        "start": 98,
+        "end": 105,
+        "anchor": "def save(self, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q220",
+      "dimension": "rules",
+      "label": "内容更新判权时忽略 version，剩下只有 comment 时可用评论权，混入其他内容修改则需修改权。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/permissions/permissions.py",
+        "start": 55,
+        "end": 71,
+        "anchor": "def check_permissions(self, request, view, obj=None):"
+      }
+    },
+    {
+      "id": "Q221",
+      "dimension": "rules",
+      "label": "更新携带较旧版本时按版本差取最近变更字段，与本次提交字段有交集才因冲突拒绝，无冲突继续增加版本。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/occ/mixins.py",
+        "start": 41,
+        "end": 67,
+        "anchor": "def _validate_and_update_version(self, obj):"
+      }
+    },
+    {
+      "id": "Q222",
+      "dimension": "rules",
+      "label": "附件保存要求宿主对象存在且宿主的项目与上传项目一致。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/attachments/api.py",
+        "start": 53,
+        "end": 66,
+        "anchor": "def pre_save(self, obj):"
+      }
+    },
+    {
+      "id": "Q223",
+      "dimension": "rules",
+      "label": "附件令牌校验绑定请求路径，最大有效期取 MAX_AGE，未配置时为 3600 秒。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 48,
+        "end": 52,
+        "anchor": "class Configuration:"
+      }
+    },
+    {
+      "id": "Q224",
+      "dimension": "rules",
+      "label": "自定义字段值须为字典，键必须对应宿主项目的该类字段定义。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/validators.py",
+        "start": 90,
+        "end": 114,
+        "anchor": "def validate_attributes_values(self, attrs, source):"
+      }
+    },
+    {
+      "id": "Q225",
+      "dimension": "rules",
+      "label": "截止显示先取项目对应对象类型的配置，再按剩余天数阈值从大到小覆盖默认样式，缺少配置时采用内置样式。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/due-date/due-date.service.coffee",
+        "start": 40,
+        "end": 72,
+        "anchor": "getStatus: (options) ->"
+      }
+    },
+    {
+      "id": "Q226",
+      "dimension": "rules",
+      "label": "默认故事截止状态不能删除，项目已有故事截止配置时拒绝再次生成默认配置。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 705,
+        "end": 724,
+        "anchor": "def pre_delete(self, obj):"
+      }
+    },
+    {
+      "id": "Q227",
+      "dimension": "behaviors",
+      "label": "Wiki 编辑保存时有页面 ID 则更新，缺 ID 则新建，成功刷新活动并提示成功。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/main.coffee",
+        "start": 220,
+        "end": 240,
+        "anchor": "$scope.saveDescription = $qqueue.bindAdd (description, cb) ->"
+      }
+    },
+    {
+      "id": "Q228",
+      "dimension": "behaviors",
+      "label": "创建 Wiki 链接失败时恢复原输入并聚焦，若创建成功但重读失败则清空输入并提示加载链接错误。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/nav.coffee",
+        "start": 118,
+        "end": 140,
+        "anchor": "promise = $tgrepo.create(\"wiki-links\", {project: $scope.projectId, title: ne"
+      }
+    },
+    {
+      "id": "Q229",
+      "dimension": "behaviors",
+      "label": "删除评论记录时间和操作人，重复删除返回已删除错误。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/history/api.py",
+        "start": 121,
+        "end": 140,
+        "anchor": "def delete_comment(self, request, pk):"
+      }
+    },
+    {
+      "id": "Q230",
+      "dimension": "behaviors",
+      "label": "恢复已删除评论清空删除人和日期，两个标记均为空时返回未删除错误。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/history/api.py",
+        "start": 143,
+        "end": 161,
+        "anchor": "def undelete_comment(self, request, pk):"
+      }
+    },
+    {
+      "id": "Q231",
+      "dimension": "behaviors",
+      "label": "设置上传大小上限时超限文件由客户端在发送前拒绝并给出 413 状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/attachments-resource.service.coffee",
+        "start": 69,
+        "end": 82,
+        "anchor": "if file is undefined"
+      }
+    },
+    {
+      "id": "Q232",
+      "dimension": "behaviors",
+      "label": "受保护附件缺令牌或校验失败返回禁止访问，有效时返回 200 空内容及 X-Accel-Redirect 内部地址。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 105,
+        "end": 121,
+        "anchor": "path = build_path(args)"
+      }
+    },
+    {
+      "id": "Q233",
+      "dimension": "behaviors",
+      "label": "附件区默认隐藏废弃项，切换显示时可包含废弃项并保留废弃数量。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/attachments-full/attachments-full.service.coffee",
+        "start": 29,
+        "end": 39,
+        "anchor": "toggleDeprecatedsVisible: () ->"
+      }
+    },
+    {
+      "id": "Q234",
+      "dimension": "behaviors",
+      "label": "保存带标签对象会将标签名转小写去重，有颜色且未登记的新标签会补入项目颜色表。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tagging/api.py",
+        "start": 94,
+        "end": 113,
+        "anchor": "def _pre_save_new_tags_in_project_tags_colors(self, obj):"
+      }
+    },
+    {
+      "id": "Q235",
+      "dimension": "relations",
+      "label": "新建 Wiki 链接按项目和 href 查找或创建同 slug 页面，缺页面创建权则跳过自动建页，已有链接可保留。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/wiki/api.py",
+        "start": 99,
+        "end": 122,
+        "anchor": "def post_save(self, obj, created=False):"
+      }
+    },
+    {
+      "id": "Q236",
+      "dimension": "relations",
+      "label": "编辑评论保留旧版本，识别相较旧评论新增的提及对象并触发提及信号。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/history/api.py",
+        "start": 95,
+        "end": 117,
+        "anchor": "comment_versions = history_entry.comment_versions or []"
+      }
+    },
+    {
+      "id": "Q237",
+      "dimension": "relations",
+      "label": "Markdown 渲染能用文件 URL 片段的附件 ID 重新找到当前项目附件，并将对应链接改写为新文件地址及刷新片段。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/mdrender/extensions/refresh_attachment.py",
+        "start": 34,
+        "end": 59,
+        "anchor": "def run(self, root):"
+      }
+    },
+    {
+      "id": "Q238",
+      "dimension": "relations",
+      "label": "新建史诗、故事、任务或问题会按需初始化对应的空自定义字段值记录。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/signals.py",
+        "start": 11,
+        "end": 32,
+        "anchor": "def create_custom_attribute_value_when_create_epic(sender, instance, created"
+      }
+    },
+    {
+      "id": "Q239",
+      "dimension": "relations",
+      "label": "合并标签会更新本项目故事、任务、问题和史诗上的来源标签，去重并沿用目标颜色。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/tagging/services.py",
+        "start": 54,
+        "end": 86,
+        "anchor": "def rename_tag(project, from_tag, to_tag, **kwargs):"
+      }
+    },
+    {
+      "id": "Q240",
+      "dimension": "relations",
+      "label": "自定义字段值变更记录历史时，快照针对其所属工作对象。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/custom_attributes/api.py",
+        "start": 81,
+        "end": 93,
+        "anchor": "class BaseCustomAttributesValuesViewSet(OCCResourceMixin, HistoryResourceMix"
+      }
+    },
+    {
+      "id": "Q241",
+      "dimension": "relations",
+      "label": "删除附件会触发对其宿主业务对象的历史快照处理。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/attachments/api.py",
+        "start": 68,
+        "end": 75,
+        "anchor": "def post_delete(self, obj):"
+      }
+    },
+    {
+      "id": "Q242",
+      "dimension": "interactions",
+      "label": "Wiki 客户端按项目 ID 和页面 slug 查询，服务端按组合定位后按页面主键读详情。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/wiki.coffee",
+        "start": 17,
+        "end": 24,
+        "anchor": "service.getBySlug = (projectId, slug) ->"
+      }
+    },
+    {
+      "id": "Q243",
+      "dimension": "interactions",
+      "label": "前端给 Wiki 渲染接口发送 project_id 和 content，空内容先换成单个空格，服务端要求两项有效并返回渲染结果。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/mdrender.coffee",
+        "start": 14,
+        "end": 24,
+        "anchor": "service.render = (projectId, content) ->"
+      }
+    },
+    {
+      "id": "Q244",
+      "dimension": "interactions",
+      "label": "编辑评论以对象 ID 构造历史地址，查询参数 id 指定历史条目，请求体 comment 承载新内容。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/history.coffee",
+        "start": 17,
+        "end": 27,
+        "anchor": "service.editComment = (type, objectId, activityId, comment) ->"
+      }
+    },
+    {
+      "id": "Q245",
+      "dimension": "interactions",
+      "label": "附件上传以表单携带项目、宿主 ID、文件及来自评论标志，接收端从上传文件提取名称、大小并记录请求用户。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/attachments-resource.service.coffee",
+        "start": 116,
+        "end": 132,
+        "anchor": "data = new FormData()"
+      }
+    },
+    {
+      "id": "Q246",
+      "dimension": "interactions",
+      "label": "获取任务自定义字段值时以任务 ID 取记录，接收端通过 task_id 查询。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/custom-attributes-values.coffee",
+        "start": 15,
+        "end": 27,
+        "anchor": "get: (objectId) -> _get(objectId, \"custom-attributes-values/epic\")"
+      }
+    },
+    {
+      "id": "Q247",
+      "dimension": "interactions",
+      "label": "拖动附件排序发送宿主 ID 和移动附件 ID 列表，非首位还带前一附件 ID，服务端校验属于同一宿主。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/attachments-full/attachments-full.service.coffee",
+        "start": 93,
+        "end": 114,
+        "anchor": "reorderAttachment: (objectId, type, attachment, newIndex) ->"
+      }
+    },
+    {
+      "id": "Q248",
+      "dimension": "journeys",
+      "label": "按项目和 slug 加载 Wiki 失败后有创建权者获得空白草稿，填写并首次保存才发起新增，成功提示并刷新活动。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/main.coffee",
+        "start": 91,
+        "end": 114,
+        "anchor": "promise = @rs.wiki.getBySlug(@scope.projectId, @params.slug)"
+      }
+    },
+    {
+      "id": "Q249",
+      "dimension": "journeys",
+      "label": "输入快捷链接标题按回车后请求创建，成功再重拉链接并渲染，重拉失败单独提示加载错误。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/wiki/nav.coffee",
+        "start": 108,
+        "end": 140,
+        "anchor": "$el.on \"keyup\", \".new input\", (event) ->"
+      }
+    },
+    {
+      "id": "Q250",
+      "dimension": "journeys",
+      "label": "编辑现有评论提交保存后，成功重载评论列表并退出该条的编辑模式。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/history/history.controller.coffee",
+        "start": 84,
+        "end": 92,
+        "anchor": "editComment: (commentId, comment) ->"
+      }
+    },
+    {
+      "id": "Q251",
+      "dimension": "journeys",
+      "label": "打开评论历史，将内容类型、对象 ID、评论条目 ID 交给版本查询，返回带用户信息的版本列表供弹窗使用。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/history/history-lightbox/comment-history-lightbox.controller.coffee",
+        "start": 18,
+        "end": 24,
+        "anchor": "_loadHistoric: () ->"
+      }
+    },
+    {
+      "id": "Q252",
+      "dimension": "journeys",
+      "label": "文件校验通过先列入上传中，成功移出上传队列并加入附件列表，重算显示项并发出新增事件。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/attachments-full/attachments-full.service.coffee",
+        "start": 41,
+        "end": 68,
+        "anchor": "addAttachment: (projectId, objId, type, file, editable = true, comment = fal"
+      }
+    },
+    {
+      "id": "Q253",
+      "dimension": "journeys",
+      "label": "受保护附件请求先匹配路径再核查令牌，通过后将含部署子路径的内部文件地址交给上游服务器，响应本身未返回文件字节。",
+      "axis": "depth",
+      "source": {
+        "repo": "protected",
+        "path": "server.py",
+        "start": 98,
+        "end": 121,
+        "anchor": "def app(environ, start_response):"
+      }
+    },
+    {
+      "id": "Q254",
+      "dimension": "journeys",
+      "label": "选择标签合并目标后勾选其他来源，确认提交，成功清除合并选择并重读标签。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/project-values.coffee",
+        "start": 1218,
+        "end": 1242,
+        "anchor": "startMixingTags: (tag) =>"
+      }
+    },
+    {
+      "id": "Q255",
+      "dimension": "capabilities",
+      "label": "个人首页分别汇总分派给我和我关注的跨项目工作。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/home/working-on/working-on.controller.coffee",
+        "start": 22,
+        "end": 45,
+        "anchor": "_setAssignedTo: (workInProgress) ->"
+      }
+    },
+    {
+      "id": "Q256",
+      "dimension": "capabilities",
+      "label": "发现项目区域包括最受喜欢、最活跃以及精选项目三类列表。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/discover/services/discover-projects.service.coffee",
+        "start": 37,
+        "end": 70,
+        "anchor": "fetchMostLiked: (params) ->"
+      }
+    },
+    {
+      "id": "Q257",
+      "dimension": "capabilities",
+      "label": "项目内搜索覆盖史诗、用户故事、任务、问题和 Wiki。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/searches/api.py",
+        "start": 23,
+        "end": 52,
+        "anchor": "def list(self, request, **kwargs):"
+      }
+    },
+    {
+      "id": "Q258",
+      "dimension": "capabilities",
+      "label": "团队页可按角色筛成员，并查看按成员整理的项目统计。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/team/main.coffee",
+        "start": 54,
+        "end": 72,
+        "anchor": "setRole: (role) ->"
+      }
+    },
+    {
+      "id": "Q259",
+      "dimension": "capabilities",
+      "label": "时间线提供个人资料、用户和项目三种活动入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/timeline/api.py",
+        "start": 89,
+        "end": 110,
+        "anchor": "class ProfileTimeline(TimelineViewSet):"
+      }
+    },
+    {
+      "id": "Q260",
+      "dimension": "capabilities",
+      "label": "项目关注支持选择通知级别及取消关注，喜欢与取消喜欢另有独立动作。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/components/watch-project-button/watch-project-button.controller.coffee",
+        "start": 19,
+        "end": 41,
+        "anchor": "toggleWatcherOptions: () ->"
+      }
+    },
+    {
+      "id": "Q261",
+      "dimension": "relations",
+      "label": "项目的粉丝来自以该项目为喜欢对象的用户，按对象类型及项目 ID 匹配。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/likes/services.py",
+        "start": 64,
+        "end": 65,
+        "anchor": "obj_type = apps.get_model(\"contenttypes\", \"ContentType\").objects.get_for_mod"
+      }
+    },
+    {
+      "id": "Q262",
+      "dimension": "capabilities",
+      "label": "反馈弹窗可向系统提交意见并获得成功或错误提示。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/feedback.coffee",
+        "start": 19,
+        "end": 42,
+        "anchor": "FeedbackDirective = ($lightboxService, $repo, $confirm, $loading, feedbackSe"
+      }
+    },
+    {
+      "id": "Q263",
+      "dimension": "capabilities",
+      "label": "个人设置可分别调节项目邮件、实时桌面和站内通知偏好。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/app.coffee",
+        "start": 464,
+        "end": 470,
+        "anchor": "$routeProvider.when(\"/user-settings/user-project-settings\","
+      }
+    },
+    {
+      "id": "Q264",
+      "dimension": "capabilities",
+      "label": "通知列表支持继续加载、单条标记已读并进入目标，以及全部标记已读。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/notifications/notifications.controller.coffee",
+        "start": 54,
+        "end": 84,
+        "anchor": "loadNotifications: () ->"
+      }
+    },
+    {
+      "id": "Q265",
+      "dimension": "contexts",
+      "label": "访问首页时没有当前用户则转往发现项目。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/home/home.controller.coffee",
+        "start": 16,
+        "end": 18,
+        "anchor": "constructor: (@currentUserService, @location, @navUrls) ->"
+      }
+    },
+    {
+      "id": "Q266",
+      "dimension": "contexts",
+      "label": "项目搜索按五种内容各自的查看权限决定是否发起对应搜索并返回该分类。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/searches/api.py",
+        "start": 28,
+        "end": 52,
+        "anchor": "with futures.ThreadPoolExecutor(max_workers=4) as executor:"
+      }
+    },
+    {
+      "id": "Q267",
+      "dimension": "contexts",
+      "label": "发消息联系项目要求已登录且项目开启联系，私有项目还需项目成员身份。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/contact/permissions.py",
+        "start": 12,
+        "end": 24,
+        "anchor": "class IsContactActivated(PermissionComponent):"
+      }
+    },
+    {
+      "id": "Q268",
+      "dimension": "contexts",
+      "label": "团队页按项目开关决定统计板块，任务取 Kanban 或 Backlog 任一启用，问题和 Wiki 各看自己的开关。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/team/main.coffee",
+        "start": 74,
+        "end": 84,
+        "anchor": "loadProject: ->"
+      }
+    },
+    {
+      "id": "Q269",
+      "dimension": "contexts",
+      "label": "资料页带 slug 时按用户名取用户，没有 slug 时取当前登录者。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/profile/profile.controller.coffee",
+        "start": 19,
+        "end": 39,
+        "anchor": "constructor: (@appMetaService, @currentUserService, @routeParams, @userServi"
+      }
+    },
+    {
+      "id": "Q270",
+      "dimension": "contexts",
+      "label": "订阅桌面通知要求有用户资料和浏览器支持，已授权直接订阅，未决定时请求授权，拒绝后不订阅。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 77,
+        "end": 106,
+        "anchor": "liveNotifications: ->"
+      }
+    },
+    {
+      "id": "Q271",
+      "dimension": "contexts",
+      "label": "未配置 eventsUrl 时不建立事件连接，配置相对地址时按网页协议选 ws 或 wss。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 36,
+        "end": 53,
+        "anchor": "setupConnection: ->"
+      }
+    },
+    {
+      "id": "Q272",
+      "dimension": "contexts",
+      "label": "事件服务要求令牌校验通过并有 sessionId 才保存认证状态，只有已认证连接才建立订阅。",
+      "axis": "depth",
+      "source": {
+        "repo": "events",
+        "path": "src/ws/client.js",
+        "start": 95,
+        "end": 117,
+        "anchor": "authUser(auth) {"
+      }
+    },
+    {
+      "id": "Q273",
+      "dimension": "objects",
+      "label": "通知策略以项目和用户联合唯一，分别持有邮件级别、实时级别及站内开关。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/models.py",
+        "start": 21,
+        "end": 38,
+        "anchor": "class NotifyPolicy(models.Model):"
+      }
+    },
+    {
+      "id": "Q274",
+      "dimension": "objects",
+      "label": "工作对象关注记录由内容类型、对象 ID、用户和项目联合唯一标识。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/models.py",
+        "start": 86,
+        "end": 111,
+        "anchor": "class Watched(models.Model):"
+      }
+    },
+    {
+      "id": "Q275",
+      "dimension": "objects",
+      "label": "站内通知属于用户，有事件类型、数据、创建时间及可空已读时间。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/models.py",
+        "start": 114,
+        "end": 123,
+        "anchor": "class WebNotification(models.Model):"
+      }
+    },
+    {
+      "id": "Q276",
+      "dimension": "objects",
+      "label": "时间线条目区分所属对象的类型和 ID、命名空间、事件类型、可空项目及数据内容类型。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/timeline/models.py",
+        "start": 18,
+        "end": 30,
+        "anchor": "class Timeline(models.Model):"
+      }
+    },
+    {
+      "id": "Q277",
+      "dimension": "objects",
+      "label": "业务对象变更事件带会话标识，内部数据含操作类型、内容类型和对象主键。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/events/events.py",
+        "start": 23,
+        "end": 30,
+        "anchor": "def emit_event(data:dict, routing_key:str, *,"
+      }
+    },
+    {
+      "id": "Q278",
+      "dimension": "objects",
+      "label": "事件订阅按连接及路由键管理，保留认证上下文和订阅选项。",
+      "axis": "depth",
+      "source": {
+        "repo": "events",
+        "path": "src/rabbitmq/subscription.js",
+        "start": 24,
+        "end": 30,
+        "anchor": "constructor(client_id, auth, ws, routing_key, options) {"
+      }
+    },
+    {
+      "id": "Q279",
+      "dimension": "objects",
+      "label": "在办工作分配和关注两组数据各自按史诗、故事、任务和问题组织，并补项目资料。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/home/home.service.coffee",
+        "start": 94,
+        "end": 129,
+        "anchor": "assignedTo = Immutable.Map()"
+      }
+    },
+    {
+      "id": "Q280",
+      "dimension": "objects",
+      "label": "项目列表的发现模式会附成员、通知策略、喜欢状态及个人权限等，精简模式则只附基础信息。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 101,
+        "end": 114,
+        "anchor": "def get_queryset(self):"
+      }
+    },
+    {
+      "id": "Q281",
+      "dimension": "rules",
+      "label": "发现搜索的招募、Scrum、Kanban 三类筛选分别映射招募标志、Backlog 启用、Kanban 启用。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/discover/discover-search/discover-search.controller.coffee",
+        "start": 82,
+        "end": 90,
+        "anchor": "getFilter: () ->"
+      }
+    },
+    {
+      "id": "Q282",
+      "dimension": "rules",
+      "label": "工作项全文匹配对主题和引用号赋最高权重，标签次之、描述再次，按相关度排序，每组上限配置为 150。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/searches/services.py",
+        "start": 56,
+        "end": 85,
+        "anchor": "def _search_items(queryset, table, text):"
+      }
+    },
+    {
+      "id": "Q283",
+      "dimension": "rules",
+      "label": "发现项目总量计入公开项目和匿名权限包含 view_project 的私有项目。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/stats/services.py",
+        "start": 135,
+        "end": 145,
+        "anchor": "def get_projects_discover_stats(user=None):"
+      }
+    },
+    {
+      "id": "Q284",
+      "dimension": "rules",
+      "label": "项目成员按全部通知级别进入候选，对象参与人及关注人允许全部或仅相关，最后仍按权限及账号活跃、非系统条件过滤。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/services.py",
+        "start": 170,
+        "end": 206,
+        "anchor": "def _check_level(project: object, user: object, levels: tuple) -> bool:"
+      }
+    },
+    {
+      "id": "Q285",
+      "dimension": "rules",
+      "label": "站内通知候选要求本项目策略已开启站内通知，并排除动作发起人。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/signals.py",
+        "start": 20,
+        "end": 25,
+        "anchor": "def _filter_recipients(project, user, recipients):"
+      }
+    },
+    {
+      "id": "Q286",
+      "dimension": "rules",
+      "label": "消息会话与订阅会话相同时默认不回送，订阅显式允许 selfNotification 时例外。",
+      "axis": "depth",
+      "source": {
+        "repo": "events",
+        "path": "src/rabbitmq/subscription.js",
+        "start": 37,
+        "end": 47,
+        "anchor": "handleMessage(msg) {"
+      }
+    },
+    {
+      "id": "Q287",
+      "dimension": "rules",
+      "label": "项目关注接口未指定通知级别时默认仅相关，非法通知级别会被拒绝。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 201,
+        "end": 207,
+        "anchor": "def watch(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q288",
+      "dimension": "rules",
+      "label": "时间线查询带 only_relevant 参数时排除工作项及 Wiki 删除事件和项目变更事件。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/timeline/api.py",
+        "start": 68,
+        "end": 85,
+        "anchor": "qs = self.get_timeline(obj)"
+      }
+    },
+    {
+      "id": "Q289",
+      "dimension": "behaviors",
+      "label": "按用户名打开资料，若取回的是停用账号则显示未找到。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/profile/profile.controller.coffee",
+        "start": 22,
+        "end": 35,
+        "anchor": "if @routeParams.slug"
+      }
+    },
+    {
+      "id": "Q290",
+      "dimension": "behaviors",
+      "label": "项目搜索某个分类执行异常时以空数组写回该类，其余分类继续返回，count 汇总实际返回条数。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/searches/api.py",
+        "start": 53,
+        "end": 63,
+        "anchor": "for future in futures.as_completed(futures_list):"
+      }
+    },
+    {
+      "id": "Q291",
+      "dimension": "behaviors",
+      "label": "修改邮件通知偏好保存失败时提示错误并恢复原选项的勾选。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/user-settings/notifications.coffee",
+        "start": 143,
+        "end": 155,
+        "anchor": "prev_level = policy.notify_level"
+      }
+    },
+    {
+      "id": "Q292",
+      "dimension": "behaviors",
+      "label": "匿名请求通知列表返回空对象，登录后查自己的通知，开启 only_unread 时仅取尚无已读时间的记录。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/api.py",
+        "start": 56,
+        "end": 77,
+        "anchor": "def list(self, request):"
+      }
+    },
+    {
+      "id": "Q293",
+      "dimension": "behaviors",
+      "label": "单条站内通知标记写入当前时间，全部标记则批量更新当前用户的通知。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/api.py",
+        "start": 79,
+        "end": 95,
+        "anchor": "def patch(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q294",
+      "dimension": "behaviors",
+      "label": "同一连接重复订阅同一路由时先停止旧订阅再建立新订阅，退订会停止并移除对应记录。",
+      "axis": "depth",
+      "source": {
+        "repo": "events",
+        "path": "src/rabbitmq/subscription-manager.js",
+        "start": 35,
+        "end": 63,
+        "anchor": "add(routing_key, options) {"
+      }
+    },
+    {
+      "id": "Q295",
+      "dimension": "behaviors",
+      "label": "事件连接关闭时销毁该连接的订阅管理并删除客户端登记。",
+      "axis": "breadth",
+      "source": {
+        "repo": "events",
+        "path": "src/ws/client.js",
+        "start": 150,
+        "end": 170,
+        "anchor": "if (this.subscriptionManager) {"
+      }
+    },
+    {
+      "id": "Q296",
+      "dimension": "behaviors",
+      "label": "事件连接出错时累计错误数，低于最大次数随机延迟重连，达到阈值后停止此轮错误重试。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 262,
+        "end": 284,
+        "anchor": "@log.error(\"WebSocket error: #{error}\")"
+      }
+    },
+    {
+      "id": "Q297",
+      "dimension": "relations",
+      "label": "历史变更驱动时间线事件，导入标记、隐藏历史或无操作者主键的记录跳过。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/timeline/signals.py",
+        "start": 57,
+        "end": 101,
+        "anchor": "def on_new_history_entry(sender, instance, created, **kwargs):"
+      }
+    },
+    {
+      "id": "Q298",
+      "dimension": "relations",
+      "label": "新增成员会产生时间线事件，但待邀请未关联用户及项目所有者自己的新成员记录都跳过。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/timeline/signals.py",
+        "start": 104,
+        "end": 116,
+        "anchor": "def create_membership_push_to_timeline(sender, instance, created, **kwargs):"
+      }
+    },
+    {
+      "id": "Q299",
+      "dimension": "relations",
+      "label": "关注项目会建立或更新通知策略，取消关注将通知级别改为忽略。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 489,
+        "end": 495,
+        "anchor": "def add_watcher(self, user, notify_level=NotifyLevel.all):"
+      }
+    },
+    {
+      "id": "Q300",
+      "dimension": "relations",
+      "label": "支持关注的对象中，普通用户发表评论会加入关注，解析出的被提及用户也加入。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/services.py",
+        "start": 97,
+        "end": 111,
+        "anchor": "def analize_object_for_watchers(obj: object, comment: str, user: object):"
+      }
+    },
+    {
+      "id": "Q301",
+      "dimension": "relations",
+      "label": "新增故事指派人会成为被分配站内通知的候选，仍受项目通知开关限制。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/signals.py",
+        "start": 61,
+        "end": 70,
+        "anchor": "def on_assigned_users(sender, user, obj, new_assigned_users, **kwargs):"
+      }
+    },
+    {
+      "id": "Q302",
+      "dimension": "relations",
+      "label": "站内通知落库后按用户发布事件，前端收到对应路由的事件后触发通知列表重载。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/notifications/signals.py",
+        "start": 28,
+        "end": 46,
+        "anchor": "def _push_to_web_notifications(event_type, data, recipients,"
+      }
+    },
+    {
+      "id": "Q303",
+      "dimension": "relations",
+      "label": "Backlog 收到故事变更事件后重取故事分页数据和迭代，迭代变更还会触发重取关闭迭代和统计。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/backlog/main.coffee",
+        "start": 223,
+        "end": 233,
+        "anchor": "initializeSubscription: ->"
+      }
+    },
+    {
+      "id": "Q304",
+      "dimension": "relations",
+      "label": "看板收到泳道、泳道状态或故事状态变更，弹窗打开时只记待刷新，否则立即调用刷新。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/kanban/main.coffee",
+        "start": 254,
+        "end": 264,
+        "anchor": "routingKeyProject = \"changes.project.#{@scope.projectId}.projects\""
+      }
+    },
+    {
+      "id": "Q305",
+      "dimension": "interactions",
+      "label": "项目搜索以 GET 的 project 和 text 传递项目 ID 和关键词，服务端按项目处理。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/search.coffee",
+        "start": 14,
+        "end": 31,
+        "anchor": "service.do = (projectId, term) ->"
+      }
+    },
+    {
+      "id": "Q306",
+      "dimension": "interactions",
+      "label": "发现搜索把页码、关键词、排序与分类筛选提交给项目列表，按 X-Pagination-Next 记录是否还有下一页并追加结果。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/discover/services/discover-projects.service.coffee",
+        "start": 79,
+        "end": 88,
+        "anchor": "fetchSearch: (params) ->"
+      }
+    },
+    {
+      "id": "Q307",
+      "dimension": "interactions",
+      "label": "项目联系以 project 和 comment 发起 POST，服务端把提交人设为请求用户。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/projects-resource.service.coffee",
+        "start": 138,
+        "end": 145,
+        "anchor": "service.contactProject = (projectId, message) ->"
+      }
+    },
+    {
+      "id": "Q308",
+      "dimension": "interactions",
+      "label": "项目联系投递按联系记录 ID 取消息，收件人为不含发送者的项目管理员，回复地址使用发送者邮箱。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/contact/services.py",
+        "start": 17,
+        "end": 34,
+        "anchor": "def send_contact_email(contact_entry_id):"
+      }
+    },
+    {
+      "id": "Q309",
+      "dimension": "interactions",
+      "label": "站内通知单条标读使用带 ID 的 PATCH，全部标读使用集合级 POST。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/users-resource.service.coffee",
+        "start": 167,
+        "end": 175,
+        "anchor": "service.setNotificationAsRead = (notificationId) ->"
+      }
+    },
+    {
+      "id": "Q310",
+      "dimension": "interactions",
+      "label": "通知列表按页发起懒分页读取，未读筛选可选，客户端从响应正文取 objects 和 total，从响应头判断下一页。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/users-resource.service.coffee",
+        "start": 142,
+        "end": 165,
+        "anchor": "service.getNotifications = (userId, page, onlyUnread) ->"
+      }
+    },
+    {
+      "id": "Q311",
+      "dimension": "interactions",
+      "label": "浏览器事件连接打开后发送 auth，携带 token 及 sessionId 交给事件服务认证。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 235,
+        "end": 249,
+        "anchor": "@.connected = true"
+      }
+    },
+    {
+      "id": "Q312",
+      "dimension": "interactions",
+      "label": "实时桌面通知订阅按已认证令牌中的用户 ID 确定路由，覆盖客户端给出的用户后缀。",
+      "axis": "depth",
+      "source": {
+        "repo": "events",
+        "path": "src/ws/client.js",
+        "start": 75,
+        "end": 83,
+        "anchor": "} else if (msg.cmd === \"subscribe\" && msg.routing_key) {"
+      }
+    },
+    {
+      "id": "Q313",
+      "dimension": "interactions",
+      "label": "事件服务把消息队列的路由键附到 WebSocket 消息，前端按键把 data 交给对应回调。",
+      "axis": "breadth",
+      "source": {
+        "repo": "events",
+        "path": "src/rabbitmq/subscription.js",
+        "start": 37,
+        "end": 48,
+        "anchor": "handleMessage(msg) {"
+      }
+    },
+    {
+      "id": "Q314",
+      "dimension": "interactions",
+      "label": "选择 RabbitMQ 后端时业务事件默认在事务提交后向指定交换机及路由键发布，显式关闭提交等待时直接发出。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/events/events.py",
+        "start": 23,
+        "end": 40,
+        "anchor": "def emit_event(data:dict, routing_key:str, *,"
+      }
+    },
+    {
+      "id": "Q315",
+      "dimension": "journeys",
+      "label": "按用户跨项目取分派及关注的开放事项，附上项目资料后两组分别合并并按修改时间倒序排列。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/home/working-on/working-on.controller.coffee",
+        "start": 22,
+        "end": 45,
+        "anchor": "_setAssignedTo: (workInProgress) ->"
+      }
+    },
+    {
+      "id": "Q316",
+      "dimension": "journeys",
+      "label": "发现搜索切换条件后重置页码及结果再查询，加载更多时只增页并追加，加载期间抑制重复分页请求。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/discover/discover-search/discover-search.controller.coffee",
+        "start": 39,
+        "end": 80,
+        "anchor": "@discoverProjectsService.resetSearchList()"
+      }
+    },
+    {
+      "id": "Q317",
+      "dimension": "journeys",
+      "label": "项目内搜索词变化时中止前次请求，按当前项目发起新检索并用成功返回替换结果。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/search.coffee",
+        "start": 54,
+        "end": 63,
+        "anchor": "@scope.searchTerm = null"
+      }
+    },
+    {
+      "id": "Q318",
+      "dimension": "journeys",
+      "label": "提交项目联系后创建记录，启用 Celery 时交后台按记录 ID 发给管理员，前端成功提示只反映创建请求结果。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/contact/api.py",
+        "start": 25,
+        "end": 38,
+        "anchor": "def create(self, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q319",
+      "dimension": "journeys",
+      "label": "验证通过提交反馈，后端以当前用户姓名及邮箱保存并交付反馈发送服务，前端成功时关闭弹窗并提示。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/feedback.coffee",
+        "start": 23,
+        "end": 42,
+        "anchor": "submit = debounce 2000, (event) =>"
+      }
+    },
+    {
+      "id": "Q320",
+      "dimension": "journeys",
+      "label": "点击通知后先按 ID 标读，成功后目标与当前地址相同则刷新，否则跳转，随后广播已处理。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/notifications/notifications.controller.coffee",
+        "start": 73,
+        "end": 84,
+        "anchor": "setAsRead: (notification, url) ->"
+      }
+    },
+    {
+      "id": "Q321",
+      "dimension": "journeys",
+      "label": "用户选择全部已读，批量写入已读时间后客户端广播并重新获取通知列表。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/notifications/notifications.controller.coffee",
+        "start": 40,
+        "end": 52,
+        "anchor": "@rootScope.$on \"notifications:dismiss-all\", (event) =>"
+      }
+    },
+    {
+      "id": "Q322",
+      "dimension": "journeys",
+      "label": "事件客户端按间隔发送 ping，服务端回 pong 后清零未响应计数，连续未响应达到配置阈值会重建连接。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 123,
+        "end": 155,
+        "anchor": "startHeartBeatMessages: ->"
+      }
+    },
+    {
+      "id": "Q323",
+      "dimension": "journeys",
+      "label": "已授权浏览器接收问题变更实时通知，用标题和正文显示，点击打开所携问题地址，有正超时值时自动关闭。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/events.coffee",
+        "start": 77,
+        "end": 105,
+        "anchor": "liveNotifications: ->"
+      }
+    },
+    {
+      "id": "Q324",
+      "dimension": "capabilities",
+      "label": "项目管理有全项目导出及独立报表入口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/project-profile.coffee",
+        "start": 354,
+        "end": 380,
+        "anchor": "$el.on \"click\", \".button-export\", debounce 2000, (event) =>"
+      }
+    },
+    {
+      "id": "Q325",
+      "dimension": "capabilities",
+      "label": "报表可分别为史诗、故事、任务和问题生成、重置或删除 CSV 链接标识。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/project-profile.coffee",
+        "start": 439,
+        "end": 471,
+        "anchor": "regenerateUuid: ->"
+      }
+    },
+    {
+      "id": "Q326",
+      "dimension": "capabilities",
+      "label": "从项目导入界面可上传本地 Taiga 项目文件。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/import-taiga/import-taiga.controller.coffee",
+        "start": 20,
+        "end": 31,
+        "anchor": "importTaiga: (files) ->"
+      }
+    },
+    {
+      "id": "Q327",
+      "dimension": "capabilities",
+      "label": "dump_project 命令可用多个项目 slug 分别导出普通 JSON 或 gzip 文件。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/management/commands/dump_project.py",
+        "start": 48,
+        "end": 65,
+        "anchor": "project_slugs = options[\"project_slugs\"]"
+      }
+    },
+    {
+      "id": "Q328",
+      "dimension": "capabilities",
+      "label": "第三方项目导入可选择 Trello、Jira、GitHub 或 Asana。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/import/import-project.controller.coffee",
+        "start": 82,
+        "end": 109,
+        "anchor": "select: (from) ->"
+      }
+    },
+    {
+      "id": "Q329",
+      "dimension": "capabilities",
+      "label": "Pivotal 命令行导入可列出候选项目并选择要导入的项目，另支持按邮箱映射用户。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/management/commands/import_from_pivotal.py",
+        "start": 33,
+        "end": 66,
+        "anchor": "def handle(self, *args, **options):"
+      }
+    },
+    {
+      "id": "Q330",
+      "dimension": "capabilities",
+      "label": "外部应用授权页提供批准后返回应用和取消退回两种出口。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/external-apps/external-app.controller.coffee",
+        "start": 38,
+        "end": 63,
+        "anchor": "_redirect: (applicationToken) =>"
+      }
+    },
+    {
+      "id": "Q331",
+      "dimension": "capabilities",
+      "label": "项目出站 Webhook 支持试发、查看投递历史及逐条重发。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/third-parties.coffee",
+        "start": 85,
+        "end": 97,
+        "anchor": "updateLogs = () ->"
+      }
+    },
+    {
+      "id": "Q332",
+      "dimension": "capabilities",
+      "label": "GitHub、GitLab、Bitbucket 各有推送、问题及问题评论入站处理，Gogs 仅登记推送。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/bitbucket/api.py",
+        "start": 23,
+        "end": 28,
+        "anchor": "class BitBucketViewSet(BaseWebhookApiViewSet):"
+      }
+    },
+    {
+      "id": "Q333",
+      "dimension": "contexts",
+      "label": "导出项目及向现有项目导入单项须项目管理员，整包导入对已登录用户开放。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/permissions.py",
+        "start": 12,
+        "end": 16,
+        "anchor": "class ImportExportPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q334",
+      "dimension": "contexts",
+      "label": "第三方导入页面按各平台前端开关展示选项，后端另按各自 active 开关注册路由。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/import/import-project.controller.coffee",
+        "start": 104,
+        "end": 110,
+        "anchor": "isActiveImporter: (importer) ->"
+      }
+    },
+    {
+      "id": "Q335",
+      "dimension": "contexts",
+      "label": "GitHub 导入授权、列项目、列用户及执行导入均以已登录身份进入。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/permissions.py",
+        "start": 11,
+        "end": 18,
+        "anchor": "class ImporterPermission(TaigaResourcePermission):"
+      }
+    },
+    {
+      "id": "Q336",
+      "dimension": "contexts",
+      "label": "Jira 服务端导入需要实例 URL 和项目参数，依据 importer_type 选择 agile 或普通导入器。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/jira/api.py",
+        "start": 99,
+        "end": 129,
+        "anchor": "def import_project(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q337",
+      "dimension": "contexts",
+      "label": "应用令牌列表要求登录且限定当前用户，可进一步按应用过滤。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/api.py",
+        "start": 57,
+        "end": 66,
+        "anchor": "def get_queryset(self):"
+      }
+    },
+    {
+      "id": "Q338",
+      "dimension": "contexts",
+      "label": "出站投递日志重发要求所属项目管理权，项目被锁定时拒绝重发。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/api.py",
+        "start": 54,
+        "end": 64,
+        "anchor": "def resend(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q339",
+      "dimension": "contexts",
+      "label": "历史变更驱动出站 Webhook 受总开关和历史可见性限制，公共设置默认关而容器配置缺省开。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/signal_handlers.py",
+        "start": 29,
+        "end": 44,
+        "anchor": "def on_new_history_entry(sender, instance, created, **kwargs):"
+      }
+    },
+    {
+      "id": "Q340",
+      "dimension": "objects",
+      "label": "项目导出 JSON 含 Wiki 页面、故事、任务、问题、史诗及时间线集合。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/services/render.py",
+        "start": 37,
+        "end": 51,
+        "anchor": "if field_name in [\"wiki_pages\", \"user_stories\", \"tasks\", \"issues\", \"epics\"]:"
+      }
+    },
+    {
+      "id": "Q341",
+      "dimension": "objects",
+      "label": "导入的史诗故事关联以故事 ref 定位，另带顺序及可选来源项目 slug。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/validators/validators.py",
+        "start": 296,
+        "end": 307,
+        "anchor": "class EpicRelatedUserStoryExportValidator(validators.ModelValidator):"
+      }
+    },
+    {
+      "id": "Q342",
+      "dimension": "objects",
+      "label": "外部应用以字符串 ID 标识，包含应用名和回跳地址。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/models.py",
+        "start": 20,
+        "end": 30,
+        "anchor": "class Application(models.Model):"
+      }
+    },
+    {
+      "id": "Q343",
+      "dimension": "objects",
+      "label": "外部应用授权记录按应用与用户联合唯一，保存授权码、访问令牌和 state。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/models.py",
+        "start": 41,
+        "end": 69,
+        "anchor": "class ApplicationToken(models.Model):"
+      }
+    },
+    {
+      "id": "Q344",
+      "dimension": "objects",
+      "label": "Webhook 归属项目，保存名称、投递 URL 和签名密钥字段。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/models.py",
+        "start": 14,
+        "end": 27,
+        "anchor": "class Webhook(models.Model):"
+      }
+    },
+    {
+      "id": "Q345",
+      "dimension": "objects",
+      "label": "投递日志从属于 Webhook，记录该次 URL、请求与响应内容和头部、状态码及耗时。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/models.py",
+        "start": 31,
+        "end": 49,
+        "anchor": "class WebhookLog(models.Model):"
+      }
+    },
+    {
+      "id": "Q346",
+      "dimension": "objects",
+      "label": "第三方导入成员映射以外部用户 ID 为键，值可为字符串或所选本地用户 ID。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/import-project-members/import-project-members.controller.coffee",
+        "start": 78,
+        "end": 93,
+        "anchor": "@.warningImportUsers = false"
+      }
+    },
+    {
+      "id": "Q347",
+      "dimension": "objects",
+      "label": "外部问题映射保存平台标识与来源 URL 构成的外部引用，分类信息来自本项目默认值。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/event_hooks.py",
+        "start": 180,
+        "end": 193,
+        "anchor": "def _create_issue(self, data):"
+      }
+    },
+    {
+      "id": "Q348",
+      "dimension": "rules",
+      "label": "文件导入要求 dump，类型为 application/gzip 时先解压，解析后的 JSON 必须为对象。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/api.py",
+        "start": 327,
+        "end": 345,
+        "anchor": "dump = request.FILES.get('dump', None)"
+      }
+    },
+    {
+      "id": "Q349",
+      "dimension": "rules",
+      "label": "上传导入时若原 slug 已存在会移除该值，所有者改为请求用户邮箱，并按公开性与成员邮箱核查配额。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/api.py",
+        "start": 347,
+        "end": 364,
+        "anchor": "slug = dump.get('slug', None)"
+      }
+    },
+    {
+      "id": "Q350",
+      "dimension": "rules",
+      "label": "导入史诗的关联故事若标明非空外部项目 slug，会被拒绝。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/validators/validators.py",
+        "start": 301,
+        "end": 307,
+        "anchor": "def validate_source_project_slug(self, attrs, source):"
+      }
+    },
+    {
+      "id": "Q351",
+      "dimension": "rules",
+      "label": "Jira 普通导入的 issues 模式忽略子任务，issues-with-subissues 则把子任务也归为问题。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/jira/api.py",
+        "start": 137,
+        "end": 158,
+        "anchor": "for issue_type in importer.list_issue_types(project_id):"
+      }
+    },
+    {
+      "id": "Q352",
+      "dimension": "rules",
+      "label": "GitHub 导入默认按故事处理，template 为 issues 时使用 Scrum 模板并把来源项按问题处理。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/github/api.py",
+        "start": 68,
+        "end": 81,
+        "anchor": "template = request.DATA.get('template', \"scrum\")"
+      }
+    },
+    {
+      "id": "Q353",
+      "dimension": "rules",
+      "label": "出站投递日志按每个 Webhook 的 ID 倒序保留最新十条。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/tasks.py",
+        "start": 58,
+        "end": 64,
+        "anchor": "def _remove_leftover_webhooklogs(webhook_id):"
+      }
+    },
+    {
+      "id": "Q354",
+      "dimension": "rules",
+      "label": "外部问题关闭优先使用配置中可找到的项目状态，缺失时按顺序取首个关闭状态。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/event_hooks.py",
+        "start": 111,
+        "end": 120,
+        "anchor": "def close_status(self):"
+      }
+    },
+    {
+      "id": "Q355",
+      "dimension": "behaviors",
+      "label": "项目导出返回 202 显示异步提示，普通同步成功打开下载地址，429 提示服务繁忙。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/project-profile.coffee",
+        "start": 357,
+        "end": 377,
+        "anchor": "$analytics.trackEvent(\"exporter\", \"export-project\", \"Exported project\", 1)"
+      }
+    },
+    {
+      "id": "Q356",
+      "dimension": "behaviors",
+      "label": "异步项目包导入抛出 TaigaImportError 且携带残留项目时，清理关联内容并删除项目，再发导入错误邮件。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/tasks.py",
+        "start": 96,
+        "end": 117,
+        "anchor": "def load_project_dump(user, dump):"
+      }
+    },
+    {
+      "id": "Q357",
+      "dimension": "behaviors",
+      "label": "Asana 导入读取成员时区分无效请求与外部调用失败，识别到本地用户时附用户名片数据。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/asana/api.py",
+        "start": 39,
+        "end": 54,
+        "anchor": "users = importer.list_users(project_id)"
+      }
+    },
+    {
+      "id": "Q358",
+      "dimension": "behaviors",
+      "label": "查询应用令牌时已有授权记录会刷新授权码并保存 state，首次查询只构造待授权对象。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/api.py",
+        "start": 29,
+        "end": 49,
+        "anchor": "def token(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q359",
+      "dimension": "behaviors",
+      "label": "入站回调在项目、签名、锁定状态及 JSON 校验通过后，未登记事件直接返回无内容。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/api.py",
+        "start": 39,
+        "end": 72,
+        "anchor": "def _get_payload(self, request):"
+      }
+    },
+    {
+      "id": "Q360",
+      "dimension": "behaviors",
+      "label": "收到外部问题编辑时若无匹配问题则走创建，有匹配时更新标题与说明并记录历史通知。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/event_hooks.py",
+        "start": 201,
+        "end": 218,
+        "anchor": "def _update_issue(self, data):"
+      }
+    },
+    {
+      "id": "Q361",
+      "dimension": "behaviors",
+      "label": "问题 CSV 缺少 uuid 时返回未找到，匹配成功按引用号排序并以 issues.csv 返回。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/issues/api.py",
+        "start": 211,
+        "end": 221,
+        "anchor": "def csv(self, request):"
+      }
+    },
+    {
+      "id": "Q362",
+      "dimension": "behaviors",
+      "label": "出站投递不允许私有地址且目标地址校验失败时，生成状态 0、耗时 0 的失败日志并返回。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/tasks.py",
+        "start": 76,
+        "end": 91,
+        "anchor": "if not settings.WEBHOOKS_ALLOW_PRIVATE_ADDRESS:"
+      }
+    },
+    {
+      "id": "Q363",
+      "dimension": "relations",
+      "label": "重新生成问题报表标识会改变问题 CSV 下载接口查找项目所用的 uuid。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/api.py",
+        "start": 304,
+        "end": 309,
+        "anchor": "def regenerate_issues_csv_uuid(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q364",
+      "dimension": "relations",
+      "label": "还原故事自定义字段时按项目定义的字段名查导入值，再以新字段 ID 字符串为键保存不为 null 的值。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/services/store.py",
+        "start": 414,
+        "end": 423,
+        "anchor": "custom_attributes_values = data.get(\"custom_attributes_values\", None)"
+      }
+    },
+    {
+      "id": "Q365",
+      "dimension": "relations",
+      "label": "还原故事来源关系须先取得导入的问题和任务，再按引用号将来源重新指向新记录。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/services/store.py",
+        "start": 440,
+        "end": 459,
+        "anchor": "def store_user_stories_related_entities(imported_user_stories,"
+      }
+    },
+    {
+      "id": "Q366",
+      "dimension": "relations",
+      "label": "导入角色与成员后补齐所有者管理身份，缺少成员且有角色时用首个角色建管理员成员。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/services/store.py",
+        "start": 808,
+        "end": 821,
+        "anchor": "def _create_membership_for_project_owner(project):"
+      }
+    },
+    {
+      "id": "Q367",
+      "dimension": "relations",
+      "label": "历史创建、修改、删除按类型触发项目各出站 Webhook，待事务提交后执行。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/signal_handlers.py",
+        "start": 44,
+        "end": 73,
+        "anchor": "webhooks = _get_project_webhooks(obj.project)"
+      }
+    },
+    {
+      "id": "Q368",
+      "dimension": "relations",
+      "label": "外部新评论按平台和来源 URL 关联问题、任务及用户故事，匹配项生成含评论的历史并触发通知。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/event_hooks.py",
+        "start": 81,
+        "end": 98,
+        "anchor": "def process_event(self):"
+      }
+    },
+    {
+      "id": "Q369",
+      "dimension": "relations",
+      "label": "应用访问令牌可被后续身份识别用来查找关联用户，无匹配时报认证无效。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/services.py",
+        "start": 15,
+        "end": 22,
+        "anchor": "def get_user_for_application_token(token:str) -> object:"
+      }
+    },
+    {
+      "id": "Q370",
+      "dimension": "interactions",
+      "label": "项目包导入向 importer/load_dump 以 POST 表单字段 dump 传递文件。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/projects.coffee",
+        "start": 182,
+        "end": 194,
+        "anchor": "data = new FormData()"
+      }
+    },
+    {
+      "id": "Q371",
+      "dimension": "interactions",
+      "label": "导入错误处理读取响应头中的项目私有标记和成员数，按公私类型区分项目配额、人数限制或两者同时不足。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/resources/projects.coffee",
+        "start": 164,
+        "end": 177,
+        "anchor": "complete = (evt) =>"
+      }
+    },
+    {
+      "id": "Q372",
+      "dimension": "interactions",
+      "label": "Trello 项目导入提交外部项目、成员映射和保留外部引用选项，前端指定 Kanban 模板。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/importers-resource.service.coffee",
+        "start": 30,
+        "end": 42,
+        "anchor": "service.importProject = (token, name, description, projectId, userBindings, "
+      }
+    },
+    {
+      "id": "Q373",
+      "dimension": "interactions",
+      "label": "外部成员绑定值为字符串时按邮箱解析，无匹配置空，非字符串时按用户 ID 查询。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/importers/services.py",
+        "start": 14,
+        "end": 31,
+        "anchor": "def resolve_users_bindings(users_bindings):"
+      }
+    },
+    {
+      "id": "Q374",
+      "dimension": "interactions",
+      "label": "外部应用授权向 application-tokens/authorize 提交 application 和 state，返回授权码资料。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/resources/external-apps-resource.service.coffee",
+        "start": 18,
+        "end": 27,
+        "anchor": "service.authorizeApplicationToken = (applicationId, state) ->"
+      }
+    },
+    {
+      "id": "Q375",
+      "dimension": "interactions",
+      "label": "校验授权码按应用、auth_code、state 联合查找，成功清掉授权码，已有访问令牌则复用，否则生成。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/external_apps/api.py",
+        "start": 80,
+        "end": 94,
+        "anchor": "def validate(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q376",
+      "dimension": "interactions",
+      "label": "出站变更通知以 JSON POST 投递，包含动作、对象、操作者、时间及变更内容。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/tasks.py",
+        "start": 157,
+        "end": 166,
+        "anchor": "def change_webhook(webhook_id, url, key, by, date, obj, change):"
+      }
+    },
+    {
+      "id": "Q377",
+      "dimension": "interactions",
+      "label": "重发请求通过投递日志 ID 定位，沿用旧请求数据，但地址与密钥取当前 Webhook 配置，返回此次投递日志。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/webhooks/api.py",
+        "start": 55,
+        "end": 67,
+        "anchor": "def resend(self, request, pk=None):"
+      }
+    },
+    {
+      "id": "Q378",
+      "dimension": "interactions",
+      "label": "实例遥测任务以实例 ID 发送 Daily telemetry 事件，附版本、运行起始、实例类型和主机信息。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/telemetry/tasks.py",
+        "start": 22,
+        "end": 38,
+        "anchor": "instance = services.get_or_create_instance_info()"
+      }
+    },
+    {
+      "id": "Q379",
+      "dimension": "journeys",
+      "label": "上传项目包同步创建成功后，前端重载项目列表并以返回 slug 进入新项目管理详情。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/import/import-project.service.coffee",
+        "start": 25,
+        "end": 38,
+        "anchor": "importSuccess: (result) ->"
+      }
+    },
+    {
+      "id": "Q380",
+      "dimension": "journeys",
+      "label": "项目异步导出接口以 export_id 确认受理，后台生成文件并把下载地址和删除时间交给邮件，另按 TTL 调度删除。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/export_import/api.py",
+        "start": 61,
+        "end": 67,
+        "anchor": "dump_format = request.QUERY_PARAMS.get(\"dump_format\", \"plain\")"
+      }
+    },
+    {
+      "id": "Q381",
+      "dimension": "journeys",
+      "label": "从 GitHub 选择项目后按外部项目 ID 获取用户，保存项目资料再提交成员映射并发起导入。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/create/github-import/github-import.controller.coffee",
+        "start": 24,
+        "end": 60,
+        "anchor": "startProjectSelector: () ->"
+      }
+    },
+    {
+      "id": "Q382",
+      "dimension": "journeys",
+      "label": "外部应用携应用 ID 和 state 查询，有授权码时直接跳 next_url，无授权码时由用户批准后再跳转。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/external-apps/external-app.controller.coffee",
+        "start": 38,
+        "end": 63,
+        "anchor": "_redirect: (applicationToken) =>"
+      }
+    },
+    {
+      "id": "Q383",
+      "dimension": "journeys",
+      "label": "从投递历史选择单条重发，按日志 ID 提交后再按 Webhook ID 重新加载历史。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/admin/third-parties.coffee",
+        "start": 206,
+        "end": 210,
+        "anchor": "$el.on \"click\", \".resend-request\", (event) ->"
+      }
+    },
+    {
+      "id": "Q384",
+      "dimension": "journeys",
+      "label": "推送中的提交消息匹配 tg-编号 #状态slug 时更新本项目对应对象状态、写历史并发通知，已用于状态变更的引用在普通提交引用处理中跳过。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/hooks/event_hooks.py",
+        "start": 373,
+        "end": 408,
+        "anchor": "def process_event(self):"
+      }
+    },
+    {
+      "id": "Q385",
+      "dimension": "contexts",
+      "label": "项目成员页允许添加时显示添加按钮，不能添加时改为显示成员名额说明。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/partials/admin/admin-memberships.jade",
+        "start": 24,
+        "end": 35,
+        "anchor": ".header-message(ng-if=\"canAddUsers == false\")"
+      }
+    },
+    {
+      "id": "Q386",
+      "dimension": "objects",
+      "label": "史诗、故事、任务及问题都带阻塞标志和原因备注，默认未阻塞。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/mixins/blocked.py",
+        "start": 17,
+        "end": 23,
+        "anchor": "class BlockedMixin(models.Model):"
+      }
+    },
+    {
+      "id": "Q387",
+      "dimension": "objects",
+      "label": "喜欢记录关联用户和目标对象，同一用户及同一对象类型与 ID 的组合唯一。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/likes/models.py",
+        "start": 14,
+        "end": 32,
+        "anchor": "class Like(models.Model):"
+      }
+    },
+    {
+      "id": "Q388",
+      "dimension": "objects",
+      "label": "投票明细按对象类型、对象 ID、用户联合唯一，独立计数表只按类型和对象 ID 唯一且默认计数为零。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/votes/models.py",
+        "start": 35,
+        "end": 53,
+        "anchor": "class Vote(models.Model):"
+      }
+    },
+    {
+      "id": "Q389",
+      "dimension": "objects",
+      "label": "问题自定义筛选以名称索引一组条件，状态、优先级、指派人等类别分别保存普通键和 exclude_ 排除键。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/list.coffee",
+        "start": 174,
+        "end": 186,
+        "anchor": "saveCustomFilter: (name) ->"
+      }
+    },
+    {
+      "id": "Q390",
+      "dimension": "rules",
+      "label": "注册表单声明密码最短四字符，注册接口的基础校验要求至少六字符。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/partials/includes/modules/register-form.jade",
+        "start": 45,
+        "end": 54,
+        "anchor": "type=\"password\""
+      }
+    },
+    {
+      "id": "Q391",
+      "dimension": "behaviors",
+      "label": "工作项解除阻塞后，保存前会自动清空阻塞原因。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/mixins/blocked.py",
+        "start": 26,
+        "end": 29,
+        "anchor": "@receiver(models.signals.pre_save, dispatch_uid='blocked_pre_save')"
+      }
+    },
+    {
+      "id": "Q392",
+      "dimension": "behaviors",
+      "label": "用户重复投票不会增加票数，只有新增明细成功才将总票数加一。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/votes/services.py",
+        "start": 29,
+        "end": 38,
+        "anchor": "obj_type = apps.get_model(\"contenttypes\", \"ContentType\").objects.get_for_mod"
+      }
+    },
+    {
+      "id": "Q393",
+      "dimension": "behaviors",
+      "label": "取消投票时只删除请求用户在该对象上的投票并将计数减一，无明细则直接返回，接口仍成功。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/votes/services.py",
+        "start": 51,
+        "end": 61,
+        "anchor": "obj_type = apps.get_model(\"contenttypes\", \"ContentType\").objects.get_for_mod"
+      }
+    },
+    {
+      "id": "Q394",
+      "dimension": "relations",
+      "label": "项目刷新统计时按项目喜欢记录计粉丝、按项目命名空间的时间线计活跃度，均计算总量和最近一周、一月及一年。",
+      "axis": "depth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/projects/models.py",
+        "start": 331,
+        "end": 348,
+        "anchor": "def refresh_totals(self, save=True):"
+      }
+    },
+    {
+      "id": "Q395",
+      "dimension": "relations",
+      "label": "喜欢或取消喜欢成功后，前端同步更新当前项目及用户项目列表中对应项的粉丝标志与数量，列表中未找到则跳过列表更新。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/projects/components/like-project-button/like-project-button.service.coffee",
+        "start": 40,
+        "end": 60,
+        "anchor": "_updateCurrentProject: (isFan) ->"
+      }
+    },
+    {
+      "id": "Q396",
+      "dimension": "relations",
+      "label": "问题筛选候选与个人预设一起加载，预设由项目 ID 和问题筛选专用后缀定位个人存储，读取失败按空字典处理。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/filter/filter-remote.service.coffee",
+        "start": 43,
+        "end": 54,
+        "anchor": "getFilters: (projectId, filtersHashSuffix) ->"
+      }
+    },
+    {
+      "id": "Q397",
+      "dimension": "interactions",
+      "label": "资料设置请求语言列表，服务端返回各语言的代码、名称与双向书写标志。",
+      "axis": "breadth",
+      "source": {
+        "repo": "back",
+        "path": "taiga/locale/api.py",
+        "start": 19,
+        "end": 21,
+        "anchor": "def list(self, request, *args, **kwargs):"
+      }
+    },
+    {
+      "id": "Q398",
+      "dimension": "interactions",
+      "label": "问题自定义筛选通过个人存储持久化，集合为空时请求 DELETE，非空先 PUT 对应键，失败再 POST 新条目。",
+      "axis": "depth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/components/filter/filter-remote.service.coffee",
+        "start": 20,
+        "end": 41,
+        "anchor": "storeFilters: (projectId, myFilters, filtersHashSuffix) ->"
+      }
+    },
+    {
+      "id": "Q399",
+      "dimension": "journeys",
+      "label": "邀请表单把用户名与角色 ID 配对后批量提交，成功再拉取项目，完成后关弹窗并广播新增成功。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/modules/invite-members/invite-members-form/invite-members-form.controller.coffee",
+        "start": 44,
+        "end": 63,
+        "anchor": "sendInvites: () ->"
+      }
+    },
+    {
+      "id": "Q400",
+      "dimension": "journeys",
+      "label": "问题详情按问题 ID 提交投票或撤票，成功重读问题并广播对象更新，失败提示错误。",
+      "axis": "breadth",
+      "source": {
+        "repo": "front",
+        "path": "app/coffee/modules/issues/detail.coffee",
+        "start": 176,
+        "end": 192,
+        "anchor": "@rootscope.$broadcast(\"object:updated\")"
+      }
+    }
+  ]
+}

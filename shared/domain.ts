@@ -1,0 +1,80 @@
+export type Mode = 'static' | 'agent'
+export type Adapter = 'source' | 'angular' | 'openapi'
+export type Dimension = 'capabilities' | 'contexts' | 'objects' | 'rules' | 'behaviors' | 'relations' | 'interactions' | 'journeys'
+export type Id = {id: string}
+export interface Scope {include: string[]; exclude?: string[]}
+export interface Source extends Scope {
+  key: string; path: string; repository: string; adapter: Adapter; github: boolean
+}
+export interface Settings {
+  mode: Mode; modelId: string; localOnly: boolean; parallel: number; rounds: number; maxCalls: number
+}
+export interface Template {name: string; sources: Source[]; settings: Settings}
+export interface Version extends Id {
+  snapshot: string; createdAt: string; mode: Mode; counts: Record<Dimension, number>
+  repos: {key: string; commit: string}[]; gaps: string[]; gapCount: number
+  followUp: number; files: number; cited: number; jobId?: string; example?: boolean
+  label?: string; releasedAt?: string; format?: string; purpose?: string | null; warning?: string
+}
+export interface Library extends Template, Id {
+  product: string; description: string; archived: boolean; revision: number
+  icon: 'calendar'|'bookmark'|'message'|'paw'|'pen'|'book'
+  createdAt: string; updatedAt: string; current: string | null; release: number; versions: Version[]
+  history: {at: string; id: string; previous: string | null; restore: boolean}[]
+}
+export interface Model extends Id {
+  name: string; model: string; endpoint: string; revision: number; enabled: boolean; local: boolean
+  hasKey: boolean; testedAt?: string; timeout: number; parallel: number
+}
+export interface FileItem {name: string; file: boolean}
+export interface Directory {path: string; parent: string | null; items: FileItem[]; git: boolean}
+export interface Tree {commit: string; items: FileItem[]}
+export interface Summary {
+  snapshot_id: string; files: number; lines: number; chunks: number
+  reports: (Scope & {
+    key: string; commit: string; adapter: Adapter; selected: number; tracked: number
+    skipped?: Record<string,number>; excludedByUser?: number; unmatched: string[]; unmatchedExclude?: string[]
+  })[]
+}
+export interface Check {
+  summary: Summary; settings: Settings; model?: Model | null; ticket?: string; blocked?: string
+}
+export interface Pinned {
+  product: string
+  repos: Record<string,Omit<Source,'key'> & {commit: string; wholeRepository?: boolean}>
+}
+export interface JobInput {
+  config: Pinned; settings: Settings; summary: Summary; model: Model | null; promptVersion: string | null
+}
+export interface Review {
+  round: number; before: string; after: string; edits: number; cleared: number; raised: number; remaining: number
+}
+export interface Progress {stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null}
+export interface Job extends Id, Progress {
+  status: 'running' | 'queued' | 'cancelled' | 'interrupted' | 'done' | 'failed'
+  createdAt: string; startedAt?: string; endedAt?: string; library: string; input: JobInput
+  retryOf?: string; events: {stage: string; at: string}[]; error?: string; reused?: boolean
+  buildIds?: string[]; reviews?: Review[]
+}
+export type JobSummary = Omit<Job,'input'|'events'> & {mode: Mode; modelName?: string; files: number}
+export interface State {
+  format: 1; libraries: Library[]; models: Model[]; defaultModel: string; jobs: Job[]; grants: string[]
+}
+export type WorkspaceInfo = Omit<State,'jobs'> & {roots: string[]; canPick: boolean; jobs: JobSummary[]}
+export interface Change extends Id {
+  type: Dimension; name: string; before?: string; fields?: string[]; reasons?: string[]
+  original?: string[]; target?: string[]
+}
+export type Comparison = Record<'added'|'removed'|'changed'|'relocated'|'affected', Change[]>
+export interface Guide {
+  launch: {command: string; args: string[]}; skill: string; skillName: string; skillText: string
+  examples: Record<string,string | undefined>; tools: {name: string; title: string; description: string}[]
+}
+export type Kind = 'feature'|'object'|'journey'|'detail'
+export interface Probe {
+  tool: 'wiki_browse'|'wiki_search'; build_id: string; tool_count: number
+  terms?: {term: string; expanded?: boolean}[]; total: number; status: string; truncated: boolean
+  detail_hint?: {id:string;title:string;message:string}; groups?: Record<string,number>; warning?: string
+  results: {id?: string; type?: string; title?: string; kind?: string; count?: number; reader?: string
+    readers?: string[]; summary?: string; entry?: string; depth?: string}[]
+}

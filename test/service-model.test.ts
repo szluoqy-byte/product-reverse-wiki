@@ -1,0 +1,230 @@
+import type * as Wiki from '../shared/knowledge.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { readFileSync, statSync, existsSync } from 'node:fs';
+import { workspace } from './workspace-fixture.ts';
+import { provider } from './model-fixture.ts';
+
+const key='sample-http-key-not-for-export';
+async function setup(t:import('node:test').TestContext){
+  const w=await workspace(t),peer=await provider(t);
+  const connection={name:'受控本机接口',endpoint:peer.endpoint,model:'fixture',apiKey:key,parallel:1};
+  const model=await w.api('models',connection);
+  const test=(m:Wiki.Payload=model,status:number=200)=>w.api('models/'+m.id+'/test',{revision:m.revision},status);
+  const agent=(settings:Wiki.Payload={})=>w.create({sources:[w.source],settings:{mode:'agent',localOnly:true,...settings}});
+  return {w,peer,connection,model,test,agent};
+}
+
+test('模型协议、限域读取、发现、提取、合并、复查、引证、预览、发布与离线查阅',async t=>{
+  const {w,peer,model,test,agent}=await setup(t);
+  const lib=await agent();
+  assert.match((await w.check(lib)).blocked,/测试/);
+  assert.equal(peer.requests.length,0);
+  assert.equal((await test()).tokens,26);
+  assert.equal(peer.requests.length,2);
+  assert.ok(!JSON.stringify(peer.requests).includes('src/index.js'));
+  const job=await w.parse(lib);
+  assert.equal(job.calls,6);
+  assert.equal(job.tokens,6*13);
+  assert.equal(job.input.model.id,model.id);
+  assert.deepEqual(peer.requests.map(r=>r.phase),['probe','probe','discover','discover','extract','connect','review','review']);
+  assert.ok(peer.requests.every(r=>r.auth==='Bearer '+key&&r.path==='/v1/chat/completions'));
+  const sent=JSON.stringify(peer.requests.map(r=>r.body));
+  assert.match(sent,/showItems/);
+  assert.match(sent,/超出已选源码范围/);
+  assert.ok(!sent.includes('never-send')&&!sent.includes(w.repo)&&!sent.includes(key));
+  const [id]=job.buildIds;
+  const dir=join(w.storage,'libraries',lib.id);
+  assert.equal(existsSync(join(dir,'current.json')),false);
+  const evidence=JSON.parse(readFileSync(join(dir,'builds',id,'evidence.json')).toString());
+  assert.equal(evidence.evidence[0].path,'src/index.js');
+  assert.equal(evidence.snapshot.repos[evidence.evidence[0].repo].commit,w.first);
+  assert.equal(evidence.evidence[0].blob,w.git('rev-parse',w.first+':src/index.js'));
+  assert.match(evidence.evidence[0].anchor,/showItems/);
+  const v0=await w.publish(lib,id,'V0');
+  assert.equal(v0.versions[0].counts.capabilities,1);
+  await w.api('models',{...model,enabled:false});
+  assert.equal((await fetch(w.url+'/read/'+lib.id)).status,200);
+  assert.ok(JSON.stringify(await w.api('libraries/'+lib.id+'/query?term='+encodeURIComponent('查看商品名称'))).includes('host.catalog.show'));
+  assert.equal(peer.requests.length,8);
+});
+
+test('凭据隔离、地址变更与测试失败保护，既有检查不能静默改用另一连接',async t=>{
+  const {w,peer,model,connection,test,agent}=await setup(t);
+  const secret=join(w.storage,'credentials',model.id+'.json');
+  assert.ok(!JSON.stringify(model).includes(key));
+  assert.equal(JSON.parse(readFileSync(secret).toString()).key,key);
+  assert.equal(statSync(secret).mode&0o777,0o600);
+  await w.api('models',{...model,endpoint:'https://example.invalid/v1'},400);
+  await w.api('models',{...connection,endpoint:'http://example.invalid/v1',name:'非本机 HTTP'},400);
+  await w.api('models',{...connection,endpoint:'https://x@example.invalid/',name:'URL 用户'},400);
+  const lib=await agent();
+  await test();
+  const checked=await w.check(lib);
+  const second=await w.api('models',{...connection,name:'另一模型',makeDefault:true});
+  await test(second);
+  await w.run(lib,checked,409);
+  peer.fail='probe';
+  const err=await test(second,400);
+  assert.match(err.error,/401/);
+  assert.ok(!JSON.stringify(err).includes(key));
+  assert.match((await w.check(lib)).blocked,/测试/);
+  assert.ok(!JSON.stringify(await w.api('workspace')).includes(key));
+  assert.ok(!readFileSync(join(w.storage,'workspace.json'),'utf8').includes(key));
+  const remote=await w.api('models',{name:'远程占位',endpoint:'https://example.invalid/v1',model:'sample',makeDefault:true});
+  assert.match((await w.check(lib)).blocked,/本机/);
+  assert.equal(remote.local,false);
+  await w.api('models/'+model.id+'/remove',{revision:1});
+  assert.equal(existsSync(secret),false);
+});
+
+test('任务取消后使用固定快照重试。重启中断未完成任务，不泄漏凭据或留下运行中状态',async t=>{
+  const {w,peer,model,test,agent}=await setup(t);
+  const lib=await agent({rounds:0}),second=await w.create();
+  await test();
+  peer.pause='discover';
+  const run=await w.run(lib,await w.check(lib));
+  await peer.until('discover');
+  await w.api('models',{...model,enabled:false},400);
+  await w.api('libraries/'+lib.id,{revision:lib.revision,archived:true},400);
+  const queued=await w.run(second,await w.check(second));
+  assert.equal((await w.api('jobs/'+queued.id)).status,'queued');
+  await w.api('jobs/'+queued.id+'/cancel',{});
+  await w.api('jobs/'+run.id+'/cancel',{});
+  await w.wait(run.id,'cancelled');
+  peer.pause=null;
+  w.write('src/index.js','export const unrelated = 2;\n');
+  w.commit();
+  peer.noUsage='extract';
+  const retry=await w.api('jobs/'+run.id+'/retry',{});
+  const job=await w.wait(retry.id);
+  assert.equal(job.retryOf,run.id);
+  assert.equal(job.input.config.repos.app.commit,w.first);
+  assert.equal(job.tokens,null);
+  assert.ok(!JSON.stringify(job).includes(key));
+  peer.requests.length=0;
+  peer.pause='discover';
+  const pending=await w.run(lib,await w.check(lib));
+  await peer.until('discover');
+  await w.restart();
+  await w.wait(pending.id,'interrupted');
+  assert.ok((await w.api('workspace')).jobs.every((j:Wiki.Payload)=>!['queued','running'].includes(j.status)));
+  assert.equal((await w.current(lib)).current,null);
+});
+
+test('到达请求上限、没有实际读取引证行以及上游报错都不会发布',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  await test();
+  const lib=await agent({maxCalls:1});
+  const over=await w.parse(lib,'failed');
+  assert.match(over.error,/上限/);
+  assert.equal(over.calls,1);
+  assert.equal((await w.current(lib)).versions.length,0);
+  const normal=await agent();
+  peer.skipRead=true;
+  const invalid=await w.parse(normal,'failed');
+  assert.match(invalid.error,/read_source/);
+  assert.equal(invalid.calls,3);
+  peer.fail='discover';
+  const denied=await w.parse(normal,'failed');
+  assert.ok(!JSON.stringify(denied).includes(key));
+  assert.match(denied.error,/401/);
+  assert.equal((await w.current(normal)).current,null);
+});
+
+test('长文件截断后，未返回的行和未读到的锚点均不能作为引证',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  w.write('src/index.js',('x'.repeat(1400)+'hiddenTail\n').repeat(50));
+  w.commit();
+  await test();
+  const lib=await agent();
+  peer.limit=50;
+  const s1={repo:'app',path:'src/index.js',start:50,end:50};
+  peer.plan={sources:{s1},tasks:[]};
+  assert.match((await w.parse(lib,'failed')).error,/读取 .*50/);
+  const last=peer.requests.find(r=>r.phase==='discover'&&r.body.messages.some((m:Wiki.Payload)=>m.role==='tool'))!;
+  const result=JSON.parse(last.body.messages.find((m:Wiki.Payload)=>m.role==='tool').content);
+  assert.ok(result.nextStart>1&&result.nextStart<50);
+  assert.equal(result.nextStart,result.lines.length+1);
+  assert.ok(!JSON.stringify(result).includes('hiddenTail'));
+  Object.assign(s1,{start:1,end:1,anchor:'hiddenTail'});
+  assert.match((await w.parse(lib,'failed')).error,/锚点/);
+});
+
+test('复查修改形成第二份草稿，无变更时停止，按轮记录差异并允许审阅发布',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  peer.revise=true;
+  await test();
+  const lib=await agent({rounds:3});
+  const job=await w.parse(lib);
+  assert.equal(job.buildIds.length,2);
+  assert.deepEqual(job.reviews.map((r:Wiki.Payload)=>r.edits),[1,0]);
+  const [from,to]=job.buildIds;
+  assert.equal((await w.current(lib)).current,null);
+  const diff=await w.api('libraries/'+lib.id+'/compare',{from,to});
+  assert.equal(diff.changed[0].id,'host.catalog.show');
+  assert.deepEqual(diff.changed[0].fields,['aliases']);
+  assert.match(diff.changed[0].target[0],/src\/index.js#L1/);
+  const v=await w.publish(lib,to,'复查版');
+  assert.equal(v.current,to);
+  assert.equal(v.versions.find((r:Wiki.Payload)=>r.id===from).label,undefined);
+});
+
+test('模型混入测试设计时返回具体修正位置，重提只入库产品事实，持续越界不建版本',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  await test();
+  const lib=await agent({rounds:0});
+  let count=0;
+  peer.extract=(cap:Wiki.Payload)=>{
+    if(++count===1)cap.gaps=['测试人员应准备测试账号。'];
+    else if(count===2)cap.fields.test_cases=['TC-1'];
+    return {records:[cap],flows:[]};
+  };
+  const job=await w.parse(lib);
+  const rounds=peer.requests.filter(r=>r.phase==='extract');
+  assert.equal(rounds.length,3);
+  const last=rounds.at(-1)!.body.messages;
+  assert.match(last[0].content,/只归纳选定生产版本/);
+  assert.match(last[0].content,/data_dependencies/);
+  assert.doesNotMatch(last[0].content,/semantic\.v1|verification_path|preparation/);
+  const corrections=last.filter((m:Wiki.Payload)=>m.role==='user').slice(1);
+  assert.match(corrections[0].content,/系统知识边界.*gaps\/0/);
+  assert.match(corrections[1].content,/test_cases/);
+  const dir=join(w.storage,'libraries',lib.id,'builds',job.buildIds[0]);
+  const text=readFileSync(join(dir,'knowledge.json'),'utf8');
+  const data=JSON.parse(text);
+  assert.equal(data.format,'product-wiki.v0.3');
+  assert.equal(data.purpose,'existing_product_behavior');
+  assert.doesNotMatch(text,/TC-1|测试人员|测试账号/);
+  const second=await agent({rounds:0});
+  peer.extract=(cap:Wiki.Payload)=>({records:[cap],test_cases:[]});
+  const denied=await w.parse(second,'failed');
+  assert.match(denied.error,/未声明的提交字段 test_cases/);
+  assert.equal((await w.current(second)).versions.length,0);
+});
+
+
+test('复查模型可分维度翻看问题，再按记录编号取得单条任务与原依据',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  peer.inspect=true;
+  await test();
+  await w.parse(await agent({rounds:1}));
+  const followup=peer.requests.find(r=>r.phase==='review'&&r.body.messages.some((m:Wiki.Payload)=>m.role==='tool'));
+  assert.ok(followup);
+  const envelope=JSON.parse(followup.body.messages[1].content);
+  assert.equal(envelope.evidence_review.format,'review-source.v1');
+  assert.equal(envelope.evidence_review.task,'catalog');
+  const [questions,part,intent,branches,propagation,support]=followup.body.messages.filter((m:Wiki.Payload)=>m.role==='tool').map((m:Wiki.Payload)=>JSON.parse(m.content));
+  assert.ok(questions.items.length);
+  assert.ok(questions.items.every((q:Wiki.Payload)=>q.axis==='behaviors'));
+  const {record,sources}=JSON.parse(part.page);
+  assert.equal(intent.item.record.id,record.id);
+  assert.equal(branches.format,'branch-check.v1');
+  assert.equal(propagation.format,'impact-queue.v1');
+  assert.equal(support.format,'support.v1');
+  assert.equal(record.id,'host.catalog.show');
+  assert.deepEqual(Object.keys(sources),['s1']);
+  for(const r of peer.requests.filter(x=>x.phase!=='review'))
+    assert.equal(r.body.tools?.some((x:Wiki.Payload)=>['review_questions','review_intent','review_branches','review_propagation','review_support'].includes(x.function.name))??false,false);
+});

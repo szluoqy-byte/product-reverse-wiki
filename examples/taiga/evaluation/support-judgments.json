@@ -1,0 +1,806 @@
+{
+  "format": "sample-review.v1",
+  "selection_digest": "374746ed9faa7fd9b831197992c7f088353cebf7a2901261a9a7b4e84e8e4250",
+  "decisions": {
+    "20e687433550ad14f6156fea1595e961d1965ca12daee255d54fbee4db7bc3e5": {
+      "status": "partial",
+      "note": "三个分区分别读取故事、任务和问题的到期提示，非空直接显示，空时请求服务按创建模板复制。管理页路径和请求校验器未给出项目管理员或超级用户的资格判断。",
+      "refs": [
+        "E.61dcf5040778e11e",
+        "E.42b8b15b05771726",
+        "E.896b6e7323b4274b",
+        "E.c9ee94c8daceaf71",
+        "E.215e726298d46bce",
+        "E.1068b8261edaef9e",
+        "E.8674031e45d40c05",
+        "E.5e81d16702df0fd1",
+        "E.94a9f5831f1c2258",
+        "E.eb52d75d6eaa96c8"
+      ]
+    },
+    "70a142dda31ac654d1e770fe26116566de3d6a1141d964f045e5b1232bc1657f": {
+      "status": "partial",
+      "note": "序列化器按对象标签读取项目颜色并生成二元组，缺色时为 None。其余引用只有继承列表残行，无法确认适用哪些工作项，也未展示项目浏览者读取这些值的入口或权限。",
+      "refs": [
+        "E.67f13d2247a50b8f",
+        "E.04a7eb1d1225f5a0",
+        "E.20789f8a03a1cacd",
+        "E.250d408de6efe444",
+        "E.682285f1ad72eda8"
+      ]
+    },
+    "65b59b203039dd9ef005aac1cce8418ee63305f2469bc15d6113343007779cd6": {
+      "status": "partial",
+      "note": "外部用户变更时将全部选中权限写入 public_permissions，将 view_ 子集写入 anon_permissions，匿名分支也只保留后者。两组由同一选择派生，未给出谁能编辑项目权限的管理员或超级用户判断。",
+      "refs": [
+        "E.7e45bebd436ed2da",
+        "E.17ab22503502ec20",
+        "E.124a403686b2f581",
+        "E.bd91c8c56e6bb872",
+        "E.df8fd8185e35e619"
+      ]
+    },
+    "281df9cda9206fe62edf4a2dd9c42b4cf83f00f8cbbf66d61d930da464bc74b6": {
+      "status": "supported",
+      "note": "四类工作项组件传入项目和类型，按对象取值并按字段编号匹配项目定义。模板按折叠标志显隐，浏览器端以同一类型键读出偏好并在切换时写回。",
+      "refs": [
+        "E.1e6131a5e7b5dce8",
+        "E.415e9cba198c8817",
+        "E.a307c9acb0ce147d",
+        "E.46f5d9d722572ff5",
+        "E.58e84d36d2cea257",
+        "E.6e9f5b48803aab44",
+        "E.2aaae48d9843bbc0",
+        "E.1da073c1bd29888a",
+        "E.1815b188fd795a8e"
+      ]
+    },
+    "38f2bd096c372cddd807123eb7e9e2316da79f5b185125f8870880d504cfb8ab": {
+      "status": "supported",
+      "note": "登录入口可申请恢复，服务将新令牌存入账户并发出带该令牌的链接。页面从路径取令牌提交新密码，服务按现有令牌找到账户后保存密码并清除令牌，成功回调返回登录页。",
+      "refs": [
+        "E.2745701d0b16e7e7",
+        "E.72aa802dc62f6ccf",
+        "E.6971bc7b9af9e6e9",
+        "E.a755805604694056",
+        "E.71c9c5364ec39960",
+        "E.24426a2f9d038214",
+        "E.d7a3b51ba38b69f8",
+        "E.374625cb275a203b",
+        "E.a2edfd3a710742d8",
+        "E.7bea39b2477ed440",
+        "E.e9b9d2f515c7ef24",
+        "E.917bcf66b2cedf1d"
+      ]
+    },
+    "97edae50d7859a680dbc7b7f7bf93f1c5a12767530d2fc402711c6b7b7bfcb2f": {
+      "status": "partial",
+      "note": "保存响应和成功提示、按项目短名返回详情、重取项目均有代码。模型片段未给出项目启用状态或保持启用的判断，且保存还可清除其他配置，不能据此认定仅资料变化。",
+      "refs": [
+        "E.a0a8a1b27f765361",
+        "E.1e05287a9c86c5e2",
+        "E.3617863ecc59ee59"
+      ]
+    },
+    "07e08109f764db28bcacebe8b39f952bf4b01813566e8b97c322a2e4631c7c2f": {
+      "status": "partial",
+      "note": "服务保存 logo 并返回模型，成功回调替换项目、移除遮罩及提示成功。引文未区分首次上传和覆盖上传，也没说明上传前如何显示默认标志。",
+      "refs": [
+        "E.90c586af79c1fd3a",
+        "E.5b3d3352fe2b4f08",
+        "E.a7cc0cfc800ff65c"
+      ]
+    },
+    "49bafa667787e6fe6a80a57229e718167a71b1f4fc30bee3bdc31adcde0e4f5c": {
+      "status": "partial",
+      "note": "批量删除委托给父类，finally 中重新连接列出的五类信号。片段未显示 queryset 中项目的启用状态，且异常时也会重连，单靠重连不能证明已成功删除。",
+      "refs": [
+        "E.3f8c37c13ed51e4b",
+        "E.217954eedf582805",
+        "E.f2f4b7886d167298"
+      ]
+    },
+    "15a39c7c7c69fbd2593ad3abe29338c84da6cae47aeacf4805b47562fa4402af": {
+      "status": "partial",
+      "note": "能看到保存本次签名令牌后调用发信，以及 transferStart 成功时关闭弹窗并提示。没有显示已处于待处理的转让仍可再次发起，不能单凭赋值推定该前置状态获准重提。",
+      "refs": [
+        "E.fed563a13f4ccde0",
+        "E.d13207a165b503b8"
+      ]
+    },
+    "9a943078a4c2344abdd9d4d3e18840746963a10e8844daa9a66d3c23ce654dbf": {
+      "status": "supported",
+      "note": "标题点击按泳道编号取反折叠值，原值为真时变为假。同一键控制展开图标和行主体的显示，状态和反馈对应。",
+      "refs": [
+        "E.f5739e4d28ccbbd9",
+        "E.b4ba61b288f3e4ce",
+        "E.f4b6f3a308c15f03"
+      ]
+    },
+    "2de146a058278a4d52efe601201804dfb2fcad81a92c3663b508191d31248783": {
+      "status": "supported",
+      "note": "编辑控件绑定 value.is_closed，选择关闭后保存的正是 value。保存成功即隐藏编辑行、显示浏览行、广播配置更新并重取项目，支持原为开放时的该次切换。",
+      "refs": [
+        "E.289c7c7fbab29173",
+        "E.8d69adb79b41745b"
+      ]
+    },
+    "3062e9654ff269d87ab2e195b9f282b800c90dd50e0e68818058290670dc3466": {
+      "status": "supported",
+      "note": "缺少令牌直接报错，已有转让令牌与提交值不等时校验抛错。拒绝流程先校验再清空保存，故这两种失败都不会清除原待处理令牌。",
+      "refs": [
+        "E.4c23d83f1c24e575",
+        "E.24caf405a728a48d",
+        "E.6741c8eeb9cb2c14",
+        "E.186ba4b25495cd04"
+      ]
+    },
+    "8a9b0bbd3176f456f963bb019a0627716f22ea07f869b5ce86348d4ba52cd387": {
+      "status": "supported",
+      "note": "删除按当前所有者、邮箱、未绑定用户和可选私有范围筛选。预览按令牌在同一类未绑定成员中查找，查找失败的前端分支导航到登录页并提示未找到。",
+      "refs": [
+        "E.502738fa06896e2e",
+        "E.9259174a1e60c9eb",
+        "E.921e92b10918eceb",
+        "E.0a39bd1e0ea25a12"
+      ]
+    },
+    "b91f6a4841b1b022b298e37608c004badf60b13fdf41842d75bdefbb58842544": {
+      "status": "supported",
+      "note": "设置请求按故事状态编号传入 wip_limit。新增且非导入的泳道按本项目所有故事状态建关联，项目泳道总数为一才取各状态现有上限，否则填 None。",
+      "refs": [
+        "E.50b080d1e0b105e8",
+        "E.5922d4f0f8fe274f",
+        "E.4dfdbcad1cfc0b58",
+        "E.9c4006e070e01490"
+      ]
+    },
+    "da103961a649244b11d61c56b0610a6b6b5441197d128a119c9b52db3a474ed6": {
+      "status": "partial",
+      "note": "项目首次保存且非导入时确会选创建模板或默认模板，并应用模块、状态、角色等配置。写入引文仅为通用 update，未出现模板对象或其可更新字段，不能确认模板编辑走该写入路径。",
+      "refs": [
+        "E.9b7d7fc6e788e751",
+        "E.591d9288db725f86",
+        "E.5ecefd74b6e52cc7",
+        "E.1bbf7c4048e8b161",
+        "E.d670d952537f1564"
+      ]
+    },
+    "6ddcb842a0f4a96036f5e4fc55148ba7b331783fb6d38d739fd33b669a2f83f6": {
+      "status": "supported",
+      "note": "两处保存信号分别指定故事状态和任务状态。处理器遍历直接引用该状态的故事或经任务引用的去重故事，重算后仅在开闭变化时保存标志与完成时间。两处发送者均非史诗或问题状态。",
+      "refs": [
+        "E.835d6b56bffaff7b",
+        "E.2490f2c4850ab6fd",
+        "E.7da56aace21a450a",
+        "E.a09715dfc1ad8b0c",
+        "E.4a621c85300375ff"
+      ]
+    },
+    "88cd17f6ebe36230163338af540861051e291079cc7d4aee4a3fce25d91be49a": {
+      "status": "supported",
+      "note": "在成员关系已移除的前提下，退出成功回调按本人编号重载项目，member 映射成员筛选。首页使用 recents 前四项，空集合不渲染区域，项目卡带导航。",
+      "refs": [
+        "E.9ccdc3ab613a44d3",
+        "E.2bcaf8a92aed882f",
+        "E.73af75bdaff7b8bd",
+        "E.270c72ba810bc134",
+        "E.e84184774f7a4c74",
+        "E.5a61395a2a998368",
+        "E.16aa45cf5c1618c1",
+        "E.3b702e46cccd1d8c",
+        "E.e03433f2b179023c"
+      ]
+    },
+    "64dda120a01ce21d964dd77171fc5ccb5a041c71f319c9adc0b6ecd5383550a4": {
+      "status": "partial",
+      "note": "列与泳道的点击、按项目分键存储和初始读取均有直接引文。切换泳道只见延迟广播 redraw:wip，缺少消费事件并重绘在制品上限的处理。",
+      "refs": [
+        "E.60321d2d42ef0ea0",
+        "E.7fce1623aa631ebb",
+        "E.1d489a27fcd6ce6f",
+        "E.6dd3488452cd0923",
+        "E.7c4afbd0b1cc144a",
+        "E.05a6b59b2d121119"
+      ]
+    },
+    "8ccf915e5c96e1b96270ff972288fade4de57ea4b85d04baa9e281de85245589": {
+      "status": "partial",
+      "note": "已选迭代可保存，成功后结束加载、关窗并广播编号。详情接收后更新 milestone 并调用无参 loadSprint，缺少该方法按此编号读取迭代的实现。入口另受待办启用和查看迭代权限约束。",
+      "refs": [
+        "E.67794162cc3fe801",
+        "E.ca251bd86ff58562",
+        "E.3fdb3bbe647f05f3",
+        "E.a0136b25d7be9262",
+        "E.dfc805f0ee652d0a",
+        "E.fbf1dc66f357d78c",
+        "E.6e97cb3c28abc698",
+        "E.a291752562d283c3",
+        "E.7df3f1728e2a87ba"
+      ]
+    },
+    "f3d3a25309058f0209d19fdb9c42069039e17d3ff08765e8aeb7cfadb202c778": {
+      "status": "supported",
+      "note": "路由和资源按项目及编号读取，查看故事受 view_us 约束。加载后将内部编号保存为 usId 并传给任务列表，另在 milestone 有值时载入迭代，标题模板显示编号和主题。",
+      "refs": [
+        "E.3480817a20d7e871",
+        "E.cf0f07502729cd46",
+        "E.b9454b3fa76092e0",
+        "E.ff8454ef5c28a16c",
+        "E.7d2e8a970a7a7960",
+        "E.f1b10b4cb42ade62",
+        "E.9a9644e9c73d9013",
+        "E.86874ddf9a976081",
+        "E.cd80d57a99802721"
+      ]
+    },
+    "444fb7e7fcec9527a3e2efdb48c7d9db377a34e8aef1ec2d24ad6dd3018c9c70": {
+      "status": "supported",
+      "note": "状态列开启且具有 modify_epic 时可点选阶段。以史诗编号提交新状态和版本，成功结果进入 replaceEpic 并按 id 替换集合中对应项。",
+      "refs": [
+        "E.6d713fa3d0732f37",
+        "E.5e702674ef4a5ae6",
+        "E.c983a309c03adb1c",
+        "E.7f7022911c4c671c",
+        "E.9ad901458083b0d8",
+        "E.7460fe776563b279",
+        "E.24d4bc3a1d531fde",
+        "E.9b7d7fc6e788e751"
+      ]
+    },
+    "eb167cb706012bcfde6584d1c0c777007cd2d1323aa98d25067aa7f14d3a502e": {
+      "status": "partial",
+      "note": "表单传起止日，服务以项目为锁键并在缺少 slug 时生成。成功关闭窗口并由监听方调用 loadSprints，但缺少其查询参数，无法限定为本项目未关闭迭代。",
+      "refs": [
+        "E.51a3a6b35d4b780b",
+        "E.5bcf6c23862a6b9e",
+        "E.bee3e4fc25caddff",
+        "E.4945e8709093562e",
+        "E.36e3cfd717e13ae0",
+        "E.f97df72ccc25fb2f",
+        "E.831b702f8da124d7",
+        "E.7115b9dc2103dea2",
+        "E.9f0730e9b70be529"
+      ]
+    },
+    "304f2dab1a78304bdc28c2c107f600b4d9f6aeb135bb85877d5aa01338eaf0c7": {
+      "status": "supported",
+      "note": "取消会拒绝确认承诺并隐藏对话框，Esc 也只隐藏。删除请求均在确认成功回调内，放弃尚未确认的动作不会进入删除分支。",
+      "refs": [
+        "E.6013de35fee62496",
+        "E.ad221a8f8abf38c5",
+        "E.824c601712e56d05",
+        "E.431b2153d9ee6eda",
+        "E.06957ce30ef01f2d",
+        "E.bbb0f87c4c9d0441",
+        "E.a72e5330cefea418",
+        "E.8644b15e497a7511",
+        "E.4763fa36c660f329"
+      ]
+    },
+    "119f259bac1bf44ff42295e3b5e8bdba1a0a46885b2a12e5fc5b20e57336d1b6": {
+      "status": "supported",
+      "note": "展开切换折叠标记，卡片数据到达则按状态另行替换和加入集合。刷新以归档集合减去隐藏状态，再逐个调用带搜索与地址筛选的读取方法，无修改故事状态的步骤。",
+      "refs": [
+        "E.4eaa91509af55cac",
+        "E.78636d638b9e4c03",
+        "E.2f01ac3926b0e888",
+        "E.74e2e0a4068ddfab",
+        "E.71d26496777b33b3",
+        "E.4caf7392e69efd60",
+        "E.7c4afbd0b1cc144a",
+        "E.5d542e9a13d60b5e",
+        "E.dc9be83fe363bd0e",
+        "E.5e17818eb977ebae",
+        "E.d62e5648fc3873c2",
+        "E.efa6432bf73bbd68"
+      ]
+    },
+    "482089f41da7fdb2d74e3c305145f88704a68e57a568f3744391398628a90202": {
+      "status": "supported",
+      "note": "故事删除按钮绑定 us，入口直接标注 delete_us 权限。",
+      "refs": [
+        "E.8c9059f378b81282"
+      ]
+    },
+    "5fe6a1287f386a361875bc8948ec87847172162c4281709d61a028178ac49c86": {
+      "status": "supported",
+      "note": "后续无实际完成值时演进数据可为 None，绘图前对 evolution 进行存在性过滤，去除空值。",
+      "refs": [
+        "E.2b04865a8e7dd544",
+        "E.854171ac616f1cac"
+      ]
+    },
+    "25d4215878a48c28c6dbc8f6f8e1123859bb016bebd4f66cd7af75ee111d05fd": {
+      "status": "supported",
+      "note": "初始化在问题载入且有 view_milestones 时调用 loadSprint。该方法再检查问题的迭代值，按问题的项目和迭代编号取数。",
+      "refs": [
+        "E.8f85cab8e90a3820"
+      ]
+    },
+    "163179ef930256a4af19511e8b226ee36db7f6f599c72abd2877010a93d284eb": {
+      "status": "supported",
+      "note": "已有 milestone 先弹确认并仅在确认回调中保存，未关联的分支直接调用 saveItem。",
+      "refs": [
+        "E.1586a94c2e25c433"
+      ]
+    },
+    "0fddd97619559786e230744a182fca38aaabf643f2f03e6c427e470ec656999d": {
+      "status": "supported",
+      "note": "权限不足在创建拖动处理前返回，具备权限仍只允许匹配关联任务行样式的元素移动，新增表单位于行外。",
+      "refs": [
+        "E.643c00a1091763ff",
+        "E.3335bb8a5c3c4bfc"
+      ]
+    },
+    "295f8c1428a944b493930644fb1b15af9ef479ed49df444940972025db2bb05e": {
+      "status": "partial",
+      "note": "输入框绑定回车处理，非空触发选色，必填且为空时跳过并阻止默认动作。随后只见调用 toggleColorList，缺少开关实现或当前展开条件，无法断定必然关闭。",
+      "refs": [
+        "E.73dbdd19d324c58b",
+        "E.8cc69dcfe46af081"
+      ]
+    },
+    "12a38fb3600624fe52680d9a87ca6d87fd1f42d70fa4d0e60e3f869d2827ec19": {
+      "status": "supported",
+      "note": "任务卡标记 type 为 task，修改权限键对应 modify_task，动作数组只在具备该权限的分支中追加编辑与分派两项。",
+      "refs": [
+        "E.46d7b33fb4af48fa",
+        "E.dfe0f50b3e500235",
+        "E.1dc29c795c91213b"
+      ]
+    },
+    "2f5ef6ecf3e353615a84911faa09158bd3d6883a952a19c28f9dab011039cd53": {
+      "status": "partial",
+      "note": "剩余数确按已选编号数减三，但头像先剔除无法解析的用户再取前三。模板还要求已分派且可用头像数超过一，单凭已选人数不能保证显示三名及计数。",
+      "refs": [
+        "E.e23be80bd78dc68f",
+        "E.8304dcd2e1bf343a"
+      ]
+    },
+    "1f434580b9dca683371d23c7f0dc70700518f668337eedd60db1261e10b0c1d8": {
+      "status": "supported",
+      "note": "选中命名筛选时读取地址排序，有值则写入筛选组合，随后移除 page、替换筛选并加载问题。",
+      "refs": [
+        "E.0af0451fc8a4adac"
+      ]
+    },
+    "364067d5c6cd90aed981c19df448bbb00b918cb8ab5cb0ef48ac7a5046c70354": {
+      "status": "supported",
+      "note": "级别相同时立即返回，改变时更新缩放参数，初次加载或跨过一级阈值时分别执行对应加载。",
+      "refs": [
+        "E.a76291e3969f9c43"
+      ]
+    },
+    "35bb7213b1421e6d96bfdec6572e95782e6d5983dce5a81ffaf71bb23674668d": {
+      "status": "supported",
+      "note": "拖动结束时以首个拖动元素的索引和父容器共同判断，两者都未变就直接返回。",
+      "refs": [
+        "E.f70e0691f0923817"
+      ]
+    },
+    "617b68731444214f64545e725f8f6e207a583b4c21067548767426acb65978f9": {
+      "status": "partial",
+      "note": "通用监听按 type 取项目的导出标识并据其有无生成地址或空串，缺少本处 type 被设为史诗的绑定。",
+      "refs": [
+        "E.bb66d21686ac61af"
+      ]
+    },
+    "23cd1f5c35763d4b3580504561b916366082f354f61300f7229d1ce5e1942ef3": {
+      "status": "partial",
+      "note": "附件处理完成后确有 ref 才按项目与编号重读并广播事件，否则跳过。资源取自动态 schema.model，未给出该分支绑定任务的证据。",
+      "refs": [
+        "E.a01afaf8fb602622"
+      ]
+    },
+    "340e968a3dde5c6404379192c777eb7f362eb28b1ed2c26c12b2625ac9d05a68": {
+      "status": "supported",
+      "note": "未修改时直接关闭并执行 revert，已修改时调用确认框，在确认回调里关闭。",
+      "refs": [
+        "E.eaf79f4a7e400b8c"
+      ]
+    },
+    "5d2155f44715b11e82695a523a269de34c1f8e6d0d81b8725f5b49dc401a5daf": {
+      "status": "supported",
+      "note": "故事分派控件声明所需权限为 modify_us，可编辑判断读取这个权限，模板在可编辑时提供添加分派与自行认领入口。",
+      "refs": [
+        "E.0844772a400339bd",
+        "E.d61f904cbf93674d",
+        "E.3fb589722d508c01"
+      ]
+    },
+    "662c61f62c301661cfacb1ce6cd86e7eefd0b3d4767b65fd37d61a1e5ba474a7": {
+      "status": "supported",
+      "note": "收到 related-tasks:reordered 后直接广播 related-tasks:update，另有该更新事件的加载处理。",
+      "refs": [
+        "E.ebb3a688d1f8aa24",
+        "E.dc82215de2c12e96"
+      ]
+    },
+    "7d9a163791251c84a8ca3c71ac8c0457dff910e561ed078dbada8146400b358e": {
+      "status": "supported",
+      "note": "带 add_issue 权限检查的容器内明确包含调用 addIssuesInBulk 的批量按钮。",
+      "refs": [
+        "E.72ac4a0fd86faea9"
+      ]
+    },
+    "11fc7d7e352586f633ce335989a25021abc62b011c6cd29f869d1bf0c7dd7055": {
+      "status": "supported",
+      "note": "上一张和下一张箭头都以 images.size > 1 为渲染条件，单张图不出现这两个翻页入口。",
+      "refs": [
+        "E.f059df936ec6f57f"
+      ]
+    },
+    "f2eedbec9a6f0c5af3ea40d70d31917a990880e0771dfcacba48b54d1b8ce0bd": {
+      "status": "partial",
+      "note": "完成日期为空的条目会被完成数排除，进入开放项只需创建时间早于 next_day。引文未给出 next_day 的构造，次日零时这一精确边界未被证实。",
+      "refs": [
+        "E.2d54a06a999af851"
+      ]
+    },
+    "78dca1ddc54524600d39bf6337df64c47d9aedd50b33ce327a35ee93c5e04e65": {
+      "status": "supported",
+      "note": "提升后只有 Task 实例走源对象删除，问题不在此分支。成功处理结束确认、显示成功并广播提升事件，问题事件监听方调用 loadIssue 重载原问题。",
+      "refs": [
+        "E.efa2574a92bd14cd",
+        "E.0636b123afdba85a",
+        "E.39e6e47901153587"
+      ]
+    },
+    "0a97e8b96e3575b7425a792308e461b905106fe1ebfdf4963b0090bb0b0d2810": {
+      "status": "partial",
+      "note": "判定闭合及写入开闭状态的函数存在，但未引到本次保存调用二者的路径。名称颜色在保存前已渲染，成功只见求值 onUpdate，未证实该绑定就是刷新筛选和统计的方法。",
+      "refs": [
+        "E.d7faab5ef109b050",
+        "E.d8d7799803c6d4e5",
+        "E.52e8288cb65d8a9b",
+        "E.5916207ce1875de6"
+      ]
+    },
+    "f0e6fa65bacd4a8dfe08282be09614c21ef3b50fb2ca78ce0895927a096f6213": {
+      "status": "partial",
+      "note": "可编辑时把本人加入去重集合并保存，渲染函数也能据集合计算 selfAssigned 以隐藏入口。但未见成功后把新集合交给 render，亦未见这里绑定到故事详情。",
+      "refs": [
+        "E.d3dd9db6549d7d87",
+        "E.6ef7c41f03e99095",
+        "E.7c340657035ded07",
+        "E.3fb589722d508c01"
+      ]
+    },
+    "3d6150b3564d8c4d00e53b6ef88cee57aff4c29b2cdafbe9bde362010c5c0e41": {
+      "status": "partial",
+      "note": "拖动结束可取得新旧故事编号，任务赋值和保存后处理也有证据。但未示新行的 newUsId 如何传入写入 user_story 的 usId，缺少独立任务变为该故事子任务的关键连接。",
+      "refs": [
+        "E.b0c05510964929e6",
+        "E.30725734acb881fa",
+        "E.aad57f888e68713e",
+        "E.64c87e12636be836",
+        "E.c68a8b3493d8f74b"
+      ]
+    },
+    "64cc0cd7a0af352829d38cfe10218dfbc70cc6ff9fe7e22ed251da31e0851b0b": {
+      "status": "partial",
+      "note": "自动保存分支将空输入转为 null，成功会通知，模板按 vm.item.due_date 控制显示。但缺少已清空对象与详情顶部 vm.item 的绑定或更新处理，无法直接证实旧标记消失。",
+      "refs": [
+        "E.2f5044edebb6e3d5",
+        "E.3faa955e6fff42ed",
+        "E.abd456c3486a4a9c",
+        "E.7b472d22a9bd9eeb"
+      ]
+    },
+    "8d7d5b255e8554f99bfcd0798ea58523b9852e25a95e84d3ec4774fdbabd5a77": {
+      "status": "partial",
+      "note": "取消或 Esc 都调用 hide 并关闭窗口。片段没有显示该窗口在删除未完成后仍保持打开、保留监听的路径，不能证明所述起始状态。",
+      "refs": [
+        "E.7265bdd15ca65b27",
+        "E.6013de35fee62496"
+      ]
+    },
+    "275c435e757e82c919f10e96e14b3584721a329b5fe50dab5c85adfeb88eece5": {
+      "status": "supported",
+      "note": "以提交的问题编号为字典键、同一目标迭代为值，批量更新 milestone_id 后返回该字典。写入不区分原迭代，已排期问题也适用，重复编号合并为同一键。",
+      "refs": [
+        "E.1141656fb027442f",
+        "E.52804f17831743f6"
+      ]
+    },
+    "1752a5b76659801ec83cda5db269974ae077d51ec553263d6351e3c1d055205a": {
+      "status": "supported",
+      "note": "重算条件不成立时调用 open_userstory，已关闭故事清除结束时间并保存开闭字段。看板移动后处理对查到的每条故事在重算后直接生成快照，不依赖是否改变开闭。",
+      "refs": [
+        "E.d7faab5ef109b050",
+        "E.d8d7799803c6d4e5",
+        "E.9a4199d87aa76110",
+        "E.47f0c2466997f7b9"
+      ]
+    },
+    "51ce9a96e1077831096bc3817bddc74d898287a7794e55cc98223c706d593714": {
+      "status": "supported",
+      "note": "传入迭代编号不在新项目即将请求的 milestone 置空。保存后按同一 id 重读返回，故事注册了保存前后处理，非导入且项目改变时生成新项目编号并保存 ref。",
+      "refs": [
+        "E.7c17f4a193e82460",
+        "E.6527d2adbade0df7",
+        "E.d847c0e55d13ffdd",
+        "E.2c20f6bf1915dbed"
+      ]
+    },
+    "25192f75f0f0de01ccbaa88119108a6a3298ce1c0638a5cf5cb6bd70a9b78fd5": {
+      "status": "partial",
+      "note": "新故事复制项目和主题并记录任务来源。提升事件带编号导航，详情有按项目及编号读取和 view_tasks 下的来源提示。但缺少从返回编号数组发出该事件的片段，也未证实读取需 view_us。",
+      "refs": [
+        "E.b26723603ca9bace",
+        "E.cf0f07502729cd46",
+        "E.8df21d0aa102fe19",
+        "E.443a84e6a6181e75",
+        "E.b9454b3fa76092e0",
+        "E.be8fe9249f992fac"
+      ]
+    },
+    "d6815a79773bfc883e3b7375f81367e185b450cda801023f6727f3f300b031dc": {
+      "status": "partial",
+      "note": "确认后按史诗与故事编号发起解除，成功广播并由监听方重读故事、刷新关联及标题。删除片段是通用 obj.delete，未展示该接口绑定的关系模型及删除副作用，不足以证实两个端点均保留。",
+      "refs": [
+        "E.2a558f2b12b66a23",
+        "E.f1c93cde05988d71",
+        "E.c1438fe1da2da229",
+        "E.e544377c542652a8",
+        "E.0725d451f175d299",
+        "E.8fae6b4fae60650b"
+      ]
+    },
+    "dd06f0c1ddbdc0e9010f9fe93e2340de559184e3f3ec103847fd6714f985097f": {
+      "status": "partial",
+      "note": "能见迭代归属写入、嵌套故事读取、开放迭代按 sprint_order 排序和行展示。但更新列由 order_param 动态决定，缺少目标为迭代时选择该列的条件，关闭区也只见加载调用。",
+      "refs": [
+        "E.70abc30c4d702be8",
+        "E.8652fbe6e5c1752d",
+        "E.5626e1528b88e272",
+        "E.089622435ea24e6a",
+        "E.5ff3f1854ed131d8"
+      ]
+    },
+    "cc7f80db78b00b6db3d72690b3626ea429e705d542ed154c34c8426abbbe8569": {
+      "status": "partial",
+      "note": "保存后广播状态变更，按状态筛选或状态、修改时间排序会按当前项目和地址重查。修改时间排序使用独立字段，引文没有显示状态变更如何更新该字段，不能认定新状态本身决定排序位置。",
+      "refs": [
+        "E.ecbf6748db947943",
+        "E.faf2b0aae3c4078d",
+        "E.ea9a96ef19393a97",
+        "E.8de094016ef94d47",
+        "E.a4a789b6ae124304"
+      ]
+    },
+    "bc8938eebe6a08772ab074810e950ec8c887762ddca14dfe377a68699cd907ce": {
+      "status": "partial",
+      "note": "返回批次经成功事件和标签刷新拼入原任务数组。刷新代码只到检查故事行与状态格是否存在并创建空对象，缺少向对应格写入任务编号的部分。独立行模板只能证明如何消费已分组数据。",
+      "refs": [
+        "E.8ebb85ffcbdeed00",
+        "E.24c6ca77cbf7aab9",
+        "E.571d028e96f29b65",
+        "E.e0b73eefa3016cf0",
+        "E.311693e0562ebd54",
+        "E.87f89242339211b0",
+        "E.785280ac8871e9b1"
+      ]
+    },
+    "9178ee071bfff6db3426c9f95641e56d2c62ada335700c1df5b485a41048cb2a": {
+      "status": "supported",
+      "note": "类型、严重程度、优先级各自通过保存操作更新。统计重新读取项目问题并按每项当前分类的编号各累计一次，未持久化的表单值不参与该查询，旧分类不会再计入这一问题。",
+      "refs": [
+        "E.9b7d7fc6e788e751",
+        "E.0396c2ebc6e1166c",
+        "E.fdf4f898bd6f1aa7",
+        "E.86d1fc56c6795977",
+        "E.499056a448fe1eb3",
+        "E.2c0f7e71405b464f",
+        "E.fd2fe994600354cd"
+      ]
+    },
+    "d799350690c68a450f000dd4280869a3e17b8c1bb331c05a89f836dda1c9f7ab": {
+      "status": "partial",
+      "note": "前端按选中日志调用重发并在成功后执行 updateLogs，服务用原请求数据重投且会拦截受阻项目。未见具体管理角色的授权范围或历史列表如何显示本次返回的记录。",
+      "refs": [
+        "E.4bbf7b5b188f137f",
+        "E.6cf74d1a62c44402"
+      ]
+    },
+    "8d6c54b53b80dfcb0d60d21829e4c3b739c805242061da7a043611d667db63e4": {
+      "status": "partial",
+      "note": "项目导入服务用 dump 上传文件，配置上限生效且超限时拒绝，进度事件上报已传量和百分比。请求附带令牌，但没有界定已登录项目创建人的入口或资格。",
+      "refs": [
+        "E.9783b51b4e6ec07b",
+        "E.7e6af009248bad56"
+      ]
+    },
+    "0b871860f35fd055b1a74f621c43e5df3298a09a956532a1129333c00ffbe108": {
+      "status": "partial",
+      "note": "任务类型和再生成接口能对上，返回的 UUID 被用于生成绝对地址。未展示管理员权限规则、报表页呈现或该地址实际提供下载的逻辑。",
+      "refs": [
+        "E.bb66d21686ac61af",
+        "E.27f5cb96c24c139c",
+        "E.83fc4c3671290724"
+      ]
+    },
+    "40cd6a1bdf6966ce6af382584f48346b6100311212e1f9394f5ea040ce68bfef": {
+      "status": "partial",
+      "note": "服务为当前用户按 notify_level 关注项目，前端更新关注标记和数量。引文只有 involved 默认值，缺少全部与仅参与两个选项及其激活标记的显示条件。",
+      "refs": [
+        "E.91ec5998254d6876",
+        "E.8538348fb3a60c84"
+      ]
+    },
+    "1293bc3526f3816da8b8695d66d3387437d9cc2c6b598f8218993be55558adae": {
+      "status": "partial",
+      "note": "新成员有用户编号才进入候选，筛选后的接收人会逐个写入 added_as_member 通知。未见 _filter_recipients 的筛选依据，无法确认声明中的设置条件。",
+      "refs": [
+        "E.b9a4340b76b705f8",
+        "E.158630cee9df9ce7"
+      ]
+    },
+    "affb2a57d8d202e56d79da25603df8a7ddf91a82e2b5178f639897e6b805007b": {
+      "status": "partial",
+      "note": "按项目和引用号取回问题、登录时按 vm.item.is_watcher 选择关注或取消按钮均可见。未见取回的 issue 绑定至此处 vm.item，也未显示项目参与者的身份限定。",
+      "refs": [
+        "E.59e6879d519866b1",
+        "E.3ea985e248ddab5e"
+      ]
+    },
+    "49aa21b1f39cc706309dcd09bf5bd43f16843cb9a4f72cc87dce105798046746": {
+      "status": "supported",
+      "note": "站点命令以当前用户为消息受众，读取标题和描述组装 title、desc，按 notifications 主题关闭延迟提交并调用事件后端。支持提交行为，不延伸到实际送达。",
+      "refs": [
+        "E.70b205585d260ab6",
+        "E.df0ffc97d01a7703"
+      ]
+    },
+    "1779866c695150899d6dc435f006002bd42273cadbd834462738c928dda86d23": {
+      "status": "supported",
+      "note": "通过资源权限检查后在该资源的支持者集合中按编号取用户，命中就返回序列化资料，查无该人时捕获 ObjectDoesNotExist 并返回未找到。",
+      "refs": [
+        "E.d67063972c88377d"
+      ]
+    },
+    "ba57fca8891b0528166d147f9d03b91a9b97b8c73a4c02a878425e2dac9c9972": {
+      "status": "supported",
+      "note": "首次喜欢时按对象类型、编号和用户创建缺少的 Like 关系。项目喜欢请求成功回调明确传入 true，当前项目的 is_fan 置真且 total_fans 加一。",
+      "refs": [
+        "E.b07635a7c2c9dfd9",
+        "E.7c2004dc685fbe5c"
+      ]
+    },
+    "2fc174077d8d997cdcc1406323e9556d0f90d34c518dc2a1d5c5661cf11f2d94": {
+      "status": "supported",
+      "note": "授权入口对当前账户和应用取得或新建令牌，更新授权码和关联状态并保存。前端授权请求成功后读取响应的 next_url，以 _self 打开，涵盖首次授权和浏览器反馈。",
+      "refs": [
+        "E.7b503bb739f8d5cc",
+        "E.e6c47ee04c881e7d",
+        "E.d808081d30bbc5b1",
+        "E.250c32fd0516c0d1",
+        "E.60f581b3f05be01f"
+      ]
+    },
+    "fe6b34aaa6a6f351441665f15a1b321568f7a21aa8dbe429527f322212608f91": {
+      "status": "supported",
+      "note": "名单差集中的新增有效用户逐个建立对象关注，保存后再从对象取关注人编号。当前用户若在新增集合便受此处理，前端保存成功后广播 object:updated。",
+      "refs": [
+        "E.2d343f6665d4b8ed",
+        "E.b2ac870113dd1113",
+        "E.324268cecb145c8a",
+        "E.286a0ce4547c01c4",
+        "E.e1fb02f4371c970b"
+      ]
+    },
+    "ab688a832f83085a0660e76f240c9ce4757b3cd0c97c47e7270894b1687ad4be": {
+      "status": "partial",
+      "note": "确认后对当前 Wiki 发起移除，成功回调结束确认、转向项目 Wiki 并提示成功。模型片段只给出排序和唯一性，缺少实际删除记录的实现或证明该页已不存在的反馈。",
+      "refs": [
+        "E.bf04cd20c8298ef0",
+        "E.a6785304b86aa9a6",
+        "E.dd77fdef1e21d401"
+      ]
+    },
+    "7a4d38167af97eebc66cdb6bc87014c23420135eb26a3ff8dde9cd0e5436f245": {
+      "status": "partial",
+      "note": "项目 PATCH 合并并保存配置，按平台键取得的 close_status 优先在项目内查找，缺失或查不到时取排序最前的关闭状态。没有后续关闭事件调用这一属性的片段，尚不能确认实际消费时机。",
+      "refs": [
+        "E.8ab1e40443364fad",
+        "E.b1b88365436e6c04",
+        "E.5efe5c71c5548a60",
+        "E.8240108cf97a1273"
+      ]
+    },
+    "d4a0453be9cebbff9ff5a5f7de6b05db5f5e93f1606d25d5370d01ef212a77fc": {
+      "status": "partial",
+      "note": "新建成功发出的 wikipage:add 确实触发按项目和 slug 重载，读取成功调用加载附件，保存回调也请求活动。未见摘要来源和页面如何呈现摘要、附件及历史。",
+      "refs": [
+        "E.8ef793d28e5debad",
+        "E.49772cce03afa12a",
+        "E.c0916686e0f6cf01",
+        "E.f36a1cc8375ccfa6",
+        "E.182469938e133681"
+      ]
+    },
+    "ecdc58b22eab83331696f9784405783515c7dcb26fa2335745e29dd9a9304793": {
+      "status": "partial",
+      "note": "可见通用资源按编号写入 read，且 WebNotification 按本人和 read 为空筛选。写入端未指定 resource_model 对应站内通知，监听 dismiss 也未给出事件来源，故缺同一通知的写读衔接。",
+      "refs": [
+        "E.f456e4c77ba60a51",
+        "E.f0cf3ef0adce7ba6",
+        "E.a5442824fb2c07a7",
+        "E.f1812b727f4830bc"
+      ]
+    },
+    "86723f0d916460033f7d1300b12498192c27e6e647653f9dd18d180f21f532a5": {
+      "status": "partial",
+      "note": "创建及任务所属项目检查与项目内任务查询可见，匹配向量包含主题、引用号、标签及描述。未给出检索类别的权限判断和 _search_by_query 的返回上限。",
+      "refs": [
+        "E.831b702f8da124d7",
+        "E.8c22aa0cc5a72a5e",
+        "E.4af9e6a99ae0be2d",
+        "E.f3c3d3c71999d783"
+      ]
+    },
+    "41f1088d7246efb2d02e544d34363c46bc205816141b164fa803b109b1845c42": {
+      "status": "supported",
+      "note": "非空评论带对象历史信息写入，保存成功的 onAddComment 经组件绑定调用 addComment，按原名称和编号重新取评论。服务按对象排除空评论并按时间倒序，客户端可反转，因而未承诺固定位置。",
+      "refs": [
+        "E.cbf5f7afeb217caa",
+        "E.31227a13a7c1c99b",
+        "E.bd1486e0c13df623",
+        "E.64e3487a6e628eb9",
+        "E.a3b5f492a6320e3c",
+        "E.889e1048fe594674",
+        "E.97bf2f810a9dacee"
+      ]
+    },
+    "a926fdc70b5dce705fbe9d5d924f33f430e40281bad53804d663ede58510da64": {
+      "status": "partial",
+      "note": "可见移除当前 Wiki 的请求与成功回调，也可见搜索按项目从 WikiPage 集合取候选。模型中的 CASCADE 作用于项目关联，未证明单页移除实际使其退出该查询集。",
+      "refs": [
+        "E.63ba17881b5a51e7",
+        "E.ce1d2cf72dedb75a",
+        "E.e390f93dff9553cf"
+      ]
+    },
+    "b7f915acfab349599f0dff8dbead2420b2ee61e1d4b6cad8aabf2ef7f4b1a15c": {
+      "status": "partial",
+      "note": "通用创建和故事所属项目约束、按同项目筛选 UserStory 及四个检索字段有依据。未见用户故事类别的搜索授权和结果数量限制如何生效。",
+      "refs": [
+        "E.831b702f8da124d7",
+        "E.8737842308d3d719",
+        "E.af7436f0228de87a",
+        "E.f3c3d3c71999d783"
+      ]
+    },
+    "d0d83e5f9c80d918a30ef6545a12becfe8904080489c4c0010a28eeaeb30ce5d": {
+      "status": "supported",
+      "note": "授权按用户及应用取得或新建 ApplicationToken 并保存。查询限定当前登录用户，指定应用时再按对应编号筛选，因此同一用户与应用的已存授权进入查询范围。",
+      "refs": [
+        "E.e6c47ee04c881e7d",
+        "E.b970a3bf0b4493fc",
+        "E.1053f362cd8573bd"
+      ]
+    },
+    "3cfbd9661a7fc1179192ebbeb618b7ee456bda298fe8b9741e6814d3a531b2b7": {
+      "status": "partial",
+      "note": "任务报表入口将 tasks_csv_uuid 交给再生成函数，客户端用返回值构造地址，下载按该字段定位项目、按引用号导出任务。没有再生成函数的写入实现，不能确认重置实际覆盖已存标识。",
+      "refs": [
+        "E.83fc4c3671290724",
+        "E.1e17eb55e2b176d1",
+        "E.bb66d21686ac61af",
+        "E.5a285ea11fa6cac8"
+      ]
+    },
+    "1427a809d36641a7aadc79e97dc9550eaa3d08409fde9b4bafe784d4999fb930": {
+      "status": "partial",
+      "note": "迁入故事以来源编号作为 ref，详情确实按项目与引用号取故事。模板为 issues 时只看到选项 type 改为 issues，缺少消费该选项并绕过故事创建路径的分派逻辑。",
+      "refs": [
+        "E.3ef3293d34ee0085",
+        "E.cf0f07502729cd46",
+        "E.305e0bbd1ceb5ce9",
+        "E.7d2e8a970a7a7960",
+        "E.ad2c07c04f97fa3b"
+      ]
+    }
+  }
+}

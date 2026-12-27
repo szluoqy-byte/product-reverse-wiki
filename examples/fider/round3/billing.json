@@ -1,0 +1,738 @@
+{
+  "format": "revision.v1",
+  "task": "billing",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "b5a4833932c02d4e4d11f4d7efcba89a069af8e4dafb99321fc756aa463cde08",
+  "inspection_digest": "fdbd5ba37c02253c803b359a599603b48c8580faf75a8740461c31049276892e",
+  "sources": {
+    "control": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 25,
+      "end": 45,
+      "anchor": "interface PlanCardProps {"
+    },
+    "actionLink": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 70,
+      "end": 92,
+      "anchor": "{showButton && ("
+    },
+    "pageState": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 119,
+      "end": 157,
+      "anchor": "const ManageBillingPage = (props: ManageBillingPageProps) => {"
+    },
+    "plansUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 160,
+      "end": 175,
+      "anchor": "const proFeatures: (string | PlanFeature)[] = ["
+    },
+    "fetchResult": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 18,
+      "end": 51,
+      "anchor": "async function toResult<T>(response: Response): Promise<Result<T>> {"
+    },
+    "fetchFail": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 54,
+      "end": 70,
+      "anchor": "async function request<T>(url: string, method: \"GET\" | \"POST\" | \"PUT\" | \"DELETE\", body"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.plan",
+      "fields": {
+        "capability_id": "host.billing.plan",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Site Settings → Billing（/admin/billing）",
+        "before": "管理员已登录，当前站点允许计费。也可由路线图升级提示进入。",
+        "input": "本站域名",
+        "action": "打开 Billing，比较卡片和 CURRENT 标记。",
+        "after": "得到当前站点的方案。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "载入完成",
+            "where": "Billing",
+            "what": "Free 为 $0/月，Pro 为 $25/月。旧客户可见 Legacy Pro 和迁移提示。 CURRENT 位于卡片标题旁。没有可点的主按钮且为当前方案才在下方显示 Current Plan。当前 Pro 可同时有 CURRENT 与 Manage Billing。"
+          },
+          {
+            "outcome": "empty",
+            "when": "无账单行",
+            "where": "账单数据",
+            "what": "返回空的绑定信息，展示仍按站点有效方案。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "读取三种计费编号。"
+          },
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "read",
+            "detail": "取当前 Pro 权益。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.paddle",
+          "host.billing.r.single"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "h_billing_17_33",
+        "get",
+        "card",
+        "sort",
+        "display",
+        "select",
+        "domain",
+        "chooser",
+        "claim",
+        "callout",
+        "billingHeader",
+        "control",
+        "actionLink",
+        "pageState",
+        "plansUI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.action",
+      "fields": {
+        "name": "账单方案页的操作状态",
+        "identity": [
+          "当前已加载的一份 Billing 页面"
+        ],
+        "states": [
+          "可操作",
+          "请求中",
+          "即将跳转",
+          "已解除加载",
+          "未恢复"
+        ],
+        "attributes": [
+          "门户及月度、年度结账共用同一加载标志。Pro 卡主按钮受其控制，Free 卡的 Downgrade 只在显示为 Pro 时出现。",
+          "年度付费是权益列表中的链接，未绑定主按钮的 disabled 条件。",
+          "普通结果失败会重置加载。该值没有按外部会话号分组，不能判定哪次操作已在外部完成。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.bill",
+            "description": "根据当前绑定和权益安排卡片操作。"
+          },
+          {
+            "target_id": "host.billing.o.session",
+            "description": "新结账进入等待时尚不能确认外部会话已经生成。"
+          }
+        ]
+      },
+      "refs": [
+        "control",
+        "card",
+        "actionLink",
+        "pageState",
+        "plansUI",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.loading",
+      "fields": {
+        "subject": "管理与结账等待",
+        "layer": "页面",
+        "when": "点击门户、升级、迁移或年度付费",
+        "effect": "操作开始先进入 Loading...，普通非成功结果会恢复按钮，成功使用返回地址离开。若传输或 JSON 解析直接抛出，不能依赖普通失败分支恢复。年度链接本身未按加载状态禁用。"
+      },
+      "refs": [
+        "card",
+        "actionLink",
+        "display",
+        "pageState",
+        "plansUI",
+        "fetchResult",
+        "fetchFail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.monthly",
+      "fields": {
+        "capability_id": "host.billing.monthly",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.session",
+        "entry": "Billing → Pro → Upgrade to Pro",
+        "before": "管理员进入当前站点。",
+        "input": "本站编号和月度价格",
+        "action": "选择升级按钮，取得跳转地址后进入结账。",
+        "after": "发起 setup 会话，完成或取消时按相应标记返回。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得 url",
+            "where": "浏览器",
+            "what": "跳到外部结账地址。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回非成功",
+            "where": "Billing",
+            "what": "解除加载状态。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在外部取消并按取消地址返回",
+            "where": "地址栏",
+            "what": "回到 /admin/billing?checkout=cancelled。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求前已设为加载，但网络或 JSON 解析异常中断处理",
+            "where": "Billing",
+            "what": "可停留在 Loading...，没有收到可用 URL。不能推定服务一定没有创建会话。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "使用 PriceID 发起卡片设置，成功返回地址带 checkout=success。"
+          },
+          {
+            "object_id": "host.billing.o.price",
+            "access": "read",
+            "detail": "取月度价格标识。",
+            "fields": [
+              "price_id"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.action",
+            "access": "update",
+            "detail": "提交前进入等待，未离开且取得可处理的非成功结果时复位。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.card",
+          "host.billing.r.loading"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_138_146",
+        "display",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228",
+        "priceConfig",
+        "card",
+        "actionLink",
+        "pageState",
+        "plansUI",
+        "fetchResult",
+        "fetchFail"
+      ],
+      "gaps": [
+        "返回的 URL 标记本身不证明站点已经激活。",
+        "多个操作在途时共享同一加载值，不能由当前卡片的文字反推外部请求次数或结果。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.annual",
+      "fields": {
+        "capability_id": "host.billing.annual",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.session",
+        "entry": "Billing → Pro 权益列表 → Option to pay annually",
+        "before": "管理员进入当前站点。",
+        "input": "本站编号和年度价格",
+        "action": "选择Pro 卡权益中的年度链接，取得跳转地址后进入结账。",
+        "after": "发起 setup 会话，完成或取消时按相应标记返回。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得 url",
+            "where": "浏览器",
+            "what": "跳到外部结账地址。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回非成功",
+            "where": "Billing",
+            "what": "解除加载状态。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在外部取消并按取消地址返回",
+            "where": "地址栏",
+            "what": "回到 /admin/billing?checkout=cancelled。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求前已设为加载，但网络或 JSON 解析异常中断处理",
+            "where": "Billing",
+            "what": "可停留在 Loading...，没有收到可用 URL。不能推定服务一定没有创建会话。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "使用 AnnualPriceID 发起卡片设置，成功返回地址带 checkout=success。"
+          },
+          {
+            "object_id": "host.billing.o.price",
+            "access": "read",
+            "detail": "取年度价格标识。",
+            "fields": [
+              "price_id"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.action",
+            "access": "update",
+            "detail": "提交前进入等待，未离开且取得可处理的非成功结果时复位。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.card",
+          "host.billing.r.loading"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_150_159",
+        "price",
+        "link",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228",
+        "priceConfig",
+        "card",
+        "actionLink",
+        "display",
+        "pageState",
+        "plansUI",
+        "fetchResult",
+        "fetchFail"
+      ],
+      "gaps": [
+        "返回的 URL 标记本身不证明站点已经激活。",
+        "多个操作在途时共享同一加载值，不能由当前卡片的文字反推外部请求次数或结果。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.portal",
+      "fields": {
+        "capability_id": "host.billing.portal",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Billing → Manage Billing 或 Downgrade",
+        "before": "管理员进入当前站点。",
+        "input": "当前站点绑定的 Stripe 客户",
+        "action": "已是当前 Pro 时选 Manage Billing 或 Free 卡上的 Downgrade。",
+        "after": "可跳到外部管理界面，返回地址指向 Billing。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "客户和门户会话有效",
+            "where": "页面",
+            "what": "跳转至返回的 URL。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "客户编号为空",
+            "where": "门户接口",
+            "what": "400，No Stripe customer found。"
+          },
+          {
+            "outcome": "failure",
+            "when": "返回非成功",
+            "where": "页面",
+            "what": "恢复可操作状态。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求前已设为加载，但网络或 JSON 解析异常中断处理",
+            "where": "Billing",
+            "what": "可停留在 Loading...，没有收到可用 URL。不能推定服务一定没有创建会话。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "按本站提取 Stripe 客户号。"
+          },
+          {
+            "object_id": "host.billing.o.action",
+            "access": "update",
+            "detail": "提交前进入等待，未离开且取得可处理的非成功结果时复位。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.customer",
+          "host.billing.r.loading"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "display",
+        "A_ManageBilling_128_136",
+        "h_billing_38_66",
+        "get",
+        "card",
+        "actionLink",
+        "pageState",
+        "plansUI",
+        "fetchResult",
+        "fetchFail"
+      ],
+      "gaps": [
+        "点击 Downgrade 仅打开门户，未见直接降级写入。",
+        "多个操作在途时共享同一加载值，不能由当前卡片的文字反推外部请求次数或结果。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.migrate",
+      "fields": {
+        "capability_id": "host.billing.migrate",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Billing → Switch to new Pro Plan",
+        "before": "管理员进入当前站点。",
+        "input": "当前为 Legacy Pro",
+        "action": "点击 Switch to new Pro Plan 进入月度结账。",
+        "after": "进入与普通升级相同的结账。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "完成前",
+            "where": "Billing",
+            "what": "当前仍显示 Legacy Pro 和迁移提示，文案说明当前享有 Pro 功能。"
+          },
+          {
+            "outcome": "success",
+            "when": "后续激活成功且重新加载",
+            "where": "Billing",
+            "what": "按 Stripe 绑定展示 Pro。"
+          },
+          {
+            "outcome": "failure",
+            "when": "创建结账请求得到非成功结果",
+            "where": "账单页",
+            "what": "结束加载状态，未按本次请求离开站点。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在外部取消月度结账后返回",
+            "where": "账单页地址",
+            "what": "可见 checkout=cancelled。仅此返回不会替换旧订阅号。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求前已设为加载，但网络或 JSON 解析异常中断处理",
+            "where": "Billing",
+            "what": "可停留在 Loading...，没有收到可用 URL。不能推定服务一定没有创建会话。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "识别是否仅有旧编号。"
+          },
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "走月度结账。"
+          },
+          {
+            "object_id": "host.billing.o.action",
+            "access": "update",
+            "detail": "提交前进入等待，未离开且取得可处理的非成功结果时复位。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.paddle",
+          "host.billing.r.on",
+          "host.billing.r.legacy_mode",
+          "host.billing.r.loading"
+        ]
+      },
+      "refs": [
+        "sort",
+        "display",
+        "A_ManageBilling_138_146",
+        "pay",
+        "bind",
+        "grant",
+        "get",
+        "billingHeader",
+        "checkoutOptions",
+        "sku",
+        "cardsOnly",
+        "card",
+        "actionLink",
+        "pageState",
+        "plansUI",
+        "fetchResult",
+        "fetchFail"
+      ],
+      "gaps": [
+        "本地移除旧编号不能证实旧平台已停止扣款。",
+        "多个操作在途时共享同一加载值，不能由当前卡片的文字反推外部请求次数或结果。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.after.action",
+      "fields": {
+        "from_id": "host.billing.monthly",
+        "to_id": "host.billing.annual",
+        "kind": "同页状态",
+        "reason": "月度结账处于等待时，主按钮按加载状态禁用，但卡片的年度付费链接仍有单独的点击处理。两条路径共享加载标志。"
+      },
+      "refs": [
+        "pageState",
+        "actionLink",
+        "plansUI",
+        "card",
+        "display"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.billing.return_from_billing",
+      "goal": "管理员从免费站点路线图进入结账，失败或取消后再看当前方案",
+      "start": "当前站点没有 Pro，计费启用。由已登录管理员查看路线图。",
+      "end": "用户取消或请求失败时返回或保留原页重新检查，成功跳转仍需另查事件和账单状态。",
+      "steps": [
+        {
+          "step_id": "road",
+          "behavior_id": "host.billing.b.pro",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "看到升级说明及按钮后进入 Billing。",
+              "refs": [
+                "callout",
+                "show"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [],
+          "provides": [
+            "本站地址"
+          ],
+          "next": [
+            {
+              "to_step": "start",
+              "when": "选择月度升级。",
+              "refs": [
+                "sort",
+                "display",
+                "A_ManageBilling_138_146"
+              ]
+            },
+            {
+              "to_step": "year",
+              "when": "或从权益链接选择年度。",
+              "refs": [
+                "link",
+                "price",
+                "A_ManageBilling_150_159"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "start",
+          "behavior_id": "host.billing.b.monthly",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "start",
+              "when": "页面收到非成功结果，加载状态解除后可重新发起。",
+              "refs": [
+                "A_ManageBilling_138_146",
+                "card"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "取消后返回 checkout=cancelled 地址，按本站重读。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "成功返回 checkout=success 地址，查看当前绑定。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ]
+            },
+            {
+              "to_step": "read",
+              "when": "等待后未取得可处理的结果。若仍可访问，重新打开本站 Billing 查询当前绑定和卡片状态，暂不重复提交。",
+              "refs": [
+                "pageState",
+                "fetchFail",
+                "get",
+                "display"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "year",
+          "behavior_id": "host.billing.b.annual",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "year",
+              "when": "页面收到非成功结果，加载状态解除后可重新发起。",
+              "refs": [
+                "A_ManageBilling_150_159",
+                "link"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "取消后返回 checkout=cancelled 地址，按本站重读。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "read",
+              "when": "成功返回 checkout=success 地址，查看当前绑定。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ]
+            },
+            {
+              "to_step": "read",
+              "when": "等待后未取得可处理的结果。若仍可访问，重新打开本站 Billing 查询当前绑定和卡片状态，暂不重复提交。",
+              "refs": [
+                "pageState",
+                "fetchFail",
+                "get",
+                "display"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "重新发起指用户操作。跳转成功时支付可能还在处理中，不把返回地址当作权益证明。",
+        "页面重开不一定能确定在途或尚未回调的外部操作是否完成。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-ce1e6e499826a855",
+        "Q-409dbfae0af27df2",
+        "Q-bdcc981d1572e896",
+        "Q-f519ef1ddbc991ad"
+      ],
+      "ids": [
+        "host.billing.b.plan",
+        "host.billing.o.action",
+        "host.billing.r.loading",
+        "host.billing.b.monthly",
+        "host.billing.b.annual",
+        "host.billing.b.portal",
+        "host.billing.b.migrate",
+        "host.billing.after.action",
+        "host.billing.return_from_billing"
+      ],
+      "reason": "从卡片和按钮反查：独立的 CardDetails 组件未发现挂载，不认定本页可见末四位或到期日。沿实际卡片主按钮、年度链接和请求处理确认等待、重置与重开边界。"
+    }
+  ]
+}

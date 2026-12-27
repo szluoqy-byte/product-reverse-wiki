@@ -1,0 +1,407 @@
+{
+  "format": "sample-review.v1",
+  "selection_digest": "067e047aabd28d869f86d26d02b09f866fa93ee743db3a3ce72b0d6596bd8703",
+  "decisions": {
+    "0089019451c887c3e53276a6491a130b52abdbc76e4c037270c6eaac2afc26b5": {
+      "status": "supported",
+      "refs": [
+        "E.f2d6eb5b99fc4d29",
+        "E.97f3776b366051c8",
+        "E.5757495ad74a2f8d",
+        "E.87f06d380246f75e"
+      ],
+      "note": "管理接口写入 reference 类型绑定，外部身份也以提供方查找。注销按站点和用户清除 user_providers，未过滤类型。"
+    },
+    "027df56ac372b6423d05015088bf2180a3d6bf05c2fea81c8e46495ce4c3be8a": {
+      "status": "supported",
+      "refs": [
+        "E.52e6492778f49b6c",
+        "E.da65185ca172c41f",
+        "E.480e81374701faca",
+        "E.9d1860b8d5502dec",
+        "E.6242c02dd0ed72ec"
+      ],
+      "note": "按期清理只删除普通通知。个人注销、备份两份显式清单未包含提及表，整站删除清单则包含，且按站点执行。"
+    },
+    "0305c68ee74d2f6a0bdeddcff7589890a372da031bd563ee6f49b5c542001e56": {
+      "status": "supported",
+      "refs": [
+        "E.89660c69d08ce1b5",
+        "E.8ca52941a9b893b4",
+        "E.aa3c43a737e6d8f9"
+      ],
+      "note": "初值来自传入帖子或首次取回的帖子。关闭状态操作后 refreshPost 的成功分支重新赋值两个编辑字段。"
+    },
+    "03ab29ba2d92c69aa21918c848f4675cd2306b73fd05d4b3b8c276eaa8b2bf7a": {
+      "status": "supported",
+      "refs": [
+        "E.35efc903d7ac91f1",
+        "E.0f68a12cc873f4a1",
+        "E.25a2784fff2ead2b"
+      ],
+      "note": "清理任务查当前站点的账单，实际选用 stripe_subscription_id，空值跳过停订。"
+    },
+    "03b916ef07db170f1a3659d2a0a8b232f3bc82d2ce233f6659107453174e181c": {
+      "status": "supported",
+      "refs": [
+        "E.d5884d0e4ab0eacf",
+        "E.bb48320be32a213b"
+      ],
+      "note": "已认证的渲染上下文注入当前用户，浏览器据此判断已登录。"
+    },
+    "0506a51eef783dc1de7b91eb12141196f9ab9c8186a37f987c80c0b4951a7818": {
+      "status": "partial",
+      "refs": [
+        "E.b2c222bb99c0ac2a",
+        "E.25156dc4cfe14d5a",
+        "E.3dcc4d7e72a2999e",
+        "E.ee807531ddd928e5"
+      ],
+      "note": "所引片段可确认筛选项、入站参数和标签过滤。本人、协作者和待审可见范围的条件还需另查 postgres/post.go 的列表查询及可见性分支。"
+    },
+    "052714d724741be33bc9d4a17a7c557d7be6ad4e039bd1e2caabf901ae49ff24": {
+      "status": "supported",
+      "refs": [
+        "E.3429a56159b24bf0",
+        "E.bec245862dad12ac",
+        "E.678423dcd3a0fb85",
+        "E.ce071c5b3548ab87"
+      ],
+      "note": "按名字过滤已读名单，以 user.id 为行键。关闭清搜索并关闭弹窗。行键不代表页面直接展示用户编号。"
+    },
+    "05531a83c45cc4831aad88db69b19ea66f016671ea985d8f8ca4e1b436a663e5": {
+      "status": "partial",
+      "refs": [
+        "E.a85978c098c502e7",
+        "E.a4ac6c4b2164ad8a",
+        "E.457385bd9c733307",
+        "E.039383d728986c7d"
+      ],
+      "note": "历史通知确实按站点和帖子内部编号删除。引用中有接收人筛选，但未直接给出逐接收人写入相同 post_id 的语句，还需查 postgres/notification.go 的通知新增路径。"
+    },
+    "05ada3635e32485b0861b236086b48e1569f083dd354c279d7884b357dcc53f8": {
+      "status": "supported",
+      "refs": [
+        "E.3a08d2fad42330b3",
+        "E.5471d6b9dd5b9646",
+        "E.02e3f86fae54cda4"
+      ],
+      "note": "保存列表滚动位置、来源页面名和帖子编号。popstate 按页面名将浏览器前进后退交回浮层。"
+    },
+    "05ee8d384fce38c5985a0b9fe7ac35d2a333bb9ee7afb13f69ca0f4422ffa6bb": {
+      "status": "supported",
+      "refs": [
+        "E.fdd38eebd759e57c",
+        "E.e26f922d86049905",
+        "E.ca94655cb16239e7"
+      ],
+      "note": "服务取本站 Active 成员，按 id 排序且只返回姓名。前端把数组序号转为候选标识，过滤后的 100 条上限不限制初次取回量。"
+    },
+    "065d4e0a4128c16fb4168819d031d7cdef4c51ce46981f855b8469a141d6c5e4": {
+      "status": "supported",
+      "refs": [
+        "E.257f51a8abbdaac5",
+        "E.cfef9c95c97025e0",
+        "E.3a85dc868c5bd1b0",
+        "E.23f94979338bee50",
+        "E.4ea7ebb033ed91de"
+      ],
+      "note": "进度键取任务名，查询传入起点并接收地址列表。SMTP 分支返回空错误，正常结束可推进该任务的成功时间。"
+    },
+    "06b66f10bb174755a21eb0fb388bca633f7b0d6633ef5a41e3c0803b18fd84ed": {
+      "status": "supported",
+      "refs": [
+        "E.567a671bf10895f9",
+        "E.41b3fe1d0388d15c",
+        "E.3e59c5e8eef7d397"
+      ],
+      "note": "保存评论时计算审核位并写入可选的父评论编号，随后仍调用非强制关注。编辑和软删除分别更新内容与删除字段。"
+    },
+    "015e07b15249486eb88b8fbb1e4115572ad11bf140546fab3831e6850fd20e63": {
+      "status": "supported",
+      "refs": [
+        "E.4572ed93ab842e3b",
+        "E.99484c8ccc4c05a6",
+        "E.a4842bf93cba7565",
+        "E.ea688718054d7ad3",
+        "E.5e1315d909b49213",
+        "E.dd057e1cf69d7b48"
+      ],
+      "note": "查询读取当前站点 locale。两种中文配置均为 simple，查询还组合了 simple 与中日韩文本匹配，故不能保证更改语言就改变排序。"
+    },
+    "028b7e52e20763e15e50c12b4442e8e1f20283bbf4f9e8c8b49aa431b34151da": {
+      "status": "supported",
+      "refs": [
+        "E.48c3e094a1547101",
+        "E.0320b7f518b6cb9e",
+        "E.ea30157c23e1ff96"
+      ],
+      "note": "指向原帖的字段在重新指定时覆盖。删除校验按站点及目标编号重查引用，旧原帖是否可删还取决于其他引用。"
+    },
+    "0371d0a8fe9a31a31ab1f8aebfbcd182fe6b715f4194887dc759d4cd3b378287": {
+      "status": "supported",
+      "refs": [
+        "E.0267e085e063f1f4",
+        "E.b8ae94f37573d4a5",
+        "E.1b745d5a1a26c545",
+        "E.74001543fdad97ed",
+        "E.4747ee336cbdd4e4",
+        "E.7c67739f6c17ed98"
+      ],
+      "note": "多站点按地址查站点，平台子域和绑定域均可参与匹配。自定义域另查指向，解析失败的回调返回 Forbidden。"
+    },
+    "039fd3ecdf46253f9060f744a5fa455fde014daf2cddca3dc4bd9f40be959523": {
+      "status": "supported",
+      "refs": [
+        "E.a43a5de458490c4e",
+        "E.aeb3451133d84c66",
+        "E.f2e21999292ee55d",
+        "E.96d2e03de5992585",
+        "E.b10023558a133f4d"
+      ],
+      "note": "身份关联时只有补邮箱成功才写入原编号。成员检索对姓名或邮箱做包含匹配，返回成员编号及角色等资料。"
+    },
+    "03c6cbd295f66f0f4d85f12a744612f79f1dcf3c255127d0c26622527cf26145": {
+      "status": "supported",
+      "refs": [
+        "E.05f16004f778107a",
+        "E.f2841425a6d7021c",
+        "E.d4413355f1200e12",
+        "E.b36b21b6b6fceec8"
+      ],
+      "note": "注销把用户状态置为已删除，目录查询与统计复用排除该状态的过滤条件。"
+    },
+    "04415a3ad9f47cdfab8934d8e984fddf2b9b96a5bb5beeaeea117c151c1cced3": {
+      "status": "supported",
+      "refs": [
+        "E.7c67739f6c17ed98",
+        "E.28984dc405e3887a",
+        "E.a520de9a360aaefc",
+        "E.74b0125aaf020c9d",
+        "E.fc27e20031caa938"
+      ],
+      "note": "已核算默认主题除站名外为 34 个 ASCII 字节，服务按字节检查大于 70 的情况。该结论只针对实际使用默认模板时。"
+    },
+    "04de5bbcce0f097a9f574764cb1d4ef313eeba648ff6fff9a4beccb5b5b6f9f7": {
+      "status": "partial",
+      "refs": [
+        "E.87bec6259e99fbfc",
+        "E.45d9ca8b79cb0bcc",
+        "E.35efc903d7ac91f1",
+        "E.750c5fa57ae27256"
+      ],
+      "note": "角色会改变候选收件人。但查询最低编号的活跃管理员发生在停订、清文件和删除站点之前，原文所述清理完成时过晚。"
+    },
+    "058122fbe82ad51273545c69ae510ef7ce44561eb095d99d4763072bbc41a361": {
+      "status": "supported",
+      "refs": [
+        "E.480e81374701faca",
+        "E.2260080610c31cd1",
+        "E.a4b727969b00710c",
+        "E.3093e239968d6909",
+        "E.c2fc4deccf7f1103",
+        "E.8460e819f06ba4f5"
+      ],
+      "note": "备份按表完整写入，关联行含帖子、标签、创建人和时间。单独的标签下载只有定义，没有帖子映射。"
+    },
+    "0628fb532d525e0db3e2f177efccb35de0d311d1620f9413e3a77f81fbe88915": {
+      "status": "partial",
+      "refs": [
+        "E.324ec357e7722417",
+        "E.d31b94039cf0326b",
+        "E.d32f6a4c60fb231d",
+        "E.d7aeac87123088c2",
+        "E.a915a78e2880ca07"
+      ],
+      "note": "直接证据有父帖批准、父评论缺失及传递排除编号。首次获批才写入和实际排除批准者还需另查 postgres/moderation.go 与 recipients.go 的去重集合。"
+    },
+    "06f6609c61c8d898fd643ed628c86f00b4b18a07f623bd36bc2b49948a68f72f": {
+      "status": "supported",
+      "refs": [
+        "E.45c35e8b0d0c915e",
+        "E.c1578a69b716aef3",
+        "E.59af859b1da05424"
+      ],
+      "note": "普通请求解析到 401 且仍认为已登录时改地址。进入登录页后私有站点渲染表单，公开站点回首页。"
+    },
+    "0799efcc6751dc68bf0fb5257a33901521323ef2bc224a6741abf174a20e5d42": {
+      "status": "partial",
+      "refs": [
+        "E.5419fc6c046fe34f",
+        "E.7c67739f6c17ed98",
+        "E.98e98d4b0c3beea5",
+        "E.9070b935e98df19f"
+      ],
+      "note": "全站 Atom 中状态类别及标题模板明确走翻译，但类别还会追加用户标签，不能概括为所有类别都会本地化。"
+    },
+    "088c13917abee35f79753ac3de261978b995a0ca2a0887c5f16be8d9ce147549": {
+      "status": "supported",
+      "refs": [
+        "E.c7dc46e61af48077",
+        "E.96281dd5ab684977",
+        "E.2fe6aea1f0f026c3",
+        "E.dea5a6d1dd33e7d6",
+        "E.8bd6c55c9d98c2e8"
+      ],
+      "note": "编辑时替换整个列表，取消后重建行。失败详情以行内 triggerResult 为条件，未从存储状态还原。"
+    },
+    "0001645b8d59550361bafac98cff3f1c6d54a8110c49fcaff277e13cf671e545": {
+      "status": "supported",
+      "refs": [
+        "E.b6027fc9a2c4daf3",
+        "E.b1e061b2fb8987f2",
+        "E.a594c4351df1120e",
+        "E.523ffcb4cca5682f",
+        "E.54392fc47833e109",
+        "E.db70f324bd6d4c1a",
+        "E.04f941107da68415",
+        "E.c2a3f90c948d1a2d",
+        "E.1c5279f565c85624"
+      ],
+      "note": "删除时按站点和帖子清理旧通知，按本人编号查询空结果返回 404。删除任务独立入队，回调成功且有说明才继续按订阅与作者条件通知。此处是转查另一条链路。"
+    },
+    "001cda963a5e2119dee520489ef10664a39eaa307ec9b5a909c6b5037c099f7b": {
+      "status": "supported",
+      "refs": [
+        "E.700eea28b31b07ec",
+        "E.d66a92d4170ddadb",
+        "E.aa34acf9aaa279a5",
+        "E.1ae54c8f1ab9ed9c",
+        "E.48bf5d6c39a260c7",
+        "E.777292111bacba57",
+        "E.28e31364e094c80d"
+      ],
+      "note": "管理侧边栏可进 Tags，协作者有页面权限。按钮与写接口要求管理员。普通请求收到可解析的 403 会提示无权操作。"
+    },
+    "003321f36c07ead1117efa943876da9eaa3099cdbe01ddc2c05a361648d45a81": {
+      "status": "supported",
+      "refs": [
+        "E.1b24da561495938d",
+        "E.b40f7b1474cb6444",
+        "E.05825480b5256d64"
+      ],
+      "note": "过期页对应 410，页面启用返回入口，有站点上下文时链接指向本站首页。"
+    },
+    "01bd8f2bbad2a1cd0e6ae11f309761c174a31afed732430c4418ea3dbb3d9968": {
+      "status": "partial",
+      "refs": [
+        "E.54b035e24bfa7696",
+        "E.c42e91e58c559381",
+        "E.06776ea117a20a7e",
+        "E.1611370414c84ffc",
+        "E.52553f0f84d8d854",
+        "E.cf440d4737eeb493",
+        "E.91b036c5d93b4b8f"
+      ],
+      "note": "相同状态不再通知，现有邮件使用当时的目标。新链接出现在被标为重复的建议详情，“原建议详情”容易被理解成目标建议，回查位置有歧义。"
+    },
+    "0213162262bee15a19a20c0bf1eebc4527734badf4042d476372d6aef24ae25e": {
+      "status": "supported",
+      "refs": [
+        "E.9026c5b93c22063f",
+        "E.9f50ae15c134ae3a",
+        "E.1b24da561495938d"
+      ],
+      "note": "已取得撤销键对应站点后才尝试清空删除字段。失败走错误处理，未走成功返回管理页的分支。"
+    },
+    "025166b4983a2cf2184b9417376df2c3f2f0815766840e77a0a3b00042c3730e": {
+      "status": "partial",
+      "refs": [
+        "E.6240930d3ea9f2a3",
+        "E.46f65f3dcc6d332b",
+        "E.ddd2c91916413678",
+        "E.c7b2b971d59dabf2",
+        "E.756fcc75400e72b4",
+        "E.0db9448ae6e0ef21",
+        "E.73bd98638527cadb",
+        "E.8f8a2037fbbe5810",
+        "E.250bbf23547df663",
+        "E.edd4ed36d456ba6a",
+        "E.5ec23f9db7e100b5"
+      ],
+      "note": "可确认 Markdown 直接改文字与富文本移除跟踪不同、移除标志占队列和保存后重读集合。要证明队满时正文仍可插图，还需补充编辑器实际插图前的数量检查路径。"
+    },
+    "02e0a008f035504f4a2f0dce45f04e8d36df373961a43dfbe3f74b868fbf7e59": {
+      "status": "supported",
+      "refs": [
+        "E.cf2e04eebde102d9",
+        "E.06d5b2ef067ec932",
+        "E.e089e1406b6778e3",
+        "E.c02478081067a8d1",
+        "E.0acd718b38973818",
+        "E.1a23343b1d9a23c4",
+        "E.26b69641289e3843",
+        "E.fecc641e17dbf2a5"
+      ],
+      "note": "本站提交后任务才入队。推送公司名称先于任务提交，低于 300 后仍可能记录 commit_error。页头可核对本地名称，无法确认外部落地。"
+    },
+    "039a8e7dedbc3234e3e71a3ff59438d13e50d89dc37e1f9b07b094380d1ad2c0": {
+      "status": "supported",
+      "refs": [
+        "E.883388f20b0b0052",
+        "E.e5e988d5049f6270",
+        "E.de38bba6e00d1830",
+        "E.f69c639b178572d4",
+        "E.700eea28b31b07ec",
+        "E.7d6cbdb55cf2e1f1",
+        "E.72597a85516d463a",
+        "E.9f28d580cad9866a"
+      ],
+      "note": "展开触发重取，在分组后才设列表。请求抛错或 403 返回对象时无法正常分组，未清旧值。关闭重开会重新触发，通知项含标题和链接。"
+    },
+    "03ca5a8883b88d315f3277866e8d9f5858d429c868a9c8ba77a640d08cc0cfaf": {
+      "status": "supported",
+      "refs": [
+        "E.ada7b9be2be038f5",
+        "E.6619b2740d8595fa",
+        "E.5dc69c3771ad17ca",
+        "E.b4bb582194d52b77",
+        "E.d13c80745cab8f66",
+        "E.98cfe63bc85d5eb0"
+      ],
+      "note": "菜单对普通成员隐藏。直接访问页面的角色检查失败返回 403，在有站点上下文时有首页链接。"
+    },
+    "03f8593baa4fa1a8871f563650494d9ddb59e196196a659a6d50583b4478a407": {
+      "status": "supported",
+      "refs": [
+        "E.b6027fc9a2c4daf3",
+        "E.b1e061b2fb8987f2",
+        "E.1c5279f565c85624",
+        "E.04f941107da68415",
+        "E.c2a3f90c948d1a2d",
+        "E.da65185ca172c41f",
+        "E.4c05d79f2d38cfb2",
+        "E.7cb271875a0c23c1",
+        "E.7c1ba49026ff91fe",
+        "E.37e93d82757a78f8"
+      ],
+      "note": "注销按作者或收件人清理。旧编号没有本人记录则在跳转前返回 404。收件人仍可重新请求通知页，按当前站点和本人查询。"
+    },
+    "043596634330b81eb078680880bf1165014db3400653f055037fd8af23ffd5bf": {
+      "status": "supported",
+      "refs": [
+        "E.c3a0ad7746630ea1",
+        "E.e7618b6d5622e35b",
+        "E.63c8283aa23e2898",
+        "E.386af816372b7941",
+        "E.3d2c0c76b1d689e3",
+        "E.a86081758e38f9bc",
+        "E.9fbb3e217d764960"
+      ],
+      "note": "关闭使弹窗子控件卸载，重开按初始邮箱步骤建立状态。提示由客户端状态控制，发信额度按服务端最近一小时同邮箱登录记录计算。"
+    },
+    "04b3094680120b95a651d484c111790c6ab20f3a020a9b757b83e44ae98fd261": {
+      "status": "supported",
+      "refs": [
+        "E.35efc903d7ac91f1",
+        "E.750c5fa57ae27256",
+        "E.43473803b1fd332d",
+        "E.9e1ef3b28ec913c4",
+        "E.848ed8b05c1d4c76",
+        "E.d970ad44d5ce426f",
+        "E.cfaf6b4c878127e2"
+      ],
+      "note": "清理前查询所有者，删除后再检查撤销键、所有者及邮箱，缺失则不发完成信。多站点原域名仍需按当前映射重查。"
+    }
+  }
+}

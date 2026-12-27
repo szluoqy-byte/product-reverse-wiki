@@ -1,0 +1,6603 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-8efe2bab424ae0e62653",
+  "sources": {
+    "opets": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 55,
+      "end": 61,
+      "anchor": "@for (pet of owner().pets; track pet.id) {"
+    },
+    "oread": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "osingle": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 88,
+      "end": 96,
+      "anchor": "public ResponseEntity<OwnerDto> getOwner(Integer ownerId) {"
+    },
+    "ofetch": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 55,
+      "end": 57,
+      "anchor": "@Query(\"SELECT owner FROM Owner owner left join fetch owner.pets WHERE owner.id =:id\")"
+    },
+    "opersist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 50,
+      "end": 51,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"owner\", fetch = FetchType.EAGER)"
+    },
+    "pbind": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 36,
+      "end": 42,
+      "anchor": "readonly pet = input.required<Pet>();"
+    },
+    "prow": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 23,
+      "end": 38,
+      "anchor": "<td>{{ pet().name }}</td>"
+    },
+    "proutes": {
+      "repo": "client",
+      "path": "src/app/pets/pets.routes.ts",
+      "start": 29,
+      "end": 42,
+      "anchor": "path: 'visits\\/add',"
+    },
+    "apiplist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 838,
+      "end": 844,
+      "anchor": "operationId: listPets"
+    },
+    "plist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 62,
+      "end": 70,
+      "anchor": "public ResponseEntity<List<PetDto>> listPets() {"
+    },
+    "psvc": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 47,
+      "end": 58,
+      "anchor": "return this.http.get<Pet>(this.entityUrl + '/' + petId)"
+    },
+    "apippage": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 872,
+      "end": 878,
+      "anchor": "operationId: listPetsPage"
+    },
+    "ppage": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/PetRestControllerV2.java",
+      "start": 31,
+      "end": 39,
+      "anchor": "public ResponseEntity<PetPageDto> listPetsPage(Integer page, Integer size) {"
+    },
+    "apipget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 926,
+      "end": 932,
+      "anchor": "operationId: getPet"
+    },
+    "pget": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 52,
+      "end": 60,
+      "anchor": "public ResponseEntity<PetDto> getPet(Integer petId) {"
+    },
+    "pmap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+      "start": 19,
+      "end": 25,
+      "anchor": "@Mapping(source = \"owner.id\", target = \"ownerId\")"
+    },
+    "pload": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 54,
+      "end": 67,
+      "anchor": "stream: ({ params }) => this.petService.getPetById(params),"
+    },
+    "apipown": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 411,
+      "end": 417,
+      "anchor": "operationId: getOwnersPet"
+    },
+    "powned": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 187,
+      "end": 198,
+      "anchor": "Pet pet = owner.getPet(petId);"
+    },
+    "oactions": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 49,
+      "end": 55,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addPet(owner())\">Add New Pet</button>"
+    },
+    "onext": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 59,
+      "end": 65,
+      "anchor": "this.router.navigate(['/owners', owner.id, 'pets', 'add']);"
+    },
+    "oroutes": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 36,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "ptypes": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 54,
+      "end": 62,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "ptypeopt": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 70,
+      "end": 76,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "paddbtn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 91,
+      "end": 92,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"petForm().invalid()\">Save Pet</button>"
+    },
+    "padd": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 81,
+      "end": 95,
+      "anchor": "await firstValueFrom(this.petService.addPet(pet));"
+    },
+    "ppost": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 61,
+      "end": 66,
+      "anchor": "const ownersUrl = environment.REST_API_URL + `owners/${ownerId}/pets`;"
+    },
+    "apipadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 362,
+      "end": 368,
+      "anchor": "operationId: addPetToOwner"
+    },
+    "pcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 137,
+      "end": 153,
+      "anchor": "public ResponseEntity<PetDto> addPetToOwner(Integer ownerId, PetFieldsDto petFieldsDto) {"
+    },
+    "psave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 212,
+      "end": 217,
+      "anchor": "pet.setType(findPetTypeById(pet.getType().getId()));"
+    },
+    "pageui": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 42,
+      "end": 55,
+      "anchor": "if (date.isBefore(minBirthDate(), 'day')) {"
+    },
+    "pageapi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/validation/PetAgeValidator.java",
+      "start": 17,
+      "end": 33,
+      "anchor": "if (birthDate.isBefore(today.minusYears(50))) {"
+    },
+    "pactions": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 41,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addVisit(pet())\">Add Visit</button>"
+    },
+    "pnext": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 44,
+      "end": 57,
+      "anchor": "this.router.navigate(['/pets', pet.id, 'visits', 'add']);"
+    },
+    "peditbtn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 98,
+      "end": 99,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"petForm().invalid()\">Update Pet</button>"
+    },
+    "pedit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 92,
+      "end": 105,
+      "anchor": "await firstValueFrom(this.petService.updatePet(pet.id, pet));"
+    },
+    "pput": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 70,
+      "end": 74,
+      "anchor": "return this.http.put<Pet>(this.entityUrl + '/' + petId, pet)"
+    },
+    "apipedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 979,
+      "end": 985,
+      "anchor": "operationId: updatePet"
+    },
+    "pupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 73,
+      "end": 85,
+      "anchor": "public ResponseEntity<PetDto> updatePet(Integer petId, PetDto petDto) {"
+    },
+    "apipownedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 473,
+      "end": 479,
+      "anchor": "operationId: updateOwnersPet"
+    },
+    "pownedit": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 155,
+      "end": 170,
+      "anchor": "public ResponseEntity<Void> updateOwnersPet(Integer ownerId, Integer petId, PetFieldsDto petFieldsDto) {"
+    },
+    "pdel": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 77,
+      "end": 81,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + petId)"
+    },
+    "apipdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1039,
+      "end": 1045,
+      "anchor": "operationId: deletePet"
+    },
+    "pdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 87,
+      "end": 96,
+      "anchor": "public ResponseEntity<PetDto> deletePet(Integer petId) {"
+    },
+    "pdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepositoryImpl.java",
+      "start": 36,
+      "end": 43,
+      "anchor": "this.em.createQuery(\"DELETE FROM Visit visit WHERE pet.id=\" + petId).executeUpdate();"
+    },
+    "pvisits": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 47,
+      "end": 49,
+      "anchor": "<app-visit-list [visits]=\"pet().visits\" />"
+    },
+    "vprior": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 73,
+      "end": 80,
+      "anchor": "<app-visit-list [visits]=\"currentPet().visits\" />"
+    },
+    "vbind": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.ts",
+      "start": 37,
+      "end": 43,
+      "anchor": "protected readonly visitList = linkedSignal(() => this.visits() ?? []);"
+    },
+    "vrows": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 33,
+      "end": 40,
+      "anchor": "<td>{{ visit.description }}</td>"
+    },
+    "vempty": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 44,
+      "end": 46,
+      "anchor": "<p class=\"text-secondary mb-0\">No visits yet.</p>"
+    },
+    "vorder": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 87,
+      "end": 91,
+      "anchor": "sortedVisits.sort(Comparator.comparing(Visit::getDate).reversed());"
+    },
+    "vschema": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2198,
+      "end": 2212,
+      "anchor": "visits:"
+    },
+    "apivlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1093,
+      "end": 1099,
+      "anchor": "operationId: listVisits"
+    },
+    "vlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 54,
+      "end": 62,
+      "anchor": "public ResponseEntity<List<VisitDto>> listVisits() {"
+    },
+    "vsvc": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 47,
+      "end": 58,
+      "anchor": "return this.http.get<Visit>(this.entityUrl + '/' + visitId)"
+    },
+    "vroutes": {
+      "repo": "client",
+      "path": "src/app/visits/visits.routes.ts",
+      "start": 28,
+      "end": 33,
+      "anchor": "{path: 'visits', component: VisitListComponent},"
+    },
+    "apivget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1177,
+      "end": 1183,
+      "anchor": "operationId: getVisit"
+    },
+    "vget": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 64,
+      "end": 72,
+      "anchor": "public ResponseEntity<VisitDto> getVisit( Integer visitId) {"
+    },
+    "vmap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/VisitMapper.java",
+      "start": 14,
+      "end": 26,
+      "anchor": "@Mapping(source = \"pet.id\", target = \"petId\")"
+    },
+    "veditload": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 53,
+      "end": 67,
+      "anchor": "params: () => (this.visitResource.hasValue() ? this.visitResource.value().petId : undefined),"
+    },
+    "vload": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 54,
+      "end": 64,
+      "anchor": "params: () => (this.petResource.hasValue() ? this.petResource.value().ownerId : undefined),"
+    },
+    "vform": {
+      "repo": "client",
+      "path": "src/app/visits/visit-form.ts",
+      "start": 16,
+      "end": 21,
+      "anchor": "maxLength(path.description, 255);"
+    },
+    "vadd": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 81,
+      "end": 94,
+      "anchor": "await firstValueFrom(this.visitService.addVisit(visit));"
+    },
+    "vpost": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 61,
+      "end": 68,
+      "anchor": "const visitsUrl = environment.REST_API_URL + `owners/${ownerId}/pets/${petId}/visits`;"
+    },
+    "apivown": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 528,
+      "end": 534,
+      "anchor": "operationId: addVisitToOwner"
+    },
+    "vown": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 172,
+      "end": 184,
+      "anchor": "public ResponseEntity<VisitDto> addVisitToOwner(Integer ownerId, Integer petId, VisitFieldsDto visitFieldsDto) {"
+    },
+    "vsave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 219,
+      "end": 224,
+      "anchor": "visitRepository.save(visit);"
+    },
+    "apivadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1126,
+      "end": 1132,
+      "anchor": "operationId: addVisit"
+    },
+    "vcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 74,
+      "end": 83,
+      "anchor": "public ResponseEntity<VisitDto> addVisit(VisitDto visitDto) {"
+    },
+    "vrel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 49,
+      "end": 51,
+      "anchor": "@JoinColumn(name = \"pet_id\")"
+    },
+    "veditbtn": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 73,
+      "end": 74,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"visitForm().invalid()\">Update Visit</button>"
+    },
+    "vedit": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 90,
+      "end": 102,
+      "anchor": "await firstValueFrom(this.visitService.updateVisit(visit.id, visit));"
+    },
+    "vput": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 71,
+      "end": 75,
+      "anchor": "return this.http.put<Visit>(this.entityUrl + '/' + visitId, visit)"
+    },
+    "apivedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1230,
+      "end": 1236,
+      "anchor": "operationId: updateVisit"
+    },
+    "vupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 85,
+      "end": 96,
+      "anchor": "public ResponseEntity<VisitDto> updateVisit(Integer visitId, VisitFieldsDto visitDto) {"
+    },
+    "vdrop": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.ts",
+      "start": 46,
+      "end": 52,
+      "anchor": "this.visitList.update(visits => visits.filter(v => v !== visit));"
+    },
+    "vdel": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 78,
+      "end": 82,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + visitId)"
+    },
+    "apivdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1290,
+      "end": 1296,
+      "anchor": "operationId: deleteVisit"
+    },
+    "vdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 98,
+      "end": 108,
+      "anchor": "public ResponseEntity<VisitDto> deleteVisit(Integer visitId) {"
+    },
+    "199.20.25": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 20,
+      "end": 25,
+      "anchor": "spring.profiles.active=h2,spring-data-jpa"
+    },
+    "199.50.52": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 50,
+      "end": 52,
+      "anchor": "# enable the desired authentication type"
+    },
+    "186.18.21": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 18,
+      "end": 21,
+      "anchor": "@Configuration"
+    },
+    "186.34.41": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 34,
+      "end": 41,
+      "anchor": "public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {"
+    },
+    "187.15.26": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java",
+      "start": 15,
+      "end": 26,
+      "anchor": "@Configuration"
+    },
+    "188.5.10": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/Roles.java",
+      "start": 5,
+      "end": 10,
+      "anchor": "@Component"
+    },
+    "100.23.26": {
+      "repo": "client",
+      "path": "src/environments/environment.prod.ts",
+      "start": 23,
+      "end": 26,
+      "anchor": "export const environment = {"
+    },
+    "101.24.27": {
+      "repo": "client",
+      "path": "src/environments/environment.ts",
+      "start": 24,
+      "end": 27,
+      "anchor": "export const environment = {"
+    },
+    "10.28.46": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 28,
+      "end": 46,
+      "anchor": "<table class=\"table table-striped\">"
+    },
+    "174.50.58": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 50,
+      "end": 58,
+      "anchor": "@PreAuthorize(\"hasAnyRole(@roles.OWNER_ADMIN, @roles.VET_ADMIN)\")"
+    },
+    "39.27.35": {
+      "repo": "client",
+      "path": "src/app/pets/pet.ts",
+      "start": 27,
+      "end": 35,
+      "anchor": "export interface Pet {"
+    },
+    "116.31.46": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "start": 31,
+      "end": 46,
+      "anchor": "@MappedSuperclass"
+    },
+    "prel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 41,
+      "end": 50,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.EAGER)"
+    },
+    "211.2183.2205": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2183,
+      "end": 2205,
+      "anchor": "title: Pet"
+    },
+    "201.42.52": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 42,
+      "end": 52,
+      "anchor": "CREATE TABLE IF NOT EXISTS pets ("
+    },
+    "95.25.31": {
+      "repo": "client",
+      "path": "src/app/visits/visit.ts",
+      "start": 25,
+      "end": 31,
+      "anchor": "export interface Visit {"
+    },
+    "211.2290.2314": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2290,
+      "end": 2314,
+      "anchor": "Visit:"
+    },
+    "201.54.60": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 54,
+      "end": 60,
+      "anchor": "CREATE TABLE IF NOT EXISTS visits ("
+    },
+    "211.369.378": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 369,
+      "end": 378,
+      "anchor": "parameters:"
+    },
+    "211.418.436": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 418,
+      "end": 436,
+      "anchor": "parameters:"
+    },
+    "211.481.499": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 481,
+      "end": 499,
+      "anchor": "parameters:"
+    },
+    "211.535.553": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 535,
+      "end": 553,
+      "anchor": "parameters:"
+    },
+    "211.933.942": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 933,
+      "end": 942,
+      "anchor": "parameters:"
+    },
+    "211.986.995": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 986,
+      "end": 995,
+      "anchor": "parameters:"
+    },
+    "211.1046.1055": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1046,
+      "end": 1055,
+      "anchor": "parameters:"
+    },
+    "211.1184.1193": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1184,
+      "end": 1193,
+      "anchor": "parameters:"
+    },
+    "211.1237.1246": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1237,
+      "end": 1246,
+      "anchor": "parameters:"
+    },
+    "211.1297.1306": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1297,
+      "end": 1306,
+      "anchor": "parameters:"
+    },
+    "170.80.87": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 80,
+      "end": 87,
+      "anchor": "@ExceptionHandler(Exception.class)"
+    },
+    "170.97.107": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 97,
+      "end": 107,
+      "anchor": "@ExceptionHandler(DataIntegrityViolationException.class)"
+    },
+    "170.117.129": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 117,
+      "end": 129,
+      "anchor": "@ExceptionHandler(MethodArgumentNotValidException.class)"
+    },
+    "170.134.147": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 134,
+      "end": 147,
+      "anchor": "return new ValidationMessageDto(message)"
+    },
+    "5.48.65": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 48,
+      "end": 65,
+      "anchor": "return (error: HttpErrorResponse): Observable<T> => {"
+    },
+    "69.15.21": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 15,
+      "end": 21,
+      "anchor": "export function resourceErrorMessage(resource: Resource<unknown>): string | undefined {"
+    },
+    "118.88.92": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 88,
+      "end": 92,
+      "anchor": "public List<Pet> getPets() {"
+    },
+    "147.83.89": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",
+      "start": 83,
+      "end": 89,
+      "anchor": "public Owner findById(int id) {"
+    },
+    "135.119.133": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java",
+      "start": 119,
+      "end": 133,
+      "anchor": "public Owner findById(int id) throws DataAccessException {"
+    },
+    "135.136.148": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java",
+      "start": 136,
+      "end": 148,
+      "anchor": "public void loadPetsAndVisits(final Owner owner) {"
+    },
+    "136.28.45": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPet.java",
+      "start": 28,
+      "end": 45,
+      "anchor": "private int typeId;"
+    },
+    "138.31.38": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java",
+      "start": 31,
+      "end": 38,
+      "anchor": "public JdbcPet mapRow(ResultSet rs, int rownum) throws SQLException {"
+    },
+    "140.32.47": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java",
+      "start": 32,
+      "end": 47,
+      "anchor": "public JdbcPetVisitExtractor() {"
+    },
+    "140.50.53": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java",
+      "start": 50,
+      "end": 53,
+      "anchor": "@Override"
+    },
+    "145.33.38": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRowMapper.java",
+      "start": 33,
+      "end": 38,
+      "anchor": "public Visit mapRow(ResultSet rs, int row) throws SQLException {"
+    },
+    "120.97.100": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 97,
+      "end": 100,
+      "anchor": "public void addVisit(Visit visit) {"
+    },
+    "omap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/OwnerMapper.java",
+      "start": 18,
+      "end": 27,
+      "anchor": "OwnerDto toOwnerDto(Owner owner);"
+    },
+    "211.2057.2066": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2057,
+      "end": 2066,
+      "anchor": "readOnly: true"
+    },
+    "118.133.135": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 133,
+      "end": 135,
+      "anchor": "public Pet getPet(Integer petId) {"
+    },
+    "34.31.35": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 31,
+      "end": 35,
+      "anchor": "export const petSchema = schema<PetFormModel>(path => {"
+    },
+    "68.7.9": {
+      "repo": "client",
+      "path": "src/app/utils/form-utils.ts",
+      "start": 7,
+      "end": 9,
+      "anchor": "export function notBlank(path: SchemaPath<string>): void {"
+    },
+    "29.34.44": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 34,
+      "end": 44,
+      "anchor": "<label for=\"name\" class=\"col-sm-2 col-form-label\">Name</label>"
+    },
+    "32.34.44": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 34,
+      "end": 44,
+      "anchor": "<label for=\"name\" class=\"col-sm-2 col-form-label\">Name</label>"
+    },
+    "211.2162.2169": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2162,
+      "end": 2169,
+      "anchor": "name:"
+    },
+    "117.31.36": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+      "start": 31,
+      "end": 36,
+      "anchor": "@MappedSuperclass"
+    },
+    "34.7.17": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 7,
+      "end": 17,
+      "anchor": "export const MAX_PET_AGE_YEARS = 50;"
+    },
+    "34.36.50": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 36,
+      "end": 50,
+      "anchor": "required(path.birthDate);"
+    },
+    "29.52.63": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 52,
+      "end": 63,
+      "anchor": "<label for=\"birthDate\" class=\"col-sm-2 col-form-label\">Birth Date</label>"
+    },
+    "32.52.63": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 52,
+      "end": 63,
+      "anchor": "<label for=\"birthDate\" class=\"col-sm-2 col-form-label\">Birth Date</label>"
+    },
+    "211.2170.2187": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2170,
+      "end": 2187,
+      "anchor": "birthDate:"
+    },
+    "184.7.15": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/validation/PetAgeValidation.java",
+      "start": 7,
+      "end": 15,
+      "anchor": "@Target({ ElementType.FIELD })"
+    },
+    "185.11.24": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/validation/PetAgeValidator.java",
+      "start": 11,
+      "end": 24,
+      "anchor": "public boolean isValid(LocalDate birthDate, ConstraintValidatorContext context) {"
+    },
+    "120.31.37": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 31,
+      "end": 37,
+      "anchor": "@Entity"
+    },
+    "34.50.55": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 50,
+      "end": 55,
+      "anchor": "return {kind: 'tooOldBirthDate'};"
+    },
+    "29.77.84": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 77,
+      "end": 84,
+      "anchor": "@if (petForm.typeId().dirty()) {"
+    },
+    "32.74.87": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 74,
+      "end": 87,
+      "anchor": "<input id=\"type1\" class=\"form-control\" type=\"text\" value=\"{{ pet().type?.name }}\" readonly />"
+    },
+    "211.2177.2182": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2177,
+      "end": 2182,
+      "anchor": "type:"
+    },
+    "211.2320.2345": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2320,
+      "end": 2345,
+      "anchor": "name:"
+    },
+    "190.146.150": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 146,
+      "end": 150,
+      "anchor": "@Override"
+    },
+    "201.42.49": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 42,
+      "end": 49,
+      "anchor": "CREATE TABLE IF NOT EXISTS pets ("
+    },
+    "3.25.34": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 25,
+      "end": 34,
+      "anchor": "export const MY_DATE_FORMATS = {"
+    },
+    "bind": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 37,
+      "end": 43,
+      "anchor": "provideRouter(routes, withComponentInputBinding()),"
+    },
+    "85.36.46": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 36,
+      "end": 46,
+      "anchor": "<label for=\"date\" class=\"col-sm-2 col-form-label\">Date</label>"
+    },
+    "88.36.46": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 36,
+      "end": 46,
+      "anchor": "<label for=\"date\" class=\"col-sm-2 col-form-label\">Date</label>"
+    },
+    "211.2273.2278": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2273,
+      "end": 2278,
+      "anchor": "date:"
+    },
+    "211.2287.2289": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2287,
+      "end": 2289,
+      "anchor": "required:"
+    },
+    "126.35.44": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 35,
+      "end": 44,
+      "anchor": "@NotNull"
+    },
+    "85.54.64": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 54,
+      "end": 64,
+      "anchor": "<label for=\"description\" class=\"col-sm-2 col-form-label\">Description</label>"
+    },
+    "88.54.64": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 54,
+      "end": 64,
+      "anchor": "<label for=\"description\" class=\"col-sm-2 col-form-label\">Description</label>"
+    },
+    "211.2279.2289": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2279,
+      "end": 2289,
+      "anchor": "description:"
+    },
+    "126.42.44": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 42,
+      "end": 44,
+      "anchor": "@NotBlank"
+    },
+    "201.54.59": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 54,
+      "end": 59,
+      "anchor": "CREATE TABLE IF NOT EXISTS visits ("
+    },
+    "pback": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 102,
+      "end": 104,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "preturn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 112,
+      "end": 114,
+      "anchor": "this.router.navigate(['/owners', owner.id]);"
+    },
+    "vback": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 101,
+      "end": 103,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "vreturn": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 109,
+      "end": 111,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "69.7.9": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 7,
+      "end": 9,
+      "anchor": "export function valueOrDefault<T>(resource: Resource<T | undefined>, fallback: T): T {"
+    },
+    "30.69.76": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 69,
+      "end": 76,
+      "anchor": "private readonly pet = signal<PetFormModel>({ name: '', birthDate: null, typeId: '' });"
+    },
+    "33.75.87": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 75,
+      "end": 87,
+      "anchor": "protected readonly pet = computed(() => valueOrDefault(this.petResource, this.emptyPet));"
+    },
+    "86.66.76": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 66,
+      "end": 76,
+      "anchor": "private readonly emptyPet = {} as Pet;"
+    },
+    "89.73.85": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 73,
+      "end": 85,
+      "anchor": "private readonly loadedVisit = computed(() => valueOrDefault(this.visitResource, this.emptyVisit"
+    },
+    "137.129.136": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 129,
+      "end": 136,
+      "anchor": "public Collection<Pet> findAll() throws DataAccessException {"
+    },
+    "137.144.151": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 144,
+      "end": 151,
+      "anchor": "for (JdbcPet jdbcPet : jdbcPets) {"
+    },
+    "137.154.164": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 154,
+      "end": 164,
+      "anchor": "public Page<Pet> findAll(@NonNull Pageable pageable) throws DataAccessException {"
+    },
+    "137.172.181": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 172,
+      "end": 181,
+      "anchor": "for (JdbcPet jdbcPet : jdbcPets) {"
+    },
+    "137.89.100": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 89,
+      "end": 100,
+      "anchor": "public Pet findById(int id) throws DataAccessException {"
+    },
+    "120.76.91": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 76,
+      "end": 91,
+      "anchor": "protected Set<Visit> getVisitsInternal() {"
+    },
+    "211.880.889": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 880,
+      "end": 889,
+      "anchor": "- name: page"
+    },
+    "211.890.900": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 890,
+      "end": 900,
+      "anchor": "- name: size"
+    },
+    "155.27.31": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/PetRepositoryOverride.java",
+      "start": 27,
+      "end": 31,
+      "anchor": "@Profile(\"spring-data-jpa\")"
+    },
+    "159.37.38": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepository.java",
+      "start": 37,
+      "end": 38,
+      "anchor": "@Profile(\"spring-data-jpa\")"
+    },
+    "148.89.98": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java",
+      "start": 89,
+      "end": 98,
+      "anchor": "@Override"
+    },
+    "137.184.196": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 184,
+      "end": 196,
+      "anchor": "@Override"
+    },
+    "120.39.50": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 39,
+      "end": 50,
+      "anchor": "@ManyToOne(cascade = CascadeType.PERSIST)"
+    },
+    "201.42.60": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 42,
+      "end": 60,
+      "anchor": "CREATE TABLE IF NOT EXISTS pets ("
+    },
+    "osvc": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 46,
+      "end": 55,
+      "anchor": ".get<Owner>(this.entityUrl + '/' + ownerId)"
+    },
+    "19.32.37": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 32,
+      "end": 37,
+      "anchor": "export class OwnerService {"
+    },
+    "211.206.219": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 206,
+      "end": 219,
+      "anchor": "/owners/{ownerId}:"
+    },
+    "190.200.204": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 200,
+      "end": 204,
+      "anchor": "@Override"
+    },
+    "1.40.47": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 40,
+      "end": 47,
+      "anchor": "Owners"
+    },
+    "17.53.65": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 53,
+      "end": 65,
+      "anchor": "@for (owner of owners; track owner.id) {"
+    },
+    "18.64.66": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 64,
+      "end": 66,
+      "anchor": "onSelect(owner: Owner) {"
+    },
+    "10.22.45": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 22,
+      "end": 45,
+      "anchor": "<h2>Owner Information</h2>"
+    },
+    "69.7.20": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 7,
+      "end": 20,
+      "anchor": "export function valueOrDefault<T>(resource: Resource<T | undefined>, fallback: T): T {"
+    },
+    "92.23.39": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 23,
+      "end": 39,
+      "anchor": "@if (visitList().length > 0) {"
+    },
+    "4.33.42": {
+      "repo": "client",
+      "path": "src/app/app.routes.ts",
+      "start": 33,
+      "end": 42,
+      "anchor": "export const routes: Routes = ["
+    },
+    "211.845.866": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 845,
+      "end": 866,
+      "anchor": "responses:"
+    },
+    "190.65.69": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 65,
+      "end": 69,
+      "anchor": "@Override"
+    },
+    "129.62.72": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/PetRepository.java",
+      "start": 62,
+      "end": 72,
+      "anchor": "void save(Pet pet) throws DataAccessException;"
+    },
+    "137.144.150": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 144,
+      "end": 150,
+      "anchor": "for (JdbcPet jdbcPet : jdbcPets) {"
+    },
+    "211.880.900": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 880,
+      "end": 900,
+      "anchor": "- name: page"
+    },
+    "211.902.914": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 902,
+      "end": 914,
+      "anchor": "description: Page of pets found and returned."
+    },
+    "110.43.50": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+      "start": 43,
+      "end": 50,
+      "anchor": "default PetPageDto toPetPageDto(@NonNull Page<Pet> petPage) {"
+    },
+    "190.71.75": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 71,
+      "end": 75,
+      "anchor": "@Override"
+    },
+    "159.44.48": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepository.java",
+      "start": 44,
+      "end": 48,
+      "anchor": "@Override"
+    },
+    "148.79.87": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java",
+      "start": 79,
+      "end": 87,
+      "anchor": "public Page<Pet> findAll(@NonNull Pageable pageable) throws DataAccessException {"
+    },
+    "137.154.161": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 154,
+      "end": 161,
+      "anchor": "public Page<Pet> findAll(@NonNull Pageable pageable) throws DataAccessException {"
+    },
+    "211.2151.2156": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2151,
+      "end": 2156,
+      "anchor": "required:"
+    },
+    "211.500.509": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 500,
+      "end": 509,
+      "anchor": "requestBody:"
+    },
+    "148.63.70": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java",
+      "start": 63,
+      "end": 70,
+      "anchor": "@Override"
+    },
+    "137.103.113": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 103,
+      "end": 113,
+      "anchor": "public void save(Pet pet) throws DataAccessException {"
+    },
+    "211.1100.1122": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1100,
+      "end": 1122,
+      "anchor": "responses:"
+    },
+    "190.89.93": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 89,
+      "end": 93,
+      "anchor": "@Override"
+    },
+    "134.43.51": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/VisitRepository.java",
+      "start": 43,
+      "end": 51,
+      "anchor": "void save(Visit visit) throws DataAccessException;"
+    },
+    "144.120.126": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 120,
+      "end": 126,
+      "anchor": "@Override"
+    },
+    "153.73.77": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVisitRepositoryImpl.java",
+      "start": 73,
+      "end": 77,
+      "anchor": "@SuppressWarnings(\"unchecked\")"
+    },
+    "211.1133.1152": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1133,
+      "end": 1152,
+      "anchor": "requestBody:"
+    },
+    "175.12.16": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java",
+      "start": 12,
+      "end": 16,
+      "anchor": "static URI of(String collection, Integer id) {"
+    },
+    "153.50.57": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVisitRepositoryImpl.java",
+      "start": 50,
+      "end": 57,
+      "anchor": "@Override"
+    },
+    "144.128.137": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 128,
+      "end": 137,
+      "anchor": "@Override"
+    },
+    "167.30.32": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataVisitRepository.java",
+      "start": 30,
+      "end": 32,
+      "anchor": "@Profile(\"spring-data-jpa\")"
+    },
+    "38.32.37": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 32,
+      "end": 37,
+      "anchor": "export class PetService {"
+    },
+    "190.206.210": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 206,
+      "end": 210,
+      "anchor": "@Override"
+    },
+    "190.257.263": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 257,
+      "end": 263,
+      "anchor": "private <T> T findEntityById(Supplier<T> supplier) {"
+    },
+    "148.58.61": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java",
+      "start": 58,
+      "end": 61,
+      "anchor": "@Override"
+    },
+    "129.54.62": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/PetRepository.java",
+      "start": 54,
+      "end": 62,
+      "anchor": "Pet findById(int id) throws DataAccessException;"
+    },
+    "85.26.32": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 26,
+      "end": 32,
+      "anchor": "<b>Pet</b>"
+    },
+    "88.26.32": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 26,
+      "end": 32,
+      "anchor": "<b>Pet</b>"
+    },
+    "94.32.37": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 32,
+      "end": 37,
+      "anchor": "export class VisitService {"
+    },
+    "190.83.87": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 83,
+      "end": 87,
+      "anchor": "@Override"
+    },
+    "144.105.117": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 105,
+      "end": 117,
+      "anchor": "public Visit findById(int id) throws DataAccessException {"
+    },
+    "144.150.161": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 150,
+      "end": 161,
+      "anchor": "public Visit mapRow(ResultSet rs, int rowNum) throws SQLException {"
+    },
+    "144.167.175": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 167,
+      "end": 175,
+      "anchor": "pet.setType(petType);"
+    },
+    "153.68.71": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVisitRepositoryImpl.java",
+      "start": 68,
+      "end": 71,
+      "anchor": "@Override"
+    },
+    "89.73.80": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 73,
+      "end": 80,
+      "anchor": "private readonly loadedVisit = computed(() => valueOrDefault(this.visitResource, this.emptyVisit"
+    },
+    "30.66.76": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 66,
+      "end": 76,
+      "anchor": "protected readonly minBirthDate = minBirthDate();"
+    },
+    "29.21.30": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 21,
+      "end": 30,
+      "anchor": "<h2>Add Pet</h2>"
+    },
+    "51.37.51": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 37,
+      "end": 51,
+      "anchor": "entityUrl = environment.REST_API_URL + 'pettypes';"
+    },
+    "211.586.595": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 586,
+      "end": 595,
+      "anchor": "/pettypes:"
+    },
+    "190.152.156": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 152,
+      "end": 156,
+      "anchor": "@Override"
+    },
+    "32.21.30": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 21,
+      "end": 30,
+      "anchor": "<h2>Pet</h2>"
+    },
+    "32.70.81": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 70,
+      "end": 81,
+      "anchor": "<label for=\"typeId\" class=\"col-sm-2 col-form-label\">Type</label>"
+    },
+    "85.21.32": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 21,
+      "end": 32,
+      "anchor": "<h2>New Visit</h2>"
+    },
+    "88.21.32": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 21,
+      "end": 32,
+      "anchor": "<h2>Edit Visit</h2>"
+    },
+    "211.379.393": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 379,
+      "end": 393,
+      "anchor": "requestBody:"
+    },
+    "110.32.35": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+      "start": 32,
+      "end": 35,
+      "anchor": "@Mapping(target = \"id\", ignore = true)"
+    },
+    "137.119.126": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 119,
+      "end": 126,
+      "anchor": "private MapSqlParameterSource createPetParameterSource(Pet pet) {"
+    },
+    "29.21.24": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 21,
+      "end": 24,
+      "anchor": "<h2>Add Pet</h2>"
+    },
+    "30.73.76": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 73,
+      "end": 76,
+      "anchor": "private readonly submitError = signal<string | null>(null);"
+    },
+    "211.996.1015": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 996,
+      "end": 1015,
+      "anchor": "requestBody:"
+    },
+    "211.2197.2216": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2197,
+      "end": 2216,
+      "anchor": "readOnly: true"
+    },
+    "137.109.125": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java",
+      "start": 109,
+      "end": 125,
+      "anchor": "this.namedParameterJdbcTemplate.update("
+    },
+    "32.21.24": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 21,
+      "end": 24,
+      "anchor": "<h2>Pet</h2>"
+    },
+    "33.84.87": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 84,
+      "end": 87,
+      "anchor": "private readonly submitError = signal<string | null>(null);"
+    },
+    "211.554.567": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 554,
+      "end": 567,
+      "anchor": "requestBody:"
+    },
+    "211.574.579": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 574,
+      "end": 579,
+      "anchor": "description: Pet not found for this owner."
+    },
+    "144.76.82": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 76,
+      "end": 82,
+      "anchor": "protected MapSqlParameterSource createVisitParameterSource(Visit visit) {"
+    },
+    "85.21.24": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 21,
+      "end": 24,
+      "anchor": "<h2>New Visit</h2>"
+    },
+    "86.73.76": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 73,
+      "end": 76,
+      "anchor": "private readonly submitError = signal<string | null>(null);"
+    },
+    "211.1247.1266": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1247,
+      "end": 1266,
+      "anchor": "requestBody:"
+    },
+    "88.21.24": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 21,
+      "end": 24,
+      "anchor": "<h2>Edit Visit</h2>"
+    },
+    "89.82.85": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 82,
+      "end": 85,
+      "anchor": "private readonly submitError = signal<string | null>(null);"
+    },
+    "211.1056.1069": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1056,
+      "end": 1069,
+      "anchor": "responses:"
+    },
+    "190.77.81": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 77,
+      "end": 81,
+      "anchor": "@Override"
+    },
+    "36.19.23": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 19,
+      "end": 23,
+      "anchor": "@if (errorMessage()) {"
+    },
+    "211.1307.1319": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1307,
+      "end": 1319,
+      "anchor": "responses:"
+    },
+    "190.95.99": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 95,
+      "end": 99,
+      "anchor": "@Override"
+    },
+    "169.27.31": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/VisitRepositoryOverride.java",
+      "start": 27,
+      "end": 31,
+      "anchor": "@Profile(\"spring-data-jpa\")"
+    },
+    "168.37.43": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataVisitRepositoryImpl.java",
+      "start": 37,
+      "end": 43,
+      "anchor": "@Override"
+    },
+    "153.79.82": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVisitRepositoryImpl.java",
+      "start": 79,
+      "end": 82,
+      "anchor": "@Override"
+    },
+    "144.140.145": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java",
+      "start": 140,
+      "end": 145,
+      "anchor": "@Override"
+    },
+    "92.19.24": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 19,
+      "end": 24,
+      "anchor": "@if (errorMessage()) {"
+    },
+    "211.2190.2197": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2190,
+      "end": 2197,
+      "anchor": "title: ID"
+    },
+    "211.2297.2304": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2297,
+      "end": 2304,
+      "anchor": "title: ID"
+    },
+    "33.75.82": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 75,
+      "end": 82,
+      "anchor": "protected readonly pet = computed(() => valueOrDefault(this.petResource, this.emptyPet));"
+    },
+    "211.2305.2314": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2305,
+      "end": 2314,
+      "anchor": "petId:"
+    },
+    "owners-ownmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 40,
+      "end": 54,
+      "anchor": "<a class=\"dropdown-item\" routerLink=\"/owners\">"
+    },
+    "owners-oroutes": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 36,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "owners-obrowse": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 40,
+      "end": 49,
+      "anchor": "? this.ownerService.getOwners()"
+    },
+    "owners-ofind": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 23,
+      "end": 35,
+      "anchor": "<button type=\"submit\" class=\"btn btn-secondary\">Find Owner</button>"
+    },
+    "owners-osearch": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 51,
+      "end": 56,
+      "anchor": "this.searchByLastName(this.search().lastName);"
+    },
+    "owners-oquery": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 77,
+      "end": 84,
+      "anchor": "url += '?lastName=' + lastName;"
+    },
+    "owners-olist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 73,
+      "end": 86,
+      "anchor": "public ResponseEntity<List<OwnerDto>> listOwners(String lastName) {"
+    },
+    "owners-ofilter": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 39,
+      "end": 47,
+      "anchor": "@Query(\"SELECT DISTINCT owner FROM Owner owner left join fetch owner.pets WHERE owner.lastName LIKE :lastName%\")"
+    },
+    "owners-orows": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 53,
+      "end": 65,
+      "anchor": "<td class=\"ownerFullName\"><a routerLink=\"/owners/{{owner.id}}\" routerLinkActive=\"active\""
+    },
+    "owners-oreload": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 72,
+      "end": 77,
+      "anchor": "this.ownersResource.reload();"
+    },
+    "owners-oempty": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 37,
+      "end": 41,
+      "anchor": "<div>No owners with LastName starting with \"{{searchForm.lastName().value()}}\"</div>"
+    },
+    "owners-uierror": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 48,
+      "end": 65,
+      "anchor": "const errorsHeader = error.headers.get('errors');"
+    },
+    "owners-oselect": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 64,
+      "end": 70,
+      "anchor": "this.router.navigate(['/owners', owner.id]);"
+    },
+    "owners-oread": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.care.byperson",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物查阅"
+        ],
+        "name": "从主人详情查看名下宠物的名字、生日与类型",
+        "aliases": [],
+        "entries": [
+          "Owners → Search → 主人姓名",
+          "/owners/:id → Pets and Visits",
+          "/pets（缺少必需的父级输入）"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "opets",
+        "oread",
+        "osingle",
+        "ofetch",
+        "opersist",
+        "pbind",
+        "prow",
+        "proutes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.listpets",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物查阅"
+        ],
+        "name": "通过接口列出全部宠物",
+        "aliases": [
+          "listPets"
+        ],
+        "entries": [
+          "GET /pets"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apiplist",
+        "plist",
+        "psvc",
+        "proutes",
+        "pbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.pagepets",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物查阅"
+        ],
+        "name": "通过接口分页查询宠物",
+        "aliases": [
+          "listPetsPage"
+        ],
+        "entries": [
+          "GET /v2/pets"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apippage",
+        "ppage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.getpet",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物查阅"
+        ],
+        "name": "按宠物编号读取档案及关联的主人编号",
+        "aliases": [
+          "getPet"
+        ],
+        "entries": [
+          "GET /pets/{petId}",
+          "Edit Pet、Add Visit 或 Edit Visit 读取关联宠物"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apipget",
+        "pget",
+        "pmap",
+        "psvc",
+        "pload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.ownedpet",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物查阅"
+        ],
+        "name": "通过接口在指定主人名下查找一只宠物",
+        "aliases": [
+          "getOwnersPet"
+        ],
+        "entries": [
+          "GET /owners/{ownerId}/pets/{petId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apipown",
+        "powned",
+        "opersist"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.addpet",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物登记与维护"
+        ],
+        "name": "为指定主人登记宠物并选择类型",
+        "aliases": [
+          "addPetToOwner"
+        ],
+        "entries": [
+          "Owner Information → Add New Pet",
+          "/owners/:id/pets/add",
+          "/pets/add（缺少主人编号）",
+          "POST /owners/{ownerId}/pets"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "oactions",
+        "onext",
+        "oroutes",
+        "ptypes",
+        "ptypeopt",
+        "paddbtn",
+        "padd",
+        "ppost",
+        "apipadd",
+        "pcreate",
+        "psave",
+        "pageui",
+        "pageapi"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.editpet",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物登记与维护"
+        ],
+        "name": "按宠物编号修改名称、生日或类型",
+        "aliases": [
+          "updatePet"
+        ],
+        "entries": [
+          "Edit Pet",
+          "/pets/:id/edit",
+          "PUT /pets/{petId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "pload",
+        "peditbtn",
+        "pedit",
+        "pput",
+        "apipedit",
+        "pupdate",
+        "psave"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.editowned",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物登记与维护"
+        ],
+        "name": "通过主人及宠物双编号接口修改宠物资料",
+        "aliases": [
+          "updateOwnersPet"
+        ],
+        "entries": [
+          "PUT /owners/{ownerId}/pets/{petId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apipownedit",
+        "pownedit",
+        "psave",
+        "powned"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.deletepet",
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物登记与维护"
+        ],
+        "name": "删除宠物并核查关联就诊的影响",
+        "aliases": [
+          "deletePet"
+        ],
+        "entries": [
+          "Delete Pet",
+          "DELETE /pets/{petId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "pdel",
+        "apipdel",
+        "pdelete",
+        "pdep",
+        "prow"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.history",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊历史查阅"
+        ],
+        "name": "在主人详情或登记就诊时查看指定宠物的历次就诊",
+        "aliases": [],
+        "entries": [
+          "Pets and Visits → 指定宠物",
+          "New Visit → Previous Visits",
+          "/visits（缺少父级数据）"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "opets",
+        "pvisits",
+        "vprior",
+        "vbind",
+        "vrows",
+        "vempty",
+        "vorder",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.listvisits",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊历史查阅"
+        ],
+        "name": "通过接口列出全部就诊记录",
+        "aliases": [
+          "listVisits"
+        ],
+        "entries": [
+          "GET /visits"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apivlist",
+        "vlist",
+        "vsvc",
+        "vroutes",
+        "vbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.getvisit",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊历史查阅"
+        ],
+        "name": "按就诊编号读取日期、说明及关联宠物编号",
+        "aliases": [
+          "getVisit"
+        ],
+        "entries": [
+          "GET /visits/{visitId}",
+          "就诊行 → Edit Visit"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apivget",
+        "vget",
+        "vmap",
+        "vsvc",
+        "veditload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.addvisit",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊登记与维护"
+        ],
+        "name": "为选定主人的宠物登记就诊日期和说明",
+        "aliases": [
+          "addVisitToOwner"
+        ],
+        "entries": [
+          "Add Visit",
+          "/pets/:id/visits/add",
+          "/visits/add（缺少宠物编号）",
+          "POST /owners/{ownerId}/pets/{petId}/visits"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "proutes",
+        "vload",
+        "vprior",
+        "vform",
+        "vadd",
+        "vpost",
+        "apivown",
+        "vown",
+        "vsave"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.postvisit",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊登记与维护"
+        ],
+        "name": "通过独立就诊接口按宠物编号登记就诊",
+        "aliases": [
+          "addVisit"
+        ],
+        "entries": [
+          "POST /visits"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "apivadd",
+        "vcreate",
+        "vmap",
+        "vrel",
+        "vsave"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.editvisit",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊登记与维护"
+        ],
+        "name": "更正一次就诊的日期或说明",
+        "aliases": [
+          "updateVisit"
+        ],
+        "entries": [
+          "Edit Visit",
+          "/visits/:id/edit",
+          "PUT /visits/{visitId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "vrows",
+        "vbind",
+        "vroutes",
+        "veditload",
+        "veditbtn",
+        "vedit",
+        "vput",
+        "apivedit",
+        "vupdate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.care.deletevisit",
+      "fields": {
+        "domain": "就诊记录",
+        "feature_path": [
+          "就诊登记与维护"
+        ],
+        "name": "删除选定的就诊记录",
+        "aliases": [
+          "deleteVisit"
+        ],
+        "entries": [
+          "Delete Visit",
+          "DELETE /visits/{visitId}"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "vrows",
+        "vdrop",
+        "vdel",
+        "apivdel",
+        "vdelete",
+        "vempty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.owner",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "有可访问的主人详情。"
+        ],
+        "preparation": [
+          "可先记录主人的姓名和电话、各宠物名字及生日，避免同名混淆。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "10.28.46",
+        "opets",
+        "osingle",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.addpet",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "主人存在，类型列表能提供可选类型。"
+        ],
+        "preparation": [
+          "先查看该主人已有宠物，选易辨认且符合契约的名字，记下类型和生日。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "ptypes",
+        "ptypeopt",
+        "pcreate",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.pet",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员，或按编号读取资料的接口调用方",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "可确定目标宠物及所属主人。修改宠物时还需能够取得所选类型。"
+        ],
+        "preparation": [
+          "在同名宠物中借助生日、类型和原有就诊记录辨认目标，记下当前资料。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "prow",
+        "pactions",
+        "pload",
+        "pget",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.addvisit",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "可确定宠物和主人，并可加载宠物所属主人的详情。"
+        ],
+        "preparation": [
+          "可事先记录同宠物同日已有的说明，选能辨认本次登记的描述。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "vload",
+        "vprior",
+        "vrows",
+        "pget",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.visit",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员，或按编号读取资料的接口调用方",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "目标宠物下有可选就诊。编辑后返回还需能加载该宠物和主人。"
+        ],
+        "preparation": [
+          "可先记录宠物、就诊日期和原说明，排除另一条记录恰好也有修改后内容的情形。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "vrows",
+        "veditload",
+        "vget",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.api",
+      "fields": {
+        "actor": "调用诊所接口的客户端",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "能够调用相应 API，按编号操作时提供路径或请求体所需编号。"
+        ],
+        "preparation": [
+          "可保留上次响应中的资源编号与所属对象编号，便于核查范围和归属。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "pget",
+        "vget",
+        "powned",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.care.object.pet",
+      "fields": {
+        "name": "宠物档案",
+        "identity": [
+          "宠物 id",
+          "所属主人 ownerId 与所选类型 type.id 为关联编号，名字不能替代 id。"
+        ],
+        "states": [
+          "待登记",
+          "已保存",
+          "已删除"
+        ]
+      },
+      "refs": [
+        "39.27.35",
+        "116.31.46",
+        "prel",
+        "pmap",
+        "211.2183.2205",
+        "201.42.52"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.care.object.visit",
+      "fields": {
+        "name": "就诊记录",
+        "identity": [
+          "就诊 id",
+          "归属宠物 petId，日期和说明用于展示，均无唯一性约束。"
+        ],
+        "states": [
+          "待登记",
+          "已保存",
+          "已删除"
+        ]
+      },
+      "refs": [
+        "95.25.31",
+        "116.31.46",
+        "vrel",
+        "vmap",
+        "211.2290.2314",
+        "201.54.60"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.access",
+      "fields": {
+        "subject": "宠物和就诊操作",
+        "layer": "服务配置与方法授权",
+        "when": "请求包括主人详情、宠物、就诊或宠物类型",
+        "effect": "默认 petclinic.security.enable=false 时放行。开启后要求认证且宠物、就诊、主人详情均限定 ROLE_OWNER_ADMIN。读取类型列表也允许 ROLE_VET_ADMIN，单有类型读取权限无法推出能写宠物。"
+      },
+      "refs": [
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "osingle",
+        "pget",
+        "plist",
+        "ppage",
+        "pcreate",
+        "pupdate",
+        "pdelete",
+        "powned",
+        "pownedit",
+        "vown",
+        "vlist",
+        "vget",
+        "vcreate",
+        "vupdate",
+        "vdelete",
+        "174.50.58"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.id",
+      "fields": {
+        "subject": "资源编号",
+        "layer": "OpenAPI 路径",
+        "when": "按编号调用宠物和就诊操作",
+        "effect": "路径参数是必填的非负 int32。0 在契约范围内，实际命中仍取决于记录是否存在。",
+        "field": {
+          "field_id": "path.id",
+          "value_type": "int32",
+          "required": true,
+          "minimum": 0
+        }
+      },
+      "refs": [
+        "211.369.378",
+        "211.418.436",
+        "211.481.499",
+        "211.535.553",
+        "211.933.942",
+        "211.986.995",
+        "211.1046.1055",
+        "211.1184.1193",
+        "211.1237.1246",
+        "211.1297.1306"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.failure",
+      "fields": {
+        "subject": "请求失败提示",
+        "layer": "服务异常处理与页面",
+        "when": "服务拒绝保存或请求失败",
+        "effect": "请求体校验异常 MethodArgumentNotValidException 返回 400，字段细节在响应体 schemaValidationErrors。数据完整性异常映射为 404，一般异常为 500。网页优先读取 errors 响应头首项的 errorMessage，否则用网络消息或状态和响应体拼接文本，继续抛出，未保证逐条展示响应体中的校验详情。"
+      },
+      "refs": [
+        "170.80.87",
+        "170.97.107",
+        "170.117.129",
+        "170.134.147",
+        "5.48.65",
+        "69.15.21"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.order",
+      "fields": {
+        "subject": "同一主人名下的宠物与就诊顺序",
+        "layer": "服务模型与详情页",
+        "when": "成功加载主人详情",
+        "effect": "宠物按名称忽略大小写升序。每只宠物下的就诊按日期降序。同名或同日没有明确次排序条件。页面按返回顺序遍历并按各自 id 跟踪。"
+      },
+      "refs": [
+        "118.88.92",
+        "vorder",
+        "opets",
+        "pvisits",
+        "vrows"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.scope",
+      "fields": {
+        "subject": "主人详情的数据范围",
+        "layer": "持久化与返回映射",
+        "when": "按主人 id 读取详情",
+        "effect": "Spring Data JPA 和 JPA 按主人取宠物，宠物预加载其就诊。JDBC 按 owner_id 限定，左连接 visits，用宠物主键与就诊外键分组并回填类型。映射返回 owner.pets 和每只宠物的 visits，带 ownerId 和 petId。"
+      },
+      "refs": [
+        "ofetch",
+        "147.83.89",
+        "opersist",
+        "prel",
+        "135.119.133",
+        "135.136.148",
+        "136.28.45",
+        "138.31.38",
+        "140.32.47",
+        "140.50.53",
+        "145.33.38",
+        "120.97.100",
+        "omap",
+        "pmap",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.ownerlink",
+      "fields": {
+        "subject": "主人与宠物的组合",
+        "layer": "服务控制器",
+        "when": "通过带 ownerId、petId 的嵌套接口操作",
+        "effect": "查询须在该主人名下找到宠物。修改分别按两个编号检查存在性，未比较归属。新增就诊仅把 petId 绑定到就诊，方法没有按 ownerId 查询主人。"
+      },
+      "refs": [
+        "powned",
+        "118.133.135",
+        "pownedit",
+        "vown"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.petname",
+      "fields": {
+        "subject": "Name",
+        "layer": "新增和编辑宠物表单",
+        "when": "修改名称",
+        "effect": "必填，长度 1–30，纯空白按必填错误处理。字段修改后显示 Name is required 等提示。网页未在此规则中限制字母或分隔符。",
+        "field": {
+          "field_id": "pet.name",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 30
+        }
+      },
+      "refs": [
+        "34.31.35",
+        "68.7.9",
+        "29.34.44",
+        "32.34.44"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.petpattern",
+      "fields": {
+        "subject": "宠物名称",
+        "layer": "OpenAPI PetFields 与持久层",
+        "when": "服务接收宠物字段",
+        "effect": "契约限定 1–30 个字符，由 1–3 段 Unicode 字母组成，段间为单个空格、单引号或连字符。模型禁止空白，H2 列长 30，姓名索引未声明唯一。",
+        "field": {
+          "field_id": "PetFields.name",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 30,
+          "format": "\"^[\\\\p{L}]+([ '-][\\\\p{L}]+){0,2}$\""
+        }
+      },
+      "refs": [
+        "211.2162.2169",
+        "117.31.36",
+        "201.42.52"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.birth",
+      "fields": {
+        "subject": "Birth Date",
+        "layer": "新增和编辑宠物表单",
+        "when": "选择或输入生日",
+        "effect": "必填。以客户端当天为上限、往前 50 年为下限，含两个端点。超界分别提示 Birth date cannot be in the future 或 Birth date cannot be older than 50 years。年龄校验主动跳过无法解析的值，不能据此断言任意非法文本会通过日期控件。",
+        "field": {
+          "field_id": "pet.birthDate",
+          "value_type": "date",
+          "required": true,
+          "format": "YYYY/MM/DD"
+        }
+      },
+      "refs": [
+        "34.7.17",
+        "34.36.50",
+        "29.52.63",
+        "32.52.63"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.age",
+      "fields": {
+        "subject": "宠物生日",
+        "layer": "服务契约与日期校验",
+        "when": "提交 PetFields 或由它扩展的 Pet",
+        "effect": "契约标记必填并指定 PetAgeValidation。校验器按服务当天判断，未来或早于今天减 50 年拒绝，端点允许。空值在年龄校验器内放行，另受必填与实体非空限制。"
+      },
+      "refs": [
+        "211.2170.2187",
+        "184.7.15",
+        "185.11.24",
+        "pageapi",
+        "120.31.37"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.type",
+      "fields": {
+        "subject": "Type",
+        "layer": "表单与服务",
+        "when": "新增或修改宠物",
+        "effect": "下拉必填，显示类型名，用字符串形式的类型编号回查同一选项并提交类型对象。契约要求类型 id 和 name。新增时控制器清空传入类型名，保存时服务按类型 id 重查并替换类型。未找到时无专门的业务拒绝分支，H2 要求有效外键。",
+        "field": {
+          "field_id": "pet.typeId",
+          "value_type": "string",
+          "required": true,
+          "options_source": "GET /pettypes，值为 id，标签为 name"
+        }
+      },
+      "refs": [
+        "34.50.55",
+        "ptypeopt",
+        "29.77.84",
+        "32.74.87",
+        "padd",
+        "pedit",
+        "211.2177.2182",
+        "211.2320.2345",
+        "pcreate",
+        "psave",
+        "190.146.150",
+        "201.42.49"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.date",
+      "fields": {
+        "subject": "表单日期",
+        "layer": "控件和请求转换",
+        "when": "填写生日或就诊日期",
+        "effect": "界面日期适配器读写 YYYY/MM/DD。提交转换成 YYYY-MM-DD，核对详情时按年月日比较。"
+      },
+      "refs": [
+        "3.25.34",
+        "bind",
+        "padd",
+        "pedit",
+        "vadd",
+        "vedit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.vdate",
+      "fields": {
+        "subject": "Date",
+        "layer": "就诊表单与服务",
+        "when": "新增或修改就诊",
+        "effect": "必填，修改后为空提示 Date is required。契约要求 date 格式，模型不允许空值。就诊表单未设置宠物生日的 50 年及未来日期限制。",
+        "field": {
+          "field_id": "visit.date",
+          "value_type": "date",
+          "required": true,
+          "format": "YYYY/MM/DD"
+        }
+      },
+      "refs": [
+        "vform",
+        "85.36.46",
+        "88.36.46",
+        "211.2273.2278",
+        "211.2287.2289",
+        "126.35.44"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.desc",
+      "fields": {
+        "subject": "Description",
+        "layer": "就诊表单、契约及模型",
+        "when": "新增或修改就诊说明",
+        "effect": "长度 1–255，必填，纯空白也报 Description is required。修改后显示必填、最短或最长提示。服务契约要求至少有一个非空白字符，实体禁止空白。",
+        "field": {
+          "field_id": "visit.description",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 255
+        }
+      },
+      "refs": [
+        "vform",
+        "68.7.9",
+        "85.54.64",
+        "88.54.64",
+        "211.2279.2289",
+        "126.42.44",
+        "201.54.59"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.buttons",
+      "fields": {
+        "subject": "保存与返回",
+        "layer": "四个表单",
+        "when": "表单无效，或选择 Back",
+        "effect": "Save Pet、Update Pet、Add Visit、Update Visit 在各自表单无效时禁用。Back 是普通按钮，按当前加载的主人编号返回，不调用提交。"
+      },
+      "refs": [
+        "paddbtn",
+        "peditbtn",
+        "vprior",
+        "veditbtn",
+        "pback",
+        "preturn",
+        "vback",
+        "vreturn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.timing",
+      "fields": {
+        "subject": "返回的主人编号",
+        "layer": "页面异步加载",
+        "when": "在关联数据尚未就绪或加载失败时",
+        "effect": "主人未就绪时按空对象处理，Back 和保存成功分支均依赖其 id，表单有效性不单独保证已拿到这个编号。编辑宠物、新增及编辑就诊的错误区未直接合入主人加载错误。"
+      },
+      "refs": [
+        "69.7.9",
+        "30.69.76",
+        "33.75.87",
+        "86.66.76",
+        "89.73.85",
+        "pback",
+        "preturn",
+        "vback",
+        "vreturn",
+        "paddbtn",
+        "peditbtn",
+        "vprior",
+        "veditbtn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.jdbc",
+      "fields": {
+        "subject": "全量与分页宠物查询",
+        "layer": "JDBC 数据装载",
+        "when": "使用 jdbc 配置查询全部宠物或某一页",
+        "effect": "这两类查询装配主人和类型，未装配就诊，模型缺少就诊时返回空列表。单宠查询另由主人详情装配。不能依据前两种返回中的空数组认定宠物没有就诊。"
+      },
+      "refs": [
+        "137.129.136",
+        "137.144.151",
+        "137.154.164",
+        "137.172.181",
+        "137.89.100",
+        "135.136.148",
+        "120.76.91"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.page",
+      "fields": {
+        "subject": "page",
+        "layer": "分页契约与控制器",
+        "when": "请求 /v2/pets",
+        "effect": "页码从 0 开始，省略取 0，按宠物 id 升序。",
+        "field": {
+          "field_id": "page",
+          "value_type": "int32",
+          "minimum": 0,
+          "initial_value": 0,
+          "required": false
+        }
+      },
+      "refs": [
+        "211.880.889",
+        "ppage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.size",
+      "fields": {
+        "subject": "size",
+        "layer": "分页契约与控制器",
+        "when": "请求 /v2/pets",
+        "effect": "每页 1–100，省略取 20。控制器直接传给 PageRequest，未自行截断到 100。",
+        "field": {
+          "field_id": "size",
+          "value_type": "int32",
+          "minimum": 1,
+          "maximum": 100,
+          "initial_value": 20,
+          "required": false
+        }
+      },
+      "refs": [
+        "211.890.900",
+        "ppage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.care.rule.cascade",
+      "fields": {
+        "subject": "删除宠物的范围",
+        "layer": "数据库及持久化",
+        "when": "删除一只已有宠物",
+        "effect": "三种持久化实现均先删除关联就诊，再删除宠物。宠物引用的共享类型与主人仍保留。默认 H2 中反向删除主人或类型也会级联影响所属宠物及其就诊。"
+      },
+      "refs": [
+        "pdep",
+        "155.27.31",
+        "159.37.38",
+        "148.89.98",
+        "137.184.196",
+        "120.39.50",
+        "201.42.60"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.read",
+      "fields": {
+        "capability_id": "host.care.byperson",
+        "context_id": "host.care.context.owner",
+        "object_id": "host.care.object.pet",
+        "entry": "Owners → Search → 主人姓名，或保存后返回 /owners/:id",
+        "before": "主人编号可用",
+        "input": "所选主人 id",
+        "action": "打开 Owner Information，等主人的姓名和联系方式加载，确认是目标主人。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.scope",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "Owner Information",
+            "when": "成功",
+            "what": "显示姓名、地址、城市和电话，详情同时携带该主人的宠物及就诊。"
+          },
+          {
+            "where": "详情页",
+            "when": "加载中或失败",
+            "what": "无结果时先取空对象。失败可见警告，不能仅据空宠物提示断定没有宠物。"
+          }
+        ],
+        "after": "成功后拿到主人名下的宠物及其就诊。"
+      },
+      "refs": [
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema",
+        "1.40.47",
+        "17.53.65",
+        "18.64.66",
+        "oroutes",
+        "bind",
+        "10.22.45",
+        "opets",
+        "69.7.20"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.read",
+      "fields": {
+        "behavior_id": "host.care.behavior.read",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId} · getOwner",
+        "mode": "sync",
+        "correlation": [
+          "路由 :id → ownerId"
+        ],
+        "mapping": [
+          "主人编号限定 owner.pets",
+          "pet.id 关联其 visits，owner.id 与 pet.id 分别映射成 ownerId 和 petId。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.scope",
+          "host.care.rule.failure"
+        ],
+        "result": "200 返回主人及嵌套成员，主人未找到返回 404。"
+      },
+      "refs": [
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.show",
+      "fields": {
+        "capability_id": "host.care.byperson",
+        "context_id": "host.care.context.owner",
+        "object_id": "host.care.object.pet",
+        "entry": "Owner Information → Pets and Visits",
+        "before": "该主人详情加载成功",
+        "input": "owner.pets",
+        "action": "在该主人名下按宠物逐一核对 Name、Birth Date 和 Type。",
+        "rule_ids": [
+          "host.care.rule.order",
+          "host.care.rule.scope"
+        ],
+        "observations": [
+          {
+            "where": "宠物区",
+            "when": "有宠物",
+            "what": "每只宠物独立显示名称、生日、类型名及 Edit Pet、Delete Pet、Add Visit。"
+          },
+          {
+            "where": "宠物区",
+            "when": "没有宠物",
+            "what": "This owner has no pets yet."
+          }
+        ],
+        "after": "可选中具体宠物继续操作。"
+      },
+      "refs": [
+        "opets",
+        "pbind",
+        "prow",
+        "pactions",
+        "pvisits",
+        "118.88.92"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.history",
+      "fields": {
+        "capability_id": "host.care.history",
+        "context_id": "host.care.context.pet",
+        "object_id": "host.care.object.visit",
+        "entry": "Pets and Visits 或 New Visit → Previous Visits",
+        "before": "已加载目标宠物",
+        "input": "当前宠物的 visits",
+        "action": "先确认主人和宠物，再在这只宠物下逐行核对 Visit Date 和 Description。",
+        "rule_ids": [
+          "host.care.rule.scope",
+          "host.care.rule.order"
+        ],
+        "observations": [
+          {
+            "where": "就诊表",
+            "when": "有记录",
+            "what": "每行显示日期、说明、Edit Visit、Delete Visit。就诊 id 用于跟踪，未单独展示。"
+          },
+          {
+            "where": "就诊区",
+            "when": "为空或输入为 null",
+            "what": "No visits yet."
+          }
+        ],
+        "after": "可按目标行选择编辑或删除。"
+      },
+      "refs": [
+        "opets",
+        "prow",
+        "pvisits",
+        "vprior",
+        "vbind",
+        "vrows",
+        "92.23.39",
+        "vempty",
+        "vorder"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.barepet",
+      "fields": {
+        "capability_id": "host.care.byperson",
+        "context_id": "host.care.context.standalone",
+        "object_id": "host.care.object.pet",
+        "entry": "/pets",
+        "before": "直接访问未带父级输入的独立路径",
+        "input": "仅路径，不额外传参",
+        "action": "打开 /pets 并查看可取得的数据。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "where": "/pets",
+            "when": "仅凭独立路径访问",
+            "what": "该路由挂载要求单只宠物输入的组件，路径未提供 pet，模板直接取 pet().name，组件未调用全量 API。"
+          }
+        ],
+        "after": "未建立完整的父级数据关联。"
+      },
+      "refs": [
+        "proutes",
+        "pbind",
+        "prow",
+        "psvc",
+        "4.33.42",
+        "bind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.barevisit",
+      "fields": {
+        "capability_id": "host.care.history",
+        "context_id": "host.care.context.standalone",
+        "object_id": "host.care.object.visit",
+        "entry": "/visits",
+        "before": "直接访问未带父级输入的独立路径",
+        "input": "仅路径，不额外传参",
+        "action": "打开 /visits 并查看可取得的数据。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "where": "/visits",
+            "when": "仅凭独立路径访问",
+            "what": "列表没有从父级取得 visits 时以空数组显示 No visits yet.，不会请求全部就诊。"
+          }
+        ],
+        "after": "未建立完整的父级数据关联。"
+      },
+      "refs": [
+        "vroutes",
+        "vbind",
+        "vempty",
+        "vsvc",
+        "4.33.42",
+        "bind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.barepa",
+      "fields": {
+        "capability_id": "host.care.addpet",
+        "context_id": "host.care.context.standalone",
+        "object_id": "host.care.object.pet",
+        "entry": "/pets/add",
+        "before": "直接访问未带父级输入的独立路径",
+        "input": "仅路径，不额外传参",
+        "action": "打开 /pets/add 并查看可取得的数据。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "where": "/pets/add",
+            "when": "仅凭独立路径访问",
+            "what": "路径没有主人 id，页面能请求类型，但无法单凭该路径取得主人。提交与返回需要 currentOwner.id。"
+          }
+        ],
+        "after": "未建立完整的父级数据关联。"
+      },
+      "refs": [
+        "proutes",
+        "ptypes",
+        "ppost",
+        "pback",
+        "4.33.42",
+        "bind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.bareva",
+      "fields": {
+        "capability_id": "host.care.addvisit",
+        "context_id": "host.care.context.standalone",
+        "object_id": "host.care.object.visit",
+        "entry": "/visits/add",
+        "before": "直接访问未带父级输入的独立路径",
+        "input": "仅路径，不额外传参",
+        "action": "打开 /visits/add 并查看可取得的数据。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "where": "/visits/add",
+            "when": "仅凭独立路径访问",
+            "what": "路径未提供宠物编号，无法单凭路径加载当前宠物与其主人。新增请求路径依赖宠物 ownerId 和 id。"
+          }
+        ],
+        "after": "未建立完整的父级数据关联。"
+      },
+      "refs": [
+        "vroutes",
+        "vload",
+        "vpost",
+        "vback",
+        "4.33.42",
+        "bind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.listpets",
+      "fields": {
+        "capability_id": "host.care.listpets",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.pet",
+        "entry": "GET /pets · listPets",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "无查询参数",
+        "action": "调用全部宠物列表，按宠物编号识别各条档案。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.jdbc"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "非空返回 200 和 Pet 数组，空集合由控制器返回 404，契约没有列出该空结果。"
+          }
+        ],
+        "after": "非空返回 200 和 Pet 数组，空集合由控制器返回 404，契约没有列出该空结果。"
+      },
+      "refs": [
+        "apiplist",
+        "211.845.866",
+        "plist",
+        "190.65.69",
+        "129.62.72",
+        "pmap",
+        "137.144.150",
+        "psvc",
+        "proutes",
+        "pbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.listpets",
+      "fields": {
+        "behavior_id": "host.care.behavior.listpets",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /pets · listPets",
+        "mode": "sync",
+        "correlation": [
+          "Pet.id",
+          "ownerId"
+        ],
+        "mapping": [
+          "获取全部宠物后映射为 Pet 数组，网页服务提供 getPets，独立 /pets 组件没有调用它。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.jdbc"
+        ],
+        "result": "非空返回 200 和 Pet 数组，空集合由控制器返回 404，契约没有列出该空结果。"
+      },
+      "refs": [
+        "apiplist",
+        "211.845.866",
+        "plist",
+        "190.65.69",
+        "129.62.72",
+        "pmap",
+        "137.144.150",
+        "psvc",
+        "proutes",
+        "pbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.pagepets",
+      "fields": {
+        "capability_id": "host.care.pagepets",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.pet",
+        "entry": "GET /v2/pets · listPetsPage",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "可选 page、size",
+        "action": "按页读取宠物，查看当前页内容及总数。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.page",
+          "host.care.rule.size",
+          "host.care.rule.jdbc"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "200 返回 content、page、size、totalElements、totalPages。没有按空结果返回 404 的分支。"
+          }
+        ],
+        "after": "200 返回 content、page、size、totalElements、totalPages。没有按空结果返回 404 的分支。"
+      },
+      "refs": [
+        "apippage",
+        "211.880.900",
+        "211.902.914",
+        "ppage",
+        "110.43.50",
+        "190.71.75",
+        "159.44.48",
+        "148.79.87",
+        "137.154.161",
+        "137.172.181",
+        "211.2151.2156"
+      ],
+      "gaps": [
+        "契约列出 400，所读控制器不足以确定所有越界参数的实际响应。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.pagepets",
+      "fields": {
+        "behavior_id": "host.care.behavior.pagepets",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /v2/pets · listPetsPage",
+        "mode": "sync",
+        "correlation": [
+          "page",
+          "size",
+          "content[].id"
+        ],
+        "mapping": [
+          "page 与 size 形成按 id 升序的分页请求，映射保留页信息。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.page",
+          "host.care.rule.size",
+          "host.care.rule.jdbc"
+        ],
+        "result": "200 返回 content、page、size、totalElements、totalPages。没有按空结果返回 404 的分支。"
+      },
+      "refs": [
+        "apippage",
+        "211.880.900",
+        "211.902.914",
+        "ppage",
+        "110.43.50",
+        "190.71.75",
+        "159.44.48",
+        "148.79.87",
+        "137.154.161",
+        "137.172.181",
+        "211.2151.2156"
+      ],
+      "gaps": [
+        "契约列出 400，所读控制器不足以确定所有越界参数的实际响应。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.ownedpet",
+      "fields": {
+        "capability_id": "host.care.ownedpet",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.pet",
+        "entry": "GET /owners/{ownerId}/pets/{petId} · getOwnersPet",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "ownerId、petId",
+        "action": "在给定主人的宠物中按 id 查找一只。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.ownerlink",
+          "host.care.rule.scope"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "命中返回 200 与宠物。主人不存在、宠物不存在或不在该主人名下均走 404 分支。"
+          }
+        ],
+        "after": "命中返回 200 与宠物。主人不存在、宠物不存在或不在该主人名下均走 404 分支。"
+      },
+      "refs": [
+        "apipown",
+        "211.418.436",
+        "powned",
+        "118.133.135",
+        "ofetch",
+        "pmap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.ownedpet",
+      "fields": {
+        "behavior_id": "host.care.behavior.ownedpet",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId}/pets/{petId} · getOwnersPet",
+        "mode": "sync",
+        "correlation": [
+          "主人 ownerId",
+          "集合成员 pet.id"
+        ],
+        "mapping": [
+          "先取主人，再限于其宠物集合查找对应编号。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.ownerlink",
+          "host.care.rule.scope"
+        ],
+        "result": "命中返回 200 与宠物。主人不存在、宠物不存在或不在该主人名下均走 404 分支。"
+      },
+      "refs": [
+        "apipown",
+        "211.418.436",
+        "powned",
+        "118.133.135",
+        "ofetch",
+        "pmap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.editowned",
+      "fields": {
+        "capability_id": "host.care.editowned",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.pet",
+        "entry": "PUT /owners/{ownerId}/pets/{petId} · updateOwnersPet",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "ownerId、petId 和 PetFields",
+        "action": "按双编号提交名称、生日、类型。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.ownerlink",
+          "host.care.rule.petpattern",
+          "host.care.rule.age",
+          "host.care.rule.type",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "任一对象查不到返回 404。两者存在时按宠物编号更新三个字段，成功 204，原主人关系保留。"
+          }
+        ],
+        "after": "任一对象查不到返回 404。两者存在时按宠物编号更新三个字段，成功 204，原主人关系保留。"
+      },
+      "refs": [
+        "apipownedit",
+        "211.500.509",
+        "pownedit",
+        "psave",
+        "148.63.70",
+        "137.103.113",
+        "pput"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.editowned",
+      "fields": {
+        "behavior_id": "host.care.behavior.editowned",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "PUT /owners/{ownerId}/pets/{petId} · updateOwnersPet",
+        "mode": "sync",
+        "correlation": [
+          "ownerId 仅用于查存在性",
+          "petId 定位实际更新对象"
+        ],
+        "mapping": [
+          "控制器先查主人，再独立查宠物，未验证两者归属。网页编辑使用 /pets/{petId}。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.ownerlink",
+          "host.care.rule.petpattern",
+          "host.care.rule.age",
+          "host.care.rule.type",
+          "host.care.rule.failure"
+        ],
+        "result": "任一对象查不到返回 404。两者存在时按宠物编号更新三个字段，成功 204，原主人关系保留。"
+      },
+      "refs": [
+        "apipownedit",
+        "211.500.509",
+        "pownedit",
+        "psave",
+        "148.63.70",
+        "137.103.113",
+        "pput"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.listvisits",
+      "fields": {
+        "capability_id": "host.care.listvisits",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.visit",
+        "entry": "GET /visits · listVisits",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "无查询参数",
+        "action": "调用全部就诊列表，按 petId 区分归属。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "非空返回 200 和 Visit 数组。空集合返回 404，契约未列该空结果。"
+          }
+        ],
+        "after": "非空返回 200 和 Visit 数组。空集合返回 404，契约未列该空结果。"
+      },
+      "refs": [
+        "apivlist",
+        "211.1100.1122",
+        "vlist",
+        "190.89.93",
+        "134.43.51",
+        "144.120.126",
+        "153.73.77",
+        "vmap",
+        "vsvc",
+        "vroutes",
+        "vbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.listvisits",
+      "fields": {
+        "behavior_id": "host.care.behavior.listvisits",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /visits · listVisits",
+        "mode": "sync",
+        "correlation": [
+          "Visit.id",
+          "petId"
+        ],
+        "mapping": [
+          "全部就诊映射为带 petId 的记录。网页服务提供 getVisits，独立列表按输入展示。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.failure"
+        ],
+        "result": "非空返回 200 和 Visit 数组。空集合返回 404，契约未列该空结果。"
+      },
+      "refs": [
+        "apivlist",
+        "211.1100.1122",
+        "vlist",
+        "190.89.93",
+        "134.43.51",
+        "144.120.126",
+        "153.73.77",
+        "vmap",
+        "vsvc",
+        "vroutes",
+        "vbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.postvisit",
+      "fields": {
+        "capability_id": "host.care.postvisit",
+        "context_id": "host.care.context.api",
+        "object_id": "host.care.object.visit",
+        "entry": "POST /visits · addVisit",
+        "before": "按接口调用，未依赖详情页控件。",
+        "input": "Visit 中的宠物编号 petId、日期 date 和说明 description",
+        "action": "用独立接口为指定宠物登记就诊，保留响应中的新编号。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.vdate",
+          "host.care.rule.desc",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "接口响应",
+            "when": "请求完成",
+            "what": "控制器保存后返回 201、就诊对象和 Location。契约列出 200。控制器没有预先查询宠物，外键冲突如触发数据完整性异常则返回 404。"
+          }
+        ],
+        "after": "控制器保存后返回 201、就诊对象和 Location。契约列出 200。控制器没有预先查询宠物，外键冲突如触发数据完整性异常则返回 404。"
+      },
+      "refs": [
+        "apivadd",
+        "211.1133.1152",
+        "211.2290.2314",
+        "vcreate",
+        "vmap",
+        "vsave",
+        "175.12.16",
+        "201.54.59",
+        "153.50.57",
+        "144.128.137",
+        "134.43.51",
+        "167.30.32",
+        "vpost"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.postvisit",
+      "fields": {
+        "behavior_id": "host.care.behavior.postvisit",
+        "sender": "外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "POST /visits · addVisit",
+        "mode": "sync",
+        "correlation": [
+          "petId",
+          "返回 visit.id"
+        ],
+        "mapping": [
+          "Visit.id 在契约中只读，petId 映射为 pet.id。新记录持久化后由实体编号构造 Location。",
+          "网页 Add Visit 发往嵌套路由。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.vdate",
+          "host.care.rule.desc",
+          "host.care.rule.failure"
+        ],
+        "result": "控制器保存后返回 201、就诊对象和 Location。契约列出 200。控制器没有预先查询宠物，外键冲突如触发数据完整性异常则返回 404。"
+      },
+      "refs": [
+        "apivadd",
+        "211.1133.1152",
+        "211.2290.2314",
+        "vcreate",
+        "vmap",
+        "vsave",
+        "175.12.16",
+        "201.54.59",
+        "153.50.57",
+        "144.128.137",
+        "134.43.51",
+        "167.30.32",
+        "vpost"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.getpet",
+      "fields": {
+        "capability_id": "host.care.getpet",
+        "context_id": "host.care.context.pet",
+        "object_id": "host.care.object.pet",
+        "entry": "Pets and Visits → Edit Pet 或 Add Visit，也可由 Edit Visit 的关联宠物进入，也可直接按宠物编号请求档案",
+        "before": "已取得宠物编号",
+        "input": "选中宠物 id 或就诊返回的 petId",
+        "action": "选择对应宠物的操作，或按编号调用详情接口，核对加载的宠物及其所属主人。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "宠物详情接口",
+            "when": "命中",
+            "what": "返回名称、生日、类型及 ownerId，页面随后凭 ownerId 读取主人。"
+          },
+          {
+            "where": "宠物详情接口",
+            "when": "不存在",
+            "what": "404，无法从该响应取得主人编号。"
+          }
+        ],
+        "after": "得到目标宠物资料及 ownerId。"
+      },
+      "refs": [
+        "psvc",
+        "38.32.37",
+        "apipget",
+        "pget",
+        "190.206.210",
+        "190.257.263",
+        "pmap",
+        "137.89.100",
+        "148.58.61",
+        "129.54.62",
+        "pnext",
+        "pload",
+        "vload",
+        "veditload",
+        "85.26.32",
+        "88.26.32"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.getpet",
+      "fields": {
+        "behavior_id": "host.care.behavior.getpet",
+        "sender": "诊所网页或外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /pets/{petId} · getPet",
+        "mode": "sync",
+        "correlation": [
+          "pet.id 或 visit.petId → petId",
+          "pet.owner.id → ownerId"
+        ],
+        "mapping": [
+          "宠物详情带关联就诊，网页按返回的 ownerId 查主人。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id"
+        ],
+        "result": "200 返回宠物，查无对应宠物返回 404。"
+      },
+      "refs": [
+        "psvc",
+        "38.32.37",
+        "apipget",
+        "pget",
+        "190.206.210",
+        "190.257.263",
+        "pmap",
+        "137.89.100",
+        "148.58.61",
+        "129.54.62",
+        "pload",
+        "vload",
+        "veditload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.getvisit",
+      "fields": {
+        "capability_id": "host.care.getvisit",
+        "context_id": "host.care.context.visit",
+        "object_id": "host.care.object.visit",
+        "entry": "指定宠物就诊行 → Edit Visit，或按编号请求就诊",
+        "before": "已有就诊编号",
+        "input": "visit.id",
+        "action": "打开对应记录，确认日期与说明。通过接口读取时同时核对响应的就诊编号和 petId，网页会沿 petId 加载宠物。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "就诊详情",
+            "when": "找到",
+            "what": "200 返回就诊编号、日期、说明和 petId。"
+          },
+          {
+            "where": "就诊详情",
+            "when": "找不到",
+            "what": "404，不能继续由该记录取得所属宠物。"
+          }
+        ],
+        "after": "取得原始就诊数据及宠物编号。"
+      },
+      "refs": [
+        "vsvc",
+        "94.32.37",
+        "apivget",
+        "vget",
+        "190.83.87",
+        "vmap",
+        "144.105.117",
+        "144.150.161",
+        "144.167.175",
+        "153.68.71",
+        "vrows",
+        "vbind",
+        "vroutes",
+        "veditload",
+        "89.73.80"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.getvisit",
+      "fields": {
+        "behavior_id": "host.care.behavior.getvisit",
+        "sender": "就诊编辑页或外部接口调用方",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /visits/{visitId} · getVisit",
+        "mode": "sync",
+        "correlation": [
+          "visit.id → visitId",
+          "visit.pet.id → petId"
+        ],
+        "mapping": [
+          "按编号取单条就诊，返回日期、说明和所属宠物编号。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id"
+        ],
+        "result": "命中 200，缺失 404。"
+      },
+      "refs": [
+        "vsvc",
+        "94.32.37",
+        "apivget",
+        "vget",
+        "190.83.87",
+        "vmap",
+        "144.105.117",
+        "144.150.161",
+        "144.167.175",
+        "153.68.71",
+        "vbind",
+        "veditload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.pa",
+      "fields": {
+        "capability_id": "host.care.addpet",
+        "context_id": "host.care.context.addpet",
+        "object_id": "host.care.object.pet",
+        "entry": "Owner Information → Add New Pet",
+        "before": "已选择对应操作",
+        "input": "主人 id",
+        "action": "点击 Add New Pet，确认只读 Owner，等 Type 选项加载。",
+        "rule_ids": [
+          "host.care.rule.timing",
+          "host.care.rule.buttons",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "表单",
+            "when": "加载期间及加载完成后",
+            "what": "Name 和 Type 初值为空字符串，Birth Date 为空。主人和类型独立读取，错误区优先显示提交、类型、主人错误。"
+          }
+        ],
+        "after": "主人成功加载后具备返回其详情所需的编号。"
+      },
+      "refs": [
+        "oactions",
+        "onext",
+        "oroutes",
+        "ptypes",
+        "30.66.76",
+        "29.21.30",
+        "ptypeopt",
+        "bind",
+        "osvc",
+        "osingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.patypes",
+      "fields": {
+        "behavior_id": "host.care.behavior.pa",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /pettypes · listPetTypes",
+        "mode": "sync",
+        "correlation": [
+          "类型 id"
+        ],
+        "mapping": [
+          "名称显示为选项，id 对应表单 typeId。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.type",
+          "host.care.rule.failure"
+        ],
+        "result": "200 返回类型选项，空集合返回 404，加载失败时页面可显示错误。"
+      },
+      "refs": [
+        "oactions",
+        "onext",
+        "oroutes",
+        "ptypes",
+        "30.66.76",
+        "29.21.30",
+        "ptypeopt",
+        "51.37.51",
+        "211.586.595",
+        "174.50.58",
+        "190.152.156"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.paowner",
+      "fields": {
+        "behavior_id": "host.care.behavior.pa",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId} · getOwner",
+        "mode": "sync",
+        "correlation": [
+          "主人路由 id"
+        ],
+        "mapping": [
+          "主人姓名供表单展示，主人 id 用于返回详情。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.timing"
+        ],
+        "result": "200 取得主人，主人不存在返回 404。"
+      },
+      "refs": [
+        "oactions",
+        "onext",
+        "oroutes",
+        "ptypes",
+        "30.66.76",
+        "29.21.30",
+        "ptypeopt",
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.pe",
+      "fields": {
+        "capability_id": "host.care.editpet",
+        "context_id": "host.care.context.pet",
+        "object_id": "host.care.object.pet",
+        "entry": "Edit Pet → Pet",
+        "before": "已选择对应操作",
+        "input": "原宠物资料和 ownerId",
+        "action": "确认只读 Owner 和当前类型，检查已有名称、生日与下拉选项。",
+        "rule_ids": [
+          "host.care.rule.timing",
+          "host.care.rule.buttons",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "表单",
+            "when": "加载期间及加载完成后",
+            "what": "编辑副本加载原名称、生日和转成字符串的类型 id。左侧只读类型仍来自原宠物，类型列表另行加载。"
+          }
+        ],
+        "after": "主人成功加载后具备返回其详情所需的编号。"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "proutes",
+        "pload",
+        "33.75.87",
+        "32.21.30",
+        "32.70.81",
+        "bind",
+        "osvc",
+        "osingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.petypes",
+      "fields": {
+        "behavior_id": "host.care.behavior.pe",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /pettypes · listPetTypes",
+        "mode": "sync",
+        "correlation": [
+          "类型 id"
+        ],
+        "mapping": [
+          "名称显示为选项，id 对应表单 typeId。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.type",
+          "host.care.rule.failure"
+        ],
+        "result": "200 返回类型选项，空集合返回 404，加载失败时页面可显示错误。"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "proutes",
+        "pload",
+        "33.75.87",
+        "32.21.30",
+        "32.70.81",
+        "51.37.51",
+        "211.586.595",
+        "174.50.58",
+        "190.152.156"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.peowner",
+      "fields": {
+        "behavior_id": "host.care.behavior.pe",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId} · getOwner",
+        "mode": "sync",
+        "correlation": [
+          "所加载宠物的 ownerId"
+        ],
+        "mapping": [
+          "主人姓名供表单展示，主人 id 用于返回详情。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.timing"
+        ],
+        "result": "200 取得主人，主人不存在返回 404。"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "proutes",
+        "pload",
+        "33.75.87",
+        "32.21.30",
+        "32.70.81",
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.va",
+      "fields": {
+        "capability_id": "host.care.addvisit",
+        "context_id": "host.care.context.addvisit",
+        "object_id": "host.care.object.visit",
+        "entry": "Add Visit → New Visit",
+        "before": "已选择对应操作",
+        "input": "当前宠物和 ownerId",
+        "action": "检查宠物姓名、生日、类型、主人以及 Previous Visits。",
+        "rule_ids": [
+          "host.care.rule.timing",
+          "host.care.rule.buttons",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "表单",
+            "when": "加载期间及加载完成后",
+            "what": "按宠物 ownerId 加载主人，Date 初值为空，Description 初值为空字符串，既往就诊来自当前宠物。"
+          }
+        ],
+        "after": "主人成功加载后具备返回其详情所需的编号。"
+      },
+      "refs": [
+        "pnext",
+        "proutes",
+        "vload",
+        "86.66.76",
+        "85.21.32",
+        "vprior",
+        "bind",
+        "osvc",
+        "osingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.vaowner",
+      "fields": {
+        "behavior_id": "host.care.behavior.va",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId} · getOwner",
+        "mode": "sync",
+        "correlation": [
+          "所加载宠物的 ownerId"
+        ],
+        "mapping": [
+          "主人姓名供表单展示，主人 id 用于返回详情。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.timing"
+        ],
+        "result": "200 取得主人，主人不存在返回 404。"
+      },
+      "refs": [
+        "pnext",
+        "proutes",
+        "vload",
+        "86.66.76",
+        "85.21.32",
+        "vprior",
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.ve",
+      "fields": {
+        "capability_id": "host.care.editvisit",
+        "context_id": "host.care.context.visit",
+        "object_id": "host.care.object.visit",
+        "entry": "Edit Visit → /visits/:id/edit",
+        "before": "已选择对应操作",
+        "input": "目标就诊、宠物和 ownerId",
+        "action": "核对宠物、主人和已载入的日期及说明。",
+        "rule_ids": [
+          "host.care.rule.timing",
+          "host.care.rule.buttons",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "表单",
+            "when": "加载期间及加载完成后",
+            "what": "先按 visit.petId 读宠物，再按 pet.ownerId 读主人。日期和说明从就诊复制到编辑区。错误区只取提交或就诊读取错误。"
+          }
+        ],
+        "after": "主人成功加载后具备返回其详情所需的编号。"
+      },
+      "refs": [
+        "vbind",
+        "vroutes",
+        "veditload",
+        "89.73.85",
+        "88.21.32",
+        "bind",
+        "osvc",
+        "osingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.veowner",
+      "fields": {
+        "behavior_id": "host.care.behavior.ve",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "GET /owners/{ownerId} · getOwner",
+        "mode": "sync",
+        "correlation": [
+          "所加载宠物的 ownerId"
+        ],
+        "mapping": [
+          "主人姓名供表单展示，主人 id 用于返回详情。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.timing"
+        ],
+        "result": "200 取得主人，主人不存在返回 404。"
+      },
+      "refs": [
+        "vbind",
+        "vroutes",
+        "veditload",
+        "89.73.85",
+        "88.21.32",
+        "oread",
+        "osvc",
+        "19.32.37",
+        "211.206.219",
+        "osingle",
+        "190.200.204",
+        "ofetch",
+        "opersist",
+        "omap",
+        "pmap",
+        "prel",
+        "vmap",
+        "211.2057.2066",
+        "vschema"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.addpet",
+      "fields": {
+        "capability_id": "host.care.addpet",
+        "context_id": "host.care.context.addpet",
+        "object_id": "host.care.object.pet",
+        "entry": "Save Pet",
+        "before": "已确认所属主人和目标资料，表单可以提交。",
+        "input": "Name、Birth Date、Type",
+        "action": "填写或修改 Name、Birth Date、Type，点击 Save Pet。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.buttons",
+          "host.care.rule.timing",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.petname",
+          "host.care.rule.petpattern",
+          "host.care.rule.birth",
+          "host.care.rule.age",
+          "host.care.rule.type"
+        ],
+        "observations": [
+          {
+            "where": "服务响应",
+            "when": "处理请求",
+            "what": "201 返回已保存宠物及 Location。主人不存在返回 404。"
+          },
+          {
+            "where": "表单",
+            "when": "请求成功",
+            "what": "按已加载主人编号返回详情，未直接将响应追加到当前页面。"
+          },
+          {
+            "where": "表单",
+            "when": "提交抛错",
+            "what": "捕获错误并展示，未进入成功导航。"
+          }
+        ],
+        "after": "成功保存后重新打开该主人详情，实际显示还依赖详情请求成功。",
+        "transition": {
+          "from_state": "待登记",
+          "to_state": "已保存"
+        }
+      },
+      "refs": [
+        "paddbtn",
+        "padd",
+        "pback",
+        "ppost",
+        "apipadd",
+        "211.379.393",
+        "pcreate",
+        "110.32.35",
+        "175.12.16",
+        "psave",
+        "137.103.113",
+        "137.119.126",
+        "148.63.70",
+        "29.21.24",
+        "30.73.76"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.addpet",
+      "fields": {
+        "behavior_id": "host.care.behavior.addpet",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "POST /owners/{ownerId}/pets · addPetToOwner",
+        "mode": "sync",
+        "correlation": [
+          "pet.owner.id → ownerId"
+        ],
+        "mapping": [
+          "从当前主人取路径编号。发送 id=null、owner、名称、日期和类型。PetFields 映射忽略 id、owner、visits，服务绑定路径主人。",
+          "日期按 YYYY-MM-DD 发送。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.petname",
+          "host.care.rule.petpattern",
+          "host.care.rule.birth",
+          "host.care.rule.age",
+          "host.care.rule.type"
+        ],
+        "result": "201 返回已保存宠物及 Location。主人不存在返回 404。"
+      },
+      "refs": [
+        "paddbtn",
+        "padd",
+        "pback",
+        "ppost",
+        "apipadd",
+        "211.379.393",
+        "pcreate",
+        "110.32.35",
+        "175.12.16",
+        "psave",
+        "137.103.113",
+        "137.119.126",
+        "148.63.70"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.editpet",
+      "fields": {
+        "capability_id": "host.care.editpet",
+        "context_id": "host.care.context.pet",
+        "object_id": "host.care.object.pet",
+        "entry": "Update Pet",
+        "before": "已确认所属主人和目标资料，表单可以提交。",
+        "input": "Name、Birth Date、Type",
+        "action": "填写或修改 Name、Birth Date、Type，点击 Update Pet。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.buttons",
+          "host.care.rule.timing",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.petname",
+          "host.care.rule.petpattern",
+          "host.care.rule.birth",
+          "host.care.rule.age",
+          "host.care.rule.type"
+        ],
+        "observations": [
+          {
+            "where": "服务响应",
+            "when": "处理请求",
+            "what": "成功控制器给 204，契约列出 200 与宠物。找不到宠物返回 404。"
+          },
+          {
+            "where": "表单",
+            "when": "请求成功",
+            "what": "按已加载主人编号返回详情，未直接将响应追加到当前页面。"
+          },
+          {
+            "where": "表单",
+            "when": "提交抛错",
+            "what": "捕获错误并展示，未进入成功导航。"
+          }
+        ],
+        "after": "成功保存后重新打开该主人详情，实际显示还依赖详情请求成功。",
+        "transition": {
+          "from_state": "已保存",
+          "to_state": "已保存"
+        }
+      },
+      "refs": [
+        "peditbtn",
+        "pedit",
+        "preturn",
+        "pput",
+        "apipedit",
+        "211.996.1015",
+        "211.2197.2216",
+        "pmap",
+        "pupdate",
+        "psave",
+        "137.109.125",
+        "148.63.70",
+        "32.21.24",
+        "33.84.87"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.editpet",
+      "fields": {
+        "behavior_id": "host.care.behavior.editpet",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "PUT /pets/{petId} · updatePet",
+        "mode": "sync",
+        "correlation": [
+          "载入的 pet.id → petId"
+        ],
+        "mapping": [
+          "请求构造 id、原宠物的 owner、名称、日期和类型。详情契约给的是 ownerId，不保证存在 owner 对象。服务以路径编号定位，仅改名称、生日和类型，保留主人和原就诊。",
+          "日期按 YYYY-MM-DD 发送。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.petname",
+          "host.care.rule.petpattern",
+          "host.care.rule.birth",
+          "host.care.rule.age",
+          "host.care.rule.type"
+        ],
+        "result": "成功控制器给 204，契约列出 200 与宠物。找不到宠物返回 404。"
+      },
+      "refs": [
+        "peditbtn",
+        "pedit",
+        "preturn",
+        "pput",
+        "apipedit",
+        "211.996.1015",
+        "211.2197.2216",
+        "pmap",
+        "pupdate",
+        "psave",
+        "137.109.125",
+        "148.63.70"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.addvisit",
+      "fields": {
+        "capability_id": "host.care.addvisit",
+        "context_id": "host.care.context.addvisit",
+        "object_id": "host.care.object.visit",
+        "entry": "Add Visit",
+        "before": "已确认所属主人和目标资料，表单可以提交。",
+        "input": "Date、Description",
+        "action": "填写或修改 Date、Description，点击 Add Visit。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.buttons",
+          "host.care.rule.timing",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.vdate",
+          "host.care.rule.desc",
+          "host.care.rule.ownerlink"
+        ],
+        "observations": [
+          {
+            "where": "服务响应",
+            "when": "处理请求",
+            "what": "201 返回就诊和 Location。契约写有主人名下找不到宠物时 404，控制器并未核对该组合。宠物外键冲突若触发完整性异常可返回 404。"
+          },
+          {
+            "where": "表单",
+            "when": "请求成功",
+            "what": "按已加载主人编号返回详情，未直接将响应追加到当前页面。"
+          },
+          {
+            "where": "表单",
+            "when": "提交抛错",
+            "what": "捕获错误并展示，未进入成功导航。"
+          }
+        ],
+        "after": "成功保存后重新打开该主人详情，实际显示还依赖详情请求成功。",
+        "transition": {
+          "from_state": "待登记",
+          "to_state": "已保存"
+        }
+      },
+      "refs": [
+        "vprior",
+        "vadd",
+        "vback",
+        "vpost",
+        "apivown",
+        "211.554.567",
+        "211.574.579",
+        "vown",
+        "vmap",
+        "vsave",
+        "175.12.16",
+        "vrel",
+        "201.54.59",
+        "144.76.82",
+        "144.128.137",
+        "153.50.57",
+        "85.21.24",
+        "86.73.76"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.addvisit",
+      "fields": {
+        "behavior_id": "host.care.behavior.addvisit",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "POST /owners/{ownerId}/pets/{petId}/visits · addVisitToOwner",
+        "mode": "sync",
+        "correlation": [
+          "当前 pet.ownerId、pet.id → ownerId、petId"
+        ],
+        "mapping": [
+          "发送 id=null、pet、日期和说明。VisitFields 映射忽略 id 与 pet，服务按路径 petId 另建引用。未按 ownerId 查归属。",
+          "日期按 YYYY-MM-DD 发送。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.vdate",
+          "host.care.rule.desc",
+          "host.care.rule.ownerlink"
+        ],
+        "result": "201 返回就诊和 Location。契约写有主人名下找不到宠物时 404，控制器并未核对该组合。宠物外键冲突若触发完整性异常可返回 404。"
+      },
+      "refs": [
+        "vprior",
+        "vadd",
+        "vback",
+        "vpost",
+        "apivown",
+        "211.554.567",
+        "211.574.579",
+        "vown",
+        "vmap",
+        "vsave",
+        "175.12.16",
+        "vrel",
+        "201.54.59",
+        "144.76.82",
+        "144.128.137",
+        "153.50.57"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.editvisit",
+      "fields": {
+        "capability_id": "host.care.editvisit",
+        "context_id": "host.care.context.visit",
+        "object_id": "host.care.object.visit",
+        "entry": "Update Visit",
+        "before": "已确认所属主人和目标资料，表单可以提交。",
+        "input": "Date、Description",
+        "action": "填写或修改 Date、Description，点击 Update Visit。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.buttons",
+          "host.care.rule.timing",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.vdate",
+          "host.care.rule.desc"
+        ],
+        "observations": [
+          {
+            "where": "服务响应",
+            "when": "处理请求",
+            "what": "成功控制器给 204，契约列出 200 与就诊。找不到就诊返回 404。"
+          },
+          {
+            "where": "表单",
+            "when": "请求成功",
+            "what": "按已加载主人编号返回详情，未直接将响应追加到当前页面。"
+          },
+          {
+            "where": "表单",
+            "when": "提交抛错",
+            "what": "捕获错误并展示，未进入成功导航。"
+          }
+        ],
+        "after": "成功保存后重新打开该主人详情，实际显示还依赖详情请求成功。",
+        "transition": {
+          "from_state": "已保存",
+          "to_state": "已保存"
+        }
+      },
+      "refs": [
+        "veditbtn",
+        "vedit",
+        "vreturn",
+        "vput",
+        "apivedit",
+        "211.1247.1266",
+        "vupdate",
+        "vsave",
+        "144.128.137",
+        "153.50.57",
+        "88.21.24",
+        "89.82.85"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.editvisit",
+      "fields": {
+        "behavior_id": "host.care.behavior.editvisit",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "PUT /visits/{visitId} · updateVisit",
+        "mode": "sync",
+        "correlation": [
+          "载入的 visit.id → visitId"
+        ],
+        "mapping": [
+          "发送已载入的就诊编号、当前宠物和编辑值。服务按路径就诊编号查询，只修改日期、说明，保留原宠物。",
+          "日期按 YYYY-MM-DD 发送。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.date",
+          "host.care.rule.vdate",
+          "host.care.rule.desc"
+        ],
+        "result": "成功控制器给 204，契约列出 200 与就诊。找不到就诊返回 404。"
+      },
+      "refs": [
+        "veditbtn",
+        "vedit",
+        "vreturn",
+        "vput",
+        "apivedit",
+        "211.1247.1266",
+        "vupdate",
+        "vsave",
+        "144.128.137",
+        "153.50.57"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.deletepet",
+      "fields": {
+        "capability_id": "host.care.deletepet",
+        "context_id": "host.care.context.pet",
+        "object_id": "host.care.object.pet",
+        "entry": "宠物区 → Delete Pet",
+        "before": "选中已有记录",
+        "input": "所选行 id",
+        "action": "点击该行的 Delete Pet。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.cascade"
+        ],
+        "observations": [
+          {
+            "where": "宠物区",
+            "when": "请求成功",
+            "what": "隐藏整只宠物及就诊区域。父级 pets 数组未同步移除，删除最后一只时不能靠立即出现无宠物文案验证。"
+          },
+          {
+            "where": "宠物区",
+            "when": "请求失败",
+            "what": "显示错误，未进入成功移除分支。"
+          }
+        ],
+        "after": "成功后仅更新本地展示，持久化结果需另行读取。",
+        "transition": {
+          "from_state": "已保存",
+          "to_state": "已删除"
+        }
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "pdel",
+        "apipdel",
+        "211.1056.1069",
+        "pdelete",
+        "190.77.81",
+        "pdep",
+        "36.19.23",
+        "opets"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.deletepet",
+      "fields": {
+        "behavior_id": "host.care.behavior.deletepet",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "DELETE /pets/{petId} · deletePet",
+        "mode": "sync",
+        "correlation": [
+          "所选 pet.id"
+        ],
+        "mapping": [
+          "按路径编号查询，存在时删除该宠物和关联就诊。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure",
+          "host.care.rule.cascade"
+        ],
+        "result": "控制器成功返回 204，契约列出 200 与对象。查无记录时返回 404。"
+      },
+      "refs": [
+        "pactions",
+        "pnext",
+        "pdel",
+        "apipdel",
+        "211.1056.1069",
+        "pdelete",
+        "190.77.81",
+        "pdep",
+        "36.19.23",
+        "opets"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.care.behavior.deletevisit",
+      "fields": {
+        "capability_id": "host.care.deletevisit",
+        "context_id": "host.care.context.visit",
+        "object_id": "host.care.object.visit",
+        "entry": "就诊表 → Delete Visit",
+        "before": "选中已有记录",
+        "input": "所选行 id",
+        "action": "点击该行的 Delete Visit。",
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure"
+        ],
+        "observations": [
+          {
+            "where": "就诊表",
+            "when": "请求成功",
+            "what": "从本地副本按对象引用过滤该行。删完最后一行显示 No visits yet.，未重新请求主人。"
+          },
+          {
+            "where": "就诊表",
+            "when": "请求失败",
+            "what": "显示错误，未进入成功移除分支。"
+          }
+        ],
+        "after": "成功后仅更新本地展示，持久化结果需另行读取。",
+        "transition": {
+          "from_state": "已保存",
+          "to_state": "已删除"
+        }
+      },
+      "refs": [
+        "vprior",
+        "pvisits",
+        "vrows",
+        "vbind",
+        "vdrop",
+        "vdel",
+        "apivdel",
+        "211.1307.1319",
+        "vdelete",
+        "190.95.99",
+        "169.27.31",
+        "167.30.32",
+        "168.37.43",
+        "153.79.82",
+        "144.140.145",
+        "92.19.24",
+        "vempty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.care.call.deletevisit",
+      "fields": {
+        "behavior_id": "host.care.behavior.deletevisit",
+        "sender": "诊所网页",
+        "receiver": "诊所 REST 服务",
+        "operation": "DELETE /visits/{visitId} · deleteVisit",
+        "mode": "sync",
+        "correlation": [
+          "所选 visit.id"
+        ],
+        "mapping": [
+          "按路径编号查询，存在时只删除目标就诊。"
+        ],
+        "rule_ids": [
+          "host.care.rule.access",
+          "host.care.rule.id",
+          "host.care.rule.failure"
+        ],
+        "result": "控制器成功返回 204，契约列出 200 与对象。查无记录时返回 404。"
+      },
+      "refs": [
+        "vprior",
+        "pvisits",
+        "vrows",
+        "vbind",
+        "vdrop",
+        "vdel",
+        "apivdel",
+        "211.1307.1319",
+        "vdelete",
+        "190.95.99",
+        "169.27.31",
+        "167.30.32",
+        "168.37.43",
+        "153.79.82",
+        "144.140.145",
+        "92.19.24",
+        "vempty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.byperson.addpet",
+      "fields": {
+        "from_id": "host.care.byperson",
+        "to_id": "host.care.addpet",
+        "kind": "提供主人编号",
+        "reason": "Add New Pet 携带主人 id。"
+      },
+      "refs": [
+        "oactions",
+        "onext",
+        "oroutes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.byperson.history",
+      "fields": {
+        "from_id": "host.care.byperson",
+        "to_id": "host.care.history",
+        "kind": "提供就诊集合",
+        "reason": "按主人、宠物逐级传递就诊。"
+      },
+      "refs": [
+        "opets",
+        "pvisits",
+        "vbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.listpets.getpet",
+      "fields": {
+        "from_id": "host.care.listpets",
+        "to_id": "host.care.getpet",
+        "kind": "提供编号",
+        "reason": "完整列表的宠物编号可用于单宠请求。"
+      },
+      "refs": [
+        "plist",
+        "pmap",
+        "apipget",
+        "211.2190.2197"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.pagepets.getpet",
+      "fields": {
+        "from_id": "host.care.pagepets",
+        "to_id": "host.care.getpet",
+        "kind": "提供编号",
+        "reason": "分页内容中的宠物编号可用于单宠请求。"
+      },
+      "refs": [
+        "ppage",
+        "110.43.50",
+        "apipget",
+        "211.2190.2197"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.getpet.ownedpet",
+      "fields": {
+        "from_id": "host.care.getpet",
+        "to_id": "host.care.ownedpet",
+        "kind": "提供归属编号",
+        "reason": "可按档案内的主人编号和宠物编号核对归属。"
+      },
+      "refs": [
+        "pmap",
+        "powned"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.ownedpet.editowned",
+      "fields": {
+        "from_id": "host.care.ownedpet",
+        "to_id": "host.care.editowned",
+        "kind": "校验范围不同",
+        "reason": "嵌套查询限定归属，嵌套更新仅分别确认存在。"
+      },
+      "refs": [
+        "powned",
+        "pownedit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.getpet.editpet",
+      "fields": {
+        "from_id": "host.care.getpet",
+        "to_id": "host.care.editpet",
+        "kind": "提供原始档案",
+        "reason": "读取宠物及主人后可修改原宠物。"
+      },
+      "refs": [
+        "pload",
+        "pedit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.byperson.deletepet",
+      "fields": {
+        "from_id": "host.care.byperson",
+        "to_id": "host.care.deletepet",
+        "kind": "提供操作入口",
+        "reason": "在目标宠物区选择删除。"
+      },
+      "refs": [
+        "pactions",
+        "pnext"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.deletepet.history",
+      "fields": {
+        "from_id": "host.care.deletepet",
+        "to_id": "host.care.history",
+        "kind": "级联删除",
+        "reason": "删除目标宠物时一并删除所属就诊。"
+      },
+      "refs": [
+        "pdep",
+        "pvisits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.getpet.addvisit",
+      "fields": {
+        "from_id": "host.care.getpet",
+        "to_id": "host.care.addvisit",
+        "kind": "提供两级编号",
+        "reason": "就诊请求路径取自当前宠物 id 和 ownerId。"
+      },
+      "refs": [
+        "vload",
+        "vpost"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.addvisit.history",
+      "fields": {
+        "from_id": "host.care.addvisit",
+        "to_id": "host.care.history",
+        "kind": "复用历史视图",
+        "reason": "New Visit 同时展示当前宠物的既往就诊。"
+      },
+      "refs": [
+        "vprior",
+        "vbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.listvisits.getvisit",
+      "fields": {
+        "from_id": "host.care.listvisits",
+        "to_id": "host.care.getvisit",
+        "kind": "提供记录编号",
+        "reason": "列表中的就诊 id 可用于单条查询。"
+      },
+      "refs": [
+        "vlist",
+        "vget",
+        "211.2297.2304"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.getvisit.getpet",
+      "fields": {
+        "from_id": "host.care.getvisit",
+        "to_id": "host.care.getpet",
+        "kind": "提供宠物编号",
+        "reason": "编辑就诊时按 petId 读取关联宠物。"
+      },
+      "refs": [
+        "veditload",
+        "vmap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.getvisit.editvisit",
+      "fields": {
+        "from_id": "host.care.getvisit",
+        "to_id": "host.care.editvisit",
+        "kind": "提供原始就诊",
+        "reason": "修改沿用已读取的就诊编号。"
+      },
+      "refs": [
+        "veditload",
+        "vedit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.history.deletevisit",
+      "fields": {
+        "from_id": "host.care.history",
+        "to_id": "host.care.deletevisit",
+        "kind": "提供操作入口",
+        "reason": "按当前记录编号删除，成功后本地移除。"
+      },
+      "refs": [
+        "vrows",
+        "vdrop"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.care.relation.postvisit.getvisit",
+      "fields": {
+        "from_id": "host.care.postvisit",
+        "to_id": "host.care.getvisit",
+        "kind": "提供回查编号",
+        "reason": "资源地址中的就诊 id 用于查询同一记录。"
+      },
+      "refs": [
+        "vcreate",
+        "175.12.16",
+        "vget"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.care.context.standalone",
+      "fields": {
+        "actor": "管理主人名下宠物和就诊的诊所人员",
+        "configuration": [
+          "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+          "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+        ],
+        "prerequisites": [
+          "浏览器可加载诊所网页。"
+        ],
+        "preparation": [
+          "从无额外参数的地址进入，区分独立路由与从主人详情进入的页面。"
+        ]
+      },
+      "refs": [
+        "199.20.25",
+        "199.50.52",
+        "186.18.21",
+        "186.34.41",
+        "187.15.26",
+        "188.5.10",
+        "100.23.26",
+        "101.24.27",
+        "4.33.42",
+        "proutes",
+        "vroutes",
+        "oroutes",
+        "174.50.58"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.care.registerpet",
+      "goal": "从主人详情登记宠物，返回后在该主人名下核对名称、生日和类型",
+      "start": "从主人详情确认主人及已有宠物。",
+      "end": "重读成功后在该主人名下核对目标宠物名称、生日和类型。",
+      "gaps": [
+        "页面不自动比对数据。主人尚未加载、保存失败或回查失败时不能确认此次结果。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [],
+          "provides": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "主人详情已加载，点击 Add New Pet，按主人编号打开登记页。",
+              "refs": [
+                "oactions",
+                "onext",
+                "oroutes",
+                "ptypes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.care.behavior.pa",
+          "needs": [
+            "主人编号"
+          ],
+          "provides": [
+            "已载入主人",
+            "可选类型"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "主人已加载且编号一致，选择可用类型，填妥有效字段后提交。",
+              "refs": [
+                "ptypes",
+                "ptypeopt",
+                "paddbtn",
+                "padd"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.care.behavior.addpet",
+          "needs": [
+            "主人编号",
+            "已载入主人",
+            "可选类型"
+          ],
+          "provides": [
+            "本次宠物名称",
+            "本次出生日期",
+            "本次类型名称",
+            "保存成功"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "成功后按已加载主人 id 返回详情，重新发起读取。",
+              "refs": [
+                "padd",
+                "pback",
+                "oroutes",
+                "oread",
+                "osvc"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [
+            "主人编号",
+            "保存成功"
+          ],
+          "provides": [
+            "重读的主人及宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "主人详情请求成功，按本次响应中的宠物集合渲染。",
+              "refs": [
+                "oread",
+                "osingle",
+                "ofetch",
+                "opersist",
+                "omap",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "本次宠物名称",
+            "本次出生日期",
+            "本次类型名称",
+            "重读的主人及宠物集合",
+            "原宠物集合"
+          ],
+          "provides": [
+            "宠物资料核对结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "reload",
+        "observe": "observe",
+        "scope": [
+          "主人编号"
+        ],
+        "compare": [
+          "本次宠物名称",
+          "本次出生日期",
+          "本次类型名称"
+        ],
+        "link": "主人详情打开登记页，新增把 currentOwner.id 放入路径。服务按该编号绑定主人并按类型编号重取类型。保存后用同一主人编号重读其 pets，逐项比对本次名称、生日和类型名。",
+        "ambiguity": "页面没有展示宠物编号。先查原宠物集合，联合名称、生日、类型名辨认。若组合相同，需在返回数据中比对新增响应的宠物编号，页面没有保留它。只看返回页面、列表非空或行数变化无法确认。",
+        "refs": {
+          "write": [
+            "padd",
+            "ppost",
+            "pcreate",
+            "psave"
+          ],
+          "read": [
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "omap"
+          ],
+          "observe": [
+            "opets",
+            "prow"
+          ],
+          "link": [
+            "padd",
+            "pback",
+            "ptypes",
+            "ptypeopt",
+            "paddbtn",
+            "oroutes",
+            "opersist",
+            "ofetch",
+            "omap",
+            "pmap",
+            "prel",
+            "opets",
+            "psave",
+            "ppost",
+            "pcreate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.care.correctpet",
+      "goal": "修改所选宠物的资料，回到所属主人详情核对同一宠物",
+      "start": "从主人详情确认主人及已有宠物。",
+      "end": "重读成功后在该主人名下核对目标宠物名称、生日和类型。",
+      "gaps": [
+        "页面不自动比对数据。主人尚未加载、保存失败或回查失败时不能确认此次结果。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [],
+          "provides": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "pets",
+              "when": "详情成功，取得当前主人名下宠物数据。",
+              "refs": [
+                "oread",
+                "osingle",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pets",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "provides": [
+            "宠物编号",
+            "宠物原资料"
+          ],
+          "next": [
+            {
+              "to_step": "fetchpet",
+              "when": "选中目标宠物点击 Edit Pet，路由 :id 取该宠物编号。",
+              "refs": [
+                "pactions",
+                "pnext",
+                "proutes",
+                "pload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "fetchpet",
+          "behavior_id": "host.care.behavior.getpet",
+          "needs": [
+            "宠物编号"
+          ],
+          "provides": [
+            "已载入宠物",
+            "宠物所属主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "宠物读取成功，按其 ownerId 载入同一主人。",
+              "refs": [
+                "pget",
+                "pmap",
+                "pload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.care.behavior.pe",
+          "needs": [
+            "主人编号",
+            "已载入宠物",
+            "宠物所属主人编号"
+          ],
+          "provides": [
+            "已载入主人",
+            "可选类型"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "主人已加载且编号一致，选择可用类型，填妥有效字段后提交。",
+              "refs": [
+                "pload",
+                "33.75.82",
+                "peditbtn",
+                "pedit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.care.behavior.editpet",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "已载入主人",
+            "可选类型"
+          ],
+          "provides": [
+            "本次宠物名称",
+            "本次出生日期",
+            "本次类型名称",
+            "保存成功"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "成功后按已加载主人 id 返回详情，重新发起读取。",
+              "refs": [
+                "pedit",
+                "preturn",
+                "oroutes",
+                "oread",
+                "osvc"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "保存成功"
+          ],
+          "provides": [
+            "重读的主人及宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "主人详情请求成功，按本次响应中的宠物集合渲染。",
+              "refs": [
+                "oread",
+                "osingle",
+                "ofetch",
+                "opersist",
+                "omap",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "本次宠物名称",
+            "本次出生日期",
+            "本次类型名称",
+            "重读的主人及宠物集合",
+            "原宠物集合"
+          ],
+          "provides": [
+            "宠物资料核对结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "reload",
+        "observe": "observe",
+        "scope": [
+          "主人编号",
+          "宠物编号"
+        ],
+        "compare": [
+          "本次宠物名称",
+          "本次出生日期",
+          "本次类型名称"
+        ],
+        "link": "从宠物行按 id 取宠物，用返回的 ownerId 载入主人。更新按已读取的宠物 id 定位并保留原主人，随后重读该主人，在 pets 中按原宠物编号核对变更值。",
+        "ambiguity": "页面没有展示宠物编号。先查原宠物集合，联合名称、生日、类型名辨认。若组合相同，需在返回数据中比对所选宠物的原编号。只看返回页面、列表非空或行数变化无法确认。",
+        "refs": {
+          "write": [
+            "pedit",
+            "pput",
+            "pupdate",
+            "psave"
+          ],
+          "read": [
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "omap"
+          ],
+          "observe": [
+            "opets",
+            "prow"
+          ],
+          "link": [
+            "pedit",
+            "preturn",
+            "pload",
+            "33.75.82",
+            "peditbtn",
+            "oroutes",
+            "opersist",
+            "ofetch",
+            "omap",
+            "pmap",
+            "prel",
+            "opets",
+            "psave",
+            "pput",
+            "pupdate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.care.recordvisit",
+      "goal": "从查找主人到登记就诊，返回原宠物下核对日期和说明",
+      "start": "从 Owners 进入搜索，按姓氏确认目标主人的资料及其名下宠物。",
+      "end": "重读成功后在该主人名下核对目标宠物下该次就诊日期和说明。",
+      "gaps": [
+        "页面不自动比对数据。主人尚未加载、保存失败或回查失败时不能确认此次结果。",
+        "同姓或同名时需结合电话、地址辨认主人。若目标主人或宠物无法唯一确定，不能确认归属。"
+      ],
+      "steps": [
+        {
+          "step_id": "owner-start",
+          "behavior_id": "host.owners.open",
+          "needs": [],
+          "provides": [
+            "主人菜单"
+          ],
+          "next": [
+            {
+              "to_step": "owner-browse",
+              "when": "选择 Owners → Search",
+              "refs": [
+                "owners-ownmenu",
+                "owners-oroutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "owner-browse",
+          "behavior_id": "host.owners.fetchlist",
+          "needs": [
+            "主人菜单"
+          ],
+          "provides": [
+            "主人搜索页"
+          ],
+          "next": [
+            {
+              "to_step": "owner-find",
+              "when": "在 Last name 填入前缀并按 Find Owner",
+              "refs": [
+                "owners-obrowse",
+                "owners-ofind",
+                "owners-osearch"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "owner-find",
+          "behavior_id": "host.owners.query",
+          "needs": [
+            "主人搜索页"
+          ],
+          "provides": [
+            "匹配名单"
+          ],
+          "next": [
+            {
+              "to_step": "owner-select",
+              "when": "查询返回可辨认的目标主人",
+              "refs": [
+                "owners-oquery",
+                "owners-olist",
+                "owners-ofilter",
+                "owners-orows"
+              ]
+            },
+            {
+              "to_step": "owner-find",
+              "when": "无可辨认的结果时修改前缀或清空并再次提交。提示也可能源于请求失败。",
+              "refs": [
+                "owners-ofind",
+                "owners-oreload",
+                "owners-osearch",
+                "owners-oempty",
+                "owners-uierror"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "owner-select",
+          "behavior_id": "host.owners.pick",
+          "needs": [
+            "匹配名单"
+          ],
+          "provides": [
+            "所选主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "start",
+              "when": "点击对应行姓名，编号进入详情地址",
+              "refs": [
+                "owners-orows",
+                "owners-oselect",
+                "owners-oroutes",
+                "owners-oread"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "start",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [
+            "所选主人编号"
+          ],
+          "provides": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "pets",
+              "when": "详情成功，取得当前主人名下宠物数据。",
+              "refs": [
+                "oread",
+                "osingle",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pets",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "provides": [
+            "宠物编号",
+            "宠物原资料"
+          ],
+          "next": [
+            {
+              "to_step": "fetchpet",
+              "when": "选中目标宠物点击 Add Visit，路由 :id 取该宠物编号。",
+              "refs": [
+                "pactions",
+                "pnext",
+                "proutes",
+                "vload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "fetchpet",
+          "behavior_id": "host.care.behavior.getpet",
+          "needs": [
+            "宠物编号"
+          ],
+          "provides": [
+            "已载入宠物",
+            "宠物所属主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "宠物读取成功，按其 ownerId 载入同一主人。",
+              "refs": [
+                "pget",
+                "pmap",
+                "vload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.care.behavior.va",
+          "needs": [
+            "主人编号",
+            "已载入宠物",
+            "宠物所属主人编号"
+          ],
+          "provides": [
+            "已载入主人"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "主人已加载且编号一致，填妥有效字段后提交。",
+              "refs": [
+                "vload",
+                "vprior",
+                "vadd"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.care.behavior.addvisit",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "已载入主人"
+          ],
+          "provides": [
+            "本次就诊日期",
+            "本次就诊说明",
+            "保存成功"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "成功后按已加载主人 id 返回详情，重新发起读取。",
+              "refs": [
+                "vadd",
+                "vback",
+                "oroutes",
+                "oread",
+                "osvc"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "保存成功"
+          ],
+          "provides": [
+            "重读的主人及宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "target",
+              "when": "主人详情请求成功，按本次响应中的宠物集合渲染。",
+              "refs": [
+                "oread",
+                "osingle",
+                "ofetch",
+                "opersist",
+                "omap",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "target",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "重读的主人及宠物集合",
+            "宠物原资料"
+          ],
+          "provides": [
+            "重读的目标宠物及就诊"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "在该主人名下找到对应宠物，传入其 visits。",
+              "refs": [
+                "opets",
+                "pbind",
+                "pvisits",
+                "prel",
+                "vbind"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.care.behavior.history",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "本次就诊日期",
+            "本次就诊说明",
+            "重读的主人及宠物集合",
+            "重读的目标宠物及就诊"
+          ],
+          "provides": [
+            "就诊核对结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "reload",
+        "observe": "observe",
+        "scope": [
+          "主人编号",
+          "宠物编号"
+        ],
+        "compare": [
+          "本次就诊日期",
+          "本次就诊说明"
+        ],
+        "link": "宠物行 id 取回宠物及 ownerId。登记路径取自这只宠物，服务按 petId 建立关联。成功后按已载入主人的 id 重新读取，在该主人 pets 中定位原宠物，仅核对它的 visits。",
+        "ambiguity": "同日可有多次就诊，且页面未显示宠物和就诊编号。先按主人和宠物原资料缩小范围，再用日期与说明联合辨认。若仍有相同组合，需比对响应中的宠物编号及新增响应的就诊编号，页面未保留它。只看返回页面、列表非空或行数变化无法确认。",
+        "refs": {
+          "write": [
+            "vadd",
+            "vpost",
+            "vown",
+            "vsave"
+          ],
+          "read": [
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "omap"
+          ],
+          "observe": [
+            "pvisits",
+            "vbind",
+            "vrows"
+          ],
+          "link": [
+            "vadd",
+            "vback",
+            "vload",
+            "vprior",
+            "oroutes",
+            "opersist",
+            "ofetch",
+            "omap",
+            "pmap",
+            "prel",
+            "opets",
+            "vmap",
+            "vrel",
+            "vbind",
+            "pvisits",
+            "vpost",
+            "vown",
+            "vsave"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.care.correctvisit",
+      "goal": "更正一条就诊记录，按该记录所属宠物与主人返回详情核对",
+      "start": "从主人详情确认主人及已有宠物。",
+      "end": "重读成功后在该主人名下核对目标宠物下该次就诊日期和说明。",
+      "gaps": [
+        "页面不自动比对数据。主人尚未加载、保存失败或回查失败时不能确认此次结果。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [],
+          "provides": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "pets",
+              "when": "详情成功，取得当前主人名下宠物数据。",
+              "refs": [
+                "oread",
+                "osingle",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pets",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "原宠物集合"
+          ],
+          "provides": [
+            "宠物编号",
+            "宠物原资料"
+          ],
+          "next": [
+            {
+              "to_step": "visits",
+              "when": "在目标宠物区查找其就诊列表。",
+              "refs": [
+                "opets",
+                "pvisits",
+                "vbind"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "visits",
+          "behavior_id": "host.care.behavior.history",
+          "needs": [
+            "宠物编号",
+            "宠物原资料"
+          ],
+          "provides": [
+            "就诊编号",
+            "原就诊内容"
+          ],
+          "next": [
+            {
+              "to_step": "fetchvisit",
+              "when": "点击目标行 Edit Visit，以该行就诊编号进入编辑页。",
+              "refs": [
+                "vrows",
+                "vbind",
+                "vroutes",
+                "veditload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "fetchvisit",
+          "behavior_id": "host.care.behavior.getvisit",
+          "needs": [
+            "就诊编号"
+          ],
+          "provides": [
+            "就诊详情",
+            "记录所属宠物编号"
+          ],
+          "next": [
+            {
+              "to_step": "fetchpet",
+              "when": "就诊加载成功，所返 petId 对应目标宠物。",
+              "refs": [
+                "vmap",
+                "vget",
+                "veditload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "fetchpet",
+          "behavior_id": "host.care.behavior.getpet",
+          "needs": [
+            "宠物编号",
+            "记录所属宠物编号"
+          ],
+          "provides": [
+            "已载入宠物",
+            "宠物所属主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "宠物读取成功，按其 ownerId 载入同一主人。",
+              "refs": [
+                "pget",
+                "pmap",
+                "veditload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.care.behavior.ve",
+          "needs": [
+            "主人编号",
+            "已载入宠物",
+            "宠物所属主人编号",
+            "就诊详情"
+          ],
+          "provides": [
+            "已载入主人"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "主人已加载且编号一致，填妥有效字段后提交。",
+              "refs": [
+                "veditload",
+                "89.73.80",
+                "veditbtn",
+                "vedit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.care.behavior.editvisit",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "就诊编号",
+            "已载入主人"
+          ],
+          "provides": [
+            "本次就诊日期",
+            "本次就诊说明",
+            "保存成功"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "成功后按已加载主人 id 返回详情，重新发起读取。",
+              "refs": [
+                "vedit",
+                "vreturn",
+                "oroutes",
+                "oread",
+                "osvc"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.care.behavior.read",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "就诊编号",
+            "保存成功"
+          ],
+          "provides": [
+            "重读的主人及宠物集合"
+          ],
+          "next": [
+            {
+              "to_step": "target",
+              "when": "主人详情请求成功，按本次响应中的宠物集合渲染。",
+              "refs": [
+                "oread",
+                "osingle",
+                "ofetch",
+                "opersist",
+                "omap",
+                "opets"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "target",
+          "behavior_id": "host.care.behavior.show",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "重读的主人及宠物集合",
+            "宠物原资料"
+          ],
+          "provides": [
+            "重读的目标宠物及就诊"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "在该主人名下找到对应宠物，传入其 visits。",
+              "refs": [
+                "opets",
+                "pbind",
+                "pvisits",
+                "prel",
+                "vbind"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.care.behavior.history",
+          "needs": [
+            "主人编号",
+            "宠物编号",
+            "就诊编号",
+            "本次就诊日期",
+            "本次就诊说明",
+            "重读的主人及宠物集合",
+            "重读的目标宠物及就诊"
+          ],
+          "provides": [
+            "就诊核对结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "reload",
+        "observe": "observe",
+        "scope": [
+          "主人编号",
+          "宠物编号",
+          "就诊编号"
+        ],
+        "compare": [
+          "本次就诊日期",
+          "本次就诊说明"
+        ],
+        "link": "就诊行 id 取回就诊，依次沿 petId 和 ownerId 读取宠物、主人。更新沿用原就诊 id，只改日期和说明。重新读该主人，先定位原宠物，再核对该宠物下原编号的就诊。",
+        "ambiguity": "同日可有多次就诊，且页面未显示宠物和就诊编号。先按主人和宠物原资料缩小范围，再用日期与说明联合辨认。若仍有相同组合，需比对响应中的宠物编号及原就诊编号。只看返回页面、列表非空或行数变化无法确认。",
+        "refs": {
+          "write": [
+            "vedit",
+            "vput",
+            "vupdate",
+            "vsave"
+          ],
+          "read": [
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "omap"
+          ],
+          "observe": [
+            "pvisits",
+            "vbind",
+            "vrows"
+          ],
+          "link": [
+            "vedit",
+            "vreturn",
+            "veditload",
+            "89.73.80",
+            "veditbtn",
+            "oroutes",
+            "opersist",
+            "ofetch",
+            "omap",
+            "pmap",
+            "prel",
+            "opets",
+            "vmap",
+            "vrel",
+            "vbind",
+            "pvisits",
+            "vput",
+            "vupdate",
+            "vsave"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.care.directvisit",
+      "goal": "通过独立接口登记就诊后按新编号读取同一条记录",
+      "start": "掌握宠物编号并先确认档案。",
+      "end": "在 200 返回的就诊中核对编号、宠物、日期和说明。",
+      "gaps": [
+        "这是外部调用方可执行的回查，网页的 Add Visit 走嵌套登记。"
+      ],
+      "steps": [
+        {
+          "step_id": "pet",
+          "behavior_id": "host.care.behavior.getpet",
+          "needs": [],
+          "provides": [
+            "已确认宠物编号"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "取到宠物资料，调用方以该宠物 id 作为 Visit.petId。",
+              "refs": [
+                "pget",
+                "211.2305.2314",
+                "vmap"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.care.behavior.postvisit",
+          "needs": [
+            "已确认宠物编号"
+          ],
+          "provides": [
+            "新就诊编号",
+            "提交的宠物编号",
+            "本次日期",
+            "本次说明"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "独立登记成功，解析返回对象的 id 或 Location 末段，按这个新编号请求就诊。",
+              "refs": [
+                "vcreate",
+                "175.12.16",
+                "vget"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.care.behavior.getvisit",
+          "needs": [
+            "新就诊编号",
+            "提交的宠物编号",
+            "本次日期",
+            "本次说明"
+          ],
+          "provides": [
+            "单条就诊核对结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "新就诊编号"
+        ],
+        "compare": [
+          "提交的宠物编号",
+          "本次日期",
+          "本次说明"
+        ],
+        "link": "按本次保存返回的就诊编号读取同一对象，检查返回 id 与提交的宠物编号、日期、说明。",
+        "ambiguity": "不要把宠物编号当作就诊编号，同日同说明可能重复。没有新编号时无法用此法确认。",
+        "refs": {
+          "write": [
+            "vcreate",
+            "vsave"
+          ],
+          "read": [
+            "vget",
+            "190.83.87"
+          ],
+          "observe": [
+            "vmap"
+          ],
+          "link": [
+            "175.12.16",
+            "vcreate",
+            "vget"
+          ]
+        }
+      }
+    }
+  ]
+}

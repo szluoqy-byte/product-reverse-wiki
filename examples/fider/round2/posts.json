@@ -1,0 +1,4193 @@
+{
+  "format": "revision.v1",
+  "task": "posts",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "ca76925075ce25df5773128e86f12717162ebc8a75e05c313ccc4d7f73da0b68",
+  "inspection_digest": "5b227cece197cf28b602a098321798de1b3c7ba4719e3533db3f9f46cc0b3c06",
+  "sources": {
+    "psInputValue": {
+      "repo": "site",
+      "path": "public/components/common/form/Input.tsx",
+      "start": 34,
+      "end": 40,
+      "anchor": "export const Input: React.FunctionComponent<InputProps> = (props) => {"
+    },
+    "psIcon": {
+      "repo": "site",
+      "path": "public/components/common/form/Input.tsx",
+      "start": 55,
+      "end": 59,
+      "anchor": "const suffix = typeof props.suffix === \"string\" ? <span className=\"c-input__suffix\">{p"
+    },
+    "psIconPos": {
+      "repo": "site",
+      "path": "public/components/common/form/Input.scss",
+      "start": 34,
+      "end": 42,
+      "anchor": "& + svg,"
+    },
+    "psRTL": {
+      "repo": "site",
+      "path": "public/components/common/form/Input.scss",
+      "start": 75,
+      "end": 81,
+      "anchor": ":dir(rtl) .c-input {"
+    },
+    "psStatus": {
+      "repo": "site",
+      "path": "public/components/ShowPostStatus.tsx",
+      "start": 11,
+      "end": 16,
+      "anchor": "export const ShowPostStatus = (props: ShowPostStatusProps) => {"
+    },
+    "psCandidates": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/PostSearch.tsx",
+      "start": 45,
+      "end": 68,
+      "anchor": "return ("
+    },
+    "psCancel": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/ResponseModal.tsx",
+      "start": 104,
+      "end": 111,
+      "anchor": "<Modal.Footer>"
+    },
+    "psDisplay": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/VotesModal.tsx",
+      "start": 70,
+      "end": 98,
+      "anchor": "<VStack spacing={0} className=\"h-max-5xl overflow-auto c-votes-modal__list\">"
+    },
+    "psChangeEmail": {
+      "repo": "site",
+      "path": "public/components/common/SignInControl.tsx",
+      "start": 297,
+      "end": 313,
+      "anchor": "{resendMessage && <p className=\"text-green-700 mb-2\">{resendMessage}</p>}"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.chooseOrigin",
+      "fields": {
+        "capability_id": "host.posts.original",
+        "context_id": "host.posts.staff",
+        "object_id": "host.posts.post",
+        "entry": "帖子详情 → More actions → Update Status → Duplicate → Search original post...",
+        "before": "已在被处理帖上选择 Duplicate。",
+        "input": "原帖搜索词和源帖编号。",
+        "action": "输入关键字，按候选卡片上的编号、标题、状态及票数识别原帖，点击卡片。 状态名称按候选状态本地化，选中后核对加框卡片的编号。",
+        "rule_ids": [
+          "host.posts.findOrigin",
+          "host.posts.originGuard"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "原帖选择区",
+            "when": "至少有一项可选",
+            "what": "显示卡片，点选后加边框并将该帖公开编号交给回应弹窗。旁边提示会合并投票。"
+          },
+          {
+            "outcome": "empty",
+            "where": "原帖选择区",
+            "when": "无匹配或候选仅含本帖",
+            "what": "没有候选卡片，未见专用空状态提示。"
+          },
+          {
+            "outcome": "partial",
+            "where": "原帖选择区",
+            "when": "清空查询或搜索未成功",
+            "what": "未见清除上次选中编号的操作，不能只凭查询文字判断当前选择。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Search original post...",
+            "when": "新检索返回另一批对象，或请求失败、先发的请求后返回",
+            "what": "高亮按卡片对象比较；结果替换后高亮可能消失，提交编号仍是此前点选的值。失败不清候选，也未见丢弃乱序结果的判断。"
+          }
+        ],
+        "after": "本次选择只更新原帖编号，尚未更改帖子。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "按关键词读取同站候选，客户端排除源帖。",
+            "fields": [
+              "number",
+              "title",
+              "status",
+              "votesCount"
+            ]
+          },
+          {
+            "object_id": "host.posts.statusBuffer",
+            "access": "update",
+            "detail": "点击卡片传原帖公开编号。清空检索、返回普通状态或只换检索词不清除该编号。",
+            "fields": [
+              "originalNumber"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Find_15-44",
+        "Find_45-66",
+        "St_75-88",
+        "Post_28-47",
+        "Api_49-80",
+        "Cm_99-108",
+        "S_446-466",
+        "S_475-489",
+        "S_553-573",
+        "St_25-48",
+        "St_51-62",
+        "P_617-619",
+        "pfForm",
+        "Find_15-43",
+        "pfOptions",
+        "pfScope",
+        "psStatus",
+        "psCandidates"
+      ],
+      "gaps": [
+        "在同一个详情组件中关闭弹窗未见上层重置 originalNumber，再打开时需核对实际选择。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.changeOrigin",
+      "fields": {
+        "capability_id": "host.posts.retarget",
+        "context_id": "host.posts.staff",
+        "object_id": "host.posts.post",
+        "entry": "帖子详情 → More actions → Update Status → Duplicate → 更换原帖",
+        "before": "已是重复帖且存在旧回应。",
+        "input": "同一源帖编号与另一个原帖编号。",
+        "action": "保持 Duplicate，检索并明确选中另一张原帖卡片后点 Submit。",
+        "rule_ids": [
+          "host.posts.writable",
+          "host.posts.payload",
+          "host.posts.feedback",
+          "host.posts.stateInput",
+          "host.posts.originGuard",
+          "host.posts.copyVotes",
+          "host.posts.afterCommit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "详情页",
+            "when": "请求被接受",
+            "what": "收到 200 空对象后关闭弹窗，重新请求该帖和评论并向上层报告变更。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "原帖选择区",
+            "when": "未选择有效编号或原帖已不存在",
+            "what": "400，originalNumber 处显示 Original post not found.，弹窗仍可修改。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "状态更新接口",
+            "when": "直接提交本帖编号为原帖",
+            "what": "400，originalNumber 报 Cannot be a duplicate of itself.。"
+          },
+          {
+            "outcome": "partial",
+            "where": "重复帖和原帖",
+            "when": "原帖已关闭或投票人本已支持原帖",
+            "what": "可以完成重复标记，但对应投票人没有新增票。"
+          },
+          {
+            "outcome": "success",
+            "where": "重复帖回应",
+            "when": "重新读取成功",
+            "what": "原帖链接改指新选择，回应时间保持原值。"
+          },
+          {
+            "outcome": "denied",
+            "where": "Update Status",
+            "when": "浏览器仍显示团队菜单，但提交时成员写入已受锁站限制",
+            "what": "收到 402 空对象，未执行成功回调。弹窗仍可点 Cancel 关闭，不能期待有专门的锁站错误文案。"
+          }
+        ],
+        "after": "再向新原帖尝试补票，旧原帖已补的票不回收。状态未变化时跳过状态通知。 比较操作前后的原帖编号、回应人和 respondedAt。旧时间可以保留，回应人则写为本次操作者。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "按站内编号加载目标帖并保存原状态。",
+            "fields": [
+              "number",
+              "id",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "按同站公开编号查原帖，使用查得的 id 关联。",
+            "fields": [
+              "number",
+              "id",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "read",
+            "detail": "选出源帖现有的投票人 id。",
+            "fields": [
+              "用户 id",
+              "帖子 id"
+            ]
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "create",
+            "detail": "对允许投票的原帖按每名投票人补记缺失票，保留源帖原票。",
+            "fields": [
+              "用户 id",
+              "帖子 id",
+              "创建时间"
+            ]
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "update",
+            "detail": "把源帖置为 duplicate 并指向选中的原帖。",
+            "fields": [
+              "status",
+              "original_id"
+            ]
+          },
+          {
+            "object_id": "host.posts.response",
+            "access": "update",
+            "detail": "清空说明，登记处理人和回应时间，读回时有原帖摘要。",
+            "fields": [
+              "text",
+              "user",
+              "respondedAt",
+              "original"
+            ]
+          },
+          {
+            "object_id": "host.posts.dispatch",
+            "access": "publish",
+            "detail": "携带本帖和旧状态提交后台任务，同状态跳过通知。"
+          },
+          {
+            "object_id": "host.posts.statusBuffer",
+            "access": "read",
+            "detail": "提交当前表单三项值。重复状态仅用原帖编号，其他状态以说明为准。",
+            "fields": [
+              "status",
+              "text",
+              "originalNumber"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "St_36-48",
+        "Post_109-123",
+        "R_248-250",
+        "R_264-265",
+        "Api_201-232",
+        "DB_69-71",
+        "St_75-88",
+        "P_219-229",
+        "P_242-246",
+        "A_293-319",
+        "S_177-201",
+        "S_206-216",
+        "V_16-31",
+        "En_28-31",
+        "Ns_18-26",
+        "Err_21-22",
+        "R_231-238",
+        "Post_8-10",
+        "Api_146-159",
+        "S_335-342",
+        "S_581-605",
+        "S_108-117",
+        "Md_39-54",
+        "P_547-550",
+        "Resp_22-55",
+        "Resp_82-98",
+        "Md_56-71",
+        "S_85-111",
+        "Find_40-43",
+        "pfModal",
+        "pfOptions",
+        "pfForm",
+        "pfStatusWrite",
+        "pfCheck",
+        "pfRefresh",
+        "pfHttp",
+        "pfMembers",
+        "Mw_151-160",
+        "En_37-51"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.posts.retargetDeletion",
+      "fields": {
+        "from_id": "host.posts.retarget",
+        "to_id": "host.posts.delete",
+        "kind": "后续影响",
+        "reason": "更换原帖会改写同站的原帖引用。此重复帖不再阻止删除旧原帖，仍有其他引用时旧原帖依然受保护。管理员若再删除新原帖，引用检查会命中。"
+      },
+      "refs": [
+        "S_177-201",
+        "A_324-355",
+        "S_120-136"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.posts.retargetLink",
+      "fields": {
+        "from_id": "host.posts.retarget",
+        "to_id": "host.posts.followoriginal",
+        "kind": "后续影响",
+        "reason": "重读重复帖后，原帖标题、短名及编号来自新关联。点回应中的标题会访问新原帖。"
+      },
+      "refs": [
+        "S_177-201",
+        "S_85-111",
+        "Md_56-71",
+        "Resp_22-55",
+        "H_88-103"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.refineSearch",
+      "fields": {
+        "capability_id": "host.posts.original",
+        "context_id": "host.posts.staff",
+        "object_id": "host.posts.statusBuffer",
+        "entry": "Update Status → Duplicate → Search original post...",
+        "before": "仍在选择原帖，未确认新编号。",
+        "input": "与当前内容不同的非空检索词。",
+        "action": "更改检索词，停留至少半秒，核对返回候选的编号和标题。",
+        "rule_ids": [
+          "host.posts.findOrigin",
+          "host.posts.originGuard"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "原帖搜索区",
+            "when": "新的查询已成功返回候选",
+            "what": "筛去被处理帖后显示候选卡片，需要点击卡片才会把编号传给弹窗。"
+          },
+          {
+            "outcome": "empty",
+            "where": "原帖搜索区",
+            "when": "搜索成功但排除本帖后没有结果",
+            "what": "不显示卡片，仍可更换检索词。"
+          }
+        ],
+        "after": "改变检索词本身不会撤销先前选中的原帖编号。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "输入变化触发新一轮候选查询，按被处理帖编号排除当前帖。",
+            "fields": [
+              "number",
+              "title"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Find_15-43",
+        "psCandidates",
+        "St_51-62",
+        "St_75-88"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.posts.voterFilter",
+      "fields": {
+        "name": "投票名单的本地筛选结果",
+        "identity": [
+          "同一帖子详情中持续挂载的一处 Voters 面板及其名单弹窗"
+        ],
+        "states": [
+          "已收起",
+          "已展开",
+          "整份名单",
+          "按姓名过滤",
+          "无匹配"
+        ],
+        "attributes": [
+          "桌面和移动布局分别渲染面板，各自保存弹窗开关。",
+          "查询文字、上次加载的整份名单和当前展示行分开保存。打开弹窗时按当前帖子编号获取名单，成功后同时替换两组数据，保留输入文字。",
+          "筛选只在整份名单内查找姓名。清空后仍使用该份数据，关闭不清除文字。如同时存在多次请求，未见判断哪次请求更新。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.posts.ballot",
+            "description": "每行对应一张投票，以用户编号区分同名者。筛选与关闭都不会增删投票。"
+          }
+        ]
+      },
+      "refs": [
+        "P_372-377",
+        "P_527-530",
+        "PostDetails_scss_124-149",
+        "pfVoters",
+        "pfFull",
+        "pfQuery",
+        "People_104-109"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.listBallots",
+      "fields": {
+        "capability_id": "host.posts.voters",
+        "context_id": "host.posts.votersView",
+        "object_id": "host.posts.ballot",
+        "entry": "GET /api/v1/posts/:number/votes 或 Voters 里的展开按钮",
+        "before": "已知公开编号，目标帖在本人可见范围内。",
+        "input": "当前站点、帖子编号和查看身份。",
+        "action": "读取这一帖完整投票记录，按用户编号核对本人或指定成员。协作者也可点击头像旁的按钮。",
+        "rule_ids": [
+          "host.posts.reach",
+          "host.posts.voterPrivacy",
+          "host.posts.avatarCount"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "投票名单接口",
+            "when": "有投票记录",
+            "what": "按投票时间升序列出每票的 createdAt 与 user，含 id、名称、头像地址。协作者和管理员还可得到非空邮箱。"
+          },
+          {
+            "outcome": "empty",
+            "where": "投票名单接口",
+            "when": "目标帖可见但无人投票",
+            "what": "200 返回空数组。"
+          },
+          {
+            "outcome": "empty",
+            "where": "投票名单接口",
+            "when": "编号不合法、帖不存在或不可见",
+            "what": "404，不能当成零票。"
+          },
+          {
+            "outcome": "partial",
+            "where": "展开名单的弹窗",
+            "when": "请求尚未成功或失败",
+            "what": "可能暂显空结果或旧名单。"
+          },
+          {
+            "outcome": "failure",
+            "where": "团队成员名单弹窗",
+            "when": "请求返回失败且弹窗仍在",
+            "what": "失败没有改写名单。无历史行时可显示 No users found matching，不能推断服务返回了空数组。"
+          }
+        ],
+        "after": "取得同帖完整投票记录，可按用户 id 检查增票、撤销或补票。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "以公开编号确定本站内部帖子 id。"
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "read",
+            "detail": "按本站及内部帖子 id 查询全部投票人，按查看者角色决定是否带邮箱。",
+            "fields": [
+              "用户 id",
+              "姓名",
+              "邮箱",
+              "头像地址",
+              "创建时间"
+            ]
+          },
+          {
+            "object_id": "host.posts.voterFilter",
+            "access": "update",
+            "detail": "从名单弹窗发起的请求成功时，整份名单与展示行一起更新，不重置查询文字。",
+            "fields": [
+              "allVotes",
+              "filteredVotes"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Post_82-84",
+        "R_238-243",
+        "Api_550-569",
+        "V_50-62",
+        "V_63-89",
+        "MdV_22-32",
+        "Ev_7-19",
+        "Panel_19-36",
+        "Panel_38-72",
+        "People_20-38",
+        "People_46-69",
+        "People_70-99",
+        "People_104-109",
+        "H_105-125",
+        "P_137-139",
+        "P_372-377",
+        "P_527-530",
+        "PostDetails_scss_124-149",
+        "S_335-342",
+        "S_581-605",
+        "S_108-117",
+        "Md_39-54",
+        "C_251-259",
+        "C_274-284",
+        "pfFull",
+        "pfQuery",
+        "pfVoters",
+        "Panel_51-72",
+        "pfVoteRead"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.findVoter",
+      "fields": {
+        "capability_id": "host.posts.lookup",
+        "context_id": "host.posts.votersView",
+        "object_id": "host.posts.ballot",
+        "entry": "帖子详情 → Voters → 人物图标或 +余数",
+        "before": "协作者或管理员已打开有投票者的名单。",
+        "input": "姓名关键字。",
+        "action": "在 Search for users by name... 中输入姓名片段，点清空图标恢复名单，点 Close 返回。",
+        "rule_ids": [
+          "host.posts.avatarCount",
+          "host.posts.voterPrivacy",
+          "host.posts.voterSearch"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "投票者名单",
+            "when": "姓名包含输入内容",
+            "what": "列出匹配者的头像、姓名、邮箱和当地格式的投票时间。清空显示全部。"
+          },
+          {
+            "outcome": "empty",
+            "where": "投票者名单",
+            "when": "没有姓名匹配",
+            "what": "显示 No users found matching 和当前输入。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "投票者名单",
+            "when": "点击 Close",
+            "what": "收起弹窗。"
+          },
+          {
+            "outcome": "partial",
+            "where": "姓名过滤区",
+            "when": "输入姓名后关闭并重开同一面板，或新请求返回前已输入姓名",
+            "what": "返回时可能同时看到原查询文字和全名单，再修改输入才按当前完整名单过滤。"
+          }
+        ],
+        "after": "筛选仅改变页面当前名单，不改变票数。",
+        "effects": [
+          {
+            "object_id": "host.posts.ballot",
+            "access": "read",
+            "detail": "在已加载全部投票者里按姓名搜索。",
+            "fields": [
+              "姓名",
+              "邮箱",
+              "头像",
+              "创建时间"
+            ]
+          },
+          {
+            "object_id": "host.posts.voterFilter",
+            "access": "update",
+            "detail": "以最新输入筛选上次成功返回的整份名单，不按当前可见的子集继续筛。",
+            "fields": [
+              "query",
+              "filteredVotes"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Panel_19-36",
+        "Panel_38-72",
+        "People_20-38",
+        "People_46-69",
+        "People_70-99",
+        "People_104-109",
+        "Post_82-84",
+        "R_238-243",
+        "Api_550-569",
+        "V_50-62",
+        "V_63-89",
+        "MdV_22-32",
+        "Ev_7-19",
+        "VotesModal_scss_8-28",
+        "pfVoters",
+        "pfFull",
+        "pfQuery",
+        "psDisplay"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.posts.voterSearch",
+      "fields": {
+        "subject": "按投票人姓名过滤",
+        "layer": "名单弹窗",
+        "when": "团队打开 Voters 并输入 Search for users by name...",
+        "effect": "每次打开重新请求整份名单。仅对姓名做忽略大小写的包含匹配，不按邮箱匹配。清空恢复全部。加载标记初始为假，打开时未见改为真，空列表或上次的结果可能先出现。 关闭只隐藏弹窗，重新打开后查询文字仍可保留。请求成功时把整份返回写入展示清单，并未按现存文字重新过滤。 匹配时两侧转小写，未见过滤函数修剪输入空格。新输入在完整名单中重新匹配。",
+        "field": {
+          "field_id": "query",
+          "initial_value": "",
+          "value_type": "姓名片段",
+          "required": false,
+          "allow_blank": true
+        }
+      },
+      "refs": [
+        "People_20-38",
+        "People_46-74",
+        "People_80-99",
+        "pfVoters",
+        "pfFull",
+        "pfQuery",
+        "psInputValue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.clearVoter",
+      "fields": {
+        "capability_id": "host.posts.lookup",
+        "context_id": "host.posts.votersView",
+        "object_id": "host.posts.voterFilter",
+        "entry": "投票名单 → 姓名搜索框的清除图标",
+        "before": "弹窗内已输入非空查询。",
+        "input": "当前输入及最近一次成功加载的名单。",
+        "action": "点击姓名搜索框内的清除图标。默认在右侧，从右往左书写的界面在左侧。",
+        "rule_ids": [
+          "host.posts.voterSearch"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "姓名搜索框和投票列表",
+            "when": "存在投票人",
+            "what": "查询文字清空，搜索图标恢复，最近加载的全部投票人恢复显示。"
+          },
+          {
+            "outcome": "empty",
+            "where": "投票列表",
+            "when": "当前整份名单为空",
+            "what": "清空后仍显示没有匹配用户的提示。"
+          }
+        ],
+        "after": "只重新筛选本地名单，不再请求投票数据。",
+        "effects": [
+          {
+            "object_id": "host.posts.voterFilter",
+            "access": "update",
+            "detail": "以空字符串匹配当前完整名单。",
+            "fields": [
+              "query",
+              "filteredVotes"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "pfFull",
+        "People_46-69",
+        "psDisplay",
+        "psIcon",
+        "psIconPos",
+        "psRTL",
+        "In_95-109"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.closeVoter",
+      "fields": {
+        "capability_id": "host.posts.lookup",
+        "context_id": "host.posts.votersView",
+        "object_id": "host.posts.voterFilter",
+        "entry": "投票名单 → Close",
+        "before": "名单仍展开。",
+        "input": "目前展开的名单。",
+        "action": "点击底部 Close 返回详情。",
+        "rule_ids": [
+          "host.posts.voterSearch"
+        ],
+        "observations": [
+          {
+            "outcome": "cancelled",
+            "where": "详情页",
+            "when": "点击 Close",
+            "what": "收起当前名单，仍在原帖详情。"
+          }
+        ],
+        "after": "同一面板持续挂载时只改开关，不清空过滤条件和两组名单。",
+        "effects": [
+          {
+            "object_id": "host.posts.voterFilter",
+            "access": "update",
+            "detail": "将当前面板的弹窗开关置为关闭。",
+            "fields": [
+              "isVotesModalOpen"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "People_104-109",
+        "pfFull",
+        "pfVoters"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.voterSignIn",
+      "fields": {
+        "capability_id": "host.posts.vote",
+        "context_id": "host.posts.guest",
+        "object_id": "host.posts.ballot",
+        "entry": "帖子详情 → Vote for this idea",
+        "before": "公开站点匿名查看一篇可以投票的帖子。",
+        "input": "可登录的身份。",
+        "action": "点击 Vote for this idea，通过 Join the conversation 登录框完成邮箱认证或关闭弹窗。",
+        "rule_ids": [
+          "host.posts.ballotState"
+        ],
+        "observations": [
+          {
+            "outcome": "pending",
+            "where": "详情页",
+            "when": "尚未登录时点击投票",
+            "what": "出现 Join the conversation 登录框，当前点击未发送投票。"
+          },
+          {
+            "outcome": "success",
+            "where": "详情页",
+            "when": "验证码通过且实际取得登录身份",
+            "what": "关闭登录框并整页重载。未投过票的账号仍须再次点击才能支持。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "登录框",
+            "when": "关闭弹窗",
+            "what": "返回帖子，不改变票数。"
+          },
+          {
+            "outcome": "partial",
+            "where": "重新加载的帖子",
+            "when": "验证码响应只有 showProfileCompletion",
+            "what": "弹窗仍关闭并重载，未取得认证时再次点击仍可能要求登录。"
+          }
+        ],
+        "after": "没有自动补投。 重载后先确认登录身份和本人投票状态。若该账号已支持，按钮显示 Voted!，再点会尝试撤票。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.form",
+            "access": "create",
+            "detail": "打开登录控件，本次匿名点击不写入投票。"
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "read",
+            "detail": "直接打开的详情在整页重载后按当前身份初始化投票按钮。",
+            "fields": [
+              "hasVoted",
+              "votesCount"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "P_482-486",
+        "Vote_17-44",
+        "Vote_46-65",
+        "Si_12-35",
+        "Sign_103-112",
+        "Sign_103-131",
+        "pfNoName",
+        "H_88-103",
+        "H_105-125",
+        "Show_17-29",
+        "S_586-589"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.abandonDeletion",
+      "fields": {
+        "capability_id": "host.posts.delete",
+        "context_id": "host.posts.admin",
+        "object_id": "host.posts.post",
+        "entry": "删除确认框 → Cancel",
+        "before": "同一详情里的删除确认框仍打开，未成功删除。",
+        "input": "当前详情里的待删除建议。",
+        "action": "检查当前说明和错误，点击 Cancel。",
+        "rule_ids": [
+          "host.posts.deleteGate"
+        ],
+        "observations": [
+          {
+            "outcome": "cancelled",
+            "where": "帖子详情",
+            "when": "放弃删除或操作被拒绝",
+            "what": "关闭确认框，不再提交删除，也不会执行成功后返回列表的操作。"
+          }
+        ],
+        "after": "留在当前详情，不保证该编号仍可在服务中读取。"
+      },
+      "refs": [
+        "pfDel",
+        "Del_37-61",
+        "P_616",
+        "P_240"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.manualTitle",
+      "fields": {
+        "capability_id": "host.posts.title",
+        "context_id": "host.posts.compose",
+        "object_id": "host.posts.postDraft",
+        "entry": "Share your idea... → Give your idea a title",
+        "before": "正在起草，标题过短或未再跟随描述自动修改。",
+        "input": "修订的标题。",
+        "action": "直接编辑标题框，确认提示及当前缓存内容。",
+        "rule_ids": [
+          "host.posts.titleUI",
+          "host.posts.autoTitle"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "发帖标题栏",
+            "when": "手填标题达到页面下限",
+            "what": "保留此次手工标题，不再随本次描述变化自动覆盖。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "标题栏下",
+            "when": "修订后标题仍不足最低字节数",
+            "what": "继续提示补充内容，未解锁提交。"
+          }
+        ],
+        "after": "标题按当前输入更新缓存，草稿仍可编辑。",
+        "effects": [
+          {
+            "object_id": "host.posts.postDraft",
+            "access": "update",
+            "detail": "以输入替换缓存标题并标为已人工编辑。",
+            "fields": [
+              "标题",
+              "手动编辑标记"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "Draft_53-77",
+        "Draft_114-128",
+        "Draft_143-161",
+        "Draft_228-231",
+        "Draft_264-281",
+        "Draft_295-321",
+        "PC_11-17"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.posts.confirm_retarget",
+      "goal": "为已标重的建议另选原帖并核对回应指向",
+      "start": "团队在同一站点重新打开有原帖链接的重复帖，记录原链接和回应时间。",
+      "end": "重读同一重复帖，确认链接换成新编号、处理人对应本次操作且旧回应时间得到保留。沿更新后的链接查看新原帖。",
+      "steps": [
+        {
+          "step_id": "baseline",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [],
+          "provides": [
+            "本站重复帖编号",
+            "旧原帖编号",
+            "旧回应时间"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "回应中含有原帖摘要，仍在源帖操作菜单中打开 Update Status。",
+              "refs": [
+                "Resp_22-55",
+                "Md_56-71",
+                "P_347-356",
+                "P_617-619"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.posts.prepareResponse",
+          "needs": [
+            "本站重复帖编号"
+          ],
+          "provides": [
+            "待改指的重复状态"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "保持 Duplicate。首次挂载的原帖编号为零，须在搜索结果里重新选定。",
+              "refs": [
+                "St_25-33",
+                "St_75-88",
+                "Find_15-43"
+              ]
+            },
+            {
+              "to_step": "cancel",
+              "when": "同一弹窗重开时保留先前输入或错误，决定不提交，点击 Cancel。",
+              "refs": [
+                "pfModal",
+                "pfForm",
+                "psCancel"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.posts.chooseOrigin",
+          "needs": [
+            "本站重复帖编号",
+            "旧原帖编号",
+            "待改指的重复状态"
+          ],
+          "provides": [
+            "另选的原帖编号"
+          ],
+          "next": [
+            {
+              "to_step": "change",
+              "when": "已点击与旧原帖不同的卡片，核实新原帖编号后，保留重复状态提交。",
+              "refs": [
+                "Find_40-65",
+                "St_57-59",
+                "St_36-48",
+                "Post_115-122"
+              ]
+            },
+            {
+              "to_step": "refine",
+              "when": "无候选或只搜到本帖时，改用其他非空词检索。",
+              "refs": [
+                "Find_15-43",
+                "Find_45-66"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "refine",
+              "when": "清空或请求未成功时不使用上次的选择，重新检索。",
+              "refs": [
+                "Find_15-43",
+                "St_51-62",
+                "Find_45-66"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "多次检索后高亮与所选编号无法核对，取消本次提交。",
+              "refs": [
+                "Find_15-43",
+                "Find_45-66",
+                "St_51-62",
+                "psCancel"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "refine",
+          "behavior_id": "host.posts.refineSearch",
+          "needs": [
+            "本站重复帖编号"
+          ],
+          "provides": [
+            "重查到的卡片"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "新候选返回，重新核实编号后明确点选。",
+              "refs": [
+                "Find_15-43",
+                "psCandidates",
+                "St_51-62"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "change",
+          "behavior_id": "host.posts.changeOrigin",
+          "needs": [
+            "本站重复帖编号",
+            "旧原帖编号",
+            "另选的原帖编号",
+            "待改指的重复状态"
+          ],
+          "provides": [
+            "本次新原帖编号",
+            "本次重复状态"
+          ],
+          "next": [
+            {
+              "to_step": "refresh",
+              "when": "写入成功并关闭弹窗，按被处理帖编号刷新单帖和评论。",
+              "refs": [
+                "Api_201-232",
+                "St_36-48",
+                "P_242-246",
+                "P_219-229"
+              ]
+            },
+            {
+              "to_step": "choose",
+              "when": "新原帖在提交前变得不可用，看到 originalNumber 错误后重新选择。",
+              "refs": [
+                "A_293-319",
+                "St_36-48",
+                "St_75-88"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "noNewVote",
+              "when": "新原帖已关闭或其支持者与源帖重叠时，部分人不会新增票。重读源帖确认实际改指结果。",
+              "refs": [
+                "S_177-201",
+                "V_16-31",
+                "En_28-31",
+                "P_219-229",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "站点锁定返回 402，关闭没有成功提交的弹窗。",
+              "refs": [
+                "Mw_151-160",
+                "pfHttp",
+                "pfForm",
+                "psCancel"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "noNewVote",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站重复帖编号",
+            "另选的原帖编号",
+            "旧回应时间"
+          ],
+          "provides": [
+            "无新增票时的原帖引用和回应时间"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "refresh",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [
+            "本站重复帖编号",
+            "旧原帖编号",
+            "旧回应时间",
+            "本次新原帖编号",
+            "本次重复状态"
+          ],
+          "provides": [
+            "已更新的原帖链接"
+          ],
+          "next": [
+            {
+              "to_step": "follow",
+              "when": "读回的原帖编号与新选择一致，回应时间与改指前相同，点击新原帖标题。",
+              "refs": [
+                "S_177-201",
+                "Md_56-71",
+                "Resp_22-55"
+              ]
+            },
+            {
+              "to_step": "recheck",
+              "when": "单帖请求返回失败，旧回应仍在。使用源帖编号再次查询单帖，逐项核对本次提交值。",
+              "refs": [
+                "P_219-229",
+                "Post_8-10",
+                "Api_146-159",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "discussion",
+              "when": "只有评论请求返回失败时，沿用同一源帖编号单独重取讨论列表，核对可见评论。",
+              "refs": [
+                "P_219-229",
+                "pfRefresh",
+                "R_238-243",
+                "pfThread"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "follow",
+          "behavior_id": "host.posts.viewOriginal",
+          "needs": [
+            "已更新的原帖链接",
+            "本次新原帖编号"
+          ],
+          "provides": [
+            "实际打开的新原帖"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "recheck",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站重复帖编号",
+            "本次新原帖编号",
+            "本次重复状态",
+            "旧回应时间"
+          ],
+          "provides": [
+            "最新状态与原帖引用"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "discussion",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "本站重复帖编号"
+          ],
+          "provides": [
+            "同帖的可见评论"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.posts.dismissStatus",
+          "needs": [
+            "本站重复帖编号"
+          ],
+          "provides": [
+            "已结束改指"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "check": {
+        "method": "indirect",
+        "write": "change",
+        "read": "refresh",
+        "observe": "refresh",
+        "scope": [
+          "本站重复帖编号"
+        ],
+        "compare": [
+          "本次新原帖编号",
+          "本次重复状态"
+        ],
+        "link": "路径中用同站重复帖编号提交状态，正文带另选的原帖编号。按路径中的源帖编号重读，比对 status、response.original.number、回应人和原回应时间。",
+        "ambiguity": "需要先记录旧原帖编号并选不同的原帖。回应时间不变且部分支持者没有新票，均不足以断定改指失败。并发修改或重读失败时应追查同站源帖的实际关联。",
+        "refs": {
+          "write": [
+            "Api_201-232",
+            "S_177-201"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Md_56-71",
+            "En_37-51",
+            "Resp_22-55"
+          ],
+          "link": [
+            "St_36-48",
+            "Post_115-122",
+            "P_219-229",
+            "S_85-111",
+            "S_177-201"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.lookup_voter",
+      "goal": "展开完整投票名单，按姓名筛选后恢复全部",
+      "start": "协作者或管理员打开有投票人的详情，选择同一处可见的 Voters 面板。",
+      "end": "清除查询后恢复最近成功加载的整份名单，关闭弹窗回到该帖。",
+      "steps": [
+        {
+          "step_id": "locate",
+          "behavior_id": "host.posts.readStored",
+          "needs": [],
+          "provides": [
+            "本站帖号"
+          ],
+          "next": [
+            {
+              "to_step": "panel",
+              "when": "在可读的同一帖详情查看 Voters 面板。",
+              "refs": [
+                "Api_146-159",
+                "H_88-103",
+                "P_372-377",
+                "P_527-530"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "panel",
+          "behavior_id": "host.posts.showVoters",
+          "needs": [
+            "本站帖号"
+          ],
+          "provides": [
+            "面板初始头像"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "至少有一名投票人头像且按钮可用，点击人物图标或剩余数，按当前帖号获取完整名单。",
+              "refs": [
+                "Panel_51-72",
+                "pfVoters",
+                "pfFull",
+                "Post_82-84"
+              ]
+            },
+            {
+              "to_step": "load",
+              "when": "本地投撤票后面板与按钮计数不一致，若面板仍有头像且可展开，点开查看整份名单。",
+              "refs": [
+                "Vote_17-44",
+                "pfVoters",
+                "Panel_51-72",
+                "pfFull"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "load",
+              "when": "编辑结束后重现旧计数，若仍有可用的名单按钮，展开核对实际投票人。",
+              "refs": [
+                "P_275-286",
+                "P_482-486",
+                "P_248-263",
+                "Vote_17-44",
+                "Panel_51-72",
+                "pfFull"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本站帖号"
+          ],
+          "provides": [
+            "最近加载的投票行"
+          ],
+          "next": [
+            {
+              "to_step": "filter",
+              "when": "请求成功后输入非空姓名片段，在完整名单中筛选。",
+              "refs": [
+                "pfFull",
+                "pfQuery",
+                "psDisplay"
+              ]
+            },
+            {
+              "to_step": "dismiss",
+              "when": "只看到旧名单或暂时空白，不以此判断投票人。关闭后再次展开同一面板。",
+              "refs": [
+                "pfFull",
+                "People_104-109",
+                "pfVoters"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "dismiss",
+              "when": "本次请求失败且弹窗仍在，点 Close 后重新打开以重取。",
+              "refs": [
+                "pfFull",
+                "People_104-109",
+                "pfVoters"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "dismiss",
+          "behavior_id": "host.posts.closeVoter",
+          "needs": [
+            "本站帖号"
+          ],
+          "provides": [
+            "已收起未确认的名单"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "同一面板仍有可用入口，再次点击展开按钮触发新请求。",
+              "refs": [
+                "pfVoters",
+                "Panel_51-72",
+                "pfFull"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "filter",
+          "behavior_id": "host.posts.findVoter",
+          "needs": [
+            "本站帖号",
+            "最近加载的投票行"
+          ],
+          "provides": [
+            "姓名匹配行"
+          ],
+          "next": [
+            {
+              "to_step": "clear",
+              "when": "核对匹配行的姓名、头像、可见邮箱和投票时间后，点击清除图标。",
+              "refs": [
+                "People_46-69",
+                "People_70-99"
+              ]
+            },
+            {
+              "to_step": "clear",
+              "when": "姓名无匹配时，清除输入，恢复本次加载的全名单。",
+              "refs": [
+                "People_46-69",
+                "People_70-99"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "clear",
+              "when": "查询文字仍在但返回了未筛选的列表，先清空以恢复一致显示。",
+              "refs": [
+                "pfFull",
+                "People_46-69"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "clear",
+          "behavior_id": "host.posts.clearVoter",
+          "needs": [
+            "本站帖号",
+            "最近加载的投票行"
+          ],
+          "provides": [
+            "恢复的全部行"
+          ],
+          "next": [
+            {
+              "to_step": "close",
+              "when": "确认查询已清空，点击底部 Close。",
+              "refs": [
+                "pfFull",
+                "People_46-69",
+                "People_104-109"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "close",
+          "behavior_id": "host.posts.closeVoter",
+          "needs": [
+            "本站帖号",
+            "恢复的全部行"
+          ],
+          "provides": [
+            "返回帖子"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.posts.guest_support",
+      "goal": "从匿名详情登录后核实本人状态，再投票并回查",
+      "start": "访客在公开可写站点直接打开可投票的建议详情，使用可登录的邮箱。",
+      "end": "同一用户按原编号重读，核实本人支持状态。已有票时保留原票。",
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.posts.readStored",
+          "needs": [],
+          "provides": [
+            "本站公开帖编号"
+          ],
+          "next": [
+            {
+              "to_step": "login",
+              "when": "确认帖子允许投票，在同编号详情点 Vote for this idea，打开邮箱登录框。",
+              "refs": [
+                "Api_146-159",
+                "H_88-103",
+                "Vote_17-44",
+                "Si_12-35"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "login",
+          "behavior_id": "host.posts.voterSignIn",
+          "needs": [
+            "本站公开帖编号"
+          ],
+          "provides": [
+            "重载后的登录身份"
+          ],
+          "next": [
+            {
+              "to_step": "status",
+              "when": "验证码通过且确认已登录，整页重载后按原编号核对本人状态。",
+              "refs": [
+                "Sign_103-131",
+                "Si_12-35",
+                "Vote_17-44",
+                "S_586-589"
+              ]
+            },
+            {
+              "to_step": "guest",
+              "when": "只获得资料补全标记，重载后仍为访客且按钮可用。再点投票按钮检查登录提示，关闭弹窗。",
+              "refs": [
+                "pfNoName",
+                "Sign_103-131",
+                "Si_12-35",
+                "Vote_17-44"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "guest",
+          "behavior_id": "host.posts.voterSignIn",
+          "needs": [
+            "本站公开帖编号"
+          ],
+          "provides": [
+            "仍未通过登录"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "status",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站公开帖编号",
+            "重载后的登录身份"
+          ],
+          "provides": [
+            "登录后本人投票状态"
+          ],
+          "next": [
+            {
+              "to_step": "add",
+              "when": "该账号尚未投票且帖子仍可投，明确再次点击 Vote for this idea。",
+              "refs": [
+                "S_586-589",
+                "Md_39-54",
+                "Vote_17-44",
+                "Post_62-64"
+              ]
+            },
+            {
+              "to_step": "already",
+              "when": "该账号已有票，直接核对 Voted! 和详情票数，不再次点击。",
+              "refs": [
+                "S_586-589",
+                "Vote_17-44",
+                "Vote_46-65"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "already",
+          "behavior_id": "host.posts.showVoters",
+          "needs": [
+            "本站公开帖编号",
+            "重载后的登录身份",
+            "登录后本人投票状态"
+          ],
+          "provides": [
+            "原有支持记录保持"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "add",
+          "behavior_id": "host.posts.castVote",
+          "needs": [
+            "本站公开帖编号",
+            "重载后的登录身份",
+            "登录后本人投票状态"
+          ],
+          "provides": [
+            "本次应已投票"
+          ],
+          "next": [
+            {
+              "to_step": "confirm",
+              "when": "收到成功回执后，保持同一登录身份查询该帖的 hasVoted。",
+              "refs": [
+                "Vote_17-44",
+                "Api_463-484",
+                "V_16-47",
+                "S_586-589"
+              ]
+            },
+            {
+              "to_step": "uncertain",
+              "when": "提交时帖子已关闭或该账号已投过票，重读原编号区分现有票和未新增。",
+              "refs": [
+                "V_16-47",
+                "En_28-31",
+                "Api_146-159",
+                "S_586-589"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "confirm",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站公开帖编号",
+            "重载后的登录身份",
+            "本次应已投票",
+            "登录后本人投票状态"
+          ],
+          "provides": [
+            "已回查的本人状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "uncertain",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站公开帖编号",
+            "重载后的登录身份",
+            "登录后本人投票状态"
+          ],
+          "provides": [
+            "实际本人支持状态"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "check": {
+        "method": "indirect",
+        "write": "add",
+        "read": "confirm",
+        "observe": "confirm",
+        "scope": [
+          "本站公开帖编号",
+          "重载后的登录身份"
+        ],
+        "compare": [
+          "本次应已投票"
+        ],
+        "link": "登录后先按当前身份查同站帖号，确认 hasVoted 为假。再次点击时按该帖编号和已登录用户写入，随后仍以该用户读取同一编号的 hasVoted。",
+        "ambiguity": "匿名看到的未投票状态不能替代登录后的基线。验证码请求成功不一定获得登录身份，关闭帖可能仅返回成功回执，并发操作也会改变票数。",
+        "refs": {
+          "write": [
+            "Api_463-484",
+            "V_16-47"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Md_39-54",
+            "En_10-26"
+          ],
+          "link": [
+            "Vote_17-44",
+            "Si_12-35",
+            "S_586-589",
+            "V_16-47"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.support",
+      "goal": "投票后回查投票者并撤票核对票数",
+      "start": "已登录成员从本人尚未投票且可投的建议开始。",
+      "end": "名单在支持后含本人一票，撤回后本人不再列于该帖，重读本人状态和总数。",
+      "gaps": [
+        "若同期有人投票或撤票，总数未必回到最初值。判断本人撤回须看名单和 hasVoted。"
+      ],
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.posts.readStored",
+          "needs": [],
+          "provides": [
+            "本站目标帖编号",
+            "操作前票数",
+            "本人未投票状态"
+          ],
+          "next": [
+            {
+              "to_step": "add",
+              "when": "按当前可投帖编号给未支持的建议投票。",
+              "refs": [
+                "En_10-26",
+                "Vote_17-44",
+                "Post_62-64"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "add",
+          "behavior_id": "host.posts.castVote",
+          "needs": [
+            "本站目标帖编号",
+            "本人未投票状态"
+          ],
+          "provides": [
+            "本次投票人编号"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "投票请求成功后按同站原帖编号重新请求完整名单。",
+              "refs": [
+                "Api_573-589",
+                "V_16-31",
+                "Api_550-569"
+              ]
+            },
+            {
+              "to_step": "login",
+              "when": "原已登录的公开站点投票提交时失去认证，接口返回 401 JSON，当前页面转往登录地址。",
+              "refs": [
+                "pfHttp",
+                "pfAuthEntry",
+                "pfLogin",
+                "pfMembers",
+                "pfPostAuth"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "check_add",
+              "when": "重复添加或提交时已经关闭，按原编号重读本人状态与总数，不能只看按钮加一。",
+              "refs": [
+                "Vote_17-44",
+                "V_16-47",
+                "En_28-31",
+                "S_586-589"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本站目标帖编号",
+            "本次投票人编号"
+          ],
+          "provides": [
+            "名单中出现本人的投票记录"
+          ],
+          "next": [
+            {
+              "to_step": "remove",
+              "when": "在同一帖找到本人记录，帖子仍允许更改时撤票。",
+              "refs": [
+                "Ev_7-19",
+                "Vote_23-45",
+                "Post_66-68",
+                "Api_478-484"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "remove",
+          "behavior_id": "host.posts.takeBack",
+          "needs": [
+            "本站目标帖编号",
+            "本次投票人编号",
+            "名单中出现本人的投票记录"
+          ],
+          "provides": [
+            "本次撤票人编号"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "撤销成功，再读同一帖的完整名单。",
+              "refs": [
+                "Api_478-484",
+                "V_35-46",
+                "V_63-79",
+                "Api_550-569"
+              ]
+            },
+            {
+              "to_step": "login",
+              "when": "原已登录的公开站点撤票时返回 401 JSON，按当前路径与查询转到登录地址。",
+              "refs": [
+                "pfHttp",
+                "pfAuthEntry",
+                "pfLogin",
+                "pfMembers",
+                "pfPostAuth"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "check_remove",
+              "when": "重复撤票或帖子已关闭时，重读本人状态，核实此前查到的支持是否还在。",
+              "refs": [
+                "Vote_17-44",
+                "V_16-47",
+                "En_28-31",
+                "S_586-589"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本站目标帖编号",
+            "本次撤票人编号"
+          ],
+          "provides": [
+            "本人已从名单移除"
+          ],
+          "next": [
+            {
+              "to_step": "count",
+              "when": "完整名单不再含本人，继续查询帖子上的本人状态和总数。",
+              "refs": [
+                "Ev_7-19",
+                "S_54-64",
+                "S_586-589",
+                "Api_146-159"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "count",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站目标帖编号",
+            "操作前票数",
+            "本人已从名单移除"
+          ],
+          "provides": [
+            "撤票后总数与本人投票状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "login",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "check_add",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站目标帖编号",
+            "本人未投票状态",
+            "操作前票数"
+          ],
+          "provides": [
+            "再次读取的本人支持状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "check_remove",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站目标帖编号",
+            "名单中出现本人的投票记录"
+          ],
+          "provides": [
+            "撤销后实际本人状态"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "add",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "本站目标帖编号"
+        ],
+        "compare": [
+          "本次投票人编号"
+        ],
+        "link": "提交时登录用户 id 和同站帖子编号确定投票记录。按同一编号请求完整投票名单，逐项比较 user.id，撤票后再核对本人状态。",
+        "ambiguity": "只看头像、显示名或总数可能漏判。保留操作前 hasVoted=false 的记录，核对同站帖子且本人恰好出现一次，再确认本人消失。",
+        "refs": {
+          "write": [
+            "Api_463-484",
+            "V_16-47"
+          ],
+          "read": [
+            "Api_550-569",
+            "V_63-89"
+          ],
+          "observe": [
+            "Ev_7-19",
+            "MdV_22-32"
+          ],
+          "link": [
+            "Api_573-589",
+            "S_335-342",
+            "V_63-79"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.withdraw",
+      "goal": "撤回一票后按同一用户编号回查支持者",
+      "start": "当前用户已支持一篇未关闭建议并可查看该帖名单。",
+      "end": "撤销后重读同一帖子，名单不再包含本人且 hasVoted 为假。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [],
+          "provides": [
+            "本站支持帖编号",
+            "当前支持者编号"
+          ],
+          "next": [
+            {
+              "to_step": "remove",
+              "when": "找到本人记录且该帖仍可投票，撤销本人的投票。",
+              "refs": [
+                "Api_550-569",
+                "Vote_23-45",
+                "Post_66-68"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "remove",
+          "behavior_id": "host.posts.takeBack",
+          "needs": [
+            "本站支持帖编号",
+            "当前支持者编号"
+          ],
+          "provides": [
+            "撤销时的用户编号"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "撤销请求成功，按刚才的同站编号重新获取投票者。",
+              "refs": [
+                "Api_478-484",
+                "V_35-46",
+                "V_63-79"
+              ]
+            },
+            {
+              "to_step": "login",
+              "when": "原已登录的公开站点撤票时返回 401 JSON，按当前路径与查询转到登录地址。",
+              "refs": [
+                "pfHttp",
+                "pfAuthEntry",
+                "pfLogin",
+                "pfMembers",
+                "pfPostAuth"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "check_undo",
+              "when": "撤票回执未体现是否删到记录。重复撤销或中途关闭时，按旧支持者编号再查完整名单。",
+              "refs": [
+                "V_16-47",
+                "En_28-31",
+                "Api_550-569",
+                "V_63-89"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本站支持帖编号",
+            "撤销时的用户编号"
+          ],
+          "provides": [
+            "已核对撤票后的投票者"
+          ],
+          "next": [
+            {
+              "to_step": "confirm",
+              "when": "完整名单中找不到本次撤票人的用户编号，重读该帖。",
+              "refs": [
+                "V_63-89",
+                "Api_146-159",
+                "S_586-589"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "confirm",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站支持帖编号",
+            "已核对撤票后的投票者",
+            "当前支持者编号"
+          ],
+          "provides": [
+            "撤票后的本人状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "login",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "check_undo",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本站支持帖编号",
+            "当前支持者编号"
+          ],
+          "provides": [
+            "实际剩余支持者"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "remove",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本站支持帖编号"
+        ],
+        "compare": [
+          "撤销时的用户编号"
+        ],
+        "link": "撤票按登录用户和目标帖内部 id 删除。用同一站点和公开编号取完整名单，逐一比对 user.id。",
+        "ambiguity": "需确认本人原先在名单中。仅看前 12 个头像、显示名或空白弹窗都不足以证明已撤销，404 也不同于 200 空数组。",
+        "refs": {
+          "write": [
+            "Api_463-484",
+            "V_16-47"
+          ],
+          "read": [
+            "Api_550-569",
+            "V_63-89"
+          ],
+          "observe": [
+            "Ev_7-19",
+            "MdV_22-32"
+          ],
+          "link": [
+            "Api_573-589",
+            "V_35-46",
+            "V_63-79"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.confirm_toggle",
+      "goal": "切换本人支持后核对该帖真实投票状态",
+      "start": "已认证 API 用户已知本站目标帖。",
+      "end": "按原身份核对实际投票状态。关闭帖的反向回执不能证明投票生效。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.posts.readStored",
+          "needs": [],
+          "provides": [
+            "目标帖公开编号",
+            "切换前本人状态"
+          ],
+          "next": [
+            {
+              "to_step": "toggle",
+              "when": "同一用户按此编号请求切换。",
+              "refs": [
+                "En_10-26",
+                "Post_70-72",
+                "Api_486-513"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "toggle",
+          "behavior_id": "host.posts.switchVote",
+          "needs": [
+            "目标帖公开编号",
+            "切换前本人状态"
+          ],
+          "provides": [
+            "本次期望投票状态"
+          ],
+          "next": [
+            {
+              "to_step": "after",
+              "when": "帖子可更改且接口返回本次 voted，按相同身份和原编号重新取帖。",
+              "refs": [
+                "Api_515-529",
+                "Post_8-10",
+                "S_586-589"
+              ]
+            },
+            {
+              "to_step": "unchanged",
+              "when": "处理时帖子已关闭，接口仍按相反分支返回。用原编号和切换前身份重读，确认未生效。",
+              "refs": [
+                "pfToggle",
+                "V_16-47",
+                "En_28-31",
+                "S_581-605",
+                "pfRead"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "repeated",
+              "when": "同一账号在可投帖重复发送切换，第二次可能恢复原值。停止继续切换，按同一帖号重读 hasVoted。",
+              "refs": [
+                "pfToggle",
+                "V_16-47",
+                "S_586-589",
+                "Api_146-159"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "after",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "目标帖公开编号",
+            "本次期望投票状态",
+            "切换前本人状态"
+          ],
+          "provides": [
+            "本次持久化投票状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "unchanged",
+          "behavior_id": "host.posts.closedToggle",
+          "needs": [
+            "目标帖公开编号",
+            "切换前本人状态"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "repeated",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "目标帖公开编号",
+            "切换前本人状态"
+          ],
+          "provides": [
+            "多次切换后的实际状态"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "toggle",
+        "read": "after",
+        "observe": "after",
+        "scope": [
+          "目标帖公开编号"
+        ],
+        "compare": [
+          "本次期望投票状态"
+        ],
+        "link": "提交与重读按同站 number 及当前用户定位。预期为原状态取反，读取同帖 hasVoted 核实。",
+        "ambiguity": "关闭帖可能仍返回相反的 voted，但数据没变。需查看目标状态和重读的 hasVoted，同时排除同一账号的并发操作。",
+        "refs": {
+          "write": [
+            "Api_515-529",
+            "V_16-47"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Md_39-54",
+            "En_10-26"
+          ],
+          "link": [
+            "Api_502-512",
+            "S_586-589"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.progress",
+      "goal": "提交团队回应后在详情查看处理状态及回应内容",
+      "start": "团队成员在可见建议中打开 Update Status。",
+      "end": "在同帖详情看到新状态和对应的回应内容、处理人及时间。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.posts.prepareResponse",
+          "needs": [],
+          "provides": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "选择与当前不同的普通状态，填入说明后提交。",
+              "refs": [
+                "St_25-38",
+                "St_51-62",
+                "St_75-100",
+                "St_104-110"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "弹窗仍保留此前选择、说明或错误，现场与当前处理意图不符时点 Cancel 放弃提交。",
+              "refs": [
+                "pfModal",
+                "pfForm",
+                "St_89-110"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.posts.writeResponse",
+          "needs": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "提交状态",
+            "提交说明"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，详情关闭弹窗后按原编号重新读帖。",
+              "refs": [
+                "St_36-48",
+                "P_242-246",
+                "P_219-229",
+                "Post_8-10"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "提交时站点已锁定，弹窗收到 402 后仍保留，点击 Cancel 退出。",
+              "refs": [
+                "pfForm",
+                "pfOptions",
+                "pfModal",
+                "pfMembers",
+                "Mw_151-160",
+                "pfHttp"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "重读的处理状态及回应"
+          ],
+          "next": [
+            {
+              "to_step": "recheck",
+              "when": "单帖请求返回失败，旧回应仍在。使用源帖编号再次查询单帖，逐项核对本次提交值。",
+              "refs": [
+                "P_219-229",
+                "Post_8-10",
+                "Api_146-159",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "discussion",
+              "when": "只有评论请求返回失败时，沿用同一源帖编号单独重取讨论列表，核对可见评论。",
+              "refs": [
+                "P_219-229",
+                "pfRefresh",
+                "R_238-243",
+                "pfThread"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "cancelChange",
+          "behavior_id": "host.posts.dismissStatus",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "recheck",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "最新状态与原帖引用"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "discussion",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "待处理帖编号"
+          ],
+          "provides": [
+            "同帖的可见评论"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "待处理帖编号"
+        ],
+        "compare": [
+          "提交状态",
+          "提交说明"
+        ],
+        "link": "按当前帖子 number 更新，成功回调以同一公开编号读取该站帖子，核对标题旁的状态和 Discussion 团队回应。",
+        "ambiguity": "弹窗关闭不保证刷新成功。检查单帖响应的 number、status、response.text 及操作人。显示文字经 Markdown 处理，清空说明时不能要求出现正文。",
+        "refs": {
+          "write": [
+            "Api_201-232",
+            "S_140-173"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Resp_22-55",
+            "P_547-550",
+            "P_74-86"
+          ],
+          "link": [
+            "St_36-48",
+            "P_242-246",
+            "P_219-229",
+            "Post_8-10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.revise_same",
+      "goal": "修订原状态下的文字并核对原回应时间",
+      "start": "团队成员打开已有普通状态回应的建议。",
+      "end": "同编号下新文字和操作者已更新，原回应时间保留。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.posts.prepareResponse",
+          "needs": [],
+          "provides": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "保持原状态并改写回应。",
+              "refs": [
+                "St_25-38",
+                "St_51-62",
+                "St_75-100",
+                "St_104-110"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "弹窗仍保留此前选择、说明或错误，现场与当前处理意图不符时点 Cancel 放弃提交。",
+              "refs": [
+                "pfModal",
+                "pfForm",
+                "St_89-110"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.posts.reviseResponse",
+          "needs": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "提交状态",
+            "提交说明"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，详情关闭弹窗后按原编号重新读帖。",
+              "refs": [
+                "St_36-48",
+                "P_242-246",
+                "P_219-229",
+                "Post_8-10"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "提交时站点已锁定，弹窗收到 402 后仍保留，点击 Cancel 退出。",
+              "refs": [
+                "pfForm",
+                "pfOptions",
+                "pfModal",
+                "pfMembers",
+                "Mw_151-160",
+                "pfHttp"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "重读的处理状态及回应"
+          ],
+          "next": [
+            {
+              "to_step": "recheck",
+              "when": "单帖请求返回失败，旧回应仍在。使用源帖编号再次查询单帖，逐项核对本次提交值。",
+              "refs": [
+                "P_219-229",
+                "Post_8-10",
+                "Api_146-159",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "discussion",
+              "when": "只有评论请求返回失败时，沿用同一源帖编号单独重取讨论列表，核对可见评论。",
+              "refs": [
+                "P_219-229",
+                "pfRefresh",
+                "R_238-243",
+                "pfThread"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "cancelChange",
+          "behavior_id": "host.posts.dismissStatus",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "recheck",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "最新状态与原帖引用"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "discussion",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "待处理帖编号"
+          ],
+          "provides": [
+            "同帖的可见评论"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "待处理帖编号"
+        ],
+        "compare": [
+          "提交状态",
+          "提交说明"
+        ],
+        "link": "按当前帖子 number 更新，成功回调以同一公开编号读取该站帖子，核对标题旁的状态和 Discussion 团队回应。",
+        "ambiguity": "弹窗关闭不保证刷新成功。检查单帖响应的 number、status、response.text 及操作人。显示文字经 Markdown 处理，清空说明时不能要求出现正文。",
+        "refs": {
+          "write": [
+            "Api_201-232",
+            "S_140-173"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Resp_22-55",
+            "P_547-550",
+            "P_74-86"
+          ],
+          "link": [
+            "St_36-48",
+            "P_242-246",
+            "P_219-229",
+            "Post_8-10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.unlink",
+      "goal": "解除重复标记并核对原帖链接消失",
+      "start": "团队打开已关联原帖的 Duplicate 建议。",
+      "end": "同一帖子显示新状态和说明，回应不再给出原帖链接。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.posts.prepareResponse",
+          "needs": [],
+          "provides": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "改成普通状态，输入说明后提交。",
+              "refs": [
+                "St_25-38",
+                "St_51-62",
+                "St_75-100",
+                "St_104-110"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "弹窗仍保留此前选择、说明或错误，现场与当前处理意图不符时点 Cancel 放弃提交。",
+              "refs": [
+                "pfModal",
+                "pfForm",
+                "St_89-110"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.posts.resetResponse",
+          "needs": [
+            "待处理帖编号",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "提交状态",
+            "提交说明"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，详情关闭弹窗后按原编号重新读帖。",
+              "refs": [
+                "St_36-48",
+                "P_242-246",
+                "P_219-229",
+                "Post_8-10"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "提交时站点已锁定，弹窗收到 402 后仍保留，点击 Cancel 退出。",
+              "refs": [
+                "pfForm",
+                "pfOptions",
+                "pfModal",
+                "pfMembers",
+                "Mw_151-160",
+                "pfHttp"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "重读的处理状态及回应"
+          ],
+          "next": [
+            {
+              "to_step": "recheck",
+              "when": "单帖请求返回失败，旧回应仍在。使用源帖编号再次查询单帖，逐项核对本次提交值。",
+              "refs": [
+                "P_219-229",
+                "Post_8-10",
+                "Api_146-159",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "discussion",
+              "when": "只有评论请求返回失败时，沿用同一源帖编号单独重取讨论列表，核对可见评论。",
+              "refs": [
+                "P_219-229",
+                "pfRefresh",
+                "R_238-243",
+                "pfThread"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "cancelChange",
+          "behavior_id": "host.posts.dismissStatus",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "recheck",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "待处理帖编号",
+            "提交状态",
+            "提交说明",
+            "原状态和原回应"
+          ],
+          "provides": [
+            "最新状态与原帖引用"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "discussion",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "待处理帖编号"
+          ],
+          "provides": [
+            "同帖的可见评论"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "待处理帖编号"
+        ],
+        "compare": [
+          "提交状态",
+          "提交说明"
+        ],
+        "link": "按当前帖子 number 更新，成功回调以同一公开编号读取该站帖子，核对标题旁的状态和 Discussion 团队回应。",
+        "ambiguity": "弹窗关闭不保证刷新成功。检查单帖响应的 number、status、response.text 及操作人。显示文字经 Markdown 处理，清空说明时不能要求出现正文。",
+        "refs": {
+          "write": [
+            "Api_201-232",
+            "S_140-173"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Resp_22-55",
+            "P_547-550",
+            "P_74-86"
+          ],
+          "link": [
+            "St_36-48",
+            "P_242-246",
+            "P_219-229",
+            "Post_8-10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.merge",
+      "goal": "指定原帖标记重复后从回应进入原帖核对投票",
+      "start": "团队成员先按同站编号记录被处理帖的投票人，再从回应弹窗寻找原帖。",
+      "end": "重复帖的回应指向所选原帖。按原帖编号核对补票后的投票人和已有支持者。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "from",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [],
+          "provides": [
+            "本站源帖编号",
+            "源帖原有投票人编号集合"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "取到源帖投票人后在该帖的 Update Status 中选 Duplicate 并搜索原帖。",
+              "refs": [
+                "Api_550-569",
+                "S_184-195",
+                "St_75-88"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.posts.chooseOrigin",
+          "needs": [
+            "本站源帖编号"
+          ],
+          "provides": [
+            "选中的原帖编号"
+          ],
+          "next": [
+            {
+              "to_step": "before",
+              "when": "选中另一张卡片后，按其公开编号读取补票前支持者。",
+              "refs": [
+                "Find_40-65",
+                "Post_82-84",
+                "Api_550-569"
+              ]
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "候选更新后旧加框消失，无法确认当前所选编号时点 Cancel。",
+              "refs": [
+                "Find_15-43",
+                "Find_45-66",
+                "St_51-62",
+                "psCancel"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "before",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "选中的原帖编号"
+          ],
+          "provides": [
+            "原帖原有投票人编号集合"
+          ],
+          "next": [
+            {
+              "to_step": "mark",
+              "when": "记录两边支持者后以该原帖编号标记源帖重复。",
+              "refs": [
+                "Api_550-569",
+                "S_184-201",
+                "St_57-59",
+                "Post_115-122"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "mark",
+          "behavior_id": "host.posts.markDuplicate",
+          "needs": [
+            "本站源帖编号",
+            "选中的原帖编号",
+            "源帖原有投票人编号集合",
+            "原帖原有投票人编号集合"
+          ],
+          "provides": [
+            "本次提交原帖编号",
+            "本次重复状态"
+          ],
+          "next": [
+            {
+              "to_step": "refresh",
+              "when": "标记成功，回调按源帖编号重新读取。",
+              "refs": [
+                "Api_217-232",
+                "St_36-48",
+                "P_242-246",
+                "P_219-229"
+              ]
+            },
+            {
+              "to_step": "choose",
+              "when": "若原帖不可用，留在弹窗重新选择并重新核实原帖此前的投票人。",
+              "refs": [
+                "A_293-319",
+                "St_36-48",
+                "St_75-88"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancelChange",
+              "when": "提交时站点已锁定，弹窗收到 402 后仍保留，点击 Cancel 退出。",
+              "refs": [
+                "pfForm",
+                "pfOptions",
+                "pfModal",
+                "pfMembers",
+                "Mw_151-160",
+                "pfHttp"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "limited",
+              "when": "原帖已关闭或投票人重叠时，按提交前选中的原帖编号重查名单，核对哪些人并未新增。",
+              "refs": [
+                "S_177-201",
+                "V_16-31",
+                "En_28-31",
+                "Api_550-569",
+                "V_63-89"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "refresh",
+          "behavior_id": "host.posts.readResponse",
+          "needs": [
+            "本站源帖编号",
+            "本次提交原帖编号",
+            "本次重复状态"
+          ],
+          "provides": [
+            "已核对编号的原帖链接"
+          ],
+          "next": [
+            {
+              "to_step": "follow",
+              "when": "回应中原帖编号与本次所选一致，点击该原帖标题。",
+              "refs": [
+                "Md_56-70",
+                "Resp_49-55",
+                "H_96-103"
+              ]
+            },
+            {
+              "to_step": "recheck",
+              "when": "单帖请求返回失败，旧回应仍在。使用源帖编号再次查询单帖，逐项核对本次提交值。",
+              "refs": [
+                "P_219-229",
+                "Post_8-10",
+                "Api_146-159",
+                "Md_56-71"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "discussion",
+              "when": "只有评论请求返回失败时，沿用同一源帖编号单独重取讨论列表，核对可见评论。",
+              "refs": [
+                "P_219-229",
+                "pfRefresh",
+                "R_238-243",
+                "pfThread"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "follow",
+          "behavior_id": "host.posts.viewOriginal",
+          "needs": [
+            "已核对编号的原帖链接",
+            "本次提交原帖编号"
+          ],
+          "provides": [
+            "原帖当前处理状态"
+          ],
+          "next": [
+            {
+              "to_step": "after",
+              "when": "按链接到达原帖，再查这一帖完整投票人。",
+              "refs": [
+                "Resp_49-55",
+                "H_105-125",
+                "Api_550-569"
+              ]
+            },
+            {
+              "to_step": "actual",
+              "when": "仅凭总数无法确定补票对象，按相同原帖编号获取全部投票人，与操作前双方名单对照。",
+              "refs": [
+                "Panel_34-49",
+                "Vote_40-65",
+                "Api_550-569",
+                "V_63-89"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "after",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本次提交原帖编号",
+            "原帖当前处理状态",
+            "源帖原有投票人编号集合",
+            "原帖原有投票人编号集合"
+          ],
+          "provides": [
+            "原帖补票后的完整支持者"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancelChange",
+          "behavior_id": "host.posts.dismissStatus",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "recheck",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站源帖编号",
+            "本次提交原帖编号",
+            "本次重复状态"
+          ],
+          "provides": [
+            "最新状态与原帖引用"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "discussion",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "本站源帖编号"
+          ],
+          "provides": [
+            "同帖的可见评论"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "limited",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "选中的原帖编号",
+            "源帖原有投票人编号集合",
+            "原帖原有投票人编号集合"
+          ],
+          "provides": [
+            "原帖重叠和已有支持者"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "actual",
+          "behavior_id": "host.posts.listBallots",
+          "needs": [
+            "本次提交原帖编号",
+            "源帖原有投票人编号集合",
+            "原帖原有投票人编号集合"
+          ],
+          "provides": [
+            "按用户编号对照的名单"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "mark",
+        "read": "refresh",
+        "observe": "refresh",
+        "scope": [
+          "本站源帖编号"
+        ],
+        "compare": [
+          "本次提交原帖编号",
+          "本次重复状态"
+        ],
+        "link": "写请求路径传源帖编号，正文 originalNumber 指向选中的原帖。按源帖重读，核实 status 和 response.original.number，再沿该链接查看原帖与投票名单。",
+        "ambiguity": "源帖编号和原帖编号必须区分。按双方用户 id 去重并对照补票前后的完整名单。原帖已关闭时不补票，重复投票人不多记，并发投撤票可能影响差集。",
+        "refs": {
+          "write": [
+            "S_177-201",
+            "Api_201-232"
+          ],
+          "read": [
+            "Api_146-159",
+            "S_335-342"
+          ],
+          "observe": [
+            "Resp_22-55",
+            "Md_56-71"
+          ],
+          "link": [
+            "Find_40-43",
+            "Post_115-122",
+            "St_36-48",
+            "P_219-229",
+            "S_206-216"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.remove",
+      "goal": "管理员删除未被引用的建议或处理引用错误",
+      "start": "从未关闭建议详情的 More actions 打开删除框。",
+      "end": "成功时结束删除弹窗并返回列表，若被其他帖子引用则可关闭错误弹窗并保留原帖。",
+      "gaps": [
+        "删除说明不能通过普通单帖接口回读。删除后可观察到原编号 404，但权限变化也可能导致同样结果，不据此证明删除说明已保存。"
+      ],
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.posts.openDelete",
+          "needs": [],
+          "provides": [
+            "待删除帖编号与可选说明"
+          ],
+          "next": [
+            {
+              "to_step": "confirm",
+              "when": "选择最终 Delete。",
+              "refs": [
+                "Del_37-61",
+                "Del_21-29"
+              ]
+            },
+            {
+              "to_step": "abandon",
+              "when": "确认框重开时保留旧说明或错误，决定不继续时点击 Cancel。",
+              "refs": [
+                "pfDel",
+                "Del_37-61",
+                "P_616"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "confirm",
+          "behavior_id": "host.posts.deletePost",
+          "needs": [
+            "待删除帖编号与可选说明"
+          ],
+          "provides": [
+            "删除请求成功"
+          ],
+          "next": [
+            {
+              "to_step": "blocked",
+              "when": "目标被其他帖引用而拒绝，选择 Cancel。",
+              "refs": [
+                "A_346-355",
+                "Del_21-29",
+                "Del_55-61"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "done",
+              "when": "删除请求成功后关闭弹窗并依页面来源返回列表。",
+              "refs": [
+                "Del_21-29",
+                "P_240",
+                "Ho_189-196",
+                "Road_214-221"
+              ]
+            },
+            {
+              "to_step": "abandon",
+              "when": "管理员已打开确认框但提交时锁站，402 未触发跳转，确认框还在时点 Cancel。",
+              "refs": [
+                "Del_21-29",
+                "Del_55-61",
+                "Mw_151-160",
+                "P_616"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "abandon",
+              "when": "先前打开的详情提交时已找不到帖子，若仍保留确认框，点 Cancel 退出。",
+              "refs": [
+                "Del_21-29",
+                "Del_55-61",
+                "A_324-355",
+                "P_616"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "blocked",
+          "behavior_id": "host.posts.cancelBlocked",
+          "needs": [
+            "待删除帖编号与可选说明"
+          ],
+          "provides": [
+            "保留原帖"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "done",
+          "behavior_id": "host.posts.returnAfterDelete",
+          "needs": [
+            "待删除帖编号与可选说明",
+            "删除请求成功"
+          ],
+          "provides": [
+            "已退出被删除帖详情"
+          ],
+          "next": [
+            {
+              "to_step": "stale",
+              "when": "路线图重查失败的列仍残留原卡片，按先前记录的帖号查询。常规单帖不再返回已删除对象。",
+              "refs": [
+                "Road_133-142",
+                "S_140-173",
+                "S_117",
+                "S_581-605",
+                "Api_146-159"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "abandon",
+          "behavior_id": "host.posts.abandonDeletion",
+          "needs": [],
+          "provides": [
+            "收起确认框"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "stale",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "待删除帖编号与可选说明",
+            "删除请求成功"
+          ],
+          "provides": [
+            "原编号的实际可读性"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.posts.revisit_edit",
+      "goal": "更新帖子标题后用原地址核对新短名和详情",
+      "start": "原作者在一小时内或团队成员从可编辑帖的旧链接进入详情。",
+      "end": "在同站同编号最终页面核对新标题、正文与当前短名。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.posts.openEdit",
+          "needs": [],
+          "provides": [
+            "本站原帖编号",
+            "保存前地址",
+            "可编辑的原稿"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "确认编辑内容并点 Save。",
+              "refs": [
+                "P_385-390",
+                "P_489-504",
+                "P_248-263"
+              ]
+            },
+            {
+              "to_step": "cancel",
+              "when": "选择取消本次编辑。",
+              "refs": [
+                "P_489-504",
+                "P_275-278"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.posts.saveEdit",
+          "needs": [
+            "本站原帖编号",
+            "可编辑的原稿"
+          ],
+          "provides": [
+            "本次更新标题",
+            "本次更新描述"
+          ],
+          "next": [
+            {
+              "to_step": "reopen",
+              "when": "服务已成功回应，重新打开保存前的帖子链接。",
+              "refs": [
+                "P_248-263",
+                "S_272-288",
+                "H_96-103"
+              ]
+            },
+            {
+              "to_step": "fix",
+              "when": "标题长度校验未通过，继续在编辑器修订。",
+              "refs": [
+                "A_134-154",
+                "P_248-263",
+                "In_95-109"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "fix",
+              "when": "新短名与其他可见帖子冲突，继续修改标题。",
+              "refs": [
+                "A_134-154",
+                "P_248-263",
+                "In_95-109"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "作者提交时已超过时限，收到 403 后仍在编辑区，站点可写时选择 Cancel。",
+              "refs": [
+                "pfAct",
+                "P_248-263",
+                "pfEditButtons",
+                "P_275-286"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "remote",
+              "when": "保存成功但本地内容仍是输入稿。服务修剪文字、补图或分配新键时，通过原地址重开，逐项核对正文及图片引用。",
+              "refs": [
+                "P_248-263",
+                "pfAppend",
+                "pfSaveImage",
+                "S_272-288",
+                "H_88-103",
+                "Sa_62-85"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.posts.correctEdit",
+          "needs": [
+            "本站原帖编号",
+            "可编辑的原稿"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "仍有编辑权限，修改后再次点击 Save。",
+              "refs": [
+                "P_385-390",
+                "P_489-504",
+                "P_248-263"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reopen",
+          "behavior_id": "host.posts.readEdit",
+          "needs": [
+            "本站原帖编号",
+            "保存前地址",
+            "本次更新标题",
+            "本次更新描述"
+          ],
+          "provides": [
+            "更新后的详情和最终链接"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.posts.abandonEdit",
+          "needs": [
+            "本站原帖编号"
+          ],
+          "provides": [
+            "保留原帖"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "remote",
+          "behavior_id": "host.posts.readEdit",
+          "needs": [
+            "本站原帖编号",
+            "保存前地址",
+            "可编辑的原稿"
+          ],
+          "provides": [
+            "重读的正文和图片引用"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "reopen",
+        "observe": "reopen",
+        "scope": [
+          "本站原帖编号"
+        ],
+        "compare": [
+          "本次更新标题",
+          "本次更新描述"
+        ],
+        "link": "保存路径携带原帖 number。原链接访问时服务按本站同一编号读取，短名变化则转向当前 slug，再核对标题和描述。",
+        "ambiguity": "本地保存提示只证明浏览器进入成功分支。不同标题有时生成相同短名，需同时核对编号和服务重读内容，图片补写以实际描述为准。",
+        "refs": {
+          "write": [
+            "Api_163-188",
+            "S_272-288"
+          ],
+          "read": [
+            "H_88-103",
+            "S_335-342"
+          ],
+          "observe": [
+            "P_385-411",
+            "P_445-454"
+          ],
+          "link": [
+            "P_248-263",
+            "Post_137-139",
+            "H_96-103",
+            "Show_17-29"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.publish",
+      "goal": "从未登录草稿经邮箱验证发布并查看新建议",
+      "start": "在允许邮箱登录的公开站点，访客从首页打开建议弹窗。",
+      "end": "同一作者在本次返回编号的详情中看见所提交的标题与描述，并确认已发布或仍待审核。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "compose",
+          "behavior_id": "host.posts.composeDraft",
+          "needs": [],
+          "provides": [
+            "本站草稿"
+          ],
+          "next": [
+            {
+              "to_step": "title",
+              "when": "写入描述后填写或确认生成的标题。",
+              "refs": [
+                "Draft_114-128",
+                "Draft_168-178",
+                "Draft_264-281"
+              ]
+            },
+            {
+              "to_step": "resumeDraft",
+              "when": "暂时离开时关闭发帖框，重新加载同站首页再打开发帖框。",
+              "refs": [
+                "Draft_234-240",
+                "Draft_83-112",
+                "PC_11-33",
+                "Ho_50-75",
+                "Ho_131-138"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "title",
+          "behavior_id": "host.posts.fillTitle",
+          "needs": [
+            "本站草稿"
+          ],
+          "provides": [
+            "拟发布草稿"
+          ],
+          "next": [
+            {
+              "to_step": "begin",
+              "when": "标题达到下限且尚未登录，继续邮箱验证。",
+              "refs": [
+                "Draft_228-231",
+                "Draft_295-311"
+              ]
+            },
+            {
+              "to_step": "manual",
+              "when": "标题太短时，先按提示手工补充标题。",
+              "refs": [
+                "Draft_228-231",
+                "Draft_264-281",
+                "Draft_143-161"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "manual",
+              "when": "重载后标题不再跟随描述，直接编辑标题框，确认本次要提交的标题。",
+              "refs": [
+                "Draft_53-77",
+                "Draft_114-128",
+                "Draft_143-161",
+                "Draft_264-281"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "begin",
+          "behavior_id": "host.posts.beginLogin",
+          "needs": [
+            "拟发布草稿"
+          ],
+          "provides": [
+            "登录邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "已有用户收到验证码，或允许注册的新用户提交姓名后收到验证码。",
+              "refs": [
+                "Sign_59-90",
+                "Sign_92-101",
+                "Sign_178-185"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.posts.verifyCode",
+          "needs": [
+            "登录邮箱",
+            "拟发布草稿"
+          ],
+          "provides": [
+            "有效发帖身份"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "验证码通过且取得登录身份，自动继续提交本次草稿。",
+              "refs": [
+                "Sign_103-113",
+                "Draft_216-231",
+                "Draft_186-209",
+                "SignH_281-290"
+              ]
+            },
+            {
+              "to_step": "newcode",
+              "when": "错误次数用尽，按 Get a new code 重新申请。",
+              "refs": [
+                "Sign_103-131",
+                "Sign_279-292",
+                "SignH_211-237"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "profile",
+              "when": "只得到资料补全标志且没有会话，发帖框仍以非空标题继续创建，但公开站点成员接口拒绝。",
+              "refs": [
+                "pfNoName",
+                "Sign_103-131",
+                "pfSend",
+                "pfPostAuth",
+                "pfMembers",
+                "pfHttp"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "mailEdit",
+              "when": "未耗尽次数时验证码不正确，点 Edit 返回邮箱步骤。",
+              "refs": [
+                "Sign_103-131",
+                "pfWrong",
+                "pfSwitch"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "newcode",
+              "when": "当前无有效验证码且仍可输入，点击输入框下面的 Get a new code。",
+              "refs": [
+                "Sign_103-131",
+                "SignH_186-210",
+                "Sign_314-324",
+                "Sign_325-337"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "newcode",
+          "behavior_id": "host.posts.resendCode",
+          "needs": [
+            "登录邮箱",
+            "拟发布草稿"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "允许重发并收到新码，回到输入验证码步骤。",
+              "refs": [
+                "Sign_135-146",
+                "Sign_280-292",
+                "Sign_314-324"
+              ]
+            },
+            {
+              "to_step": "mailEdit",
+              "when": "重发虽显示已发送，但该未注册邮箱不允许注册，未收到新码时在恢复的输入页点击 Edit，换用可登录邮箱。",
+              "refs": [
+                "SignH_294-321",
+                "Sign_135-146",
+                "psChangeEmail",
+                "pfSwitch"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.posts.sendPost",
+          "needs": [
+            "拟发布草稿",
+            "有效发帖身份"
+          ],
+          "provides": [
+            "本站新帖编号",
+            "返回短名",
+            "本次实交标题",
+            "本次实交描述",
+            "审核标志"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "已取得创建响应，按站内编号与短名打开详情。",
+              "refs": [
+                "Api_136-142",
+                "Draft_200-209",
+                "H_88-103"
+              ]
+            },
+            {
+              "to_step": "fix",
+              "when": "标题校验失败，留在已登录视图修改当前草稿。",
+              "refs": [
+                "Draft_209-220",
+                "In_89-110",
+                "A_65-88"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "fix",
+              "when": "标题产生的短名已被可见帖占用，修改标题。",
+              "refs": [
+                "A_65-88",
+                "Err_19-20",
+                "Draft_209-220"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.posts.correctPost",
+          "needs": [
+            "拟发布草稿",
+            "有效发帖身份"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "修正后达到网页下限，直接再次提交。",
+              "refs": [
+                "Draft_143-155",
+                "Draft_315-322",
+                "In_95-109"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.readCreated",
+          "needs": [
+            "本站新帖编号",
+            "返回短名",
+            "本次实交标题",
+            "本次实交描述",
+            "审核标志"
+          ],
+          "provides": [
+            "新帖详情和审核反馈"
+          ],
+          "next": [
+            {
+              "to_step": "verify_created",
+              "when": "会话成功或待审提示出现在另一篇详情时，使用本次创建回执的编号重读，确认标题、作者和 isApproved。",
+              "refs": [
+                "P_204-217",
+                "pfPending",
+                "Draft_200-212",
+                "Api_146-159",
+                "Md_39-54",
+                "En_10-26"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "profile",
+          "behavior_id": "host.posts.verifyWithoutSession",
+          "needs": [
+            "拟发布草稿"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "mailEdit",
+          "behavior_id": "host.signin.act.edit",
+          "needs": [
+            "登录邮箱"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "begin",
+              "when": "更正或保留邮箱，再点 Continue with Email。",
+              "refs": [
+                "pfWrong",
+                "Sign_59-90",
+                "pfMail"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "resumeDraft",
+          "behavior_id": "host.posts.restoreDraft",
+          "needs": [
+            "本站草稿"
+          ],
+          "provides": [
+            "恢复时的缓存字段"
+          ],
+          "next": [
+            {
+              "to_step": "title",
+              "when": "缓存仍在且发帖框可见，继续在恢复的草稿中核对描述和标题。",
+              "refs": [
+                "Draft_40-71",
+                "Draft_53-77",
+                "Draft_114-128",
+                "Draft_264-281"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "manual",
+          "behavior_id": "host.posts.manualTitle",
+          "needs": [
+            "本站草稿"
+          ],
+          "provides": [
+            "修订过的草稿标题"
+          ],
+          "next": [
+            {
+              "to_step": "title",
+              "when": "标题已手工更新，再确认字节下限和当前提交区状态。",
+              "refs": [
+                "Draft_143-161",
+                "Draft_228-231",
+                "Draft_264-281",
+                "Draft_295-321"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify_created",
+          "behavior_id": "host.posts.readStored",
+          "needs": [
+            "本站新帖编号",
+            "本次实交标题",
+            "审核标志"
+          ],
+          "provides": [
+            "回执编号对应的作者与审核状态"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本站新帖编号"
+        ],
+        "compare": [
+          "本次实交标题",
+          "本次实交描述"
+        ],
+        "link": "以创建回执的 number 在原站读取，导航使用同一回执的 slug。核对返回编号、标题、正文和作者，再查看与 isApproved 相符的提示。",
+        "ambiguity": "标志只保存在浏览器会话，不能独立证明是本次新帖。标题和说明去首尾空白，图片引用可能在描述末尾补入。待审时仍需用作者身份重读。",
+        "refs": {
+          "write": [
+            "Api_97-122",
+            "Api_124-142"
+          ],
+          "read": [
+            "H_88-103",
+            "H_105-126",
+            "S_335-342"
+          ],
+          "observe": [
+            "P_385-411",
+            "P_445-454",
+            "P_204-217"
+          ],
+          "link": [
+            "Draft_200-209",
+            "Show_17-29",
+            "P_89-98"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-5b07c87ce37e1fe2",
+        "Q-3a1d73fea20eb75f",
+        "Q-74a4aa33a28ad6f0",
+        "Q-3f2fdcb58a33b7ba",
+        "Q-727407e63445d361"
+      ],
+      "ids": [
+        "host.posts.chooseOrigin",
+        "host.posts.changeOrigin",
+        "host.posts.retargetDeletion",
+        "host.posts.retargetLink",
+        "host.posts.refineSearch",
+        "host.posts.confirm_retarget"
+      ],
+      "reason": "重复帖已有的链接不等于弹窗中的待提交编号。串起另选、搜索失效后的重选或放弃、按源帖重读和访问新原帖，并区分补票、旧回应时间及新旧原帖的删除限制。"
+    },
+    {
+      "tickets": [
+        "Q-5ffbe6cf6d2db074",
+        "Q-784a8d44c35009d1"
+      ],
+      "ids": [
+        "host.posts.voterFilter",
+        "host.posts.listBallots",
+        "host.posts.findVoter",
+        "host.posts.voterSearch",
+        "host.posts.clearVoter",
+        "host.posts.closeVoter",
+        "host.posts.lookup_voter"
+      ],
+      "reason": "面板头像、返回的全量数据和过滤出来的行可能不同。明确展开、重新查询、无匹配、重开后查询与行不符、清空和关闭的操作，区分本地筛选和服务端票数。"
+    },
+    {
+      "tickets": [
+        "Q-bcfebd50d478b7ea"
+      ],
+      "ids": [
+        "host.posts.voterSignIn",
+        "host.posts.guest_support"
+      ],
+      "reason": "匿名点按钮只打开登录框。限定直接访问的公开详情，在登录后单独判断已有票、没有票和仍未取得身份，避免把第二次点击一律当作投票。"
+    },
+    {
+      "tickets": [
+        "Q-b79e95ab5c8f9425",
+        "Q-bcfebd50d478b7ea",
+        "Q-c3efe4d43c3484bf"
+      ],
+      "ids": [
+        "host.posts.support",
+        "host.posts.withdraw",
+        "host.posts.confirm_toggle"
+      ],
+      "reason": "区分重复增删静默成功与多次切换反向改变本人状态。复查沿用操作前的同站编号及用户，不依赖这次写入已经有变更。"
+    },
+    {
+      "tickets": [
+        "Q-13c19ef6c8e90996",
+        "Q-3a1d73fea20eb75f",
+        "Q-727407e63445d361",
+        "Q-74a4aa33a28ad6f0",
+        "Q-8a2ad46b1a0a1083",
+        "Q-3d72472d15b7c4e3"
+      ],
+      "ids": [
+        "host.posts.merge",
+        "host.posts.progress",
+        "host.posts.revise_same",
+        "host.posts.unlink"
+      ],
+      "reason": "同一个详情刷新会分别处理帖子和评论的正常失败结果。区分单帖重读与重新查评论的去向。原帖没有新增票或总数不能证明单人投票时，沿用原始编号和双方投票人作对照。"
+    },
+    {
+      "tickets": [
+        "Q-3f2fdcb58a33b7ba"
+      ],
+      "ids": [
+        "host.posts.remove",
+        "host.posts.abandonDeletion"
+      ],
+      "reason": "区分取消仍在显示的确认框与删除成功后路线图列刷新失败。前者不触发成功返回，后者可以原帖号重查。"
+    },
+    {
+      "tickets": [
+        "Q-e9f1ca22030cbc88"
+      ],
+      "ids": [
+        "host.posts.revisit_edit"
+      ],
+      "reason": "将本地仍保留输入稿的部分成功接到原编号的实际详情，区别本地文字与持久化的附件引用。"
+    },
+    {
+      "tickets": [
+        "Q-34d724dd9ca40c5f",
+        "Q-4d6fdb3c5bb3b035",
+        "Q-6cd6ab0a5bc056cf",
+        "Q-9ae0cc9d10bee422"
+      ],
+      "ids": [
+        "host.posts.publish",
+        "host.posts.manualTitle"
+      ],
+      "reason": "补齐重新进入缓存草稿后手动确认标题、验证码无效时重发、提示发送却没有新记录时切换邮箱，以及创建提示落到其他详情时按回执核对的后续。"
+    }
+  ]
+}

@@ -1,0 +1,1473 @@
+{
+  "format": "revision.v1",
+  "task": "curation",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "e43888200a2e87f545b506210c02c0aa4e29b9c75cbc09d9630e849abd937852",
+  "inspection_digest": "963ee081a88eadb2fa9f7bb5201e8fd0fedd62684091c494d48d146aa450f457",
+  "sources": {
+    "c3Submit": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 186,
+      "end": 213,
+      "anchor": "const finaliseFeedback = async () => {"
+    },
+    "c3Fields": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 245,
+      "end": 270,
+      "anchor": "<div className=\"c-share-feedback-form\">"
+    },
+    "c3Tags": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ShareFeedback.tsx",
+      "start": 281,
+      "end": 293,
+      "anchor": "</Input>"
+    },
+    "c3Form": {
+      "repo": "site",
+      "path": "public/components/common/form/Form.tsx",
+      "start": 33,
+      "end": 61,
+      "anchor": "const [formError, setFormError] = React.useState<Failure | undefined>(props.error)"
+    },
+    "c3Error": {
+      "repo": "site",
+      "path": "public/components/common/form/DisplayError.tsx",
+      "start": 26,
+      "end": 57,
+      "anchor": "export const DisplayError = (props: DisplayErrorProps) => {"
+    },
+    "c3Editor": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 716,
+      "end": 723,
+      "anchor": "{contentLength} / {maxLength}"
+    },
+    "c3Option": {
+      "repo": "site",
+      "path": "public/components/common/TagsSelect.tsx",
+      "start": 12,
+      "end": 35,
+      "anchor": "export interface TagsSelectProps {"
+    },
+    "c3Parse": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 18,
+      "end": 52,
+      "anchor": "async function toResult<T>(response: Response): Promise<Result<T>> {"
+    },
+    "c3TagControls": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/TagForm.tsx",
+      "start": 98,
+      "end": 109,
+      "anchor": "</Field>"
+    },
+    "c3Add": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+      "start": 56,
+      "end": 89,
+      "anchor": "private addNew = async () => {"
+    },
+    "c3Confirm": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/TagListItem.tsx",
+      "start": 54,
+      "end": 81,
+      "anchor": "if (state === \"delete\") {"
+    },
+    "c3Save": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/TagListItem.tsx",
+      "start": 20,
+      "end": 50,
+      "anchor": "export const TagListItem = (props: TagListItemProps) => {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.tagpost",
+      "fields": {
+        "capability_id": "host.curation.newpost",
+        "context_id": "host.curation.c.draft",
+        "object_id": "host.curation.o.post",
+        "entry": "首页 → Submit your idea",
+        "before": "已有草稿，提交前完成登录。",
+        "input": "标题、描述、附件、所选短名数组",
+        "action": "补全标题，确认 Tags，点 Submit your idea。",
+        "after": "已启用时为新帖逐个关联，成功进入编号与短名对应的详情页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "新帖详情",
+            "what": "清空草稿，按是否获批提示已添加或等待审核。创建响应不含标签明细，详情重新读取。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "开关已开启、标题长度合格，但标签无法全部取到",
+            "where": "创建接口和建议表单",
+            "what": "400，错误指向 tags，表单保留输入。表单顶部仅汇总无字段错误，标签区未见接收 tags 的错误控件，不能预期会在选择器旁显示这条提示。可核对短名并重新选择。"
+          },
+          {
+            "outcome": "denied",
+            "when": "普通成员提交已解析出的私有标签",
+            "where": "提交响应",
+            "what": "403。若打开表单后原标签才被改为私有，旧选择仍可能随请求送出。收到可正常解析的 403 时页面提示无操作权限，不走发帖成功清理。"
+          },
+          {
+            "outcome": "success",
+            "when": "关闭随帖标签功能仍发送短名",
+            "where": "新帖详情",
+            "what": "忽略标签，满足其他要求仍可发帖。"
+          },
+          {
+            "outcome": "denied",
+            "when": "站点锁定",
+            "where": "首页或提交响应",
+            "what": "表单不能正常打开，接口 402。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "创建响应和当前草稿",
+            "when": "编辑期间某标签改名，原短名已无法解析且标题合格",
+            "what": "响应指出 tags 无效，未执行成功后的缓存清理。重新载入只能恢复当前可见且短名仍匹配的标签，必要时按新名称重新选中。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.draft",
+            "access": "consume",
+            "detail": "成功后清除草稿选择。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "开启时逐一按短名读取。"
+          },
+          {
+            "object_id": "host.curation.o.post",
+            "access": "create",
+            "detail": "以当前作者发帖。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "create",
+            "detail": "开关生效且校验通过，建立各个标签关联。"
+          },
+          {
+            "object_id": "host.notifications.obj_sub",
+            "access": "create",
+            "detail": "发帖成功时作者自动关注新帖，与审核是否生效、帖子是否带标签分开。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.draftTags",
+          "host.curation.r.allowTags",
+          "host.curation.r.title"
+        ]
+      },
+      "refs": [
+        "newTx",
+        "postBind",
+        "postCreate",
+        "submitPost",
+        "savePost",
+        "signed",
+        "title",
+        "memberRoutes",
+        "locked",
+        "withTags",
+        "flag",
+        "preload",
+        "allowTag",
+        "bind",
+        "slug",
+        "addLink",
+        "posted",
+        "share",
+        "clear",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "tagDraft",
+        "tagStorage",
+        "tagState",
+        "tagPending",
+        "tagCheck",
+        "nameLookup",
+        "tagCacheChoice",
+        "postData",
+        "draftClear",
+        "subscribeAuto",
+        "c3Submit",
+        "c3Fields",
+        "c3Tags",
+        "c3Form",
+        "c3Error",
+        "c3Editor",
+        "c3Option",
+        "c3Parse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.curation.r.tagRequest",
+      "fields": {
+        "subject": "标签表单的取消时机",
+        "layer": "管理页",
+        "when": "新建、改名或删除标签",
+        "effect": "确认前取消只收起表单。保存与删除按钮各自等待调用完成，旁边的 Cancel 只复位页面，没有撤销在途请求。若结果较晚成功，列表仍可能增加、更新或移除那一行。请求抛错时未走正常的按钮复位分支，应重开 Tags 核对。"
+      },
+      "refs": [
+        "c3TagControls",
+        "c3Confirm",
+        "c3Add",
+        "c3Save",
+        "keepForm",
+        "buttonWait",
+        "sendError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.preview",
+      "fields": {
+        "capability_id": "host.curation.preview",
+        "context_id": "host.curation.c.admin",
+        "object_id": "host.curation.o.tag",
+        "entry": "Tags → Add new tag 或某行 Edit",
+        "before": "已打开管理页",
+        "input": "Name、Color、Visibility",
+        "action": "编辑名称，输入颜色或点 randomize，选 Public 或 Private 并查看 Preview。",
+        "after": "仅预览，Save 才提交。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "创建或编辑",
+            "where": "Preview",
+            "what": "新标签默认空名、随机六位大写十六进制颜色和 Private，编辑时带入现有值。选项和输入实时反映在示例上。 Preview 使用临时编号 0 与空短名，不生成跳转。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "尚未提交时点 Cancel",
+            "where": "Tags",
+            "what": "新建时关闭新增区域，编辑时返回原标签行。取消不发送保存请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagAdmin",
+          "host.curation.r.dot"
+        ]
+      },
+      "refs": [
+        "addRow",
+        "editForm",
+        "initialTag",
+        "changeTag",
+        "preview",
+        "showTag",
+        "formButtons",
+        "keepForm",
+        "initialList",
+        "delClick",
+        "tagPreview",
+        "tagFormInit",
+        "tagNew",
+        "tagStatus",
+        "c3TagControls",
+        "c3Add",
+        "c3Confirm"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.create",
+      "fields": {
+        "capability_id": "host.curation.create",
+        "context_id": "host.curation.c.admin",
+        "object_id": "host.curation.o.tag",
+        "entry": "Tags → Add new tag",
+        "before": "打开新标签表单。",
+        "input": "Name、Color、Visibility。",
+        "action": "填写名称，确认颜色与公开范围后点 Save。",
+        "after": "成功后关闭表单，追加返回的标签并重新排序。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "Tags",
+            "what": "出现新标签，接口返回生成的 ID 与短名。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "名称或颜色未通过校验",
+            "where": "表单与 400 响应",
+            "what": "对应字段返回错误，输入保留，可编辑后再 Save。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "生成的短名由本站另一标签占用",
+            "where": "Name",
+            "what": "显示 This tag name is already in use.，不写入。"
+          },
+          {
+            "outcome": "denied",
+            "when": "登录者不具备管理员权限",
+            "where": "管理页与接口",
+            "what": "无保存入口，直接操作返回 403。 若旧页面已显示操作而服务返回可解析的 403，页面提示无操作权限。仍是协作者时可以重开 Tags 查看现状。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求发出后、结果返回前点了 Cancel",
+            "where": "Tags 列表",
+            "what": "本地关闭操作区，之前发出的请求仍在处理。新建行仍可能出现，按本次名称、生成的短名及公开范围检查，避免重复创建。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求抛错或响应解析失败",
+            "where": "正在提交的标签行",
+            "what": "没有正常执行成功回调或复位本次按钮，不能仅凭旧行断言服务器未保存。新建行仍可能出现，按本次名称、生成的短名及公开范围检查，避免重复创建。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "create",
+            "detail": "增加站点标签并按生成短名取回。",
+            "fields": [
+              "name",
+              "color",
+              "isPublic",
+              "slug"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagAdmin",
+          "host.curation.r.name",
+          "host.curation.r.color",
+          "host.curation.r.distinct",
+          "host.curation.r.tagRequest"
+        ]
+      },
+      "refs": [
+        "addRow",
+        "saved",
+        "createTx",
+        "createAPI",
+        "addTag",
+        "tagCmd",
+        "tagInput",
+        "name",
+        "color",
+        "saveBind",
+        "keepForm",
+        "formButtons",
+        "slug",
+        "trim",
+        "fmt",
+        "adminRoutes",
+        "login",
+        "role",
+        "access",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "c3TagControls",
+        "c3Add",
+        "c3Confirm",
+        "c3Save",
+        "buttonWait",
+        "sendError",
+        "c3Parse",
+        "tagPage",
+        "uiStaff"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.edit",
+      "fields": {
+        "capability_id": "host.curation.edit",
+        "context_id": "host.curation.c.admin",
+        "object_id": "host.curation.o.tag",
+        "entry": "Tags → Edit",
+        "before": "已选本站现有标签，表单带入现值。",
+        "input": "Name、Color、Visibility，保留原短名用于定位。",
+        "action": "修改名称、颜色或范围并点 Save。",
+        "after": "原行采用服务返回的短名及其他值并重新排序。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存成功",
+            "where": "Tags",
+            "what": "同一标签 ID 以新名称、颜色和范围显示，关联仍在。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "名称或颜色未通过校验",
+            "where": "表单与 400 响应",
+            "what": "对应字段返回错误，输入保留，可编辑后再 Save。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "生成的短名由本站另一标签占用",
+            "where": "Name",
+            "what": "显示 This tag name is already in use.，不写入。"
+          },
+          {
+            "outcome": "denied",
+            "when": "登录者不具备管理员权限",
+            "where": "管理页与接口",
+            "what": "无保存入口，直接操作返回 403。 若旧页面已显示操作而服务返回可解析的 403，页面提示无操作权限。仍是协作者时可以重开 Tags 查看现状。"
+          },
+          {
+            "outcome": "failure",
+            "when": "原短名已不存在",
+            "where": "保存请求",
+            "what": "原短名无匹配返回 404，不走成功后的改行和关闭分支，仍可 Cancel。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求发出后、结果返回前点了 Cancel",
+            "where": "Tags 列表",
+            "what": "本地关闭操作区，之前发出的请求仍在处理。原行仍可能按返回值更新并重新排序，重开时按原标签 ID 比对名称、短名和公开范围。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求抛错或响应解析失败",
+            "where": "正在提交的标签行",
+            "what": "没有正常执行成功回调或复位本次按钮，不能仅凭旧行断言服务器未保存。原行仍可能按返回值更新并重新排序，重开时按原标签 ID 比对名称、短名和公开范围。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "按旧短名定位。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "update",
+            "detail": "更新同一站点同一 ID 的定义。",
+            "fields": [
+              "name",
+              "color",
+              "isPublic",
+              "slug"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagAdmin",
+          "host.curation.r.name",
+          "host.curation.r.color",
+          "host.curation.r.distinct",
+          "host.curation.r.setSlug",
+          "host.curation.r.tagRequest"
+        ]
+      },
+      "refs": [
+        "editForm",
+        "editClick",
+        "editTx",
+        "editAPI",
+        "oldSlug",
+        "editTag",
+        "changed",
+        "tagCmd",
+        "tagInput",
+        "name",
+        "color",
+        "saveBind",
+        "keepForm",
+        "formButtons",
+        "slug",
+        "trim",
+        "fmt",
+        "adminRoutes",
+        "login",
+        "role",
+        "access",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "tagResolve",
+        "tagValues",
+        "tagUpdated",
+        "buttonWait",
+        "c3TagControls",
+        "c3Add",
+        "c3Confirm",
+        "c3Save",
+        "sendError",
+        "c3Parse",
+        "tagPage",
+        "uiStaff"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.delete",
+      "fields": {
+        "capability_id": "host.curation.delete",
+        "context_id": "host.curation.c.admin",
+        "object_id": "host.curation.o.tag",
+        "entry": "标签行 Delete",
+        "before": "已选本站标签",
+        "input": "标签原短名",
+        "action": "点 Delete，核对 Are you sure? 中的标签和将从全部帖子移除的提示，再点 Delete tag。",
+        "after": "成功从列表移除整行。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "确认成功",
+            "where": "Tags 和有关帖子",
+            "what": "该标签行消失，重新打开帖子不再带此标签。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "尚未点 Delete tag 就选择 Cancel",
+            "where": "标签行",
+            "what": "回到正常显示且不发送删除。"
+          },
+          {
+            "outcome": "failure",
+            "when": "原标签不存在",
+            "where": "删除请求",
+            "what": "返回 404，成功移除行的逻辑不执行。 失败响应未复位确认行，仍可 Cancel。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者访问",
+            "where": "标签行及接口",
+            "what": "没有删除按钮，直接删除为 403。 若旧页面已显示操作而服务返回可解析的 403，页面提示无操作权限。仍是协作者时可以重开 Tags 查看现状。"
+          },
+          {
+            "outcome": "partial",
+            "when": "请求发出后、结果返回前点了 Cancel",
+            "where": "Tags 列表",
+            "what": "本地关闭操作区，之前发出的请求仍在处理。标签仍可能被删除。按原标签 ID 和短名重读管理列表，再核对原帖关联。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求抛错或响应解析失败",
+            "where": "正在提交的标签行",
+            "what": "没有正常执行成功回调或复位本次按钮，不能仅凭旧行断言服务器未保存。标签仍可能被删除。按原标签 ID 和短名重读管理列表，再核对原帖关联。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "按本站短名查原标签。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "delete",
+            "detail": "清除本站所有指向本标签的关联。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "delete",
+            "detail": "按 ID 删除标签本身。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagAdmin",
+          "host.curation.r.cascade",
+          "host.curation.r.tagRequest"
+        ]
+      },
+      "refs": [
+        "tagRow",
+        "confirm",
+        "delClick",
+        "changed",
+        "delTx",
+        "delAuth",
+        "deleteAPI",
+        "deleteTag",
+        "adminRoutes",
+        "login",
+        "role",
+        "access",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "tagStatus",
+        "deleteConfirm",
+        "buttonWait",
+        "c3TagControls",
+        "c3Add",
+        "c3Confirm",
+        "c3Save",
+        "sendError",
+        "c3Parse",
+        "tagPage",
+        "uiStaff"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.curation.tag_post_read",
+      "goal": "随帖提交标签后核对同一建议的实际分类",
+      "start": "本站已启用发帖带标签功能，作者准备提交一条新建议。",
+      "end": "按返回编号重读同一帖，核对所选标签。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.curation.b.select",
+          "needs": [],
+          "provides": [
+            "预选短名"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "确认候选及标题后提交。",
+              "refs": [
+                "cache",
+                "draftTags",
+                "submitPost"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.curation.b.tagpost",
+          "needs": [
+            "预选短名"
+          ],
+          "provides": [
+            "新帖编号",
+            "本次提交短名"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "成功转到新帖。",
+              "refs": [
+                "submitPost",
+                "postCreate",
+                "detailRead"
+              ]
+            },
+            {
+              "to_step": "select",
+              "when": "标签失效时修正选集后再发。",
+              "refs": [
+                "submitPost",
+                "draftTags",
+                "title"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "select",
+              "when": "表单打开后标签被改为私有，权限已不足。完整重开本站首页，按当前可见标签修正选择。",
+              "refs": [
+                "allowTag",
+                "c3Parse",
+                "c3Submit",
+                "preselect"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "select",
+              "when": "某个标签短名已改变。先重开首页，根据可见标签和新短名恢复所需选集，确认标题与标签再提交。",
+              "refs": [
+                "tagCheck",
+                "c3Submit",
+                "preselect",
+                "tagCacheChoice"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "新帖编号",
+            "本次提交短名"
+          ],
+          "provides": [
+            "实际关联"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "reload",
+        "observe": "reload",
+        "scope": [
+          "新帖编号"
+        ],
+        "compare": [
+          "本次提交短名"
+        ],
+        "link": "取创建响应的 number 打开同一帖，核对其标签短名与面板名称。",
+        "ambiguity": "创建响应不含已保存标签。开关中途关闭、权限变化或改名均可能导致原选择未出现。",
+        "refs": {
+          "write": [
+            "submitPost",
+            "postCreate"
+          ],
+          "read": [
+            "detailRead",
+            "tagAgg"
+          ],
+          "observe": [
+            "panel",
+            "tagsView"
+          ],
+          "link": [
+            "postCreate",
+            "addLink",
+            "postByNo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.classify",
+      "goal": "新建标签并为已有帖子添加后按该标签查找帖子",
+      "start": "管理员在可写站点为一条可检索的已有建议创建新标签。",
+      "end": "在按该短名筛选的首页列表中定位原建议，核对标签名和可见性。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "list",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "本站"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "点击 Add new tag。",
+              "refs": [
+                "addRow",
+                "initialList"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.curation.b.preview",
+          "needs": [
+            "本站"
+          ],
+          "provides": [
+            "待存标签"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "确认名称、颜色与可见范围并点 Save。",
+              "refs": [
+                "formButtons",
+                "saved"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.curation.b.create",
+          "needs": [
+            "本站",
+            "待存标签"
+          ],
+          "provides": [
+            "新标签短名",
+            "新标签名称"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "保存成功，重新打开原建议详情，载入本站标签。",
+              "refs": [
+                "addTag",
+                "detailData",
+                "allTags"
+              ]
+            },
+            {
+              "to_step": "form",
+              "when": "字段错误后修改原表单。",
+              "refs": [
+                "keepForm",
+                "saved",
+                "name"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "form",
+              "when": "短名冲突时调整名称并再预览。",
+              "refs": [
+                "name",
+                "keepForm",
+                "saved"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "保存或删除请求已被拒绝，但仍有协作者读取资格。重开 Tags 看当前范围与可用操作。",
+              "refs": [
+                "c3Parse",
+                "uiStaff",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "点 Cancel 时请求已经发出。待该请求结束后重新打开管理页，核实本次操作实际结果。",
+              "refs": [
+                "c3Add",
+                "c3Save",
+                "c3Confirm",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "网络或解析抛错，重新读取本站标签定义，查实结果前不重复提交。",
+              "refs": [
+                "sendError",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "新标签短名"
+          ],
+          "provides": [
+            "原帖编号",
+            "原帖标题"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "原建议可读，点击 Add tags... 或 Edit tags。",
+              "refs": [
+                "panel",
+                "tagsView"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.curation.b.options",
+          "needs": [
+            "新标签名称",
+            "原帖编号"
+          ],
+          "provides": [
+            "候选标签"
+          ],
+          "next": [
+            {
+              "to_step": "assign",
+              "when": "从未选项中选中本次新建项。",
+              "refs": [
+                "options",
+                "toggle",
+                "panel"
+              ]
+            },
+            {
+              "to_step": "choose",
+              "when": "没有匹配时修改搜索词。",
+              "refs": [
+                "options",
+                "tagKeys"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "assign",
+          "behavior_id": "host.curation.b.assign",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "新标签短名",
+            "候选标签"
+          ],
+          "provides": [
+            "本次分配短名"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "请求成功后退出编辑，点该标签链接打开按短名筛选的首页。",
+              "refs": [
+                "addTx",
+                "panel",
+                "closeTags",
+                "tagsView",
+                "showTag",
+                "index"
+              ]
+            },
+            {
+              "to_step": "inspect",
+              "when": "标签短名或帖子已失效，回到原编号重新读取。404 或旧的本地选择都不能证明写入成功。",
+              "refs": [
+                "editPanel",
+                "tagAction",
+                "postByNo"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "分配请求抛出异常，重新打开原编号核对各短名，不凭本地显示再次提交。",
+              "refs": [
+                "panel",
+                "toggle",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "连续选择后有一项在已选区中消失，重新打开原编号核对各短名，不凭本地显示再次提交。",
+              "refs": [
+                "panel",
+                "toggle",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.curation.b.filter",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原帖标题",
+            "本次分配短名",
+            "新标签名称"
+          ],
+          "provides": [
+            "匹配卡片"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "原帖编号"
+          ],
+          "provides": [
+            "失败后原帖读取结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectTag",
+          "behavior_id": "host.curation.b.list",
+          "needs": [
+            "本站",
+            "待存标签"
+          ],
+          "provides": [
+            "按新请求取得的本站标签定义及可用操作"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "assign",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本站",
+          "原帖编号"
+        ],
+        "compare": [
+          "本次分配短名"
+        ],
+        "link": "使用分配时的标签短名打开筛选列表，在该站结果中按原文链接里的帖子编号定位，核对该帖 tags 数组及卡片标签名。",
+        "ambiguity": "本地选择即使请求失败也可能改变。单标签查询避免多项任一匹配，状态范围、角色、数量上限会影响是否命中，单有同名标题不够。",
+        "refs": {
+          "write": [
+            "addTx",
+            "addLink"
+          ],
+          "read": [
+            "index",
+            "tagAgg",
+            "searchTags"
+          ],
+          "observe": [
+            "visible",
+            "listTagsUI",
+            "postLink"
+          ],
+          "link": [
+            "panel",
+            "showTag",
+            "tagsFilter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.tag_edit",
+      "goal": "修改已分配标签并确认原帖与新短名",
+      "start": "管理员已知带此标签的本站帖子编号和原标签 ID。",
+      "end": "按相同帖子编号和标签 ID 核对新名、颜色、公开范围和短名。",
+      "steps": [
+        {
+          "step_id": "list",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "本站既有标签与帖子"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "选定原标签，点 Edit。",
+              "refs": [
+                "tagRow",
+                "editForm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.curation.b.preview",
+          "needs": [
+            "本站既有标签与帖子"
+          ],
+          "provides": [
+            "待改标签"
+          ],
+          "next": [
+            {
+              "to_step": "edit",
+              "when": "确认新值，Save。",
+              "refs": [
+                "editForm",
+                "formButtons"
+              ]
+            },
+            {
+              "to_step": "cancel",
+              "when": "放弃编辑并回到原列表行。",
+              "refs": [
+                "formButtons",
+                "editForm",
+                "tagStatus"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "edit",
+          "behavior_id": "host.curation.b.edit",
+          "needs": [
+            "本站既有标签与帖子",
+            "待改标签"
+          ],
+          "provides": [
+            "新标签值"
+          ],
+          "next": [
+            {
+              "to_step": "detail",
+              "when": "原 ID 更新成功，重新加载包含其关联的帖子。",
+              "refs": [
+                "tagUpdated",
+                "editTag",
+                "readLinks",
+                "postTagsUi"
+              ]
+            },
+            {
+              "to_step": "edit",
+              "when": "修正字段后再保存。",
+              "refs": [
+                "keepForm",
+                "formButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "edit",
+              "when": "改用不冲突名称再保存。",
+              "refs": [
+                "keepForm",
+                "formButtons",
+                "tagResolve"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "旧短名无效且表单仍在，点 Cancel 后重开列表。",
+              "refs": [
+                "tagUpdated",
+                "editForm",
+                "formButtons"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "保存或删除请求已被拒绝，但仍有协作者读取资格。重开 Tags 看当前范围与可用操作。",
+              "refs": [
+                "c3Parse",
+                "uiStaff",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "点 Cancel 时请求已经发出。待该请求结束后重新打开管理页，核实本次操作实际结果。",
+              "refs": [
+                "c3Add",
+                "c3Save",
+                "c3Confirm",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "网络或解析抛错，重新读取本站标签定义，查实结果前不重复提交。",
+              "refs": [
+                "sendError",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "detail",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站既有标签与帖子",
+            "新标签值"
+          ],
+          "provides": [
+            "关联和公开范围"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "原列表或重新读取的结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectTag",
+          "behavior_id": "host.curation.b.list",
+          "needs": [
+            "本站既有标签与帖子",
+            "待改标签"
+          ],
+          "provides": [
+            "按新请求取得的本站标签定义及可用操作"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.curation.tag_delete",
+      "goal": "删除标签定义并确认原帖解除关联",
+      "start": "管理员在 Tags 找到已分配标签，知晓一条关联帖子编号。",
+      "end": "重新读取帖子和标签定义，区分删除、取消与已不存在。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "本站原标签"
+          ],
+          "next": [
+            {
+              "to_step": "ask",
+              "when": "管理员点 Delete 进入确认。",
+              "refs": [
+                "tagRow",
+                "deleteConfirm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "ask",
+          "behavior_id": "host.curation.b.delete",
+          "needs": [
+            "本站原标签"
+          ],
+          "provides": [
+            "已删除的标签"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "确认成功后，重读原帖及可见标签。",
+              "refs": [
+                "deleteTag",
+                "readLinks",
+                "postTagsUi"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "确认时点 Cancel 返回原行。",
+              "refs": [
+                "deleteConfirm",
+                "tagStatus"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "back",
+              "when": "已无该短名时可取消确认，重开管理列表查明当前状态。",
+              "refs": [
+                "tagStatus",
+                "deleteConfirm"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "保存或删除请求已被拒绝，但仍有协作者读取资格。重开 Tags 看当前范围与可用操作。",
+              "refs": [
+                "c3Parse",
+                "uiStaff",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "点 Cancel 时请求已经发出。待该请求结束后重新打开管理页，核实本次操作实际结果。",
+              "refs": [
+                "c3Add",
+                "c3Save",
+                "c3Confirm",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectTag",
+              "when": "网络或解析抛错，重新读取本站标签定义，查实结果前不重复提交。",
+              "refs": [
+                "sendError",
+                "buttonWait",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站原标签",
+            "已删除的标签"
+          ],
+          "provides": [
+            "帖子及现存关联"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "标签定义列表"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectTag",
+          "behavior_id": "host.curation.b.list",
+          "needs": [
+            "本站原标签"
+          ],
+          "provides": [
+            "按新请求取得的本站标签定义及可用操作"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": []
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-488e07f7f5e1674a"
+      ],
+      "ids": [
+        "host.curation.b.tagpost",
+        "host.curation.tag_post_read"
+      ],
+      "reason": "核对表单总提示和实际的字段控件，区分入参 tags 的 400、访问权限变化的 403 与页面反馈。旧选集中的短名或公开范围变化后，按本站最新候选重新选择。"
+    },
+    {
+      "tickets": [
+        "Q-0e9b7d0ca805abec",
+        "Q-2db6a44bc1eaebd7",
+        "Q-9e0db63469a2fc2e"
+      ],
+      "ids": [
+        "host.curation.r.tagRequest",
+        "host.curation.b.preview",
+        "host.curation.b.create",
+        "host.curation.b.edit",
+        "host.curation.b.delete",
+        "host.curation.classify",
+        "host.curation.tag_edit",
+        "host.curation.tag_delete"
+      ],
+      "reason": "按各标签行实际调用追踪等待中的取消和请求异常，区分未发出的操作与已经送出的请求。只有仍具协作权限时，才能从拒绝结果返回标签管理页核对。"
+    }
+  ]
+}

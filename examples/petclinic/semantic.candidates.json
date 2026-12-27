@@ -1,0 +1,2749 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-4fd694208a68b726a8eb",
+  "sources": {
+    "bootstrap": {
+      "repo": "client",
+      "path": "src/main.ts",
+      "start": 25,
+      "end": 30,
+      "anchor": "bootstrapApplication(AppComponent, appConfig)"
+    },
+    "root": {
+      "repo": "client",
+      "path": "src/app/app.component.ts",
+      "start": 26,
+      "end": 32,
+      "anchor": "templateUrl: './app.component.html',"
+    },
+    "outlet": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 102,
+      "end": 104,
+      "anchor": "<router-outlet />"
+    },
+    "menu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 39,
+      "end": 48,
+      "anchor": "<a class=\"dropdown-item\" routerLink=\"/owners\">"
+    },
+    "dates": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 25,
+      "end": 35,
+      "anchor": "dateInput: 'YYYY/MM/DD',"
+    },
+    "router": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 37,
+      "end": 44,
+      "anchor": "provideRouter(routes, withComponentInputBinding()),"
+    },
+    "routes": {
+      "repo": "client",
+      "path": "src/app/app.routes.ts",
+      "start": 33,
+      "end": 36,
+      "anchor": "...petRoutes,"
+    },
+    "ownersRoute": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 34,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "addRoute": {
+      "repo": "client",
+      "path": "src/app/pets/pets.routes.ts",
+      "start": 33,
+      "end": 43,
+      "anchor": "component: VisitAddComponent"
+    },
+    "directRoute": {
+      "repo": "client",
+      "path": "src/app/visits/visits.routes.ts",
+      "start": 28,
+      "end": 32,
+      "anchor": "{path: 'visits/add', component: VisitAddComponent},"
+    },
+    "lastName": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 23,
+      "end": 35,
+      "anchor": "<button type=\"submit\" class=\"btn btn-secondary\">Find Owner</button>"
+    },
+    "noResult": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 37,
+      "end": 41,
+      "anchor": "<div>No owners with LastName starting with \"{{searchForm.lastName().value()}}\"</div>"
+    },
+    "names": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 53,
+      "end": 65,
+      "anchor": "<td class=\"ownerFullName\"><a routerLink=\"/owners/{{owner.id}}\" routerLinkActive=\"active\""
+    },
+    "searchQuery": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 40,
+      "end": 49,
+      "anchor": ": this.ownerService.searchOwners(params)"
+    },
+    "submitFilter": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 51,
+      "end": 58,
+      "anchor": "protected readonly searchForm = form(this.search, path => maxLength(path.lastName, 80), {"
+    },
+    "ownerSelect": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 60,
+      "end": 66,
+      "anchor": "this.router.navigate(['/owners', owner.id]);"
+    },
+    "reload": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 72,
+      "end": 78,
+      "anchor": "this.ownersResource.reload();"
+    },
+    "ownerBase": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 36,
+      "end": 36,
+      "anchor": "entityUrl = environment.REST_API_URL + 'owners';"
+    },
+    "listGet": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 46,
+      "end": 50,
+      "anchor": ".get<Owner[]>(this.entityUrl)"
+    },
+    "ownerGet": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 52,
+      "end": 56,
+      "anchor": ".get<Owner>(this.entityUrl + '/' + ownerId)"
+    },
+    "searchGet": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 77,
+      "end": 85,
+      "anchor": "url += '?lastName=' + lastName;"
+    },
+    "ownerModel": {
+      "repo": "client",
+      "path": "src/app/owners/owner.ts",
+      "start": 25,
+      "end": 33,
+      "anchor": "pets: Pet[];"
+    },
+    "detailError": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 22,
+      "end": 26,
+      "anchor": "<div class=\"alert alert-danger\">{{ errorMessage() }}</div>"
+    },
+    "ownerTitle": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 31,
+      "end": 45,
+      "anchor": "<td><strong class=\"ownerFullName\">{{ owner().firstName }} {{ owner().lastName }}</strong></td>"
+    },
+    "pets": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 55,
+      "end": 61,
+      "anchor": "@for (pet of owner().pets; track pet.id) {"
+    },
+    "ownerCmp": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 32,
+      "end": 38,
+      "anchor": "templateUrl: './owner-detail.component.html',"
+    },
+    "reloadOwner": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 42,
+      "end": 48,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "ownerValue": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 50,
+      "end": 53,
+      "anchor": "protected readonly owner = computed(() => valueOrDefault(this.ownerResource, this.emptyOwner));"
+    },
+    "petInfo": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 23,
+      "end": 39,
+      "anchor": "<td>{{ pet().name }}</td>"
+    },
+    "petButton": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 41,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addVisit(pet())\">Add Visit</button>"
+    },
+    "petVisits": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 47,
+      "end": 49,
+      "anchor": "<app-visit-list [visits]=\"pet().visits\" />"
+    },
+    "petCmp": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 30,
+      "end": 42,
+      "anchor": "readonly pet = input.required<Pet>();"
+    },
+    "addPetVisit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 55,
+      "end": 57,
+      "anchor": "this.router.navigate(['/pets', pet.id, 'visits', 'add']);"
+    },
+    "petBase": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 37,
+      "end": 37,
+      "anchor": "private entityUrl = environment.REST_API_URL + 'pets';"
+    },
+    "petGet": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 54,
+      "end": 59,
+      "anchor": "return this.http.get<Pet>(this.entityUrl + '/' + petId)"
+    },
+    "petModel": {
+      "repo": "client",
+      "path": "src/app/pets/pet.ts",
+      "start": 27,
+      "end": 35,
+      "anchor": "ownerId: number;"
+    },
+    "message": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 48,
+      "end": 60,
+      "anchor": "message = errors[0].errorMessage;"
+    },
+    "rethrow": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 62,
+      "end": 66,
+      "anchor": "return throwError(message);"
+    },
+    "blank": {
+      "repo": "client",
+      "path": "src/app/utils/form-utils.ts",
+      "start": 7,
+      "end": 9,
+      "anchor": "validate(path, ({value}) => (value().length > 0 && value().trim() === '' ? requiredError() : undefined));"
+    },
+    "fallback": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 7,
+      "end": 9,
+      "anchor": "return resource.hasValue() ? (resource.value() as T) : fallback;"
+    },
+    "errorText": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 15,
+      "end": 21,
+      "anchor": "return String((error as {cause?: unknown}).cause ?? error.message);"
+    },
+    "alert": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 21,
+      "end": 24,
+      "anchor": "<div class=\"alert alert-danger\">{{ errorMessage() }}</div>"
+    },
+    "selected": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 26,
+      "end": 32,
+      "anchor": "<tbody><tr><td>{{ currentPet().name }}</td><td>{{ currentPet().birthDate }}</td><td>{{ currentPet().type?.name }}</td><t"
+    },
+    "dateControl": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 34,
+      "end": 49,
+      "anchor": "@case ('required') { Date is required }"
+    },
+    "textControl": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 53,
+      "end": 68,
+      "anchor": "@case ('maxLength') { Description may be at most 255 characters long }"
+    },
+    "submit": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 71,
+      "end": 77,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"visitForm().invalid()\">Add Visit</button>"
+    },
+    "previous": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 79,
+      "end": 80,
+      "anchor": "<app-visit-list [visits]=\"currentPet().visits\" />"
+    },
+    "addCmp": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 41,
+      "end": 47,
+      "anchor": "templateUrl: './visit-add.component.html',"
+    },
+    "selectedPet": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 53,
+      "end": 59,
+      "anchor": "stream: ({ params }) => this.petService.getPetById(params),"
+    },
+    "lookup": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 60,
+      "end": 64,
+      "anchor": "params: () => (this.petResource.hasValue() ? this.petResource.value().ownerId : undefined),"
+    },
+    "defaultValues": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 66,
+      "end": 72,
+      "anchor": "private readonly visit = signal<VisitFormModel>({ date: null, description: '' });"
+    },
+    "displayedError": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 73,
+      "end": 76,
+      "anchor": "() => this.submitError() ?? resourceErrorMessage(this.petResource)"
+    },
+    "payload": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 78,
+      "end": 88,
+      "anchor": "date: moment(date).format('YYYY-MM-DD'),"
+    },
+    "sent": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 89,
+      "end": 96,
+      "anchor": "await firstValueFrom(this.visitService.addVisit(visit));"
+    },
+    "goBack": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 101,
+      "end": 103,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "editForm": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 87,
+      "end": 97,
+      "anchor": "protected readonly visitForm = form(this.visit, visitSchema, {"
+    },
+    "form": {
+      "repo": "client",
+      "path": "src/app/visits/visit-form.ts",
+      "start": 14,
+      "end": 21,
+      "anchor": "notBlank(path.description);"
+    },
+    "columns": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 23,
+      "end": 31,
+      "anchor": "<th>Visit Date</th>"
+    },
+    "display": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 32,
+      "end": 41,
+      "anchor": "<td>{{ visit.description }}</td>"
+    },
+    "emptyVisits": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 45,
+      "end": 47,
+      "anchor": "<p class=\"text-secondary mb-0\">No visits yet.</p>"
+    },
+    "visitInput": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.ts",
+      "start": 28,
+      "end": 40,
+      "anchor": "protected readonly visitList = linkedSignal(() => this.visits() ?? []);"
+    },
+    "post": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 61,
+      "end": 69,
+      "anchor": "return this.http.post<Visit>(visitsUrl, visit)"
+    },
+    "baseUrl": {
+      "repo": "client",
+      "path": "src/environments/environment.ts",
+      "start": 24,
+      "end": 27,
+      "anchor": "REST_API_URL: 'http://localhost:9966/petclinic/api/'"
+    },
+    "profile": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 20,
+      "end": 25,
+      "anchor": "spring.profiles.active=h2,spring-data-jpa"
+    },
+    "noSession": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 37,
+      "end": 38,
+      "anchor": "spring.jpa.open-in-view=false"
+    },
+    "security": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 50,
+      "end": 52,
+      "anchor": "petclinic.security.enable=false"
+    },
+    "methodAuth": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 18,
+      "end": 21,
+      "anchor": "@EnableMethodSecurity(prePostEnabled = true) // Enable @PreAuthorize method-level security"
+    },
+    "basic": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 33,
+      "end": 43,
+      "anchor": ".httpBasic(Customizer.withDefaults());"
+    },
+    "permit": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java",
+      "start": 15,
+      "end": 26,
+      "anchor": ".anyRequest().permitAll()"
+    },
+    "role": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/Roles.java",
+      "start": 5,
+      "end": 9,
+      "anchor": "public final String OWNER_ADMIN = \"ROLE_OWNER_ADMIN\";"
+    },
+    "ownerApi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 50,
+      "end": 53,
+      "anchor": "public class OwnerRestControllerV1 implements OwnersApi {"
+    },
+    "find": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 73,
+      "end": 86,
+      "anchor": "public ResponseEntity<List<OwnerDto>> listOwners(String lastName) {"
+    },
+    "owner": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 88,
+      "end": 96,
+      "anchor": "public ResponseEntity<OwnerDto> getOwner(Integer ownerId) {"
+    },
+    "create": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 172,
+      "end": 184,
+      "anchor": "public ResponseEntity<VisitDto> addVisitToOwner(Integer ownerId, Integer petId, VisitFieldsDto visitFieldsDto) {"
+    },
+    "petApi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 38,
+      "end": 41,
+      "anchor": "public class PetRestControllerV1 implements PetsApi {"
+    },
+    "pet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 52,
+      "end": 60,
+      "anchor": "public ResponseEntity<PetDto> getPet(Integer petId) {"
+    },
+    "separate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 74,
+      "end": 82,
+      "anchor": "public ResponseEntity<VisitDto> addVisit(VisitDto visitDto) {"
+    },
+    "location": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java",
+      "start": 12,
+      "end": 16,
+      "anchor": ".path(\"/api/{collection}/{id}\").buildAndExpand(collection, id).getPath();"
+    },
+    "all": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 125,
+      "end": 129,
+      "anchor": "return ownerRepository.findAll();"
+    },
+    "findOwner": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 200,
+      "end": 204,
+      "anchor": "return findEntityById(() -> ownerRepository.findById(id));"
+    },
+    "findPet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 206,
+      "end": 210,
+      "anchor": "return findEntityById(() -> petRepository.findById(id));"
+    },
+    "save": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 219,
+      "end": 224,
+      "anchor": "visitRepository.save(visit);"
+    },
+    "last": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 240,
+      "end": 244,
+      "anchor": "return ownerRepository.findByLastName(lastName);"
+    },
+    "startsWith": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 36,
+      "end": 41,
+      "anchor": "@Query(\"SELECT DISTINCT owner FROM Owner owner left join fetch owner.pets WHERE owner.lastName LIKE :lastName%\")"
+    },
+    "fetch": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 55,
+      "end": 57,
+      "anchor": "@Query(\"SELECT owner FROM Owner owner left join fetch owner.pets WHERE owner.id =:id\")"
+    },
+    "repository": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/VisitRepository.java",
+      "start": 35,
+      "end": 43,
+      "anchor": "void save(Visit visit) throws DataAccessException;"
+    },
+    "springData": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataVisitRepository.java",
+      "start": 30,
+      "end": 32,
+      "anchor": "public interface SpringDataVisitRepository extends VisitRepository, Repository<Visit, Integer>, VisitRepositoryOverride "
+    },
+    "owns": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 50,
+      "end": 51,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"owner\", fetch = FetchType.EAGER)"
+    },
+    "petSequence": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 88,
+      "end": 92,
+      "anchor": "sortedPets.sort(Comparator.comparing(Pet::getName, String.CASE_INSENSITIVE_ORDER));"
+    },
+    "visits": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 45,
+      "end": 50,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.EAGER)"
+    },
+    "order": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 87,
+      "end": 91,
+      "anchor": "sortedVisits.sort(Comparator.comparing(Visit::getDate).reversed());"
+    },
+    "visitFields": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 30,
+      "end": 44,
+      "anchor": "private LocalDate date;"
+    },
+    "belongs": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 49,
+      "end": 51,
+      "anchor": "@JoinColumn(name = \"pet_id\")"
+    },
+    "identity": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "start": 31,
+      "end": 38,
+      "anchor": "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+    },
+    "fresh": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "start": 44,
+      "end": 47,
+      "anchor": "return this.id == null;"
+    },
+    "ownerMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/OwnerMapper.java",
+      "start": 18,
+      "end": 23,
+      "anchor": "@Mapper(uses = PetMapper.class)"
+    },
+    "petMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+      "start": 19,
+      "end": 25,
+      "anchor": "@Mapping(source = \"owner.id\", target = \"ownerId\")"
+    },
+    "newVisit": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/VisitMapper.java",
+      "start": 19,
+      "end": 21,
+      "anchor": "Visit toVisit(VisitFieldsDto visitFieldsDto);"
+    },
+    "visitMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/VisitMapper.java",
+      "start": 23,
+      "end": 26,
+      "anchor": "@Mapping(source = \"pet.id\", target = \"petId\")"
+    },
+    "unexpected": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 80,
+      "end": 87,
+      "anchor": "HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;"
+    },
+    "constraint": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 97,
+      "end": 108,
+      "anchor": "HttpStatus status = HttpStatus.NOT_FOUND;"
+    },
+    "validation": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 117,
+      "end": 126,
+      "anchor": "HttpStatus status = HttpStatus.BAD_REQUEST;"
+    },
+    "responseErrors": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 140,
+      "end": 147,
+      "anchor": "detail.setProperty(\"schemaValidationErrors\", schemaValidationErrors);"
+    },
+    "openBase": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 9,
+      "end": 10,
+      "anchor": "- url: http://localhost:9966/petclinic/api"
+    },
+    "searchPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 65,
+      "end": 65,
+      "anchor": "/owners:"
+    },
+    "searchParam": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 98,
+      "end": 111,
+      "anchor": "operationId: listOwners"
+    },
+    "ownerPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 206,
+      "end": 222,
+      "anchor": "operationId: getOwner"
+    },
+    "ownerData": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 223,
+      "end": 234,
+      "anchor": "$ref: '#/components/schemas/Owner'"
+    },
+    "petPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 926,
+      "end": 942,
+      "anchor": "operationId: getPet"
+    },
+    "petData": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 943,
+      "end": 954,
+      "anchor": "$ref: '#/components/schemas/Pet'"
+    },
+    "writePath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 528,
+      "end": 539,
+      "anchor": "operationId: addVisitToOwner"
+    },
+    "writePet": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 540,
+      "end": 553,
+      "anchor": "- name: petId"
+    },
+    "body": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 554,
+      "end": 567,
+      "anchor": "$ref: '#/components/schemas/VisitFields'"
+    },
+    "rejected": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 568,
+      "end": 585,
+      "anchor": "description: Pet not found for this owner."
+    },
+    "ownerPets": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2050,
+      "end": 2066,
+      "anchor": "pets:"
+    },
+    "petOwner": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2190,
+      "end": 2205,
+      "anchor": "ownerId:"
+    },
+    "visitArray": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2206,
+      "end": 2216,
+      "anchor": "visits:"
+    },
+    "dateShape": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2268,
+      "end": 2278,
+      "anchor": "format: date"
+    },
+    "descShape": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2279,
+      "end": 2289,
+      "anchor": "maxLength: 255"
+    },
+    "visitId": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2290,
+      "end": 2304,
+      "anchor": "id:"
+    },
+    "visitPet": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2305,
+      "end": 2314,
+      "anchor": "petId:"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.search",
+      "fields": {
+        "domain": "宠物诊所",
+        "name": "按姓氏找到宠物主人",
+        "feature_path": [
+          "Owners",
+          "Search"
+        ],
+        "aliases": [
+          "Find Owner",
+          "主人搜索"
+        ],
+        "entries": [
+          "Owners → Search",
+          "/owners"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "bootstrap",
+        "root",
+        "outlet",
+        "menu",
+        "router",
+        "routes",
+        "ownersRoute",
+        "lastName",
+        "names"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.profile",
+      "fields": {
+        "domain": "宠物诊所",
+        "name": "查看主人及名下宠物",
+        "feature_path": [
+          "Owners",
+          "Owner Information",
+          "Pets and Visits"
+        ],
+        "aliases": [
+          "主人详情",
+          "宠物清单"
+        ],
+        "entries": [
+          "搜索结果中的姓名",
+          "/owners/:id"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "names",
+        "ownerSelect",
+        "ownersRoute",
+        "ownerCmp",
+        "ownerTitle",
+        "pets",
+        "petInfo"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.add",
+      "fields": {
+        "domain": "宠物诊所",
+        "name": "为已有宠物新增就诊",
+        "feature_path": [
+          "Owners",
+          "Pets and Visits",
+          "Add Visit"
+        ],
+        "aliases": [
+          "New Visit",
+          "添加就诊记录"
+        ],
+        "entries": [
+          "目标宠物下的 Add Visit",
+          "/pets/:id/visits/add"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "petButton",
+        "addPetVisit",
+        "addRoute",
+        "addCmp",
+        "selected",
+        "submit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.history",
+      "fields": {
+        "domain": "宠物诊所",
+        "name": "核对指定宠物的就诊记录",
+        "feature_path": [
+          "Owners",
+          "Pets and Visits",
+          "Visit Date"
+        ],
+        "aliases": [
+          "就诊回查",
+          "Previous Visits"
+        ],
+        "entries": [
+          "主人详情下各只宠物的就诊表",
+          "New Visit → Previous Visits"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "pets",
+        "petVisits",
+        "previous",
+        "visitInput",
+        "columns",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.clinic",
+      "fields": {
+        "actor": "为已有宠物登记就诊的操作员",
+        "configuration": [
+          "清单中的开发环境指向 http://localhost:9966/petclinic/api/，服务端对应 9966、/petclinic/ 与 /api。以下查询和保存按 h2、spring-data-jpa 配置分析。",
+          "仓内默认关闭认证。启用对应配置时，查询和新增操作声明需要 ROLE_OWNER_ADMIN。实际使用的账号和配置待确认。"
+        ],
+        "prerequisites": [
+          "客户端与服务端连到同一批数据，搜索、主人详情、宠物详情和新增接口均可访问。",
+          "至少有一名主人拥有可辨认的目标宠物。正常路径中宠物归属稳定，宠物返回的 ownerId 和随后返回的主人 id 一致。"
+        ],
+        "preparation": [
+          "记下目标主人的姓名及可区分的地址或电话，再记下宠物的名称、出生日期和类型。同名时可结合路由或接口编号核对。",
+          "先查看目标宠物的就诊历史。选择一个日期和一段便于辨认的非空描述，确认原来没有这一组合。"
+        ]
+      },
+      "refs": [
+        "baseUrl",
+        "profile",
+        "openBase",
+        "ownerApi",
+        "petApi",
+        "security",
+        "permit",
+        "methodAuth",
+        "basic",
+        "role",
+        "find",
+        "owner",
+        "pet",
+        "create",
+        "names",
+        "petInfo",
+        "previous",
+        "display",
+        "noResult",
+        "pets",
+        "emptyVisits"
+      ],
+      "gaps": [
+        "具体部署可以覆盖开发环境地址、数据库或认证配置。清单没有运行中环境的取值。"
+      ]
+    },
+    {
+      "dimension": "objects",
+      "id": "host.owner",
+      "fields": {
+        "name": "宠物主人",
+        "identity": [
+          "Owner.id 对应姓名链接和 /owners/:id 中的编号",
+          "Owner.pets 给出该主人名下宠物，仅凭姓名无法区分同名主人"
+        ],
+        "states": []
+      },
+      "refs": [
+        "ownerModel",
+        "ownerPets",
+        "names",
+        "ownerSelect",
+        "ownerMap",
+        "owns"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.pet",
+      "fields": {
+        "name": "主人名下的宠物",
+        "identity": [
+          "Pet.id 定位宠物，Pet.ownerId 来自关联主人的 id",
+          "同只宠物的 Pet.visits 是核对范围，名称、出生日期和类型辅助辨认"
+        ],
+        "states": []
+      },
+      "refs": [
+        "petModel",
+        "petMap",
+        "petOwner",
+        "visitArray",
+        "petInfo",
+        "visits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.visit",
+      "fields": {
+        "name": "一次就诊",
+        "identity": [
+          "Visit.id 为生成的就诊编号，Visit.petId 对应所属宠物",
+          "页面直接展示 date 与 description，需在同一只宠物下结合事前记录核对"
+        ],
+        "states": []
+      },
+      "refs": [
+        "identity",
+        "fresh",
+        "visitFields",
+        "belongs",
+        "visitId",
+        "visitPet",
+        "visitMap",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.access",
+      "fields": {
+        "subject": "主人、宠物与新增就诊的访问权限",
+        "layer": "服务端配置与方法授权",
+        "when": "操作员可以在网页看到 Owners 或 Add Visit",
+        "effect": "默认关闭认证时允许访问。开启时，请求需先认证，查主人、查宠物和新增就诊均声明 OWNER_ADMIN 角色。菜单和新增按钮本身没有这个角色判断。"
+      },
+      "refs": [
+        "security",
+        "permit",
+        "methodAuth",
+        "basic",
+        "role",
+        "find",
+        "owner",
+        "pet",
+        "create",
+        "menu",
+        "petButton"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.prefix",
+      "fields": {
+        "subject": "Last name",
+        "layer": "搜索表单及默认查询",
+        "when": "点 Find Owner 或首次进入 Owners",
+        "effect": "初始空串查全部。提交普通姓氏文本按前缀查找，重复提交同一条件会重新请求。Last name 设有 80 字符上限。",
+        "field": {
+          "field_id": "lastName",
+          "value_type": "string",
+          "initial_value": "",
+          "max_length": 80
+        }
+      },
+      "refs": [
+        "searchQuery",
+        "submitFilter",
+        "reload",
+        "searchGet",
+        "find",
+        "last",
+        "startsWith"
+      ],
+      "gaps": [
+        "查询串直接拼接，服务的默认查询使用 LIKE。特殊字符的实际匹配语义待核实。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.bound",
+      "fields": {
+        "subject": "New Visit 的宠物与主人",
+        "layer": "路由与页面加载",
+        "when": "从某只宠物点 Add Visit",
+        "effect": "路由 id 是宠物编号。先按它查宠物，再取返回的 ownerId 查主人。空对象是等待或失败时的备用值。单独的 /visits/add 路径没有提供这个宠物参数。"
+      },
+      "refs": [
+        "router",
+        "addPetVisit",
+        "addRoute",
+        "directRoute",
+        "selectedPet",
+        "lookup",
+        "fallback",
+        "defaultValues",
+        "selected"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.ready",
+      "fields": {
+        "subject": "提交前的归属确认",
+        "layer": "页面加载与表单",
+        "when": "宠物或主人尚未载入，或主人查询出错",
+        "effect": "按钮仅绑定表单有效性。错误区取提交错误或宠物查询错误，未绑定主人查询错误。即使日期和描述有效，也应先核对 Owner。保存路径取宠物的 ownerId，返回详情另取当前主人 id。"
+      },
+      "refs": [
+        "defaultValues",
+        "displayedError",
+        "selected",
+        "submit",
+        "form",
+        "sent",
+        "goBack",
+        "post"
+      ],
+      "gaps": [
+        "主人响应缺少 id 时，无法从这里确认详情能否打开，也无法据此推断写入失败。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.date",
+      "fields": {
+        "subject": "Date",
+        "layer": "新增与编辑共享表单、日期控件",
+        "when": "打开 New Visit 或改动 Date",
+        "effect": "新增初值为空。日期必填，日期控件按 YYYY/MM/DD 解析和显示，提交时格式化为 YYYY-MM-DD。改动后若出现 required 错误，提示 Date is required。",
+        "field": {
+          "field_id": "date",
+          "initial_value": null,
+          "value_type": "date",
+          "required": true,
+          "format": "YYYY/MM/DD"
+        }
+      },
+      "refs": [
+        "dates",
+        "router",
+        "defaultValues",
+        "form",
+        "dateControl",
+        "payload",
+        "editForm"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.description",
+      "fields": {
+        "subject": "Description",
+        "layer": "新增与编辑共享表单",
+        "when": "输入或改动就诊描述",
+        "effect": "新增初值为空串。长度为 1 至 255 字符，空串和全空白均按必填错误处理。检查全空白时使用 trim，提交时原样带出描述。",
+        "field": {
+          "field_id": "description",
+          "initial_value": "",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 255
+        }
+      },
+      "refs": [
+        "defaultValues",
+        "form",
+        "blank",
+        "textControl",
+        "payload",
+        "editForm"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.fields",
+      "fields": {
+        "subject": "新增请求的可写字段",
+        "layer": "接口契约与服务端实体",
+        "when": "按主人和宠物路径提交",
+        "effect": "契约要求 VisitFields 的 date 为日期字符串，description 含至少一个非空白字符，长度 1 至 255。实体对日期声明非空、描述声明非空白。页面还提交 id=null 和 pet，接收端把可写字段映射为就诊时忽略编号和宠物关联。"
+      },
+      "refs": [
+        "body",
+        "dateShape",
+        "descShape",
+        "visitFields",
+        "payload",
+        "newVisit"
+      ],
+      "gaps": [
+        "未见生成的请求类和反序列化实现。额外字段是否被接受、每种非法输入具体返回何码需联调确认。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.binding",
+      "fields": {
+        "subject": "新就诊所属的宠物",
+        "layer": "请求路径、契约与接收实现",
+        "when": "POST 路径同时含 ownerId 和 petId",
+        "effect": "两个编号在契约中均为必填且最小为 0。页面从载入的宠物取二者。服务端按路径中的 petId 设置关联后保存，新增方法没有查询 ownerId 或核对两者归属。契约列出宠物不属于主人时的 404，不能保证实际会对编号错配返回 404。"
+      },
+      "refs": [
+        "post",
+        "writePath",
+        "writePet",
+        "rejected",
+        "create",
+        "newVisit",
+        "save",
+        "belongs"
+      ],
+      "gaps": [
+        "编号错配或宠物不存在时还可能受持久化约束影响，应分别检查响应和实际归属。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.failure",
+      "fields": {
+        "subject": "请求失败时的提示",
+        "layer": "服务端异常处理与客户端错误区",
+        "when": "接口拒绝请求或请求失败",
+        "effect": "异常处理器将 MethodArgumentNotValidException 映射为 400，将数据完整性异常映射为 404，通用异常映射为 500。字段错误放入响应体 schemaValidationErrors。客户端优先取有效 errors 响应头的第一条 errorMessage，否则使用事件消息或状态与响应体拼成的文本。没有直接逐项显示字段错误的依据。"
+      },
+      "refs": [
+        "validation",
+        "responseErrors",
+        "constraint",
+        "unexpected",
+        "message",
+        "rethrow",
+        "displayedError",
+        "alert"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.historyOrder",
+      "fields": {
+        "subject": "按宠物核对就诊",
+        "layer": "默认数据加载、返回映射与列表展示",
+        "when": "重新查询一名主人",
+        "effect": "主人查询按编号连带宠物，宠物按关联加载就诊。宠物按名称忽略大小写排序，就诊按日期倒序，同日次序无明示保证。列表跟踪就诊编号但只展示日期、描述和操作。新增较早的日期时不能只看首行。"
+      },
+      "refs": [
+        "profile",
+        "noSession",
+        "fetch",
+        "owns",
+        "petSequence",
+        "visits",
+        "order",
+        "ownerMap",
+        "petMap",
+        "visitMap",
+        "columns",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.findOwners",
+      "fields": {
+        "capability_id": "host.search",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "Owners → Search",
+        "before": "进入 /owners",
+        "input": "Last name 可留空或输入目标姓氏前缀",
+        "action": "从 Owners → Search 进入主人列表。在 Last name 输入姓氏前缀，点击 Find Owner。",
+        "rule_ids": [
+          "host.prefix",
+          "host.access"
+        ],
+        "observations": [
+          {
+            "where": "Owners",
+            "when": "查询成功",
+            "what": "列表显示姓名、地址、城市、电话及宠物名。即使只匹配一人，仍通过姓名链接打开详情。"
+          }
+        ],
+        "after": "取得候选主人或遇到空结果。"
+      },
+      "refs": [
+        "menu",
+        "ownersRoute",
+        "lastName",
+        "searchQuery",
+        "submitFilter",
+        "reload",
+        "names",
+        "find"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.none",
+      "fields": {
+        "capability_id": "host.search",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "Find Owner",
+        "before": "主人查询结束",
+        "input": "无匹配的姓氏前缀",
+        "action": "核对查询状态和列表。",
+        "rule_ids": [
+          "host.prefix",
+          "host.failure"
+        ],
+        "observations": [
+          {
+            "where": "Owners",
+            "when": "服务查不到主人时返回 404",
+            "what": "资源无值且加载结束，页面显示 No owners with LastName starting with 后跟当前输入。其他导致资源无值的请求错误也可能出现相同提示。"
+          }
+        ],
+        "after": "无可供选择的主人，不能进入宠物操作。"
+      },
+      "refs": [
+        "find",
+        "noResult",
+        "ownerSelect",
+        "searchGet",
+        "rethrow"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.openOwner",
+      "fields": {
+        "capability_id": "host.profile",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "Owners 的姓名链接",
+        "before": "已有一个或多个候选主人",
+        "input": "按姓名、地址、电话和宠物核对后选择对应编号",
+        "action": "用姓名、地址或电话辨认主人，点击对应的姓名链接，打开 Owner Information。",
+        "rule_ids": [
+          "host.access"
+        ],
+        "observations": [
+          {
+            "where": "Owner Information",
+            "when": "详情读取成功",
+            "what": "显示姓名、地址、城市、电话。Pets and Visits 按宠物分别展示资料和就诊。"
+          }
+        ],
+        "after": "确认目标主人，检查名下是否有目标宠物。"
+      },
+      "refs": [
+        "names",
+        "ownerSelect",
+        "ownersRoute",
+        "router",
+        "ownerCmp",
+        "reloadOwner",
+        "ownerGet",
+        "owner",
+        "ownerTitle",
+        "pets",
+        "petInfo",
+        "petVisits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.noPet",
+      "fields": {
+        "capability_id": "host.profile",
+        "context_id": "host.clinic",
+        "object_id": "host.pet",
+        "entry": "Pets and Visits",
+        "before": "主人读取成功",
+        "input": "名下没有宠物的主人",
+        "action": "检查空列表。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "where": "Pets and Visits",
+            "when": "宠物集合为空",
+            "what": "显示 This owner has no pets yet.，没有可点击的宠物行和 Add Visit。"
+          }
+        ],
+        "after": "从当前列表无法选择宠物。主人详情未加载成功时，空提示本身不能证明主人没有宠物。"
+      },
+      "refs": [
+        "pets",
+        "petButton",
+        "ownerValue",
+        "fallback"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.choose",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.pet",
+        "entry": "目标宠物下的 Add Visit",
+        "before": "已打开主人详情并看到多只或一只宠物",
+        "input": "目标宠物的名称、出生日期、类型和已有记录",
+        "action": "在 Pets and Visits 下按名称、出生日期和类型找出目标宠物，记下原有就诊，点击该宠物的 Add Visit。",
+        "rule_ids": [
+          "host.bound"
+        ],
+        "observations": [
+          {
+            "where": "浏览器路径",
+            "when": "点击后",
+            "what": "进入 /pets/所选宠物编号/visits/add，页面标题为 New Visit。"
+          }
+        ],
+        "after": "新增页获得宠物编号。"
+      },
+      "refs": [
+        "pets",
+        "petCmp",
+        "petInfo",
+        "petButton",
+        "petVisits",
+        "addPetVisit",
+        "addRoute",
+        "addCmp",
+        "alert"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.loadPet",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.pet",
+        "entry": "New Visit → Pet",
+        "before": "已从宠物行进入",
+        "input": "新增路由中的宠物编号",
+        "action": "在 New Visit 核对 Name、Birth Date 和 Type，查看 Previous Visits。",
+        "rule_ids": [
+          "host.bound",
+          "host.access"
+        ],
+        "observations": [
+          {
+            "where": "Pet 和 Previous Visits",
+            "when": "宠物读取成功",
+            "what": "显示载入的宠物资料。就诊集合为空或缺少数据时都可能显示 No visits yet.。"
+          }
+        ],
+        "after": "以宠物记录的 ownerId 查询主人。"
+      },
+      "refs": [
+        "selectedPet",
+        "petGet",
+        "pet",
+        "petMap",
+        "selected",
+        "previous",
+        "visitInput",
+        "emptyVisits",
+        "lookup"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.petError",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.pet",
+        "entry": "New Visit",
+        "before": "通过宠物编号发起加载",
+        "input": "宠物不存在或读取失败",
+        "action": "核对页面顶部提示及依赖的主人查询。",
+        "rule_ids": [
+          "host.bound",
+          "host.ready",
+          "host.failure"
+        ],
+        "observations": [
+          {
+            "where": "New Visit",
+            "when": "宠物请求失败且无提交错误",
+            "what": "显示宠物加载错误。宠物资源无值，不能据此获得主人编号。"
+          }
+        ],
+        "after": "缺少有效宠物，停止正常提交检查。"
+      },
+      "refs": [
+        "pet",
+        "selectedPet",
+        "lookup",
+        "defaultValues",
+        "displayedError",
+        "errorText",
+        "alert"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.loadParent",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "New Visit → Owner",
+        "before": "已查到宠物及其 ownerId",
+        "input": "宠物记录的主人编号",
+        "action": "等待 Owner 列出现姓名。确认是刚才选中的主人，并检查原有记录中没有本次要用的日期和描述组合。",
+        "rule_ids": [
+          "host.ready",
+          "host.access"
+        ],
+        "observations": [
+          {
+            "where": "Pet 表格的 Owner 列",
+            "when": "读取主人成功",
+            "what": "显示主人姓名。若有同名，单凭该列无法确认身份。返回详情使用本次读取的主人编号。"
+          }
+        ],
+        "after": "可区分保存所用的宠物归属和返回时所用的主人。"
+      },
+      "refs": [
+        "lookup",
+        "ownerGet",
+        "owner",
+        "defaultValues",
+        "selected",
+        "previous",
+        "goBack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.parentError",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "New Visit → Owner",
+        "before": "已读取宠物",
+        "input": "所属主人查询失败或缺少 ownerId",
+        "action": "检查 Owner 列、错误区和按钮状态。",
+        "rule_ids": [
+          "host.ready"
+        ],
+        "observations": [
+          {
+            "where": "New Visit",
+            "when": "缺少主人资源值",
+            "what": "Owner 缺少姓名。错误区没有单独绑定主人查询错误，表单有效时按钮也没有等待主人加载的条件。"
+          }
+        ],
+        "after": "返回目的地不确定，不能从提示区为空推断可完成回查。"
+      },
+      "refs": [
+        "lookup",
+        "defaultValues",
+        "displayedError",
+        "selected",
+        "submit",
+        "goBack",
+        "fallback"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.fill",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "New Visit 表单",
+        "before": "目标宠物和主人都已核对",
+        "input": "选择 Date，输入本次独用的 Description",
+        "action": "在 Date 选择就诊日期，在 Description 填写本次可辨认的描述，记下这两个值。",
+        "rule_ids": [
+          "host.date",
+          "host.description",
+          "host.ready"
+        ],
+        "observations": [
+          {
+            "where": "New Visit",
+            "when": "初次打开",
+            "what": "日期为空，描述为空串。"
+          },
+          {
+            "where": "Add Visit",
+            "when": "表单有效",
+            "what": "按钮的无效禁用条件解除。"
+          }
+        ],
+        "after": "可提交有效输入，也可通过 Back 放弃。"
+      },
+      "refs": [
+        "dateControl",
+        "textControl",
+        "form",
+        "defaultValues",
+        "submit",
+        "payload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.invalid",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "New Visit 表单",
+        "before": "日期或描述未通过校验",
+        "input": "清空已选日期，或输入空白、超长描述",
+        "action": "查看改动字段的错误信息和提交按钮。",
+        "rule_ids": [
+          "host.date",
+          "host.description"
+        ],
+        "observations": [
+          {
+            "where": "Date",
+            "when": "已改动且触发必填错误",
+            "what": "Date is required"
+          },
+          {
+            "where": "Description",
+            "when": "已改动且触发必填或长度错误",
+            "what": "对应提示为 Description is required、Description must be at least 1 character long 或 Description may be at most 255 characters long。"
+          },
+          {
+            "where": "Add Visit",
+            "when": "表单无效",
+            "what": "按钮被禁用。"
+          }
+        ],
+        "after": "不能通过该按钮提交，需修正字段。"
+      },
+      "refs": [
+        "form",
+        "blank",
+        "dateControl",
+        "textControl",
+        "submit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.cancel",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "New Visit → Back",
+        "before": "主人已载入，尚未提交",
+        "input": "当前主人编号",
+        "action": "点击 Back。",
+        "rule_ids": [
+          "host.ready"
+        ],
+        "observations": [
+          {
+            "where": "主人详情",
+            "when": "正常返回",
+            "what": "进入当前主人详情，与成功提交使用同一导航函数。Back 是普通按钮，不触发保存。"
+          }
+        ],
+        "after": "未提交就诊。单凭返回详情无法证明新增。"
+      },
+      "refs": [
+        "submit",
+        "goBack",
+        "sent",
+        "ownersRoute"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.saveVisit",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "New Visit → Add Visit",
+        "before": "宠物和主人已核对，表单有效",
+        "input": "目标宠物及其主人、就诊日期和独用描述",
+        "action": "点击表单的 Add Visit，等待页面返回主人详情。",
+        "rule_ids": [
+          "host.access",
+          "host.date",
+          "host.description",
+          "host.fields",
+          "host.binding",
+          "host.ready"
+        ],
+        "observations": [
+          {
+            "where": "新增请求",
+            "when": "提交有效表单",
+            "what": "发送 id=null、当前 pet、格式化后的 date 和原样 description。"
+          },
+          {
+            "where": "新增响应",
+            "when": "服务端保存成功",
+            "what": "服务端正常分支返回 201、新就诊和 Location。页面在请求正常返回后发起跳转，未使用响应中的就诊编号定位。"
+          }
+        ],
+        "after": "成功时新记录关联路径中的宠物，仍须重新读取主人详情。"
+      },
+      "refs": [
+        "submit",
+        "payload",
+        "sent",
+        "post",
+        "writePath",
+        "body",
+        "create",
+        "save",
+        "repository",
+        "springData",
+        "newVisit",
+        "belongs",
+        "visitMap",
+        "location",
+        "goBack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.reject",
+      "fields": {
+        "capability_id": "host.add",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "New Visit → Add Visit",
+        "before": "已发起保存请求",
+        "input": "服务拒绝或请求失败",
+        "action": "检查返回状态、提示及所在页面。",
+        "rule_ids": [
+          "host.failure",
+          "host.binding"
+        ],
+        "observations": [
+          {
+            "where": "New Visit 顶部",
+            "when": "提交抛错",
+            "what": "显示提交错误，不执行成功分支的跳转。"
+          }
+        ],
+        "after": "报错本身无法证明写入结果。提交与发起导航处在同一个错误处理范围内，导航也未等待完成。结果不明时先回查原宠物。"
+      },
+      "refs": [
+        "post",
+        "sent",
+        "displayedError",
+        "alert",
+        "message",
+        "rethrow",
+        "rejected",
+        "constraint",
+        "validation",
+        "goBack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.readOwner",
+      "fields": {
+        "capability_id": "host.history",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "新增成功返回 /owners/:id",
+        "before": "保存成功，且当前主人已载入",
+        "input": "当前主人编号，目标宠物编号用于核对响应范围",
+        "action": "在重新打开的 Owner Information 里确认仍是原主人，等待 Pets and Visits 重新加载。",
+        "rule_ids": [
+          "host.access",
+          "host.historyOrder"
+        ],
+        "observations": [
+          {
+            "where": "主人详情请求",
+            "when": "进入详情路由",
+            "what": "按主人编号发起 GET。目标宠物编号用于在返回集合里定位，不作为这个 GET 的路径参数。"
+          },
+          {
+            "where": "Owner Information",
+            "when": "GET 成功",
+            "what": "获得该主人及名下宠物，各只宠物带各自的 visits。"
+          }
+        ],
+        "after": "等待返回的宠物及其就诊列表实际显示。"
+      },
+      "refs": [
+        "sent",
+        "goBack",
+        "ownersRoute",
+        "router",
+        "reloadOwner",
+        "ownerGet",
+        "owner",
+        "findOwner",
+        "fetch",
+        "visits",
+        "ownerMap",
+        "petMap",
+        "visitMap",
+        "ownerPets",
+        "visitArray",
+        "ownerValue",
+        "pets"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.ownerError",
+      "fields": {
+        "capability_id": "host.profile",
+        "context_id": "host.clinic",
+        "object_id": "host.owner",
+        "entry": "Owner Information",
+        "before": "已按主人编号发起详情请求",
+        "input": "详情不存在或请求失败",
+        "action": "检查 GET 响应及顶部提示。",
+        "rule_ids": [
+          "host.failure"
+        ],
+        "observations": [
+          {
+            "where": "Owner Information",
+            "when": "主人读取失败",
+            "what": "页面显示资源错误。数据无值时使用空对象，也可能看到没有宠物的提示。"
+          }
+        ],
+        "after": "未取得可信的宠物列表。发生在新增后时，不能据此判定保存失败。"
+      },
+      "refs": [
+        "owner",
+        "ownerGet",
+        "reloadOwner",
+        "ownerValue",
+        "errorText",
+        "fallback",
+        "detailError",
+        "pets"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.observe",
+      "fields": {
+        "capability_id": "host.history",
+        "context_id": "host.clinic",
+        "object_id": "host.visit",
+        "entry": "Pets and Visits → 目标宠物的就诊表",
+        "before": "返回的主人详情已成功加载",
+        "input": "主人和宠物编号、提交前的历史、本次提交日期与描述",
+        "action": "找到同一只宠物，在它的就诊表内核对同一行的 Visit Date 和 Description 与本次输入一致，且这条记录在提交前不存在。",
+        "rule_ids": [
+          "host.historyOrder"
+        ],
+        "observations": [
+          {
+            "where": "目标宠物的就诊表",
+            "when": "新的详情数据渲染后",
+            "what": "只在目标宠物下找到一行日期和描述均与本次提交一致、之前不存在的记录，才可据此确认。"
+          },
+          {
+            "where": "Pets and Visits",
+            "when": "无该宠物、列表为空或没有匹配行",
+            "what": "主人资料下没有目标宠物时，不会有对应的就诊表。就诊为空、为 null 或未提供都可能显示 No visits yet.。仅凭空提示或没有匹配行，无法断定未保存。"
+          },
+          {
+            "where": "目标宠物的就诊表",
+            "when": "存在多条相同日期和描述的记录",
+            "what": "可见列不能唯一定位本次新增，应结合响应中的就诊编号比对重新读取的数据。"
+          }
+        ],
+        "after": "完成同一宠物下的回查，或记录缺失、重复等无法确认的情况。"
+      },
+      "refs": [
+        "ownerTitle",
+        "ownerValue",
+        "pets",
+        "petCmp",
+        "petInfo",
+        "petVisits",
+        "visitInput",
+        "columns",
+        "display",
+        "emptyVisits",
+        "order",
+        "visitId",
+        "visitPet"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.toProfile",
+      "fields": {
+        "from_id": "host.search",
+        "to_id": "host.profile",
+        "kind": "选择主人",
+        "reason": "姓名链接携带主人编号，搜索结果可进入同一主人的详情。"
+      },
+      "refs": [
+        "names",
+        "ownerSelect",
+        "ownersRoute",
+        "reloadOwner"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.toAdd",
+      "fields": {
+        "from_id": "host.profile",
+        "to_id": "host.add",
+        "kind": "选择宠物",
+        "reason": "详情按每只宠物生成独立入口，点 Add Visit 时使用该宠物编号。"
+      },
+      "refs": [
+        "pets",
+        "petCmp",
+        "petButton",
+        "addPetVisit",
+        "addRoute"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.toHistory",
+      "fields": {
+        "from_id": "host.add",
+        "to_id": "host.history",
+        "kind": "保存后回查",
+        "reason": "提交成功后按当前主人编号返回详情，重新加载后按宠物展示日期与描述。"
+      },
+      "refs": [
+        "sent",
+        "goBack",
+        "reloadOwner",
+        "ownerGet",
+        "pets",
+        "petVisits",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.query",
+      "fields": {
+        "behavior_id": "host.findOwners",
+        "sender": "Owners 搜索页",
+        "receiver": "主人服务 listOwners",
+        "operation": "GET /owners 或 GET /owners?lastName=…",
+        "mode": "sync",
+        "correlation": [
+          "Last name"
+        ],
+        "mapping": [
+          "空串省略参数，其他值拼入 lastName。普通文本按姓氏前缀查询，使用不带分页参数的列表接口。"
+        ],
+        "rule_ids": [
+          "host.access",
+          "host.prefix"
+        ],
+        "result": "200 返回主人数组。控制器对空集合返回 404，页面用资源有无值判断是否显示无结果提示。"
+      },
+      "refs": [
+        "searchQuery",
+        "ownerBase",
+        "listGet",
+        "searchGet",
+        "searchPath",
+        "searchParam",
+        "find",
+        "all",
+        "last",
+        "startsWith",
+        "noResult"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.initial",
+      "fields": {
+        "behavior_id": "host.openOwner",
+        "sender": "主人详情页",
+        "receiver": "主人服务 getOwner",
+        "operation": "GET /owners/{ownerId}",
+        "mode": "sync",
+        "correlation": [
+          "所选主人编号"
+        ],
+        "mapping": [
+          "姓名链接中的 owner.id 绑定详情路由 id，再作为 ownerId 查询。"
+        ],
+        "rule_ids": [
+          "host.access"
+        ],
+        "result": "200 返回主人与宠物，未找到时为 404。"
+      },
+      "refs": [
+        "baseUrl",
+        "ownerBase",
+        "ownerGet",
+        "ownerApi",
+        "ownerPath",
+        "ownerData",
+        "owner",
+        "findOwner",
+        "fetch",
+        "ownerMap",
+        "ownerPets",
+        "names",
+        "ownerSelect",
+        "reloadOwner"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.petQuery",
+      "fields": {
+        "behavior_id": "host.loadPet",
+        "sender": "新增页的宠物资料区",
+        "receiver": "宠物服务 getPet",
+        "operation": "GET /pets/{petId}",
+        "mode": "sync",
+        "correlation": [
+          "宠物编号"
+        ],
+        "mapping": [
+          "宠物行的 pet.id 进入路由并作为 petId 请求。响应把 owner.id 映射为 ownerId，同时提供 visits。"
+        ],
+        "rule_ids": [
+          "host.access",
+          "host.bound"
+        ],
+        "result": "200 后页面读取宠物资料并据 ownerId 查主人，宠物未找到时为 404。"
+      },
+      "refs": [
+        "baseUrl",
+        "addPetVisit",
+        "addRoute",
+        "selectedPet",
+        "lookup",
+        "petBase",
+        "petGet",
+        "petApi",
+        "petPath",
+        "petData",
+        "pet",
+        "findPet",
+        "petMap",
+        "petOwner",
+        "visitArray"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.parentQuery",
+      "fields": {
+        "behavior_id": "host.loadParent",
+        "sender": "新增页的主人资料区",
+        "receiver": "主人服务 getOwner",
+        "operation": "GET /owners/{ownerId}",
+        "mode": "sync",
+        "correlation": [
+          "主人编号"
+        ],
+        "mapping": [
+          "路径取当前宠物的 ownerId，成功响应的主人 id 供保存成功及 Back 返回时使用。"
+        ],
+        "rule_ids": [
+          "host.access",
+          "host.ready"
+        ],
+        "result": "200 返回主人。未找到时为 404，当前主人可能只有空对象。"
+      },
+      "refs": [
+        "baseUrl",
+        "ownerBase",
+        "ownerGet",
+        "ownerApi",
+        "ownerPath",
+        "ownerData",
+        "owner",
+        "findOwner",
+        "fetch",
+        "ownerMap",
+        "ownerPets",
+        "lookup",
+        "defaultValues",
+        "selected",
+        "goBack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.createRequest",
+      "fields": {
+        "behavior_id": "host.saveVisit",
+        "sender": "New Visit 表单",
+        "receiver": "主人服务 addVisitToOwner",
+        "operation": "POST /owners/{ownerId}/pets/{petId}/visits",
+        "mode": "sync",
+        "correlation": [
+          "主人编号",
+          "宠物编号",
+          "本次就诊日期",
+          "本次就诊描述"
+        ],
+        "mapping": [
+          "路径依次取 visit.pet.ownerId 和 visit.pet.id。页面未调用独立的 addVisit 接口。",
+          "页面传入 id=null、pet、date、description。服务按 VisitFields 映射日期和描述，按路径 petId 绑定宠物。",
+          "事务中保存新就诊。响应将 pet.id 映射为 petId，Location 指向当前上下文的 /api/visits/{id}。"
+        ],
+        "rule_ids": [
+          "host.access",
+          "host.fields",
+          "host.binding",
+          "host.failure"
+        ],
+        "result": "201 返回新就诊。页面等待请求完成后返回当前主人详情。契约还列出 400、404 和 500。"
+      },
+      "refs": [
+        "baseUrl",
+        "ownerApi",
+        "payload",
+        "sent",
+        "post",
+        "writePath",
+        "writePet",
+        "body",
+        "rejected",
+        "create",
+        "separate",
+        "newVisit",
+        "save",
+        "repository",
+        "springData",
+        "identity",
+        "belongs",
+        "visitMap",
+        "location",
+        "goBack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.readRequest",
+      "fields": {
+        "behavior_id": "host.readOwner",
+        "sender": "保存成功后打开的主人详情页",
+        "receiver": "主人服务 getOwner",
+        "operation": "GET /owners/{ownerId}",
+        "mode": "sync",
+        "correlation": [
+          "主人编号",
+          "宠物编号"
+        ],
+        "mapping": [
+          "用新增页已加载的 currentOwner.id 返回 /owners/:id，按路由中的主人编号重新请求。",
+          "默认查询按主人编号连同宠物读取，宠物按 pet 关联预加载就诊。主人映射使用宠物映射，后者使用就诊映射。",
+          "在返回的 pets 中按宠物编号定位，核对该宠物的 visits 中的 petId、date 和 description。"
+        ],
+        "rule_ids": [
+          "host.access",
+          "host.historyOrder"
+        ],
+        "result": "200 提供显示所需数据。主人缺失返回 404，读取失败时无法以页面证明新增。"
+      },
+      "refs": [
+        "baseUrl",
+        "ownerBase",
+        "ownerGet",
+        "ownerApi",
+        "ownerPath",
+        "ownerData",
+        "owner",
+        "findOwner",
+        "fetch",
+        "ownerMap",
+        "ownerPets",
+        "sent",
+        "goBack",
+        "ownersRoute",
+        "reloadOwner",
+        "profile",
+        "noSession",
+        "owns",
+        "visits",
+        "petMap",
+        "visitMap",
+        "visitArray",
+        "visitPet",
+        "pets",
+        "petVisits"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.visitJourney",
+      "goal": "为已有宠物新增就诊并回查本次记录",
+      "start": "打开 Owners → Search，查找目标宠物的主人。",
+      "end": "重新加载的 Pets and Visits 中，目标宠物下有一条新增前不存在、日期和描述均与本次提交一致的记录。",
+      "gaps": [
+        "依照清单配置及源码静态追踪。未实际执行接口或页面。生成的接口绑定和映射实现不在快照内。",
+        "页面未把新就诊编号用于定位。若宠物归属发生变化或同值记录无法区分，不能靠这次页面回查单独确认。"
+      ],
+      "steps": [
+        {
+          "step_id": "search",
+          "behavior_id": "host.findOwners",
+          "needs": [],
+          "provides": [
+            "姓氏查询条件"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "列表中可找到目标主人",
+              "refs": [
+                "find",
+                "names",
+                "ownerSelect"
+              ]
+            },
+            {
+              "to_step": "noMatch",
+              "when": "查询结束但没有可用的主人列表。",
+              "refs": [
+                "find",
+                "ownerSelect",
+                "noResult"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.openOwner",
+          "needs": [
+            "姓氏查询条件"
+          ],
+          "provides": [
+            "所选主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "pick",
+              "when": "主人详情显示目标宠物",
+              "refs": [
+                "owner",
+                "pets",
+                "petInfo",
+                "petButton"
+              ]
+            },
+            {
+              "to_step": "noPets",
+              "when": "主人详情读取成功且宠物集合为空。",
+              "refs": [
+                "owner",
+                "pets"
+              ]
+            },
+            {
+              "to_step": "unavailable",
+              "when": "初次读取主人详情失败。",
+              "refs": [
+                "owner",
+                "ownerValue",
+                "detailError"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pick",
+          "behavior_id": "host.choose",
+          "needs": [
+            "所选主人编号"
+          ],
+          "provides": [
+            "宠物编号",
+            "原就诊记录"
+          ],
+          "next": [
+            {
+              "to_step": "pet",
+              "when": "携带该行宠物编号进入 New Visit。",
+              "refs": [
+                "addPetVisit",
+                "addRoute",
+                "router",
+                "selectedPet"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pet",
+          "behavior_id": "host.loadPet",
+          "needs": [
+            "宠物编号"
+          ],
+          "provides": [
+            "宠物资料中的主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "parent",
+              "when": "宠物响应提供 ownerId，以它查询主人。",
+              "refs": [
+                "pet",
+                "petMap",
+                "lookup"
+              ]
+            },
+            {
+              "to_step": "petFailed",
+              "when": "宠物请求失败。",
+              "refs": [
+                "pet",
+                "displayedError",
+                "alert"
+              ]
+            },
+            {
+              "to_step": "noParent",
+              "when": "宠物响应缺少 ownerId，无法按其查询主人。",
+              "refs": [
+                "petOwner",
+                "visitArray",
+                "lookup",
+                "defaultValues"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "parent",
+          "behavior_id": "host.loadParent",
+          "needs": [
+            "所选主人编号",
+            "宠物编号",
+            "宠物资料中的主人编号"
+          ],
+          "provides": [
+            "返回所用主人编号"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "按宠物提供的主人编号查询成功，主人与最初所选一致。",
+              "refs": [
+                "lookup",
+                "owner",
+                "selected",
+                "defaultValues"
+              ]
+            },
+            {
+              "to_step": "noParent",
+              "when": "主人未成功载入。",
+              "refs": [
+                "owner",
+                "defaultValues",
+                "displayedError"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.fill",
+          "needs": [
+            "所选主人编号",
+            "宠物资料中的主人编号",
+            "返回所用主人编号",
+            "宠物编号",
+            "原就诊记录"
+          ],
+          "provides": [
+            "填写的日期和描述"
+          ],
+          "next": [
+            {
+              "to_step": "post",
+              "when": "归属一致，日期和描述有效且已排除历史重合",
+              "refs": [
+                "selected",
+                "previous",
+                "form",
+                "submit",
+                "payload"
+              ]
+            },
+            {
+              "to_step": "blocked",
+              "when": "日期或描述校验失败。",
+              "refs": [
+                "form",
+                "blank",
+                "submit"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "改点 Back。",
+              "refs": [
+                "submit",
+                "goBack"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "post",
+          "behavior_id": "host.saveVisit",
+          "needs": [
+            "所选主人编号",
+            "宠物资料中的主人编号",
+            "宠物编号",
+            "返回所用主人编号",
+            "填写的日期和描述"
+          ],
+          "provides": [
+            "本次就诊日期",
+            "本次就诊描述"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "服务正常保存并返回 201，页面按已载入的主人编号发起导航，进入该主人详情",
+              "refs": [
+                "create",
+                "save",
+                "sent",
+                "goBack",
+                "ownersRoute",
+                "reloadOwner"
+              ]
+            },
+            {
+              "to_step": "rejected",
+              "when": "提交请求报错，未进入成功分支。",
+              "refs": [
+                "post",
+                "rethrow",
+                "sent",
+                "alert"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.readOwner",
+          "needs": [
+            "所选主人编号",
+            "宠物编号",
+            "返回所用主人编号"
+          ],
+          "provides": [
+            "主人详情回查结果"
+          ],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "主人详情成功载入，按每只宠物传入它自己的就诊记录。",
+              "refs": [
+                "owner",
+                "fetch",
+                "visits",
+                "ownerValue",
+                "pets",
+                "petVisits",
+                "visitInput"
+              ]
+            },
+            {
+              "to_step": "failedRead",
+              "when": "保存成功后重新读取主人详情失败。",
+              "refs": [
+                "owner",
+                "ownerValue",
+                "errorText",
+                "detailError"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.observe",
+          "needs": [
+            "所选主人编号",
+            "宠物编号",
+            "本次就诊日期",
+            "本次就诊描述",
+            "原就诊记录",
+            "主人详情回查结果"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "noMatch",
+          "behavior_id": "host.none",
+          "needs": [
+            "姓氏查询条件"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "noPets",
+          "behavior_id": "host.noPet",
+          "needs": [
+            "所选主人编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "unavailable",
+          "behavior_id": "host.ownerError",
+          "needs": [
+            "所选主人编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "petFailed",
+          "behavior_id": "host.petError",
+          "needs": [
+            "宠物编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "noParent",
+          "behavior_id": "host.parentError",
+          "needs": [
+            "宠物编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "blocked",
+          "behavior_id": "host.invalid",
+          "needs": [
+            "宠物编号",
+            "所选主人编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.cancel",
+          "needs": [
+            "返回所用主人编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "rejected",
+          "behavior_id": "host.reject",
+          "needs": [
+            "所选主人编号",
+            "宠物编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "failedRead",
+          "behavior_id": "host.ownerError",
+          "needs": [
+            "所选主人编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "post",
+        "read": "read",
+        "observe": "verify",
+        "scope": [
+          "所选主人编号",
+          "宠物编号"
+        ],
+        "compare": [
+          "本次就诊日期",
+          "本次就诊描述"
+        ],
+        "link": "新增就诊按宠物编号保存。页面没有用新就诊编号定位，成功分支按已载入的主人编号返回。重新读取主人详情后，先找原主人名下的同一只宠物，再在它的就诊表中逐行核对本次输入。",
+        "ambiguity": "同名主人或宠物可能混淆。姓名和宠物资料无法区分时，可用详情路由和接口响应核对主人、宠物编号。同日同描述有多条记录时，页面上的两列无法证明是哪一条。若可查看接口，对比新增响应的就诊 id 和重新读取的 visits 中的 id、petId。否则保留未确认结论。",
+        "refs": {
+          "write": [
+            "payload",
+            "post",
+            "writePath",
+            "create",
+            "save",
+            "belongs"
+          ],
+          "read": [
+            "reloadOwner",
+            "ownerGet",
+            "owner",
+            "findOwner",
+            "fetch",
+            "visits"
+          ],
+          "observe": [
+            "pets",
+            "petVisits",
+            "visitInput",
+            "columns",
+            "display"
+          ],
+          "link": [
+            "addPetVisit",
+            "selectedPet",
+            "lookup",
+            "petMap",
+            "sent",
+            "goBack",
+            "ownersRoute",
+            "ownerMap",
+            "visitMap",
+            "visitArray"
+          ]
+        }
+      }
+    }
+  ]
+}

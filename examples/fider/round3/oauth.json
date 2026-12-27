@@ -1,0 +1,2559 @@
+{
+  "format": "revision.v1",
+  "task": "oauth",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "7974e91bf48fe95c509e442bba5be1d2b00003504e1bd0c3011aa19acc7ddab6",
+  "inspection_digest": "f10d782f93136379be3cb4c36dcaaa0e7b0c58106893a0f67123e143f41e99dc",
+  "sources": {
+    "lastWeb": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 238,
+      "end": 262,
+      "anchor": "// Forbidden returns a 403 error response"
+    },
+    "lastID": {
+      "repo": "site",
+      "path": "app/const.go",
+      "start": 11,
+      "end": 12,
+      "anchor": "// ErrUserIDRequired is used when OAuth integration returns an empty user ID"
+    },
+    "lastProvider": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/oauth.go",
+      "start": 16,
+      "end": 39,
+      "anchor": "func getCustomOAuthConfigByProvider(ctx context.Context, q *query.GetCustomOAuthConfig"
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.oauth.rule.external",
+      "fields": {
+        "subject": "内置服务邮箱",
+        "layer": "资料解析",
+        "when": "读取内置 Google 或 GitHub 资料",
+        "effect": "Google 只有确认 verified_email 为真才保留邮箱。GitHub 的公开邮箱为空时另取首个既是主地址又已验证的邮箱，失败或不存在则保留原资料。GitHub 姓名还可退回 login。普通自定义方式不走这些修正规则。 GitHub 先检查公开邮箱能否读为非空字符串，此时还未修剪或验证格式。Google 的 verified_email 需要是布尔真值，文本 \"true\" 不会保留该邮箱。"
+      },
+      "refs": [
+        "S100_113",
+        "S373_380",
+        "S388_418",
+        "S428_451",
+        "S522_532",
+        "S117_159"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.github",
+      "fields": {
+        "capability_id": "host.oauth.mapping",
+        "context_id": "host.oauth.ctx.exchange",
+        "object_id": "host.oauth.obj.profile",
+        "entry": "GitHub 或 Google 授权",
+        "before": "使用相应的内置方式",
+        "input": "本人外部资料中的邮箱和验证状态",
+        "action": "选择内置 GitHub 或 Google 登录，完成后在本人设置查看可用邮箱。",
+        "rule_ids": [
+          "host.oauth.rule.external",
+          "host.oauth.rule.match",
+          "host.oauth.rule.backfill"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "GitHub 返回资料",
+            "when": "公开邮箱存在",
+            "what": "原样进入后续解析。"
+          },
+          {
+            "outcome": "success",
+            "where": "GitHub 返回资料",
+            "when": "无公开邮箱，另有已验证主邮箱",
+            "what": "采用邮件列表中首个同时满足主地址和已验证的地址。"
+          },
+          {
+            "outcome": "empty",
+            "where": "第三方资料",
+            "when": "GitHub 额外查询失败或无符合地址，或 Google 邮箱未验证",
+            "what": "GitHub 维持原资料；Google 删除未验证邮箱，不据此地址匹配已有成员。 仍可解析外部编号和姓名。未取得可用邮箱时不按邮箱合并成员。"
+          },
+          {
+            "outcome": "partial",
+            "when": "GitHub 的公开邮箱为非空字符串，修剪后为空或未通过格式校验",
+            "where": "首次加入后的个人资料",
+            "what": "不会再补查主邮箱。后续解析把邮箱清空，若身份与注册资格均符合，首次加入可显示尚未设置邮箱。"
+          }
+        ],
+        "after": "未得到有效邮箱仍有可能按已有绑定登录，或在准入允许时以空邮箱加入。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.profile",
+            "access": "update",
+            "detail": "仅适用内置方式的邮箱补取和丢弃逻辑。"
+          },
+          {
+            "object_id": "host.oauth.obj.access",
+            "access": "read",
+            "detail": "内置 GitHub 首次资料没有公开邮箱时，沿用同一访问令牌查询主邮箱。"
+          }
+        ]
+      },
+      "refs": [
+        "S373_380",
+        "S388_426",
+        "S428_451",
+        "H252_265",
+        "H286_306",
+        "H321_328",
+        "Own142_161",
+        "S117_159",
+        "AgainStatusGate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.roles",
+      "fields": {
+        "capability_id": "host.oauth.roles",
+        "context_id": "host.oauth.ctx.edit",
+        "object_id": "host.oauth.obj.policy",
+        "entry": "Edit → Advanced",
+        "before": "已载入一个保存过的方式",
+        "input": "Roles JSON Path、Allowed Roles",
+        "action": "展开 Advanced，填写资料角色路径和用逗号分隔的允许列表，点击 Save。",
+        "rule_ids": [
+          "host.oauth.rule.rolepath",
+          "host.oauth.rule.allowed",
+          "host.oauth.rule.advanced",
+          "host.oauth.rule.role",
+          "host.oauth.rule.rotate",
+          "host.oauth.rule.write"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "编辑及重载页面",
+            "when": "已有角色配置修改且保存后两项均非空",
+            "what": "配置更新，除当前编辑者外的本站成员在后续请求中需重新核对登录状态。"
+          },
+          {
+            "outcome": "success",
+            "where": "重新编辑",
+            "when": "清空任一项、两项未变或仅首次新增",
+            "what": "本次不触发这项会话版本更新。任一项为空时不执行外部角色限制。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "Advanced",
+            "when": "任一角色字段超长",
+            "what": "400，表单展开显示字段错误。"
+          },
+          {
+            "outcome": "failure",
+            "where": "保存请求",
+            "when": "更新成员身份版本失败",
+            "what": "更新身份版本报错并交回请求事务时，这次配置修改一并回滚。收到 500 后有通用错误提示，停在编辑表单。可点 Cancel 返回列表，再点 Edit 核对实际保存值。"
+          },
+          {
+            "where": "原登录会话及再次登录",
+            "when": "既有配置两项非空，允许列表改为只含逗号的值",
+            "what": "保存文本变动能使其他成员旧身份需重新确认。重新授权时无有效角色项，角色检查会放行。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "当前管理员仍可回查已存两项。其它账号在请求时重新判定。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.policy",
+            "access": "update",
+            "detail": "保存两个角色字段。",
+            "fields": [
+              "角色路径",
+              "允许角色"
+            ]
+          },
+          {
+            "object_id": "host.oauth.obj.config",
+            "access": "update",
+            "detail": "同步写入该方式配置。"
+          },
+          {
+            "object_id": "host.oauth.obj.user",
+            "access": "update",
+            "detail": "命中变更条件时更新本站其他成员的身份版本。"
+          }
+        ]
+      },
+      "refs": [
+        "F27_36",
+        "F38_65",
+        "F191_217",
+        "X232_253",
+        "A194_200",
+        "P79_93",
+        "P100_121",
+        "P123_145",
+        "RoleRead",
+        "Issued",
+        "H556_593",
+        "Advanced",
+        "Health",
+        "Http28_51",
+        "AgentError",
+        "Cancel",
+        "EditList"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.email",
+      "fields": {
+        "capability_id": "host.oauth.email",
+        "context_id": "host.oauth.ctx.admin",
+        "object_id": "host.oauth.obj.site",
+        "entry": "General Authentication → Email address",
+        "before": "已载入本站开关",
+        "input": "目标开关值",
+        "action": "切换 Email address，观察保存反馈并重新打开认证页。",
+        "rule_ids": [
+          "host.oauth.rule.write",
+          "host.oauth.rule.mail",
+          "host.oauth.rule.fallback"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "Email address",
+            "when": "有第三方方式已启用且保存成功",
+            "what": "立即显示目标值，后续重读反映站点新值。关闭后仍有管理员邮箱入口。"
+          },
+          {
+            "outcome": "denied",
+            "where": "开关",
+            "when": "非管理员或无活跃第三方方式",
+            "what": "不能切换，无其它方式时提示先启用另一登录方法。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "接口",
+            "when": "服务查不到活跃项或读取失败",
+            "what": "400。服务无法读取活跃方式时提示 Cannot retrieve OAuth providers，没有活跃项时报邮箱字段错误，即使目标是打开邮箱。收到失败响应后开关恢复，并提示 Unable to save this setting."
+          },
+          {
+            "outcome": "failure",
+            "where": "开关与提示",
+            "when": "保存请求返回不成功",
+            "what": "开关回到相反值并提示 Unable to save this setting."
+          },
+          {
+            "where": "Authentication",
+            "when": "开关已改变但请求尚未完成",
+            "what": "立即改变邮箱开关和最后一个方式的禁用条件，不能以此确认持久化。服务返回失败时恢复。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "仅改变本站邮箱方式，注册及第三方方式另判。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.option",
+            "access": "read",
+            "detail": "核对全体有效项计数。"
+          },
+          {
+            "object_id": "host.oauth.obj.site",
+            "access": "update",
+            "detail": "只保存本站邮箱认证开关。",
+            "fields": [
+              "邮箱认证"
+            ]
+          },
+          {
+            "object_id": "host.oauth.obj.form",
+            "access": "update",
+            "detail": "先更新本地布尔值，收到可处理的失败结果再设回原值并显示保存失败。"
+          }
+        ]
+      },
+      "refs": [
+        "M32_38",
+        "M62_80",
+        "M90_95",
+        "M113_132",
+        "T309_333",
+        "Y49_53",
+        "X128_143",
+        "PT66_73",
+        "G226_236",
+        "IA30_42",
+        "ToggleState",
+        "ToggleView",
+        "AppStatus"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.authorize",
+      "fields": {
+        "capability_id": "host.oauth.authorize",
+        "context_id": "host.oauth.ctx.guest",
+        "object_id": "host.oauth.obj.state",
+        "entry": "Continue with 对应标签或 Test 发起后的授权请求",
+        "before": "有可用方式，保留浏览会话",
+        "input": "所选 provider、期望返回地址",
+        "action": "普通登录点击对应服务的 Continue with 按钮；诊断从已打开的窗口继续。在提供方确认是否授权。",
+        "rule_ids": [
+          "host.oauth.rule.urlButton",
+          "host.oauth.rule.authOrigin",
+          "host.oauth.rule.authState",
+          "host.oauth.rule.builtins"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "来源合规且能取得服务配置",
+            "what": "307 前往第三方授权页，带本站回调地址和关联原浏览器的 state。"
+          },
+          {
+            "outcome": "partial",
+            "where": "浏览器",
+            "when": "已登录且目标不是对应诊断地址",
+            "what": "直接 307 回原目标，不重新向提供方登录。"
+          },
+          {
+            "outcome": "denied",
+            "where": "浏览器",
+            "when": "返回来源不合规、无法解析，或无站点且目标不是建站",
+            "what": "403。"
+          },
+          {
+            "outcome": "failure",
+            "where": "浏览器",
+            "when": "服务配置取不到或内置方式在该站已关闭",
+            "what": "若自定义配置未找到，浏览器可收到 404。已显示的内置方式在点击前被该站停用时，读取配置返回停用错误，按 500 处理，未进入第三方授权。"
+          },
+          {
+            "where": "反馈编辑器",
+            "when": "选择第三方 Continue with 后离开首页",
+            "what": "点击时已记录待恢复标记。回到首页时仍需核对登录身份和草稿，不能以跳回首页推断已发布。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "有效发起请求等待提供方将浏览器带回登记的 Callback URL。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.option",
+            "access": "read",
+            "detail": "取所选项的 provider、地址和应用编号。"
+          },
+          {
+            "object_id": "host.oauth.obj.session",
+            "access": "read",
+            "detail": "记下本次浏览会话关联。"
+          },
+          {
+            "object_id": "host.oauth.obj.state",
+            "access": "create",
+            "detail": "创建含返回目标及浏览会话关联的十分钟授权状态。"
+          },
+          {
+            "object_id": "host.oauth.obj.state",
+            "access": "publish",
+            "detail": "经浏览器交给授权地址。"
+          },
+          {
+            "object_id": "host.posts.postDraft",
+            "access": "update",
+            "detail": "从匿名反馈编辑器点击第三方按钮时先把本地待恢复标记设为真。授权状态不包含该草稿正文。"
+          }
+        ]
+      },
+      "refs": [
+        "Button18_39",
+        "G41_49",
+        "G197_208",
+        "H507_548",
+        "S259_290",
+        "S562_582",
+        "M53_56",
+        "C282_292",
+        "C551_556",
+        "Controls",
+        "PendingForm",
+        "SigninForm",
+        "LocalFlag",
+        "Grant",
+        "QueryType",
+        "lastWeb",
+        "AgentError",
+        "lastProvider"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.callback",
+      "fields": {
+        "capability_id": "host.oauth.callback",
+        "context_id": "host.oauth.ctx.callback",
+        "object_id": "host.oauth.obj.state",
+        "entry": "/oauth/:provider/callback",
+        "before": "已由站点发起授权",
+        "input": "提供方路径、state 及可选 code",
+        "action": "在授权后等待浏览器返回，观察站点是否接受这次返回。",
+        "rule_ids": [
+          "host.oauth.rule.callback",
+          "host.oauth.rule.authState"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "回调",
+            "when": "状态有效，回跳来源获认可且含授权码",
+            "what": "区分统一建站、目标站点的 Test 和常规登录，后两者按回跳所属站点读取配置。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "浏览器",
+            "when": "未返回 code，包括取消授权时可能出现的情况",
+            "what": "307 回原目标，不交换资料，不据此认定登录成功。"
+          },
+          {
+            "outcome": "denied",
+            "where": "回调",
+            "when": "状态无效或已过期、来源不符、站点停用、域名核对不符或非建站流程找不到站点",
+            "what": "403。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "回调",
+            "when": "状态中缺少返回地址",
+            "what": "404。"
+          },
+          {
+            "outcome": "failure",
+            "where": "回调",
+            "when": "返回地址格式无法处理",
+            "what": "解析返回地址产生一般内部错误时，浏览器显示 500，未向第三方交换资料。"
+          },
+          {
+            "where": "诊断窗口",
+            "when": "以对应 /echo 为目标，授权返回无 code",
+            "what": "先回到不带新交接的 echo 地址。该地址校验不到有效交接后重定向至 /，不会展示 OAuth Test Page。",
+            "outcome": "cancelled"
+          }
+        ],
+        "after": "有授权码时由回调服务在服务器端交换资料，站点交接只带处理结果。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.state",
+            "access": "consume",
+            "detail": "解读状态中的目标与原浏览会话关联。"
+          },
+          {
+            "object_id": "host.oauth.obj.site",
+            "access": "read",
+            "detail": "按回跳来源重新查可用站点及域名。"
+          }
+        ]
+      },
+      "refs": [
+        "R84_91",
+        "H371_401",
+        "H407_416",
+        "H441_457",
+        "H78_104",
+        "SSL136_153",
+        "PT307_319",
+        "C551_556",
+        "GrantBranch",
+        "Callback",
+        "ReturnSite",
+        "H173_197",
+        "M53_56",
+        "lastWeb",
+        "AgentError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.exchange",
+      "fields": {
+        "capability_id": "host.oauth.mapping",
+        "context_id": "host.oauth.ctx.exchange",
+        "object_id": "host.oauth.obj.profile",
+        "entry": "授权回调中的外部资料获取",
+        "before": "收到 code 并确定用途",
+        "input": "对应提供方配置、code、回调地址",
+        "action": "完成授权后，在 Test 结果或登录结果中确认服务能取得资料。",
+        "rule_ids": [
+          "host.oauth.rule.exchange",
+          "host.oauth.rule.network",
+          "host.oauth.rule.status",
+          "host.oauth.rule.builtins"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "回调",
+            "when": "Token URL 交换成功且资料地址为空",
+            "what": "从三段访问令牌中取中段资料，不另请求 Profile API URL。"
+          },
+          {
+            "outcome": "success",
+            "where": "回调",
+            "when": "设置了资料地址且请求得到 200",
+            "what": "读取响应正文，内置方式还会按提供方调整邮箱。"
+          },
+          {
+            "outcome": "failure",
+            "where": "普通登录",
+            "when": "普通自定义服务已停用，或交换、资料请求失败，或未填资料地址且令牌不是三段",
+            "what": "普通登录返回的内部错误可显示 500，未进入本站身份交接。Test 获取原始资料时另行传递诊断错误。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Test 路径",
+            "when": "原始资料请求出错",
+            "what": "将错误放入诊断交接，交由 OAuth Test Page 展示。"
+          },
+          {
+            "where": "外部资料读取",
+            "when": "资料地址为空，访问令牌有三段但中段未能解码出可用资料",
+            "what": "此处忽略解码错误，能否继续还取决于后续是否能提取有效编号。仅三段不能证明取得可登录资料。 普通登录继续提取必需 ID，缺失导致资料阶段失败。Test 可能显示空的 Raw Body 和缺编号提示，未必出现交换 Error。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "正常登录继续解析资料；测试用途交回原文或错误。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.config",
+            "access": "read",
+            "detail": "获取所属站点的应用凭据、服务端点与状态。"
+          },
+          {
+            "object_id": "host.oauth.obj.profile",
+            "access": "create",
+            "detail": "从访问令牌或资料接口取得原始身份资料。"
+          },
+          {
+            "object_id": "host.oauth.obj.access",
+            "access": "create",
+            "detail": "成功完成外部授权码交换后取得访问令牌，交换失败时没有可消费的资料。"
+          },
+          {
+            "object_id": "host.oauth.obj.access",
+            "access": "read",
+            "detail": "依据 Profile API URL 是否为空，从访问令牌取正文或携带令牌发起外部资料请求。"
+          }
+        ]
+      },
+      "refs": [
+        "H455_468",
+        "H480_489",
+        "S293_315",
+        "S319_355",
+        "S358_380",
+        "Client43_70",
+        "C282_292",
+        "ReceiverBody",
+        "ReceiverAPI",
+        "AgainMap",
+        "AgainStatusGate",
+        "AgainTruncate",
+        "AgainRaw",
+        "AgentError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.parse",
+      "fields": {
+        "capability_id": "host.oauth.mapping",
+        "context_id": "host.oauth.ctx.exchange",
+        "object_id": "host.oauth.obj.profile",
+        "entry": "返回的第三方资料",
+        "before": "已取得原始正文",
+        "input": "配置的编号、姓名、邮箱、角色路径",
+        "action": "在 Test 的 Parsed Profile 对照外部资料，或在首次加入后核对姓名和邮箱。",
+        "rule_ids": [
+          "host.oauth.rule.identity",
+          "host.oauth.rule.display",
+          "host.oauth.rule.external",
+          "host.oauth.rule.roleMap"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "Parsed Profile",
+            "when": "非空外部编号可提取",
+            "what": "显示解析后的编号、姓名、可选邮箱和角色。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "回调或 Test",
+            "when": "缺少必需编号",
+            "what": "普通登录缺少编号会在解析资料时返回处理错误，浏览器收到 500，不会按邮箱自行认领账号。Test 允许显示原文和缺 ID 的错误标记。"
+          },
+          {
+            "outcome": "partial",
+            "where": "姓名字段",
+            "when": "找不到姓名",
+            "what": "优先使用邮箱前缀，再退到 Anonymous。 仅在邮箱校验前取值，随后清掉无效邮箱时不会重算姓名。"
+          },
+          {
+            "outcome": "empty",
+            "where": "Email 或 Roles",
+            "when": "邮箱不合规或无角色",
+            "what": "邮箱可为空，角色可显示 (none)，仍须另看准入限制。"
+          },
+          {
+            "where": "登录与 Test",
+            "when": "原文有前置空白或不以对象开始，无法取得 ID",
+            "what": "测试页能显示原文不代表映射成功。普通登录必须取到编号才可继续。",
+            "outcome": "invalid"
+          }
+        ],
+        "after": "外部编号用于本站匹配；姓名或邮箱是否覆盖本站数据取决于账号分支。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.config",
+            "access": "read",
+            "detail": "取当前映射路径。"
+          },
+          {
+            "object_id": "host.oauth.obj.profile",
+            "access": "update",
+            "detail": "把原始资料转成编号、姓名、邮箱和角色。"
+          }
+        ]
+      },
+      "refs": [
+        "S117_159",
+        "S167_205",
+        "S214_240",
+        "Json30_50",
+        "Json103_131",
+        "Json137_158",
+        "H196_215",
+        "Z65_108",
+        "H480_489",
+        "Value",
+        "ReadPath",
+        "GetStrings",
+        "ArrayItems",
+        "Parse",
+        "ProbeDisplay",
+        "AgainMap",
+        "AgainParsed",
+        "AgainRoleUI",
+        "AgainStatusGate",
+        "AgentError",
+        "lastID"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.forward",
+      "fields": {
+        "capability_id": "host.oauth.callback",
+        "context_id": "host.oauth.ctx.callback",
+        "object_id": "host.oauth.obj.handoff",
+        "entry": "统一授权回调 → 目标站点",
+        "before": "已完成外部资料处理",
+        "input": "原返回目标、发起浏览会话、提供方、已解析资料或诊断内容",
+        "action": "等待浏览器从统一授权地址回到本站。",
+        "rule_ids": [
+          "host.oauth.rule.callback",
+          "host.oauth.rule.target",
+          "host.oauth.rule.echo"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "地址栏",
+            "when": "正常登录解析成功",
+            "what": "307 回本站同一提供方的 /token，带短期交接和原请求目标。"
+          },
+          {
+            "outcome": "success",
+            "where": "诊断窗口",
+            "when": "请求目标恰为该提供方的 /echo",
+            "what": "307 回该地址，传递原文或错误，超长内容截断。"
+          },
+          {
+            "outcome": "failure",
+            "where": "回调",
+            "when": "普通登录解析或生成交接失败",
+            "what": "普通交接生成出现内部错误时返回 500，不会转到本站接收地址，也不会为本次交接签发登录身份。"
+          }
+        ],
+        "after": "回站仍需核对提供方、站点和浏览会话。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.state",
+            "access": "read",
+            "detail": "取回本次发起浏览器的关联。"
+          },
+          {
+            "object_id": "host.oauth.obj.profile",
+            "access": "read",
+            "detail": "按用途选取原始或已解析资料。"
+          },
+          {
+            "object_id": "host.oauth.obj.handoff",
+            "access": "publish",
+            "detail": "发出仅两分钟有效的交接。"
+          }
+        ]
+      },
+      "refs": [
+        "H32_37",
+        "H108_134",
+        "H441_478",
+        "H480_501",
+        "Jwt55_75",
+        "C551_556",
+        "AgentError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.match",
+      "fields": {
+        "capability_id": "host.oauth.login",
+        "context_id": "host.oauth.ctx.token",
+        "object_id": "host.oauth.obj.binding",
+        "entry": "回站 /oauth/:provider/token",
+        "before": "浏览器从授权回调返回本站",
+        "input": "provider、handoff、redirect 和原始浏览会话",
+        "action": "在发起授权的浏览器中继续，留意是否与本站原账号对应。",
+        "rule_ids": [
+          "host.oauth.rule.target",
+          "host.oauth.rule.destination",
+          "host.oauth.rule.match",
+          "host.oauth.rule.roleOrder"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "账号识别",
+            "when": "同站、同提供方、同外部编号已有绑定",
+            "what": "优先取得绑定的原成员，即使外部邮箱后来变化。"
+          },
+          {
+            "outcome": "success",
+            "where": "账号识别",
+            "when": "无相应绑定且有外部邮箱",
+            "what": "再按本站小写邮箱匹配成员；已删除账号不命中。"
+          },
+          {
+            "outcome": "empty",
+            "where": "账号识别",
+            "when": "绑定未找到，邮箱无效或也无匹配",
+            "what": "仍需判断角色和注册资格才可建号。"
+          },
+          {
+            "outcome": "expired",
+            "where": "浏览器",
+            "when": "缺少或过期交接，或站点、提供方、浏览会话不一致",
+            "what": "直接 307 返回清理后的目标，未发放新登录身份。"
+          },
+          {
+            "outcome": "failure",
+            "where": "登录响应",
+            "when": "自定义配置读取失败或成员查询出现非未找到错误",
+            "what": "本站自定义配置未找到可直接返回 404，其他配置读取故障可返回 500。成员查询失败时仍可能先显示角色拒绝结果，角色通过才按查询错误处理。"
+          },
+          {
+            "where": "回站处理",
+            "when": "完成外部资料交换后、回站前又改了自定义服务配置",
+            "what": "沿用已交接的身份和角色，重新取本站当前准入条件。仅此次接收步骤未再次执行外部资料请求或启用检查。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "站内已匹配角色与外部角色一并进入后续判断。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.handoff",
+            "access": "consume",
+            "detail": "校验站点及发起浏览器，提取本次第三方身份。"
+          },
+          {
+            "object_id": "host.oauth.obj.config",
+            "access": "read",
+            "detail": "仅下划线开头的提供方重查自定义配置。"
+          },
+          {
+            "object_id": "host.oauth.obj.binding",
+            "access": "read",
+            "detail": "限本站，优先按提供方和外部编号查。"
+          },
+          {
+            "object_id": "host.oauth.obj.user",
+            "access": "read",
+            "detail": "重查命中绑定的成员，必要时按邮箱找人。"
+          },
+          {
+            "object_id": "host.oauth.obj.session",
+            "access": "read",
+            "detail": "只在当前浏览会话与发起时一致并有本站身份交接时继续。"
+          }
+        ]
+      },
+      "refs": [
+        "R110_117",
+        "H115_134",
+        "H147_170",
+        "H223_265",
+        "H286_310",
+        "H350_365",
+        "U302_323",
+        "U325_343",
+        "U391_404",
+        "ReturnLogin",
+        "UseLogin",
+        "GetRules",
+        "Permit",
+        "Receiver",
+        "lastProvider",
+        "H267_306",
+        "AgentError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.oauth.act.link",
+      "fields": {
+        "capability_id": "host.oauth.link",
+        "context_id": "host.oauth.ctx.token",
+        "object_id": "host.oauth.obj.binding",
+        "entry": "授权回站，匹配已有账号",
+        "before": "同站成员已匹配并通过准入",
+        "input": "当前提供方名称、外部编号和邮箱",
+        "action": "在登录入口使用与本站已有邮箱对应的第三方账号；若原账号无邮箱，可用原绑定重新授权。",
+        "rule_ids": [
+          "host.oauth.rule.match",
+          "host.oauth.rule.attach",
+          "host.oauth.rule.backfill"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "本站成员",
+            "when": "按邮箱匹配到成员且没有该提供方",
+            "what": "把当前外部编号关联到原账号，不新建成员。"
+          },
+          {
+            "outcome": "partial",
+            "where": "本站成员",
+            "when": "该提供方名称已存在",
+            "what": "跳过新增；即使此次因邮箱匹配且外部编号不同，也未覆盖旧编号。"
+          },
+          {
+            "outcome": "success",
+            "where": "本人资料",
+            "when": "原成员邮箱为空、第三方邮箱有效且本站未被占用",
+            "what": "补齐邮箱并清除邮件抑制标记，后续个人设置可见。"
+          },
+          {
+            "outcome": "partial",
+            "where": "本人资料",
+            "when": "已有邮箱，或新地址已被占用，或补齐时查询、更新失败",
+            "what": "原有非空邮箱不改，补齐失败路径仍继续登录处理。"
+          },
+          {
+            "outcome": "failure",
+            "where": "登录响应",
+            "when": "写入新绑定失败",
+            "what": "写入新绑定发生内部错误可返回 500。错误返回请求事务后回滚，未进入补齐邮箱和签发身份步骤。"
+          },
+          {
+            "where": "再次请求本站页面",
+            "when": "按外部身份或邮箱匹配到封禁成员，角色核对已通过",
+            "what": "准入通过后仍会按该账号检查新增绑定和邮箱补齐，再签发身份。下一次浏览器访问若版本仍匹配，才在封禁检查处清除身份并返回 401，不能据此推断之前没有关联。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "保留本站账号的编号、姓名和角色。无单独确认绑定的界面。",
+        "effects": [
+          {
+            "object_id": "host.oauth.obj.binding",
+            "access": "read",
+            "detail": "核对原成员是否已有该提供方名称。"
+          },
+          {
+            "object_id": "host.oauth.obj.binding",
+            "access": "create",
+            "detail": "仅首次关联这一方式时写入本站用户与外部编号。"
+          },
+          {
+            "object_id": "host.oauth.obj.user",
+            "access": "update",
+            "detail": "只在原邮箱为空且可补齐时更新。"
+          }
+        ]
+      },
+      "refs": [
+        "H252_265",
+        "H311_348",
+        "EU25_33",
+        "U277_285",
+        "U196_204",
+        "U313_322",
+        "Uniq1_2",
+        "Own142_161",
+        "MemberFields",
+        "MI133_152",
+        "AgentError",
+        "AgainFlow",
+        "AgainBackfill",
+        "AgainMatch",
+        "Health"
+      ],
+      "gaps": [
+        "设置页显示邮箱，不展示外部编号，不能把相同姓名或一次成功登录当作新绑定的直接回显。"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.oauth.first_login",
+      "goal": "用第三方资料新建站内访客并重读本人资料",
+      "start": "开放注册或受信服务，第三方身份及邮箱在当前站点未关联成员。",
+      "end": "准入通过后读取本站新访客的同一份姓名和邮箱；被拒绝时显示相应页面。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.oauth.act.options",
+          "needs": [],
+          "provides": [
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "next": [
+            {
+              "to_step": "auth",
+              "when": "点击已启用的 Continue with 按钮",
+              "refs": [
+                "G197_208",
+                "Button18_29",
+                "MS11_20"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "auth",
+          "behavior_id": "host.oauth.act.authorize",
+          "needs": [
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "授权状态"
+          ],
+          "next": [
+            {
+              "to_step": "callback",
+              "when": "在提供方完成授权，浏览器返回 code 和 state",
+              "refs": [
+                "S265_290",
+                "H371_401"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "callback",
+          "behavior_id": "host.oauth.act.callback",
+          "needs": [
+            "授权状态"
+          ],
+          "provides": [
+            "授权码与已核实来源"
+          ],
+          "next": [
+            {
+              "to_step": "fetch",
+              "when": "目标为本站正常登录，按对应服务交换资料",
+              "refs": [
+                "H441_453",
+                "H480_484",
+                "S293_308"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "状态与来源正确但未返回授权码，直接回原目标",
+              "refs": [
+                "H371_401",
+                "C551_556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fetch",
+          "behavior_id": "host.oauth.act.exchange",
+          "needs": [
+            "授权码与已核实来源"
+          ],
+          "provides": [
+            "第三方原始资料"
+          ],
+          "next": [
+            {
+              "to_step": "parse",
+              "when": "一般方式取得可用于资料映射的正文。内置 GitHub 和 Google 先核实邮箱。",
+              "refs": [
+                "S303_315",
+                "S117_139"
+              ]
+            },
+            {
+              "to_step": "email",
+              "when": "内置 GitHub 或 Google 资料请求成功，先按该提供方处理邮箱。",
+              "refs": [
+                "S358_380",
+                "S373_380",
+                "S388_426"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "parse",
+          "behavior_id": "host.oauth.act.parse",
+          "needs": [
+            "第三方原始资料"
+          ],
+          "provides": [
+            "解析身份与角色"
+          ],
+          "next": [
+            {
+              "to_step": "forward",
+              "when": "资料含有效外部编号",
+              "refs": [
+                "S134_159",
+                "H480_489"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "forward",
+          "behavior_id": "host.oauth.act.forward",
+          "needs": [
+            "解析身份与角色",
+            "授权状态"
+          ],
+          "provides": [
+            "本站短期交接"
+          ],
+          "next": [
+            {
+              "to_step": "match",
+              "when": "浏览器回到本站相应提供方的 token 地址",
+              "refs": [
+                "H486_501",
+                "H223_241"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "match",
+          "behavior_id": "host.oauth.act.match",
+          "needs": [
+            "本站短期交接",
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "本站成员匹配结果"
+          ],
+          "next": [
+            {
+              "to_step": "gate",
+              "when": "站点、提供方及浏览会话匹配，已按绑定和邮箱查人",
+              "refs": [
+                "H115_134",
+                "H252_285"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "回站短期交接未通过，转回清理后的站内目标",
+              "refs": [
+                "H223_265",
+                "H115_134",
+                "H147_170"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "gate",
+          "behavior_id": "host.oauth.act.gate",
+          "needs": [
+            "本站成员匹配结果",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "可创建本站成员"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "未匹配到已有账号，角色及新建资格都满足",
+              "refs": [
+                "H267_306",
+                "ET55_69"
+              ]
+            },
+            {
+              "to_step": "refused",
+              "when": "外部角色未通过，停止建号",
+              "refs": [
+                "H267_306",
+                "I63_71"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "不满足自行注册条件，转未被邀请页",
+              "refs": [
+                "H267_306",
+                "I52_60"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.oauth.act.join",
+          "needs": [
+            "可创建本站成员",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "新访客登录凭据",
+            "本次外部姓名和邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "成员及其绑定保存成功，回站后打开个人设置",
+              "refs": [
+                "H286_306",
+                "H326_328",
+                "MI53_68",
+                "Menu13_21"
+              ]
+            },
+            {
+              "to_step": "noAddress",
+              "when": "没有有效邮箱但 ID、角色及加入资格均有效，创建了无邮箱成员。用当前浏览器回站查本人资料。",
+              "refs": [
+                "H286_310",
+                "H326_328",
+                "Own141_161",
+                "S141_159"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "新建成员或首次绑定发生内部错误，浏览器收到 500 页面，未进入成功登录。",
+              "refs": [
+                "H286_310",
+                "U253_272",
+                "Health",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "编号或姓名通过资料映射但超过存储列宽，写入发生内部错误后显示 500。",
+              "refs": [
+                "H286_310",
+                "MemberFields",
+                "U253_272",
+                "Health",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "新访客登录凭据",
+            "本次外部姓名和邮箱"
+          ],
+          "provides": [
+            "本人资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "refused",
+          "behavior_id": "host.oauth.act.denied",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.oauth.act.returned",
+          "needs": [
+            "原浏览会话"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "noAddress",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "已选登录方式",
+            "原浏览会话",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "无邮箱新成员的当前资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "email",
+          "behavior_id": "host.oauth.act.github",
+          "needs": [
+            "已选登录方式",
+            "第三方原始资料"
+          ],
+          "provides": [
+            "内置方式邮箱核对结果"
+          ],
+          "next": [
+            {
+              "to_step": "parse",
+              "when": "有公开邮箱、符合条件的主邮箱或已验证的 Google 邮箱，继续解析编号、姓名与邮箱。",
+              "refs": [
+                "S388_426",
+                "S428_451",
+                "S117_159",
+                "AgainStatusGate"
+              ]
+            },
+            {
+              "to_step": "parse",
+              "when": "补查失败、没有符合条件的主邮箱或 Google 未提供已验证邮箱。仍按返回资料提取必需编号。",
+              "refs": [
+                "S388_426",
+                "S428_451",
+                "S117_159",
+                "AgainStatusGate"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "parse",
+              "when": "GitHub 公开邮箱非空但无效，不会补查主地址，继续解析时核实邮箱已被清掉。",
+              "refs": [
+                "S388_426",
+                "S117_159",
+                "AgainStatusGate"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [
+            "首次加入未完成时的错误页"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "新访客登录凭据"
+        ],
+        "compare": [
+          "本次外部姓名和邮箱"
+        ],
+        "link": "以授权资料写入姓名、可用邮箱及首个绑定，用新成员编号签发登录凭据。按同一站点及凭据中的编号重读用户，比较本次实际映射后的 Name 和 Email。",
+        "ambiguity": "需事先区别已有成员与新账号。姓名可能为回退值或同名，邮箱可为空；单看 Anonymous 或跳转不能判断成功。个人资料不直接展示绑定。",
+        "refs": {
+          "write": [
+            "H286_310",
+            "U253_272"
+          ],
+          "read": [
+            "MI53_68",
+            "U302_311"
+          ],
+          "observe": [
+            "Own142_161",
+            "Own173"
+          ],
+          "link": [
+            "H286_306",
+            "H326_328",
+            "WC14_23",
+            "MI53_68",
+            "Render191_205"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.oauth.check_roles",
+      "goal": "更新角色限制后核对原有成员重新登录的准入结果",
+      "start": "管理员在本站编辑既有且启用的方式，另一名成员此前已登录。",
+      "end": "旧身份被要求重新登录，从同一方式授权后按角色继续登录或显示拒绝。",
+      "steps": [
+        {
+          "step_id": "choose",
+          "behavior_id": "host.oauth.act.inspect",
+          "needs": [],
+          "provides": [
+            "已选登录方式",
+            "变更前角色条件"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "打开同一项的 Advanced 并修改角色条件",
+              "refs": [
+                "F27_36",
+                "F191_208"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.oauth.act.roles",
+          "needs": [
+            "已选登录方式",
+            "变更前角色条件"
+          ],
+          "provides": [
+            "已保存的角色条件"
+          ],
+          "next": [
+            {
+              "to_step": "stale",
+              "when": "两项新值均非空且至少一项变化，其他带版本的旧会话再次请求",
+              "refs": [
+                "P123_145",
+                "MI71_89"
+              ]
+            },
+            {
+              "to_step": "save",
+              "when": "角色字段超长，Advanced 自动展开，缩短再点 Save",
+              "refs": [
+                "F38_65",
+                "F191_217",
+                "A194_200"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "review",
+              "when": "角色条件保存因更新其他成员身份版本失败，收到错误后取消编辑，再打开同一方式核对原值。",
+              "refs": [
+                "P123_145",
+                "X232_253",
+                "Health",
+                "F38_65",
+                "F191_217",
+                "Cancel",
+                "EditList"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "stale",
+          "behavior_id": "host.oauth.act.stale",
+          "needs": [
+            "已保存的角色条件"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "其他成员旧版身份被清除，经私密登录页或公开首页重新选择方式",
+              "refs": [
+                "MI53_89",
+                "I24_35",
+                "G197_208"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "open",
+              "when": "旧身份的普通 API 请求收到 401，已登录的客户端进入登录页。以私密站点且该方式仍启用为前提",
+              "refs": [
+                "MI53_89",
+                "Http28_43",
+                "I24_35"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "open",
+              "when": "原成员进行站内导航，收到 401 且无页面数据后完整重载。页面要求登录或用户重新打开登录入口时再查看选项。",
+              "refs": [
+                "MI53_89",
+                "Pages"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.oauth.act.options",
+          "needs": [
+            "已选登录方式"
+          ],
+          "provides": [
+            "原浏览会话"
+          ],
+          "next": [
+            {
+              "to_step": "auth",
+              "when": "该服务仍可用并由该成员重新发起",
+              "refs": [
+                "G197_208",
+                "Button18_29",
+                "MS11_20"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "auth",
+          "behavior_id": "host.oauth.act.authorize",
+          "needs": [
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "授权状态"
+          ],
+          "next": [
+            {
+              "to_step": "callback",
+              "when": "在提供方完成授权，浏览器返回 code 和 state",
+              "refs": [
+                "S265_290",
+                "H371_401"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "callback",
+          "behavior_id": "host.oauth.act.callback",
+          "needs": [
+            "授权状态"
+          ],
+          "provides": [
+            "授权码与已核实来源"
+          ],
+          "next": [
+            {
+              "to_step": "fetch",
+              "when": "目标为本站正常登录，按对应服务交换资料",
+              "refs": [
+                "H441_453",
+                "H480_484",
+                "S293_308"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "状态与来源正确但未返回授权码，直接回原目标",
+              "refs": [
+                "H371_401",
+                "C551_556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fetch",
+          "behavior_id": "host.oauth.act.exchange",
+          "needs": [
+            "授权码与已核实来源"
+          ],
+          "provides": [
+            "第三方原始资料"
+          ],
+          "next": [
+            {
+              "to_step": "parse",
+              "when": "取得可用于资料映射的正文",
+              "refs": [
+                "S303_315",
+                "S117_139"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "parse",
+          "behavior_id": "host.oauth.act.parse",
+          "needs": [
+            "第三方原始资料"
+          ],
+          "provides": [
+            "解析身份与角色"
+          ],
+          "next": [
+            {
+              "to_step": "forward",
+              "when": "资料含有效外部编号",
+              "refs": [
+                "S134_159",
+                "H480_489"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "forward",
+          "behavior_id": "host.oauth.act.forward",
+          "needs": [
+            "解析身份与角色",
+            "授权状态"
+          ],
+          "provides": [
+            "本站短期交接"
+          ],
+          "next": [
+            {
+              "to_step": "match",
+              "when": "浏览器回到本站相应提供方的 token 地址",
+              "refs": [
+                "H486_501",
+                "H223_241"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "match",
+          "behavior_id": "host.oauth.act.match",
+          "needs": [
+            "本站短期交接",
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "本站成员匹配结果"
+          ],
+          "next": [
+            {
+              "to_step": "gate",
+              "when": "站点、提供方及浏览会话匹配，已按绑定和邮箱查人",
+              "refs": [
+                "H115_134",
+                "H252_285"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "回站短期交接未通过，转回清理后的站内目标",
+              "refs": [
+                "H223_265",
+                "H115_134",
+                "H147_170"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "gate",
+          "behavior_id": "host.oauth.act.gate",
+          "needs": [
+            "本站成员匹配结果",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "已通过准入"
+          ],
+          "next": [
+            {
+              "to_step": "link",
+              "when": "已有成员并通过准入，检查是否需补关联或邮箱",
+              "refs": [
+                "H267_285",
+                "H311_324"
+              ]
+            },
+            {
+              "to_step": "refused",
+              "when": "本站普通成员未获角色准入，进入 Access Denied",
+              "refs": [
+                "H267_306",
+                "I63_71"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "link",
+          "behavior_id": "host.oauth.act.link",
+          "needs": [
+            "已通过准入",
+            "本站成员匹配结果",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "原账号关联处理完成"
+          ],
+          "next": [
+            {
+              "to_step": "login",
+              "when": "绑定已存在或关联操作完成，沿用原账号",
+              "refs": [
+                "H311_328"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "login",
+          "behavior_id": "host.oauth.act.login",
+          "needs": [
+            "本站成员匹配结果",
+            "本站短期交接",
+            "原账号关联处理完成"
+          ],
+          "provides": [
+            "本站登录凭据"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "签发本站账号凭据并返回站内地址",
+              "refs": [
+                "H326_328",
+                "MI34_66",
+                "Menu13_21"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "本站登录凭据"
+          ],
+          "provides": [
+            "重读成员资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "refused",
+          "behavior_id": "host.oauth.act.denied",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.oauth.act.returned",
+          "needs": [
+            "原浏览会话"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "review",
+          "behavior_id": "host.oauth.act.inspect",
+          "needs": [
+            "已选登录方式",
+            "变更前角色条件"
+          ],
+          "provides": [
+            "失败后重新取得的角色条件"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "作用范围为本站其他带身份版本的成员。该旅程选择相同方式重新授权；改用其他方式是否可登录由对应方式独立判断。"
+      ]
+    },
+    {
+      "id": "host.oauth.email_state",
+      "goal": "更新邮箱认证后重新读取站点设置",
+      "start": "管理员先确认该站点当前认证方式及有效数量。",
+      "end": "重新打开 Authentication 后核对对应开关。",
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.oauth.act.providers",
+          "needs": [],
+          "provides": [
+            "当前站点"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "该项配置有效且开关可用",
+              "refs": [
+                "M90_95",
+                "M113_151"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.oauth.act.email",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "目标开关"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "开关保存成功后重新打开同站点认证页面",
+              "refs": [
+                "M62_87",
+                "Side43_50",
+                "X185_200"
+              ]
+            },
+            {
+              "to_step": "before",
+              "when": "写入站点设置失败且收到失败响应，开关恢复。重新打开 Authentication 核实当前值和可用方式后再尝试。",
+              "refs": [
+                "M62_80",
+                "M32_38",
+                "M113_132"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "before",
+              "when": "页面打开后其他管理员已停用剩余第三方方式，保存收到 400。重新打开 Authentication 确认可用项，未启用其他方式时开关会禁用。",
+              "refs": [
+                "M32_38",
+                "M62_80",
+                "T309_333",
+                "M90_95",
+                "M113_132"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.oauth.act.providers",
+          "needs": [
+            "当前站点",
+            "目标开关"
+          ],
+          "provides": [
+            "重读状态"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "当前站点"
+        ],
+        "compare": [
+          "目标开关"
+        ],
+        "link": "重新进入同一个站点的认证页，按原开关所属项逐一比较本次选择的启用状态。",
+        "ambiguity": "界面先改值，若提交被拒会回滚，须按重新载入的数据确认。",
+        "refs": {
+          "write": [
+            "PT66_73"
+          ],
+          "read": [
+            "PT307_319"
+          ],
+          "observe": [
+            "M32_38"
+          ],
+          "link": [
+            "X128_143",
+            "PT66_73",
+            "PT307_319",
+            "Render170_174",
+            "M32_38"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.oauth.login_flow",
+      "goal": "授权后按已有身份或邮箱匹配账户并返回本站",
+      "start": "本站已有成员从登录菜单选择可用提供方。",
+      "end": "授权通过时按原成员身份重读资料；角色不符显示拒绝页。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.oauth.act.options",
+          "needs": [],
+          "provides": [
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "next": [
+            {
+              "to_step": "auth",
+              "when": "点击已启用的 Continue with 按钮",
+              "refs": [
+                "G197_208",
+                "Button18_29",
+                "MS11_20"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "auth",
+          "behavior_id": "host.oauth.act.authorize",
+          "needs": [
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "授权状态"
+          ],
+          "next": [
+            {
+              "to_step": "callback",
+              "when": "在提供方完成授权，浏览器返回 code 和 state",
+              "refs": [
+                "S265_290",
+                "H371_401"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "发起授权时目标来源不符合要求，直接查看 403 页面。",
+              "refs": [
+                "H507_548",
+                "lastWeb"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "原入口已不可用，未找到相应配置或内置方式刚被停用，浏览器停在错误页。",
+              "refs": [
+                "H507_548",
+                "S562_582",
+                "AgentError",
+                "lastProvider"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "callback",
+          "behavior_id": "host.oauth.act.callback",
+          "needs": [
+            "授权状态"
+          ],
+          "provides": [
+            "授权码与已核实来源"
+          ],
+          "next": [
+            {
+              "to_step": "fetch",
+              "when": "目标为本站正常登录，按对应服务交换资料",
+              "refs": [
+                "H441_453",
+                "H480_484",
+                "S293_308"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "状态与来源正确但未返回授权码，直接回原目标",
+              "refs": [
+                "H371_401",
+                "C551_556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "授权状态过期或回站来源核对失败，显示 403，没有交换资料。",
+              "refs": [
+                "H371_401",
+                "H78_104",
+                "lastWeb"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "授权状态缺少目标地址，浏览器显示 404。",
+              "refs": [
+                "H371_401",
+                "lastWeb"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "目标地址解析发生内部错误，浏览器收到 500。",
+              "refs": [
+                "H371_401",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fetch",
+          "behavior_id": "host.oauth.act.exchange",
+          "needs": [
+            "授权码与已核实来源"
+          ],
+          "provides": [
+            "第三方原始资料"
+          ],
+          "next": [
+            {
+              "to_step": "parse",
+              "when": "取得可用于资料映射的正文",
+              "refs": [
+                "S303_315",
+                "S117_139"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "普通登录资料交换失败并返回内部错误，查看 500 页。",
+              "refs": [
+                "H480_489",
+                "S293_315",
+                "S358_380",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "parse",
+          "behavior_id": "host.oauth.act.parse",
+          "needs": [
+            "第三方原始资料"
+          ],
+          "provides": [
+            "解析身份与角色"
+          ],
+          "next": [
+            {
+              "to_step": "forward",
+              "when": "资料含有效外部编号",
+              "refs": [
+                "S134_159",
+                "H480_489"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "普通登录提取不到必需的外部编号，服务返回 500，未生成本站交接。",
+              "refs": [
+                "S117_159",
+                "lastID",
+                "AgainStatusGate",
+                "H480_489",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "资料正文格式不被接受且没有取得用户编号，正常登录返回 500。",
+              "refs": [
+                "S117_159",
+                "lastID",
+                "AgainStatusGate",
+                "H480_489",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "forward",
+          "behavior_id": "host.oauth.act.forward",
+          "needs": [
+            "解析身份与角色",
+            "授权状态"
+          ],
+          "provides": [
+            "本站短期交接"
+          ],
+          "next": [
+            {
+              "to_step": "match",
+              "when": "浏览器回到本站相应提供方的 token 地址",
+              "refs": [
+                "H486_501",
+                "H223_241"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "生成本站交接时出现内部错误，停在 500 页面。",
+              "refs": [
+                "H480_501",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "match",
+          "behavior_id": "host.oauth.act.match",
+          "needs": [
+            "本站短期交接",
+            "已选登录方式",
+            "原浏览会话"
+          ],
+          "provides": [
+            "本站成员匹配结果"
+          ],
+          "next": [
+            {
+              "to_step": "gate",
+              "when": "站点、提供方及浏览会话匹配，已按绑定和邮箱查人",
+              "refs": [
+                "H115_134",
+                "H252_285"
+              ]
+            },
+            {
+              "to_step": "back",
+              "when": "回站短期交接未通过，转回清理后的站内目标",
+              "refs": [
+                "H223_265",
+                "H115_134",
+                "H147_170"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "自定义方式回站重查配置失败，或成员查询出现内部错误且角色已获准，浏览器查看相应的错误页。",
+              "refs": [
+                "H223_265",
+                "H267_306",
+                "H286_310",
+                "H350_365",
+                "AgentError"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "gate",
+          "behavior_id": "host.oauth.act.gate",
+          "needs": [
+            "本站成员匹配结果",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "已通过准入"
+          ],
+          "next": [
+            {
+              "to_step": "link",
+              "when": "已有成员并通过准入，检查是否需补关联或邮箱",
+              "refs": [
+                "H267_285",
+                "H311_324"
+              ]
+            },
+            {
+              "to_step": "refused",
+              "when": "本站普通成员未获角色准入，进入 Access Denied",
+              "refs": [
+                "H267_306",
+                "I63_71"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "link",
+          "behavior_id": "host.oauth.act.link",
+          "needs": [
+            "已通过准入",
+            "本站成员匹配结果",
+            "解析身份与角色"
+          ],
+          "provides": [
+            "原账号关联处理完成"
+          ],
+          "next": [
+            {
+              "to_step": "login",
+              "when": "绑定已存在或关联操作完成，沿用原账号",
+              "refs": [
+                "H311_328"
+              ]
+            },
+            {
+              "to_step": "reuse",
+              "when": "成员已有同名提供方，不追加或覆盖，继续原有成员登录。",
+              "refs": [
+                "AgainFlow",
+                "EU25_33"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "reuse",
+              "when": "邮箱已存在或补齐被跳过，若请求继续正常处理，仍按原成员发身份。",
+              "refs": [
+                "AgainBackfill",
+                "AgainFlow"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "reuse",
+              "when": "绑定或邮箱匹配到封禁成员，且角色判断已通过。处理完关联后仍到签发步骤。",
+              "refs": [
+                "AgainMatch",
+                "AgainFlow",
+                "MI133_152"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "原账号新增身份绑定发生内部错误，停在 500 页面。",
+              "refs": [
+                "H311_348",
+                "AgentError",
+                "Health"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "login",
+          "behavior_id": "host.oauth.act.login",
+          "needs": [
+            "本站成员匹配结果",
+            "本站短期交接",
+            "原账号关联处理完成"
+          ],
+          "provides": [
+            "本站登录凭据"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "签发本站账号凭据并返回站内地址",
+              "refs": [
+                "H326_328",
+                "MI34_66",
+                "Menu13_21"
+              ]
+            },
+            {
+              "to_step": "root",
+              "when": "返回目标被改为站点首页，重新访问页面核对当前会话。",
+              "refs": [
+                "H147_170",
+                "AgainOrigin",
+                "AgainFlow"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "本站登录凭据"
+          ],
+          "provides": [
+            "重读成员资料"
+          ],
+          "next": [
+            {
+              "to_step": "deniedVisit",
+              "when": "版本有效但成员已封禁，浏览器打开回站地址时显示 401。",
+              "refs": [
+                "MI133_152",
+                "Again401",
+                "Again401Page"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "options",
+              "when": "版本已改变，页面重定向到登录页或公开首页后，重新查看当前登录选项。",
+              "refs": [
+                "MI71_89",
+                "I24_35",
+                "PrivateSite"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "refused",
+          "behavior_id": "host.oauth.act.denied",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.oauth.act.returned",
+          "needs": [
+            "原浏览会话"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "reuse",
+          "behavior_id": "host.oauth.act.login",
+          "needs": [
+            "本站成员匹配结果",
+            "本站短期交接",
+            "已通过准入"
+          ],
+          "provides": [
+            "原成员重新签发的凭据"
+          ],
+          "next": [
+            {
+              "to_step": "checked",
+              "when": "回站后按该账号重新加载用户状态。",
+              "refs": [
+                "AgainFlow",
+                "WC14_23",
+                "MI133_152"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "checked",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "原成员重新签发的凭据"
+          ],
+          "provides": [
+            "原账号访问结果"
+          ],
+          "next": [
+            {
+              "to_step": "deniedVisit",
+              "when": "原账号属于封禁成员且身份版本匹配，随后的网页返回 Unauthorized。",
+              "refs": [
+                "MI133_152",
+                "Again401",
+                "Again401Page"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "deniedVisit",
+          "behavior_id": "host.oauth.act.blockedReturn",
+          "needs": [
+            "原浏览会话"
+          ],
+          "provides": [
+            "封禁后网页提示及首页入口"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "root",
+          "behavior_id": "host.oauth.act.session",
+          "needs": [
+            "原浏览会话"
+          ],
+          "provides": [
+            "首页当前身份"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "options",
+          "behavior_id": "host.oauth.act.options",
+          "needs": [
+            "已选登录方式"
+          ],
+          "provides": [
+            "重新加载的登录入口"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [
+            "本次普通登录停止时的错误页"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "成员资料不直接展示外部编号。原账号可能已绑定，也可能仅因邮箱一致命中，不能据姓名推断刚添加了绑定。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-f780a696a350ea47"
+      ],
+      "ids": [
+        "host.oauth.rule.external",
+        "host.oauth.act.github",
+        "host.oauth.first_login"
+      ],
+      "reason": "内置邮箱处理先于普通姓名与邮箱校验。区分未提供、未被验证、补查不到和非空但无效。没有邮箱仍需核实编号、已有绑定以及实际加入资格。"
+    },
+    {
+      "tickets": [
+        "Q-69ef0a68a54301fb"
+      ],
+      "ids": [
+        "host.oauth.act.roles",
+        "host.oauth.check_roles"
+      ],
+      "reason": "核对配置角色条件更新和其他成员身份版本写入共用的事务边界。明确失败后只能通过重新获取详情查证，没有自动重新提交。"
+    },
+    {
+      "tickets": [
+        "Q-39d19d5c0a746e3e"
+      ],
+      "ids": [
+        "host.oauth.act.email",
+        "host.oauth.email_state"
+      ],
+      "reason": "区分页面初始活跃项计数和真正提交时重新查询的计数。服务既可能因查询失败拒绝，也可能因实际已无可用项而拒绝。"
+    },
+    {
+      "tickets": [
+        "Q-1ae772625ead8256",
+        "Q-b99d21fa1ef54d06",
+        "Q-f780a696a350ea47",
+        "Q-781836a8d52d4d80",
+        "Q-c09e45cf0445d2f6",
+        "Q-72b3bb14ab2bd2b8"
+      ],
+      "ids": [
+        "host.oauth.act.authorize",
+        "host.oauth.act.callback",
+        "host.oauth.act.exchange",
+        "host.oauth.act.parse",
+        "host.oauth.act.forward",
+        "host.oauth.act.match",
+        "host.oauth.act.link",
+        "host.oauth.login_flow",
+        "host.oauth.first_login"
+      ],
+      "reason": "核对从发起授权到回站落户的失败去向。区分没收到授权码而返回原目标、角色拒绝、404、403 和内部错误。普通登录没有诊断页的原始资料展示，新增关联失败与可跳过的邮箱补齐也不同。"
+    }
+  ]
+}

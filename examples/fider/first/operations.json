@@ -1,0 +1,1957 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "sources": {
+    "registered": {
+      "repo": "site",
+      "path": "app/pkg/web/engine.go",
+      "start": 242,
+      "end": 249,
+      "anchor": "func (e *Engine) Get(path string, handler HandlerFunc) {"
+    },
+    "wrap": {
+      "repo": "site",
+      "path": "app/pkg/web/engine.go",
+      "start": 269,
+      "end": 284,
+      "anchor": "func (e *Engine) handle(middlewares []MiddlewareFunc, handler HandlerFunc) httprouter."
+    },
+    "maintenance": {
+      "repo": "site",
+      "path": "app/middlewares/maintenance.go",
+      "start": 11,
+      "end": 29,
+      "anchor": "func Maintenance() web.MiddlewareFunc {"
+    },
+    "maintui": {
+      "repo": "site",
+      "path": "public/pages/Error/Maintenance.page.tsx",
+      "start": 9,
+      "end": 22,
+      "anchor": "const Maintenance = (props: MaintenanceProps) => {"
+    },
+    "pre": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 49,
+      "end": 66,
+      "anchor": "feed := r.Group()"
+    },
+    "post": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 66,
+      "end": 91,
+      "anchor": "r.Use(middlewares.Maintenance())"
+    },
+    "pending": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 93,
+      "end": 106,
+      "anchor": "// BlockPendingTenants blocks requests for pending tenants"
+    },
+    "pendingUI": {
+      "repo": "site",
+      "path": "public/pages/SignUp/PendingActivation.page.tsx",
+      "start": 33,
+      "end": 41,
+      "anchor": "<h1 className=\"text-display uppercase\">"
+    },
+    "pendingRoute": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 109,
+      "end": 118,
+      "anchor": "r.Get(\"/_design\", handlers.Page(\"Design System\", \"A preview of Fider UI elements\", \"De"
+    },
+    "tRequired": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 76,
+      "end": 90,
+      "anchor": "// RequireTenant returns 404 if tenant is not available"
+    },
+    "app": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 46,
+      "end": 68,
+      "anchor": "const App = () => {"
+    },
+    "spa": {
+      "repo": "site",
+      "path": "public/services/navigator.ts",
+      "start": 12,
+      "end": 17,
+      "anchor": "// Routes that are not React pages, or have side effects on GET: always full navigatio"
+    },
+    "client": {
+      "repo": "site",
+      "path": "public/services/navigator.ts",
+      "start": 46,
+      "end": 85,
+      "anchor": "isClientNavigable: (url: URL): boolean => {"
+    },
+    "click": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 72,
+      "end": 98,
+      "anchor": "// Same-origin links navigate client-side; anything that isn't a page falls back to a "
+    },
+    "format": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 213,
+      "end": 223,
+      "anchor": "func (c *Context) IsAjax() bool {"
+    },
+    "error": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 225,
+      "end": 262,
+      "anchor": "// Unauthorized returns a 401 error response"
+    },
+    "fail": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 264,
+      "end": 294,
+      "anchor": "// Gone returns a 410 error page"
+    },
+    "validate": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 296,
+      "end": 309,
+      "anchor": "// HandleValidation handles given validation result property to return 400 or 500"
+    },
+    "page": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 329,
+      "end": 340,
+      "anchor": "func (c *Context) Page(code int, props Props) error {"
+    },
+    "notfound": {
+      "repo": "site",
+      "path": "public/pages/Error/Error404.page.tsx",
+      "start": 7,
+      "end": 13,
+      "anchor": "<ErrorPageWrapper id=\"p-error404\" showHomeLink={true}>"
+    },
+    "wrapper": {
+      "repo": "site",
+      "path": "public/pages/Error/components/ErrorPageWrapper.tsx",
+      "start": 22,
+      "end": 34,
+      "anchor": "{props.children}"
+    },
+    "failure": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 18,
+      "end": 52,
+      "anchor": "async function toResult<T>(response: Response): Promise<Result<T>> {"
+    },
+    "sender": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 54,
+      "end": 70,
+      "anchor": "async function request<T>(url: string, method: \"GET\" | \"POST\" | \"PUT\" | \"DELETE\", body"
+    },
+    "max": {
+      "repo": "site",
+      "path": "app/pkg/env/env.go",
+      "start": 51,
+      "end": 51,
+      "anchor": "MaxBodySize int64 `env:\"HTTP_MAX_BODY_SIZE,default=26214400,strict\"`"
+    },
+    "limit": {
+      "repo": "site",
+      "path": "app/pkg/web/engine.go",
+      "start": 291,
+      "end": 306,
+      "anchor": "func rejectOversizedBody(res http.ResponseWriter, req *http.Request) bool {"
+    },
+    "pattern": {
+      "repo": "site",
+      "path": "public/services/actions/infra.ts",
+      "start": 3,
+      "end": 16,
+      "anchor": "const ignoreErrors = ["
+    },
+    "index": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 107,
+      "end": 120,
+      "anchor": "if (rootElement) {"
+    },
+    "catch": {
+      "repo": "site",
+      "path": "public/components/ErrorBoundary.tsx",
+      "start": 25,
+      "end": 43,
+      "anchor": "public componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {"
+    },
+    "view": {
+      "repo": "site",
+      "path": "public/pages/Error/Error.page.tsx",
+      "start": 19,
+      "end": 37,
+      "anchor": "</div>"
+    },
+    "sample": {
+      "repo": "site",
+      "path": "public/pages/DesignSystem/DesignSystem.page.tsx",
+      "start": 100,
+      "end": 111,
+      "anchor": "const forceError = async () => {"
+    },
+    "sampleBtn": {
+      "repo": "site",
+      "path": "public/pages/DesignSystem/DesignSystem.page.tsx",
+      "start": 437,
+      "end": 451,
+      "anchor": "field=\"status\""
+    },
+    "testUI": {
+      "repo": "site",
+      "path": "public/pages/DesignSystem/DesignSystem.page.tsx",
+      "start": 309,
+      "end": 321,
+      "anchor": "<Button variant=\"primary\" onClick={showLoading}>"
+    },
+    "routeCtx": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 90,
+      "end": 109,
+      "anchor": "// Starting from this step, a Tenant is required"
+    },
+    "m_maintenance_11_28": {
+      "repo": "site",
+      "path": "app/middlewares/maintenance.go",
+      "start": 11,
+      "end": 28,
+      "anchor": "func Maintenance() web.MiddlewareFunc {"
+    },
+    "r_61_69": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 61,
+      "end": 69,
+      "anchor": "r.Use(middlewares.Session())"
+    },
+    "L_Maintenance_12": {
+      "repo": "site",
+      "path": "public/pages/Error/Maintenance.page.tsx",
+      "start": 12,
+      "end": 16,
+      "anchor": "<h1 className=\"text-display\">UNDER MAINTENANCE</h1>"
+    },
+    "m_tenant_21_44": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 21,
+      "end": 44,
+      "anchor": "func Tenant() web.MiddlewareFunc {"
+    },
+    "m_tenant_48_87": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 48,
+      "end": 86,
+      "anchor": "func MultiTenant() web.MiddlewareFunc {"
+    },
+    "app_72_104": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 72,
+      "end": 104,
+      "anchor": "// Same-origin links navigate client-side; anything that isn't a page falls back to a full load"
+    },
+    "S_navigator_46_85": {
+      "repo": "site",
+      "path": "public/services/navigator.ts",
+      "start": 46,
+      "end": 84,
+      "anchor": "isClientNavigable: (url: URL): boolean => {"
+    },
+    "x_context_219": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 219,
+      "end": 223,
+      "anchor": "// IsPageNavigation returns true when the request is a client-side page navigation"
+    },
+    "x_context_225_284": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 225,
+      "end": 284,
+      "anchor": "// Unauthorized returns a 401 error response"
+    },
+    "r_24_35": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 24,
+      "end": 35,
+      "anchor": "r.NotFound(func(c *web.Context) error {"
+    },
+    "L_Error404_8": {
+      "repo": "site",
+      "path": "public/pages/Error/Error404.page.tsx",
+      "start": 8,
+      "end": 12,
+      "anchor": "<h1 className=\"text-display uppercase\">"
+    },
+    "m_security_66_81": {
+      "repo": "site",
+      "path": "app/middlewares/security.go",
+      "start": 66,
+      "end": 80,
+      "anchor": "func CSRF() web.MiddlewareFunc {"
+    },
+    "r_74_84": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 74,
+      "end": 84,
+      "anchor": "// Stripe webhooks (before CSRF middleware)"
+    },
+    "x_headers_18": {
+      "repo": "site",
+      "path": "app/pkg/web/headers.go",
+      "start": 18,
+      "end": 22,
+      "anchor": "func IsJSONContentType(contentType string) bool {"
+    },
+    "x_engine_291_306": {
+      "repo": "site",
+      "path": "app/pkg/web/engine.go",
+      "start": 291,
+      "end": 306,
+      "anchor": "func rejectOversizedBody(res http.ResponseWriter, req *http.Request) bool {"
+    },
+    "r_109": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 109,
+      "end": 113,
+      "anchor": "r.Get(\"/_design\", handlers.Page(\"Design System\", \"A preview of Fider UI elements\", \"DesignSystem/DesignSystem.page\"))"
+    },
+    "L_DesignSystem_309_320": {
+      "repo": "site",
+      "path": "public/pages/DesignSystem/DesignSystem.page.tsx",
+      "start": 309,
+      "end": 320,
+      "anchor": "<Button variant=\"primary\" onClick={showLoading}>"
+    },
+    "L_DesignSystem_370_375": {
+      "repo": "site",
+      "path": "public/pages/DesignSystem/DesignSystem.page.tsx",
+      "start": 370,
+      "end": 375,
+      "anchor": "<h2 className=\"text-display2 mb-3 mt-6\">9. Notification</h2>"
+    },
+    "app_19_37": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 19,
+      "end": 37,
+      "anchor": "if (Fider.isProduction()) {"
+    },
+    "R_infra_11_28": {
+      "repo": "site",
+      "path": "public/services/actions/infra.ts",
+      "start": 11,
+      "end": 28,
+      "anchor": "export const logError = async (message: string, err?: Error): Promise<Result | undefined> => {"
+    },
+    "h_common_117_128": {
+      "repo": "site",
+      "path": "app/handlers/common.go",
+      "start": 117,
+      "end": 128,
+      "anchor": "func LogError() web.HandlerFunc {"
+    },
+    "I_ErrorBoundary_26_42": {
+      "repo": "site",
+      "path": "public/components/ErrorBoundary.tsx",
+      "start": 26,
+      "end": 42,
+      "anchor": "const onError = this.props.onError"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.maintenance",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "安装与日常运行"
+        ],
+        "name": "启用维护模式并查看维护提示和仍开放的入口",
+        "entries": [
+          "访问受维护模式控制的页面"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "m_maintenance_11_28",
+        "r_61_69",
+        "L_Maintenance_12",
+        "maintenance",
+        "maintui",
+        "pre",
+        "post",
+        "wrap",
+        "registered"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.tenant",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "由主机地址定位站点或进入安装与不可用页面",
+        "entries": [
+          "站点域名、单站点主页、要求已有站点的链接"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "m_tenant_21_44",
+        "m_tenant_48_87",
+        "post",
+        "tRequired",
+        "pendingRoute",
+        "pending",
+        "pendingUI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.navigation",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "使用站内链接和浏览器前进后退加载页面",
+        "entries": [
+          "点击站内链接",
+          "浏览器前进、后退"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "app_72_104",
+        "S_navigator_46_85",
+        "x_context_219",
+        "app",
+        "client",
+        "click",
+        "spa",
+        "format",
+        "page"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.errors",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "查看未授权、禁止访问、找不到、失效或内部错误反馈",
+        "entries": [
+          "无效页面链接",
+          "普通接口请求与站内导航"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "x_context_225_284",
+        "r_24_35",
+        "L_Error404_8",
+        "format",
+        "error",
+        "fail",
+        "notfound",
+        "validate",
+        "wrapper",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.write",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "查看写入请求格式不符合要求时的反馈",
+        "entries": [
+          "网页提交表单",
+          "外部调用服务写操作"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "m_security_66_81",
+        "r_74_84",
+        "x_headers_18",
+        "post",
+        "sender",
+        "error",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.limit",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "查看请求体超过配置上限的错误结果",
+        "entries": [
+          "提交含数据的请求"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "x_engine_291_306",
+        "max",
+        "wrap",
+        "limit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.preview",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "页面和接口访问"
+        ],
+        "name": "查看控件展示页及表单错误样例",
+        "entries": [
+          "/_design"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "r_109",
+        "L_DesignSystem_309_320",
+        "L_DesignSystem_370_375",
+        "routeCtx",
+        "testUI",
+        "sample",
+        "sampleBtn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.operations.clienterror",
+      "fields": {
+        "domain": "部署与运行",
+        "feature_path": [
+          "监控与故障排查"
+        ],
+        "name": "在前端渲染出错后查看反馈与返回入口",
+        "entries": [
+          "页面渲染失败后的恢复入口"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "app_19_37",
+        "R_infra_11_28",
+        "h_common_117_128",
+        "I_ErrorBoundary_26_42",
+        "catch",
+        "index",
+        "pattern",
+        "view",
+        "pre"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.operations.c.visitor",
+      "fields": {
+        "actor": "站点访客或已登录成员",
+        "configuration": [
+          "区分单站和按域名选站两种配置。维护模式可能在站点加载前返回提示。"
+        ],
+        "prerequisites": [
+          "访问站点地址。"
+        ],
+        "preparation": [
+          "区分直接访问、普通站内链接与浏览器前进后退。"
+        ]
+      },
+      "refs": [
+        "pre",
+        "post",
+        "m_tenant_21_44",
+        "click"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.operations.c.write",
+      "fields": {
+        "actor": "网页或接口调用方",
+        "configuration": [
+          "请求大小上限由 HTTP_MAX_BODY_SIZE 控制。"
+        ],
+        "prerequisites": [
+          "已有选定的站点地址和业务入口。"
+        ],
+        "preparation": [
+          "保留请求方法、响应状态和业务字段，用于区分请求未被接收与业务拒绝。"
+        ]
+      },
+      "refs": [
+        "sender",
+        "limit",
+        "max",
+        "wrap",
+        "post"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.operations.c.page",
+      "fields": {
+        "actor": "正在使用站内页面的人",
+        "configuration": [
+          "生产环境不展示组件堆栈。"
+        ],
+        "prerequisites": [
+          "应用已经挂载。"
+        ],
+        "preparation": [
+          "区分渲染错误与接口请求失败。"
+        ]
+      },
+      "refs": [
+        "index",
+        "catch",
+        "view",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.operations.c.demo",
+      "fields": {
+        "actor": "能访问组件展示地址的访客",
+        "configuration": [
+          "入口在要求存在站点之后注册。"
+        ],
+        "prerequisites": [
+          "已找到可用站点，且未被维护页拦截。"
+        ],
+        "preparation": []
+      },
+      "refs": [
+        "post",
+        "routeCtx",
+        "r_109"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.site",
+      "fields": {
+        "name": "当前访问的站点",
+        "identity": [
+          "单站使用返回的首个站点，多站按请求主机名匹配。"
+        ],
+        "attributes": [
+          "域名与 CNAME 决定规范链接。",
+          "状态决定是否可以进入站内功能。"
+        ],
+        "states": [
+          "未匹配",
+          "待激活",
+          "可用",
+          "停用"
+        ],
+        "associations": []
+      },
+      "refs": [
+        "m_tenant_21_44",
+        "m_tenant_48_87",
+        "tRequired",
+        "pending"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.screen",
+      "fields": {
+        "name": "当前页面及历史记录",
+        "identity": [
+          "地址的路径、参数、片段和所在浏览器历史项。"
+        ],
+        "attributes": [
+          "页面信息含 page、title 和组件参数。",
+          "历史项区分页面导航和建议浮层。",
+          "维护页显示 message，until 为空时给出稍后恢复的提示。"
+        ],
+        "states": [
+          "载入中",
+          "已显示",
+          "错误页",
+          "维护页"
+        ],
+        "associations": [
+          {
+            "target_id": "host.operations.o.site",
+            "description": "同一站点下可访问多个页面，未匹配或维护时可能没有站点上下文。"
+          }
+        ]
+      },
+      "refs": [
+        "app",
+        "client",
+        "click",
+        "maintenance",
+        "maintui"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.payload",
+      "fields": {
+        "name": "应用请求及反馈",
+        "identity": [
+          "目标网址与本次请求方法。"
+        ],
+        "attributes": [
+          "已知 Content-Length 和配置字节数决定是否提前拒绝。",
+          "JSON 失败反馈可含 errors 数组，部分拒绝仅返回空对象。"
+        ],
+        "states": [
+          "已提交",
+          "拒绝",
+          "已响应"
+        ],
+        "associations": []
+      },
+      "refs": [
+        "sender",
+        "error",
+        "validate",
+        "max",
+        "limit",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.incident",
+      "fields": {
+        "name": "前端错误反馈",
+        "identity": [
+          "本次页面地址及错误内容，未见返回独立编号。"
+        ],
+        "attributes": [
+          "上报包含 message 以及 data.url、data.stack。无错误对象时 stack 使用不可用标记。",
+          "生产模式隐藏页面上的技术详情，服务接收成功响应为空对象。"
+        ],
+        "states": [
+          "已捕获",
+          "已显示恢复入口"
+        ],
+        "associations": [
+          {
+            "target_id": "host.operations.o.screen",
+            "description": "同一页面可能发生多次错误，显示恢复页与上报是否成功分开判断。"
+          }
+        ]
+      },
+      "refs": [
+        "index",
+        "catch",
+        "view",
+        "R_infra_11_28",
+        "h_common_117_128"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.maintenance",
+      "fields": {
+        "subject": "维护提示范围",
+        "layer": "站点入口",
+        "when": "配置开启维护",
+        "effect": "在维护中间件之后注册的常规页面返回 503。订阅源、robots.txt 和页面报错上报较早注册，不经过此处。"
+      },
+      "refs": [
+        "registered",
+        "wrap",
+        "pre",
+        "post",
+        "maintenance"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.tenant",
+      "fields": {
+        "subject": "站点定位",
+        "layer": "站点入口",
+        "when": "进入要求已有站点的地址",
+        "effect": "单站读取第一站，多站根据主机名查找。停用记录不装入当前请求。未匹配时两种模式的下一步不同。"
+      },
+      "refs": [
+        "m_tenant_21_44",
+        "m_tenant_48_87",
+        "tRequired"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.pending",
+      "fields": {
+        "subject": "待激活限制",
+        "layer": "站点入口",
+        "when": "站点仍待激活，且请求进入相应拦截范围",
+        "effect": "可返回 HTTP 200 的待激活提示页。激活链接、邮件重发及退出等入口在此限制前注册。"
+      },
+      "refs": [
+        "pendingRoute",
+        "pending",
+        "pendingUI",
+        "registered",
+        "wrap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.spa",
+      "fields": {
+        "subject": "站内页面切换",
+        "layer": "浏览器",
+        "when": "点击同源、非下载、未指定目标的常规链接",
+        "effect": "排除接口、订阅源、静态资源、登录跳转等路径。修饰键、非主键及同页锚点保留浏览器默认处理。"
+      },
+      "refs": [
+        "spa",
+        "client",
+        "click"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.fback",
+      "fields": {
+        "subject": "页面载入回退",
+        "layer": "浏览器",
+        "when": "请求抛错、内容类型并非 JSON 或解析结果没有 page",
+        "effect": "改为原地址整页访问。JSON 解析异常不在该 fetch 捕获块中。"
+      },
+      "refs": [
+        "client",
+        "spa"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.response",
+      "fields": {
+        "subject": "页面与接口响应",
+        "layer": "应用服务",
+        "when": "未认证、无权限或未找到",
+        "effect": "普通 JSON 调用返回对应状态和空对象。带导航标记的页面访问按错误页处理，可接收页面 JSON 数据。"
+      },
+      "refs": [
+        "format",
+        "error",
+        "page",
+        "client"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.unauthorized",
+      "fields": {
+        "subject": "会话失效去向",
+        "layer": "网页请求",
+        "when": "前端请求结果为 401",
+        "effect": "页面原先认为已登录时带上当前路径和查询参数转到登录页。原本匿名时显示需要登录的提示。"
+      },
+      "refs": [
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.format",
+      "fields": {
+        "subject": "写入格式",
+        "layer": "应用服务",
+        "when": "普通网页经写入拦截处理",
+        "effect": "客户端以 JSON 发送。服务端非读取方法存在格式及请求来源限制，受限时返回 403，API 身份适用条件另见对应入口。"
+      },
+      "refs": [
+        "sender",
+        "m_security_66_81",
+        "r_74_84",
+        "error"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.size",
+      "fields": {
+        "subject": "请求大小",
+        "layer": "应用服务",
+        "when": "已知内容长度严格大于 HTTP_MAX_BODY_SIZE",
+        "effect": "请求进入业务前返回 413。默认上限 26214400 字节，等于上限不会触发该分支，未知长度另对读取设置上限。"
+      },
+      "refs": [
+        "max",
+        "wrap",
+        "limit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.boundary",
+      "fields": {
+        "subject": "渲染错误的显示和上报",
+        "layer": "网页",
+        "when": "错误边界捕获渲染错误",
+        "effect": "组件错误在生产模式调用上报并隐藏详情，其他模式可显示错误和组件栈。全局异常另有处理，部分消息会被过滤。"
+      },
+      "refs": [
+        "catch",
+        "app_19_37",
+        "pattern",
+        "index",
+        "view"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.maintenance",
+      "fields": {
+        "capability_id": "host.operations.maintenance",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.screen",
+        "entry": "受维护控制的页面",
+        "before": "当前已开启维护。",
+        "input": "原访问地址",
+        "action": "打开业务页面，查看维护说明和预计恢复时间。",
+        "after": "当前停留在维护页，不代表原业务已处理。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "维护开启",
+            "where": "页面",
+            "what": "显示 UNDER MAINTENANCE 和配置消息。提供时间时展示该值，否则显示稍后恢复。没有返回主页入口。"
+          },
+          {
+            "outcome": "denied",
+            "when": "该请求进入维护处理",
+            "where": "服务响应",
+            "what": "状态 503，Retry-After 为 3600。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "read",
+            "detail": "显示维护信息而不进入请求的业务页面。",
+            "fields": [
+              "message",
+              "until"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.maintenance"
+        ]
+      },
+      "refs": [
+        "maintenance",
+        "maintui",
+        "pre",
+        "post",
+        "registered",
+        "wrap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.tenant",
+      "fields": {
+        "capability_id": "host.operations.tenant",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.site",
+        "entry": "站点地址",
+        "before": "已访问需要站点的入口。",
+        "input": "浏览器当前站点及路径",
+        "action": "进入目标站点，根据反馈判断是否已经可以使用。",
+        "after": "继续访问、转入建站、出现未找到或待激活提示。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "已匹配可用站点",
+            "where": "站点页面",
+            "what": "继续处理目标请求。多站配置自定义域名且地址不同时，普通页面可设置规范链接。"
+          },
+          {
+            "outcome": "empty",
+            "when": "单站未找到可用站点",
+            "where": "浏览器",
+            "what": "转入 /signup。"
+          },
+          {
+            "outcome": "empty",
+            "when": "多站未找到可用站点",
+            "where": "页面",
+            "what": "提示未找到，状态为 404。"
+          },
+          {
+            "outcome": "pending",
+            "when": "待激活且命中限制",
+            "where": "页面",
+            "what": "显示 Your account is pending activation 并要求查看信箱，HTTP 状态可以是 200。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.site",
+            "access": "read",
+            "detail": "获取请求对应的站点和状态。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.tenant",
+          "host.operations.r.pending"
+        ]
+      },
+      "refs": [
+        "m_tenant_21_44",
+        "m_tenant_48_87",
+        "tRequired",
+        "pending",
+        "pendingUI",
+        "pendingRoute",
+        "error"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.navigate",
+      "fields": {
+        "capability_id": "host.operations.navigation",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.screen",
+        "entry": "站内链接或历史项",
+        "before": "已有页面。",
+        "input": "同源链接、浏览器前进或后退",
+        "action": "点击同源链接，或在浏览器前进与后退。",
+        "after": "地址及标题切换至响应对应的页面，或改为浏览器直接载入。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得有效的页面数据",
+            "where": "地址栏和页头",
+            "what": "按重定向后的最终地址更新路径和标题。普通导航滚到页首，前进后退不执行这次滚动。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求异常、非 JSON 或无 page",
+            "where": "浏览器",
+            "what": "转为整页载入目标地址。"
+          },
+          {
+            "outcome": "success",
+            "when": "历史项由当前页面的浮层管理",
+            "where": "建议浮层",
+            "what": "交给浮层自身处理，不再触发全局页面切换。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "推入或替换历史项，更新页面信息。",
+            "fields": [
+              "page",
+              "title"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.spa",
+          "host.operations.r.fback"
+        ]
+      },
+      "refs": [
+        "click",
+        "client",
+        "app",
+        "spa",
+        "page"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.fallback",
+      "fields": {
+        "capability_id": "host.operations.navigation",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.screen",
+        "entry": "原目标地址",
+        "before": "站内切换回退。",
+        "input": "原链接",
+        "action": "查看整页重载后的地址与反馈。",
+        "after": "当前请求由浏览器重新处理。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "浏览器开始完整导航",
+            "where": "地址栏",
+            "what": "重新访问目标 URL，最终结果由目标请求决定。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "read",
+            "detail": "重新读取页面。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.fback"
+        ]
+      },
+      "refs": [
+        "spa",
+        "client"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.errors",
+      "fields": {
+        "capability_id": "host.operations.errors",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.payload",
+        "entry": "受限、缺失或已过期的资源",
+        "before": "已请求目标资源。",
+        "input": "目标地址、访问方式",
+        "action": "查看响应状态、页面标题和可继续的入口。",
+        "after": "收到错误反馈，不能据此认定原操作已完成。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "访问需要身份或权限的资源",
+            "where": "页面或 JSON 接口",
+            "what": "分别对应 401、403。普通 JSON 请求可只得到空对象。"
+          },
+          {
+            "outcome": "empty",
+            "when": "地址不存在或资源未找到",
+            "where": "浏览器",
+            "what": "显示 Page not found。已知站点且页面允许时可点击返回站点首页。"
+          },
+          {
+            "outcome": "expired",
+            "when": "被处理为过期链接",
+            "where": "页面",
+            "what": "显示过期页并返回 410。"
+          },
+          {
+            "outcome": "failure",
+            "when": "未归类的处理错误",
+            "where": "页面",
+            "what": "可能返回 500 错误页。请求取消时相应错误处理直接结束。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "区分接收端的状态和实际返回形式。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "format",
+        "page",
+        "error",
+        "fail",
+        "notfound",
+        "wrapper",
+        "r_24_35"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.login",
+      "fields": {
+        "capability_id": "host.operations.errors",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.payload",
+        "entry": "网页请求失败时的反馈",
+        "before": "网页已载入。",
+        "input": "已登录状态和 JSON 返回码",
+        "action": "在页面执行需要身份的操作并查看后续去向。",
+        "after": "页面可能离开当前功能。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "页面认为已登录但返回 401",
+            "where": "地址栏",
+            "what": "进入 /signin，redirect 包含原路径和查询参数，不含片段。"
+          },
+          {
+            "outcome": "denied",
+            "when": "匿名请求返回 401 或返回 403",
+            "where": "网页提示",
+            "what": "分别提示需要登录或无权执行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "JSON 返回 500",
+            "where": "网页提示",
+            "what": "显示处理请求时出现意外错误。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "解析服务响应。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.unauthorized",
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "failure",
+        "error",
+        "sender"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.write",
+      "fields": {
+        "capability_id": "host.operations.write",
+        "context_id": "host.operations.c.write",
+        "object_id": "host.operations.o.payload",
+        "entry": "受写入限制的业务入口",
+        "before": "调用已进入服务。",
+        "input": "方法、请求格式、业务参数",
+        "action": "提交数据并区分格式拒绝和字段错误。",
+        "after": "服务可拒绝处理或返回错误数组。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "不满足写入入口条件",
+            "where": "服务响应",
+            "what": "返回 403，普通 JSON 调用可得到空对象。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "业务校验未通过且非内部错误或权限拒绝",
+            "where": "服务响应",
+            "what": "返回 400 和 errors，前端可读取该数组。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "校验提交格式和业务反馈。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.format",
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "m_security_66_81",
+        "post",
+        "error",
+        "sender",
+        "validate",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.limit",
+      "fields": {
+        "capability_id": "host.operations.limit",
+        "context_id": "host.operations.c.write",
+        "object_id": "host.operations.o.payload",
+        "entry": "业务请求",
+        "before": "准备发送数据。",
+        "input": "已编码请求体",
+        "action": "提交数据并查看是否收到体积限制提示。",
+        "after": "已知长度超限时没有进入业务处理。",
+        "observations": [
+          {
+            "outcome": "invalid",
+            "when": "已知请求长度超限",
+            "where": "服务响应",
+            "what": "413，JSON 的 errors 提示 The request is too large."
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "按长度判断是否接收请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.size"
+        ]
+      },
+      "refs": [
+        "wrap",
+        "max",
+        "limit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.preview",
+      "fields": {
+        "capability_id": "host.operations.preview",
+        "context_id": "host.operations.c.demo",
+        "object_id": "host.operations.o.screen",
+        "entry": "/_design",
+        "before": "已进入组件展示页。",
+        "input": "示例表单和按钮",
+        "action": "查看 Loading 按钮，点击示例表单中的 Save。",
+        "after": "示例页本地设置错误，不能据此推断已提交业务数据。",
+        "observations": [
+          {
+            "outcome": "invalid",
+            "when": "点击示例 Save",
+            "where": "示例表单",
+            "what": "载入预定义的标题、描述等字段错误。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "改变示例错误状态。"
+          }
+        ],
+        "rule_ids": []
+      },
+      "refs": [
+        "r_109",
+        "testUI",
+        "sample",
+        "sampleBtn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.capture",
+      "fields": {
+        "capability_id": "host.operations.clienterror",
+        "context_id": "host.operations.c.page",
+        "object_id": "host.operations.o.incident",
+        "entry": "应用页面",
+        "before": "页面组件正在渲染。",
+        "input": "当前页面上下文",
+        "action": "观察页面是否被前端错误页替代。",
+        "after": "进入错误页，上报是否成功单独判断。",
+        "observations": [
+          {
+            "outcome": "failure",
+            "when": "应用内容抛出被错误边界捕获的异常",
+            "where": "浏览器",
+            "what": "页面显示意外错误说明，生产模式尝试上报，非生产模式可查看组件栈。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.incident",
+            "access": "create",
+            "detail": "捕获本次页面异常及组件信息。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.boundary"
+        ]
+      },
+      "refs": [
+        "catch",
+        "index",
+        "app_19_37",
+        "view",
+        "pattern",
+        "R_infra_11_28",
+        "h_common_117_128"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.notice",
+      "fields": {
+        "capability_id": "host.operations.clienterror",
+        "context_id": "host.operations.c.page",
+        "object_id": "host.operations.o.incident",
+        "entry": "错误页",
+        "before": "前端已切换到错误提示。",
+        "input": "当前站点设置",
+        "action": "查看 Shoot! Well, this is unexpected… 和可用的返回入口。",
+        "after": "可以判断是否有返回首页的链接。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在站点设置",
+            "where": "错误页",
+            "what": "显示指向当前站点 baseURL 的首页链接。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有站点设置",
+            "where": "错误页",
+            "what": "不显示该链接。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.incident",
+            "access": "read",
+            "detail": "显示错误及恢复提示。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.boundary"
+        ]
+      },
+      "refs": [
+        "catch",
+        "view"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.home",
+      "fields": {
+        "capability_id": "host.operations.clienterror",
+        "context_id": "host.operations.c.page",
+        "object_id": "host.operations.o.screen",
+        "entry": "错误页中的站点链接",
+        "before": "页面已有首页链接。",
+        "input": "站点基础地址",
+        "action": "点击 Take me back to 后面的站点链接。",
+        "after": "发起前往站点首页的访问，不保证原错误已经消失。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "用户点击已有链接",
+            "where": "浏览器",
+            "what": "按站点基础地址导航。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "read",
+            "detail": "请求站点首页。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.spa"
+        ]
+      },
+      "refs": [
+        "view",
+        "click",
+        "client"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.operations.x.screen",
+      "fields": {
+        "behavior_id": "host.operations.b.navigate",
+        "operation": "GET 目标站内页面",
+        "sender": "浏览器",
+        "receiver": "页面服务",
+        "mode": "sync",
+        "correlation": [
+          "目标 URL",
+          "最终响应 URL"
+        ],
+        "mapping": [
+          "Accept 取 application/json，并附 X-Fider-Navigation 标记。",
+          "page、title 和参数用于页面更新。"
+        ],
+        "result": "可得到页面负载或触发整页载入。",
+        "rule_ids": [
+          "host.operations.r.spa",
+          "host.operations.r.fback",
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "client",
+        "app",
+        "page",
+        "format"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.operations.x.unknown",
+      "fields": {
+        "behavior_id": "host.operations.b.errors",
+        "operation": "访问未命中路由的地址",
+        "sender": "访问者",
+        "receiver": "未匹配地址处理",
+        "mode": "sync",
+        "correlation": [
+          "请求路径"
+        ],
+        "mapping": [
+          "普通 JSON 请求与页面导航标记决定返回格式。"
+        ],
+        "result": "未找到时返回 404，可为 JSON 空对象或页面反馈。",
+        "rule_ids": [
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "r_24_35",
+        "error",
+        "page",
+        "format"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.operations.x.log",
+      "fields": {
+        "behavior_id": "host.operations.b.capture",
+        "operation": "POST /_api/log-error",
+        "sender": "前端错误处理",
+        "receiver": "页面错误接收端",
+        "mode": "async",
+        "correlation": [
+          "页面 URL",
+          "错误描述"
+        ],
+        "mapping": [
+          "message 和 data.url、data.stack 组成请求。"
+        ],
+        "result": "正常接收后返回空对象，前端上报失败时捕获错误。",
+        "rule_ids": [
+          "host.operations.r.boundary"
+        ]
+      },
+      "refs": [
+        "pre",
+        "app_19_37",
+        "pattern",
+        "R_infra_11_28",
+        "h_common_117_128",
+        "sender"
+      ],
+      "gaps": [
+        "上报并非显示错误页的必要条件，不能从页面反馈认定服务已收到。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.operations.x.design",
+      "fields": {
+        "behavior_id": "host.operations.b.preview",
+        "operation": "GET /_design",
+        "sender": "访客",
+        "receiver": "页面服务",
+        "mode": "sync",
+        "correlation": [
+          "站点域名"
+        ],
+        "mapping": [
+          "页面名指向 Design System 展示入口。"
+        ],
+        "result": "展示组件示例。",
+        "rule_ids": []
+      },
+      "refs": [
+        "routeCtx",
+        "r_109",
+        "testUI",
+        "sampleBtn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.tenant.errors",
+      "fields": {
+        "from_id": "host.operations.tenant",
+        "to_id": "host.operations.errors",
+        "kind": "未匹配站点",
+        "reason": "多站访问需要站点的入口但没有匹配结果时进入 404 处理。"
+      },
+      "refs": [
+        "tRequired",
+        "error",
+        "notfound"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.navigation.errors",
+      "fields": {
+        "from_id": "host.operations.navigation",
+        "to_id": "host.operations.errors",
+        "kind": "页面反馈",
+        "reason": "站内导航可接收错误页的 JSON 表示，区别于普通接口错误的空对象。"
+      },
+      "refs": [
+        "client",
+        "error",
+        "page",
+        "format"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.maintenance.tenant",
+      "fields": {
+        "from_id": "host.operations.maintenance",
+        "to_id": "host.operations.tenant",
+        "kind": "生效顺序",
+        "reason": "维护模式可在常规站点定位前返回，不能把维护提示当作站点不存在。"
+      },
+      "refs": [
+        "pre",
+        "post",
+        "maintenance",
+        "registered",
+        "wrap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.limit.write",
+      "fields": {
+        "from_id": "host.operations.limit",
+        "to_id": "host.operations.write",
+        "kind": "生效顺序",
+        "reason": "超过已知请求大小上限会在常规业务写入校验之前返回 413。"
+      },
+      "refs": [
+        "limit",
+        "wrap",
+        "m_security_66_81"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.write.errors",
+      "fields": {
+        "from_id": "host.operations.write",
+        "to_id": "host.operations.errors",
+        "kind": "错误反馈",
+        "reason": "受限写入被拒绝时进入通用 403 反馈。"
+      },
+      "refs": [
+        "m_security_66_81",
+        "error",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.clienterror.navigation",
+      "fields": {
+        "from_id": "host.operations.clienterror",
+        "to_id": "host.operations.navigation",
+        "kind": "恢复入口",
+        "reason": "错误提示中存在站点链接时可以重新导航。"
+      },
+      "refs": [
+        "view",
+        "click",
+        "client"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.rel.tenant.preview",
+      "fields": {
+        "from_id": "host.operations.tenant",
+        "to_id": "host.operations.preview",
+        "kind": "prerequisite",
+        "reason": "组件展示页须先取得站点。"
+      },
+      "refs": [
+        "routeCtx",
+        "tRequired",
+        "r_109"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.operations.report",
+      "goal": "前端页面出错后核对错误上报和恢复入口",
+      "start": "已在应用内打开页面，组件渲染出错。",
+      "end": "确认错误页是否给出可用的返回入口，有入口时可尝试离开错误页。",
+      "gaps": [
+        "报错上报和错误显示没有先后完成保证。"
+      ],
+      "steps": [
+        {
+          "step_id": "capture",
+          "behavior_id": "host.operations.b.capture",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "show",
+              "when": "渲染错误由页面错误边界接管。",
+              "refs": [
+                "catch",
+                "view",
+                "app_19_37"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "show",
+          "behavior_id": "host.operations.b.notice",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "back",
+              "when": "存在站点设置并可见站点首页链接。",
+              "refs": [
+                "view",
+                "click"
+              ]
+            },
+            {
+              "to_step": "end",
+              "when": "没有可见的返回入口。",
+              "refs": [
+                "view"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.operations.b.home",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "end",
+          "behavior_id": "host.operations.b.notice",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.operations.reload",
+      "goal": "站内页面载入失败后回退到整页访问",
+      "start": "在站内页面选择同源链接。",
+      "end": "正常取得页面，或浏览器改为整页加载。",
+      "gaps": [
+        "仅描述整页回退路径，不能保证第二次访问成功。"
+      ],
+      "steps": [
+        {
+          "step_id": "link",
+          "behavior_id": "host.operations.b.navigate",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "请求失败或返回值不能继续作为页面使用。",
+              "refs": [
+                "client",
+                "spa"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.operations.b.fallback",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "host.operations.migrate",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.start",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.etc",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.tls",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.ping",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.health",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.stop",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.ready",
+      "reason": "部署或运行诊断入口，当前只收录对业务用户有直接影响的配置及访问结果。"
+    },
+    {
+      "id": "host.operations.metrics",
+      "reason": "运行观测、平台配置或内部调度。业务任务对用户产生的结果由对应领域追踪。"
+    },
+    {
+      "id": "host.operations.diagnostics",
+      "reason": "运行观测、平台配置或内部调度。业务任务对用户产生的结果由对应领域追踪。"
+    },
+    {
+      "id": "host.operations.logs",
+      "reason": "运行观测、平台配置或内部调度。业务任务对用户产生的结果由对应领域追踪。"
+    },
+    {
+      "id": "host.operations.analytics",
+      "reason": "运行观测、平台配置或内部调度。业务任务对用户产生的结果由对应领域追踪。"
+    },
+    {
+      "id": "host.operations.jobs",
+      "reason": "运行观测、平台配置或内部调度。业务任务对用户产生的结果由对应领域追踪。"
+    },
+    {
+      "id": "host.operations.assets",
+      "reason": "通用静态文件缓存及分发不独立展开，头像、上传图片与自定义样式由实际使用方说明。"
+    }
+  ]
+}

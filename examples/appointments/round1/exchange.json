@@ -1,0 +1,6405 @@
+{
+  "format": "revision.v1",
+  "task": "exchange",
+  "base_digest": "f1d37f26b83a57f4220640631a2111843cfb0b9430f56885c9496d5ec46d3f40",
+  "inspection_digest": "54b789cad9fa391dac42b0abc4dfa1d34b9f09a46612ddaec65705dba888c384",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "oasRoot": {
+      "repo": "app",
+      "path": "openapi.yml",
+      "start": 17,
+      "end": 18,
+      "anchor": "servers:"
+    },
+    "ref_6b119b04eea1e1f458b2": {
+      "repo": "app",
+      "path": "application/controllers/Appointments.php",
+      "start": 68,
+      "end": 78,
+      "anchor": "public function index(string $appointment_hash = ''): void"
+    },
+    "subscriptions": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 54,
+      "end": 65,
+      "anchor": "public function trigger(string $action, array $payload)"
+    },
+    "calling": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 85,
+      "end": 104,
+      "anchor": "$response = $client->post($webhook['url'], ["
+    },
+    "ref_8d6cfe7ff916e0294f18": {
+      "repo": "app",
+      "path": "application/models/Blocked_periods_model.php",
+      "start": 446,
+      "end": 454,
+      "anchor": "public function is_entire_date_blocked(string $date): bool"
+    },
+    "many": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 104,
+      "end": 142,
+      "anchor": "array $provider,"
+    },
+    "countBusy": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 146,
+      "end": 184,
+      "anchor": "$interval_value = !empty($service['slot_interval']) ? $service['slot_interva"
+    },
+    "single": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 338,
+      "end": 387,
+      "anchor": "public function get_available_periods(string $date, array $provider, ?int $e"
+    },
+    "ref_b06d70e9da7cc0d07fa6": {
+      "repo": "app",
+      "path": "application/models/Working_plan_exceptions_model.php",
+      "start": 443,
+      "end": 480,
+      "anchor": "public function get_by_provider(int $provider_id): array"
+    },
+    "ref_012fe90190de2f416b66": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 592,
+      "end": 616,
+      "anchor": "protected function consider_book_advance_timeout(string $date, array $availa"
+    },
+    "ref_ed52f106d406f22e460e": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 629,
+      "end": 650,
+      "anchor": "protected function consider_future_booking_limit("
+    },
+    "ref_36625e1600da00c04620": {
+      "repo": "app",
+      "path": "application/libraries/Availability.php",
+      "start": 550,
+      "end": 575,
+      "anchor": "protected function generate_available_hours(string $date, array $service, ar"
+    },
+    "ref_8b7b8898689eea4a718a": {
+      "repo": "app",
+      "path": "application/models/Blocked_periods_model.php",
+      "start": 399,
+      "end": 425,
+      "anchor": "public function get_for_period(string $start_date, string $end_date): array"
+    },
+    "ref_0b6aa292507c442c4378": {
+      "repo": "app",
+      "path": "application/models/Unavailabilities_model.php",
+      "start": 154,
+      "end": 176,
+      "anchor": "public function get("
+    },
+    "ref_8ad88af3e38edd43591a": {
+      "repo": "app",
+      "path": "application/models/Appointments_model.php",
+      "start": 191,
+      "end": 214,
+      "anchor": "public function get("
+    },
+    "ref_d99493d8dfad5aef4070": {
+      "repo": "app",
+      "path": "application/models/Appointments_model.php",
+      "start": 432,
+      "end": 455,
+      "anchor": "public function get_other_service_attendants_number("
+    },
+    "ref_65fd464565a0599cae60": {
+      "repo": "app",
+      "path": "application/models/Appointments_model.php",
+      "start": 395,
+      "end": 418,
+      "anchor": "public function get_attendants_number_for_period("
+    }
+  },
+  "records": [
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.appointments_list",
+      "fields": {
+        "behavior_id": "host.exchange.b.appointments_list",
+        "operation": "GET /appointments",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/appointments",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "q 非空按时间、地点、标识串、备注、服务或人名和联系方式搜索，忽略单独构造的过滤数组。否则 date 比开始日期，from 与 till 分别限制开始日期下界和结束日期上界。另支持 serviceId、providerId、customerId。",
+          "with 可附加 service、provider、customer，在 fields 之后执行。只有列表会先判断 aggregates 参数是否非 null，若是则先附带编码后的三类关联数据。",
+          "此处 operation 为契约相对路径，实际含 /api/v1 前缀。无该前缀的 /appointments 属于旧页面入口，不能用其重定向证明列表查询。"
+        ],
+        "result": "200，返回预约数组。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.appointmentsFilter",
+          "host.exchange.r.appointmentsResult",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_list",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_encode",
+        "appointments_load",
+        "appointments_find",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "pick",
+        "select",
+        "appointments_search",
+        "length",
+        "paging",
+        "sort",
+        "postEvent",
+        "appointments_listContract",
+        "oasRoot",
+        "ref_6b119b04eea1e1f458b2"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.appointments_show",
+      "fields": {
+        "behavior_id": "host.exchange.b.appointments_show",
+        "operation": "GET /appointments/{appointmentId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/appointments",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 预约 id"
+        ],
+        "mapping": [
+          "返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。",
+          "with 可附加 service、provider、customer，在 fields 之后执行。只有列表会先判断 aggregates 参数是否非 null，若是则先附带编码后的三类关联数据。"
+        ],
+        "result": "200，返回单项。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.appointmentsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_show",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_encode",
+        "appointments_load",
+        "appointments_find",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "pick",
+        "select",
+        "appointments_showContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.appointments_new",
+      "fields": {
+        "behavior_id": "host.exchange.b.appointments_new",
+        "operation": "POST /appointments",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/appointments",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "提交 start、customerId、providerId、serviceId，填写预约备注、地点等。创建缺 end 键时按服务时长补结束时间。",
+          "创建取得新 id 和由系统设置的 book、hash。",
+          "保存后依次调用日历同步、预约通知和保存事件订阅。更新传入管理模式，删除在删除记录后调用相应的三项处理。"
+        ],
+        "result": "201，返回编码后的预约及编号。创建取得新 id 和由系统设置的 book、hash。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.appointmentsKey",
+          "host.exchange.r.appointmentsFields",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_new",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_save",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_encode",
+        "appointments_find",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "postEvent",
+        "request",
+        "appointments_newContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.appointments_edit",
+      "fields": {
+        "behavior_id": "host.exchange.b.appointments_edit",
+        "operation": "PUT /appointments/{appointmentId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/appointments",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 预约 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。按原记录叠加输入，更新未见按新开始时间重算结束时刻。",
+          "保存后依次调用日历同步、预约通知和保存事件订阅。更新传入管理模式，删除在删除记录后调用相应的三项处理。"
+        ],
+        "result": "200，返回保存后重新取出的预约。带管理模式执行同步、通知与事件触发。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.appointmentsKey",
+          "host.exchange.r.appointmentsFields",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_edit",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_save",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_encode",
+        "appointments_find",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "postEvent",
+        "request",
+        "appointments_editContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.appointments_delete",
+      "fields": {
+        "behavior_id": "host.exchange.b.appointments_delete",
+        "operation": "DELETE /appointments/{appointmentId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/appointments",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 预约 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。",
+          "保存后依次调用日历同步、预约通知和保存事件订阅。更新传入管理模式，删除在删除记录后调用相应的三项处理。"
+        ],
+        "result": "204，无正文。删除后调用同步、通知与删除订阅。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_delete",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_remove",
+        "postEvent",
+        "appointments_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.unavailabilities_list",
+      "fields": {
+        "behavior_id": "host.exchange.b.unavailabilities_list",
+        "operation": "GET /unavailabilities",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/unavailabilities",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "用 q 查时间、地点、标识串、备注或服务人员信息。没有关键字时取不可用事件，本控制器列表没有按日期或人员构造额外筛选。",
+          "with 支持 provider，其他关联名进入参数异常。"
+        ],
+        "result": "200，返回人员不可用事件数组。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.unavailabilitiesFilter",
+          "host.exchange.r.unavailabilitiesResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_list",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_encode",
+        "unavailabilities_load",
+        "unavailabilities_find",
+        "minutes",
+        "uNew",
+        "uScope",
+        "pick",
+        "select",
+        "unavailabilities_search",
+        "length",
+        "paging",
+        "sort",
+        "unavailabilities_listContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.unavailabilities_show",
+      "fields": {
+        "behavior_id": "host.exchange.b.unavailabilities_show",
+        "operation": "GET /unavailabilities/{unavailabilityId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/unavailabilities",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 人员不可用事件 id"
+        ],
+        "mapping": [
+          "返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。",
+          "with 支持 provider，其他关联名进入参数异常。"
+        ],
+        "result": "200，返回单项。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.unavailabilitiesResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_show",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_encode",
+        "unavailabilities_load",
+        "unavailabilities_find",
+        "minutes",
+        "uNew",
+        "uScope",
+        "pick",
+        "select",
+        "unavailabilities_showContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.unavailabilities_new",
+      "fields": {
+        "behavior_id": "host.exchange.b.unavailabilities_new",
+        "operation": "POST /unavailabilities",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/unavailabilities",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "start、end、providerId，按需提供地点、备注及日历关联字段。",
+          "去掉传入编号，采用新增所得编号。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "201，返回编码后的人员不可用事件及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.unavailabilitiesKey",
+          "host.exchange.r.unavailabilitiesFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_new",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_save",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_encode",
+        "unavailabilities_find",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope",
+        "request",
+        "unavailabilities_newContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.unavailabilities_edit",
+      "fields": {
+        "behavior_id": "host.exchange.b.unavailabilities_edit",
+        "operation": "PUT /unavailabilities/{unavailabilityId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/unavailabilities",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 人员不可用事件 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "200，返回保存后重新取出的人员不可用事件。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.unavailabilitiesKey",
+          "host.exchange.r.unavailabilitiesFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_edit",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_save",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_encode",
+        "unavailabilities_find",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope",
+        "request",
+        "unavailabilities_editContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.unavailabilities_delete",
+      "fields": {
+        "behavior_id": "host.exchange.b.unavailabilities_delete",
+        "operation": "DELETE /unavailabilities/{unavailabilityId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/unavailabilities",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 人员不可用事件 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_delete",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_remove",
+        "unavailabilities_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.blocked_periods_list",
+      "fields": {
+        "behavior_id": "host.exchange.b.blocked_periods_list",
+        "operation": "GET /blocked_periods",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/blocked_periods",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "q 非空时按名称、备注搜索，跳过日期过滤。否则 date 比较开始日期，from 限制开始不早于指定日，till 限制结束不晚于指定日。",
+          "读取 with 后调用的关联装载未增加字段。"
+        ],
+        "result": "200，返回封锁期数组。返回 id、name、start、end、notes。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.blocked_periodsFilter",
+          "host.exchange.r.blocked_periodsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_list",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_encode",
+        "blocked_periods_load",
+        "blocked_periods_find",
+        "pick",
+        "select",
+        "blocked_periods_search",
+        "length",
+        "paging",
+        "sort",
+        "blocked_periods_listContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.blocked_periods_show",
+      "fields": {
+        "behavior_id": "host.exchange.b.blocked_periods_show",
+        "operation": "GET /blocked_periods/{blockedPeriodId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/blocked_periods",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 封锁期 id"
+        ],
+        "mapping": [
+          "返回 id、name、start、end、notes。",
+          "读取 with 后调用的关联装载未增加字段。"
+        ],
+        "result": "200，返回单项。返回 id、name、start、end、notes。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.blocked_periodsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_show",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_encode",
+        "blocked_periods_load",
+        "blocked_periods_find",
+        "pick",
+        "select",
+        "blocked_periods_showContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.blocked_periods_new",
+      "fields": {
+        "behavior_id": "host.exchange.b.blocked_periods_new",
+        "operation": "POST /blocked_periods",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/blocked_periods",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "name、start、end，可选 notes。",
+          "去掉传入编号，采用新增所得编号。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "201，返回编码后的封锁期及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.blocked_periodsKey",
+          "host.exchange.r.blocked_periodsFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_new",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_save",
+        "blocked_periods_check",
+        "blocked_periods_decode",
+        "blocked_periods_encode",
+        "blocked_periods_find",
+        "request",
+        "blocked_periods_newContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.blocked_periods_edit",
+      "fields": {
+        "behavior_id": "host.exchange.b.blocked_periods_edit",
+        "operation": "PUT /blocked_periods/{blockedPeriodId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/blocked_periods",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 封锁期 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "200，返回保存后重新取出的封锁期。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.blocked_periodsKey",
+          "host.exchange.r.blocked_periodsFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_edit",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_save",
+        "blocked_periods_check",
+        "blocked_periods_decode",
+        "blocked_periods_encode",
+        "blocked_periods_find",
+        "request",
+        "blocked_periods_editContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.blocked_periods_delete",
+      "fields": {
+        "behavior_id": "host.exchange.b.blocked_periods_delete",
+        "operation": "DELETE /blocked_periods/{blockedPeriodId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/blocked_periods",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 封锁期 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_delete",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_remove",
+        "blocked_periods_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.working_plan_exceptions_list",
+      "fields": {
+        "behavior_id": "host.exchange.b.working_plan_exceptions_list",
+        "operation": "GET /working_plan_exceptions",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/working_plan_exceptions",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "有 q 时按起止日期文本搜索，不叠加其他过滤。否则可按 providerId 和覆盖 date 的记录查找。from 筛出结束不早于起日，till 筛出开始不晚于止日，两项各自会覆盖 date 设置的对应界限。",
+          "with 装载函数未增加关联。"
+        ],
+        "result": "200，返回工作日例外数组。返回 id、起止日期与时间、breaks 和 providerId。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.working_plan_exceptionsFilter",
+          "host.exchange.r.working_plan_exceptionsResult",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_list",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_load",
+        "working_plan_exceptions_find",
+        "pick",
+        "select",
+        "working_plan_exceptions_search",
+        "length",
+        "paging",
+        "sort",
+        "working_plan_exceptions_listContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.working_plan_exceptions_show",
+      "fields": {
+        "behavior_id": "host.exchange.b.working_plan_exceptions_show",
+        "operation": "GET /working_plan_exceptions/{workingPlanExceptionId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/working_plan_exceptions",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 工作日例外 id"
+        ],
+        "mapping": [
+          "返回 id、起止日期与时间、breaks 和 providerId。",
+          "with 装载函数未增加关联。"
+        ],
+        "result": "200，返回单项。返回 id、起止日期与时间、breaks 和 providerId。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.working_plan_exceptionsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_show",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_load",
+        "working_plan_exceptions_find",
+        "pick",
+        "select",
+        "working_plan_exceptions_showContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.working_plan_exceptions_new",
+      "fields": {
+        "behavior_id": "host.exchange.b.working_plan_exceptions_new",
+        "operation": "POST /working_plan_exceptions",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/working_plan_exceptions",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "providerId、startDate、endDate，可选 startTime、endTime、breaks。",
+          "去掉传入编号，采用新增所得编号。"
+        ],
+        "result": "201，返回编码后的工作日例外及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.working_plan_exceptionsKey",
+          "host.exchange.r.working_plan_exceptionsFields",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_new",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_save",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_find",
+        "request",
+        "working_plan_exceptions_newContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.working_plan_exceptions_edit",
+      "fields": {
+        "behavior_id": "host.exchange.b.working_plan_exceptions_edit",
+        "operation": "PUT /working_plan_exceptions/{workingPlanExceptionId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/working_plan_exceptions",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 工作日例外 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。"
+        ],
+        "result": "200，返回保存后重新取出的工作日例外。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.working_plan_exceptionsKey",
+          "host.exchange.r.working_plan_exceptionsFields",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_edit",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_save",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_find",
+        "request",
+        "working_plan_exceptions_editContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.working_plan_exceptions_delete",
+      "fields": {
+        "behavior_id": "host.exchange.b.working_plan_exceptions_delete",
+        "operation": "DELETE /working_plan_exceptions/{workingPlanExceptionId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/working_plan_exceptions",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 工作日例外 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_delete",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_remove",
+        "working_plan_exceptions_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.exchange.x.availability",
+      "fields": {
+        "behavior_id": "host.exchange.b.availability",
+        "operation": "GET /availabilities",
+        "sender": "外部调用者",
+        "receiver": "预约系统 /api/v1/availabilities",
+        "mode": "sync",
+        "correlation": [
+          "providerId、serviceId、date"
+        ],
+        "mapping": [
+          "无日期时用当天",
+          "按编号取服务、人员后计算可用时间"
+        ],
+        "result": "返回时间数组或异常响应",
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.date",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "a",
+        "times",
+        "calc",
+        "route",
+        "decl",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.appointments",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/appointments 的资源操作。"
+        ],
+        "preparation": [
+          "从同实例服务人员、客户和服务资料各取一项有效编号，记下原时区的预约起止时间。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询预约集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "appointments_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "appointments_list",
+              "sort"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "q 不为空，日期参数可解析",
+            "then": "按关键字查找，不传日期、人员、服务和客户过滤数组",
+            "otherwise": "q 为空时用 date 匹配开始日，from 和 till 分别限制开始下界和结束上界，可叠加 serviceId、providerId 和 customerId",
+            "refs": [
+              "appointments_list",
+              "appointments_search"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "appointments_list",
+              "appointments_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 service、provider 或 customer",
+            "then": "依相应服务、人员或客户编号加载所选关联。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "appointments_list",
+              "appointments_encode",
+              "pick",
+              "select",
+              "appointments_load"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "appointments_new",
+              "appointments_show",
+              "appointments_edit",
+              "fail"
+            ],
+            "behavior_id": "host.exchange.b.appointments_error"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "实际请求路径为 /api/v1/appointments",
+            "then": "由版本化接口处理预约集合",
+            "refs": [
+              "appointmentsRoute",
+              "path",
+              "appointments_list",
+              "oasRoot"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "configuration",
+            "when": "请求参数 aggregates 的值不为 null，包括传入字符串 0",
+            "then": "集合在 fields 裁剪前加入已编码的服务、人员和客户。with 另在裁剪后运行",
+            "otherwise": "没有该参数时不走这个聚合步骤，详情也不调用此步骤",
+            "refs": [
+              "appointments_list",
+              "qAgg",
+              "appointments_load"
+            ],
+            "behavior_id": "host.exchange.b.appointments_list"
+          }
+        ]
+      },
+      "refs": [
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "appointments_list",
+        "appointments_show",
+        "appointments_new",
+        "appointments_encode",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.appointments_list",
+      "fields": {
+        "capability_id": "host.exchange.appointments_list",
+        "context_id": "host.exchange.c.appointments",
+        "object_id": "host.exchange.o.appointments",
+        "entry": "GET /api/v1/appointments",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。q 非空按时间、地点、标识串、备注、服务或人名和联系方式搜索，忽略单独构造的过滤数组。否则 date 比开始日期，from 与 till 分别限制开始日期下界和结束日期上界。另支持 serviceId、providerId、customerId。",
+        "action": "请求 GET /api/v1/appointments，按需翻页并保留目标记录编号",
+        "after": "200，返回预约数组。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回预约数组。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "read",
+            "detail": "按筛选和分页条件读取预约",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "customerId",
+              "providerId",
+              "serviceId",
+              "notes",
+              "color",
+              "status",
+              "location",
+              "meetingLink",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 aggregates 或 with 要求读取关联服务"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 aggregates 或 with 要求读取关联人员"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 aggregates 或 with 要求读取关联客户"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.appointmentsFilter",
+          "host.exchange.r.appointmentsResult",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_list",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_encode",
+        "appointments_load",
+        "appointments_find",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "pick",
+        "select",
+        "appointments_search",
+        "length",
+        "paging",
+        "sort",
+        "postEvent"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.appointments_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "从同实例服务人员、客户和服务资料各取一项有效编号，记下原时区的预约起止时间。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.appointments_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.appointments_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "appointments_show",
+              "appointments_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.appointments_show"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 service、provider 或 customer",
+            "then": "依相应服务、人员或客户编号加载所选关联。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "appointments_show",
+              "appointments_encode",
+              "pick",
+              "select",
+              "appointments_load"
+            ],
+            "behavior_id": "host.exchange.b.appointments_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的预约",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "appointments_show"
+            ],
+            "behavior_id": "host.exchange.b.appointments_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的预约",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "appointments_edit"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的预约",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "appointments_delete"
+            ],
+            "behavior_id": "host.exchange.b.appointments_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实预约当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "appointments_show",
+              "appointments_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.appointments_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的预约",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "appointments_show"
+            ],
+            "behavior_id": "host.exchange.b.appointments_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到预约",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "appointments_edit",
+              "appointments_decode"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止时间合法且不少于 5 分钟，服务、人员和客户编号有效，人员及客户角色正确",
+            "then": "继续校验备注、非空颜色和会议链接等并保存",
+            "otherwise": "缺少相应字段、跨度不足或关联记录不符时拒绝保存",
+            "refs": [
+              "appointments_edit",
+              "appointments_decode",
+              "appointments_save",
+              "appointments_check",
+              "appointments_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到预约保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "appointments_edit",
+              "appointments_side",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到预约删除通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和删除前的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "appointments_delete",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.appointments_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "更新仅修改 start，没有提供 end",
+            "then": "以原记录作为解码底稿，保留原结束时刻并重新校验跨度，未执行新增入口的补算",
+            "refs": [
+              "appointments_edit",
+              "appointments_decode",
+              "appointments_check",
+              "minutes"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "开启 require_notes 且解析后的预约备注为空",
+            "then": "保存校验拒绝",
+            "otherwise": "未开启时该必填条件不阻止保存",
+            "refs": [
+              "appointments_check",
+              "appointments_save"
+            ],
+            "behavior_id": "host.exchange.b.appointments_edit"
+          }
+        ]
+      },
+      "refs": [
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "appointments_list",
+        "appointments_show",
+        "appointments_new",
+        "appointments_edit",
+        "appointments_delete",
+        "appointments_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.appointments_show",
+      "fields": {
+        "capability_id": "host.exchange.appointments_show",
+        "context_id": "host.exchange.c.appointments_id",
+        "object_id": "host.exchange.o.appointments",
+        "entry": "GET /api/v1/appointments/{appointmentId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/appointments/{appointmentId}，读取并对照 开始时刻及客户、人员和服务编号",
+        "after": "200，返回单项。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。返回预约 id、book、start、end、hash、status、color、location、notes、三个关系编号、会议和日历标识。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的预约",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "customerId",
+              "providerId",
+              "serviceId",
+              "notes",
+              "color",
+              "status",
+              "location",
+              "meetingLink",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 with 选项读取关联服务"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 with 选项读取关联人员"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "按 with 选项读取关联客户"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.appointmentsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "appointments_show",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_encode",
+        "appointments_load",
+        "appointments_find",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "pick",
+        "select"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.appointments_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。提交 start、customerId、providerId、serviceId，填写预约备注、地点等。创建缺 end 键时按服务时长补结束时间。",
+          "未传 end 键才补结束时间，显式传空值仍须通过模型校验。"
+        ],
+        "preparation": [
+          "从同实例服务人员、客户和服务资料各取一项有效编号，记下原时区的预约起止时间。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建预约时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "appointments_new",
+              "appointments_decode"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止时间合法且不少于 5 分钟，服务、人员和客户编号有效，人员及客户角色正确",
+            "then": "继续校验备注、非空颜色和会议链接等并保存",
+            "otherwise": "缺少相应字段、跨度不足或关联记录不符时拒绝保存",
+            "refs": [
+              "appointments_new",
+              "appointments_decode",
+              "appointments_save",
+              "appointments_check",
+              "appointments_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到预约保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "appointments_new",
+              "appointments_side",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "解码后没有 end_datetime 这个键",
+            "then": "用开始时刻加所选服务时长（分钟）补算",
+            "otherwise": "显式提交 end 则有该键，仍按写入校验判断，不能把传空值视作省略",
+            "refs": [
+              "appointments_decode",
+              "appointments_new",
+              "autoEnd"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "开启 require_notes 且解析后的预约备注为空",
+            "then": "保存校验拒绝",
+            "otherwise": "未开启时该必填条件不阻止保存",
+            "refs": [
+              "appointments_check",
+              "appointments_save"
+            ],
+            "behavior_id": "host.exchange.b.appointments_new"
+          }
+        ]
+      },
+      "refs": [
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "appointments_new",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "postEvent"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.appointments_new",
+      "fields": {
+        "capability_id": "host.exchange.appointments_new",
+        "context_id": "host.exchange.c.appointments_create",
+        "object_id": "host.exchange.o.appointments",
+        "entry": "POST /api/v1/appointments",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "提交 start、customerId、providerId、serviceId，填写预约备注、地点等。创建缺 end 键时按服务时长补结束时间。",
+        "action": "提交 POST /api/v1/appointments，保存返回的 id 与 开始时刻及客户、人员和服务编号",
+        "after": "创建取得新 id 和由系统设置的 book、hash。 保存后依次调用日历同步、预约通知和保存事件订阅。更新传入管理模式，删除在删除记录后调用相应的三项处理。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的预约及编号。创建取得新 id 和由系统设置的 book、hash。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          },
+          {
+            "outcome": "partial",
+            "when": "数据库保存已经成功，之后读取关联资料或生成响应时有异常传到外层",
+            "where": "HTTP 响应",
+            "what": "返回异常，不可仅凭请求失败断定保存未生效。按已知编号重新读取，未收到新编号时按关联编号与起止筛选"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "start",
+              "end",
+              "customerId",
+              "providerId",
+              "serviceId",
+              "notes",
+              "color",
+              "status",
+              "location",
+              "meetingLink",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发预约保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "fields": [
+              "require_notes"
+            ],
+            "detail": "按本站的预约备注必填设置校验模型"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id",
+              "duration"
+            ],
+            "detail": "核实服务是否存在，省略结束时刻时还读取时长"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "普通预约保存前按客户角色检查关联编号"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "普通预约保存前按服务人员角色检查关联编号"
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "fields": [
+              "company_name",
+              "company_link",
+              "company_email",
+              "company_color",
+              "date_format",
+              "time_format"
+            ],
+            "detail": "触发通知等处理前取得当前公司资料与格式设置"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.appointmentsKey",
+          "host.exchange.r.appointmentsFields",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新预约，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "appointments_new",
+              "appointments_save",
+              "appointments_find",
+              "appointments_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "appointments_new",
+              "appointments_save",
+              "appointments_check",
+              "appointments_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "仅在本地落库已成功且后续处理抛错时成立",
+            "observation": 4,
+            "refs": [
+              "appointments_new",
+              "appointments_save",
+              "appointments_side",
+              "fail"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "appointments_new",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_save",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_encode",
+        "appointments_find",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "postEvent",
+        "request",
+        "appointments_side",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。",
+        "此 API 写入方法未看到与访客表单相同的剩余时段重查。已查询到的起点不代表已预留或一定受理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.appointments_edit",
+      "fields": {
+        "capability_id": "host.exchange.appointments_edit",
+        "context_id": "host.exchange.c.appointments_id",
+        "object_id": "host.exchange.o.appointments",
+        "entry": "PUT /api/v1/appointments/{appointmentId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。按原记录叠加输入，更新未见按新开始时间重算结束时刻。",
+        "action": "请求 PUT /api/v1/appointments/{appointmentId}，写入变更并核对返回值",
+        "after": "带管理模式执行同步、通知与事件触发。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的预约。带管理模式执行同步、通知与事件触发。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的预约",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          },
+          {
+            "outcome": "partial",
+            "when": "数据库保存已经成功，之后读取关联资料或生成响应时有异常传到外层",
+            "where": "HTTP 响应",
+            "what": "返回异常，不可仅凭请求失败断定保存未生效。按已知编号重新读取，未收到新编号时按关联编号与起止筛选"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "customerId",
+              "providerId",
+              "serviceId",
+              "notes",
+              "color",
+              "status",
+              "location",
+              "meetingLink",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "update",
+            "detail": "按路径 id 修改预约",
+            "fields": [
+              "start",
+              "end",
+              "customerId",
+              "providerId",
+              "serviceId",
+              "notes",
+              "color",
+              "status",
+              "location",
+              "meetingLink",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发预约保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "fields": [
+              "require_notes"
+            ],
+            "detail": "按本站的预约备注必填设置校验模型"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id",
+              "duration"
+            ],
+            "detail": "核实服务是否存在"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "普通预约保存前按客户角色检查关联编号"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "普通预约保存前按服务人员角色检查关联编号"
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "fields": [
+              "company_name",
+              "company_link",
+              "company_email",
+              "company_color",
+              "date_format",
+              "time_format"
+            ],
+            "detail": "触发通知等处理前取得当前公司资料与格式设置"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.appointmentsKey",
+          "host.exchange.r.appointmentsFields",
+          "host.exchange.r.appointments_scope",
+          "host.exchange.r.appointments_push",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "appointments_edit",
+              "appointments_save",
+              "appointments_find",
+              "appointments_show",
+              "appointments_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有预约",
+            "observation": 2,
+            "refs": [
+              "appointments_edit",
+              "appointments_save",
+              "appointments_check",
+              "appointments_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行预约更新",
+            "observation": 3,
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "appointments_edit",
+              "appointments_save",
+              "appointments_find",
+              "appointments_show",
+              "appointments_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有预约",
+            "observation": 2,
+            "refs": [
+              "appointments_edit",
+              "appointments_save",
+              "appointments_check",
+              "appointments_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行预约更新",
+            "observation": 3,
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "appointments_edit"
+            ],
+            "outcome": "empty"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "仅在本地落库已成功且后续处理抛错时成立",
+            "observation": 5,
+            "refs": [
+              "appointments_edit",
+              "appointments_save",
+              "appointments_side",
+              "fail"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "appointments_edit",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_save",
+        "appointments_check",
+        "appointments_decode",
+        "appointments_encode",
+        "appointments_find",
+        "appointments_check2",
+        "minutes",
+        "newTime",
+        "routing",
+        "autoEnd",
+        "qAgg",
+        "postEvent",
+        "request",
+        "appointments_side",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。",
+        "此 API 写入方法未看到与访客表单相同的剩余时段重查。已查询到的起点不代表已预留或一定受理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.appointments_delete",
+      "fields": {
+        "capability_id": "host.exchange.appointments_delete",
+        "context_id": "host.exchange.c.appointments_id",
+        "object_id": "host.exchange.o.appointments",
+        "entry": "DELETE /api/v1/appointments/{appointmentId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/appointments/{appointmentId}，核对响应后按原编号查找",
+        "after": "删除后调用同步、通知与删除订阅。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。删除后调用同步、通知与删除订阅。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的预约",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发预约删除订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "fields": [
+              "company_name",
+              "company_link",
+              "company_email",
+              "company_color",
+              "date_format",
+              "time_format"
+            ],
+            "detail": "触发通知等处理前取得当前公司资料与格式设置"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原预约确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "appointments_delete",
+              "appointments_remove",
+              "appointments_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原预约确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "appointments_delete",
+              "appointments_remove",
+              "appointments_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "appointments_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "appointments_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "appointments_delete",
+        "appointmentsRoute",
+        "path",
+        "appointments_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "appointments_remove",
+        "postEvent",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "可用时段查询和写预约是两次调用，不能保证查到的时隙会被预留。外部日历或邮件的最终结果需单独确认。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.unavailabilities",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/unavailabilities 的资源操作。"
+        ],
+        "preparation": [
+          "取得人员编号，准备不可用开始与结束时间。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询不可用事件集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "unavailabilities_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "unavailabilities_list",
+              "sort"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "q 非空",
+            "then": "按开始、结束、地点、hash、备注和人员姓名、邮箱、电话等检索不可用记录",
+            "otherwise": "未传非空关键字时取不可用集合，按分页和排序返回",
+            "refs": [
+              "unavailabilities_list",
+              "unavailabilities_search"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "unavailabilities_list",
+              "unavailabilities_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 provider",
+            "then": "使用提供者编号读取该人员。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "unavailabilities_list",
+              "unavailabilities_encode",
+              "pick",
+              "select",
+              "unavailabilities_load"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "unavailabilities_new",
+              "unavailabilities_show",
+              "unavailabilities_edit",
+              "fail"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_error"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "unavailabilities_list",
+        "unavailabilities_show",
+        "unavailabilities_new",
+        "unavailabilities_encode",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.unavailabilities_list",
+      "fields": {
+        "capability_id": "host.exchange.unavailabilities_list",
+        "context_id": "host.exchange.c.unavailabilities",
+        "object_id": "host.exchange.o.unavailabilities",
+        "entry": "GET /api/v1/unavailabilities",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。用 q 查时间、地点、标识串、备注或服务人员信息。没有关键字时取不可用事件，本控制器列表没有按日期或人员构造额外筛选。",
+        "action": "请求 GET /api/v1/unavailabilities，按需翻页并保留目标记录编号",
+        "after": "200，返回人员不可用事件数组。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回人员不可用事件数组。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "read",
+            "detail": "按筛选和分页条件读取人员不可用事件",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "providerId",
+              "location",
+              "notes",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "first_name",
+              "last_name",
+              "phone_number",
+              "email"
+            ],
+            "detail": "有关键字时按所属人员信息参与检索"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.unavailabilitiesFilter",
+          "host.exchange.r.unavailabilitiesResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_list",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_encode",
+        "unavailabilities_load",
+        "unavailabilities_find",
+        "minutes",
+        "uNew",
+        "uScope",
+        "pick",
+        "select",
+        "unavailabilities_search",
+        "length",
+        "paging",
+        "sort"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.unavailabilities_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "取得人员编号，准备不可用开始与结束时间。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "unavailabilities_show",
+              "unavailabilities_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_show"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 provider",
+            "then": "使用提供者编号读取该人员。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "unavailabilities_show",
+              "unavailabilities_encode",
+              "pick",
+              "select",
+              "unavailabilities_load"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的不可用事件",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "unavailabilities_show"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的不可用事件",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "unavailabilities_edit"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的不可用事件",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "unavailabilities_delete"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实不可用事件当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "unavailabilities_show",
+              "unavailabilities_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的不可用事件",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "unavailabilities_show"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到不可用事件",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_decode"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止完整且有效、时长不少于 5 分钟，人员编号为有效的服务人员",
+            "then": "允许继续保存人员不可用事件",
+            "otherwise": "校验前提未满足时返回参数异常",
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_decode",
+              "unavailabilities_save",
+              "unavailabilities_check",
+              "unavailabilities_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到不可用事件保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "unavailabilities_edit",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到不可用事件删除通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和删除前的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "unavailabilities_delete",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_delete"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "unavailabilities_list",
+        "unavailabilities_show",
+        "unavailabilities_new",
+        "unavailabilities_edit",
+        "unavailabilities_delete",
+        "unavailabilities_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.unavailabilities_show",
+      "fields": {
+        "capability_id": "host.exchange.unavailabilities_show",
+        "context_id": "host.exchange.c.unavailabilities_id",
+        "object_id": "host.exchange.o.unavailabilities",
+        "entry": "GET /api/v1/unavailabilities/{unavailabilityId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/unavailabilities/{unavailabilityId}，读取并对照 人员编号与起止时间",
+        "after": "200，返回单项。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。返回 id、book、start、end、hash、location、notes、providerId 和外部日历标识。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的人员不可用事件",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "providerId",
+              "location",
+              "notes",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.unavailabilitiesResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "unavailabilities_show",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_encode",
+        "unavailabilities_load",
+        "unavailabilities_find",
+        "minutes",
+        "uNew",
+        "uScope",
+        "pick",
+        "select"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.unavailabilities_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。start、end、providerId，按需提供地点、备注及日历关联字段。",
+          "人员编号必须对应服务人员，起止有效，跨度至少 5 分钟。存储区分不可用类型。"
+        ],
+        "preparation": [
+          "取得人员编号，准备不可用开始与结束时间。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建不可用事件时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "unavailabilities_new",
+              "unavailabilities_decode"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止完整且有效、时长不少于 5 分钟，人员编号为有效的服务人员",
+            "then": "允许继续保存人员不可用事件",
+            "otherwise": "校验前提未满足时返回参数异常",
+            "refs": [
+              "unavailabilities_new",
+              "unavailabilities_decode",
+              "unavailabilities_save",
+              "unavailabilities_check",
+              "unavailabilities_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到不可用事件保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "unavailabilities_new",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.unavailabilities_new"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "unavailabilities_new",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.unavailabilities_new",
+      "fields": {
+        "capability_id": "host.exchange.unavailabilities_new",
+        "context_id": "host.exchange.c.unavailabilities_create",
+        "object_id": "host.exchange.o.unavailabilities",
+        "entry": "POST /api/v1/unavailabilities",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "start、end、providerId，按需提供地点、备注及日历关联字段。",
+        "action": "提交 POST /api/v1/unavailabilities，保存返回的 id 与 人员编号与起止时间",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的人员不可用事件及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "start",
+              "end",
+              "providerId",
+              "location",
+              "notes",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发不可用事件保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "检查编号对应的服务人员是否存在"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.unavailabilitiesKey",
+          "host.exchange.r.unavailabilitiesFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新不可用事件，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "unavailabilities_new",
+              "unavailabilities_save",
+              "unavailabilities_find",
+              "unavailabilities_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "unavailabilities_new",
+              "unavailabilities_save",
+              "unavailabilities_check",
+              "unavailabilities_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilities_new",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_save",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_encode",
+        "unavailabilities_find",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。",
+        "入口仅在保存和回读后触发对应订阅。独立接口上未见与日历弹窗相同的普通预约冲突提示处理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.unavailabilities_edit",
+      "fields": {
+        "capability_id": "host.exchange.unavailabilities_edit",
+        "context_id": "host.exchange.c.unavailabilities_id",
+        "object_id": "host.exchange.o.unavailabilities",
+        "entry": "PUT /api/v1/unavailabilities/{unavailabilityId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/unavailabilities/{unavailabilityId}，写入变更并核对返回值",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的人员不可用事件。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的人员不可用事件",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "start",
+              "end",
+              "providerId",
+              "location",
+              "notes",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "update",
+            "detail": "按路径 id 修改人员不可用事件",
+            "fields": [
+              "start",
+              "end",
+              "providerId",
+              "location",
+              "notes",
+              "googleCalendarId",
+              "caldavCalendarId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发不可用事件保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_roles"
+            ],
+            "detail": "检查编号对应的服务人员是否存在"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.unavailabilitiesKey",
+          "host.exchange.r.unavailabilitiesFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_save",
+              "unavailabilities_find",
+              "unavailabilities_show",
+              "unavailabilities_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有不可用事件",
+            "observation": 2,
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_save",
+              "unavailabilities_check",
+              "unavailabilities_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行不可用事件更新",
+            "observation": 3,
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_save",
+              "unavailabilities_find",
+              "unavailabilities_show",
+              "unavailabilities_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有不可用事件",
+            "observation": 2,
+            "refs": [
+              "unavailabilities_edit",
+              "unavailabilities_save",
+              "unavailabilities_check",
+              "unavailabilities_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行不可用事件更新",
+            "observation": 3,
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "unavailabilities_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilities_edit",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_save",
+        "unavailabilities_check",
+        "unavailabilities_decode",
+        "unavailabilities_encode",
+        "unavailabilities_find",
+        "unavailabilities_check2",
+        "minutes",
+        "uNew",
+        "uScope",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。",
+        "入口仅在保存和回读后触发对应订阅。独立接口上未见与日历弹窗相同的普通预约冲突提示处理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.unavailabilities_delete",
+      "fields": {
+        "capability_id": "host.exchange.unavailabilities_delete",
+        "context_id": "host.exchange.c.unavailabilities_id",
+        "object_id": "host.exchange.o.unavailabilities",
+        "entry": "DELETE /api/v1/unavailabilities/{unavailabilityId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/unavailabilities/{unavailabilityId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的人员不可用事件",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发不可用事件删除订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原不可用事件确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "unavailabilities_delete",
+              "unavailabilities_remove",
+              "unavailabilities_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原不可用事件确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "unavailabilities_delete",
+              "unavailabilities_remove",
+              "unavailabilities_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "unavailabilities_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "unavailabilities_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "unavailabilities_delete",
+        "unavailabilitiesRoute",
+        "path",
+        "unavailabilities_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "unavailabilities_remove",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": [
+        "该接口端点可见订阅通知，未确认和后台日历相同的对外日历同步动作。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.blocked_periods",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/blocked_periods 的资源操作。"
+        ],
+        "preparation": [
+          "准备名称和有效起止日期时间。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询封锁时段集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "blocked_periods_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "blocked_periods_list",
+              "sort"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "有非空 q 且能处理所给日期",
+            "then": "按名称或备注搜索，不叠加日期条件",
+            "otherwise": "无关键字时 date 仅匹配开始日，from 和 till 要求开始不早于起日、结束不晚于止日",
+            "refs": [
+              "blocked_periods_list",
+              "blocked_periods_search"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "blocked_periods_list",
+              "blocked_periods_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "blocked_periods_new",
+              "blocked_periods_show",
+              "blocked_periods_edit",
+              "fail"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_error"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "blocked_periods_list",
+        "blocked_periods_show",
+        "blocked_periods_new",
+        "blocked_periods_encode",
+        "blocked_periods_check",
+        "blocked_periods_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.blocked_periods_list",
+      "fields": {
+        "capability_id": "host.exchange.blocked_periods_list",
+        "context_id": "host.exchange.c.blocked_periods",
+        "object_id": "host.exchange.o.blocked_periods",
+        "entry": "GET /api/v1/blocked_periods",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。q 非空时按名称、备注搜索，跳过日期过滤。否则 date 比较开始日期，from 限制开始不早于指定日，till 限制结束不晚于指定日。",
+        "action": "请求 GET /api/v1/blocked_periods，按需翻页并保留目标记录编号",
+        "after": "200，返回封锁期数组。返回 id、name、start、end、notes。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回封锁期数组。返回 id、name、start、end、notes。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "read",
+            "detail": "按筛选和分页条件读取封锁期",
+            "fields": [
+              "id",
+              "name",
+              "start",
+              "end",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.blocked_periodsFilter",
+          "host.exchange.r.blocked_periodsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_list",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_encode",
+        "blocked_periods_load",
+        "blocked_periods_find",
+        "pick",
+        "select",
+        "blocked_periods_search",
+        "length",
+        "paging",
+        "sort"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.blocked_periods_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "准备名称和有效起止日期时间。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "blocked_periods_show",
+              "blocked_periods_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的封锁时段",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "blocked_periods_show"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的封锁时段",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "blocked_periods_edit"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的封锁时段",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "blocked_periods_delete"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实封锁时段当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "blocked_periods_show",
+              "blocked_periods_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的封锁时段",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "blocked_periods_show"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到封锁时段",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_decode"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "有名称和有效起止，开始严格在结束之前",
+            "then": "通过封锁时段保存校验",
+            "otherwise": "相等也拒绝。字段缺失或起止无效同样会被拒绝",
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_decode",
+              "blocked_periods_save",
+              "blocked_periods_check"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到封锁时段保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "blocked_periods_edit",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到封锁时段删除通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和删除前的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "blocked_periods_delete",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_delete"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "blocked_periods_list",
+        "blocked_periods_show",
+        "blocked_periods_new",
+        "blocked_periods_edit",
+        "blocked_periods_delete",
+        "blocked_periods_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.blocked_periods_show",
+      "fields": {
+        "capability_id": "host.exchange.blocked_periods_show",
+        "context_id": "host.exchange.c.blocked_periods_id",
+        "object_id": "host.exchange.o.blocked_periods",
+        "entry": "GET /api/v1/blocked_periods/{blockedPeriodId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/blocked_periods/{blockedPeriodId}，读取并对照 封锁名称和起止时间",
+        "after": "200，返回单项。返回 id、name、start、end、notes。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。返回 id、name、start、end、notes。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的封锁期",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "name",
+              "start",
+              "end",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.blocked_periodsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "blocked_periods_show",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_encode",
+        "blocked_periods_load",
+        "blocked_periods_find",
+        "pick",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.blocked_periods_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。name、start、end，可选 notes。",
+          "名称、起止时间均非空，时间格式有效，开始须严格早于结束。"
+        ],
+        "preparation": [
+          "准备名称和有效起止日期时间。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建封锁时段时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "blocked_periods_new",
+              "blocked_periods_decode"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "有名称和有效起止，开始严格在结束之前",
+            "then": "通过封锁时段保存校验",
+            "otherwise": "相等也拒绝。字段缺失或起止无效同样会被拒绝",
+            "refs": [
+              "blocked_periods_new",
+              "blocked_periods_decode",
+              "blocked_periods_save",
+              "blocked_periods_check"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到封锁时段保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "blocked_periods_new",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.exchange.b.blocked_periods_new"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "blocked_periods_new",
+        "blocked_periods_check",
+        "blocked_periods_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.blocked_periods_new",
+      "fields": {
+        "capability_id": "host.exchange.blocked_periods_new",
+        "context_id": "host.exchange.c.blocked_periods_create",
+        "object_id": "host.exchange.o.blocked_periods",
+        "entry": "POST /api/v1/blocked_periods",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "name、start、end，可选 notes。",
+        "action": "提交 POST /api/v1/blocked_periods，保存返回的 id 与 封锁名称和起止时间",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的封锁期及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "name",
+              "start",
+              "end",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发封锁时段保存订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.blocked_periodsKey",
+          "host.exchange.r.blocked_periodsFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新封锁时段，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "blocked_periods_new",
+              "blocked_periods_save",
+              "blocked_periods_find",
+              "blocked_periods_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "blocked_periods_new",
+              "blocked_periods_save",
+              "blocked_periods_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periods_new",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_save",
+        "blocked_periods_check",
+        "blocked_periods_decode",
+        "blocked_periods_encode",
+        "blocked_periods_find",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.blocked_periods_edit",
+      "fields": {
+        "capability_id": "host.exchange.blocked_periods_edit",
+        "context_id": "host.exchange.c.blocked_periods_id",
+        "object_id": "host.exchange.o.blocked_periods",
+        "entry": "PUT /api/v1/blocked_periods/{blockedPeriodId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/blocked_periods/{blockedPeriodId}，写入变更并核对返回值",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的封锁期。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的封锁期",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "name",
+              "start",
+              "end",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "update",
+            "detail": "按路径 id 修改封锁期",
+            "fields": [
+              "name",
+              "start",
+              "end",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发封锁时段保存订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.blocked_periodsKey",
+          "host.exchange.r.blocked_periodsFields",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_save",
+              "blocked_periods_find",
+              "blocked_periods_show",
+              "blocked_periods_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有封锁时段",
+            "observation": 2,
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_save",
+              "blocked_periods_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行封锁时段更新",
+            "observation": 3,
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_save",
+              "blocked_periods_find",
+              "blocked_periods_show",
+              "blocked_periods_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有封锁时段",
+            "observation": 2,
+            "refs": [
+              "blocked_periods_edit",
+              "blocked_periods_save",
+              "blocked_periods_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行封锁时段更新",
+            "observation": 3,
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "blocked_periods_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periods_edit",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_save",
+        "blocked_periods_check",
+        "blocked_periods_decode",
+        "blocked_periods_encode",
+        "blocked_periods_find",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.blocked_periods_delete",
+      "fields": {
+        "capability_id": "host.exchange.blocked_periods_delete",
+        "context_id": "host.exchange.c.blocked_periods_id",
+        "object_id": "host.exchange.o.blocked_periods",
+        "entry": "DELETE /api/v1/blocked_periods/{blockedPeriodId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/blocked_periods/{blockedPeriodId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的封锁期",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发封锁时段删除订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原封锁时段确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "blocked_periods_delete",
+              "blocked_periods_remove",
+              "blocked_periods_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原封锁时段确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "blocked_periods_delete",
+              "blocked_periods_remove",
+              "blocked_periods_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "blocked_periods_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "blocked_periods_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "blocked_periods_delete",
+        "blocked_periodsRoute",
+        "path",
+        "blocked_periods_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "blocked_periods_remove",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.working_plan_exceptions",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/working_plan_exceptions 的资源操作。"
+        ],
+        "preparation": [
+          "取得人员编号，选好例外适用的日期范围。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询工作计划例外集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "working_plan_exceptions_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "working_plan_exceptions_list",
+              "sort"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "有非空 q 且可处理日期参数",
+            "then": "按起止日期搜索，未把人员过滤数组交给搜索",
+            "otherwise": "否则可按人员和日期过滤。date 取覆盖当天的记录，from、till 各自覆盖对应交叠界限",
+            "refs": [
+              "working_plan_exceptions_list",
+              "working_plan_exceptions_search"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "working_plan_exceptions_list",
+              "working_plan_exceptions_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "working_plan_exceptions_new",
+              "working_plan_exceptions_show",
+              "working_plan_exceptions_edit",
+              "fail"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_error"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "q 为空且同时给出 from 与 till",
+            "then": "取结束日不早于 from、开始日不晚于 till 的记录，端点相等也算交叠",
+            "refs": [
+              "working_plan_exceptions_list"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_list"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "working_plan_exceptions_list",
+        "working_plan_exceptions_show",
+        "working_plan_exceptions_new",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.working_plan_exceptions_list",
+      "fields": {
+        "capability_id": "host.exchange.working_plan_exceptions_list",
+        "context_id": "host.exchange.c.working_plan_exceptions",
+        "object_id": "host.exchange.o.working_plan_exceptions",
+        "entry": "GET /api/v1/working_plan_exceptions",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。有 q 时按起止日期文本搜索，不叠加其他过滤。否则可按 providerId 和覆盖 date 的记录查找。from 筛出结束不早于起日，till 筛出开始不晚于止日，两项各自会覆盖 date 设置的对应界限。",
+        "action": "请求 GET /api/v1/working_plan_exceptions，按需翻页并保留目标记录编号",
+        "after": "200，返回工作日例外数组。返回 id、起止日期与时间、breaks 和 providerId。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回工作日例外数组。返回 id、起止日期与时间、breaks 和 providerId。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "read",
+            "detail": "按筛选和分页条件读取工作日例外",
+            "fields": [
+              "id",
+              "startDate",
+              "endDate",
+              "startTime",
+              "endTime",
+              "breaks",
+              "providerId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.paging",
+          "host.exchange.r.sort",
+          "host.exchange.r.pick",
+          "host.exchange.r.working_plan_exceptionsFilter",
+          "host.exchange.r.working_plan_exceptionsResult",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_list",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_load",
+        "working_plan_exceptions_find",
+        "pick",
+        "select",
+        "working_plan_exceptions_search",
+        "length",
+        "paging",
+        "sort"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.working_plan_exceptions_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "取得人员编号，选好例外适用的日期范围。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "working_plan_exceptions_show",
+              "working_plan_exceptions_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的工作计划例外",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "working_plan_exceptions_show"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的工作计划例外",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "working_plan_exceptions_edit"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的工作计划例外",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "working_plan_exceptions_delete"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实工作计划例外当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "working_plan_exceptions_show",
+              "working_plan_exceptions_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的工作计划例外",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "working_plan_exceptions_show"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到工作计划例外",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_decode"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提供人员编号且起止日期严格符合 Y-m-d，起日不晚于止日",
+            "then": "若起止时刻均非空再检查顺序。相等不触发大于判断",
+            "otherwise": "日期缺失、格式不符或顺序反向时触发异常",
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_decode",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_check"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "请求里有 breaks 键",
+            "then": "先将传入值 JSON 编码，随记录写入",
+            "refs": [
+              "working_plan_exceptions_decode",
+              "working_plan_exceptions_save"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_edit"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "working_plan_exceptions_list",
+        "working_plan_exceptions_show",
+        "working_plan_exceptions_new",
+        "working_plan_exceptions_edit",
+        "working_plan_exceptions_delete",
+        "working_plan_exceptions_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.working_plan_exceptions_show",
+      "fields": {
+        "capability_id": "host.exchange.working_plan_exceptions_show",
+        "context_id": "host.exchange.c.working_plan_exceptions_id",
+        "object_id": "host.exchange.o.working_plan_exceptions",
+        "entry": "GET /api/v1/working_plan_exceptions/{workingPlanExceptionId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/working_plan_exceptions/{workingPlanExceptionId}，读取并对照 人员编号和起止日期",
+        "after": "200，返回单项。返回 id、起止日期与时间、breaks 和 providerId。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。返回 id、起止日期与时间、breaks 和 providerId。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的工作日例外",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "startDate",
+              "endDate",
+              "startTime",
+              "endTime",
+              "breaks",
+              "providerId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.pick",
+          "host.exchange.r.working_plan_exceptionsResult",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_show",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_load",
+        "working_plan_exceptions_find",
+        "pick",
+        "select"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.working_plan_exceptions_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。providerId、startDate、endDate，可选 startTime、endTime、breaks。",
+          "服务人员编号和两个日期必须提供，日期严格匹配 Y-m-d 且起日不晚于止日。两端时间都有值时只拒绝起时大于止时，相等不触发该条件。"
+        ],
+        "preparation": [
+          "取得人员编号，选好例外适用的日期范围。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建工作计划例外时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "working_plan_exceptions_new",
+              "working_plan_exceptions_decode"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提供人员编号且起止日期严格符合 Y-m-d，起日不晚于止日",
+            "then": "若起止时刻均非空再检查顺序。相等不触发大于判断",
+            "otherwise": "日期缺失、格式不符或顺序反向时触发异常",
+            "refs": [
+              "working_plan_exceptions_new",
+              "working_plan_exceptions_decode",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_check"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "请求里有 breaks 键",
+            "then": "先将传入值 JSON 编码，随记录写入",
+            "refs": [
+              "working_plan_exceptions_decode",
+              "working_plan_exceptions_save"
+            ],
+            "behavior_id": "host.exchange.b.working_plan_exceptions_new"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "working_plan_exceptions_new",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.working_plan_exceptions_new",
+      "fields": {
+        "capability_id": "host.exchange.working_plan_exceptions_new",
+        "context_id": "host.exchange.c.working_plan_exceptions_create",
+        "object_id": "host.exchange.o.working_plan_exceptions",
+        "entry": "POST /api/v1/working_plan_exceptions",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "providerId、startDate、endDate，可选 startTime、endTime、breaks。",
+        "action": "提交 POST /api/v1/working_plan_exceptions，保存返回的 id 与 人员编号和起止日期",
+        "after": "可按返回编号重新查询。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的工作日例外及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "startDate",
+              "endDate",
+              "startTime",
+              "endTime",
+              "breaks",
+              "providerId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.working_plan_exceptionsKey",
+          "host.exchange.r.working_plan_exceptionsFields",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新工作计划例外，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "working_plan_exceptions_new",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_find",
+              "working_plan_exceptions_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "working_plan_exceptions_new",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_new",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_save",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_find",
+        "request"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.working_plan_exceptions_edit",
+      "fields": {
+        "capability_id": "host.exchange.working_plan_exceptions_edit",
+        "context_id": "host.exchange.c.working_plan_exceptions_id",
+        "object_id": "host.exchange.o.working_plan_exceptions",
+        "entry": "PUT /api/v1/working_plan_exceptions/{workingPlanExceptionId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/working_plan_exceptions/{workingPlanExceptionId}，写入变更并核对返回值",
+        "after": "可按编号重新查询。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的工作日例外。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的工作日例外",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "startDate",
+              "endDate",
+              "startTime",
+              "endTime",
+              "breaks",
+              "providerId"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "update",
+            "detail": "按路径 id 修改工作日例外",
+            "fields": [
+              "startDate",
+              "endDate",
+              "startTime",
+              "endTime",
+              "breaks",
+              "providerId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.working_plan_exceptionsKey",
+          "host.exchange.r.working_plan_exceptionsFields",
+          "host.exchange.r.working_plan_exceptions_window",
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_find",
+              "working_plan_exceptions_show",
+              "working_plan_exceptions_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有工作计划例外",
+            "observation": 2,
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行工作计划例外更新",
+            "observation": 3,
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_find",
+              "working_plan_exceptions_show",
+              "working_plan_exceptions_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有工作计划例外",
+            "observation": 2,
+            "refs": [
+              "working_plan_exceptions_edit",
+              "working_plan_exceptions_save",
+              "working_plan_exceptions_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行工作计划例外更新",
+            "observation": 3,
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "working_plan_exceptions_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_edit",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_save",
+        "working_plan_exceptions_check",
+        "working_plan_exceptions_decode",
+        "working_plan_exceptions_encode",
+        "working_plan_exceptions_find",
+        "request"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.working_plan_exceptions_delete",
+      "fields": {
+        "capability_id": "host.exchange.working_plan_exceptions_delete",
+        "context_id": "host.exchange.c.working_plan_exceptions_id",
+        "object_id": "host.exchange.o.working_plan_exceptions",
+        "entry": "DELETE /api/v1/working_plan_exceptions/{workingPlanExceptionId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/working_plan_exceptions/{workingPlanExceptionId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的工作日例外",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原工作计划例外确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "working_plan_exceptions_delete",
+              "working_plan_exceptions_remove",
+              "working_plan_exceptions_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原工作计划例外确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "working_plan_exceptions_delete",
+              "working_plan_exceptions_remove",
+              "working_plan_exceptions_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "working_plan_exceptions_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "working_plan_exceptions_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "working_plan_exceptions_delete",
+        "working_plan_exceptionsRoute",
+        "path",
+        "working_plan_exceptions_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "working_plan_exceptions_remove"
+      ],
+      "gaps": [
+        "这里的接口方法没有明确调用同步与订阅通知，不能按其他写入入口类推。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.exchange.c.time",
+      "fields": {
+        "actor": "查询可约时间的外部客户端",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "有效的 serviceId 和 providerId",
+          "未给日期时取调用当日。"
+        ],
+        "preparation": [
+          "先取得服务与服务人员编号并选定日期。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "a",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "已取得有效的 providerId 和 serviceId",
+            "then": "用人员及服务资料计算指定日期可选时间，查询本身不预占",
+            "refs": [
+              "times",
+              "calc"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "date 缺省或按 PHP 求值为假",
+            "then": "使用服务器当天的 Y-m-d",
+            "otherwise": "有值时按传入日期计算。人员时区仍影响提前量和上限",
+            "refs": [
+              "times"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "state",
+            "when": "当日被整天封锁",
+            "then": "不返回可用时刻",
+            "refs": [
+              "times",
+              "calc",
+              "ref_8d6cfe7ff916e0294f18"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "服务接待人数大于 1",
+            "then": "按服务时长和间隔遍历完整空段，排除其他服务占用及同服务已满的起点",
+            "otherwise": "走单人空档计算，再按时长生成起点",
+            "refs": [
+              "calc",
+              "many",
+              "countBusy"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "该日存在人员例外",
+            "then": "覆盖常规星期计划。没有开始时刻的日期键对应休息日，不产生起点",
+            "otherwise": "没有该日期键时取周计划当天安排",
+            "refs": [
+              "single",
+              "many",
+              "ref_b06d70e9da7cc0d07fa6"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "候选起点不晚于人员当地当前时刻加提前分钟数",
+            "then": "剔除该起点，等于边界也剔除",
+            "refs": [
+              "calc",
+              "ref_012fe90190de2f416b66"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "人员当地现在加未来天数严格晚于按默认时区解析的选定日期",
+            "then": "保留通过先前检查的时刻",
+            "otherwise": "相等或超过该上限，返回空数组",
+            "refs": [
+              "calc",
+              "ref_ed52f106d406f22e460e"
+            ],
+            "behavior_id": "host.exchange.b.availability"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "当前查询没有任何可用时刻",
+            "then": "读取空数组，不产生预约编号",
+            "refs": [
+              "times",
+              "calc"
+            ],
+            "behavior_id": "host.exchange.b.none"
+          }
+        ]
+      },
+      "refs": [
+        "a",
+        "times",
+        "calc",
+        "route",
+        "decl",
+        "auth",
+        "denied",
+        "json",
+        "fail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.exchange.b.availability",
+      "fields": {
+        "capability_id": "host.exchange.availability",
+        "context_id": "host.exchange.c.time",
+        "object_id": "host.exchange.o.slot",
+        "entry": "GET /api/v1/availabilities",
+        "before": "人员与服务均存在",
+        "input": "providerId、serviceId、date",
+        "action": "按服务和人员查询可选时间",
+        "after": "收到可选时间后可另行提交预约，查询没有预占步骤。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "计算得到时隙",
+            "where": "响应数组",
+            "what": "200，返回可用时间"
+          },
+          {
+            "outcome": "empty",
+            "when": "计算结果为空",
+            "where": "响应数组",
+            "what": "没有可选时隙"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.exchange.o.slot",
+            "access": "read",
+            "detail": "按日、服务和人员计算",
+            "fields": [
+              "date",
+              "providerId",
+              "serviceId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.settings.o.business",
+            "access": "read",
+            "fields": [
+              "book_advance_timeout",
+              "future_booking_limit"
+            ],
+            "detail": "计算提前量与最远可预约日期，运行时回退值为 0 分钟和 90 天"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id",
+              "duration",
+              "slot_interval",
+              "attendants_number"
+            ],
+            "detail": "按所选服务的时长、间隔和人数分支计算"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "timezone"
+            ],
+            "detail": "取得人员和本地时区，再计算窗口"
+          },
+          {
+            "object_id": "host.staff.o.plan",
+            "access": "read",
+            "fields": [
+              "id_users",
+              "working_plan"
+            ],
+            "detail": "先按星期取常规工作安排"
+          },
+          {
+            "object_id": "host.exchange.o.working_plan_exceptions",
+            "access": "read",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ],
+            "detail": "按人员、日期取例外覆盖周安排"
+          },
+          {
+            "object_id": "host.exchange.o.blocked_periods",
+            "access": "read",
+            "fields": [
+              "start_datetime",
+              "end_datetime"
+            ],
+            "detail": "判断整日封锁并取局部封锁"
+          },
+          {
+            "object_id": "host.exchange.o.unavailabilities",
+            "access": "read",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime"
+            ],
+            "detail": "扣除同一人员在该日的不可用时间"
+          },
+          {
+            "object_id": "host.exchange.o.appointments",
+            "access": "read",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "id_services"
+            ],
+            "detail": "单人扣除占用。多人的起点需分别检查其他服务和同一服务剩余人数"
+          }
+        ],
+        "rule_ids": [
+          "host.exchange.r.apiAuth",
+          "host.exchange.r.date",
+          "host.exchange.r.failure"
+        ]
+      },
+      "refs": [
+        "a",
+        "times",
+        "calc",
+        "route",
+        "decl",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "ref_012fe90190de2f416b66",
+        "ref_ed52f106d406f22e460e",
+        "countBusy",
+        "ref_36625e1600da00c04620",
+        "single",
+        "many",
+        "ref_b06d70e9da7cc0d07fa6",
+        "ref_8d6cfe7ff916e0294f18",
+        "ref_8b7b8898689eea4a718a",
+        "ref_0b6aa292507c442c4378",
+        "ref_8ad88af3e38edd43591a",
+        "ref_d99493d8dfad5aef4070",
+        "ref_65fd464565a0599cae60"
+      ],
+      "gaps": [
+        "未看到预约页面停用开关或公开人员服务匹配检查在此处直接运行，不能以 API 结果推断访客页面可预约。"
+      ]
+    }
+  ],
+  "flows": [],
+  "notes": [
+    {
+      "tickets": [],
+      "ids": [
+        "host.exchange.x.appointments_list",
+        "host.exchange.x.appointments_show",
+        "host.exchange.x.appointments_new",
+        "host.exchange.x.appointments_edit",
+        "host.exchange.x.appointments_delete",
+        "host.exchange.x.unavailabilities_list",
+        "host.exchange.x.unavailabilities_show",
+        "host.exchange.x.unavailabilities_new",
+        "host.exchange.x.unavailabilities_edit",
+        "host.exchange.x.unavailabilities_delete",
+        "host.exchange.x.blocked_periods_list",
+        "host.exchange.x.blocked_periods_show",
+        "host.exchange.x.blocked_periods_new",
+        "host.exchange.x.blocked_periods_edit",
+        "host.exchange.x.blocked_periods_delete",
+        "host.exchange.x.working_plan_exceptions_list",
+        "host.exchange.x.working_plan_exceptions_show",
+        "host.exchange.x.working_plan_exceptions_new",
+        "host.exchange.x.working_plan_exceptions_edit",
+        "host.exchange.x.working_plan_exceptions_delete",
+        "host.exchange.x.availability"
+      ],
+      "reason": "重查本地契约，原引证截在外部说明链接处，已逐项改指 servers 中的 API 前缀。交互仍按契约相对路径登记，实际请求由前缀和路由确认。区分同名的页面重定向与版本化预约集合。"
+    },
+    {
+      "tickets": [
+        "Q-2e51db06e2998aa8",
+        "Q-5908c9d36c981259",
+        "Q-71935e7933210d74",
+        "Q-c1e2e7a8f3a15308",
+        "Q-f881de3f532ac014",
+        "Q-41ae8d6cfd03d5b4"
+      ],
+      "ids": [
+        "host.exchange.c.appointments",
+        "host.exchange.b.appointments_list",
+        "host.exchange.c.appointments_id",
+        "host.exchange.b.appointments_show",
+        "host.exchange.c.appointments_create",
+        "host.exchange.b.appointments_new",
+        "host.exchange.b.appointments_edit",
+        "host.exchange.b.appointments_delete"
+      ],
+      "reason": "沿预约资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。验证 start、end 的缺键与传空，列表的 aggregates 和 with 先后顺序，补充实际保存后异常的局部分支。"
+    },
+    {
+      "tickets": [
+        "Q-68fb89475993cba4",
+        "Q-6c6727e08b7d08c9",
+        "Q-77075f0922b3def6",
+        "Q-8e742a80b864af6f",
+        "Q-cb2d824ba5e760c9",
+        "Q-9c9228638e348d91"
+      ],
+      "ids": [
+        "host.exchange.c.unavailabilities",
+        "host.exchange.b.unavailabilities_list",
+        "host.exchange.c.unavailabilities_id",
+        "host.exchange.b.unavailabilities_show",
+        "host.exchange.c.unavailabilities_create",
+        "host.exchange.b.unavailabilities_new",
+        "host.exchange.b.unavailabilities_edit",
+        "host.exchange.b.unavailabilities_delete"
+      ],
+      "reason": "沿不可用事件资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。确认按事件类型及人员查找，区分订阅触发与日历弹窗行为。"
+    },
+    {
+      "tickets": [
+        "Q-3803d588c0defa37",
+        "Q-5c4e094c5f63174b",
+        "Q-9036388294c60c6a",
+        "Q-a62ff1db9cc6f923",
+        "Q-c73559c617f2ac3b",
+        "Q-86b495d52a889932"
+      ],
+      "ids": [
+        "host.exchange.c.blocked_periods",
+        "host.exchange.b.blocked_periods_list",
+        "host.exchange.c.blocked_periods_id",
+        "host.exchange.b.blocked_periods_show",
+        "host.exchange.c.blocked_periods_create",
+        "host.exchange.b.blocked_periods_new",
+        "host.exchange.b.blocked_periods_edit",
+        "host.exchange.b.blocked_periods_delete"
+      ],
+      "reason": "沿封锁时段资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。对照查询日期和持续占用的不同含义。"
+    },
+    {
+      "tickets": [
+        "Q-07de8b2e3fde2dbe",
+        "Q-2106eb702f697ba3",
+        "Q-474fbec74a57a5ea",
+        "Q-6ddb0c907492b4bb",
+        "Q-f44838352f3ab6a0",
+        "Q-f66505c1d6e44b80"
+      ],
+      "ids": [
+        "host.exchange.c.working_plan_exceptions",
+        "host.exchange.b.working_plan_exceptions_list",
+        "host.exchange.c.working_plan_exceptions_id",
+        "host.exchange.b.working_plan_exceptions_show",
+        "host.exchange.c.working_plan_exceptions_create",
+        "host.exchange.b.working_plan_exceptions_new",
+        "host.exchange.b.working_plan_exceptions_edit",
+        "host.exchange.b.working_plan_exceptions_delete"
+      ],
+      "reason": "沿工作计划例外资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。例外用区间交叠，封锁用范围内包含。此入口没有推定订阅。"
+    },
+    {
+      "tickets": [
+        "Q-2ab374c803fab51a"
+      ],
+      "ids": [
+        "host.exchange.c.time",
+        "host.exchange.b.availability"
+      ],
+      "reason": "按具体日期沿空档计算回到排班、例外、不可用、占用、封锁和前后时限。单人和多人分支都能消费同一个日期例外。"
+    }
+  ]
+}

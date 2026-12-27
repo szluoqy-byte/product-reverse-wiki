@@ -1,0 +1,139 @@
+{
+  "version": "v0.9.0",
+  "upstream": "https://github.com/DeusData/codebase-memory-mcp/tree/b637e3330c96cfe452da623db068c241aaa3ec01",
+  "license": "MIT",
+  "asset": "codebase-memory-mcp-darwin-arm64.tar.gz",
+  "sha256": "faa02f0404230c451a9812230394481948f80183801fa5bf67044b41c2f25ed4",
+  "index": {
+    "web": {
+      "nodes": 3187,
+      "edges": 14240,
+      "status": "indexed",
+      "commit": "ca185ae6221dbe365f683bf5f339e8e949eb7000"
+    },
+    "api": {
+      "nodes": 1633,
+      "edges": 7550,
+      "status": "indexed",
+      "commit": "226abcdc12baa65f2f1cf4f49f2733d4319b7324"
+    },
+    "examplefrontend": {
+      "nodes": 18,
+      "edges": 17,
+      "status": "indexed",
+      "source": "import requests\ndef all_books():\n    return requests.get(\"http://books:8000/api/books\")\n"
+    },
+    "examplebackend": {
+      "nodes": 19,
+      "edges": 23,
+      "status": "indexed",
+      "source": "from flask import Flask\napp = Flask(__name__)\n\n@app.get(\"/api/books\")\ndef list_books():\n    return []\n"
+    }
+  },
+  "cross-repo-intelligence": {
+    "web->api": {
+      "status": "success",
+      "projects_scanned": 1,
+      "cross_http_calls": 0,
+      "total_cross_edges": 0
+    },
+    "api->web": {
+      "status": "success",
+      "projects_scanned": 1,
+      "cross_http_calls": 0,
+      "total_cross_edges": 0
+    },
+    "examplefrontend->examplebackend": {
+      "status": "success",
+      "projects_scanned": 1,
+      "cross_http_calls": 1,
+      "total_cross_edges": 1
+    }
+  },
+  "diagnostics": {
+    "web": {
+      "select n.name,n.file_path,n.start_line from nodes n where n.name like '%addVisit%' or n.name = 'visitSchema' order by 2": [
+        [
+          "addVisit",
+          "src/app/pets/pet-list/pet-list.component.ts",
+          55
+        ],
+        [
+          "visitSchema",
+          "src/app/visits/visit-form.ts",
+          15
+        ],
+        [
+          "addVisit",
+          "src/app/visits/visit.service.ts",
+          61
+        ]
+      ],
+      "select n.name,n.file_path,e.type,nt.name,nt.file_path from edges e join nodes n on n.id=e.source_id join nodes nt on nt.id=e.target_id where n.name='addVisitToOwner' and nt.name='saveVisit'": [],
+      "select substr(n.file_path,1,4),count(*) from edges e join nodes n on n.id=e.source_id where e.type='HTTP_CALLS' group by 1": [
+        [
+          "docs",
+          19
+        ],
+        [
+          "e2e/",
+          2
+        ]
+      ],
+      "select count(*) from nodes where label='Route' and name like '%owners%pets%visits%'": [
+        [
+          0
+        ]
+      ],
+      "select count(*) from edges where type like 'CROSS_%'": [
+        [
+          0
+        ]
+      ]
+    },
+    "api": {
+      "select n.name,n.file_path,n.start_line from nodes n where n.name like '%addVisit%' or n.name = 'visitSchema' order by 2": [
+        [
+          "addVisit",
+          "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+          97
+        ],
+        [
+          "addVisitToOwner",
+          "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+          172
+        ],
+        [
+          "addVisit",
+          "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+          74
+        ]
+      ],
+      "select n.name,n.file_path,e.type,nt.name,nt.file_path from edges e join nodes n on n.id=e.source_id join nodes nt on nt.id=e.target_id where n.name='addVisitToOwner' and nt.name='saveVisit'": [
+        [
+          "addVisitToOwner",
+          "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+          "CALLS",
+          "saveVisit",
+          "src/main/java/org/springframework/samples/petclinic/service/ClinicService.java"
+        ]
+      ],
+      "select substr(n.file_path,1,4),count(*) from edges e join nodes n on n.id=e.source_id where e.type='HTTP_CALLS' group by 1": [
+        [
+          "src/",
+          13
+        ]
+      ],
+      "select count(*) from nodes where label='Route' and name like '%owners%pets%visits%'": [
+        [
+          0
+        ]
+      ],
+      "select count(*) from edges where type like 'CROSS_%'": [
+        [
+          0
+        ]
+      ]
+    }
+  }
+}

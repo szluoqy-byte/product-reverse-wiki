@@ -1,0 +1,4247 @@
+{
+  "format": "revision.v1",
+  "task": "timeoff",
+  "base_digest": "27eda8161975cc53325a2a2d8ec337e68d63d72a7dbbcb8786a025ddf6b81183",
+  "inspection_digest": "4febb2ae5b2eca8b6f44786c868e94e7d7f64b3cf5d9fe57eb917a912ed6bd6d",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "blockWrite0": {
+      "repo": "app",
+      "path": "application/models/Blocked_periods_model.php",
+      "start": 119,
+      "end": 129,
+      "anchor": "protected function insert(array $blocked_period): int"
+    },
+    "afterWrite": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 54,
+      "end": 65,
+      "anchor": "public function trigger(string $action, array $payload)"
+    },
+    "deliveryError": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 85,
+      "end": 104,
+      "anchor": "$response = $client->post($webhook['url'], ["
+    },
+    "blockWrite1": {
+      "repo": "app",
+      "path": "application/models/Blocked_periods_model.php",
+      "start": 140,
+      "end": 149,
+      "anchor": "protected function update(array $blocked_period): int"
+    },
+    "blockWrite2": {
+      "repo": "app",
+      "path": "application/models/Blocked_periods_model.php",
+      "start": 158,
+      "end": 161,
+      "anchor": "public function delete(int $blocked_period_id): void"
+    },
+    "httpErrors": {
+      "repo": "app",
+      "path": "application/helpers/http_helper.php",
+      "start": 172,
+      "end": 190,
+      "anchor": "if ($is_sensitive && !($e instanceof InvalidArgumentException)) {"
+    },
+    "awayWrite0": {
+      "repo": "app",
+      "path": "application/models/Unavailabilities_model.php",
+      "start": 188,
+      "end": 205,
+      "anchor": "protected function insert(array $unavailability): int"
+    },
+    "awayWrite1": {
+      "repo": "app",
+      "path": "application/models/Unavailabilities_model.php",
+      "start": 212,
+      "end": 221,
+      "anchor": "protected function update(array $unavailability): int"
+    },
+    "awayWrite2": {
+      "repo": "app",
+      "path": "application/models/Unavailabilities_model.php",
+      "start": 230,
+      "end": 233,
+      "anchor": "public function delete(int $unavailability_id): void"
+    },
+    "exceptWrite0": {
+      "repo": "app",
+      "path": "application/models/Working_plan_exceptions_model.php",
+      "start": 136,
+      "end": 146,
+      "anchor": "protected function insert(array $working_plan_exception): int"
+    },
+    "exceptWrite1": {
+      "repo": "app",
+      "path": "application/models/Working_plan_exceptions_model.php",
+      "start": 157,
+      "end": 170,
+      "anchor": "protected function update(array $working_plan_exception): int"
+    },
+    "exceptWrite2": {
+      "repo": "app",
+      "path": "application/models/Working_plan_exceptions_model.php",
+      "start": 179,
+      "end": 182,
+      "anchor": "public function delete(int $working_plan_exception_id): void"
+    },
+    "methods": {
+      "repo": "app",
+      "path": "application/controllers/Calendar.php",
+      "start": 608,
+      "end": 646,
+      "anchor": "$provider = $this->providers_model->find($provider_id);"
+    },
+    "tableSelect": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 454,
+      "end": 461,
+      "anchor": "if ($target.hasClass('fc-blocked-period')) {"
+    },
+    "customContent": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_event_popover.js",
+      "start": 225,
+      "end": 252,
+      "anchor": "function buildWorkingPlanExceptionPopover(info, displayEdit, displayDelete) "
+    },
+    "customButtons": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_event_popover.js",
+      "start": 154,
+      "end": 163,
+      "anchor": "function createPopoverButtons(displayEdit, displayDelete) {"
+    },
+    "tableEvent": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 995,
+      "end": 1025,
+      "anchor": "if (workingPlanExceptions.hasOwnProperty(selDayDate)) {"
+    },
+    "tableWire": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 1617,
+      "end": 1621,
+      "anchor": "$calendar.on('click', '.edit-popover', onEditPopoverClick);"
+    },
+    "tableBranch": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 422,
+      "end": 437,
+      "anchor": "function onDeletePopoverClick() {"
+    },
+    "tableFlag": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 88,
+      "end": 100,
+      "anchor": "function isUnavailability(eventData) {"
+    },
+    "tableChoices": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 341,
+      "end": 354,
+      "anchor": "function handleDeleteAppointment(appointmentId) {"
+    },
+    "standardCase": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_default_view.js",
+      "start": 132,
+      "end": 134,
+      "anchor": "function isWorkingPlanException(eventData) {"
+    },
+    "standardAction": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_default_view.js",
+      "start": 330,
+      "end": 343,
+      "anchor": "function onDeletePopoverClick() {"
+    },
+    "tablePop": {
+      "repo": "app",
+      "path": "assets/js/utils/calendar_table_view.js",
+      "start": 474,
+      "end": 484,
+      "anchor": "$target.popover({"
+    }
+  },
+  "records": [
+    {
+      "dimension": "contexts",
+      "id": "host.timeoff.c.block",
+      "fields": {
+        "actor": "可维护封锁时段的后台人员",
+        "configuration": [
+          "PRIV_BLOCKED_PERIODS 的 view、add、edit、delete 分别决定查看、新增、更改、删除。"
+        ],
+        "prerequisites": [
+          "已有后台会话，能查看封锁时段页。"
+        ],
+        "preparation": [
+          "准备可辨别的名称、起止日期时间及原因。更改和删除先从列表选择。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有封锁时段资源的查看权限（view）",
+            "then": "进入封锁时段查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "blockList"
+            ],
+            "behavior_id": "host.timeoff.b.block_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有封锁时段资源的查看权限（view）",
+            "then": "进入封锁时段查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "blockFind"
+            ],
+            "behavior_id": "host.timeoff.b.block_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有封锁时段资源的新增权限（add）",
+            "then": "进入封锁时段新增处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "blockNew"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有封锁时段资源的编辑权限（edit）",
+            "then": "进入封锁时段编辑处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "blockEdit"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有封锁时段资源的删除权限（delete）",
+            "then": "进入封锁时段删除处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "blockDelete"
+            ],
+            "behavior_id": "host.timeoff.b.block_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中没有已有编号",
+            "then": "模型校验后插入记录并返回新编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "blockNew",
+              "blockFields",
+              "blockSave",
+              "blockWrite0"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "submit",
+            "kind": "time",
+            "when": "先聚焦开始时间后修改，备份值和结束时间均存在",
+            "then": "结束值变为原结束值加上原结束与备份开始的差值。提交前重新确认",
+            "otherwise": "没有备份或结束时间则直接返回",
+            "refs": [
+              "shift"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "必填项有值且开始严格早于结束",
+            "then": "按是否已有编号发起保存",
+            "otherwise": "留在页面提示，时间相等也不通过",
+            "refs": [
+              "validate",
+              "form",
+              "post",
+              "bpost"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "名称、起止齐备，格式有效且开始严格早于结束",
+            "then": "通过封锁时间校验",
+            "otherwise": "保存前拒绝不合法的起止或必填数据",
+            "refs": [
+              "blockSave",
+              "blockGate"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "blockNew",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.block_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中保留了已有编号",
+            "then": "模型校验后更新原编号并返回该编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "blockEdit",
+              "blockFields",
+              "blockSave",
+              "blockWrite1"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "submit",
+            "kind": "time",
+            "when": "先聚焦开始时间后修改，备份值和结束时间均存在",
+            "then": "结束值变为原结束值加上原结束与备份开始的差值。提交前重新确认",
+            "otherwise": "没有备份或结束时间则直接返回",
+            "refs": [
+              "shift"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "必填项有值且开始严格早于结束",
+            "then": "按是否已有编号发起保存",
+            "otherwise": "留在页面提示，时间相等也不通过",
+            "refs": [
+              "validate",
+              "form",
+              "post",
+              "bpost"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "名称、起止齐备，格式有效且开始严格早于结束",
+            "then": "通过封锁时间校验",
+            "otherwise": "保存前拒绝不合法的起止或必填数据",
+            "refs": [
+              "blockSave",
+              "blockGate"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "blockEdit",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.block_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "以正整数形式提供目标封锁时段编号",
+            "then": "先定位原记录，再按原编号删除",
+            "otherwise": "不通过正整数检查时产生参数异常",
+            "refs": [
+              "blockDelete",
+              "blockRead",
+              "blockWrite2"
+            ],
+            "behavior_id": "host.timeoff.b.block_delete"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "blockDelete",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.block_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "通过查看许可且编号为正整数",
+            "then": "按编号读取封锁时段",
+            "otherwise": "无效编号触发参数异常",
+            "refs": [
+              "blockFind",
+              "blockRead"
+            ],
+            "behavior_id": "host.timeoff.b.block_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "省略分页、排序参数",
+            "then": "默认 limit 1000、offset 0、按 update_datetime DESC。传值后 limit 至少 1，offset 至少 0",
+            "refs": [
+              "blockList"
+            ],
+            "behavior_id": "host.timeoff.b.block_list"
+          },
+          {
+            "stage": "entry",
+            "kind": "data",
+            "when": "当前页已达到页面的读取上限",
+            "then": "提供继续加载，每次上限增加 20",
+            "refs": [
+              "filter",
+              "get",
+              "more",
+              "bsearch"
+            ],
+            "behavior_id": "host.timeoff.b.block_list"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "当前未在编辑且点击了缓存列表内的条目",
+            "then": "按结果内数值编号载入可编辑资料",
+            "otherwise": "编辑状态禁用筛选，不切换条目",
+            "refs": [
+              "choose",
+              "display"
+            ],
+            "behavior_id": "host.timeoff.b.select"
+          },
+          {
+            "stage": "submit",
+            "kind": "time",
+            "when": "补齐必填并保证开始早于结束",
+            "then": "才能重新走提交",
+            "refs": [
+              "validate",
+              "form"
+            ],
+            "behavior_id": "host.timeoff.b.fix"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "取消编辑时保留了已有编号",
+            "then": "按编号重新选择，恢复原条目资料",
+            "refs": [
+              "cancel",
+              "select",
+              "choose"
+            ],
+            "behavior_id": "host.timeoff.b.cancel"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "在删除对话框确认",
+            "then": "发出原编号的删除操作",
+            "otherwise": "取消只关闭对话框",
+            "refs": [
+              "dialog",
+              "deleted",
+              "bdelete"
+            ],
+            "behavior_id": "host.timeoff.b.block_delete"
+          }
+        ]
+      },
+      "refs": [
+        "page",
+        "blockList",
+        "blockNew",
+        "blockEdit",
+        "blockDelete",
+        "choose",
+        "add"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.block_new",
+      "fields": {
+        "capability_id": "host.timeoff.block_new",
+        "context_id": "host.timeoff.c.block",
+        "object_id": "host.timeoff.o.block",
+        "entry": "封锁时段 → Add",
+        "before": "具备封锁时段新增权限。不传 id。",
+        "input": "名称、起止日期时间和备注，不传 id",
+        "action": "默认今天零点到次日零点。输入名称和备注，确认起止值，点击保存。",
+        "after": "触发封锁时段 Webhook。页面成功后清空搜索并用返回编号选中重查结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。页面显示保存提示并重查。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必填未填或开始不早于结束",
+            "where": "当前表单",
+            "what": "字段标红，显示提示，停止提交。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "access": "create",
+            "detail": "不传 id，保存名称、起止日期时间和备注",
+            "fields": [
+              "name",
+              "start_datetime",
+              "end_datetime",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.block",
+          "host.timeoff.r.autoEnd"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "无原编号，新建后能按返回编号定位，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "blockNew",
+              "blockSave",
+              "blockWrite0"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "没有独立新增权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "blockNew"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "blockNew",
+              "blockGate",
+              "blockSave"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "仅当本地插入确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 3,
+            "refs": [
+              "blockNew",
+              "blockWrite0",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "blockNew",
+        "blockSave",
+        "blockFields",
+        "blockGate",
+        "bpost",
+        "form",
+        "validate",
+        "post",
+        "shift",
+        "add",
+        "blockWrite0",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.block_edit",
+      "fields": {
+        "capability_id": "host.timeoff.block_edit",
+        "context_id": "host.timeoff.c.block",
+        "object_id": "host.timeoff.o.block",
+        "entry": "封锁时段 → 点击已有行",
+        "before": "具备封锁时段编辑权限。保留已有 id。",
+        "input": "名称、起止日期时间和备注，保留已有 id",
+        "action": "输入名称和备注，确认起止值，点击保存。",
+        "after": "触发封锁时段 Webhook。页面成功后清空搜索并用返回编号选中重查结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。页面显示保存提示并重查。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必填未填或开始不早于结束",
+            "where": "当前表单",
+            "what": "字段标红，显示提示，停止提交。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "access": "update",
+            "detail": "保留已有 id，保存名称、起止日期时间和备注",
+            "fields": [
+              "name",
+              "start_datetime",
+              "end_datetime",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.block",
+          "host.timeoff.r.autoEnd"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "按存在的原编号修改，资料变更且记录仍存在，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "blockEdit",
+              "blockSave",
+              "blockWrite1"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "没有独立编辑权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "blockEdit"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "blockEdit",
+              "blockGate",
+              "blockSave"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "仅当本地更新确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 3,
+            "refs": [
+              "blockEdit",
+              "blockWrite1",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "blockEdit",
+        "blockSave",
+        "blockFields",
+        "blockGate",
+        "bpost",
+        "form",
+        "validate",
+        "post",
+        "shift",
+        "choose",
+        "edit",
+        "cancel",
+        "blockWrite1",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.block_delete",
+      "fields": {
+        "capability_id": "host.timeoff.block_delete",
+        "context_id": "host.timeoff.c.block",
+        "object_id": "host.timeoff.o.block",
+        "entry": "记录详情 → Delete",
+        "before": "具备封锁时段删除权限且目标在管理范围内",
+        "input": "blocked_period_id 为正整数",
+        "action": "点击删除，在确认框选择 Delete。",
+        "after": "确认后删除并触发删除 Webhook，页面提示并按当前关键字重查。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除路径完成",
+            "where": "响应",
+            "what": "success 为真。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在确认框取消",
+            "where": "页面",
+            "what": "关闭确认框，不发删除请求。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号无效",
+            "where": "服务响应",
+            "what": "异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "access": "delete",
+            "detail": "确认后删除并触发删除 Webhook，页面提示并按当前关键字重查。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          }
+        ],
+        "rule_ids": [],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "当前角色无此项删除权，写入前即被拒绝",
+            "observation": 3,
+            "refs": [
+              "blockDelete"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "已有记录按原编号实际删除，且后续处理完成",
+            "observation": 0,
+            "refs": [
+              "blockDelete",
+              "blockWrite2"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "仅当本地删除确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 4,
+            "refs": [
+              "blockDelete",
+              "blockWrite2",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.timeoff.o.block",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "存在的封锁期在对话框取消时不发删除",
+            "observation": 1,
+            "refs": [
+              "dialog",
+              "deleted",
+              "bdelete"
+            ],
+            "outcome": "cancelled"
+          }
+        ]
+      },
+      "refs": [
+        "blockDelete",
+        "page",
+        "dialog",
+        "deleted",
+        "bdelete",
+        "blockWrite2",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": [
+        "该删除方法没有检查影响行数。处理成功仍需独立回查原编号，不能仅按响应确认消失。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.block_find",
+      "fields": {
+        "capability_id": "host.timeoff.block_find",
+        "context_id": "host.timeoff.c.block",
+        "object_id": "host.timeoff.o.block",
+        "entry": "GET /blocked_periods/find",
+        "before": "可查看目标记录",
+        "input": "blocked_period_id 为正整数",
+        "action": "按目标编号读取，逐项核对名称、起止日期时间和备注",
+        "after": "取得同一条记录的当前内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号存在且可查看",
+            "where": "JSON 响应",
+            "what": "返回名称、起止日期时间和备注。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号不是有效正整数",
+            "where": "服务响应",
+            "what": "编号无效，进入异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "invalid",
+            "when": "查询已删除的有效正整数编号且未复用",
+            "where": "处理响应",
+            "what": "输入编号通过格式检查但存储查无该记录，参数异常返回 400"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.block",
+            "access": "read",
+            "detail": "按编号读取名称、起止日期时间和备注",
+            "fields": [
+              "id",
+              "name",
+              "start_datetime",
+              "end_datetime",
+              "notes"
+            ]
+          }
+        ],
+        "rule_ids": []
+      },
+      "refs": [
+        "blockFind",
+        "blockRead",
+        "page",
+        "bfind",
+        "httpErrors"
+      ],
+      "gaps": [
+        "独立客户端的 find 用 POST，接收端要求 GET。此处按接收端描述，未证明客户端能调用成功。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.timeoff.c.away",
+      "fields": {
+        "actor": "可管理指定人员日程的成员",
+        "configuration": [
+          "查看、新增、编辑、删除分别要求预约资源 view、add、edit、delete。",
+          "服务人员限本人，秘书限所支持人员，其他角色还需对应动作许可。"
+        ],
+        "prerequisites": [
+          "已有人员编号，已有事件须属于允许范围。"
+        ],
+        "preparation": [
+          "准备起止时间和备注，修改时保留已有不可用编号。服务人员经独立维护入口写入时人员编号重设为本人。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有预约资源的查看权限（view）",
+            "then": "进入人员不可用查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "awayList"
+            ],
+            "behavior_id": "host.timeoff.b.away_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有预约资源的查看权限（view）",
+            "then": "进入人员不可用查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "awayFind"
+            ],
+            "behavior_id": "host.timeoff.b.away_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有预约资源的新增权限（add）",
+            "then": "进入人员不可用新增处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "awayNew"
+            ],
+            "behavior_id": "host.timeoff.b.away_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有预约资源的编辑权限（edit）",
+            "then": "进入人员不可用编辑处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "awayEdit"
+            ],
+            "behavior_id": "host.timeoff.b.away_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有预约资源的删除权限（delete）",
+            "then": "进入人员不可用删除处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "awayDelete"
+            ],
+            "behavior_id": "host.timeoff.b.away_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中没有已有编号",
+            "then": "模型校验后插入记录并返回新编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "awayNew",
+              "awayFields",
+              "awaySave",
+              "awayWrite0"
+            ],
+            "behavior_id": "host.timeoff.b.away_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "当前角色是服务人员",
+            "then": "由接收端把所属人员设为本人，再按可管范围检查目标人员",
+            "otherwise": "其他角色仍检查人员范围，秘书只可操作所支持人员",
+            "refs": [
+              "awayNew",
+              "manage",
+              "canWrite"
+            ],
+            "behavior_id": "host.timeoff.b.away_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "起止有效、跨度至少五分钟且人员编号对应服务人员",
+            "then": "通过时长和归属校验",
+            "otherwise": "小于五分钟、缺少有效人员或时间格式无效会触发参数异常",
+            "refs": [
+              "awaySave",
+              "awayGate",
+              "awayDuration",
+              "duration"
+            ],
+            "behavior_id": "host.timeoff.b.away_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "awayNew",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.away_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中保留了已有编号",
+            "then": "模型校验后更新原编号并返回该编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "awayEdit",
+              "awayFields",
+              "awaySave",
+              "awayWrite1"
+            ],
+            "behavior_id": "host.timeoff.b.away_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "当前角色是服务人员",
+            "then": "由接收端把所属人员设为本人，再按可管范围检查已有事件和目标人员",
+            "otherwise": "其他角色仍检查人员范围，秘书只可操作所支持人员",
+            "refs": [
+              "awayEdit",
+              "manage",
+              "canWrite"
+            ],
+            "behavior_id": "host.timeoff.b.away_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "起止有效、跨度至少五分钟且人员编号对应服务人员",
+            "then": "通过时长和归属校验",
+            "otherwise": "小于五分钟、缺少有效人员或时间格式无效会触发参数异常",
+            "refs": [
+              "awaySave",
+              "awayGate",
+              "awayDuration",
+              "duration"
+            ],
+            "behavior_id": "host.timeoff.b.away_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "awayEdit",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.away_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "以正整数形式提供目标人员不可用编号",
+            "then": "先定位原记录，再按原编号删除",
+            "otherwise": "不通过正整数检查时产生参数异常",
+            "refs": [
+              "awayDelete",
+              "awayRead",
+              "awayWrite2"
+            ],
+            "behavior_id": "host.timeoff.b.away_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "原记录在可管理范围内。本人或秘书所支持的服务人员，其他角色按动作许可判断",
+            "then": "方可删除已定位的记录",
+            "otherwise": "人员越出可管范围返回 403",
+            "refs": [
+              "awayDelete",
+              "manage",
+              "canWrite"
+            ],
+            "behavior_id": "host.timeoff.b.away_delete"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "写入后取得的订阅包含当前动作",
+            "then": "尝试向相应订阅发送本次资料。网络调用内部捕获的异常只记录日志",
+            "otherwise": "没有匹配动作时不发此请求",
+            "refs": [
+              "awayDelete",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "behavior_id": "host.timeoff.b.away_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "通过查看许可且编号为正整数",
+            "then": "按编号读取人员不可用",
+            "otherwise": "无效编号触发参数异常",
+            "refs": [
+              "awayFind",
+              "awayRead"
+            ],
+            "behavior_id": "host.timeoff.b.away_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "授权步骤找不到该事件或不可管理其人员",
+            "then": "先返回 403，未进入不可用详情读取",
+            "otherwise": "满足范围后还按不可用标记查询，若不是不可用类型则不会当作普通预约返回",
+            "refs": [
+              "awayFind",
+              "canWrite",
+              "manage"
+            ],
+            "behavior_id": "host.timeoff.b.away_find"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "使用服务人员或秘书账号读取",
+            "then": "在已分页结果内保留本人或所支持人员的事件，当前页可能为空",
+            "otherwise": "其他角色通过查看许可后不再走这两类过滤",
+            "refs": [
+              "awayList",
+              "awaySearch",
+              "awayFilter"
+            ],
+            "behavior_id": "host.timeoff.b.away_list"
+          }
+        ]
+      },
+      "refs": [
+        "awayList",
+        "awayFilter",
+        "awayNew",
+        "awayEdit",
+        "awayDelete",
+        "canWrite",
+        "manage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_new",
+      "fields": {
+        "capability_id": "host.timeoff.away_new",
+        "context_id": "host.timeoff.c.away",
+        "object_id": "host.timeoff.o.away",
+        "entry": "POST /unavailabilities/store",
+        "before": "具备预约新增权限。不传 id。",
+        "input": "人员、起止日期时间、位置和备注，不传 id",
+        "action": "提交人员、时段、位置和备注，服务人员写入时服务端把人员限定为本人。",
+        "after": "请求同步并触发不可用 Webhook。外部系统最终结果待核查。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必要资料缺失或时间范围无效",
+            "where": "服务响应",
+            "what": "异常响应，本次校验未通过。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "create",
+            "detail": "不传 id，保存人员、起止日期时间、位置和备注",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "location",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.away",
+          "host.timeoff.r.access"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "无原编号，新建后能按返回编号定位，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "awayNew",
+              "awaySave",
+              "awayWrite0"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "没有独立新增权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "awayNew"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "awayNew",
+              "awayGate",
+              "awayDuration",
+              "duration",
+              "awaySave"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "仅当本地插入确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 3,
+            "refs": [
+              "awayNew",
+              "awayWrite0",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "awayNew",
+        "awaySave",
+        "awayFields",
+        "awayGate",
+        "awayDuration",
+        "duration",
+        "awayInsert",
+        "manage",
+        "canWrite",
+        "upost",
+        "awayWrite0",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_edit",
+      "fields": {
+        "capability_id": "host.timeoff.away_edit",
+        "context_id": "host.timeoff.c.away",
+        "object_id": "host.timeoff.o.away",
+        "entry": "POST /unavailabilities/update",
+        "before": "具备预约编辑权限。保留已有 id。",
+        "input": "人员、起止日期时间、位置和备注，保留已有 id",
+        "action": "提交人员、时段、位置和备注，服务人员写入时服务端把人员限定为本人。",
+        "after": "请求同步并触发不可用 Webhook。外部系统最终结果待核查。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必要资料缺失或时间范围无效",
+            "where": "服务响应",
+            "what": "异常响应，本次校验未通过。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "update",
+            "detail": "保留已有 id，保存人员、起止日期时间、位置和备注",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "location",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.away",
+          "host.timeoff.r.access"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "按存在的原编号修改，资料变更且记录仍存在，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "awayEdit",
+              "awaySave",
+              "awayWrite1"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "没有独立编辑权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "awayEdit"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "awayEdit",
+              "awayGate",
+              "awayDuration",
+              "duration",
+              "awaySave"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "仅当本地更新确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 3,
+            "refs": [
+              "awayEdit",
+              "awayWrite1",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "awayEdit",
+        "awaySave",
+        "awayFields",
+        "awayGate",
+        "awayDuration",
+        "duration",
+        "awayInsert",
+        "manage",
+        "canWrite",
+        "upost",
+        "awayWrite1",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_delete",
+      "fields": {
+        "capability_id": "host.timeoff.away_delete",
+        "context_id": "host.timeoff.c.away",
+        "object_id": "host.timeoff.o.away",
+        "entry": "POST /unavailabilities/destroy",
+        "before": "具备预约删除权限且目标在管理范围内",
+        "input": "unavailability_id 为正整数",
+        "action": "提交目标编号。",
+        "after": "删除本地不可用事件后请求同步并触发删除 Webhook。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除路径完成",
+            "where": "响应",
+            "what": "success 为真。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号无效",
+            "where": "服务响应",
+            "what": "异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "partial",
+            "when": "本地已写完，后续处理抛出且传回异常",
+            "where": "请求结果",
+            "what": "响应可能报错，先回查再决定是否重试。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "delete",
+            "detail": "删除本地不可用事件后请求同步并触发删除 Webhook。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发保存或删除动作时读取当前订阅集合及所选事件"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.access"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "当前角色无此项删除权，写入前即被拒绝",
+            "observation": 2,
+            "refs": [
+              "awayDelete"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "已有记录按原编号实际删除，且后续处理完成",
+            "observation": 0,
+            "refs": [
+              "awayDelete",
+              "awayWrite2"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "仅当本地删除确已生效且后续未捕获异常到达外层时。不能仅凭错误响应作此判断",
+            "observation": 3,
+            "refs": [
+              "awayDelete",
+              "awayWrite2",
+              "afterWrite",
+              "deliveryError"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "awayDelete",
+        "manage",
+        "canWrite",
+        "udelete",
+        "awayWrite2",
+        "httpErrors",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": [
+        "该删除方法没有检查影响行数。处理成功仍需独立回查原编号，不能仅按响应确认消失。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_find",
+      "fields": {
+        "capability_id": "host.timeoff.away_find",
+        "context_id": "host.timeoff.c.away",
+        "object_id": "host.timeoff.o.away",
+        "entry": "GET /unavailabilities/find",
+        "before": "可查看目标记录",
+        "input": "unavailability_id 为正整数",
+        "action": "按目标编号读取，逐项核对人员、起止日期时间、位置和备注",
+        "after": "取得同一条记录的当前内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号存在且可查看",
+            "where": "JSON 响应",
+            "what": "返回人员、起止日期时间、位置和备注。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号不是有效正整数",
+            "where": "服务响应",
+            "what": "编号无效，进入异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "denied",
+            "when": "查询已删除的有效正整数编号且未复用，授权检查时该行已不存在",
+            "where": "处理响应",
+            "what": "授权查找无记录或当前不可管，拒绝并返回 403"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "read",
+            "detail": "按编号读取人员、起止日期时间、位置和备注",
+            "fields": [
+              "id",
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "location",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.access"
+        ]
+      },
+      "refs": [
+        "awayFind",
+        "awayRead",
+        "manage",
+        "canWrite",
+        "ufind",
+        "httpErrors"
+      ],
+      "gaps": [
+        "独立客户端的 find 用 POST，接收端要求 GET。此处按接收端描述，未证明客户端能调用成功。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.timeoff.c.except",
+      "fields": {
+        "actor": "可管理用户的成员",
+        "configuration": [
+          "PRIV_USERS 按 view、add、edit、delete 区分。",
+          "服务人员限本人，秘书限所支持人员，其他角色还需对应动作许可。"
+        ],
+        "prerequisites": [
+          "准备目标人员，有权限读取该人员的工作例外。"
+        ],
+        "preparation": [
+          "记录所属人员编号和日期范围。编辑时核实原记录及目标人员两处归属。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户资源的查看权限（view）",
+            "then": "进入工作计划例外查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "exceptList"
+            ],
+            "behavior_id": "host.timeoff.b.except_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户资源的查看权限（view）",
+            "then": "进入工作计划例外查看处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "exceptFind"
+            ],
+            "behavior_id": "host.timeoff.b.except_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户资源的新增权限（add）",
+            "then": "进入工作计划例外新增处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "exceptNew"
+            ],
+            "behavior_id": "host.timeoff.b.except_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户资源的编辑权限（edit）",
+            "then": "进入工作计划例外编辑处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "exceptEdit"
+            ],
+            "behavior_id": "host.timeoff.b.except_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户资源的删除权限（delete）",
+            "then": "进入工作计划例外删除处理，继续核对参数和范围",
+            "otherwise": "在执行此操作前返回 403",
+            "refs": [
+              "exceptDelete"
+            ],
+            "behavior_id": "host.timeoff.b.except_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中没有已有编号",
+            "then": "模型校验后插入记录并返回新编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "exceptNew",
+              "exceptFields",
+              "exceptSave",
+              "exceptWrite0"
+            ],
+            "behavior_id": "host.timeoff.b.except_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "目标人员可管",
+            "then": "可继续处理例外资料",
+            "otherwise": "人员超出可管范围时返回 403",
+            "refs": [
+              "exceptNew",
+              "exceptScope"
+            ],
+            "behavior_id": "host.timeoff.b.except_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "人员、起止日期齐全，日期为有效 Y-m-d 且起日不晚于止日",
+            "then": "如果两端工作时刻都非空，再拒绝开始大于结束。相等不触发此判断",
+            "otherwise": "日期无效或起日晚于止日时拒绝保存",
+            "refs": [
+              "exceptSave",
+              "exceptGate",
+              "exceptDates"
+            ],
+            "behavior_id": "host.timeoff.b.except_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "breaks 是数组",
+            "then": "编码成 JSON 随例外保存",
+            "refs": [
+              "exceptNew",
+              "exceptFields"
+            ],
+            "behavior_id": "host.timeoff.b.except_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "提交的有效资料中保留了已有编号",
+            "then": "模型校验后更新原编号并返回该编号",
+            "otherwise": "保存分支实际按 id 是否为空决定，不能单凭入口名称判断新建或编辑",
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated",
+              "exceptFields",
+              "exceptSave",
+              "exceptWrite1"
+            ],
+            "behavior_id": "host.timeoff.b.except_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "目标人员可管，已给出的原编号也通过原归属检查",
+            "then": "可继续处理例外资料",
+            "otherwise": "人员超出可管范围时返回 403",
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated",
+              "exceptScope"
+            ],
+            "behavior_id": "host.timeoff.b.except_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "人员、起止日期齐全，日期为有效 Y-m-d 且起日不晚于止日",
+            "then": "如果两端工作时刻都非空，再拒绝开始大于结束。相等不触发此判断",
+            "otherwise": "日期无效或起日晚于止日时拒绝保存",
+            "refs": [
+              "exceptSave",
+              "exceptGate",
+              "exceptDates"
+            ],
+            "behavior_id": "host.timeoff.b.except_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "breaks 是数组",
+            "then": "编码成 JSON 随例外保存",
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated",
+              "exceptFields"
+            ],
+            "behavior_id": "host.timeoff.b.except_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "以正整数形式提供目标工作计划例外编号",
+            "then": "先定位原记录，再按原编号删除",
+            "otherwise": "不通过正整数检查时产生参数异常",
+            "refs": [
+              "exceptDelete",
+              "exceptRead",
+              "exceptWrite2"
+            ],
+            "behavior_id": "host.timeoff.b.except_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "原记录在可管理范围内。服务人员限本人，秘书限所支持人员，其他角色按动作许可判断",
+            "then": "方可删除已定位的记录",
+            "otherwise": "人员越出可管范围返回 403",
+            "refs": [
+              "exceptDelete",
+              "exceptScope"
+            ],
+            "behavior_id": "host.timeoff.b.except_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "通过查看许可且编号为正整数",
+            "then": "按编号读取工作计划例外",
+            "otherwise": "无效编号触发参数异常",
+            "refs": [
+              "exceptFind",
+              "exceptRead"
+            ],
+            "behavior_id": "host.timeoff.b.except_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "编号存在且原例外所属人员可访问",
+            "then": "返回例外，存在 breaks 时解码后输出",
+            "otherwise": "已找到但归属越界则 403",
+            "refs": [
+              "exceptFind",
+              "exceptRead",
+              "exceptScope"
+            ],
+            "behavior_id": "host.timeoff.b.except_find"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "keyword 非空",
+            "then": "执行关键字搜索，不传入按 provider_id 组成的 where。结果仍要按当前角色过滤",
+            "otherwise": "关键字为空时可用非空 provider_id 限定查询",
+            "refs": [
+              "exceptList",
+              "exceptFilter",
+              "exceptScope",
+              "exceptSearch"
+            ],
+            "behavior_id": "host.timeoff.b.except_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "返回原始查询页后仍须限制所属人员",
+            "then": "按当前人员权限过滤这一页并重排索引。空页不能证明全局没有例外",
+            "refs": [
+              "exceptFilter",
+              "exceptScope"
+            ],
+            "behavior_id": "host.timeoff.b.except_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "有用户查看权限，provider_id 是可访问的正整数人员编号",
+            "then": "查询该人员例外并按日期展开",
+            "otherwise": "没有查看权或越界为 403，不符合编号条件触发参数异常",
+            "refs": [
+              "providerCall",
+              "exceptScope",
+              "expand"
+            ],
+            "behavior_id": "host.timeoff.b.by_provider"
+          },
+          {
+            "stage": "readback",
+            "kind": "time",
+            "when": "日期在起止范围内，首尾均包含，例外按开始日期处理",
+            "then": "日期键有值，开始时刻为空则映射 null。日期重复写入时保留最后处理的值",
+            "otherwise": "不在任何例外范围的日期没有对应键",
+            "refs": [
+              "expand",
+              "noWork"
+            ],
+            "behavior_id": "host.timeoff.b.by_provider"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "有开始时刻",
+            "then": "提供 start、end 及解码后的 breaks。休息为空则为 []",
+            "otherwise": "该日期存在但无开始时刻时为非工作日，不能与无日期键混作一类",
+            "refs": [
+              "noWork"
+            ],
+            "behavior_id": "host.timeoff.b.by_provider"
+          }
+        ]
+      },
+      "refs": [
+        "exceptList",
+        "exceptNew",
+        "exceptEdit",
+        "exceptDelete",
+        "exceptScope"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_new",
+      "fields": {
+        "capability_id": "host.timeoff.except_new",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "POST /working_plan_exceptions/store",
+        "before": "具备用户新增权限。不传 id。",
+        "input": "人员、起止日期、起止时刻和 breaks，不传 id",
+        "action": "填人员和日期范围，可带工作时段及休息数组。",
+        "after": "以记录编号回查，非空 breaks 解码为结构化值。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必要资料缺失或时间范围无效",
+            "where": "服务响应",
+            "what": "异常响应，本次校验未通过。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "create",
+            "detail": "不传 id，保存人员、起止日期、起止时刻和 breaks",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.except",
+          "host.timeoff.r.limits"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "无原编号，新建后能按返回编号定位，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "exceptNew",
+              "exceptSave",
+              "exceptWrite0"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "没有独立新增权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "exceptNew"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "exceptNew",
+              "exceptGate",
+              "exceptDates",
+              "exceptSave"
+            ],
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "refs": [
+        "exceptNew",
+        "exceptSave",
+        "exceptFields",
+        "exceptGate",
+        "exceptDates",
+        "exceptScope",
+        "exceptWrite0",
+        "httpErrors"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_edit",
+      "fields": {
+        "capability_id": "host.timeoff.except_edit",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "POST /working_plan_exceptions/update",
+        "before": "具备用户编辑权限。保留已有 id。",
+        "input": "人员、起止日期、起止时刻和 breaks，保留已有 id",
+        "action": "填人员和日期范围，可带工作时段及休息数组。",
+        "after": "以记录编号回查，非空 breaks 解码为结构化值。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存及后续处理成功",
+            "where": "服务响应",
+            "what": "返回 success 和记录 id。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必要资料缺失或时间范围无效",
+            "where": "服务响应",
+            "what": "异常响应，本次校验未通过。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "update",
+            "detail": "保留已有 id，保存人员、起止日期、起止时刻和 breaks",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.except",
+          "host.timeoff.r.limits"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "按存在的原编号修改，资料变更且记录仍存在，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated",
+              "exceptSave",
+              "exceptWrite1"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "没有独立编辑权限，写入前返回",
+            "observation": 2,
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "在保存前即因必填或时间校验失败",
+            "observation": 1,
+            "refs": [
+              "exceptEdit",
+              "exceptUpdated",
+              "exceptGate",
+              "exceptDates",
+              "exceptSave"
+            ],
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "refs": [
+        "exceptEdit",
+        "exceptSave",
+        "exceptFields",
+        "exceptGate",
+        "exceptDates",
+        "exceptScope",
+        "exceptUpdated",
+        "exceptWrite1",
+        "httpErrors"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_delete",
+      "fields": {
+        "capability_id": "host.timeoff.except_delete",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "POST /working_plan_exceptions/destroy",
+        "before": "具备用户删除权限且目标在管理范围内",
+        "input": "working_plan_exception_id 为正整数",
+        "action": "提交目标编号。",
+        "after": "删除当前工作例外。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除路径完成",
+            "where": "响应",
+            "what": "success 为真。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号无效",
+            "where": "服务响应",
+            "what": "异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "delete",
+            "detail": "删除当前工作例外。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.limits"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "当前角色无此项删除权，写入前即被拒绝",
+            "observation": 2,
+            "refs": [
+              "exceptDelete"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "已有记录按原编号实际删除，且后续处理完成",
+            "observation": 0,
+            "refs": [
+              "exceptDelete",
+              "exceptWrite2"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "exceptDelete",
+        "exceptScope",
+        "exceptWrite2",
+        "httpErrors"
+      ],
+      "gaps": [
+        "该删除方法没有检查影响行数。处理成功仍需独立回查原编号，不能仅按响应确认消失。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_find",
+      "fields": {
+        "capability_id": "host.timeoff.except_find",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "GET /working_plan_exceptions/find",
+        "before": "可查看目标记录",
+        "input": "working_plan_exception_id 为正整数",
+        "action": "按目标编号读取，逐项核对人员、起止日期、起止时刻和 breaks",
+        "after": "取得同一条记录的当前内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号存在且可查看",
+            "where": "JSON 响应",
+            "what": "返回人员、起止日期、起止时刻和 breaks，非空 breaks 已解码。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号不是有效正整数",
+            "where": "服务响应",
+            "what": "编号无效，进入异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          },
+          {
+            "outcome": "invalid",
+            "when": "查询已删除的有效正整数编号且未复用",
+            "where": "处理响应",
+            "what": "输入编号通过格式检查但存储查无该记录，参数异常返回 400"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "read",
+            "detail": "按编号读取人员、起止日期、起止时刻和 breaks",
+            "fields": [
+              "id",
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.limits"
+        ]
+      },
+      "refs": [
+        "exceptFind",
+        "exceptRead",
+        "exceptScope",
+        "exceptFields",
+        "httpErrors"
+      ],
+      "gaps": [
+        "未证实从日历界面直接发出此独立请求。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.timeoff.c.local",
+      "fields": {
+        "actor": "有日历录入权限的成员",
+        "configuration": [
+          "新增菜单要求预约新增。已有编号时保存改查预约编辑，删除需要预约删除。",
+          "服务人员限本人，秘书限所支持人员，其他角色还需对应动作许可。"
+        ],
+        "prerequisites": [
+          "选择可管理的人员并准备有效时间段。"
+        ],
+        "preparation": [
+          "打开日历加号菜单选择 Unavailability，或从既有事件进入编辑。关注同一人员原有预约。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "具备预约新增权限",
+            "then": "可从日历新增菜单选择 Unavailability",
+            "otherwise": "无此权限时该新增菜单不渲染",
+            "refs": [
+              "menu",
+              "newAway"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "标准日历中的不可用是自定义事件且有预约编辑权限",
+            "then": "能看到编辑控件",
+            "otherwise": "隐藏编辑控件",
+            "refs": [
+              "popover"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "标准日历中的不可用是自定义事件且有预约删除权限",
+            "then": "能看到删除控件",
+            "otherwise": "隐藏删除控件",
+            "refs": [
+              "popover"
+            ],
+            "behavior_id": "host.timeoff.b.away_remove"
+          },
+          {
+            "stage": "entry",
+            "kind": "time",
+            "when": "从新增弹窗开始，取得预选起始值",
+            "then": "结束默认设在起始一小时后。非 .calendar-view 分支沿用人员筛选并隐藏人员栏",
+            "refs": [
+              "newPreset"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "经不可用弹窗提交时，已选人员、两端时间有效且开始不晚于结束",
+            "then": "页面允许继续。相同起止仍须交给服务端校验最短时长",
+            "otherwise": "缺人、时间无效或开始较晚时标出错误并停止提交",
+            "refs": [
+              "localValidate",
+              "localPost"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "请求未设置 id 且有预约新增权限",
+            "then": "接收端继续校验可管理范围",
+            "otherwise": "角色缺少本次操作权限时抛出运行时异常，不执行写入",
+            "refs": [
+              "localInput"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "服务人员操作本人，秘书操作所支持人员，其他角色通过对应许可",
+            "then": "可继续查占用",
+            "otherwise": "人员超出允许范围时 403",
+            "refs": [
+              "manage",
+              "canWrite",
+              "localInput"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "同一人员存在普通预约，原开始早于本次结束且原结束晚于本次开始，未设置强制",
+            "then": "返回 success=false、conflict=true，未写入。收到冲突后弹框选择",
+            "otherwise": "仅首尾相接不算重叠。无冲突或已强制时仍需通过其余校验",
+            "refs": [
+              "methods",
+              "check",
+              "overlap",
+              "force"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止有效且相差不足五分钟",
+            "then": "保存校验拒绝，即使前一步选择继续也不例外",
+            "otherwise": "至少五分钟才通过该项检查，还需人员与其他字段有效",
+            "refs": [
+              "localValidate",
+              "methods",
+              "awaySave",
+              "awayGate",
+              "awayDuration",
+              "duration"
+            ],
+            "behavior_id": "host.timeoff.b.away_save"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "经不可用弹窗提交时，已选人员、两端时间有效且开始不晚于结束",
+            "then": "页面允许继续。相同起止仍须交给服务端校验最短时长",
+            "otherwise": "缺人、时间无效或开始较晚时标出错误并停止提交",
+            "refs": [
+              "localValidate",
+              "localPost"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "请求已设置 id 且有预约编辑权限",
+            "then": "接收端继续校验可管理范围",
+            "otherwise": "角色缺少本次操作权限时抛出运行时异常，不执行写入",
+            "refs": [
+              "localInput"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "服务人员操作本人，秘书操作所支持人员，其他角色通过对应许可。原事件和新人员都在范围内",
+            "then": "可继续查占用",
+            "otherwise": "人员超出允许范围时 403",
+            "refs": [
+              "manage",
+              "canWrite",
+              "localInput"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "同一人员存在普通预约，原开始早于本次结束且原结束晚于本次开始，未设置强制",
+            "then": "返回 success=false、conflict=true，未写入。收到冲突后弹框选择",
+            "otherwise": "仅首尾相接不算重叠。无冲突或已强制时仍需通过其余校验",
+            "refs": [
+              "methods",
+              "check",
+              "overlap",
+              "force"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "起止有效且相差不足五分钟",
+            "then": "保存校验拒绝，即使前一步选择继续也不例外",
+            "otherwise": "至少五分钟才通过该项检查，还需人员与其他字段有效",
+            "refs": [
+              "localValidate",
+              "methods",
+              "awaySave",
+              "awayGate",
+              "awayDuration",
+              "duration"
+            ],
+            "behavior_id": "host.timeoff.b.away_update"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "收到 conflict 后选择继续",
+            "then": "再次提交同一份不可用资料，并将 force_save 设为 1",
+            "otherwise": "取消时不继续递交",
+            "refs": [
+              "force",
+              "check"
+            ],
+            "behavior_id": "host.timeoff.b.retry"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "收到冲突并取消，存在回退回调",
+            "then": "关闭提示后调用回退。拖动和调整时长可传此回调",
+            "otherwise": "没有回退回调时只关闭确认框，不重发",
+            "refs": [
+              "force",
+              "resize",
+              "drag"
+            ],
+            "behavior_id": "host.timeoff.b.abort"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "弹窗保存成功回调执行",
+            "then": "显示保存提示、隐藏弹窗，触发日历重载",
+            "refs": [
+              "localPost"
+            ],
+            "behavior_id": "host.timeoff.b.refresh"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "有预约删除权限且记录实际人员在可管范围",
+            "then": "先查原不可用，再按编号和不可用标记删除，之后尝试日历同步和订阅",
+            "otherwise": "无删除权触发请求异常。已通过删除许可但人员超出范围则 403",
+            "refs": [
+              "undo",
+              "manage",
+              "calendarAccess",
+              "awayWrite2"
+            ],
+            "behavior_id": "host.timeoff.b.away_remove"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "newAway",
+        "localInput",
+        "undo",
+        "manage",
+        "overlap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_save",
+      "fields": {
+        "capability_id": "host.timeoff.away_save",
+        "context_id": "host.timeoff.c.local",
+        "object_id": "host.timeoff.o.away",
+        "entry": "日历加号 → Unavailability",
+        "before": "具备预约新增权限及人员范围。",
+        "input": "人员、起止日期时间、备注",
+        "action": "按默认一小时时段修改。点击保存，核对是否出现排期冲突。",
+        "after": "通过则写入本地并请求同步和 Webhook，弹窗保存成功时关闭并刷新。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "无冲突或确认强制继续，且校验及后续处理完成",
+            "where": "日历",
+            "what": "保存成功。弹窗方式会提示并刷新。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "普通预约重叠，未强制",
+            "where": "排期冲突确认框",
+            "what": "可取消或选 Proceed 强制重发，本次未保存。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "人员或时间缺失、开始晚于结束",
+            "where": "录入框",
+            "what": "标记无效，未发送。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "不足五分钟且进入服务端校验",
+            "where": "服务响应",
+            "what": "拒绝保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "当前人员不在可管范围内",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "create",
+            "detail": "写入人员及时间，独立保存响应未带回事件 id。",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.calendar.o.appointment",
+            "access": "read",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime"
+            ],
+            "detail": "按同一人员和严格交叠条件核实普通预约，不把其他不可用算作这里的普通预约冲突"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "成功写入后取当前不可用保存订阅"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.away",
+          "host.timeoff.r.force",
+          "host.timeoff.r.preset"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "首次保存完成。采用强制时也满足时长与人员条件",
+            "observation": 0,
+            "refs": [
+              "methods",
+              "awaySave",
+              "awayWrite0"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "重叠且未强制，冲突响应先于写入",
+            "observation": 1,
+            "refs": [
+              "check",
+              "methods",
+              "overlap"
+            ],
+            "outcome": "conflict"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "弹窗校验失败未发请求",
+            "observation": 2,
+            "refs": [
+              "localValidate",
+              "localPost"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "已达保存校验但短于五分钟",
+            "observation": 3,
+            "refs": [
+              "awaySave",
+              "awayDuration",
+              "duration"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "人员超出允许范围，在写前即被拒绝",
+            "observation": 4,
+            "refs": [
+              "localInput",
+              "manage",
+              "canWrite"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "newPreset",
+        "localValidate",
+        "localPost",
+        "force",
+        "localInput",
+        "check",
+        "overlap",
+        "commit",
+        "manage",
+        "canWrite",
+        "awayGate",
+        "awayDuration",
+        "duration",
+        "awaySave",
+        "awayWrite0",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": [
+        "日历保存仅返回 success 和 warnings，不保证用人员与时间能唯一反查。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_update",
+      "fields": {
+        "capability_id": "host.timeoff.away_save",
+        "context_id": "host.timeoff.c.local",
+        "object_id": "host.timeoff.o.away",
+        "entry": "日历自定义不可用事件 → Edit",
+        "before": "具备预约编辑权限及人员范围。",
+        "input": "人员、起止日期时间、备注、已有 id",
+        "action": "修改事件详情，或拖动事件、改变时长。点击保存，核对是否出现排期冲突。",
+        "after": "通过则写入本地并请求同步和 Webhook，弹窗保存成功时关闭并刷新。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "无冲突或确认强制继续，且校验及后续处理完成",
+            "where": "日历",
+            "what": "保存成功。弹窗方式会提示并刷新。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "普通预约重叠，未强制",
+            "where": "排期冲突确认框",
+            "what": "可取消或选 Proceed 强制重发，本次未保存。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "人员或时间缺失、开始晚于结束",
+            "where": "录入框",
+            "what": "标记无效，未发送。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "不足五分钟且进入服务端校验",
+            "where": "服务响应",
+            "what": "拒绝保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "当前人员不在可管范围内",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "update",
+            "detail": "写入人员及时间，独立保存响应未带回事件 id。",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.calendar.o.appointment",
+            "access": "read",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime"
+            ],
+            "detail": "按同一人员和严格交叠条件核实普通预约，不把其他不可用算作这里的普通预约冲突"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "成功写入后取当前不可用保存订阅"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.away",
+          "host.timeoff.r.force"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "按原有编号修改完成。采用强制时也满足时长与人员条件",
+            "observation": 0,
+            "refs": [
+              "methods",
+              "awaySave",
+              "awayWrite1"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "重叠且未强制，冲突响应先于写入",
+            "observation": 1,
+            "refs": [
+              "check",
+              "methods",
+              "overlap"
+            ],
+            "outcome": "conflict"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "弹窗校验失败未发请求",
+            "observation": 2,
+            "refs": [
+              "localValidate",
+              "localPost"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "已达保存校验但短于五分钟",
+            "observation": 3,
+            "refs": [
+              "awaySave",
+              "awayDuration",
+              "duration"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "人员超出允许范围，在写前即被拒绝",
+            "observation": 4,
+            "refs": [
+              "localInput",
+              "manage",
+              "canWrite"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "newPreset",
+        "localValidate",
+        "localPost",
+        "force",
+        "localInput",
+        "check",
+        "overlap",
+        "commit",
+        "manage",
+        "canWrite",
+        "awayGate",
+        "awayDuration",
+        "duration",
+        "awaySave",
+        "popover",
+        "changeAway",
+        "drag",
+        "resize",
+        "awayWrite1",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": [
+        "日历保存仅返回 success 和 warnings，不保证用人员与时间能唯一反查。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_remove",
+      "fields": {
+        "capability_id": "host.timeoff.away_remove",
+        "context_id": "host.timeoff.c.local",
+        "object_id": "host.timeoff.o.away",
+        "entry": "日历自定义不可用事件 → Delete",
+        "before": "具备删除权限且可管理事件归属人员",
+        "input": "unavailability_id",
+        "action": "点击事件后选择删除。",
+        "after": "按 id 删除本地事件并请求同步、Webhook。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除处理完成",
+            "where": "日历",
+            "what": "重载事件。"
+          },
+          {
+            "outcome": "denied",
+            "when": "人员超出可管理范围",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "delete",
+            "detail": "按原编号删除不可用事件。",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "删除不可用后读取订阅动作"
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "确认本地不可用实际删除，后续处理完成",
+            "observation": 0,
+            "refs": [
+              "undo",
+              "awayWrite2"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.away",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "人员归属检查拒绝，未执行删除",
+            "observation": 1,
+            "refs": [
+              "undo",
+              "calendarAccess",
+              "manage"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "popover",
+        "delLocal",
+        "unhook",
+        "undo",
+        "calendarAccess",
+        "manage",
+        "awayWrite2",
+        "afterWrite",
+        "deliveryError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.timeoff.c.special",
+      "fields": {
+        "actor": "日历管理员",
+        "configuration": [
+          "加号菜单依赖预约新增，工作例外条目对非管理员隐藏。日历保存和删除均要求用户编辑权限及相应人员范围。"
+        ],
+        "prerequisites": [
+          "在日历选择一名可管理的人员。"
+        ],
+        "preparation": [
+          "选择 Working Plan Exception，准备日期范围、工作时间与休息段，或标为非工作日。直接回查另需用户查看权限。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "有预约新增权限且当前会话为管理员",
+            "then": "日历新增菜单中显示工作计划例外",
+            "otherwise": "不是管理员会隐藏该项，无新增权限不提供菜单",
+            "refs": [
+              "menu"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "entry",
+            "kind": "scope",
+            "when": "当前人员筛选是全部",
+            "then": "点击该新增入口直接返回",
+            "otherwise": "指定人员则在可选列表中查找该人员",
+            "refs": [
+              "startDay"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "选中自定义的工作计划例外且有预约编辑权限",
+            "then": "弹出层允许编辑",
+            "otherwise": "隐藏编辑控件",
+            "refs": [
+              "popover",
+              "dayEvent"
+            ],
+            "behavior_id": "host.timeoff.b.except_update"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "弹窗起止日期有值且开始不晚于结束，若设为工作日还填齐两端时刻",
+            "then": "通过页面必填检查",
+            "otherwise": "标记日期或时刻错误，不向接收端提交",
+            "refs": [
+              "range",
+              "resolve"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "submit",
+            "kind": "configuration",
+            "when": "弹窗选中非工作日",
+            "then": "不要求工作时刻，传递空的 startTime 和 endTime",
+            "otherwise": "填报工作日时要求起止时刻并按 HH:mm 传递",
+            "refs": [
+              "resolve",
+              "range"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户编辑权限，指定人员也在可管范围",
+            "then": "继续核实人员与日期，日历新增和修改共用这一要求",
+            "otherwise": "无用户编辑权触发异常，已通过该许可但超出人员范围则 403",
+            "refs": [
+              "special",
+              "calendarAccess",
+              "manage",
+              "toStore"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "起日有效且遗漏结束日期键",
+            "then": "服务端转换路径以起日作止日，仍需通过人员和模型校验",
+            "otherwise": "给定起止日期时起日不应晚于止日，两端工作时刻都有值时再比较归一化时分",
+            "refs": [
+              "toDay",
+              "toStore",
+              "exceptDates"
+            ],
+            "behavior_id": "host.timeoff.b.except_save"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "弹窗起止日期有值且开始不晚于结束，若设为工作日还填齐两端时刻",
+            "then": "通过页面必填检查",
+            "otherwise": "标记日期或时刻错误，不向接收端提交",
+            "refs": [
+              "range",
+              "resolve"
+            ],
+            "behavior_id": "host.timeoff.b.except_update"
+          },
+          {
+            "stage": "submit",
+            "kind": "configuration",
+            "when": "弹窗选中非工作日",
+            "then": "不要求工作时刻，传递空的 startTime 和 endTime",
+            "otherwise": "填报工作日时要求起止时刻并按 HH:mm 传递",
+            "refs": [
+              "resolve",
+              "range"
+            ],
+            "behavior_id": "host.timeoff.b.except_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具有用户编辑权限，指定人员也在可管范围",
+            "then": "继续核实人员与日期，日历新增和修改共用这一要求",
+            "otherwise": "无用户编辑权触发异常，已通过该许可但超出人员范围则 403",
+            "refs": [
+              "special",
+              "calendarAccess",
+              "manage",
+              "toStore"
+            ],
+            "behavior_id": "host.timeoff.b.except_update"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "起日有效且遗漏结束日期键",
+            "then": "服务端转换路径以起日作止日，仍需通过人员和模型校验",
+            "otherwise": "给定起止日期时起日不应晚于止日，两端工作时刻都有值时再比较归一化时分",
+            "refs": [
+              "toDay",
+              "toStore",
+              "exceptDates"
+            ],
+            "behavior_id": "host.timeoff.b.except_update"
+          },
+          {
+            "stage": "readback",
+            "kind": "time",
+            "when": "查看日期在当前人员的例外起止范围内",
+            "then": "日期例外覆盖常规日程，无开始时刻标记非工作日。可见事件尽量携带原整段记录",
+            "otherwise": "无例外覆盖才使用常规日安排",
+            "refs": [
+              "asDates",
+              "viewDay",
+              "dayEvent"
+            ],
+            "behavior_id": "host.timeoff.b.see"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "标准日历里的自定义例外且有预约删除权",
+            "then": "显示删除按钮，提交后还须通过用户编辑权检查",
+            "otherwise": "缺少显示条件时按钮隐藏",
+            "refs": [
+              "popover",
+              "removeDay"
+            ],
+            "behavior_id": "host.timeoff.b.except_remove"
+          },
+          {
+            "stage": "submit",
+            "kind": "data",
+            "when": "页面没有取到例外或缺少 id",
+            "then": "展示已删除提示并重载，但不发删除请求",
+            "otherwise": "按原编号及人员发送删除请求",
+            "refs": [
+              "cutDay"
+            ],
+            "behavior_id": "host.timeoff.b.except_remove"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "有用户编辑权限，人员和例外编号为数值，按例外实际所属人员检查通过",
+            "then": "按原编号删除整条例外",
+            "otherwise": "超出可管范围返回 403。缺编辑权限时抛出异常",
+            "refs": [
+              "removeDay",
+              "calendarAccess",
+              "manage",
+              "exceptWrite2"
+            ],
+            "behavior_id": "host.timeoff.b.except_remove"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "点表格中自定义工作例外，有预约删除权限",
+            "then": "由弹出菜单提供删除按钮",
+            "otherwise": "不显示删除控件",
+            "refs": [
+              "tableSelect",
+              "customContent",
+              "customButtons"
+            ],
+            "behavior_id": "host.timeoff.b.table_remove"
+          },
+          {
+            "stage": "submit",
+            "kind": "data",
+            "when": "事件外层无 id_roles 且无非零不可用标记",
+            "then": "点击后进入普通预约的通知确认",
+            "otherwise": "外层有 id_roles 才进入表格中的工作例外删除分支",
+            "refs": [
+              "tableEvent",
+              "tableWire",
+              "tableBranch",
+              "tableFlag",
+              "tableChoices"
+            ],
+            "behavior_id": "host.timeoff.b.table_remove"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "startDay",
+        "special",
+        "removeDay",
+        "calendarAccess",
+        "manage",
+        "resolve",
+        "exceptFind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_save",
+      "fields": {
+        "capability_id": "host.timeoff.except_save",
+        "context_id": "host.timeoff.c.special",
+        "object_id": "host.timeoff.o.except",
+        "entry": "单个人员日历 → 加号 → Working Plan Exception",
+        "before": "有用户编辑权限且可管理目标人员。",
+        "input": "人员、日期范围、工作时间、休息段",
+        "action": "默认今日，08:00 至 20:00，无休息段。选择起止日期，设每日起止及休息段或勾选非工作日，点击保存。",
+        "after": "写入工作例外，日历在本地更新人员的工作例外列表。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "输入有效且写入完成",
+            "where": "成功响应及日历",
+            "what": "返回 id，提示保存并更新工作例外列表。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "日期缺失、起日较晚或工作日缺时刻",
+            "where": "弹窗",
+            "what": "对应控件标为无效。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "两个时刻齐全但开始晚于结束",
+            "where": "服务响应",
+            "what": "异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "人员不在可管范围",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "create",
+            "detail": "按人员保存日期范围、时刻和休息段。",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.special",
+          "host.timeoff.r.nonwork",
+          "host.timeoff.r.except"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "已保存",
+            "when": "有效范围实际写入为新例外，返回编号",
+            "observation": 0,
+            "refs": [
+              "special",
+              "toStore",
+              "exceptSave",
+              "exceptWrite0"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "弹窗未满足必填或日期顺序检查，未提交",
+            "observation": 1,
+            "refs": [
+              "range",
+              "resolve"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "两端工作时刻均存在但开始较晚，保存前触发异常",
+            "observation": 2,
+            "refs": [
+              "toDay",
+              "exceptDates"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "尚未保存",
+            "to_state": "尚未保存",
+            "when": "目标人员不在可管范围，拒绝发生在写入前",
+            "observation": 3,
+            "refs": [
+              "special",
+              "calendarAccess",
+              "manage"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "startDay",
+        "special",
+        "removeDay",
+        "calendarAccess",
+        "manage",
+        "resolve",
+        "exceptFind",
+        "savedDay",
+        "setDay",
+        "defaults",
+        "range",
+        "toDay",
+        "toStore",
+        "exceptDates",
+        "exceptGate",
+        "exceptSave",
+        "exceptWrite0"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_update",
+      "fields": {
+        "capability_id": "host.timeoff.except_save",
+        "context_id": "host.timeoff.c.special",
+        "object_id": "host.timeoff.o.except",
+        "entry": "工作例外事件 → Edit",
+        "before": "有用户编辑权限且可管理目标人员。",
+        "input": "人员、日期范围、工作时间、休息段、原 id",
+        "action": "沿用原编号修改。选择起止日期，设每日起止及休息段或勾选非工作日，点击保存。",
+        "after": "写入工作例外，日历在本地更新人员的工作例外列表。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "输入有效且写入完成",
+            "where": "成功响应及日历",
+            "what": "返回 id，提示保存并更新工作例外列表。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "日期缺失、起日较晚或工作日缺时刻",
+            "where": "弹窗",
+            "what": "对应控件标为无效。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "两个时刻齐全但开始晚于结束",
+            "where": "服务响应",
+            "what": "异常响应。"
+          },
+          {
+            "outcome": "denied",
+            "when": "人员不在可管范围",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "update",
+            "detail": "按人员保存日期范围、时刻和休息段。",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.special",
+          "host.timeoff.r.nonwork",
+          "host.timeoff.r.except"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "有效范围实际按原编号修改，返回编号",
+            "observation": 0,
+            "refs": [
+              "special",
+              "toStore",
+              "exceptSave",
+              "exceptWrite1"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "弹窗未满足必填或日期顺序检查，未提交",
+            "observation": 1,
+            "refs": [
+              "range",
+              "resolve"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "两端工作时刻均存在但开始较晚，保存前触发异常",
+            "observation": 2,
+            "refs": [
+              "toDay",
+              "exceptDates"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "目标人员不在可管范围，拒绝发生在写入前",
+            "observation": 3,
+            "refs": [
+              "special",
+              "calendarAccess",
+              "manage"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "menu",
+        "startDay",
+        "special",
+        "removeDay",
+        "calendarAccess",
+        "manage",
+        "resolve",
+        "exceptFind",
+        "savedDay",
+        "setDay",
+        "defaults",
+        "range",
+        "toDay",
+        "toStore",
+        "exceptDates",
+        "exceptGate",
+        "exceptSave",
+        "popover",
+        "editDay",
+        "exceptWrite1"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_remove",
+      "fields": {
+        "capability_id": "host.timeoff.except_remove",
+        "context_id": "host.timeoff.c.special",
+        "object_id": "host.timeoff.o.except",
+        "entry": "标准日历 → 工作例外事件 → Delete",
+        "before": "自定义例外，预约删除控件可见，接收要求用户编辑。",
+        "input": "provider_id 和 exception_id",
+        "action": "点击删除。接收端按例外实际所属人员校验，移除该编号对应整段记录。",
+        "after": "成功后从页面列表移除此编号并重载。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有编号且请求成功",
+            "where": "页面",
+            "what": "提示删除并重载。"
+          },
+          {
+            "outcome": "partial",
+            "when": "事件缺少例外或 id",
+            "where": "页面",
+            "what": "同样提示已删除并重载，但未发删除请求。"
+          },
+          {
+            "outcome": "denied",
+            "when": "所属人员越权",
+            "where": "响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "delete",
+            "detail": "有例外编号才会触发服务端删除。",
+            "fields": [
+              "id",
+              "id_users_provider"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.special"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已删除",
+            "when": "接收端按编号实际删除，有编号分支随后完成成功回调",
+            "observation": 0,
+            "refs": [
+              "cutDay",
+              "delDay",
+              "removeDay",
+              "exceptWrite2"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "已有例外，但此次页面事件缺少编号，页面直接返回，未由本次操作删除",
+            "observation": 1,
+            "refs": [
+              "cutDay"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "接收端按原例外记录核实人员范围时拒绝",
+            "observation": 2,
+            "refs": [
+              "removeDay",
+              "calendarAccess",
+              "manage"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "popover",
+        "delDay",
+        "cutDay",
+        "removeDay",
+        "calendarAccess",
+        "manage",
+        "dayEvent",
+        "delLocal",
+        "exceptWrite2",
+        "standardCase",
+        "standardAction"
+      ],
+      "gaps": [
+        "表格视图使用不同的删除分派条件。看到相同按钮不保证同样处理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.away_list",
+      "fields": {
+        "capability_id": "host.timeoff.away_list",
+        "context_id": "host.timeoff.c.away",
+        "object_id": "host.timeoff.o.away",
+        "entry": "后台会话下的独立请求",
+        "before": "已获预约查看权限",
+        "input": "keyword、limit、offset、order_by",
+        "action": "提交 POST /unavailabilities/search。按时间、位置、hash、备注或人员姓名、邮箱、电话匹配，默认 update_datetime DESC。分页后再检查人员范围，可能不足一页。",
+        "after": "读取当前匹配范围。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "匹配到可看记录",
+            "where": "响应数组",
+            "what": "返回可见记录。"
+          },
+          {
+            "outcome": "empty",
+            "when": "未匹配或当前页无可见项",
+            "where": "响应数组",
+            "what": "返回空数组。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.away",
+            "access": "read",
+            "detail": "按时间、位置、hash、备注或人员姓名、邮箱、电话匹配，默认 update_datetime DESC。分页后再检查人员范围，可能不足一页。",
+            "fields": [
+              "id_users_provider",
+              "start_datetime",
+              "end_datetime",
+              "location",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.awayQuery"
+        ]
+      },
+      "refs": [
+        "awayList",
+        "awaySearch",
+        "awayFilter",
+        "manage",
+        "canWrite",
+        "usearch"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.except_list",
+      "fields": {
+        "capability_id": "host.timeoff.except_list",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "后台会话下的独立请求",
+        "before": "已获用户查看权限",
+        "input": "keyword、limit、offset、order_by、provider_id",
+        "action": "提交 POST /working_plan_exceptions/search。空关键字时可加 provider_id，非空关键字按起止日期匹配并忽略该条件。分页后按可管人员过滤。默认排序表达式 date ASC。",
+        "after": "读取当前匹配范围。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "匹配到可看记录",
+            "where": "响应数组",
+            "what": "返回可见记录。"
+          },
+          {
+            "outcome": "empty",
+            "when": "未匹配或当前页无可见项",
+            "where": "响应数组",
+            "what": "返回空数组。"
+          },
+          {
+            "outcome": "denied",
+            "when": "缺相应权限",
+            "where": "服务响应",
+            "what": "403，操作被拒绝"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "read",
+            "detail": "空关键字时可加 provider_id，非空关键字按起止日期匹配并忽略该条件。分页后按可管人员过滤。默认排序表达式 date ASC。",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.exceptQuery"
+        ]
+      },
+      "refs": [
+        "exceptList",
+        "exceptSearch",
+        "exceptFilter",
+        "exceptScope"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.timeoff.b.by_provider",
+      "fields": {
+        "capability_id": "host.timeoff.by_provider",
+        "context_id": "host.timeoff.c.except",
+        "object_id": "host.timeoff.o.except",
+        "entry": "GET /working_plan_exceptions/get_by_provider",
+        "before": "拥有用户查看权限及人员范围",
+        "input": "provider_id 为正整数",
+        "action": "传入目标人员编号，按日查看工作时间和休息段。",
+        "after": "已查询日期映射，无法据此判定单条例外编号。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有带工作时刻的日期",
+            "where": "响应",
+            "what": "按日期返回起止与休息段。"
+          },
+          {
+            "outcome": "empty",
+            "when": "例外日期缺开始时刻",
+            "where": "对应日期键",
+            "what": "值为 null。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "编号不是正整数",
+            "where": "服务响应",
+            "what": "人员编号无效。"
+          },
+          {
+            "outcome": "denied",
+            "when": "人员超出范围或无用户查看权限",
+            "where": "服务响应",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "read",
+            "detail": "按人员展开日期范围。",
+            "fields": [
+              "id_users_provider",
+              "start_date",
+              "end_date",
+              "start_time",
+              "end_time",
+              "breaks"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.support",
+            "access": "read",
+            "fields": [
+              "id_users_secretary",
+              "id_users_provider"
+            ],
+            "detail": "以秘书身份执行时按当前人员支持范围裁剪或检查。非秘书不适用该分支"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.limits",
+          "host.timeoff.r.expand"
+        ]
+      },
+      "refs": [
+        "providerCall",
+        "expand",
+        "noWork",
+        "exceptScope"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.timeoff.b.table_remove",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.timeoff.except_remove",
+        "context_id": "host.timeoff.c.special",
+        "object_id": "host.timeoff.o.except",
+        "entry": "表格日历 → 点当日工作例外 → Delete",
+        "before": "表格已构造该人员当天自定义工作例外，当前角色拥有预约删除权",
+        "input": "选择已有工作例外事件",
+        "action": "查看人员与时刻，点击弹层的删除，先核对随后的问题",
+        "after": "工作例外记录和人员在嵌套字段下，删除分支却在外层检查角色和不可用标记。这一结构会转到普通预约的通知确认。",
+        "observations": [
+          {
+            "outcome": "partial",
+            "when": "上层没有角色标识、不可用标记和预约编号，且事件数据在派发时保持原结构",
+            "where": "表格日历弹框",
+            "what": "询问删除预约是否通知用户，未按例外编号删除。仅出现询问不表示已发生删除。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_users_provider"
+            ],
+            "detail": "当前选择的例外及人员保留在事件的嵌套资料内。该分支没有按例外编号提交删除"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.special"
+        ]
+      },
+      "refs": [
+        "tableEvent",
+        "tableFlag",
+        "tableSelect",
+        "tablePop",
+        "tableWire",
+        "tableBranch",
+        "tableChoices",
+        "customContent",
+        "customButtons"
+      ],
+      "gaps": [
+        "按源码组装的事件结构推导。未运行渲染组件，未验证前端事件是否被改写。无法由此确认继续选择通知或不通知后的实际写入结果。"
+      ]
+    },
+    {
+      "id": "host.timeoff.b.table_cancel",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.timeoff.except_remove",
+        "context_id": "host.timeoff.c.special",
+        "object_id": "host.timeoff.o.except",
+        "entry": "通知确认 → Cancel",
+        "before": "已由例外事件进入普通预约通知询问",
+        "input": "选择取消",
+        "action": "关闭问题，不继续选是否通知",
+        "after": "此次点击未向预约或例外接收端发出删除。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "在第一个询问框点击 Cancel",
+            "where": "日历",
+            "what": "询问框关闭，原例外没有被此次动作删除。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "access": "read",
+            "fields": [
+              "id",
+              "id_users_provider"
+            ],
+            "detail": "当前选择的例外及人员保留在事件的嵌套资料内。该分支没有按例外编号提交删除"
+          }
+        ],
+        "rule_ids": [
+          "host.timeoff.r.special"
+        ],
+        "changes": [
+          {
+            "object_id": "host.timeoff.o.except",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "原例外已保存且本次仅打开并取消询问，无其他写入时",
+            "observation": 0,
+            "refs": [
+              "tableEvent",
+              "tableBranch",
+              "tableChoices"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "tableEvent",
+        "tableBranch",
+        "tableChoices"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [],
+  "notes": [
+    {
+      "tickets": [
+        "Q-1e5b631cbf3ea683",
+        "Q-610b5c5b583a585d",
+        "Q-da3d6149e5d5ea31",
+        "Q-e6a45757554cc8a6",
+        "Q-f3a3dca05952856e",
+        "Q-896241e90293cdd7"
+      ],
+      "ids": [
+        "host.timeoff.c.block",
+        "host.timeoff.b.block_new",
+        "host.timeoff.b.block_edit",
+        "host.timeoff.b.block_delete",
+        "host.timeoff.b.block_find"
+      ],
+      "reason": "逐项比对封锁时段独立入口的角色许可、编号与实际保存分支。已删除编号的读取有专门结果。区分本地落地与订阅请求。错误不能证明回滚，删除没有影响行数确认。"
+    },
+    {
+      "tickets": [
+        "Q-214c6944ebcd7491",
+        "Q-8e30577d6c50d579",
+        "Q-97999146128e03dd",
+        "Q-99ef12d0b213d976",
+        "Q-c830327fd7340d6f",
+        "Q-3dfc15a8dee21dcb"
+      ],
+      "ids": [
+        "host.timeoff.c.away",
+        "host.timeoff.b.away_new",
+        "host.timeoff.b.away_edit",
+        "host.timeoff.b.away_delete",
+        "host.timeoff.b.away_find"
+      ],
+      "reason": "逐项比对人员不可用独立入口的角色许可、编号与实际保存分支。已删除编号的读取有专门结果。区分本地落地与订阅请求。错误不能证明回滚，删除没有影响行数确认。"
+    },
+    {
+      "tickets": [
+        "Q-00d3f7eee346b4e5",
+        "Q-161cda0332fe6ed9",
+        "Q-53487b5cffc08c13",
+        "Q-58d7670ab0bd17f0",
+        "Q-bbd5e5453540df16",
+        "Q-ca7778f724c0ca2d"
+      ],
+      "ids": [
+        "host.timeoff.c.except",
+        "host.timeoff.b.except_new",
+        "host.timeoff.b.except_edit",
+        "host.timeoff.b.except_delete",
+        "host.timeoff.b.except_find"
+      ],
+      "reason": "逐项比对工作计划例外独立入口的角色许可、编号与实际保存分支。已删除编号的读取有专门结果。区分关键字与人员筛选及日期先后。"
+    },
+    {
+      "tickets": [
+        "Q-610b5c5b583a585d",
+        "Q-da3d6149e5d5ea31",
+        "Q-e6a45757554cc8a6",
+        "Q-f3a3dca05952856e"
+      ],
+      "ids": [
+        "host.timeoff.c.block",
+        "host.timeoff.b.block_delete"
+      ],
+      "reason": "列表点选按当前结果加载，编辑取消与确认删除是两种不同的保留路径。结束字段会被联动修改，须在最终提交校验确认。"
+    },
+    {
+      "tickets": [
+        "Q-2e6d49a29eec4892"
+      ],
+      "ids": [
+        "host.timeoff.c.except"
+      ],
+      "reason": "按人员请求先查范围，日期枚举包含止日，有日期键且值为空与日期不存在不同。同起日的排序未证明稳定。"
+    },
+    {
+      "tickets": [
+        "Q-8d3329d5f3a48331",
+        "Q-f5627b2f73685ba1",
+        "Q-3dfc15a8dee21dcb"
+      ],
+      "ids": [
+        "host.timeoff.c.local",
+        "host.timeoff.b.away_save",
+        "host.timeoff.b.away_update",
+        "host.timeoff.b.away_remove"
+      ],
+      "reason": "区分日历和独立不可用操作，按普通预约的交叠条件追踪冲突、取消、强制继续和仍会生效的最短时长。记录原事件或尚未保存状态。"
+    },
+    {
+      "tickets": [
+        "Q-57d80daef09dc693",
+        "Q-ec902a026232c4a6",
+        "Q-ca7778f724c0ca2d"
+      ],
+      "ids": [
+        "host.timeoff.c.special",
+        "host.timeoff.b.except_save",
+        "host.timeoff.b.except_update",
+        "host.timeoff.b.except_remove"
+      ],
+      "reason": "拆开入口、点击处理和接收端。无编号仍会显示删除提示，属于未发出删除的本地路径。传入完整编号时删除整段，而非仅单日。"
+    },
+    {
+      "tickets": [],
+      "ids": [
+        "host.timeoff.b.away_list",
+        "host.timeoff.b.away_find",
+        "host.timeoff.b.away_new",
+        "host.timeoff.b.away_edit",
+        "host.timeoff.b.away_delete",
+        "host.timeoff.b.away_save",
+        "host.timeoff.b.away_update",
+        "host.timeoff.b.away_remove",
+        "host.timeoff.b.except_save",
+        "host.timeoff.b.except_update",
+        "host.timeoff.b.except_remove",
+        "host.timeoff.b.except_list",
+        "host.timeoff.b.except_find",
+        "host.timeoff.b.except_new",
+        "host.timeoff.b.except_edit",
+        "host.timeoff.b.except_delete",
+        "host.timeoff.b.by_provider"
+      ],
+      "reason": "沿秘书的范围判断回到同一人员支持关系，区分分页后过滤、指定编号和保存时的目标人员检查。"
+    },
+    {
+      "tickets": [],
+      "ids": [
+        "host.timeoff.b.except_remove",
+        "host.timeoff.b.table_remove",
+        "host.timeoff.c.special",
+        "host.timeoff.b.table_cancel"
+      ],
+      "reason": "按生产界面两套事件结构分别追到分派和第一层确认。表格的删除判定没有使用编辑处的工作例外检测，故保留询问与取消分支，未对继续提交作推断。"
+    }
+  ]
+}

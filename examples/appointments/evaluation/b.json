@@ -1,0 +1,3246 @@
+{
+  "format": "audit.v1",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "items": [
+    {
+      "id": "ctx.001",
+      "dimension": "contexts",
+      "label": "停用在线预约时，访问预约首页会进入带有配置说明的停用页面。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 125,
+        "end": 144,
+        "anchor": "'message_text' => $disable_booking_message,"
+      }
+    },
+    {
+      "id": "ctx.002",
+      "dimension": "contexts",
+      "label": "客户已经打开预约页后若管理员停用在线预约，原页面的登记请求仍会被拒绝并返回 403。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 355,
+        "end": 366,
+        "anchor": "$disable_booking = setting('disable_booking');"
+      }
+    },
+    {
+      "id": "ctx.003",
+      "dimension": "contexts",
+      "label": "预约页的可选服务或可选提供者名单任一为空时，页面展示无服务提示，预约向导不展开。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking.php",
+        "start": 5,
+        "end": 13,
+        "anchor": "<?php component('booking_no_services_message'); ?>"
+      }
+    },
+    {
+      "id": "ctx.004",
+      "dimension": "contexts",
+      "label": "新预约的服务和提供者候选各仅一项，且该提供者承接此服务时，向导会直接进入选时步骤。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 226,
+        "end": 247,
+        "anchor": "(vars('available_services').length === 1 && vars('available_providers').length === 1)"
+      }
+    },
+    {
+      "id": "ctx.005",
+      "dimension": "contexts",
+      "label": "选定的服务有至少两名可选提供者且开启相应显示设置时，客户才看到“任意提供者”。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 399,
+        "end": 411,
+        "anchor": "if (providerOptionCount > 2 && Boolean(Number(vars('display_any_provider')))) {"
+      }
+    },
+    {
+      "id": "ctx.006",
+      "dimension": "contexts",
+      "label": "客户凭已有预约的管理链接进入改约模式，链接中的预约标识必须能查到原预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 202,
+        "end": 215,
+        "anchor": "$results = $this->appointments_model->get(['hash' => $appointment_hash]);"
+      }
+    },
+    {
+      "id": "ctx.007",
+      "dimension": "contexts",
+      "label": "删除个人信息入口限管理已有预约时出现，还需要启用显示该操作的设置。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_cancellation_frame.php",
+        "start": 29,
+        "end": 41,
+        "anchor": "<?php if ($display_delete_personal_information): ?>"
+      }
+    },
+    {
+      "id": "ctx.008",
+      "dimension": "contexts",
+      "label": "提交预约前的确认步骤仅在要求验证码且启用 ALTCHA 时展示 ALTCHA 控件。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_final_step.php",
+        "start": 26,
+        "end": 38,
+        "anchor": "<?php if (setting('altcha_enabled') === '1'): ?>"
+      }
+    },
+    {
+      "id": "ctx.009",
+      "dimension": "contexts",
+      "label": "预约登记成功后，确认页是否显示“添加到 Google 日历”取决于对应展示开关。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_confirmation.php",
+        "start": 27,
+        "end": 34,
+        "anchor": "<?php if (vars('display_add_to_google_calendar') === '1'): ?>"
+      }
+    },
+    {
+      "id": "obj.001",
+      "dimension": "objects",
+      "label": "新预约除内部编号外还生成一个供预约链接使用的 12 位字母数字标识。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 225,
+        "end": 234,
+        "anchor": "$appointment['hash'] = random_string('alnum', 12);"
+      }
+    },
+    {
+      "id": "obj.002",
+      "dimension": "objects",
+      "label": "公开登记生成的预约关联保存后的客户、具体提供者和所选服务，属于普通预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 553,
+        "end": 568,
+        "anchor": "$appointment['id_users_customer'] = $customer_id;"
+      }
+    },
+    {
+      "id": "obj.003",
+      "dimension": "objects",
+      "label": "客户从前台改约并改用尚无客户使用的邮箱，保存成功后原预约关联新建的客户档案。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 549,
+        "end": 557,
+        "anchor": "$appointment['id_users_customer'] = $customer_id;"
+      }
+    },
+    {
+      "id": "obj.004",
+      "dimension": "objects",
+      "label": "前台新约和改约保存时都重设为状态列表的第一项，列表为空时写入 null。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 558,
+        "end": 563,
+        "anchor": "$appointment['status'] = $appointment_status_options[0] ?? null;"
+      }
+    },
+    {
+      "id": "obj.005",
+      "dimension": "objects",
+      "label": "同时启用条款和隐私政策时，预约登记分别产生两种同意记录，各自带有姓名、邮箱和 IP 信息。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 529,
+        "end": 545,
+        "anchor": "$consent['type'] = 'terms-and-conditions';"
+      }
+    },
+    {
+      "id": "obj.006",
+      "dimension": "objects",
+      "label": "预约页“记住我”将客户联系方式和自定义字段存放在当前浏览器，形成可在下次填写时使用的本地副本。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 1041,
+        "end": 1059,
+        "anchor": "localStorage.setItem(STORAGE_KEY, JSON.stringify(customerInfo));"
+      }
+    },
+    {
+      "id": "obj.007",
+      "dimension": "objects",
+      "label": "在可管理的预约页面，删除个人信息所用的临时标识关联该预约客户，缓存期为 600 秒。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 269,
+        "end": 280,
+        "anchor": "$this->cache->save('customer-token-' . $customer_token, $appointment['id_users_customer'], 600);"
+      }
+    },
+    {
+      "id": "rule.001",
+      "dimension": "rules",
+      "label": "前台提交已有预约的改约时，预约编号与链接标识须能共同匹配同一笔预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 384,
+        "end": 399,
+        "anchor": "'hash' => $appointment_hash,"
+      }
+    },
+    {
+      "id": "rule.002",
+      "dimension": "rules",
+      "label": "计算可选时间时，按提供者时区剔除早于或恰好等于“当前时刻加提前预约分钟数”的开始时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 592,
+        "end": 609,
+        "anchor": "if ($available_hour->getTimestamp() <= $threshold->getTimestamp()) {"
+      }
+    },
+    {
+      "id": "rule.003",
+      "dimension": "rules",
+      "label": "最远预约限制按提供者时区计算截止时刻，所选日期在应用默认时区的零点达到或晚于截止时刻即无可约时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 634,
+        "end": 649,
+        "anchor": "if ($threshold < $selected_date_time) {"
+      }
+    },
+    {
+      "id": "rule.004",
+      "dimension": "rules",
+      "label": "单人服务从每段空闲时间起点按服务时隙间隔列出开始时间，剩余时长须能容纳整个服务。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 554,
+        "end": 570,
+        "anchor": "while ($diff->h * 60 + $diff->i >= (int) $service['duration'] && $diff->invert === 0) {"
+      }
+    },
+    {
+      "id": "rule.005",
+      "dimension": "rules",
+      "label": "多人服务只有同一提供者在该时段内重叠的其他同服务预约数低于容量时，才可能继续接单。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 172,
+        "end": 182,
+        "anchor": "if ($appointment_attendants_number < $service['attendants_number']) {"
+      }
+    },
+    {
+      "id": "rule.006",
+      "dimension": "rules",
+      "label": "多人服务即使仍有空位，同一提供者在候选时间与另一笔不同服务的预约重叠时，该时隙也会排除。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 155,
+        "end": 169,
+        "anchor": "if ($other_service_attendants_number > 0) {"
+      }
+    },
+    {
+      "id": "rule.007",
+      "dimension": "rules",
+      "label": "提交“任意提供者”预约时，在能承接所选服务且目标时间有空的公开提供者中，优先分给当天可选时间数量最多者。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 686,
+        "end": 700,
+        "anchor": "count($available_hours) > $max_hours_count &&"
+      }
+    },
+    {
+      "id": "rule.008",
+      "dimension": "rules",
+      "label": "前台提交时，同一邮箱匹配的客户若有另一笔预约完整覆盖本次提交的起止区间，则拒绝登记，改约时排除本笔。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 498,
+        "end": 510,
+        "anchor": "'start_datetime <=' => $appointment['start_datetime'],"
+      }
+    },
+    {
+      "id": "rule.009",
+      "dimension": "rules",
+      "label": "进入改约页面时按提供者时区计算锁定门槛，原开始时间早于当前时刻加提前预约时长则显示锁定提示。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 236,
+        "end": 255,
+        "anchor": "if ($appointment_start < $limit) {"
+      }
+    },
+    {
+      "id": "rule.010",
+      "dimension": "rules",
+      "label": "确认预约时，已展示的条款和隐私政策复选框均须勾选，未勾选会阻止发起登记。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 645,
+        "end": 665,
+        "anchor": "if ($acceptToPrivacyPolicy.length && !$acceptToPrivacyPolicy.prop('checked')) {"
+      }
+    },
+    {
+      "id": "rule.011",
+      "dimension": "rules",
+      "label": "客户保存时若未指定客户编号，会按非空邮箱在客户角色中识别已有记录，匹配则更新该客户。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Customers_model.php",
+        "start": 216,
+        "end": 231,
+        "anchor": "->where('users.email', $customer['email'])"
+      }
+    },
+    {
+      "id": "bh.001",
+      "dimension": "behaviors",
+      "label": "预约链接指定的公开提供者不在当前服务的候选中时，若该提供者分配的首项服务可选，页面改选这项服务并选中该提供者。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 209,
+        "end": 224,
+        "anchor": "$selectService.val(provider.services[0]).trigger('change');"
+      }
+    },
+    {
+      "id": "bh.002",
+      "dimension": "behaviors",
+      "label": "预约页将可选时间从提供者时区换算到所选时区，换算后跨到别的日期的选项不显示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 103,
+        "end": 123,
+        "anchor": "if (availableHourMoment.format('YYYY-MM-DD') !== selectedDate) {"
+      }
+    },
+    {
+      "id": "bh.003",
+      "dimension": "behaviors",
+      "label": "选择“任意提供者”后，页面以候选中首位承接该服务的提供者时区换算整组可选时间。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 84,
+        "end": 105,
+        "anchor": "providerId = availableProvider.id;"
+      }
+    },
+    {
+      "id": "bh.004",
+      "dimension": "behaviors",
+      "label": "查询“任意提供者”的可用时间时，服务端合并能承接该服务的公开提供者时段，去重并排序。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 764,
+        "end": 778,
+        "anchor": "$available_hours = array_unique(array_values($available_hours));"
+      }
+    },
+    {
+      "id": "bh.005",
+      "dimension": "behaviors",
+      "label": "按每次一个月向未来查找时，起始月和随后两个月都无可约日期会停止自动查找，将起始月标为不可选。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 312,
+        "end": 330,
+        "anchor": "if (searchedMonthCounter >= MONTH_SEARCH_LIMIT) {"
+      }
+    },
+    {
+      "id": "bh.006",
+      "dimension": "behaviors",
+      "label": "没有选中时段就点下一步时，页面提示缺少预约时间，并停在选时步骤。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 479,
+        "end": 488,
+        "anchor": "'text': lang('appointment_hour_missing'),"
+      }
+    },
+    {
+      "id": "bh.007",
+      "dimension": "behaviors",
+      "label": "提交登记时服务端重新核验时段，指定提供者已无该时间时返回所请求时段不可用的错误。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 449,
+        "end": 453,
+        "anchor": "throw new RuntimeException(lang('requested_hour_is_unavailable'));"
+      }
+    },
+    {
+      "id": "bh.008",
+      "dimension": "behaviors",
+      "label": "服务端返回 ALTCHA 校验失败时，预约页显示失败提示并在工具可用时重置控件，停留在确认步骤。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 243,
+        "end": 255,
+        "anchor": "App.Utils.Altcha.reset('altcha-widget');"
+      }
+    },
+    {
+      "id": "bh.009",
+      "dimension": "behaviors",
+      "label": "删除个人信息时，缓存中已查不到临时标识对应的客户编号会返回要求重新加载页面再试的错误。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Privacy.php",
+        "start": 71,
+        "end": 79,
+        "anchor": "'Customer ID does not exist, please reload the page ' . 'and try again.',"
+      }
+    },
+    {
+      "id": "bh.010",
+      "dimension": "behaviors",
+      "label": "预约确认链接查不到对应预约时，经 appointments 入口重定向回预约页。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_confirmation.php",
+        "start": 45,
+        "end": 55,
+        "anchor": "redirect('appointments');"
+      }
+    },
+    {
+      "id": "rel.001",
+      "dimension": "relations",
+      "label": "服务目录的私密标记及提供者关联影响前台服务候选，公开列表只取非私密且存在提供者关联的服务。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 342,
+        "end": 356,
+        "anchor": "->join('services_providers', 'services_providers.id_services = services.id', 'inner')"
+      }
+    },
+    {
+      "id": "rel.002",
+      "dimension": "relations",
+      "label": "提供者的私密标记和所分配服务共同决定其能否出现在客户选择该服务后的提供者列表。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 669,
+        "end": 683,
+        "anchor": "->join('services_providers', 'services_providers.id_users = users.id', 'inner')"
+      }
+    },
+    {
+      "id": "rel.003",
+      "dimension": "relations",
+      "label": "指定日期的提供者排班例外会替代该星期几的常规计划，改变当天供客户选择的时段。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 377,
+        "end": 388,
+        "anchor": "$date_working_plan = $working_plan_exceptions[$date];"
+      }
+    },
+    {
+      "id": "rel.004",
+      "dimension": "relations",
+      "label": "全局封锁时段覆盖当天 00:00 到 23:59 时，该日各提供者都不再返回可约时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 67,
+        "end": 75,
+        "anchor": "if ($this->CI->blocked_periods_model->is_entire_date_blocked($date)) {"
+      }
+    },
+    {
+      "id": "rel.005",
+      "dimension": "relations",
+      "label": "前台登记保存预约前按服务目录的时长和预约开始时间重新算出结束时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 558,
+        "end": 567,
+        "anchor": "$appointment['end_datetime'] = $this->appointments_model->calculate_end_datetime($appointment);"
+      }
+    },
+    {
+      "id": "rel.006",
+      "dimension": "relations",
+      "label": "前台登记预约未填地点而服务设有地点时，预约沿用服务地点。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 514,
+        "end": 524,
+        "anchor": "if (empty($appointment['location']) && !empty($service['location'])) {"
+      }
+    },
+    {
+      "id": "rel.007",
+      "dimension": "relations",
+      "label": "删除客户会抹去已关联同意记录中的姓名与邮箱，若客户邮箱非空，也处理同邮箱且未关联用户的同意记录。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Customers_model.php",
+        "start": 331,
+        "end": 348,
+        "anchor": "$this->db->where('id_users IS NULL', null, false);"
+      }
+    },
+    {
+      "id": "rel.008",
+      "dimension": "relations",
+      "label": "新预约的邮箱预填优先使用链接所带邮箱，仅在无该参数且输入框为空时才回填浏览器记住的邮箱。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 1085,
+        "end": 1096,
+        "anchor": "if (!urlParams.has('email') && !$email.val()) {"
+      }
+    },
+    {
+      "id": "jr.001",
+      "dimension": "journeys",
+      "label": "前台确认预约时提交错误的图片验证码，服务端判错后页面标记输入无效并刷新验证码，客户可重新填写提交。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 228,
+        "end": 240,
+        "anchor": "if (response.captcha_verification === false) {"
+      }
+    },
+    {
+      "id": "jr.002",
+      "dimension": "journeys",
+      "label": "选定服务和时段完成预约后，前台用登记返回的预约标识进入确认页，开启添加日历时可在该预约的 Google 日历链接核对服务和时间。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 258,
+        "end": 264,
+        "anchor": "window.location.href = App.Utils.Url.siteUrl('booking_confirmation/of/' + response.appointment_hash);"
+      }
+    },
+    {
+      "id": "jr.003",
+      "dimension": "journeys",
+      "label": "经管理链接改约到另一个可用时间，提交原预约编号及链接标识，成功后再打开同一管理链接可按新日期和时段核对改约。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 876,
+        "end": 884,
+        "anchor": "data.appointment_hash = vars('appointment_data').hash;"
+      }
+    },
+    {
+      "id": "jr.004",
+      "dimension": "journeys",
+      "label": "从管理页填写原因确认取消，删除成功后进入已取消页，再用原改约链接查询会显示预约不存在。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_cancellation.php",
+        "start": 125,
+        "end": 148,
+        "anchor": "$this->appointments_model->delete($appointment['id']);"
+      }
+    },
+    {
+      "id": "jr.005",
+      "dimension": "journeys",
+      "label": "客户确认取消时未填写原因，输入框标红且不提交，补齐原因再确认即可提交并查看取消结果。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 583,
+        "end": 591,
+        "anchor": "if ($cancellationReason.val() === '') {"
+      }
+    },
+    {
+      "id": "jr.006",
+      "dimension": "journeys",
+      "label": "已打开的取消表单提交有效原因时，如果对应预约已被删除，按链接标识查无记录后以预约不存在页面结束。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_cancellation.php",
+        "start": 85,
+        "end": 102,
+        "anchor": "$occurrences = $this->appointments_model->get(['hash' => $appointment_hash]);"
+      }
+    },
+    {
+      "id": "jr.007",
+      "dimension": "journeys",
+      "label": "管理页确认删除个人信息后，提交临时标识定位客户，成功删除客户则浏览器回到站点首页。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 419,
+        "end": 429,
+        "anchor": "window.location.href = vars('base_url');"
+      }
+    },
+    {
+      "id": "jr.008",
+      "dimension": "journeys",
+      "label": "新预约填写联系方式并勾选“记住我”，同一浏览器重新打开不含预填参数的预约页时，可在空白联系方式栏核对保存的值。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 1150,
+        "end": 1159,
+        "anchor": "$rememberMe.on('change', function () {"
+      }
+    },
+    {
+      "id": "jr.009",
+      "dimension": "journeys",
+      "label": "填写客户信息后点下一步，必填项齐全但邮箱格式错误时页面标记邮箱并停留，修正后重新点下一步可进入确认。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 494,
+        "end": 504,
+        "anchor": "if (!App.Pages.Booking.validateCustomerForm()) {"
+      }
+    },
+    {
+      "id": "ctx.010",
+      "dimension": "contexts",
+      "label": "打开后台日历需要预约查看权限，缺此权限时未登录者转登录页，已登录者得到 403。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 122,
+        "end": 140,
+        "anchor": "if (cannot('view', PRIV_APPOINTMENTS)) {"
+      }
+    },
+    {
+      "id": "ctx.011",
+      "dimension": "contexts",
+      "label": "提供者通过后台改约链接进入日历时，只有原预约属于自己才会预载该预约供编辑。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 156,
+        "end": 173,
+        "anchor": "($role_slug === DB_SLUG_PROVIDER && $provider_id === (int) $user_id) ||"
+      }
+    },
+    {
+      "id": "ctx.012",
+      "dimension": "contexts",
+      "label": "秘书在表格日历可读的预约和不可用事件限于所支持的提供者。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 817,
+        "end": 835,
+        "anchor": "if (!in_array((int) $appointment['id_users_provider'], $providers)) {"
+      }
+    },
+    {
+      "id": "ctx.013",
+      "dimension": "contexts",
+      "label": "秘书在后台日历为已有预约改派提供者时，原提供者和新提供者都须在其支持范围内。",
+      "source": {
+        "repo": "app",
+        "path": "application/helpers/permission_helper.php",
+        "start": 150,
+        "end": 160,
+        "anchor": "if (!$record || !can_manage_provider((int) $record['id_users_provider'])) {"
+      }
+    },
+    {
+      "id": "ctx.014",
+      "dimension": "contexts",
+      "label": "日历保存排班例外需要用户编辑权限，同时要能管理目标提供者。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 690,
+        "end": 705,
+        "anchor": "$exception_id = $this->providers_model->save_working_plan_exception($provider_id, $working_plan_exception);"
+      }
+    },
+    {
+      "id": "ctx.015",
+      "dimension": "contexts",
+      "label": "按初始权限，秘书可以编辑受托提供者的预约，不能在日历保存该提供者的排班例外。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/001_specific_calendar_sync.php",
+        "start": 519,
+        "end": 529,
+        "anchor": "'slug' => 'secretary',"
+      }
+    },
+    {
+      "id": "ctx.016",
+      "dimension": "contexts",
+      "label": "启用客户访问限制后，提供者查看已有客户详情需要自己与该客户存在预约关联。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Permissions.php",
+        "start": 61,
+        "end": 73,
+        "anchor": "->where(['id_users_provider' => $user_id, 'id_users_customer' => $customer_id])"
+      }
+    },
+    {
+      "id": "ctx.017",
+      "dimension": "contexts",
+      "label": "启用客户访问限制后，秘书可查询的客户需与至少一个受其支持的提供者有关联预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Permissions.php",
+        "start": 75,
+        "end": 91,
+        "anchor": "->where(['id_users_provider' => $secretary_provider_id, 'id_users_customer' => $customer_id])"
+      }
+    },
+    {
+      "id": "ctx.018",
+      "dimension": "contexts",
+      "label": "启用客户访问限制时，客户管理页的独立新增操作还要求管理员身份，即使账号已有新增客户权限。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 255,
+        "end": 266,
+        "anchor": "if (session('role_slug') !== DB_SLUG_ADMIN && setting('limit_customer_access')) {"
+      }
+    },
+    {
+      "id": "obj.008",
+      "dimension": "objects",
+      "label": "后台预约记录中的地点和会议链接可分别填写，二者随同一预约保存并回显。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 106,
+        "end": 122,
+        "anchor": "meeting_link: $appointmentMeetingLink.val(),"
+      }
+    },
+    {
+      "id": "obj.009",
+      "dimension": "objects",
+      "label": "后台预约弹窗中的客户备注和自定义字段属于客户档案，选用已有客户时用客户编号关联预约。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 124,
+        "end": 145,
+        "anchor": "notes: $customerNotes.val(),"
+      }
+    },
+    {
+      "id": "obj.010",
+      "dimension": "objects",
+      "label": "提供者的不可用事件与普通预约共用事件记录，通过不可用标记区分，记录提供者、起止时间和备注。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Unavailabilities_model.php",
+        "start": 188,
+        "end": 200,
+        "anchor": "$unavailability['is_unavailability'] = true;"
+      }
+    },
+    {
+      "id": "obj.011",
+      "dimension": "objects",
+      "label": "新建全局封锁时段时，表单初始范围从当天零点到次日零点。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 86,
+        "end": 98,
+        "anchor": "App.Utils.UI.setDateTimePickerValue($startDateTime, moment('00:00', 'HH:mm').toDate());"
+      }
+    },
+    {
+      "id": "obj.012",
+      "dimension": "objects",
+      "label": "排班例外隶属单个提供者，包含起止日期、可选上下班时刻以及休息段。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 605,
+        "end": 618,
+        "anchor": "'id_users_provider' => $provider_id,"
+      }
+    },
+    {
+      "id": "obj.013",
+      "dimension": "objects",
+      "label": "排班例外的非工作日表现为无开始时间，按日展开后该日没有可工作计划。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Working_plan_exceptions_model.php",
+        "start": 464,
+        "end": 476,
+        "anchor": "$result[$date_str] = null;"
+      }
+    },
+    {
+      "id": "obj.014",
+      "dimension": "objects",
+      "label": "后台客户查询结果可带多笔关联预约，每笔附有相应服务和提供者资料。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 219,
+        "end": 243,
+        "anchor": "$customer['appointments'] = $appointments;"
+      }
+    },
+    {
+      "id": "obj.015",
+      "dimension": "objects",
+      "label": "默认日历中普通预约事件沿用预约编号、起止和颜色，并保留该预约详情用于后续编辑。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 903,
+        "end": 924,
+        "anchor": "id: appointment.id,"
+      }
+    },
+    {
+      "id": "rule.012",
+      "dimension": "rules",
+      "label": "日历预约冲突按同一提供者的时间交叠判断，仅首尾相接不冲突，编辑时可排除本笔。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 745,
+        "end": 764,
+        "anchor": "->where('start_datetime <', $end_datetime)"
+      }
+    },
+    {
+      "id": "rule.013",
+      "dimension": "rules",
+      "label": "日历保存不可用事件的冲突校验仅对普通预约生效，已有不可用事件本身不构成本次冲突。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 614,
+        "end": 630,
+        "anchor": "!empty($unavailability['id']) ? (int) $unavailability['id'] : null,"
+      }
+    },
+    {
+      "id": "rule.014",
+      "dimension": "rules",
+      "label": "保存普通预约时，服务端要求结束时间比开始时间至少晚 5 分钟。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 131,
+        "end": 137,
+        "anchor": "if ($diff < EVENT_MINIMUM_DURATION) {"
+      }
+    },
+    {
+      "id": "rule.015",
+      "dimension": "rules",
+      "label": "不可用事件保存也有 5 分钟的最短时长，起止相等无法通过服务端校验。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Unavailabilities_model.php",
+        "start": 119,
+        "end": 125,
+        "anchor": "if ($diff < EVENT_MINIMUM_DURATION) {"
+      }
+    },
+    {
+      "id": "rule.016",
+      "dimension": "rules",
+      "label": "从默认日历框选不超过 15 分钟来新建预约时，能找到所选服务就按该服务时长设置结束时间。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/calendar.js",
+        "start": 114,
+        "end": 130,
+        "anchor": "if (durationInMinutes <= minDurationInMinutes) {"
+      }
+    },
+    {
+      "id": "rule.017",
+      "dimension": "rules",
+      "label": "全局封锁的开始时间必须严格早于结束时间，起止相同也会标记两项无效。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 309,
+        "end": 321,
+        "anchor": "if (startDateTimeObject >= endDateTimeObject) {"
+      }
+    },
+    {
+      "id": "rule.018",
+      "dimension": "rules",
+      "label": "排班例外允许起止同日，拒绝结束日期早于开始日期。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Working_plan_exceptions_model.php",
+        "start": 101,
+        "end": 115,
+        "anchor": "if ($start_date > $end_date) {"
+      }
+    },
+    {
+      "id": "rule.019",
+      "dimension": "rules",
+      "label": "表格日历同时筛选提供者和服务时，保留选中的且能提供任一所选服务的提供者列。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_table_view.js",
+        "start": 1362,
+        "end": 1379,
+        "anchor": "return filterServiceIds.some((filterId) => Number(serviceId) === Number(filterId));"
+      }
+    },
+    {
+      "id": "bh.011",
+      "dimension": "behaviors",
+      "label": "日历预约弹窗选中已有客户时回填该客户的联系方式、语言、时区及自定义资料。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 343,
+        "end": 364,
+        "anchor": "$customerId.val(customer.id);"
+      }
+    },
+    {
+      "id": "bh.012",
+      "dimension": "behaviors",
+      "label": "预约弹窗远端客户搜索失败时，退回在当前已载入的客户中按关键词筛选。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 411,
+        "end": 432,
+        "anchor": "customer.first_name.toLowerCase().indexOf(keyword) !== -1 ||"
+      }
+    },
+    {
+      "id": "bh.013",
+      "dimension": "behaviors",
+      "label": "默认日历每分钟尝试刷新，事件浮窗打开或日历正在同步时会跳过该轮。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1392,
+        "end": 1404,
+        "anchor": "if ($('.popover').length || App.Utils.CalendarSync.isCurrentlySyncing()) {"
+      }
+    },
+    {
+      "id": "bh.014",
+      "dimension": "behaviors",
+      "label": "默认日历拖动预约并保存成功后提供撤销，撤销会反向调整起止时间并再次请求保存。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 598,
+        "end": 615,
+        "anchor": "App.Http.Calendar.saveAppointment(appointment, null, null, null, notifyUsers).done(() =>"
+      }
+    },
+    {
+      "id": "bh.015",
+      "dimension": "behaviors",
+      "label": "后台保存预约随附客户资料时，若到保存阶段才发现未强制通过的时间冲突，客户资料已先行保存，预约写入停止。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 377,
+        "end": 390,
+        "anchor": "$customer['id'] = $this->customers_model->save($customer);"
+      }
+    },
+    {
+      "id": "bh.016",
+      "dimension": "behaviors",
+      "label": "排班例外切换为非工作日后，时刻和休息段编辑控件被禁用。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/working_plan_exceptions_modal.js",
+        "start": 71,
+        "end": 77,
+        "anchor": "$addBreak.prop('disabled', isNonWorkingDay);"
+      }
+    },
+    {
+      "id": "bh.017",
+      "dimension": "behaviors",
+      "label": "客户列表返回条数恰好达到上限时显示“加载更多”，点击后将上限增加 20 并重新查询。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 419,
+        "end": 435,
+        "anchor": "} else if (response.length === filterLimit) {"
+      }
+    },
+    {
+      "id": "bh.018",
+      "dimension": "behaviors",
+      "label": "选中客户但返回的可见预约列表为空时，预约区域显示无记录提示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 316,
+        "end": 324,
+        "anchor": "'text': lang('no_records_found'),"
+      }
+    },
+    {
+      "id": "rel.009",
+      "dimension": "relations",
+      "label": "日历按角色收窄可用提供者后，服务候选同步限制为这些提供者能承接的服务。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 197,
+        "end": 211,
+        "anchor": "return isset($provider_service_ids[$service['id']]);"
+      }
+    },
+    {
+      "id": "rel.010",
+      "dimension": "relations",
+      "label": "默认日历按单项服务过滤时不查询提供者不可用事件，改按提供者或全部查看时才纳入。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 953,
+        "end": 963,
+        "anchor": "if ($filter_type == FILTER_TYPE_PROVIDER || $is_all) {"
+      }
+    },
+    {
+      "id": "rel.011",
+      "dimension": "relations",
+      "label": "全局封锁时段加载到表格日历的各提供者列，呈现为不可直接编辑的全天事件。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_table_view.js",
+        "start": 923,
+        "end": 942,
+        "anchor": "className: 'fc-blocked-period fc-unavailability',"
+      }
+    },
+    {
+      "id": "rel.012",
+      "dimension": "relations",
+      "label": "日历预约切换服务会用新服务时长重算结束时间，已填开始时间作为计算起点。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 449,
+        "end": 468,
+        "anchor": "const endDateTimeObject = new Date(startDateTimeObject.getTime() + duration * 60000);"
+      }
+    },
+    {
+      "id": "rel.013",
+      "dimension": "relations",
+      "label": "后台预约保存时选择不通知用户只跳过用户通知，仍会调用日历同步与预约保存 Webhook。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 476,
+        "end": 489,
+        "anchor": "$this->notifications->notify_appointment_saved("
+      }
+    },
+    {
+      "id": "rel.014",
+      "dimension": "relations",
+      "label": "提供者即使能查看某客户的档案，客户管理中也只列出由本人承接的关联预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 219,
+        "end": 237,
+        "anchor": "return (int) $appointment['id_users_provider'] === (int) $user_id;"
+      }
+    },
+    {
+      "id": "rel.015",
+      "dimension": "relations",
+      "label": "后台登记某提供者的不可用时间后，前台单人服务计算该提供者空闲时段会扣除这段占用。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Availability.php",
+        "start": 355,
+        "end": 373,
+        "anchor": "$this->CI->unavailabilities_model->get($where),"
+      }
+    },
+    {
+      "id": "rel.016",
+      "dimension": "relations",
+      "label": "按仓内迁移约束，删除客户会一并删除该客户的预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/011_remove_prefix_from_fkey_constraints.php",
+        "start": 95,
+        "end": 102,
+        "anchor": "ADD CONSTRAINT `appointments_users_customer` FOREIGN KEY (`id_users_customer`) REFERENCES `' ."
+      }
+    },
+    {
+      "id": "rel.017",
+      "dimension": "relations",
+      "label": "限制客户访问时，提供者的日历先取最近更新的 50 位客户再做访问过滤，初始候选可能少于 50 位。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 217,
+        "end": 232,
+        "anchor": "$customers = $this->customers_model->get(null, 50, null, 'update_datetime DESC');"
+      }
+    },
+    {
+      "id": "jr.010",
+      "dimension": "journeys",
+      "label": "后台预约弹窗预检出提供者冲突后选择继续，再决定是否通知并强制提交，成功时提示已保存并刷新日历。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 220,
+        "end": 242,
+        "anchor": "promptNotifyUsersAndSave(true);"
+      }
+    },
+    {
+      "id": "jr.011",
+      "dimension": "journeys",
+      "label": "默认日历拖动预约、选择通知方式后，保存遇到时间冲突，选择取消会把日历事件退回拖动前的位置。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 331,
+        "end": 346,
+        "anchor": "revertCallback();"
+      }
+    },
+    {
+      "id": "jr.012",
+      "dimension": "journeys",
+      "label": "默认日历在指定提供者和可见日期内新建预约，成功后重查同一范围，按可区分的客户、服务和起止时间核对事件。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1195,
+        "end": 1204,
+        "anchor": "$reloadAppointments.on('click', () => {"
+      }
+    },
+    {
+      "id": "jr.013",
+      "dimension": "journeys",
+      "label": "新建不可用事件与预约重叠时选择继续，重提成功后弹窗关闭，刷新同一提供者日历可按时间及可区分的短备注核对。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 143,
+        "end": 163,
+        "anchor": "saveUnavailability(unavailability, successCallback, errorCallback, true);"
+      }
+    },
+    {
+      "id": "jr.014",
+      "dimension": "journeys",
+      "label": "默认日历选择提供者后添加排班例外，成功时把返回的例外编号并入本地排班资料，刷新当前提供者视图。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/calendar.js",
+        "start": 77,
+        "end": 97,
+        "anchor": "exceptions.push(workingPlanException);"
+      }
+    },
+    {
+      "id": "jr.015",
+      "dimension": "journeys",
+      "label": "后台新增全局封锁时段，成功后清空筛选重新查询，结果含本笔时按返回编号选中并核对名称和起止时间。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 249,
+        "end": 256,
+        "anchor": "App.Pages.BlockedPeriods.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.016",
+      "dimension": "journeys",
+      "label": "客户管理保存客户后重新搜索，若返回范围含该客户，按保存返回的客户编号重新选中并核对联系方式。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 200,
+        "end": 207,
+        "anchor": "App.Pages.Customers.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.017",
+      "dimension": "journeys",
+      "label": "从客户详情点击某笔预约的编辑链接，有权管理该笔时默认日历按链接标识定位预约，跳到预约日期并带出原始资料。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 353,
+        "end": 371,
+        "anchor": "'href': App.Utils.Url.siteUrl(`calendar/reschedule/${appointment.hash}`),"
+      }
+    },
+    {
+      "id": "jr.018",
+      "dimension": "journeys",
+      "label": "后台删除预约时选择不通知，按预约编号直接删除，成功后刷新原日历范围，可核对目标事件已移除。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 351,
+        "end": 364,
+        "anchor": "App.Http.Calendar.deleteAppointment(appointmentId, null, false).done(() => {"
+      }
+    },
+    {
+      "id": "ctx.019",
+      "dimension": "contexts",
+      "label": "后台服务与分类入口共用服务查看权限，新增服务和新增分类还需要服务新增权限。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/backend_header.php",
+        "start": 48,
+        "end": 63,
+        "anchor": "<?php $hidden = can('view', PRIV_SERVICES) ? '' : 'd-none'; ?>"
+      }
+    },
+    {
+      "id": "ctx.020",
+      "dimension": "contexts",
+      "label": "按初始权限，提供者可以在日历选择本人承接的服务，不能进入服务目录管理页。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/001_specific_calendar_sync.php",
+        "start": 495,
+        "end": 505,
+        "anchor": "'slug' => 'provider',"
+      }
+    },
+    {
+      "id": "ctx.021",
+      "dimension": "contexts",
+      "label": "提供者、秘书、管理员三个入口共用用户查看权限，列表读取也要求这项权限。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/backend_header.php",
+        "start": 66,
+        "end": 83,
+        "anchor": "<?php $hidden = can('view', PRIV_USERS) ? '' : 'd-none'; ?>"
+      }
+    },
+    {
+      "id": "ctx.022",
+      "dimension": "contexts",
+      "label": "按初始权限，提供者和秘书的设置菜单显示个人账号入口，隐藏系统设置入口。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/backend_header.php",
+        "start": 87,
+        "end": 105,
+        "anchor": "<?php if (can('view', PRIV_SYSTEM_SETTINGS)): ?>"
+      }
+    },
+    {
+      "id": "ctx.023",
+      "dimension": "contexts",
+      "label": "业务设置页的封锁配置链接要求封锁时段查看权限，初始仅管理员具备此权限。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/business_settings.php",
+        "start": 82,
+        "end": 95,
+        "anchor": "<?php if (can('view', PRIV_BLOCKED_PERIODS)): ?>"
+      }
+    },
+    {
+      "id": "ctx.024",
+      "dimension": "contexts",
+      "label": "后台新建提供者时，排班编辑器以公司工作计划初始化。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 106,
+        "end": 128,
+        "anchor": "const companyWorkingPlan = JSON.parse(vars('company_working_plan'));"
+      }
+    },
+    {
+      "id": "ctx.025",
+      "dimension": "contexts",
+      "label": "新建提供者重置表单时预填系统配置的默认语言和默认时区。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 382,
+        "end": 397,
+        "anchor": "$providers.find('.record-details #timezone').val(vars('default_timezone'));"
+      }
+    },
+    {
+      "id": "ctx.026",
+      "dimension": "contexts",
+      "label": "预约页启用登录入口时，未登录访客看到登录链接，已登录用户看到通往后台日历的链接。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_footer.php",
+        "start": 34,
+        "end": 41,
+        "anchor": "href=\"<?= session('user_id') ? site_url('calendar') : site_url('login') ?>\""
+      }
+    },
+    {
+      "id": "ctx.027",
+      "dimension": "contexts",
+      "label": "预约设置中的停用说明编辑区仅在勾选停用预约时显示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking_settings.js",
+        "start": 207,
+        "end": 209,
+        "anchor": "$disableBookingMessage.closest('.form-group').prop('hidden', !$disableBooking.prop('checked'));"
+      }
+    },
+    {
+      "id": "obj.016",
+      "dimension": "objects",
+      "label": "新建服务表单默认服务时长 30 分钟、时隙间隔 15 分钟、接待人数 1。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 122,
+        "end": 130,
+        "anchor": "$duration.val('30');"
+      }
+    },
+    {
+      "id": "obj.017",
+      "dimension": "objects",
+      "label": "服务可归属一个分类，也允许暂不分类，选项以分类编号记录。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 151,
+        "end": 164,
+        "anchor": "id_service_categories: $serviceCategoryId.val() || undefined,"
+      }
+    },
+    {
+      "id": "obj.018",
+      "dimension": "objects",
+      "label": "一个服务可分配多个提供者，同一个提供者也可关联多个服务。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 247,
+        "end": 260,
+        "anchor": "$this->db->delete('services_providers', ['id_services' => $service_id]);"
+      }
+    },
+    {
+      "id": "obj.019",
+      "dimension": "objects",
+      "label": "服务分类有自己的编号、名称及描述，编辑时携带原分类编号。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 134,
+        "end": 148,
+        "anchor": "description: $description.val(),"
+      }
+    },
+    {
+      "id": "obj.020",
+      "dimension": "objects",
+      "label": "一名秘书可支持多名提供者，编辑后以保存的关联集合替换原集合。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Secretaries_model.php",
+        "start": 429,
+        "end": 442,
+        "anchor": "$this->db->delete('secretaries_providers', ['id_users_secretary' => $secretary_id]);"
+      }
+    },
+    {
+      "id": "obj.021",
+      "dimension": "objects",
+      "label": "提供者的排班资料分别记录常规周计划和排班例外集合。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 199,
+        "end": 210,
+        "anchor": "working_plan: JSON.stringify(workingPlan),"
+      }
+    },
+    {
+      "id": "obj.022",
+      "dimension": "objects",
+      "label": "常规周计划按星期记录上班、下班时刻与休息段，未勾选的工作日对应空计划。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/working_plan.js",
+        "start": 836,
+        "end": 844,
+        "anchor": "start: moment($('#' + id + '-start').val(), timeFormat).format('HH:mm'),"
+      }
+    },
+    {
+      "id": "obj.023",
+      "dimension": "objects",
+      "label": "预约状态选项是按页面输入顺序保存的一组文本，业务设置允许增删列表项。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointment_status_options.js",
+        "start": 72,
+        "end": 83,
+        "anchor": "appointmentStatusOptions.push(appointmentStatusOption);"
+      }
+    },
+    {
+      "id": "obj.024",
+      "dimension": "objects",
+      "label": "未配置预约状态时，初始化的候选依次为 Booked、Confirmed、Rescheduled、Cancelled、Draft。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/043_add_appointment_status_options_setting.php",
+        "start": 25,
+        "end": 31,
+        "anchor": "'value' => '[\"Booked\", \"Confirmed\", \"Rescheduled\", \"Cancelled\", \"Draft\"]',"
+      }
+    },
+    {
+      "id": "obj.025",
+      "dimension": "objects",
+      "label": "客户资料最多有五个可配置文本字段，每个有单独的标签、显示开关和必填开关。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/custom_fields.php",
+        "start": 10,
+        "end": 21,
+        "anchor": "<?= e(setting('label_custom_field_' . $i) ?: lang('custom_field') . ' #' . $i) ?>"
+      }
+    },
+    {
+      "id": "rule.020",
+      "dimension": "rules",
+      "label": "后台服务表单的时长下限是 5 分钟，低于下限时标为无效。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 295,
+        "end": 298,
+        "anchor": "if (Number($duration.val()) < vars('event_minimum_duration')) {"
+      }
+    },
+    {
+      "id": "rule.021",
+      "dimension": "rules",
+      "label": "服务价格填值时允许为零，拒绝负数。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 125,
+        "end": 127,
+        "anchor": "if (isset($service['price']) && $service['price'] !== '' && (float) $service['price'] < 0) {"
+      }
+    },
+    {
+      "id": "rule.022",
+      "dimension": "rules",
+      "label": "填写服务时隙间隔时至少为 1 分钟。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 130,
+        "end": 136,
+        "anchor": "(int) $service['slot_interval'] < 1"
+      }
+    },
+    {
+      "id": "rule.023",
+      "dimension": "rules",
+      "label": "服务接待人数不能为空且至少为 1。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 139,
+        "end": 143,
+        "anchor": "if (empty($service['attendants_number']) || (int) $service['attendants_number'] < 1) {"
+      }
+    },
+    {
+      "id": "rule.024",
+      "dimension": "rules",
+      "label": "保存秘书绑定名单时，服务端要求所有选中的用户确实存在且为提供者角色。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Secretaries_model.php",
+        "start": 122,
+        "end": 133,
+        "anchor": "->where('roles.slug', DB_SLUG_PROVIDER)"
+      }
+    },
+    {
+      "id": "rule.025",
+      "dimension": "rules",
+      "label": "删除管理员时须至少保留一名管理员。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Admins_model.php",
+        "start": 380,
+        "end": 390,
+        "anchor": "if ($count <= 1) {"
+      }
+    },
+    {
+      "id": "rule.026",
+      "dimension": "rules",
+      "label": "提交工作计划时，仅保留起点早于终点且完整落在工作时间内的休息段。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/working_plan.js",
+        "start": 708,
+        "end": 721,
+        "anchor": "return this.isBreakWithinWorkingHours(breakItem, workingDay);"
+      }
+    },
+    {
+      "id": "rule.027",
+      "dimension": "rules",
+      "label": "保存预约字段设置时，页面至少要有一个显示的字段和一个必填字段。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking_settings.js",
+        "start": 51,
+        "end": 59,
+        "anchor": "if (!$('.require-switch:checked').length) {"
+      }
+    },
+    {
+      "id": "rule.028",
+      "dimension": "rules",
+      "label": "通用设置保存公司颜色时只接受带井号的三位或六位十六进制值，不合格式的该项被跳过。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/General_settings.php",
+        "start": 143,
+        "end": 151,
+        "anchor": "!preg_match('/^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/', $setting['value'] ?? '')"
+      }
+    },
+    {
+      "id": "bh.019",
+      "dimension": "behaviors",
+      "label": "管理员在后台用户管理尝试删除自己的账号会被拒绝，返回不能删除本人账号的错误。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 269,
+        "end": 280,
+        "anchor": "throw new RuntimeException('You cannot delete your own account.');"
+      }
+    },
+    {
+      "id": "bh.020",
+      "dimension": "behaviors",
+      "label": "关闭某预约字段的显示时，对应必填开关会取消勾选且不可用。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking_settings.js",
+        "start": 120,
+        "end": 132,
+        "anchor": "$formGroup.find('.require-switch').prop('checked', false);"
+      }
+    },
+    {
+      "id": "bh.021",
+      "dimension": "behaviors",
+      "label": "点击重置提供者工作计划会清空当前例外列表，并将常规安排重新载入为公司计划，尚处于编辑状态。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 255,
+        "end": 262,
+        "anchor": "$('.working-plan-exceptions tbody').empty();"
+      }
+    },
+    {
+      "id": "bh.022",
+      "dimension": "behaviors",
+      "label": "保存提供者时提交的排班例外集合中未保留的旧例外会被删除。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 379,
+        "end": 392,
+        "anchor": "$ids_to_delete = array_diff($existing_ids, $new_ids);"
+      }
+    },
+    {
+      "id": "bh.023",
+      "dimension": "behaviors",
+      "label": "通用设置选择公司标志文件后，读取成功即显示本地预览和移除按钮。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/general_settings.js",
+        "start": 125,
+        "end": 139,
+        "anchor": "$companyLogoPreview.attr('src', base64);"
+      }
+    },
+    {
+      "id": "bh.024",
+      "dimension": "behaviors",
+      "label": "后台保存预约设置会剥离自定义字段标签中的 HTML 标签。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_settings.php",
+        "start": 113,
+        "end": 118,
+        "anchor": "$setting['value'] = strip_tags($setting['value'] ?? '');"
+      }
+    },
+    {
+      "id": "bh.025",
+      "dimension": "behaviors",
+      "label": "服务表单初始化时重新检索至多 999 项分类，并在名称选项前保留一个空选项。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 511,
+        "end": 520,
+        "anchor": "App.Http.ServiceCategories.search('', 999).then((response) => {"
+      }
+    },
+    {
+      "id": "bh.026",
+      "dimension": "behaviors",
+      "label": "取消已有分类的编辑后，页面退出编辑并从当前查询结果恢复该编号的详情。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 154,
+        "end": 161,
+        "anchor": "select(id, true);"
+      }
+    },
+    {
+      "id": "rel.018",
+      "dimension": "relations",
+      "label": "按仓内迁移约束，删除服务分类后原分类下的服务仍保留，分类归属清空。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/047_revert_rename_id_service_categories_column_of_services_table.php",
+        "start": 38,
+        "end": 45,
+        "anchor": "ADD CONSTRAINT `services_service_categories` FOREIGN KEY (`id_service_categories`) REFERENCES `' ."
+      }
+    },
+    {
+      "id": "rel.019",
+      "dimension": "relations",
+      "label": "按仓内迁移约束，删除服务会一并删除引用该服务的预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/migrations/011_remove_prefix_from_fkey_constraints.php",
+        "start": 95,
+        "end": 107,
+        "anchor": "ADD CONSTRAINT `appointments_services` FOREIGN KEY (`id_services`) REFERENCES `' ."
+      }
+    },
+    {
+      "id": "rel.020",
+      "dimension": "relations",
+      "label": "可预约服务中存在分类时，前台按类别分组，并将未归类服务单列在 Uncategorized 组。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_type_step.php",
+        "start": 49,
+        "end": 62,
+        "anchor": "$key !== 'uncategorized' ? $group[0]['service_category_name'] : 'Uncategorized';"
+      }
+    },
+    {
+      "id": "rel.021",
+      "dimension": "relations",
+      "label": "后台服务详情为已关联的提供者生成专属预约链接，链接携带服务编号和提供者编号供前台预选。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 378,
+        "end": 398,
+        "anchor": "'?service=' + encodeURIComponent(service.id) + '&provider=' + encodeURIComponent(serviceProviderId),"
+      }
+    },
+    {
+      "id": "rel.022",
+      "dimension": "relations",
+      "label": "在提供者页修改服务分配后，服务管理查询该服务时可读到对应的提供者名单变化。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 466,
+        "end": 479,
+        "anchor": "$this->db->delete('services_providers', ['id_users' => $provider_id]);"
+      }
+    },
+    {
+      "id": "rel.023",
+      "dimension": "relations",
+      "label": "应用全局工作计划会逐一覆盖所有提供者的常规计划，单独保存的排班例外仍可覆盖指定日期。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Business_settings.php",
+        "start": 138,
+        "end": 146,
+        "anchor": "$this->providers_model->set_setting($provider['id'], 'working_plan', $working_plan);"
+      }
+    },
+    {
+      "id": "rel.024",
+      "dimension": "relations",
+      "label": "业务设置中的预约状态列表决定后台预约弹窗的状态候选，重置弹窗时预选第一项。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/appointments_modal.php",
+        "start": 138,
+        "end": 145,
+        "anchor": "<?php foreach ($appointment_status_options as $appointment_status_option): ?>"
+      }
+    },
+    {
+      "id": "rel.025",
+      "dimension": "relations",
+      "label": "自定义客户字段的显示和必填配置由公开预约、后台客户详情、后台预约弹窗共用。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/custom_fields.php",
+        "start": 10,
+        "end": 21,
+        "anchor": "class=\"<?= setting('require_custom_field_' . $i) ? 'required' : '' ?> form-control\""
+      }
+    },
+    {
+      "id": "rel.026",
+      "dimension": "relations",
+      "label": "法律设置中的法律声明与出版信息链接分别控制前台页脚对应入口，地址为空时隐藏对应链接。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_footer.php",
+        "start": 17,
+        "end": 25,
+        "anchor": "<a href=\"<?= e($legal_notice_url) ?>\" target=\"_blank\"><?= lang('legal_notice') ?></a>"
+      }
+    },
+    {
+      "id": "rel.027",
+      "dimension": "relations",
+      "label": "日历采用用户保存的默认视图，显式切换链接所带视图参数会覆盖本次打开方式。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 213,
+        "end": 215,
+        "anchor": "$calendar_view = request('view', $user['settings']['calendar_view']);"
+      }
+    },
+    {
+      "id": "jr.019",
+      "dimension": "journeys",
+      "label": "后台保存服务和提供者分配后重新查询服务，结果含本项时按返回编号定位服务，核对时长与已勾选的提供者。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 246,
+        "end": 253,
+        "anchor": "App.Pages.Services.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.020",
+      "dimension": "journeys",
+      "label": "填写分类名称与描述并保存，列表重新查询后若包含返回编号，按该编号回显本次名称与描述。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 213,
+        "end": 220,
+        "anchor": "App.Pages.ServiceCategories.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.021",
+      "dimension": "journeys",
+      "label": "编辑秘书支持的提供者，保存后重新检索，结果含该秘书时按返回编号选中并核对提供者勾选项。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 281,
+        "end": 289,
+        "anchor": "App.Pages.Secretaries.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.022",
+      "dimension": "journeys",
+      "label": "修改提供者的常规计划后保存，重查结果包含该提供者时按返回编号回显并核对工作计划。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 285,
+        "end": 292,
+        "anchor": "App.Pages.Providers.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.023",
+      "dimension": "journeys",
+      "label": "从业务设置点击全局应用并确认覆盖，发送当前有效排班到全部提供者，成功后提示工作计划已更新。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/business_settings.js",
+        "start": 123,
+        "end": 144,
+        "anchor": "App.Http.BusinessSettings.applyGlobalWorkingPlan(workingPlan).done(() => {"
+      }
+    },
+    {
+      "id": "jr.024",
+      "dimension": "journeys",
+      "label": "业务设置保存时若勾选的工作日起止倒置，页面标记对应时刻并显示计划校验错误，修正后重新保存可收到成功提示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/working_plan.js",
+        "start": 815,
+        "end": 825,
+        "anchor": "App.Utils.Message.show(lang('working_plan_validation_failed'), errorMessages);"
+      }
+    },
+    {
+      "id": "jr.025",
+      "dimension": "journeys",
+      "label": "开启停用预约并填写说明，保存设置后访问预约首页，页面显示停用状态和本次保存的说明。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking_settings.js",
+        "start": 170,
+        "end": 180,
+        "anchor": "App.Http.BookingSettings.save(bookingSettings).done(() => {"
+      }
+    },
+    {
+      "id": "jr.026",
+      "dimension": "journeys",
+      "label": "选择公司标志并保存通用设置，从成功提示点击重新加载，按公司标志设置回显已保存的预览。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/general_settings.js",
+        "start": 110,
+        "end": 119,
+        "anchor": "function: () => window.location.reload(),"
+      }
+    },
+    {
+      "id": "ctx.028",
+      "dimension": "contexts",
+      "label": "进入预约保存通知流程后，需启用客户通知且客户有邮箱，才会尝试给客户发信。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 75,
+        "end": 82,
+        "anchor": "!empty($customer['email']) && filter_var(setting('customer_notifications'), FILTER_VALIDATE_BOOLEAN);"
+      }
+    },
+    {
+      "id": "ctx.029",
+      "dimension": "contexts",
+      "label": "预约保存时仅考虑支持该提供者的秘书，通知设置为关闭值“0”时跳过该秘书。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 167,
+        "end": 180,
+        "anchor": "if (!in_array($provider['id'], $secretary['providers'])) {"
+      }
+    },
+    {
+      "id": "ctx.030",
+      "dimension": "contexts",
+      "label": "私密服务的预约保存邮件会隐藏指向前台的改约或取消按钮，指向后台日历的链接不受此隐藏条件限制。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/emails/appointment_saved_email.php",
+        "start": 613,
+        "end": 629,
+        "anchor": "!str_contains($appointment_link, '/booking/')"
+      }
+    },
+    {
+      "id": "ctx.031",
+      "dimension": "contexts",
+      "label": "默认日历须选中提供者才显示同步控件，作为提供者登录时仅能看到自己的同步控件。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 70,
+        "end": 87,
+        "anchor": "$enableSync.prop('hidden', !canManageSync || hasSync);"
+      }
+    },
+    {
+      "id": "ctx.032",
+      "dimension": "contexts",
+      "label": "为提供者连接 CalDAV 需要用户编辑权限或当前用户就是目标提供者。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 57,
+        "end": 67,
+        "anchor": "if (cannot('edit', PRIV_USERS) && !is_current_provider($provider_id)) {"
+      }
+    },
+    {
+      "id": "ctx.033",
+      "dimension": "contexts",
+      "label": "配置未开放 Google 同步功能时，点击启用同步直接打开 CalDAV，开放后则显示同步方式选择。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 423,
+        "end": 444,
+        "anchor": "if (!isGoogleSyncFeatureEnabled) {"
+      }
+    },
+    {
+      "id": "ctx.034",
+      "dimension": "contexts",
+      "label": "从集成页进入 Webhook 管理还须具备 Webhook 查看权限，初始仅管理员具备此权限。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 62,
+        "end": 76,
+        "anchor": "if (cannot('view', PRIV_WEBHOOKS)) {"
+      }
+    },
+    {
+      "id": "ctx.035",
+      "dimension": "contexts",
+      "label": "在 LDAP 设置页搜索目录，须具备系统设置编辑权限，且 LDAP 扩展可用。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Ldap_settings.php",
+        "start": 114,
+        "end": 132,
+        "anchor": "if (cannot('edit', PRIV_SYSTEM_SETTINGS)) {"
+      }
+    },
+    {
+      "id": "ctx.036",
+      "dimension": "contexts",
+      "label": "预约页脚本在配置了非空 Matomo 地址时才加载对应跟踪器。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/matomo_analytics_script.php",
+        "start": 8,
+        "end": 22,
+        "anchor": "<?php if (!empty($matomo_analytics_url)): ?>"
+      }
+    },
+    {
+      "id": "obj.026",
+      "dimension": "objects",
+      "label": "预约邀请附件中的事件固定标为 CONFIRMED，独立于应用内的预约状态文案。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ics_file.php",
+        "start": 74,
+        "end": 85,
+        "anchor": "->setStatus('CONFIRMED')"
+      }
+    },
+    {
+      "id": "obj.027",
+      "dimension": "objects",
+      "label": "预约邀请的事件 UID 优先沿用该预约已关联的 CalDAV 编号，没有关联时从本地预约编号生成。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ics_file.php",
+        "start": 74,
+        "end": 80,
+        "anchor": "->setUid($appointment['id_caldav_calendar'] ?: $this->generate_uid($appointment['id']))"
+      }
+    },
+    {
+      "id": "obj.028",
+      "dimension": "objects",
+      "label": "预约邀请附件内包含两条面向客户的邮件提醒，分别提前 15 分钟和 60 分钟。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ics_file.php",
+        "start": 139,
+        "end": 155,
+        "anchor": "$alarm->setTrigger($alarm_datetime->modify('-60 minutes'));"
+      }
+    },
+    {
+      "id": "obj.029",
+      "dimension": "objects",
+      "label": "启用 Google 同步后，首次创建远端事件成功会将远端事件编号回写本地预约，后续用该关联更新。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 61,
+        "end": 79,
+        "anchor": "$appointment['id_google_calendar'] = $google_event->getId();"
+      }
+    },
+    {
+      "id": "obj.030",
+      "dimension": "objects",
+      "label": "新导入的 Google 忙碌事件记录为该提供者的不可用时段，持有远端编号，没有关联客户或服务。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 427,
+        "end": 439,
+        "anchor": "'is_unavailability' => true,"
+      }
+    },
+    {
+      "id": "obj.031",
+      "dimension": "objects",
+      "label": "Google 授权成功后，该提供者同步状态开启，初始同步日历为 primary。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 565,
+        "end": 575,
+        "anchor": "$this->providers_model->set_setting($oauth_provider_id, 'google_calendar', 'primary');"
+      }
+    },
+    {
+      "id": "obj.032",
+      "dimension": "objects",
+      "label": "停用提供者的 CalDAV 同步时，会清空其连接资料及该提供者本地日历记录的 CalDAV 关联编号。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 453,
+        "end": 464,
+        "anchor": "$provider['settings']['caldav_sync'] = false;"
+      }
+    },
+    {
+      "id": "obj.033",
+      "dimension": "objects",
+      "label": "一个 Webhook 具有名称、目标地址、备注和可多选的订阅动作清单。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 114,
+        "end": 132,
+        "anchor": "webhook.actions = actions.join(',');"
+      }
+    },
+    {
+      "id": "obj.034",
+      "dimension": "objects",
+      "label": "Webhook 传出的事件包含动作名和该动作对应的业务数据两部分。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Webhooks_client.php",
+        "start": 85,
+        "end": 92,
+        "anchor": "'action' => $action,"
+      }
+    },
+    {
+      "id": "obj.035",
+      "dimension": "objects",
+      "label": "LDAP 搜索结果以目录条目标识 DN 区分条目，对纳入的多值属性只取首个值。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ldap_client.php",
+        "start": 158,
+        "end": 170,
+        "anchor": "$entry[$key] = $value[0] ?? null;"
+      }
+    },
+    {
+      "id": "obj.036",
+      "dimension": "objects",
+      "label": "LDAP 导入客户时，提交资料包含目录条目标识 DN，省略后台用户的登录设置。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/ldap_import_modal.js",
+        "start": 88,
+        "end": 105,
+        "anchor": "ldap_dn: $ldapDn.val(),"
+      }
+    },
+    {
+      "id": "rule.029",
+      "dimension": "rules",
+      "label": "同步新建 Google 日历事件时，客户的名、姓、邮箱均非空才会把客户加入参与者。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 227,
+        "end": 239,
+        "anchor": "if (!empty($customer['first_name']) && !empty($customer['last_name']) && !empty($customer['email'])) {"
+      }
+    },
+    {
+      "id": "rule.030",
+      "dimension": "rules",
+      "label": "Google 全天事件导入按提供者时区解释，排他结束日零点减一分钟作为本地结束时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 374,
+        "end": 388,
+        "anchor": "$google_event_end->modify('-1 minute');"
+      }
+    },
+    {
+      "id": "rule.031",
+      "dimension": "rules",
+      "label": "Google 导入按提供者和远端事件编号查重，已关联普通预约或不可用事件的条目会跳过。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 399,
+        "end": 415,
+        "anchor": "'id_google_calendar' => $google_event->getId(),"
+      }
+    },
+    {
+      "id": "rule.032",
+      "dimension": "rules",
+      "label": "CalDAV 同步按提供者设置的过去和未来天数划定窗口，本地事件起止都须落在首日零点至末日 23:59:59 之内。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 169,
+        "end": 189,
+        "anchor": "'end_datetime <=' => $end_date_time,"
+      }
+    },
+    {
+      "id": "rule.033",
+      "dimension": "rules",
+      "label": "CalDAV 导入跳过已取消、标为透明空闲或起止相同的远端事件。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 304,
+        "end": 315,
+        "anchor": "if (strcasecmp($caldav_event['transparency'] ?? 'OPAQUE', 'TRANSPARENT') === 0) {"
+      }
+    },
+    {
+      "id": "rule.034",
+      "dimension": "rules",
+      "label": "Webhook 只对订阅清单中完整匹配的动作发起回调，逐个订阅判断。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Webhooks_client.php",
+        "start": 54,
+        "end": 64,
+        "anchor": "if (in_array($action, $actions, true)) {"
+      }
+    },
+    {
+      "id": "rule.035",
+      "dimension": "rules",
+      "label": "Webhook 保存要求名称和目标地址非空，服务端另校验地址格式。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Webhooks_model.php",
+        "start": 74,
+        "end": 80,
+        "anchor": "if (empty($webhook['name']) || empty($webhook['url'])) {"
+      }
+    },
+    {
+      "id": "rule.036",
+      "dimension": "rules",
+      "label": "Matomo 的非空站点地址保存时经校验，末尾统一为一个斜杠。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Matomo_analytics_settings.php",
+        "start": 90,
+        "end": 98,
+        "anchor": "$setting['value'] = rtrim(validate_url((string) $setting['value']), '/') . '/';"
+      }
+    },
+    {
+      "id": "bh.027",
+      "dimension": "behaviors",
+      "label": "客户的保存通知按客户语言选择主题，改约使用详情已变更主题，新约使用预约已登记主题。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 78,
+        "end": 89,
+        "anchor": "$subject = $manage_mode ? lang('appointment_details_changed') : lang('appointment_booked');"
+      }
+    },
+    {
+      "id": "bh.028",
+      "dimension": "behaviors",
+      "label": "单独向客户发送保存通知抛出异常时，该异常被记录，流程仍继续评估提供者通知。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 98,
+        "end": 110,
+        "anchor": "$this->log_exception($e, 'appointment-saved to customer', $appointment['id'] ?? null);"
+      }
+    },
+    {
+      "id": "bh.029",
+      "dimension": "behaviors",
+      "label": "手动 Google 同步遇到 401 时，日历提示凭据无效，不触发该次成功刷新。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 199,
+        "end": 218,
+        "anchor": "message = lang('invalid_credentials_provided');"
+      }
+    },
+    {
+      "id": "bh.030",
+      "dimension": "behaviors",
+      "label": "手动 CalDAV 同步失败时，日历警示区会针对 400 显示地址提示，针对 401 显示凭据提示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 46,
+        "end": 61,
+        "anchor": "hint = lang('caldav_sync_failed_url');"
+      }
+    },
+    {
+      "id": "bh.031",
+      "dimension": "behaviors",
+      "label": "CalDAV 批量导入时，单条远端事件保存抛错会记录该条错误并继续，整批仍可能返回同步成功。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 360,
+        "end": 374,
+        "anchor": "'CalDAV sync: failed to import event ' ."
+      }
+    },
+    {
+      "id": "bh.032",
+      "dimension": "behaviors",
+      "label": "Google 日历选择列表跳过只读 reader 日历，按日历摘要忽略大小写排序。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 584,
+        "end": 599,
+        "anchor": "if ($google_calendar->getAccessRole() === 'reader') {"
+      }
+    },
+    {
+      "id": "bh.033",
+      "dimension": "behaviors",
+      "label": "单次 Webhook 请求抛出异常会被记录，后续符合条件的订阅仍可继续触发。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Webhooks_client.php",
+        "start": 95,
+        "end": 104,
+        "anchor": "') request received an unexpected exception: ' ."
+      }
+    },
+    {
+      "id": "bh.034",
+      "dimension": "behaviors",
+      "label": "LDAP 搜索返回空集合时，结果区清空旧条目并显示无记录。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/ldap_settings.js",
+        "start": 118,
+        "end": 137,
+        "anchor": "renderNoRecordsFound().appendTo($searchResults);"
+      }
+    },
+    {
+      "id": "bh.035",
+      "dimension": "behaviors",
+      "label": "导入 LDAP 条目时按字段映射预填姓名、邮箱和电话，缺失的映射值留空。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/ldap_import_modal.js",
+        "start": 114,
+        "end": 122,
+        "anchor": "$ldapDn.val(entry.dn);"
+      }
+    },
+    {
+      "id": "rel.028",
+      "dimension": "relations",
+      "label": "预约保存邮件从提供者时区解释预约起止，收件人时区不同时转换为其本地时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 83,
+        "end": 96,
+        "anchor": "$appointment_start->setTimezone($custom_timezone);"
+      }
+    },
+    {
+      "id": "rel.029",
+      "dimension": "relations",
+      "label": "前台取消预约填写的原因传给客户取消通知，邮件模板有对应原因位置。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 256,
+        "end": 272,
+        "anchor": "$cancellation_reason,"
+      }
+    },
+    {
+      "id": "rel.030",
+      "dimension": "relations",
+      "label": "后台日历启用 Jitsi 时，仅在预约会议链接为空时自动生成会议链接，已有链接随表单保留。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 444,
+        "end": 452,
+        "anchor": "if (setting('jitsi_enabled') === '1' && empty($appointment['meeting_link'])) {"
+      }
+    },
+    {
+      "id": "rel.031",
+      "dimension": "relations",
+      "label": "开启 Google Meet 链接生成时，新建 Google 事件取得会议链接会将其写回应用内的预约。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 259,
+        "end": 265,
+        "anchor": "$appointment['meeting_link'] = $meeting_link;"
+      }
+    },
+    {
+      "id": "rel.032",
+      "dimension": "relations",
+      "label": "后台日历改派已同步预约时，若旧提供者仍启用对应同步则尝试移除旧事件，本地清除旧日历关联后再按新归属保存。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 211,
+        "end": 228,
+        "anchor": "$this->sync_appointment_deleted($existing_appointment, $existing_provider);"
+      }
+    },
+    {
+      "id": "rel.033",
+      "dimension": "relations",
+      "label": "CalDAV 导入时，未按远端编号匹配的事件若与同一提供者已有不可用时段起止和组合备注相同，会复用该时段并补上远端编号。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 331,
+        "end": 346,
+        "anchor": "$matching_unavailability['id_caldav_calendar'] = $caldav_event['id'];"
+      }
+    },
+    {
+      "id": "rel.034",
+      "dimension": "relations",
+      "label": "同步窗口内的本地事件已关联 Google 事件时，若远端取消该事件，对应本地事件会被删除。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 246,
+        "end": 260,
+        "anchor": "if ($google_event->getStatus() == 'cancelled') {"
+      }
+    },
+    {
+      "id": "rel.035",
+      "dimension": "relations",
+      "label": "前台取消预约或后台日历删除预约时，须已启用对应同步且有远端事件编号才会请求删除关联事件。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 109,
+        "end": 125,
+        "anchor": "$this->CI->caldav_sync->delete_event($provider, $appointment['id_caldav_calendar']);"
+      }
+    },
+    {
+      "id": "rel.036",
+      "dimension": "relations",
+      "label": "预约页 Google Analytics 集成根据跟踪码前缀分流，UA 走旧版脚本，G- 走 gtag。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/google_analytics_script.php",
+        "start": 19,
+        "end": 35,
+        "anchor": "<?php if (substr($google_analytics_code ?? '', 0, 2) === 'G-'): ?>"
+      }
+    },
+    {
+      "id": "rel.037",
+      "dimension": "relations",
+      "label": "预约保存后已有的会议链接会写入通知所附日历邀请的事件说明。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ics_file.php",
+        "start": 88,
+        "end": 97,
+        "anchor": "$meeting_link_content[] = lang('meeting_link') . ': ' . $appointment['meeting_link'];"
+      }
+    },
+    {
+      "id": "jr.027",
+      "dimension": "journeys",
+      "label": "为选中提供者授权 Google 后，收到授权成功消息再拉取日历列表，选择目标日历提交成功后显示已选提示。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 100,
+        "end": 117,
+        "anchor": "selectGoogleCalendar();"
+      }
+    },
+    {
+      "id": "jr.028",
+      "dimension": "journeys",
+      "label": "CalDAV 连接失败且未返回主机警告时，表单标记无效并保留对话框，修正重试成功后启用同步并关闭对话框。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 319,
+        "end": 336,
+        "anchor": "$selectedOption.attr('caldav-sync', '1');"
+      }
+    },
+    {
+      "id": "jr.029",
+      "dimension": "journeys",
+      "label": "为仅启用 CalDAV 的提供者手动同步，新增的远端忙碌事件导入成功后，重查同一日期范围可按提供者、时间和短备注在日历核对不可用事件。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 403,
+        "end": 415,
+        "anchor": "App.Http.Caldav.syncWithCaldav(providerId)"
+      }
+    },
+    {
+      "id": "jr.030",
+      "dimension": "journeys",
+      "label": "手动 Google 同步成功后刷新当前提供者的日历，对新导入的可区分忙碌事件按换算后的起止及备注核对。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 199,
+        "end": 206,
+        "anchor": "App.Http.Google.syncWithGoogle(providerId)"
+      }
+    },
+    {
+      "id": "jr.031",
+      "dimension": "journeys",
+      "label": "新增 Webhook 并勾选动作，保存后重新搜索，结果含本笔时按返回编号选中并核对目标地址和订阅动作。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 189,
+        "end": 196,
+        "anchor": "App.Pages.Webhooks.filter('', response.id, true);"
+      }
+    },
+    {
+      "id": "jr.032",
+      "dimension": "journeys",
+      "label": "LDAP 过滤器含关键词占位符时，提交搜索会先保存设置，再按搜索词查目录，将匹配条目显示为带 DN 的卡片。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/ldap_settings.js",
+        "start": 230,
+        "end": 236,
+        "anchor": "saveSettings().done(() => {"
+      }
+    },
+    {
+      "id": "jr.033",
+      "dimension": "journeys",
+      "label": "从 LDAP 搜索结果导入为客户，确认字段后走客户保存操作，成功关闭导入窗并提示用户已导入。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/ldap_import_modal.js",
+        "start": 127,
+        "end": 142,
+        "anchor": "httpClient.store(user).done(() => {"
+      }
+    },
+    {
+      "id": "jr.034",
+      "dimension": "journeys",
+      "label": "公开服务预约保存后，客户收到邮件时若仍允许改约，可按改约按钮中的本次预约标识打开原预约并核对服务与时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 68,
+        "end": 72,
+        "anchor": "$customer_link = trusted_site_url('booking/reschedule/' . $appointment['hash']);"
+      }
+    },
+    {
+      "id": "ctx.037",
+      "dimension": "contexts",
+      "label": "已有登录会话时再次打开登录页，会直接跳到后台日历。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Login.php",
+        "start": 42,
+        "end": 49,
+        "anchor": "if (session('user_id')) {"
+      }
+    },
+    {
+      "id": "ctx.038",
+      "dimension": "contexts",
+      "label": "个人设置保存要求个人设置编辑权限，保存对象取当前会话用户。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 116,
+        "end": 130,
+        "anchor": "$account['id'] = session('user_id');"
+      }
+    },
+    {
+      "id": "ctx.039",
+      "dimension": "contexts",
+      "label": "后台登录的本地账号校验未匹配后，LDAP 登录还依赖启用目录功能且应用内已有该用户名及目录 DN。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ldap_client.php",
+        "start": 61,
+        "end": 73,
+        "anchor": "if (empty($user['ldap_dn'])) {"
+      }
+    },
+    {
+      "id": "ctx.040",
+      "dimension": "contexts",
+      "label": "发出找回链接需要用户名和邮箱共同对应一个具有登录设置的用户。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Accounts.php",
+        "start": 210,
+        "end": 220,
+        "anchor": "->where('users.email', $email)"
+      }
+    },
+    {
+      "id": "ctx.041",
+      "dimension": "contexts",
+      "label": "执行清理时，客户保留天数不大于零即关闭客户数据清理。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Cleanup.php",
+        "start": 139,
+        "end": 148,
+        "anchor": "if ($data_retention_days <= 0) {"
+      }
+    },
+    {
+      "id": "ctx.042",
+      "dimension": "contexts",
+      "label": "开放 API 支持已配置且匹配的 Bearer 令牌，使用账号方式则要求管理员身份。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Api.php",
+        "start": 69,
+        "end": 90,
+        "anchor": "if (empty($user_data['role_slug']) || $user_data['role_slug'] !== DB_SLUG_ADMIN) {"
+      }
+    },
+    {
+      "id": "ctx.043",
+      "dimension": "contexts",
+      "label": "按提供者与服务查询开放 API 可约时段时，省略日期则以服务端当天为准。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Availabilities_api_v1.php",
+        "start": 60,
+        "end": 74,
+        "anchor": "$date = date('Y-m-d');"
+      }
+    },
+    {
+      "id": "ctx.044",
+      "dimension": "contexts",
+      "label": "开放 API 新增提供者要求请求包含服务集合和设置这两个属性。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 128,
+        "end": 142,
+        "anchor": "throw new InvalidArgumentException('No services property provided.');"
+      }
+    },
+    {
+      "id": "ctx.045",
+      "dimension": "contexts",
+      "label": "不可用事件详情 API 要求编号对应不可用事件，传入现存普通预约的编号也会返回 404。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 81,
+        "end": 90,
+        "anchor": "$occurrences = $this->unavailabilities_model->get(['id' => $id]);"
+      }
+    },
+    {
+      "id": "obj.037",
+      "dimension": "objects",
+      "label": "本地账号登录会话带入用户身份、角色和语言时区，个人时区未填时采用默认时区。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Accounts.php",
+        "start": 84,
+        "end": 93,
+        "anchor": "'timezone' => !empty($user['timezone']) ? $user['timezone'] : $default_timezone,"
+      }
+    },
+    {
+      "id": "obj.038",
+      "dimension": "objects",
+      "label": "个人账号包含语言、时区、日历视图及接收通知偏好，可在账号页重新加载。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/account.js",
+        "start": 144,
+        "end": 152,
+        "anchor": "calendar_view: $calendarView.val(),"
+      }
+    },
+    {
+      "id": "obj.039",
+      "dimension": "objects",
+      "label": "找回链接按账号保存一小时的有效期，完成重设后清空该账号的重设标识及到期时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Accounts.php",
+        "start": 231,
+        "end": 241,
+        "anchor": "$expires = date('Y-m-d H:i:s', strtotime('+1 hour'));"
+      }
+    },
+    {
+      "id": "obj.040",
+      "dimension": "objects",
+      "label": "关于页面的最新文章数据上限为十条，每条含标题、跳转链接和发布日期。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/About.php",
+        "start": 149,
+        "end": 160,
+        "anchor": "if ($count >= 10) {"
+      }
+    },
+    {
+      "id": "obj.041",
+      "dimension": "objects",
+      "label": "开放 API 预约记录使用客户、提供者、服务的三个编号表示归属，并同时提供预约编号和链接标识。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 603,
+        "end": 622,
+        "anchor": "'customerId' => $appointment['id_users_customer'] !== null ? (int) $appointment['id_users_customer'] : null,"
+      }
+    },
+    {
+      "id": "obj.042",
+      "dimension": "objects",
+      "label": "提供者 API 详情默认以服务编号列表表示 services，按 services 展开关联时替换为服务明细列表。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 802,
+        "end": 812,
+        "anchor": "->join('services_providers', 'services_providers.id_services = services.id', 'inner')"
+      }
+    },
+    {
+      "id": "obj.043",
+      "dimension": "objects",
+      "label": "排班例外在 API 中保留提供者和起止日期，休息段以列表返回，未设置时返回空列表。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Working_plan_exceptions_model.php",
+        "start": 336,
+        "end": 351,
+        "anchor": "? json_decode($working_plan_exception['breaks'], true)"
+      }
+    },
+    {
+      "id": "obj.044",
+      "dimension": "objects",
+      "label": "开放 API 用名称定位单项普通设置，返回名称和值，未找到记录时默认值为 null。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 85,
+        "end": 99,
+        "anchor": "$value = setting($name);"
+      }
+    },
+    {
+      "id": "obj.045",
+      "dimension": "objects",
+      "label": "服务 API 以 serviceCategoryId 表示可空的分类归属，指定展开 category 后可携带该分类资料。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 505,
+        "end": 517,
+        "anchor": "'serviceCategoryId' =>"
+      }
+    },
+    {
+      "id": "rule.037",
+      "dimension": "rules",
+      "label": "页面语言选择优先沿用可用的会话语言，缺少可用会话值时才考虑链接携带的可用语言。",
+      "source": {
+        "repo": "app",
+        "path": "application/core/EA_Controller.php",
+        "start": 114,
+        "end": 129,
+        "anchor": "if ($session_language && in_array($session_language, $available_languages)) {"
+      }
+    },
+    {
+      "id": "rule.038",
+      "dimension": "rules",
+      "label": "客户保留清理仅挑选创建时间早于截止点、且没有任何预约结束于截止点或之后的客户。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Cleanup.php",
+        "start": 158,
+        "end": 170,
+        "anchor": "WHERE end_datetime >= ? AND id_users_customer IS NOT NULL"
+      }
+    },
+    {
+      "id": "rule.039",
+      "dimension": "rules",
+      "label": "使用通用分页的 API 列表默认每页 20 条，页码与页长最小为 1，按页长折算偏移。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Api.php",
+        "start": 176,
+        "end": 191,
+        "anchor": "return ($page - 1) * $this->request_limit();"
+      }
+    },
+    {
+      "id": "rule.040",
+      "dimension": "rules",
+      "label": "通用 API 排序按字段顺序支持多项，减号降序，无符号默认升序，无法映射的字段跳过。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Api.php",
+        "start": 210,
+        "end": 232,
+        "anchor": "$direction = $direction_operator === '-' ? 'DESC' : 'ASC';"
+      }
+    },
+    {
+      "id": "rule.041",
+      "dimension": "rules",
+      "label": "预约 API 列表进入关键词搜索分支时，日期和客户等结构化过滤条件不会同时应用。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 106,
+        "end": 114,
+        "anchor": "$appointments = empty($keyword)"
+      }
+    },
+    {
+      "id": "rule.042",
+      "dimension": "rules",
+      "label": "预约 API 无关键词按 from 和 till 查区间时，要求开始日期不早于下界且结束日期不晚于上界。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 74,
+        "end": 85,
+        "anchor": "$where['DATE(start_datetime) >='] = (new DateTime($from))->format('Y-m-d');"
+      }
+    },
+    {
+      "id": "rule.043",
+      "dimension": "rules",
+      "label": "排班例外 API 单独按 from 和 till 查区间时，返回与范围有交集的例外，边界相接也算。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 72,
+        "end": 87,
+        "anchor": "$where['end_date >='] = (new DateTime($from))->format('Y-m-d');"
+      }
+    },
+    {
+      "id": "rule.044",
+      "dimension": "rules",
+      "label": "预约 API 新建时若省略结束时间，按所选服务时长补齐，已提供的结束时间不走补算分支。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 215,
+        "end": 223,
+        "anchor": "$appointment['end_datetime'] = $this->appointments_model->calculate_end_datetime($appointment);"
+      }
+    },
+    {
+      "id": "rule.045",
+      "dimension": "rules",
+      "label": "独立同意记录提交入口若同一 IP 在过去 24 小时内已有同意记录，直接返回成功且不生成新编号。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Consents.php",
+        "start": 57,
+        "end": 75,
+        "anchor": "if ($last_consent_create_datetime_instance > $threshold_datetime_instance) {"
+      }
+    },
+    {
+      "id": "bh.036",
+      "dimension": "behaviors",
+      "label": "账号页变更用户名后若查重发现名称已被占用，会标记输入无效并提示该用户名已存在。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/account.js",
+        "start": 181,
+        "end": 190,
+        "anchor": "App.Layouts.Backend.displayNotification(lang('username_already_exists'));"
+      }
+    },
+    {
+      "id": "bh.037",
+      "dimension": "behaviors",
+      "label": "找回账号时即使用户名与邮箱未匹配，页面也会显示重设链接已发送提示，不能据此断定已发信。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/recovery.js",
+        "start": 103,
+        "end": 117,
+        "anchor": "$alert.text(lang('reset_link_sent_with_email'));"
+      }
+    },
+    {
+      "id": "bh.038",
+      "dimension": "behaviors",
+      "label": "退出后台会结束会话，成功页提供返回预约页和重新登录的入口。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Logout.php",
+        "start": 26,
+        "end": 39,
+        "anchor": "$this->session->sess_destroy();"
+      }
+    },
+    {
+      "id": "bh.039",
+      "dimension": "behaviors",
+      "label": "关于页面拉取或解析文章失败时尝试沿用缓存，若无缓存文章则显示文章加载错误。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/About.php",
+        "start": 133,
+        "end": 145,
+        "anchor": "return $this->reuse_cached_blog_posts($cached);"
+      }
+    },
+    {
+      "id": "bh.040",
+      "dimension": "behaviors",
+      "label": "批量清理某位客户删除失败时输出该客户的失败信息，继续处理其他客户，最终报告成功删除数量。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Cleanup.php",
+        "start": 176,
+        "end": 188,
+        "anchor": "response('⇾ Failed to delete customer ID: ' . $customer['id'] . ' - ' . $e->getMessage() . PHP_EOL);"
+      }
+    },
+    {
+      "id": "bh.041",
+      "dimension": "behaviors",
+      "label": "客户详情 API 收到编号零时返回 400，收到合法正编号但找不到客户时返回 404。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 85,
+        "end": 96,
+        "anchor": "if (empty($id) || $id <= 0) {"
+      }
+    },
+    {
+      "id": "bh.042",
+      "dimension": "behaviors",
+      "label": "预约详情 API 读取已有预约时会先按 fields 裁减信息，再根据 with 加载指定关联。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 187,
+        "end": 199,
+        "anchor": "$this->appointments_model->load($appointment, $with);"
+      }
+    },
+    {
+      "id": "bh.043",
+      "dimension": "behaviors",
+      "label": "对已有预约请求不支持的关联时，详情 API 返回 400 并指出该关联不受支持。",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 590,
+        "end": 593,
+        "anchor": "'The requested appointment relation is not supported: ' . $resource,"
+      }
+    },
+    {
+      "id": "bh.044",
+      "dimension": "behaviors",
+      "label": "提供者 API 新建时未在设置内指定工作计划，自动采用公司的工作计划。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 136,
+        "end": 144,
+        "anchor": "$provider['settings']['working_plan'] = setting('company_working_plan');"
+      }
+    },
+    {
+      "id": "bh.045",
+      "dimension": "behaviors",
+      "label": "封锁时段 API 仅按 date 查询时，只返回该日开始的记录，前一日开始且延续到查询日的封锁不会列出。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 58,
+        "end": 81,
+        "anchor": "$where['DATE(start_datetime)'] = (new DateTime($date))->format('Y-m-d');"
+      }
+    },
+    {
+      "id": "rel.038",
+      "dimension": "relations",
+      "label": "个人设置保存成功同步更新当前会话的语言和时区，影响后续页面使用的会话值。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 140,
+        "end": 147,
+        "anchor": "'language' => $account['language'],"
+      }
+    },
+    {
+      "id": "rel.039",
+      "dimension": "relations",
+      "label": "客户从预约页切换语言后，登记预约时将会话语言写入客户档案，供客户通知选择语言。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 549,
+        "end": 554,
+        "anchor": "$customer['language'] = session('language') ?? config('language');"
+      }
+    },
+    {
+      "id": "rel.040",
+      "dimension": "relations",
+      "label": "法律设置页的数据保留天数用于客户清理，留空提交会写入关闭清理所用的零值。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 145,
+        "end": 148,
+        "anchor": "name: 'data_retention_days',"
+      }
+    },
+    {
+      "id": "rel.041",
+      "dimension": "relations",
+      "label": "保留期清理沿用客户删除处理，因此也会抹去相关同意记录中的客户姓名与邮箱。",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Cleanup.php",
+        "start": 176,
+        "end": 181,
+        "anchor": "$this->CI->customers_model->delete((int) $customer['id']);"
+      }
+    },
+    {
+      "id": "rel.042",
+      "dimension": "relations",
+      "label": "通过 API 编辑预约会走保存后的日历同步、变更通知及预约保存 Webhook。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 265,
+        "end": 276,
+        "anchor": "$this->notifications->notify_appointment_saved("
+      }
+    },
+    {
+      "id": "rel.043",
+      "dimension": "relations",
+      "label": "客户 API 新建调用客户档案的邮箱复用逻辑，匹配现有客户时可能实际更新原档案，成功仍返回 201。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 124,
+        "end": 136,
+        "anchor": "json_response($created_customer, 201);"
+      }
+    },
+    {
+      "id": "rel.044",
+      "dimension": "relations",
+      "label": "在无其他例外覆盖的工作日，通过 API 新增非工作日例外后，该提供者当日的可约时间查询返回空列表。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 151,
+        "end": 165,
+        "anchor": "$created_working_plan_exception = $this->working_plan_exceptions_model->find($working_plan_exception_id);"
+      }
+    },
+    {
+      "id": "rel.045",
+      "dimension": "relations",
+      "label": "控制台批量同步按各提供者自身的开关分别调用 Google 与 CalDAV，同一提供者两项都开启时两项都会尝试。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Console.php",
+        "start": 144,
+        "end": 156,
+        "anchor": "if (filter_var($provider['settings']['caldav_sync'], FILTER_VALIDATE_BOOLEAN)) {"
+      }
+    },
+    {
+      "id": "jr.035",
+      "dimension": "journeys",
+      "label": "未登录用户从客户管理进入登录页，有客户查看权限的账号成功登录后按原目标返回客户管理。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/login.js",
+        "start": 114,
+        "end": 120,
+        "anchor": "window.location.href = vars('dest_url');"
+      }
+    },
+    {
+      "id": "jr.036",
+      "dimension": "journeys",
+      "label": "找回邮件的链接已过期时，打开重设页显示失效提示，页面不展示重设表单，可沿返回链接回到登录页。",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/password_reset.php",
+        "start": 89,
+        "end": 101,
+        "anchor": "<?= vars('error_message') ?? lang('invalid_or_expired_token') ?>"
+      }
+    },
+    {
+      "id": "jr.037",
+      "dimension": "journeys",
+      "label": "通过有效找回链接提交一致的合规新密码，成功后隐藏重设表单并于两秒后导航到登录页。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/password_reset.js",
+        "start": 125,
+        "end": 133,
+        "anchor": "window.location.href = App.Utils.Url.siteUrl('login');"
+      }
+    },
+    {
+      "id": "jr.038",
+      "dimension": "journeys",
+      "label": "从预约页脚选择可用语言后，保存到会话并重载当前页面，可在页脚核对所选语言。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/lang.js",
+        "start": 62,
+        "end": 68,
+        "anchor": "App.Http.Localization.changeLanguage(language).done(() => document.location.reload());"
+      }
+    },
+    {
+      "id": "jr.039",
+      "dimension": "journeys",
+      "label": "编辑自己的通知偏好后保存并重新进入账号页，用当前会话账号核对接收通知复选框。",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/account.js",
+        "start": 158,
+        "end": 175,
+        "anchor": "App.Http.Account.save(account, $currentPassword.val()).done(() => {"
+      }
+    },
+    {
+      "id": "jr.040",
+      "dimension": "journeys",
+      "label": "API 创建预约成功返回 201，按返回的预约编号查询详情，核对本次的起止与服务、客户归属。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 219,
+        "end": 231,
+        "anchor": "json_response($created_appointment, 201);"
+      }
+    },
+    {
+      "id": "jr.041",
+      "dimension": "journeys",
+      "label": "按预约编号调用 API 只更新备注后，再查同一编号，核对新备注和仍保留的原预约时间。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 295,
+        "end": 312,
+        "anchor": "$appointment['id'] = $id;"
+      }
+    },
+    {
+      "id": "jr.042",
+      "dimension": "journeys",
+      "label": "API 按编号删除已有预约，收到 204 后再查该编号返回 404。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 354,
+        "end": 368,
+        "anchor": "$this->appointments_model->delete($id);"
+      }
+    },
+    {
+      "id": "jr.043",
+      "dimension": "journeys",
+      "label": "API 创建排班例外后，按返回的例外编号回查并核对本次提供者和起止日期。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 148,
+        "end": 165,
+        "anchor": "json_response($created_working_plan_exception, 201);"
+      }
+    },
+    {
+      "id": "jr.044",
+      "dimension": "journeys",
+      "label": "通过 API 删除仍有关联服务的分类，收到 204 后按原服务编号查询，可核对服务保留且分类编号为 null。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 197,
+        "end": 203,
+        "anchor": "$this->service_categories_model->delete($id);"
+      }
+    },
+    {
+      "id": "jr.045",
+      "dimension": "journeys",
+      "label": "API 按名称更新普通设置后，以同一设置名重新查询，核对保存的值。",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 110,
+        "end": 126,
+        "anchor": "setting([$name => $value]);"
+      }
+    }
+  ]
+}

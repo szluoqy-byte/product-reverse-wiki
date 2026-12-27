@@ -1,0 +1,3957 @@
+{
+  "format": "revision.v1",
+  "task": "curation",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "bd562e90712461676b604a327ddd6da7c19ac3d7264c113f6129d35fc41cadbd",
+  "inspection_digest": "526cddfb280dbec85d3b2b6073e0a3bb0849d868f867afb01683e9b2eceae35a",
+  "sources": {
+    "p2LegacyTag": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/TagListItem.tsx",
+      "start": 13,
+      "end": 23,
+      "anchor": "export const TagListItem = (props: TagListItemProps) => {"
+    },
+    "p2PanelImport": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/TagsPanel.tsx",
+      "start": 1,
+      "end": 6,
+      "anchor": "import React, { useState } from \"react\""
+    },
+    "p2Dirty": {
+      "repo": "site",
+      "path": "public/hooks/use-post-overlay.ts",
+      "start": 35,
+      "end": 55,
+      "anchor": "const setIsPostDirty = useCallback((dirty: boolean) => {"
+    },
+    "p2Return": {
+      "repo": "site",
+      "path": "public/pages/Home/components/PostsContainer.tsx",
+      "start": 126,
+      "end": 137,
+      "anchor": "public updateSinglePost = async (postNumber: number) => {"
+    },
+    "p2Hydrate": {
+      "repo": "site",
+      "path": "public/components/PostDetails/PostDetails.tsx",
+      "start": 119,
+      "end": 157,
+      "anchor": "const fetchData = async () => {"
+    },
+    "p2Show": {
+      "repo": "site",
+      "path": "public/pages/Home/Home.page.tsx",
+      "start": 179,
+      "end": 196,
+      "anchor": "{selectedPostId !== null && ("
+    },
+    "p2BadgeStyle": {
+      "repo": "site",
+      "path": "public/components/Header.scss",
+      "start": 41,
+      "end": 69,
+      "anchor": ".c-header__actions {"
+    },
+    "p2Break": {
+      "repo": "site",
+      "path": "public/assets/styles/variables.scss",
+      "start": 44,
+      "end": 68,
+      "anchor": "$medias: \"sm\", \"md\", \"lg\", \"xl\", \"xl2\";"
+    },
+    "p2Directory": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 40,
+      "end": 62,
+      "anchor": "if err := bus.Dispatch(c, searchUsers); err != nil {"
+    },
+    "p2DirectorySelect": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 450,
+      "end": 464,
+      "anchor": "// First, get the total count for pagination"
+    },
+    "p2DirectoryScope": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 407,
+      "end": 421,
+      "anchor": "func searchUsers(ctx context.Context, q *query.SearchUsers) error {"
+    },
+    "p2DirectoryMap": {
+      "repo": "site",
+      "path": "app/services/sqlstore/dbEntities/user.go",
+      "start": 71,
+      "end": 95,
+      "anchor": "user := &entity.User{"
+    },
+    "p2DirectoryJSON": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 9,
+      "end": 22,
+      "anchor": "// User represents an user inside our application"
+    },
+    "p2DirectoryFilter": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 428,
+      "end": 448,
+      "anchor": "// Add role filter; \"visitor\" matches all visitors, the other values match the levels "
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.curation.r.selection",
+      "fields": {
+        "subject": "标签选择与关闭",
+        "layer": "选择器",
+        "when": "切换到编辑态",
+        "effect": "打开后清空搜索并聚焦。按名称不区分大小写做包含匹配，排除已选短名。私有在前，同组按名称。点候选添加，点已选项的 x 解除关联，焦点回到输入框，仍按当前查询显示候选。Escape 或点外侧只收起，不撤销已经发出的请求。"
+      },
+      "refs": [
+        "toggle",
+        "tagKeys",
+        "closeTags",
+        "options",
+        "privateFirst",
+        "p2LegacyTag",
+        "p2PanelImport",
+        "panelMount",
+        "panel",
+        "tagEdit",
+        "tagsView",
+        "tagsMode"
+      ],
+      "gaps": [
+        "候选 div 虽处理 Enter 和空格，但未见它能通过 Tab 聚焦，也未见从输入框转发选项按键。详情挂载的是 TagsSelect，另一个含绿色对勾的 TagListItem 未见在此使用。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.curation.r.localLinks",
+      "fields": {
+        "subject": "本地选择与保存结果",
+        "layer": "详情页",
+        "when": "选择集改变",
+        "effect": "按差集为每项单独发送添加或移除。全部请求正常返回后直接替换本地选择并通知上层，未逐项检查 ok。HTTP 错误也可能出现已改的外观，重新读取帖子才可确认。 差集在当前列表按标签对象比较，候选排除则按短名。若请求本身抛出异常，等待全部请求的步骤会中断，不执行后续本地替换或上层更新，不能据此判断其他调用没有提交。 页面未等待前一次保存才允许继续点击。若两次变更使用同一份旧选择，两个请求都可能成功，最后返回的整组选项却未体现另一项。首页浮层关闭时只凭改动标记按编号原位更新卡片，不会重跑原有标签筛选。"
+      },
+      "refs": [
+        "panel",
+        "addTx",
+        "removeTx",
+        "http",
+        "request",
+        "single",
+        "editPanel",
+        "choice",
+        "matchSlug",
+        "sendError",
+        "toggle",
+        "tagEdit",
+        "options",
+        "panelMount",
+        "overlayHome",
+        "overlayUpdate",
+        "p2Dirty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.assign",
+      "fields": {
+        "capability_id": "host.curation.assign",
+        "context_id": "host.curation.c.tagpost",
+        "object_id": "host.curation.o.link",
+        "entry": "详情标签搜索结果",
+        "before": "已展开候选。",
+        "input": "帖子 number、指定标签 slug",
+        "action": "点击候选并检查已选项，等本项请求完成后可继续选其他标签。",
+        "after": "选择改变时立即发起单项请求，无额外 Save。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标存在且获准",
+            "where": "帖子标签区",
+            "what": "目标进入已选，从候选中移除。"
+          },
+          {
+            "outcome": "success",
+            "when": "重复请求添加相同标签",
+            "where": "响应",
+            "what": "返回空对象，不增加第二条关联。"
+          },
+          {
+            "outcome": "denied",
+            "when": "普通成员直接请求，或有协作权限的用户在锁定后请求",
+            "where": "接口",
+            "what": "前者 403，后者由写入限制返回 402。"
+          },
+          {
+            "outcome": "failure",
+            "when": "帖子或短名失效",
+            "where": "接口及详情",
+            "what": "记录缺失时返回 404。本地仍可能反映新的选集，按编号重读确认。"
+          },
+          {
+            "outcome": "partial",
+            "where": "详情标签及上层列表",
+            "when": "一组变更中某次请求抛错",
+            "what": "整组完成后的本地替换未执行。其他请求可能已完成，可重新打开原帖按编号与实际短名核实各项。"
+          },
+          {
+            "outcome": "partial",
+            "where": "仍打开的选择器",
+            "when": "在前次请求返回前快速切换不同标签，两个变更基于同一份旧选择",
+            "what": "即使服务分别保存，后返回的整组选项仍可能掩盖另一项。按站点与帖子编号重新核对两个短名。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "按本站短名定位。"
+          },
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "按本站帖子编号定位。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "create",
+            "detail": "为未关联的一对保存创建者和时间。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagStaff",
+          "host.curation.r.linkKeys",
+          "host.curation.r.selection",
+          "host.curation.r.localLinks"
+        ]
+      },
+      "refs": [
+        "options",
+        "tagKeys",
+        "addTx",
+        "assignAPI",
+        "addLink",
+        "panel",
+        "toggle",
+        "tagAction",
+        "linkCmd",
+        "slug",
+        "postByNo",
+        "overlayHome",
+        "overlayUpdate",
+        "single",
+        "staffRoutes",
+        "postTagRoutes",
+        "locked",
+        "login",
+        "role",
+        "access",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "editPanel",
+        "sendError",
+        "nameLookup",
+        "p2Dirty",
+        "tagEdit",
+        "tagsMode",
+        "tagsView",
+        "panelMount",
+        "closeTags"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.remove",
+      "fields": {
+        "capability_id": "host.curation.remove",
+        "context_id": "host.curation.c.tagpost",
+        "object_id": "host.curation.o.link",
+        "entry": "详情 → Edit tags",
+        "before": "至少有一项已选标签。",
+        "input": "帖子 number、指定标签 slug",
+        "action": "点目标标签旁的 x，逐一移除所需项。",
+        "after": "选择改变时立即发起单项请求，无额外 Save。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标存在且获准",
+            "where": "帖子标签区",
+            "what": "目标移出已选，其他关联不变，标签定义仍在。 若移除最后一项且仍有编辑权限，显示 Add tags...。原标签符合当前搜索词时会重新出现在候选中。"
+          },
+          {
+            "outcome": "success",
+            "when": "再次请求移除原本未关联的标签",
+            "where": "响应",
+            "what": "同一对已无关联时仍可成功。"
+          },
+          {
+            "outcome": "denied",
+            "when": "普通成员直接请求，或有协作权限的用户在锁定后请求",
+            "where": "接口",
+            "what": "前者 403，后者由写入限制返回 402。"
+          },
+          {
+            "outcome": "failure",
+            "when": "帖子或短名失效",
+            "where": "接口及详情",
+            "what": "记录缺失时返回 404。本地仍可能反映新的选集，按编号重读确认。"
+          },
+          {
+            "outcome": "partial",
+            "where": "详情标签及上层列表",
+            "when": "一组变更中某次请求抛错",
+            "what": "整组完成后的本地替换未执行。其他请求可能已完成，可重新打开原帖按编号与实际短名核实各项。"
+          },
+          {
+            "outcome": "partial",
+            "where": "仍打开的选择器",
+            "when": "在前次请求返回前快速切换不同标签，两个变更基于同一份旧选择",
+            "what": "即使服务分别保存，后返回的整组选项仍可能掩盖另一项。按站点与帖子编号重新核对两个短名。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "按本站短名定位。"
+          },
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "按本站帖子编号定位。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "delete",
+            "detail": "只解除目标帖子与目标标签的关联。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagStaff",
+          "host.curation.r.linkKeys",
+          "host.curation.r.selection",
+          "host.curation.r.localLinks"
+        ]
+      },
+      "refs": [
+        "tagEdit",
+        "tagButtons",
+        "removeTx",
+        "removeAPI",
+        "delLink",
+        "panel",
+        "toggle",
+        "tagAction",
+        "linkCmd",
+        "slug",
+        "postByNo",
+        "overlayHome",
+        "overlayUpdate",
+        "single",
+        "staffRoutes",
+        "postTagRoutes",
+        "locked",
+        "login",
+        "role",
+        "access",
+        "validation",
+        "failure",
+        "notfound",
+        "http",
+        "editPanel",
+        "sendError",
+        "nameLookup",
+        "p2Dirty",
+        "options",
+        "tagsMode",
+        "tagsView",
+        "panelMount",
+        "closeTags"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.detail",
+      "fields": {
+        "capability_id": "host.curation.display",
+        "context_id": "host.curation.c.viewer",
+        "object_id": "host.curation.o.post",
+        "entry": "帖子链接 /posts/:number/:slug",
+        "before": "已有帖子编号",
+        "input": "本站帖子 number",
+        "action": "重新打开帖子，在正文下核对已分配标签和可见标识。",
+        "after": "详情按可见标签与帖子短名求交，已选标签可作为筛选链接。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有可见关联",
+            "where": "Tags",
+            "what": "显示标签名称和色点，私有另带隐藏图标。非编辑模式的标签可点。"
+          },
+          {
+            "outcome": "empty",
+            "when": "无法编辑且没有可见关联",
+            "where": "帖子详情",
+            "what": "不显示标签选择器。"
+          },
+          {
+            "outcome": "failure",
+            "when": "帖子不存在、已删除或无权看待审帖",
+            "where": "详情页面",
+            "what": "404。"
+          },
+          {
+            "outcome": "success",
+            "when": "路径短名与当前帖子不符",
+            "where": "地址栏",
+            "what": "按相同编号跳到当前短名。"
+          },
+          {
+            "outcome": "success",
+            "where": "帖子详情",
+            "when": "有可选标签和编辑权限，但没有已选标签",
+            "what": "仍显示 Add tags...。点开可按名称查找本站标签。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "按站点编号和审核可见性读取内容与短名数组。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "read",
+            "detail": "读取可见关联。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "用完整列表匹配名称、颜色和范围。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagVisibility",
+          "host.curation.r.dot",
+          "host.curation.r.postView"
+        ]
+      },
+      "refs": [
+        "postFlags",
+        "one",
+        "postByNo",
+        "detailRead",
+        "detailData",
+        "showPost",
+        "detailsInit",
+        "tagAgg",
+        "allTags",
+        "panelMount",
+        "panel",
+        "tagsView",
+        "showTag",
+        "privateFirst",
+        "homeRoutes",
+        "failure",
+        "notfound",
+        "tagsMode",
+        "tagEdit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.options",
+      "fields": {
+        "capability_id": "host.curation.assign",
+        "context_id": "host.curation.c.tagpost",
+        "object_id": "host.curation.o.link",
+        "entry": "详情 → Add tags... 或 Edit tags",
+        "before": "已载入本站标签和当前帖子。",
+        "input": "可选的名称片段",
+        "action": "打开下拉，在 Search tags... 输入名称，核对候选与已选项。",
+        "after": "待选择，尚未写入。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "找到候选",
+            "where": "下拉框",
+            "what": "过滤掉已选短名，先私有后公开。"
+          },
+          {
+            "outcome": "empty",
+            "when": "全部已选或没有匹配",
+            "where": "下拉框",
+            "what": "No tags available。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "按 Escape 或点击外侧",
+            "where": "详情",
+            "what": "收起编辑列表，已发出的请求不会撤回。再次打开会清空搜索词。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.link",
+            "access": "read",
+            "detail": "从当前帖子短名确定已选。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "read",
+            "detail": "从可用标签按名称筛选。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.tagStaff",
+          "host.curation.r.selection"
+        ]
+      },
+      "refs": [
+        "panel",
+        "toggle",
+        "tagKeys",
+        "closeTags",
+        "tagsView",
+        "options",
+        "menuOptions",
+        "privateFirst",
+        "tagEdit",
+        "tagsMode"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.curation.p2RemovedCard",
+      "dimension": "relations",
+      "fields": {
+        "from_id": "host.curation.remove",
+        "to_id": "host.browse.overlay",
+        "kind": "后续影响",
+        "reason": "从首页单标签筛选打开详情并解除该标签，关闭后即使原位读到了新的标签数组，该卡片也可能仍在原位置。重新执行同一筛选才能判断它是否继续命中。"
+      },
+      "refs": [
+        "panelMount",
+        "panel",
+        "overlayHome",
+        "overlayUpdate",
+        "p2Dirty",
+        "single",
+        "searchTags"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.count",
+      "fields": {
+        "capability_id": "host.curation.count",
+        "context_id": "host.curation.c.review",
+        "object_id": "host.curation.o.item",
+        "entry": "站点页头",
+        "before": "核对入口时需登录，页头仅在有协作权限且审核有效时主动取数。若单独查计数接口，需有 Pro 和协作权限。",
+        "input": "当前站点",
+        "action": "查看页头待审提示并核对计数接口。",
+        "after": "计数决定是否展示入口。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "合计大于零",
+            "where": "页头",
+            "what": "New ideas and comments waiting，可进入队列；页头不显示具体数字。 视口不足 1200 像素时该区域排到操作组之后并占一整行，宽屏时位于导航与操作组之间。"
+          },
+          {
+            "outcome": "empty",
+            "when": "合计为零、初次读取尚未完成、无协作权限或审核开关关闭",
+            "where": "页头",
+            "what": "不显示入口。"
+          },
+          {
+            "outcome": "failure",
+            "when": "首次请求失败",
+            "where": "页头",
+            "what": "初始数量保持零，没有待审入口。 返回非成功状态时不更新数量，请求或解析抛错只写控制台。具备权限仍可直接访问审核页。"
+          },
+          {
+            "outcome": "denied",
+            "when": "非 Pro 或普通成员请求接口",
+            "where": "计数响应",
+            "what": "403。"
+          },
+          {
+            "outcome": "partial",
+            "where": "页头",
+            "when": "当前页面已读过数量，随后在队列处置或下次读取失败",
+            "what": "页头按用户对象和有效开关改变请求，未见随处置强制改数或周期刷新。失败不清除已有值，旧入口可暂时存在。"
+          },
+          {
+            "outcome": "success",
+            "where": "审核计数接口",
+            "when": "Pro 站点协作者或管理员在关闭审核后直接读取遗留待审数量",
+            "what": "仍按未批准且未删除的内容返回合计。即使数值为正，关闭审核的页面也不显示页头入口。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "统计未删除的待审帖子。"
+          },
+          {
+            "object_id": "host.curation.o.comment",
+            "access": "read",
+            "detail": "统计未删除且父帖未删除的待审评论。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queue"
+        ]
+      },
+      "refs": [
+        "header",
+        "getCount",
+        "counter",
+        "countAPI",
+        "count",
+        "uiPro",
+        "pro",
+        "uiAuth",
+        "uiStaff",
+        "login",
+        "role",
+        "access",
+        "updateCount",
+        "countUI",
+        "p2BadgeStyle",
+        "p2Break",
+        "itemsAPI",
+        "modInit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.curation.x.count",
+      "fields": {
+        "behavior_id": "host.curation.b.count",
+        "operation": "GET /_api/admin/moderation/count",
+        "sender": "登录用户的页头或有权限的直接请求",
+        "receiver": "审核计数",
+        "mode": "sync",
+        "correlation": [
+          "本站"
+        ],
+        "mapping": [
+          "两个未批准集合的数量相加。"
+        ],
+        "result": "返回 count 数值。入口还要求已登录、有协作权限且审核有效。队列另行请求并自行分组，页头不消费 items，也不把 count 直接传进列表。",
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queue"
+        ]
+      },
+      "refs": [
+        "header",
+        "getCount",
+        "counter",
+        "countAPI",
+        "count",
+        "uiPro",
+        "pro",
+        "uiAuth",
+        "uiStaff",
+        "login",
+        "role",
+        "access",
+        "itemsAPI",
+        "modInit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.queue",
+      "fields": {
+        "capability_id": "host.curation.queue",
+        "context_id": "host.curation.c.review",
+        "object_id": "host.curation.o.item",
+        "entry": "New ideas and comments waiting 或 /admin/moderation",
+        "before": "具备审核读取权限。",
+        "input": "当前站点",
+        "action": "打开 Moderation Queue，在 New ideas 和 New comments 各组查看数量、作者、邮箱、时间、摘要与父帖标题。",
+        "after": "载入队列，悬停显示可用的逐项操作。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在待审内容",
+            "where": "审核队列",
+            "what": "每个非空组显示计数，封禁作者标 blocked，评论带父帖标题。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有条目",
+            "where": "审核队列",
+            "what": "All content has been moderated. You're all caught up!"
+          },
+          {
+            "outcome": "failure",
+            "when": "列表请求返回错误结果",
+            "where": "审核页",
+            "what": "Failed to fetch moderation items，停止加载并保留先前条目；初次失败也可能显示空态。"
+          },
+          {
+            "outcome": "denied",
+            "when": "站点无 Pro 或用户权限不足",
+            "where": "页面或列表接口",
+            "what": "403。"
+          },
+          {
+            "outcome": "pending",
+            "where": "Moderation Queue",
+            "when": "读取请求尚未完成或网络、解析异常直接抛出",
+            "what": "正在读取时只见加载标志。异常绕开正常结果分支，未见在此处结束加载的处理。"
+          },
+          {
+            "outcome": "partial",
+            "where": "已打开的队列",
+            "when": "另一项处置连带改变父帖或同一作者状态",
+            "what": "受影响的其他卡片可能仍显示旧作者状态或已失效的父帖，重开队列才按新数据组装。"
+          },
+          {
+            "outcome": "partial",
+            "where": "页头和 Moderation Queue",
+            "when": "取得待审合计后至队列返回前已有审核处置",
+            "what": "两个独立读取可能出现正数提示却看到空队列，或两组之和与旧合计不符。先检查本次 items 是否读取成功，再分别重读。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "选出本站未删待审帖。"
+          },
+          {
+            "object_id": "host.curation.o.comment",
+            "access": "read",
+            "detail": "选出未删待审评论及其父帖。"
+          },
+          {
+            "object_id": "host.curation.o.author",
+            "access": "read",
+            "detail": "取得显示资料及账号状态。"
+          },
+          {
+            "object_id": "host.curation.o.item",
+            "access": "read",
+            "detail": "按类型及时间展示。 本次读取把符合条件的帖子、评论分别投影成临时队列项，按类型与内部 ID 组合定位，未见独立存储的队列表。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queue",
+          "host.curation.r.card"
+        ]
+      },
+      "refs": [
+        "postQueue",
+        "postItem",
+        "commentQueue",
+        "commentItem",
+        "itemFields",
+        "counter",
+        "fetchQueue",
+        "moderationPage",
+        "itemsAPI",
+        "card",
+        "excerpt",
+        "group",
+        "groupTitles",
+        "hover",
+        "small",
+        "uiPro",
+        "pro",
+        "uiAuth",
+        "uiStaff",
+        "login",
+        "role",
+        "access",
+        "modInit",
+        "modCard",
+        "loader",
+        "sendError",
+        "modTitle",
+        "modReply",
+        "count",
+        "getCount",
+        "countAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.curation.x.items",
+      "fields": {
+        "behavior_id": "host.curation.b.queue",
+        "operation": "GET /_api/admin/moderation/items",
+        "sender": "审核页",
+        "receiver": "待审项目查询",
+        "mode": "sync",
+        "correlation": [
+          "当前站点",
+          "type 和 id"
+        ],
+        "mapping": [
+          "汇合待审帖和评论，附作者及原文定位字段。",
+          "用 item.user.id 关联原作者。队列只读出角色和状态等资料，未读取 is_trusted。返回的 isTrusted 即便为 false 也不能代表实际信任值，应从本站成员查询按原 ID 核实。"
+        ],
+        "result": "200 返回 items 数组，分组计数在页面计算。",
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queue",
+          "host.curation.r.card"
+        ]
+      },
+      "refs": [
+        "uiPro",
+        "fetchQueue",
+        "itemsAPI",
+        "postQueue",
+        "postItem",
+        "commentQueue",
+        "commentItem",
+        "itemFields",
+        "groupTitles",
+        "asEmail",
+        "user",
+        "userMap",
+        "queueAuthor",
+        "modReply",
+        "modTitle",
+        "p2DirectorySelect"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.verify_post",
+      "fields": {
+        "capability_id": "host.curation.verify_post",
+        "context_id": "host.curation.c.reviewAdmin",
+        "object_id": "host.curation.o.post",
+        "entry": "审核队列的帖子卡片",
+        "before": "目标帖子进入审核列表，操作人是当前 Pro 站点管理员。",
+        "input": "帖子 ID，和帖子站内编号分开使用。",
+        "action": "在 New ideas 找到目标，点 Publish & Trust，作者从目标内容取得。",
+        "after": "由待审变为已批准。将原作者设为受信任且活跃。队列重读后不再包含已处理内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "处置请求成功",
+            "where": "Moderation Queue",
+            "what": "Post published and user verified，本页按类型及 ID 移除目标项。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径 ID 不能转为整数",
+            "where": "接口响应",
+            "what": "400，Invalid post ID。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者、普通会员或非 Pro 站点调用",
+            "where": "审核接口",
+            "what": "403。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回失败结果",
+            "where": "审核队列",
+            "what": "Failed to publish post and verify user，该项保留。"
+          },
+          {
+            "outcome": "failure",
+            "when": "按 ID 未找到可操作的原内容",
+            "where": "审核响应",
+            "what": "404，未取得作者或原文。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Users 与队列",
+            "when": "旧卡片对应的内容其实已获批，仍可读取原作者",
+            "what": "不重复安排这次发布通知，但仍可把原作者设为活跃且受信任。重新核对用户状态。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Users 与队列",
+            "when": "原作者此前已被封禁，管理员仍对其另一条可读取的待审内容执行 Publish & Trust",
+            "what": "该作者可重新成为活跃且受信任的用户。其他旧卡片未同步作者状态，按本站原用户 ID 在成员接口核对。新批准帖子时可安排补发。作者此前被封禁本身不等于此次未安排补发。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.post",
+            "access": "update",
+            "detail": "本站 ID 匹配且批准位仍为假时改为真。无实际变化时不会重复安排发布通知。",
+            "fields": [
+              "isApproved"
+            ]
+          },
+          {
+            "object_id": "host.curation.o.item",
+            "access": "delete",
+            "detail": "仅从当前队列操作时，成功响应让本页按类型及 ID 移除卡片。服务器重读按内容状态重新生成，原文处置不直接刷新另一页的队列。"
+          },
+          {
+            "object_id": "host.curation.o.author",
+            "access": "update",
+            "detail": "将原作者设为受信任且活跃。",
+            "fields": [
+              "isTrusted",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.curation.o.notice",
+            "access": "publish",
+            "detail": "仅本次实际批准时安排补发。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queueUpdate",
+          "host.curation.r.publishPost",
+          "host.curation.r.verify",
+          "host.curation.r.dispatch"
+        ]
+      },
+      "refs": [
+        "uiVerifyPost",
+        "txVerifyPost",
+        "apiVerifyPost",
+        "compound",
+        "pro",
+        "compoundRoutes",
+        "adminRoutes",
+        "uiPro",
+        "login",
+        "role",
+        "access",
+        "approvePost",
+        "postRelease",
+        "postByID",
+        "postFlags",
+        "postHook",
+        "newPostTask",
+        "trust",
+        "roles",
+        "modCmd",
+        "ok",
+        "failure",
+        "notfound",
+        "afterCommit",
+        "skipUser",
+        "hover",
+        "small",
+        "modCard",
+        "modButtons",
+        "modInit",
+        "buttonWait",
+        "requestApproval",
+        "openPost",
+        "roleFilter",
+        "commit",
+        "dbUsing",
+        "errorReturn",
+        "contentNotFound",
+        "jsonReply",
+        "replyBody",
+        "replyEnd",
+        "p2DirectorySelect",
+        "p2DirectoryJSON",
+        "p2DirectoryScope",
+        "p2Directory",
+        "p2DirectoryMap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.verify_comment",
+      "fields": {
+        "capability_id": "host.curation.verify_comment",
+        "context_id": "host.curation.c.reviewAdmin",
+        "object_id": "host.curation.o.comment",
+        "entry": "审核队列的评论卡片",
+        "before": "目标评论进入审核列表，操作人是当前 Pro 站点管理员。",
+        "input": "评论 ID，和帖子站内编号分开使用。",
+        "action": "在 New comments 找到目标，点 Publish & Trust，作者从目标内容取得。",
+        "after": "由待审变为已批准。将原作者设为受信任且活跃。队列重读后不再包含已处理内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "处置请求成功",
+            "where": "Moderation Queue",
+            "what": "Comment published and user verified，本页按类型及 ID 移除目标项。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径 ID 不能转为整数",
+            "where": "接口响应",
+            "what": "400，Invalid comment ID。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者、普通会员或非 Pro 站点调用",
+            "where": "审核接口",
+            "what": "403。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回失败结果",
+            "where": "审核队列",
+            "what": "Failed to publish comment and verify user，该项保留。"
+          },
+          {
+            "outcome": "failure",
+            "when": "按 ID 未找到可操作的原内容",
+            "where": "审核响应",
+            "what": "404，未取得作者或原文。"
+          },
+          {
+            "outcome": "partial",
+            "when": "评论通过但父帖仍未批准",
+            "where": "父帖和外发结果",
+            "what": "评论可从待审队列消失，不能由此确认普通读者可见；不启动本次发布补发。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Users 与队列",
+            "when": "旧卡片对应的内容其实已获批，仍可读取原作者",
+            "what": "不重复安排这次发布通知，但仍可把原作者设为活跃且受信任。重新核对用户状态。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Users 与队列",
+            "when": "原作者此前已被封禁，管理员仍对其另一条可读取的待审内容执行 Publish & Trust",
+            "what": "该作者可重新成为活跃且受信任的用户。其他旧卡片未同步作者状态，按本站原用户 ID 在成员接口核对。新批准评论且父帖已获批时可安排补发。作者此前被封禁本身不等于此次未安排补发。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.comment",
+            "access": "update",
+            "detail": "本站 ID 匹配且批准位仍为假时改为真。无实际变化时不会重复安排发布通知。",
+            "fields": [
+              "isApproved"
+            ]
+          },
+          {
+            "object_id": "host.curation.o.item",
+            "access": "delete",
+            "detail": "仅从当前队列操作时，成功响应让本页按类型及 ID 移除卡片。服务器重读按内容状态重新生成，原文处置不直接刷新另一页的队列。"
+          },
+          {
+            "object_id": "host.curation.o.author",
+            "access": "update",
+            "detail": "将原作者设为受信任且活跃。",
+            "fields": [
+              "isTrusted",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.curation.o.notice",
+            "access": "publish",
+            "detail": "仅本次实际批准且父帖已批时安排补发。"
+          },
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "从本次变更取得父帖 ID 并复核批准状态。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.moderationAccess",
+          "host.curation.r.queueUpdate",
+          "host.curation.r.publishComment",
+          "host.curation.r.verify",
+          "host.curation.r.dispatch"
+        ]
+      },
+      "refs": [
+        "uiVerifyComment",
+        "txVerifyComment",
+        "apiVerifyComment",
+        "compound",
+        "pro",
+        "compoundRoutes",
+        "adminRoutes",
+        "uiPro",
+        "login",
+        "role",
+        "access",
+        "approveComment",
+        "commentRelease",
+        "commentByID",
+        "postByID",
+        "commentHook",
+        "newCommentTask",
+        "trust",
+        "roles",
+        "modCmd",
+        "ok",
+        "failure",
+        "notfound",
+        "afterCommit",
+        "skipUser",
+        "hover",
+        "small",
+        "modCard",
+        "modButtons",
+        "modInit",
+        "buttonWait",
+        "approveReply",
+        "postFlags",
+        "roleFilter",
+        "commit",
+        "dbUsing",
+        "errorReturn",
+        "contentNotFound",
+        "jsonReply",
+        "replyBody",
+        "replyEnd",
+        "p2DirectorySelect",
+        "p2DirectoryJSON",
+        "p2DirectoryScope",
+        "p2Directory",
+        "p2DirectoryMap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.settings",
+      "fields": {
+        "capability_id": "host.curation.enable",
+        "context_id": "host.curation.c.staff",
+        "object_id": "host.curation.o.settings",
+        "entry": "Site Settings → Privacy",
+        "before": "有站点设置读取权限。",
+        "input": "站点和权限",
+        "action": "打开 Privacy，查看 Content Moderation 是否出现以及开关位置。 排查旧页面覆盖时，重新读取本站私有、订阅、审核和禁用注册四项。私有时禁用注册开关会强制显示开启，核对保存值还需查看本次会话的 isSignUpDisabled。",
+        "after": "开关从本次会话有效配置初始化。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "具备权益且管理员访问",
+            "where": "Privacy",
+            "what": "呈现当前 Content Moderation 开关。"
+          },
+          {
+            "outcome": "empty",
+            "when": "站点没有 Pro 权益",
+            "where": "Privacy",
+            "what": "不出现该设置。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者访问 Pro 设置",
+            "where": "Privacy",
+            "what": "可查看，开关已禁用。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.settings",
+            "access": "read",
+            "detail": "读取权限及本次有效开关。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.staffPages",
+          "host.curation.r.proPlan",
+          "host.curation.r.privacy"
+        ]
+      },
+      "refs": [
+        "menu",
+        "privacyUI",
+        "privacyToggle",
+        "moderationToggle",
+        "privacyTx",
+        "uiStaff",
+        "uiAdmin",
+        "privacySave",
+        "privacyAPI",
+        "privacyRules",
+        "privacyWrite",
+        "initialTenant",
+        "proPlan",
+        "effective",
+        "tenantRead",
+        "uiAuth",
+        "login",
+        "role",
+        "access",
+        "privateState",
+        "clickSwitch"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.curation.b.comments",
+      "fields": {
+        "capability_id": "host.curation.pending",
+        "context_id": "host.curation.c.viewer",
+        "object_id": "host.curation.o.comment",
+        "entry": "帖子详情的讨论列表或评论接口",
+        "before": "能够读取所属帖子。",
+        "input": "父帖 number 和评论 ID",
+        "action": "刷新讨论区，按评论锚点核对作者、内容及待审标记，也可查看对应评论响应。",
+        "after": "重新取得当前可见评论。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "已获批且父帖可读",
+            "where": "讨论与响应",
+            "what": "可见对应评论，isApproved 为 true。"
+          },
+          {
+            "outcome": "pending",
+            "when": "未批评论由作者查看且审核开启",
+            "where": "讨论",
+            "what": "本人看见 Awaiting moderation.，有审核权限者可处置。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有可见的未删除评论",
+            "where": "讨论或列表",
+            "what": "列表为空，讨论计数为 0。"
+          },
+          {
+            "outcome": "denied",
+            "when": "父帖不可见或单项不属于该帖、已删除、本人不可见",
+            "where": "单条评论请求",
+            "what": "404。"
+          },
+          {
+            "outcome": "partial",
+            "where": "原帖讨论区",
+            "when": "审核已关闭，仍有作者可见的未批评论",
+            "what": "评论仍按批准值和当前身份过滤。本人看到原文但不显示等待审核提示，工作人员也看不到这条评论的审核按钮。"
+          },
+          {
+            "outcome": "partial",
+            "where": "帖子讨论串",
+            "when": "顶层评论被审核删除，仍有可见回复",
+            "what": "根位置出现 This comment was deleted，保留回复但不再提供此串的回复入口。以被删根评论 ID 访问时可提示 Unknown comment ID。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.curation.o.post",
+            "access": "read",
+            "detail": "先校验父帖可见性。"
+          },
+          {
+            "object_id": "host.curation.o.comment",
+            "access": "read",
+            "detail": "按帖取得可见评论、作者及 isApproved。"
+          }
+        ],
+        "rule_ids": [
+          "host.curation.r.commentView",
+          "host.curation.r.postView",
+          "host.curation.r.commentMessage"
+        ]
+      },
+      "refs": [
+        "commentVisible",
+        "commentRows",
+        "commentJoin",
+        "commentMap",
+        "commentList",
+        "threads",
+        "replies",
+        "commentName",
+        "commentBanner",
+        "refreshComments",
+        "commentGet",
+        "commentByID",
+        "getOne",
+        "postByNo",
+        "one",
+        "hash",
+        "failure",
+        "notfound",
+        "commentFields",
+        "commentShape",
+        "commentRead",
+        "commentOne",
+        "commentTag",
+        "filterReply",
+        "commentsUI",
+        "closedThread",
+        "hashLookup"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.curation.classify",
+      "goal": "新建标签并为已有帖子添加后按该标签查找帖子",
+      "start": "管理员在可写站点为一条可检索的已有建议创建新标签。",
+      "end": "在按该短名筛选的首页列表中定位原建议，核对标签名和可见性。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "list",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "本站"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "点击 Add new tag。",
+              "refs": [
+                "addRow",
+                "initialList"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.curation.b.preview",
+          "needs": [
+            "本站"
+          ],
+          "provides": [
+            "待存标签"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "确认名称、颜色与可见范围并点 Save。",
+              "refs": [
+                "formButtons",
+                "saved"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.curation.b.create",
+          "needs": [
+            "本站",
+            "待存标签"
+          ],
+          "provides": [
+            "新标签短名",
+            "新标签名称"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "保存成功，重新打开原建议详情，载入本站标签。",
+              "refs": [
+                "addTag",
+                "detailData",
+                "allTags"
+              ]
+            },
+            {
+              "to_step": "form",
+              "when": "字段错误后修改原表单。",
+              "refs": [
+                "keepForm",
+                "saved",
+                "name"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "form",
+              "when": "短名冲突时调整名称并再预览。",
+              "refs": [
+                "name",
+                "keepForm",
+                "saved"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "新标签短名"
+          ],
+          "provides": [
+            "原帖编号",
+            "原帖标题"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "原建议可读，点击 Add tags... 或 Edit tags。",
+              "refs": [
+                "panel",
+                "tagsView"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.curation.b.options",
+          "needs": [
+            "新标签名称",
+            "原帖编号"
+          ],
+          "provides": [
+            "候选标签"
+          ],
+          "next": [
+            {
+              "to_step": "assign",
+              "when": "从未选项中选中本次新建项。",
+              "refs": [
+                "options",
+                "toggle",
+                "panel"
+              ]
+            },
+            {
+              "to_step": "choose",
+              "when": "没有匹配时修改搜索词。",
+              "refs": [
+                "options",
+                "tagKeys"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "assign",
+          "behavior_id": "host.curation.b.assign",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "新标签短名",
+            "候选标签"
+          ],
+          "provides": [
+            "本次分配短名"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "请求成功后退出编辑，点该标签链接打开按短名筛选的首页。",
+              "refs": [
+                "addTx",
+                "panel",
+                "closeTags",
+                "tagsView",
+                "showTag",
+                "index"
+              ]
+            },
+            {
+              "to_step": "inspect",
+              "when": "标签短名或帖子已失效，回到原编号重新读取。404 或旧的本地选择都不能证明写入成功。",
+              "refs": [
+                "editPanel",
+                "tagAction",
+                "postByNo"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "分配请求抛出异常，重新打开原编号核对各短名，不凭本地显示再次提交。",
+              "refs": [
+                "panel",
+                "toggle",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "连续选择后有一项在已选区中消失，重新打开原编号核对各短名，不凭本地显示再次提交。",
+              "refs": [
+                "panel",
+                "toggle",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.curation.b.filter",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原帖标题",
+            "本次分配短名",
+            "新标签名称"
+          ],
+          "provides": [
+            "匹配卡片"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "原帖编号"
+          ],
+          "provides": [
+            "失败后原帖读取结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "assign",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本站",
+          "原帖编号"
+        ],
+        "compare": [
+          "本次分配短名"
+        ],
+        "link": "使用分配时的标签短名打开筛选列表，在该站结果中按原文链接里的帖子编号定位，核对该帖 tags 数组及卡片标签名。",
+        "ambiguity": "本地选择即使请求失败也可能改变。单标签查询避免多项任一匹配，状态范围、角色、数量上限会影响是否命中，单有同名标题不够。",
+        "refs": {
+          "write": [
+            "addTx",
+            "addLink"
+          ],
+          "read": [
+            "index",
+            "tagAgg",
+            "searchTags"
+          ],
+          "observe": [
+            "visible",
+            "listTagsUI",
+            "postLink"
+          ],
+          "link": [
+            "panel",
+            "showTag",
+            "tagsFilter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.remove_verified",
+      "goal": "从标签筛选结果解除一条关联并确认标签定义仍可使用",
+      "start": "在可写站点，协作者或管理员从 Tags 链接或可见标签进入单标签筛选，目标帖子在结果内。",
+      "end": "重新载入同站原帖，已选项不含目标短名，其他标签不变。再按名称确认原标签仍可选。",
+      "steps": [
+        {
+          "step_id": "filter",
+          "behavior_id": "host.curation.b.filter",
+          "needs": [],
+          "provides": [
+            "本站",
+            "原帖编号",
+            "原筛选短名",
+            "标签名称"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "从只按该短名筛出的结果点击目标卡片标题。",
+              "refs": [
+                "postLink",
+                "searchTags",
+                "p2Show"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "本站",
+            "原帖编号"
+          ],
+          "provides": [
+            "详情当前选择"
+          ],
+          "next": [
+            {
+              "to_step": "unlink",
+              "when": "详情按编号加载成功，进入 Edit tags，确认要去掉的标签在已选区。",
+              "refs": [
+                "p2Hydrate",
+                "panelMount",
+                "panel",
+                "tagEdit"
+              ]
+            },
+            {
+              "to_step": "leave",
+              "when": "正文一直停在 Loading...，返回列表，不提交变更。",
+              "refs": [
+                "p2Hydrate",
+                "p2Show"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "unlink",
+          "behavior_id": "host.curation.b.remove",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原筛选短名",
+            "详情当前选择"
+          ],
+          "provides": [
+            "本次解除的短名"
+          ],
+          "next": [
+            {
+              "to_step": "back",
+              "when": "核对移除请求成功，收起编辑并点击 Back to all suggestions。",
+              "refs": [
+                "removeTx",
+                "delLink",
+                "panel",
+                "closeTags",
+                "overlayUpdate"
+              ]
+            },
+            {
+              "to_step": "inspect",
+              "when": "收到 404，即便选项已经消失仍单独打开原编号，区分帖子与标签失效。",
+              "refs": [
+                "removeAPI",
+                "tagAction",
+                "postByNo",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "提交中断，按原编号核对各项实际结果，避免把丢失响应当成未保存。",
+              "refs": [
+                "panel",
+                "sendError",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspect",
+              "when": "快速操作后已选项反复变化，独立重读两个短名。",
+              "refs": [
+                "toggle",
+                "panel",
+                "detailData"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原筛选短名",
+            "本次解除的短名"
+          ],
+          "provides": [
+            "返回列表的卡片状态"
+          ],
+          "next": [
+            {
+              "to_step": "detail",
+              "when": "新卡片已不再展示原标签，单独打开原帖链接比对。",
+              "refs": [
+                "p2Return",
+                "detailRead"
+              ]
+            },
+            {
+              "to_step": "again",
+              "when": "卡片仍留在旧筛选中或更新失败，在新页面重开原单标签地址触发完整查询。",
+              "refs": [
+                "p2Return",
+                "index",
+                "searchTags"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.filter",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原筛选短名",
+            "本次解除的短名"
+          ],
+          "provides": [
+            "重查后的匹配范围"
+          ],
+          "next": [
+            {
+              "to_step": "detail",
+              "when": "重新筛选还命中其他帖子，继续用此前保存的目标编号核对单帖。",
+              "refs": [
+                "index",
+                "postByNo",
+                "detailRead"
+              ]
+            },
+            {
+              "to_step": "detail",
+              "when": "重查为空，单独打开原帖链接排除帖子也被删除。",
+              "refs": [
+                "noResult",
+                "detailRead"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "detail",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "本次解除的短名",
+            "详情当前选择"
+          ],
+          "provides": [
+            "重载后的已选项"
+          ],
+          "next": [
+            {
+              "to_step": "available",
+              "when": "原帖可见且目标已从已选区移除。再次点 Add tags... 或 Edit tags 后输入原名称。",
+              "refs": [
+                "panel",
+                "tagEdit",
+                "tagsView",
+                "options"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "available",
+          "behavior_id": "host.curation.b.options",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "标签名称",
+            "本次解除的短名",
+            "重载后的已选项"
+          ],
+          "provides": [
+            "同一短名的可选标签"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.curation.b.detail",
+          "needs": [
+            "本站",
+            "原帖编号",
+            "原筛选短名",
+            "详情当前选择"
+          ],
+          "provides": [
+            "异常后按短名读取的实际关联"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "本站",
+            "原帖编号"
+          ],
+          "provides": [
+            "未操作的列表"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "没有目标帖不等于标签解除。需排除帖子删除、短名改动、标签删除和可见范围改变。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "unlink",
+        "read": "detail",
+        "observe": "detail",
+        "scope": [
+          "本站",
+          "原帖编号"
+        ],
+        "compare": [
+          "本次解除的短名"
+        ],
+        "link": "按同站帖子编号和标签短名发出解除请求。独立打开相同编号，核对该短名从当前帖标签数组及已选项中消失，保留其余关联，再搜索同一标签以确认定义仍存在。",
+        "ambiguity": "移除不存在的关联也可能成功，故需保存操作前已选项。旧筛选列表原位更新与选择器的本地变化均不足以证明解除。",
+        "refs": {
+          "write": [
+            "removeTx",
+            "removeAPI",
+            "delLink"
+          ],
+          "read": [
+            "postByNo",
+            "detailData",
+            "tagAgg"
+          ],
+          "observe": [
+            "panelMount",
+            "panel",
+            "tagsView"
+          ],
+          "link": [
+            "slug",
+            "tagAction",
+            "options",
+            "p2Return"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.review_from_indicator",
+      "goal": "从待审提示定位到评论原文，并核对提示缺失或过期的情况",
+      "start": "已有 Pro 权限的协作者或管理员，在启用审核的站点检查一条父帖仍可读的待审评论。",
+      "end": "确认从对应评论卡片打开的是同站正确的帖号及评论锚点。若提示或原文已失效，按最新队列确认仍需处理的内容。",
+      "steps": [
+        {
+          "step_id": "indicator",
+          "behavior_id": "host.curation.b.count",
+          "needs": [],
+          "provides": [
+            "页头提示及这次合计"
+          ],
+          "next": [
+            {
+              "to_step": "list",
+              "when": "计数为正，点击 New ideas and comments waiting。",
+              "refs": [
+                "counter",
+                "uiPro",
+                "fetchQueue"
+              ]
+            },
+            {
+              "to_step": "direct",
+              "when": "初次请求失败导致入口隐藏，有权限的工作人员直接访问 /admin/moderation。",
+              "refs": [
+                "getCount",
+                "uiPro",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "direct",
+              "when": "已确认审核关闭且仍须核对旧内容，符合资格的工作人员直接访问审核页。",
+              "refs": [
+                "counter",
+                "uiPro",
+                "postQueue",
+                "commentQueue"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "direct",
+              "when": "旧提示尚在而本次计数未更新，仍可点原入口查看独立加载的队列。",
+              "refs": [
+                "updateCount",
+                "counter",
+                "itemsAPI"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "list",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "页头提示及这次合计"
+          ],
+          "provides": [
+            "本站",
+            "目标评论ID",
+            "所在帖子编号",
+            "帖子短名"
+          ],
+          "next": [
+            {
+              "to_step": "original",
+              "when": "两组数量与同一时段读取的合计一致，在 New comments 点击本条卡片正文，避开审核按钮。",
+              "refs": [
+                "groupTitles",
+                "modCard",
+                "modButtons"
+              ]
+            },
+            {
+              "to_step": "list",
+              "when": "提示 Failed to fetch moderation items 后，重新打开审核页，等待重新取数。",
+              "refs": [
+                "modInit",
+                "fetchQueue"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "fresh",
+              "when": "提示仍在但 items 已成功返回空数组，整页重开触发独立计数。",
+              "refs": [
+                "itemsAPI",
+                "group",
+                "getCount"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "fresh",
+              "when": "已核实 items 返回成功但分组总量与旧数不同，整页重开重新取得合计。",
+              "refs": [
+                "fetchQueue",
+                "count",
+                "getCount"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "original",
+          "behavior_id": "host.curation.b.open",
+          "needs": [
+            "本站",
+            "所在帖子编号",
+            "帖子短名",
+            "目标评论ID"
+          ],
+          "provides": [
+            "原文定位"
+          ],
+          "next": [
+            {
+              "to_step": "thread",
+              "when": "确认地址为相同帖号及 #comment-ID，核对高亮的具体内容和状态。",
+              "refs": [
+                "modCard",
+                "hash",
+                "threads"
+              ]
+            },
+            {
+              "to_step": "updated",
+              "when": "已经提示 Unknown comment ID，重开队列核对该评论是否仍待审。",
+              "refs": [
+                "hash",
+                "threads",
+                "itemsAPI"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "updated",
+              "when": "父帖被删除，旧卡片地址返回 404，重新打开队列核对此父帖下的待审集合。",
+              "refs": [
+                "postFlags",
+                "postAccess",
+                "commentQueue"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "thread",
+          "behavior_id": "host.curation.b.comments",
+          "needs": [
+            "本站",
+            "所在帖子编号",
+            "目标评论ID",
+            "原文定位"
+          ],
+          "provides": [
+            "原文评论及审核状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "updated",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "本站",
+            "所在帖子编号",
+            "目标评论ID"
+          ],
+          "provides": [
+            "重读的待审集合"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "fresh",
+          "behavior_id": "host.curation.b.count",
+          "needs": [],
+          "provides": [
+            "新读取的合计"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "direct",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "由审核页直接取得的待审集合"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "合计与列表不是一次读取。数量相等也不能排除其间换了一批待审项，需按类型和 ID 定位。"
+      ]
+    },
+    {
+      "id": "host.curation.review_decline_post",
+      "goal": "拒绝帖子后检查待审队列",
+      "start": "当前站点具有 Pro 权益，管理员或协作者可访问一项待审核帖子。",
+      "end": "核对重新取得的待审集合，确认是否还有目标卡片和关联内容。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "原帖下待审评论ID集合"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的帖子卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "simpleRoutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.decline_post",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号"
+          ],
+          "provides": [
+            "本次处置回执"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "处置成功后重新打开队列，核对原编号与相关项。",
+              "refs": [
+                "uiDeclinePost",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiDeclinePost",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "parentRemoved",
+              "when": "原帖已处置但其评论卡片仍残留，重新进入队列检查这些评论，不能按旧页面剩余卡片估计总量。",
+              "refs": [
+                "uiDeclinePost",
+                "commentQueue",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "parentRemoved",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "原帖下待审评论ID集合"
+          ],
+          "provides": [
+            "排除已删除父帖后的待审集合"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "队列未出现某项也可能是另一位工作人员已经处置。需另查原文状态。"
+      ]
+    },
+    {
+      "id": "host.curation.review_block_post",
+      "goal": "拒绝并封禁帖子后检查待审队列及帖子原作者的成员状态",
+      "start": "当前站点具有 Pro 权益，管理员可访问一项待审核帖子。",
+      "end": "重新核对待审集合，再用本站原用户 ID 确认帖子原作者已被封禁，角色和此前信任值保留。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "原帖下待审评论ID集合",
+            "本站原用户ID"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的帖子卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "compoundRoutes",
+                "postItem"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.block_post",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "本次处置回执",
+            "本次预期的封禁状态"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "处置成功后重新打开队列，核对原编号与相关项。",
+              "refs": [
+                "uiBlockPost",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiBlockPost",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "parentRemoved",
+              "when": "原帖已处置但其评论卡片仍残留，重新进入队列检查这些评论，不能按旧页面剩余卡片估计总量。",
+              "refs": [
+                "uiBlockPost",
+                "commentQueue",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "lost",
+              "when": "卡片已失效且接口未找到原内容。重新读取队列确认目标是否仍属待审范围，不据失败回执推断作者变更。",
+              "refs": [
+                "apiBlockPost",
+                "contentNotFound",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": [
+            {
+              "to_step": "author",
+              "when": "重读队列仍有其他内容，改查本站成员接口。按保存的原用户 ID 比对状态、信任和角色。",
+              "refs": [
+                "modInit",
+                "postItem",
+                "commentItem",
+                "p2DirectorySelect",
+                "p2Directory"
+              ]
+            },
+            {
+              "to_step": "author",
+              "when": "重读成功且待审集合为空，直接查成员接口核实该作者，不能靠空列表判断账号状态。",
+              "refs": [
+                "group",
+                "itemsAPI",
+                "p2DirectorySelect",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "parentRemoved",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "原帖下待审评论ID集合"
+          ],
+          "provides": [
+            "排除已删除父帖后的待审集合"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "author",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站原用户ID",
+            "站点与内容类型",
+            "本次预期的封禁状态"
+          ],
+          "provides": [
+            "核对后的用户状态、信任与角色"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "失效卡片的查询结果"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "内容离开队列也可能是他人处置。需排除期间其他管理员变更，检查角色与旧信任值是否保留时另需操作前的成员记录。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "decide",
+        "read": "author",
+        "observe": "author",
+        "scope": [
+          "本站原用户ID",
+          "站点与内容类型"
+        ],
+        "compare": [
+          "本次预期的封禁状态"
+        ],
+        "link": "从队列的内容类型与 ID 对应到原作者 user.id。组合处置由服务读取同一作者，重新查本站成员目录并翻到该 ID，核对 status 为封禁。",
+        "ambiguity": "审核回执没有返回更新后的用户。队列作者数据不读取真实信任值。成员搜索可受筛选或分页影响，不能把缺行当作封禁。",
+        "refs": {
+          "write": [
+            "uiBlockPost",
+            "apiBlockPost",
+            "block"
+          ],
+          "read": [
+            "p2DirectoryScope",
+            "p2DirectorySelect",
+            "p2Directory"
+          ],
+          "observe": [
+            "p2DirectoryMap",
+            "p2DirectoryJSON"
+          ],
+          "link": [
+            "postItem",
+            "apiBlockPost",
+            "p2DirectoryFilter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.review_verify_post",
+      "goal": "发布并信任帖子后检查待审队列及帖子原作者的成员状态",
+      "start": "当前站点具有 Pro 权益，管理员可访问一项待审核帖子。",
+      "end": "重新核对待审集合，再用本站原用户 ID 确认帖子原作者已是活跃且受信任，角色保留。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的帖子卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "compoundRoutes",
+                "postItem"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.verify_post",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "本次处置回执",
+            "本次预期的活跃且信任状态"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "成功后重新打开队列，重核同一类型和内部编号，不以成功回执代替状态检查。",
+              "refs": [
+                "uiVerifyPost",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiVerifyPost",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "lost",
+              "when": "卡片已失效且接口未找到原内容。重新读取队列确认目标是否仍属待审范围，不据失败回执推断作者变更。",
+              "refs": [
+                "apiVerifyPost",
+                "contentNotFound",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "verifyAuthor",
+              "when": "旧卡片重复批准已发布的内容，单独查成员资料确认是否仍改变了信任。",
+              "refs": [
+                "apiVerifyPost",
+                "trust",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "verifyAuthor",
+              "when": "原作者曾被封禁，卡片状态未跟随本次操作。按原用户 ID 核对成员状态，另查内容是否本次才获批。",
+              "refs": [
+                "apiVerifyPost",
+                "trust",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": [
+            {
+              "to_step": "author",
+              "when": "重读队列仍有其他内容，改查本站成员接口。按保存的原用户 ID 比对状态、信任和角色。",
+              "refs": [
+                "modInit",
+                "postItem",
+                "commentItem",
+                "p2DirectorySelect",
+                "p2Directory"
+              ]
+            },
+            {
+              "to_step": "author",
+              "when": "重读成功且待审集合为空，直接查成员接口核实该作者，不能靠空列表判断账号状态。",
+              "refs": [
+                "group",
+                "itemsAPI",
+                "p2DirectorySelect",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "author",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站原用户ID",
+            "站点与内容类型",
+            "本次预期的活跃且信任状态"
+          ],
+          "provides": [
+            "核对后的用户状态、信任与角色"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "失效卡片的查询结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "verifyAuthor",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站原用户ID",
+            "站点与内容类型"
+          ],
+          "provides": [
+            "重新取得的原作者信任、角色与状态"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "内容离开队列也可能是他人处置。需排除期间其他管理员变更，检查角色与旧信任值是否保留时另需操作前的成员记录。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "decide",
+        "read": "author",
+        "observe": "author",
+        "scope": [
+          "本站原用户ID",
+          "站点与内容类型"
+        ],
+        "compare": [
+          "本次预期的活跃且信任状态"
+        ],
+        "link": "从队列的内容类型与 ID 对应到原作者 user.id。组合处置由服务读取同一作者，重新查本站成员目录并翻到该 ID，核对 status 为活跃且 isTrusted 为真。",
+        "ambiguity": "审核回执没有返回更新后的用户。队列作者数据不读取真实信任值。成员搜索可受筛选或分页影响，不能把缺行当作封禁。",
+        "refs": {
+          "write": [
+            "uiVerifyPost",
+            "apiVerifyPost",
+            "trust"
+          ],
+          "read": [
+            "p2DirectoryScope",
+            "p2DirectorySelect",
+            "p2Directory"
+          ],
+          "observe": [
+            "p2DirectoryMap",
+            "p2DirectoryJSON"
+          ],
+          "link": [
+            "postItem",
+            "apiVerifyPost",
+            "p2DirectoryFilter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.review_block_comment",
+      "goal": "拒绝并封禁评论后检查待审队列及评论原作者的成员状态",
+      "start": "当前站点具有 Pro 权益，管理员可访问一项待审核评论。",
+      "end": "重新核对待审集合，再用本站原用户 ID 确认评论原作者已被封禁，角色和此前信任值保留。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID",
+            "评论所在帖子编号"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的评论卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "compoundRoutes",
+                "commentItem"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.block_comment",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "本次处置回执",
+            "本次预期的封禁状态"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "处置成功后重新打开队列，核对原编号与相关项。",
+              "refs": [
+                "uiBlockComment",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiBlockComment",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "lost",
+              "when": "卡片已失效且接口未找到原内容。重新读取队列确认目标是否仍属待审范围，不据失败回执推断作者变更。",
+              "refs": [
+                "apiBlockComment",
+                "contentNotFound",
+                "modInit"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "thread",
+              "when": "原根评论被删但尚有可见回复。按保存的父帖编号打开讨论区，核对根占位、回复及原锚点。",
+              "refs": [
+                "closedThread",
+                "hashLookup",
+                "commentItem"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": [
+            {
+              "to_step": "author",
+              "when": "重读队列仍有其他内容，改查本站成员接口。按保存的原用户 ID 比对状态、信任和角色。",
+              "refs": [
+                "modInit",
+                "postItem",
+                "commentItem",
+                "p2DirectorySelect",
+                "p2Directory"
+              ]
+            },
+            {
+              "to_step": "author",
+              "when": "重读成功且待审集合为空，直接查成员接口核实该作者，不能靠空列表判断账号状态。",
+              "refs": [
+                "group",
+                "itemsAPI",
+                "p2DirectorySelect",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "author",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站原用户ID",
+            "站点与内容类型",
+            "本次预期的封禁状态"
+          ],
+          "provides": [
+            "核对后的用户状态、信任与角色"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本站原用户ID"
+          ],
+          "provides": [
+            "失效卡片的查询结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "thread",
+          "behavior_id": "host.curation.b.comments",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "评论所在帖子编号"
+          ],
+          "provides": [
+            "现存回复及原根评论状态"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "内容离开队列也可能是他人处置。需排除期间其他管理员变更，检查角色与旧信任值是否保留时另需操作前的成员记录。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "decide",
+        "read": "author",
+        "observe": "author",
+        "scope": [
+          "本站原用户ID",
+          "站点与内容类型"
+        ],
+        "compare": [
+          "本次预期的封禁状态"
+        ],
+        "link": "从队列的内容类型与 ID 对应到原作者 user.id。组合处置由服务读取同一作者，重新查本站成员目录并翻到该 ID，核对 status 为封禁。",
+        "ambiguity": "审核回执没有返回更新后的用户。队列作者数据不读取真实信任值。成员搜索可受筛选或分页影响，不能把缺行当作封禁。",
+        "refs": {
+          "write": [
+            "uiBlockComment",
+            "apiBlockComment",
+            "block"
+          ],
+          "read": [
+            "p2DirectoryScope",
+            "p2DirectorySelect",
+            "p2Directory"
+          ],
+          "observe": [
+            "p2DirectoryMap",
+            "p2DirectoryJSON"
+          ],
+          "link": [
+            "commentItem",
+            "apiBlockComment",
+            "p2DirectoryFilter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.trust_review",
+      "goal": "审核评论时信任作者并核对其后续评论是否再待审",
+      "start": "开启审核的 Pro 站点上，未获信任的普通用户在已公开建议下评论。",
+      "end": "同一作者在同一父帖再发一条评论，第三方读回新增评论确认已获批。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "parent",
+          "behavior_id": "host.curation.b.postView",
+          "needs": [],
+          "provides": [
+            "目标帖子编号"
+          ],
+          "next": [
+            {
+              "to_step": "first",
+              "when": "选择已公开可评论的父帖。",
+              "refs": [
+                "heading",
+                "threads",
+                "commentPost"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "first",
+          "behavior_id": "host.curation.b.comment",
+          "needs": [
+            "目标帖子编号"
+          ],
+          "provides": [
+            "作者ID",
+            "首条评论ID"
+          ],
+          "next": [
+            {
+              "to_step": "queue",
+              "when": "首次评论待审，管理员打开队列。",
+              "refs": [
+                "saveComment",
+                "commentCreated",
+                "commentQueue"
+              ]
+            },
+            {
+              "to_step": "first",
+              "when": "普通内容校验失败时输入未被清理，修正正文后再点 Post。",
+              "refs": [
+                "commentEditUI",
+                "sendComment"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "首条评论ID",
+            "作者ID",
+            "目标帖子编号"
+          ],
+          "provides": [
+            "待审评论ID"
+          ],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "按评论 ID 及父帖编号选择原作者的待审项。",
+              "refs": [
+                "commentItem",
+                "card",
+                "compound"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.curation.b.verify_comment",
+          "needs": [
+            "待审评论ID",
+            "作者ID"
+          ],
+          "provides": [
+            "已信任作者"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "处理成功，同一作者重新加载会话后再评论，保持站点开关及角色不变。",
+              "refs": [
+                "apiVerifyComment",
+                "trust",
+                "claims",
+                "userById",
+                "queryUser",
+                "userMap",
+                "roles",
+                "saveComment"
+              ]
+            },
+            {
+              "to_step": "verify",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiVerifyComment",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "verifyAuthor",
+              "when": "旧卡片重复批准已发布的内容，单独查成员资料确认是否仍改变了信任。",
+              "refs": [
+                "apiVerifyComment",
+                "trust",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "verifyAuthor",
+              "when": "原作者曾被封禁，卡片状态未跟随本次操作。按原用户 ID 核对成员状态，另查内容是否本次才获批。",
+              "refs": [
+                "apiVerifyComment",
+                "trust",
+                "p2Directory"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.comment",
+          "needs": [
+            "已信任作者",
+            "目标帖子编号"
+          ],
+          "provides": [
+            "后续评论ID",
+            "后续正文"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，按父帖重新读取评论，使用可访问原帖的另一普通成员核对。",
+              "refs": [
+                "commentCreated",
+                "getOne",
+                "commentList",
+                "commentVisible"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.curation.b.comments",
+          "needs": [
+            "目标帖子编号",
+            "后续评论ID",
+            "后续正文",
+            "作者ID"
+          ],
+          "provides": [
+            "后续评论批准值"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "verifyAuthor",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "作者ID",
+            "待审评论ID"
+          ],
+          "provides": [
+            "重新取得的原作者信任、角色与状态"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "again",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "后续评论ID"
+        ],
+        "compare": [
+          "后续正文"
+        ],
+        "link": "第二次提交返回新评论 ID，在同一父帖的可见列表中按此 ID 匹配，核对作者、正文与 isApproved。首次评论 ID 只用于信任处置。",
+        "ambiguity": "首条获批并不表示第二条已批。排除开关、方案、角色变化及其他管理员干预；原作者能看未批内容，旧页面也可能仍弹待审提示。",
+        "refs": {
+          "write": [
+            "commentCreated",
+            "saveComment"
+          ],
+          "read": [
+            "commentList",
+            "commentJoin"
+          ],
+          "observe": [
+            "commentMap",
+            "commentName",
+            "commentBanner"
+          ],
+          "link": [
+            "apiVerifyComment",
+            "trust",
+            "queryUser",
+            "roles",
+            "saveComment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.transfer",
+      "goal": "导出标签后导入含重复项的文件并回查列表",
+      "start": "管理员在有标签的站点打开 Tags。",
+      "end": "回到同一站点，核对新增项的名称、颜色及范围，原同名项保持不变。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "initial",
+          "behavior_id": "host.curation.b.list",
+          "needs": [],
+          "provides": [
+            "目标站点",
+            "原标签集合"
+          ],
+          "next": [
+            {
+              "to_step": "download",
+              "when": "同一站点有至少一个可重复的标签。",
+              "refs": [
+                "tagPage",
+                "files"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "download",
+          "behavior_id": "host.curation.b.export",
+          "needs": [
+            "目标站点",
+            "原标签集合"
+          ],
+          "provides": [
+            "导出数组"
+          ],
+          "next": [
+            {
+              "to_step": "select",
+              "when": "保留已有项，并在文件中加入名称、短名均可区分的新项，形成混合数组。",
+              "refs": [
+                "exportJSON",
+                "tag",
+                "files",
+                "imports"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "select",
+          "behavior_id": "host.curation.b.pick",
+          "needs": [
+            "导出数组"
+          ],
+          "provides": [
+            "所选数组"
+          ],
+          "next": [
+            {
+              "to_step": "upload",
+              "when": "浏览器解析出数组。",
+              "refs": [
+                "filePick",
+                "imported",
+                "importTx"
+              ]
+            },
+            {
+              "to_step": "select",
+              "when": "解析失败后用 Import tags.json 另选修正文件。",
+              "refs": [
+                "filePick",
+                "files",
+                "receipt"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "upload",
+          "behavior_id": "host.curation.b.import",
+          "needs": [
+            "目标站点",
+            "所选数组"
+          ],
+          "provides": [
+            "新项名称",
+            "新项颜色",
+            "新项范围",
+            "创建与跳过数"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "处理完成，有创建及跳过，手动重新进入 Tags。",
+              "refs": [
+                "createEach",
+                "receipt",
+                "menu",
+                "tagPage"
+              ]
+            },
+            {
+              "to_step": "select",
+              "when": "服务拒绝数组，页面已恢复文件入口，重新选择修正的文件。",
+              "refs": [
+                "parse",
+                "imported",
+                "files"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "select",
+              "when": "捕获读取后发送中的异常，显示错误并清空选择器，可重新选择导出的数组。",
+              "refs": [
+                "importReset",
+                "importControls"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "inspectPart",
+              "when": "混合文件中有空名或错误长度，先看错误清单，再按导入前集合和原文件核对成功及跳过的项。",
+              "refs": [
+                "checkEach",
+                "receipt",
+                "createEach",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectPart",
+              "when": "回执同时含创建计数与写入错误，重新打开 Tags 逐项确认持久化结果。",
+              "refs": [
+                "createEach",
+                "dbCommit",
+                "receipt",
+                "tagPage"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.curation.b.list",
+          "needs": [
+            "目标站点",
+            "原标签集合",
+            "新项名称",
+            "新项颜色",
+            "新项范围",
+            "创建与跳过数"
+          ],
+          "provides": [
+            "重读的标签列表"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectPart",
+          "behavior_id": "host.curation.b.list",
+          "needs": [
+            "目标站点",
+            "原标签集合",
+            "所选数组"
+          ],
+          "provides": [
+            "实际存在的新增标签及各自短名、颜色和范围"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "upload",
+        "read": "reload",
+        "observe": "reload",
+        "scope": [
+          "目标站点"
+        ],
+        "compare": [
+          "新项名称",
+          "新项颜色",
+          "新项范围"
+        ],
+        "link": "提交前记录同站原列表，选取本次唯一新增名称，按去空白名称、转大写颜色和公开范围对照重载后的行，同时确认原项未覆盖。",
+        "ambiguity": "原样导入同站导出文件可能全部跳过。仅凭数量、页面旧行、原文件 ID 或导入完成提示无法确认新增。遇到存储错误以重读为准。",
+        "refs": {
+          "write": [
+            "createEach",
+            "importTx"
+          ],
+          "read": [
+            "tagPage",
+            "allTags"
+          ],
+          "observe": [
+            "tagTable",
+            "tagRow"
+          ],
+          "link": [
+            "files",
+            "imported",
+            "names",
+            "tagPage"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.publish_review",
+      "goal": "开启审核后由普通成员发帖并在审核通过后核对公开可见性",
+      "start": "管理员在具有 Pro 权益的可写公开站点查看审核设置。",
+      "end": "匿名读者可按原编号重读同一建议、核对标题、正文和已批准状态。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "privacy",
+          "behavior_id": "host.curation.b.settings",
+          "needs": [],
+          "provides": [
+            "目标站点"
+          ],
+          "next": [
+            {
+              "to_step": "enable",
+              "when": "管理员可用 Content Moderation。",
+              "refs": [
+                "moderationToggle",
+                "privacyToggle"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "enable",
+          "behavior_id": "host.curation.b.enable",
+          "needs": [
+            "目标站点"
+          ],
+          "provides": [
+            "生效审核"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "保存开启并以同站未受信任的普通成员进入。",
+              "refs": [
+                "privacyWrite",
+                "effective",
+                "roles",
+                "savePost"
+              ]
+            },
+            {
+              "to_step": "readSettings",
+              "when": "没有成功结果但仍有管理访问权限时，重新进入 Privacy 读取当前状态。",
+              "refs": [
+                "privateState",
+                "privacyUI",
+                "privacyAPI"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectSettings",
+              "when": "旧页面沿用整组隐私值保存，重新进入 Privacy 并核对会话中的四项配置。",
+              "refs": [
+                "privateState",
+                "privacyTx",
+                "clickSwitch",
+                "initialTenant"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.curation.b.submit",
+          "needs": [
+            "目标站点",
+            "生效审核"
+          ],
+          "provides": [
+            "原帖编号",
+            "原帖ID",
+            "原标题",
+            "原正文"
+          ],
+          "next": [
+            {
+              "to_step": "queue",
+              "when": "发帖返回未批准，工作人员进入队列。",
+              "refs": [
+                "postCreate",
+                "savePost",
+                "postQueue",
+                "postItem"
+              ]
+            },
+            {
+              "to_step": "send",
+              "when": "标题错误保留输入，修正后再次提交。",
+              "refs": [
+                "submitPost",
+                "title",
+                "sign"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "目标站点",
+            "原帖ID",
+            "原帖编号",
+            "原标题"
+          ],
+          "provides": [
+            "待审帖子ID"
+          ],
+          "next": [
+            {
+              "to_step": "publish",
+              "when": "在 New ideas 选择 ID 和编号匹配的原帖并点 Publish。",
+              "refs": [
+                "postItem",
+                "groupTitles",
+                "plain",
+                "uiApprovePost"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "publish",
+          "behavior_id": "host.curation.b.approve_post",
+          "needs": [
+            "目标站点",
+            "待审帖子ID"
+          ],
+          "provides": [
+            "本次批准状态"
+          ],
+          "next": [
+            {
+              "to_step": "public",
+              "when": "获批后由非作者匿名读者按原编号重新打开。",
+              "refs": [
+                "approvePost",
+                "postByNo",
+                "one",
+                "homeRoutes"
+              ]
+            },
+            {
+              "to_step": "publish",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiApprovePost",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "gone",
+              "when": "从旧队列批准时回读原文失败并收到 404。按已有帖号重新访问，不凭按钮或旧队列继续批准。",
+              "refs": [
+                "postRelease",
+                "postByID",
+                "contentNotFound",
+                "postByNo"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "public",
+          "behavior_id": "host.curation.b.postView",
+          "needs": [
+            "目标站点",
+            "原帖编号",
+            "原帖ID",
+            "原标题",
+            "原正文",
+            "本次批准状态"
+          ],
+          "provides": [
+            "公开的同一帖"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "readSettings",
+          "behavior_id": "host.curation.b.settings",
+          "needs": [
+            "目标站点"
+          ],
+          "provides": [
+            "失败后读取的有效开关"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectSettings",
+          "behavior_id": "host.curation.b.settings",
+          "needs": [
+            "目标站点"
+          ],
+          "provides": [
+            "新会话的整组隐私配置"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "gone",
+          "behavior_id": "host.curation.b.postView",
+          "needs": [
+            "目标站点",
+            "原帖编号",
+            "原帖ID"
+          ],
+          "provides": [
+            "原帖当前可见性"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "send",
+        "read": "public",
+        "observe": "public",
+        "scope": [
+          "原帖编号",
+          "原帖ID"
+        ],
+        "compare": [
+          "原标题",
+          "原正文"
+        ],
+        "link": "创建响应给出帖子 ID 和站内编号，队列按二者对齐，批准操作用 ID，读者按 number 取得同一 ID 的帖子并比对标题、正文和 isApproved。",
+        "ambiguity": "作者或工作人员早在审批前就可访问。使用公开站点的匿名读者，并保留未批时的返回状态，排除重名与他人已先批准的情况。",
+        "refs": {
+          "write": [
+            "postCreate",
+            "savePost"
+          ],
+          "read": [
+            "postByNo",
+            "postGet",
+            "one"
+          ],
+          "observe": [
+            "heading",
+            "body",
+            "postMap"
+          ],
+          "link": [
+            "postItem",
+            "uiApprovePost",
+            "postRelease",
+            "detailRead"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.curation.review_decline_comment",
+      "goal": "拒绝评论后检查待审队列",
+      "start": "当前站点具有 Pro 权益，管理员或协作者可访问一项待审核评论。",
+      "end": "核对重新取得的待审集合，确认是否还有目标卡片和关联内容。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "评论所在帖子编号"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的评论卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "simpleRoutes",
+                "commentItem"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.decline_comment",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号"
+          ],
+          "provides": [
+            "本次处置回执"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "处置成功后重新打开队列，核对原编号与相关项。",
+              "refs": [
+                "uiDeclineComment",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiDeclineComment",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "thread",
+              "when": "原根评论被删但尚有可见回复。按保存的父帖编号打开讨论区，核对根占位、回复及原锚点。",
+              "refs": [
+                "closedThread",
+                "hashLookup",
+                "commentItem"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "thread",
+          "behavior_id": "host.curation.b.comments",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "评论所在帖子编号"
+          ],
+          "provides": [
+            "现存回复及原根评论状态"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "队列未出现某项也可能是另一位工作人员已经处置。需另查原文状态。"
+      ]
+    },
+    {
+      "id": "host.curation.review_approve_comment",
+      "goal": "发布评论后检查待审队列",
+      "start": "当前站点具有 Pro 权益，管理员或协作者可访问一项待审核评论。",
+      "end": "核对重新取得的待审集合，确认是否还有目标卡片和关联内容。",
+      "steps": [
+        {
+          "step_id": "queue",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [],
+          "provides": [
+            "站点与内容类型",
+            "审核目标编号",
+            "评论所在帖子编号"
+          ],
+          "next": [
+            {
+              "to_step": "decide",
+              "when": "有相应的评论卡片并具备操作权限。",
+              "refs": [
+                "modCard",
+                "modButtons",
+                "simpleRoutes",
+                "commentItem"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "decide",
+          "behavior_id": "host.curation.b.approve_comment",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号"
+          ],
+          "provides": [
+            "本次处置回执"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "成功后重新打开队列，重核同一类型和内部编号，不以成功回执代替状态检查。",
+              "refs": [
+                "uiApproveComment",
+                "modInit",
+                "itemsAPI"
+              ]
+            },
+            {
+              "to_step": "decide",
+              "when": "页面收到普通失败结果且原卡片仍在，等待按钮复位后可再次操作。",
+              "refs": [
+                "uiApproveComment",
+                "modButtons",
+                "buttonWait"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "inspectParent",
+              "when": "评论已获批但父帖尚未获批，按父帖编号复核普通读者是否有权进入原文。",
+              "refs": [
+                "commentRelease",
+                "postFlags",
+                "postByID"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "inspectParent",
+              "when": "旧卡片处置回读失败，先按编号检查父帖是否仍可见，进一步判断故障出在哪一层。",
+              "refs": [
+                "commentRelease",
+                "postFlags",
+                "postByID"
+              ],
+              "exception": {
+                "observation": 8,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.curation.b.queue",
+          "needs": [
+            "站点与内容类型",
+            "审核目标编号",
+            "本次处置回执"
+          ],
+          "provides": [
+            "当前待审内容"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "inspectParent",
+          "behavior_id": "host.curation.b.postView",
+          "needs": [
+            "站点与内容类型",
+            "评论所在帖子编号"
+          ],
+          "provides": [
+            "原帖可读范围与批准状态"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "队列未出现某项也可能是另一位工作人员已经处置。需另查原文状态。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-01b2d63d96a7ed90",
+        "Q-a532769ba0c8322f",
+        "Q-c68f978017acb9bf"
+      ],
+      "ids": [
+        "host.curation.r.selection",
+        "host.curation.r.localLinks",
+        "host.curation.b.assign",
+        "host.curation.b.remove",
+        "host.curation.b.detail",
+        "host.curation.b.options",
+        "host.curation.p2RemovedCard",
+        "host.curation.classify",
+        "host.curation.remove_verified"
+      ],
+      "reason": "从实际挂载的选择器追踪解除、竞争写入、首页返回及独立回读。区分绑定了按键处理和用户能用键盘选中，不将未见挂载的勾选组件作为验收条件。"
+    },
+    {
+      "tickets": [
+        "Q-2d91ea8446b5c09c",
+        "Q-ba5d06eafbfb9b48",
+        "Q-7476c9cc8fc7e18d"
+      ],
+      "ids": [
+        "host.curation.b.count",
+        "host.curation.x.count",
+        "host.curation.b.queue",
+        "host.curation.review_from_indicator"
+      ],
+      "reason": "区分页头渲染、服务端合计和页面分组。追踪提示缺失或过期时的实际查看路径，以及从评论卡片进入失效原文后的核实方法。"
+    },
+    {
+      "tickets": [
+        "Q-362f5d9b3ae52e9d",
+        "Q-7125730fb533d2a9"
+      ],
+      "ids": [
+        "host.curation.review_decline_post",
+        "host.curation.review_block_post"
+      ],
+      "reason": "把已删父帖导致的遗留评论卡片落实为独立的重读出口，保留处置前的帖子与评论编号。"
+    },
+    {
+      "tickets": [
+        "Q-17d89a62e3ed4f71",
+        "Q-362f5d9b3ae52e9d",
+        "Q-480fbe96a63c0516",
+        "Q-c7eaa3ce3cb23e73"
+      ],
+      "ids": [
+        "host.curation.x.items",
+        "host.curation.b.verify_post",
+        "host.curation.b.verify_comment",
+        "host.curation.review_verify_post",
+        "host.curation.review_block_post",
+        "host.curation.review_block_comment",
+        "host.curation.trust_review"
+      ],
+      "reason": "区分重复批准和作者先前被封禁两种条件。将队列作者 ID 与成员接口对应，验证内容处理和真实用户资格，不依赖旧卡片或队列中未读取的信任属性。"
+    },
+    {
+      "tickets": [
+        "Q-f15a8a4feaccdd91"
+      ],
+      "ids": [
+        "host.curation.transfer"
+      ],
+      "reason": "校验跳过与存储出错是不同的部分结果。保留导入前标签和所选数组，重新打开管理页，避免按 Import complete 或创建计数推定全部落库。"
+    },
+    {
+      "tickets": [
+        "Q-3af02153600905a9",
+        "Q-eae9e42797ab0e56"
+      ],
+      "ids": [
+        "host.curation.b.settings",
+        "host.curation.publish_review"
+      ],
+      "reason": "补入另一人同时更改整组隐私值及旧队列中目标帖已删除的回查。区分私有站点禁用注册控件所示值和会话初值。"
+    },
+    {
+      "tickets": [
+        "Q-1b3a9a036b4d4f5b",
+        "Q-c5b2c6d754ed3396",
+        "Q-c7eaa3ce3cb23e73"
+      ],
+      "ids": [
+        "host.curation.b.comments",
+        "host.curation.review_decline_comment",
+        "host.curation.review_block_comment",
+        "host.curation.review_approve_comment"
+      ],
+      "reason": "补入删除根评论后保留回复的原文验证，以及批准时父帖仍未批或内容已消失时按同一父帖编号复核的出口。"
+    }
+  ]
+}

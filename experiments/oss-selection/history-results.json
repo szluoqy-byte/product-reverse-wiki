@@ -1,0 +1,109 @@
+{
+  "before": "d35009035de3b6981d8aaaaf7ac4c0995e89ff91",
+  "after": "5180cc9bd0163393c4e628bedc1bc4c27cfaab1b",
+  "oasdiff": {
+    "count": 23,
+    "by_kind": {
+      "request-property-became-required": 4,
+      "response-property-became-required": 19
+    },
+    "operations": [
+      "addOwner",
+      "addPetToOwner",
+      "addVisit",
+      "addVisitToOwner",
+      "deleteOwner",
+      "deletePet",
+      "deleteVisit",
+      "getOwner",
+      "getOwnersPet",
+      "getPet",
+      "getVisit",
+      "listOwners",
+      "listOwnersPage",
+      "listPets",
+      "listPetsPage",
+      "listVisits",
+      "updateOwner",
+      "updatePet",
+      "updateVisit"
+    ],
+    "disclaimers": {
+      "all-of-not-flattened": 21
+    },
+    "no_disclaimer": [
+      "addVisitToOwner",
+      "updateVisit"
+    ],
+    "requests": {
+      "addVisitToOwner": "the request property `date` became required",
+      "updateVisit": "the request property `date` became required",
+      "updatePet": "the request property `allOf[subschema #2]/visits/items/allOf[subschema #1: Visit fields]/date` became required",
+      "addVisit": "the request property `allOf[subschema #1: Visit fields]/date` became required"
+    },
+    "flatten_allof": {
+      "count": 23,
+      "by_kind": {
+        "request-property-became-required": 4,
+        "response-property-became-required": 19
+      },
+      "disclaimers": {},
+      "requests": {
+        "addVisitToOwner": "the request property `date` became required",
+        "updatePet": "the request property `visits/items/date` became required",
+        "addVisit": "the request property `date` became required",
+        "updateVisit": "the request property `date` became required"
+      }
+    }
+  },
+  "codetospec": {
+    "before": {
+      "verify_exit": 0,
+      "verify": "ok: 2 nodes verified",
+      "drift_exit": 0,
+      "drift": {
+        "broken": 0,
+        "ok": 2,
+        "stale": 0,
+        "total": 2,
+        "unknown": 0
+      }
+    },
+    "after": {
+      "verify_exit": 0,
+      "verify": "ok: 2 nodes verified",
+      "drift_exit": 1,
+      "drift": {
+        "broken": 0,
+        "ok": 0,
+        "stale": 2,
+        "total": 2,
+        "unknown": 0
+      }
+    },
+    "shifted": {
+      "verify_exit": 0,
+      "verify": "ok: 2 nodes verified",
+      "drift_exit": 1,
+      "drift": {
+        "broken": 0,
+        "ok": 0,
+        "stale": 2,
+        "total": 2,
+        "unknown": 0
+      }
+    },
+    "broken": {
+      "verify_exit": 1,
+      "verify": "rule.correct: unresolvable-citation: path \"openapi.yml\" not found under source root\nrule.wrong: unresolvable-citation: path \"openapi.yml\" not found under source root",
+      "drift_exit": 1,
+      "drift": {
+        "broken": 2,
+        "ok": 0,
+        "stale": 0,
+        "total": 2,
+        "unknown": 0
+      }
+    }
+  }
+}

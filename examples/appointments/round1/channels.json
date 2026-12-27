@@ -1,0 +1,5194 @@
+{
+  "format": "revision.v1",
+  "task": "channels",
+  "base_digest": "5a2aace17fbae718677c249f88918a5657056d5718c453461f2ca5dccb4f63b7",
+  "inspection_digest": "085d2168a93ff5695fd939f2ffb2aa61617f82823c4b48bd7810d922429eaca4",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "oasRoot": {
+      "repo": "app",
+      "path": "openapi.yml",
+      "start": 17,
+      "end": 18,
+      "anchor": "servers:"
+    },
+    "serviceRows": {
+      "repo": "app",
+      "path": "application/models/Services_model.php",
+      "start": 377,
+      "end": 398,
+      "anchor": "public function get("
+    },
+    "subscriptions": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 54,
+      "end": 65,
+      "anchor": "public function trigger(string $action, array $payload)"
+    },
+    "calling": {
+      "repo": "app",
+      "path": "application/libraries/Webhooks_client.php",
+      "start": 85,
+      "end": 104,
+      "anchor": "$response = $client->post($webhook['url'], ["
+    },
+    "ref_ec658db56cdf576a2e47": {
+      "repo": "app",
+      "path": "application/migrations/011_remove_prefix_from_fkey_constraints.php",
+      "start": 142,
+      "end": 155,
+      "anchor": "$this->db->query("
+    },
+    "ref_f70f11db69de54e64372": {
+      "repo": "app",
+      "path": "application/migrations/011_remove_prefix_from_fkey_constraints.php",
+      "start": 94,
+      "end": 113,
+      "anchor": "$this->db->query("
+    },
+    "ref_9184961e545a4c462d08": {
+      "repo": "app",
+      "path": "application/migrations/047_revert_rename_id_service_categories_column_of_services_table.php",
+      "start": 19,
+      "end": 48,
+      "anchor": "public function up(): void"
+    },
+    "fieldMap": {
+      "repo": "app",
+      "path": "application/core/EA_Model.php",
+      "start": 210,
+      "end": 213,
+      "anchor": "public function db_field(string $api_field): ?string"
+    },
+    "nameDefault": {
+      "repo": "app",
+      "path": "application/helpers/setting_helper.php",
+      "start": 35,
+      "end": 45,
+      "anchor": "function setting(array|string|null $key = null, mixed $default = null): mixe"
+    },
+    "putSetting": {
+      "repo": "app",
+      "path": "application/models/Settings_model.php",
+      "start": 93,
+      "end": 123,
+      "anchor": "protected function insert(array $setting): int"
+    }
+  },
+  "records": [
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.services_list",
+      "fields": {
+        "behavior_id": "host.channels.b.services_list",
+        "operation": "GET /services",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/services",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "q 匹配名称或说明，未限定为可公开预约的资源。",
+          "with=category 会按类别编号查询实体。字段裁剪先执行，需保留 serviceCategoryId。其他关系名进入异常。"
+        ],
+        "result": "200，返回服务数组。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.servicesFilter",
+          "host.channels.r.servicesResult",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_list",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_encode",
+        "services_load",
+        "services_find",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "pick",
+        "select",
+        "services_search",
+        "length",
+        "paging",
+        "sort",
+        "services_listContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.services_show",
+      "fields": {
+        "behavior_id": "host.channels.b.services_show",
+        "operation": "GET /services/{serviceId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/services",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务 id"
+        ],
+        "mapping": [
+          "回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。",
+          "with=category 会按类别编号查询实体。字段裁剪先执行，需保留 serviceCategoryId。其他关系名进入异常。"
+        ],
+        "result": "200，返回单项。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.servicesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_show",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_encode",
+        "services_load",
+        "services_find",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "pick",
+        "select",
+        "services_showContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.services_new",
+      "fields": {
+        "behavior_id": "host.channels.b.services_new",
+        "operation": "POST /services",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/services",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "给 name、attendantsNumber 和服务时长等，支持 serviceCategoryId、slotInterval、price、currency、isPrivate 和颜色。",
+          "去掉传入编号，采用新增所得编号。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "201，返回编码后的服务及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.servicesKey",
+          "host.channels.r.servicesFields",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_new",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_save",
+        "services_check",
+        "services_decode",
+        "services_encode",
+        "services_find",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "request",
+        "services_newContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.services_edit",
+      "fields": {
+        "behavior_id": "host.channels.b.services_edit",
+        "operation": "PUT /services/{serviceId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/services",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "200，返回保存后重新取出的服务。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.servicesKey",
+          "host.channels.r.servicesFields",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_edit",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_save",
+        "services_check",
+        "services_decode",
+        "services_encode",
+        "services_find",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "request",
+        "services_editContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.services_delete",
+      "fields": {
+        "behavior_id": "host.channels.b.services_delete",
+        "operation": "DELETE /services/{serviceId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/services",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_delete",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_remove",
+        "services_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.service_categories_list",
+      "fields": {
+        "behavior_id": "host.channels.b.service_categories_list",
+        "operation": "GET /service_categories",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/service_categories",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "q 匹配名称或说明，未限定为可公开预约的资源。",
+          "关联装载函数没有增加内容。"
+        ],
+        "result": "200，返回服务类别数组。返回 id、name、description。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.service_categoriesFilter",
+          "host.channels.r.service_categoriesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_list",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_encode",
+        "service_categories_load",
+        "service_categories_find",
+        "pick",
+        "select",
+        "service_categories_search",
+        "length",
+        "paging",
+        "sort",
+        "service_categories_listContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.service_categories_show",
+      "fields": {
+        "behavior_id": "host.channels.b.service_categories_show",
+        "operation": "GET /service_categories/{serviceCategoryId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/service_categories",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务类别 id"
+        ],
+        "mapping": [
+          "返回 id、name、description。",
+          "关联装载函数没有增加内容。"
+        ],
+        "result": "200，返回单项。返回 id、name、description。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.service_categoriesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_show",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_encode",
+        "service_categories_load",
+        "service_categories_find",
+        "pick",
+        "select",
+        "service_categories_showContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.service_categories_new",
+      "fields": {
+        "behavior_id": "host.channels.b.service_categories_new",
+        "operation": "POST /service_categories",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/service_categories",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "name 和可选 description。",
+          "去掉传入编号，采用新增所得编号。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "201，返回编码后的服务类别及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.service_categoriesKey",
+          "host.channels.r.service_categoriesFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_new",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_save",
+        "service_categories_check",
+        "service_categories_decode",
+        "service_categories_encode",
+        "service_categories_find",
+        "request",
+        "service_categories_newContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.service_categories_edit",
+      "fields": {
+        "behavior_id": "host.channels.b.service_categories_edit",
+        "operation": "PUT /service_categories/{serviceCategoryId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/service_categories",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务类别 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "200，返回保存后重新取出的服务类别。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.service_categoriesKey",
+          "host.channels.r.service_categoriesFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_edit",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_save",
+        "service_categories_check",
+        "service_categories_decode",
+        "service_categories_encode",
+        "service_categories_find",
+        "request",
+        "service_categories_editContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.service_categories_delete",
+      "fields": {
+        "behavior_id": "host.channels.b.service_categories_delete",
+        "operation": "DELETE /service_categories/{serviceCategoryId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/service_categories",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 服务类别 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。",
+          "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_delete",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_remove",
+        "service_categories_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.webhooks_list",
+      "fields": {
+        "behavior_id": "host.channels.b.webhooks_list",
+        "operation": "GET /webhooks",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/webhooks",
+        "mode": "sync",
+        "correlation": [
+          "分页范围、排序与筛选参数"
+        ],
+        "mapping": [
+          "用 q 搜索名称、地址、动作。",
+          "没有额外的关联装载结果。"
+        ],
+        "result": "200，返回事件订阅数组。按外部键名返回地址、动作、请求头配置、验证设置和备注。返回空数组。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.webhooksFilter",
+          "host.channels.r.webhooksResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_list",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_encode",
+        "webhooks_load",
+        "webhooks_find",
+        "pick",
+        "select",
+        "webhooks_search",
+        "length",
+        "paging",
+        "sort",
+        "webhooks_listContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.webhooks_show",
+      "fields": {
+        "behavior_id": "host.channels.b.webhooks_show",
+        "operation": "GET /webhooks/{webhookId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/webhooks",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 事件订阅 id"
+        ],
+        "mapping": [
+          "按外部键名返回地址、动作、请求头配置、验证设置和备注。",
+          "没有额外的关联装载结果。"
+        ],
+        "result": "200，返回单项。按外部键名返回地址、动作、请求头配置、验证设置和备注。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.webhooksResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_show",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_encode",
+        "webhooks_load",
+        "webhooks_find",
+        "pick",
+        "select",
+        "webhooks_showContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.webhooks_new",
+      "fields": {
+        "behavior_id": "host.channels.b.webhooks_new",
+        "operation": "POST /webhooks",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/webhooks",
+        "mode": "sync",
+        "correlation": [
+          "返回体 id 供后续操作使用"
+        ],
+        "mapping": [
+          "指定 name、url，按需给 actions、备注、请求头相关配置和 isSslVerified。",
+          "去掉传入编号，采用新增所得编号。"
+        ],
+        "result": "201，返回编码后的事件订阅及编号。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.webhooksKey",
+          "host.channels.r.webhooksFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_new",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_save",
+        "webhooks_check",
+        "webhooks_decode",
+        "webhooks_encode",
+        "webhooks_find",
+        "request",
+        "webhooks_newContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.webhooks_edit",
+      "fields": {
+        "behavior_id": "host.channels.b.webhooks_edit",
+        "operation": "PUT /webhooks/{webhookId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/webhooks",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 事件订阅 id"
+        ],
+        "mapping": [
+          "以已有记录为解码基准，路径编号优先。"
+        ],
+        "result": "200，返回保存后重新取出的事件订阅。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.webhooksKey",
+          "host.channels.r.webhooksFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_edit",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_save",
+        "webhooks_check",
+        "webhooks_decode",
+        "webhooks_encode",
+        "webhooks_find",
+        "request",
+        "webhooks_editContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.webhooks_delete",
+      "fields": {
+        "behavior_id": "host.channels.b.webhooks_delete",
+        "operation": "DELETE /webhooks/{webhookId}",
+        "sender": "接口调用方",
+        "receiver": "预约系统 /api/v1/webhooks",
+        "mode": "sync",
+        "correlation": [
+          "路径中的数字编号 → 事件订阅 id"
+        ],
+        "mapping": [
+          "先查记录再执行删除。"
+        ],
+        "result": "204，无正文。404，空响应体，停止本次操作。400，读取 success=false 和 message",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_delete",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_remove",
+        "webhooks_deleteContract",
+        "oasRoot"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.settings_list",
+      "fields": {
+        "behavior_id": "host.channels.b.settings_list",
+        "operation": "GET /settings",
+        "sender": "外部调用者",
+        "receiver": "预约系统 /api/v1/settings",
+        "mode": "sync",
+        "correlation": [
+          "分页和关键字"
+        ],
+        "mapping": [
+          "q 匹配 name 或 value",
+          "按可读字段输出"
+        ],
+        "result": "列表分页后排除受保护项",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.filter"
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_list",
+        "s_pick",
+        "s_search",
+        "paging",
+        "sort",
+        "length",
+        "pick",
+        "select",
+        "oslist",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.settings_show",
+      "fields": {
+        "behavior_id": "host.channels.b.settings_show",
+        "operation": "GET /settings/{settingName}",
+        "sender": "外部调用者",
+        "receiver": "预约系统 /api/v1/settings",
+        "mode": "sync",
+        "correlation": [
+          "同名配置"
+        ],
+        "mapping": [
+          "路径 settingName → 记录 name",
+          "按可读字段输出"
+        ],
+        "result": "读取 name 和 value，格式非法 400 或受限 403",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.name"
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_read",
+        "s_name",
+        "s_readvalue",
+        "s_abort",
+        "osshow",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.channels.x.settings_edit",
+      "fields": {
+        "behavior_id": "host.channels.b.settings_edit",
+        "operation": "PUT /settings/{settingName}",
+        "sender": "外部调用者",
+        "receiver": "预约系统 /api/v1/settings",
+        "mode": "sync",
+        "correlation": [
+          "同名配置"
+        ],
+        "mapping": [
+          "路径 settingName → 记录 name",
+          "value 作为写入值"
+        ],
+        "result": "回显请求值，格式非法 400 或受限 403",
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.name"
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_save",
+        "s_name",
+        "s_writevalue",
+        "s_persist",
+        "s_validate",
+        "s_abort",
+        "osedit",
+        "oasRoot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.services",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/services 的资源操作。"
+        ],
+        "preparation": [
+          "取需要关联的类别编号，确定接待人数、时长及可区分服务名。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询服务集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "services_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "services_list",
+              "sort"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "使用非空 q",
+            "then": "按名称或描述匹配服务，不自动限制为公开服务",
+            "otherwise": "按普通服务集合取当前页，与仅公开预约向导的范围不同",
+            "refs": [
+              "services_list",
+              "services_search"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "services_list",
+              "services_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 category",
+            "then": "依据 serviceCategoryId 加载对应类别。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "services_list",
+              "services_encode",
+              "pick",
+              "select",
+              "services_load"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "services_new",
+              "services_show",
+              "services_edit",
+              "fail"
+            ],
+            "behavior_id": "host.channels.b.services_error"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "希望在普通服务响应中核对颜色",
+            "then": "color 虽可写入，常规外部编码未返回该字段，读取不到不能断定未保存",
+            "refs": [
+              "services_decode",
+              "services_encode"
+            ],
+            "behavior_id": "host.channels.b.services_list"
+          }
+        ]
+      },
+      "refs": [
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "services_list",
+        "services_show",
+        "services_new",
+        "services_encode",
+        "services_check",
+        "services_decode",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.services_list",
+      "fields": {
+        "capability_id": "host.channels.services_list",
+        "context_id": "host.channels.c.services",
+        "object_id": "host.channels.o.services",
+        "entry": "GET /api/v1/services",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。q 匹配名称或说明，未限定为可公开预约的资源。",
+        "action": "请求 GET /api/v1/services，按需翻页并保留目标记录编号",
+        "after": "200，返回服务数组。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回服务数组。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.services",
+            "access": "read",
+            "detail": "按筛选和分页条件读取服务",
+            "fields": [
+              "id",
+              "name",
+              "duration",
+              "price",
+              "currency",
+              "description",
+              "location",
+              "slotInterval",
+              "attendantsNumber",
+              "isPrivate",
+              "serviceCategoryId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "fields": [
+              "id",
+              "name",
+              "description"
+            ],
+            "detail": "请求带 with=category 且保留类别编号时取当前分类资料"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.servicesFilter",
+          "host.channels.r.servicesResult",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_list",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_encode",
+        "services_load",
+        "services_find",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "pick",
+        "select",
+        "services_search",
+        "length",
+        "paging",
+        "sort",
+        "serviceRows"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.services_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "取需要关联的类别编号，确定接待人数、时长及可区分服务名。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.services_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.services_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "services_show",
+              "services_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.services_show"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "裁剪后仍有主体资料且 with 指定 category",
+            "then": "依据 serviceCategoryId 加载对应类别。应保留关联所需编号",
+            "otherwise": "对仍有内容的记录给出不支持的关系名会抛出参数异常，不能视为空列表",
+            "refs": [
+              "services_show",
+              "services_encode",
+              "pick",
+              "select",
+              "services_load"
+            ],
+            "behavior_id": "host.channels.b.services_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "services_show"
+            ],
+            "behavior_id": "host.channels.b.services_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "services_edit"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "services_delete"
+            ],
+            "behavior_id": "host.channels.b.services_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实服务当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "services_show",
+              "services_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.services_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的服务",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "services_show"
+            ],
+            "behavior_id": "host.channels.b.services_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到服务",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "services_edit",
+              "services_decode"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "名称非空、人数转整数至少为一、非空时长转整数至少 5 分钟",
+            "then": "还会检查价格、间隔、类别和颜色等约束",
+            "otherwise": "名称或人数不满足要求，或非空时长过短则拒绝",
+            "refs": [
+              "services_edit",
+              "services_decode",
+              "services_save",
+              "services_check",
+              "services_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "services_edit",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务删除通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和删除前的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "services_delete",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.services_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "传入非空类别编号",
+            "then": "先确认类别存在，不存在则拒绝。非空颜色还须通过颜色格式校验",
+            "refs": [
+              "services_decode",
+              "services_check"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "价格或间隔已指定且并非空串",
+            "then": "价格转数值后不得为负，间隔转整数后至少一分钟。该间隔规则没有采用时长的五分钟阈值",
+            "refs": [
+              "services_check2",
+              "services_decode"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "希望在普通服务响应中核对颜色",
+            "then": "color 虽可写入，常规外部编码未返回该字段，读取不到不能断定未保存",
+            "refs": [
+              "services_decode",
+              "services_encode"
+            ],
+            "behavior_id": "host.channels.b.services_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "在此版本化服务更新请求内给出 providers",
+            "then": "请求解码未映射 providers。模型仅在提供人员集合时重写分配，所以不能用此入口确认分配变更",
+            "refs": [
+              "services_edit",
+              "services_decode",
+              "serviceRows",
+              "serviceUpdate"
+            ],
+            "behavior_id": "host.channels.b.services_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "服务关联的外键按对应迁移生效且实际删除服务",
+            "then": "服务分配和关联预约会随之清理",
+            "refs": [
+              "services_delete",
+              "services_remove",
+              "ref_ec658db56cdf576a2e47",
+              "ref_f70f11db69de54e64372"
+            ],
+            "behavior_id": "host.channels.b.services_delete"
+          }
+        ]
+      },
+      "refs": [
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "services_list",
+        "services_show",
+        "services_new",
+        "services_edit",
+        "services_delete",
+        "services_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.services_show",
+      "fields": {
+        "capability_id": "host.channels.services_show",
+        "context_id": "host.channels.c.services_id",
+        "object_id": "host.channels.o.services",
+        "entry": "GET /api/v1/services/{serviceId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/services/{serviceId}，读取并对照 服务名及接待人数",
+        "after": "200，返回单项。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。回读时输出人数、时长、间隔、价格、私有标记和类别编号等。color 在写入解码出现，常规响应没有对应字段。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.services",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "name",
+              "duration",
+              "price",
+              "currency",
+              "description",
+              "location",
+              "slotInterval",
+              "attendantsNumber",
+              "isPrivate",
+              "serviceCategoryId"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "fields": [
+              "id",
+              "name",
+              "description"
+            ],
+            "detail": "请求带 with=category 且保留类别编号时取当前分类资料"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.servicesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "services_show",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_encode",
+        "services_load",
+        "services_find",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "pick",
+        "select",
+        "serviceRows"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.services_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。给 name、attendantsNumber 和服务时长等，支持 serviceCategoryId、slotInterval、price、currency、isPrivate 和颜色。",
+          "名称必填，接待人数至少 1。非空时长转整数后至少 5 分钟，提供价格不能为负，设置且非空串的 slotInterval 转整数后至少 1 分钟。非空类别编号要存在，颜色要通过校验。"
+        ],
+        "preparation": [
+          "取需要关联的类别编号，确定接待人数、时长及可区分服务名。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建服务时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "services_new",
+              "services_decode"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "名称非空、人数转整数至少为一、非空时长转整数至少 5 分钟",
+            "then": "还会检查价格、间隔、类别和颜色等约束",
+            "otherwise": "名称或人数不满足要求，或非空时长过短则拒绝",
+            "refs": [
+              "services_new",
+              "services_decode",
+              "services_save",
+              "services_check",
+              "services_check2",
+              "minutes"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "services_new",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "传入非空类别编号",
+            "then": "先确认类别存在，不存在则拒绝。非空颜色还须通过颜色格式校验",
+            "refs": [
+              "services_decode",
+              "services_check"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "价格或间隔已指定且并非空串",
+            "then": "价格转数值后不得为负，间隔转整数后至少一分钟。该间隔规则没有采用时长的五分钟阈值",
+            "refs": [
+              "services_check2",
+              "services_decode"
+            ],
+            "behavior_id": "host.channels.b.services_new"
+          }
+        ]
+      },
+      "refs": [
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "services_new",
+        "services_check",
+        "services_decode",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.services_new",
+      "fields": {
+        "capability_id": "host.channels.services_new",
+        "context_id": "host.channels.c.services_create",
+        "object_id": "host.channels.o.services",
+        "entry": "POST /api/v1/services",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "给 name、attendantsNumber 和服务时长等，支持 serviceCategoryId、slotInterval、price、currency、isPrivate 和颜色。",
+        "action": "提交 POST /api/v1/services，保存返回的 id 与 服务名及接待人数",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的服务及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.services",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "name",
+              "duration",
+              "price",
+              "currency",
+              "description",
+              "location",
+              "slotInterval",
+              "attendantsNumber",
+              "isPrivate",
+              "serviceCategoryId",
+              "color"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "服务写入前按非空类别编号检查该类别存在"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.servicesKey",
+          "host.channels.r.servicesFields",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新服务，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "services_new",
+              "services_save",
+              "services_find",
+              "services_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "services_new",
+              "services_save",
+              "services_check",
+              "services_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "services_new",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_save",
+        "services_check",
+        "services_decode",
+        "services_encode",
+        "services_find",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "request",
+        "subscriptions",
+        "calling",
+        "serviceRows"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.services_edit",
+      "fields": {
+        "capability_id": "host.channels.services_edit",
+        "context_id": "host.channels.c.services_id",
+        "object_id": "host.channels.o.services",
+        "entry": "PUT /api/v1/services/{serviceId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/services/{serviceId}，写入变更并核对返回值",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的服务。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.services",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "name",
+              "duration",
+              "price",
+              "currency",
+              "description",
+              "location",
+              "slotInterval",
+              "attendantsNumber",
+              "isPrivate",
+              "serviceCategoryId"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "access": "update",
+            "detail": "按路径 id 修改服务",
+            "fields": [
+              "name",
+              "duration",
+              "price",
+              "currency",
+              "description",
+              "location",
+              "slotInterval",
+              "attendantsNumber",
+              "isPrivate",
+              "serviceCategoryId",
+              "color"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务保存订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "fields": [
+              "id"
+            ],
+            "detail": "服务写入前按非空类别编号检查该类别存在"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.servicesKey",
+          "host.channels.r.servicesFields",
+          "host.channels.r.services_color",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "services_edit",
+              "services_save",
+              "services_find",
+              "services_show",
+              "services_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有服务",
+            "observation": 2,
+            "refs": [
+              "services_edit",
+              "services_save",
+              "services_check",
+              "services_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行服务更新",
+            "observation": 3,
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "services_edit",
+              "services_save",
+              "services_find",
+              "services_show",
+              "services_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有服务",
+            "observation": 2,
+            "refs": [
+              "services_edit",
+              "services_save",
+              "services_check",
+              "services_check2",
+              "minutes",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行服务更新",
+            "observation": 3,
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "services_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "services_edit",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_save",
+        "services_check",
+        "services_decode",
+        "services_encode",
+        "services_find",
+        "services_check2",
+        "minutes",
+        "serviceInsert",
+        "serviceUpdate",
+        "request",
+        "subscriptions",
+        "calling",
+        "serviceRows"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.services_delete",
+      "fields": {
+        "capability_id": "host.channels.services_delete",
+        "context_id": "host.channels.c.services_id",
+        "object_id": "host.channels.o.services",
+        "entry": "DELETE /api/v1/services/{serviceId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/services/{serviceId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.services",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务删除订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.staff.o.assignment",
+            "access": "delete",
+            "fields": [
+              "id_services",
+              "id_users"
+            ],
+            "detail": "外键生效时随服务清除其与服务人员间的关联"
+          },
+          {
+            "object_id": "host.calendar.o.appointment",
+            "access": "delete",
+            "fields": [
+              "id_services",
+              "id"
+            ],
+            "detail": "外键生效时级联清除该服务对应的普通预约，未据此推定逐条发送删除通知"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原服务确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "services_delete",
+              "services_remove",
+              "services_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原服务确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "services_delete",
+              "services_remove",
+              "services_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "services_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "services_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "services_delete",
+        "servicesRoute",
+        "path",
+        "services_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "services_remove",
+        "subscriptions",
+        "calling",
+        "ref_ec658db56cdf576a2e47",
+        "ref_f70f11db69de54e64372"
+      ],
+      "gaps": [
+        "级联取决于实际部署的外键。删除响应不核对预约数或外部副本。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.service_categories",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/service_categories 的资源操作。"
+        ],
+        "preparation": [
+          "指定类别名，可用描述区分不同记录。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.service_categories_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询服务分类集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "service_categories_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.channels.b.service_categories_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "service_categories_list",
+              "sort"
+            ],
+            "behavior_id": "host.channels.b.service_categories_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "传入非空 q",
+            "then": "按名称、描述检索类别",
+            "otherwise": "普通查询返回当前页",
+            "refs": [
+              "service_categories_list",
+              "service_categories_search"
+            ],
+            "behavior_id": "host.channels.b.service_categories_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "service_categories_list",
+              "service_categories_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.service_categories_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "service_categories_new",
+              "service_categories_show",
+              "service_categories_edit",
+              "fail"
+            ],
+            "behavior_id": "host.channels.b.service_categories_error"
+          }
+        ]
+      },
+      "refs": [
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "service_categories_list",
+        "service_categories_show",
+        "service_categories_new",
+        "service_categories_encode",
+        "service_categories_check",
+        "service_categories_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.service_categories_list",
+      "fields": {
+        "capability_id": "host.channels.service_categories_list",
+        "context_id": "host.channels.c.service_categories",
+        "object_id": "host.channels.o.service_categories",
+        "entry": "GET /api/v1/service_categories",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。q 匹配名称或说明，未限定为可公开预约的资源。",
+        "action": "请求 GET /api/v1/service_categories，按需翻页并保留目标记录编号",
+        "after": "200，返回服务类别数组。返回 id、name、description。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回服务类别数组。返回 id、name、description。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "detail": "按筛选和分页条件读取服务类别",
+            "fields": [
+              "id",
+              "name",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.service_categoriesFilter",
+          "host.channels.r.service_categoriesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_list",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_encode",
+        "service_categories_load",
+        "service_categories_find",
+        "pick",
+        "select",
+        "service_categories_search",
+        "length",
+        "paging",
+        "sort"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.service_categories_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "指定类别名，可用描述区分不同记录。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.service_categories_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.service_categories_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.service_categories_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "service_categories_show",
+              "service_categories_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.service_categories_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务分类",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "service_categories_show"
+            ],
+            "behavior_id": "host.channels.b.service_categories_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务分类",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "service_categories_edit"
+            ],
+            "behavior_id": "host.channels.b.service_categories_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的服务分类",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "service_categories_delete"
+            ],
+            "behavior_id": "host.channels.b.service_categories_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实服务分类当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "service_categories_show",
+              "service_categories_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.service_categories_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的服务分类",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "service_categories_show"
+            ],
+            "behavior_id": "host.channels.b.service_categories_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到服务分类",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "service_categories_edit",
+              "service_categories_decode"
+            ],
+            "behavior_id": "host.channels.b.service_categories_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "类别名称非空，修改时原类别存在",
+            "then": "继续保存类别",
+            "otherwise": "缺少名称或保存校验发现编号不存在则为参数异常",
+            "refs": [
+              "service_categories_edit",
+              "service_categories_decode",
+              "service_categories_save",
+              "service_categories_check"
+            ],
+            "behavior_id": "host.channels.b.service_categories_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务分类保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "service_categories_edit",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.service_categories_edit"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务分类删除通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和删除前的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "service_categories_delete",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.service_categories_delete"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "类别外键按对应迁移生效，实际删除该类别",
+            "then": "关联服务仍存在，类别关联被置空",
+            "refs": [
+              "service_categories_delete",
+              "service_categories_remove",
+              "ref_9184961e545a4c462d08"
+            ],
+            "behavior_id": "host.channels.b.service_categories_delete"
+          }
+        ]
+      },
+      "refs": [
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "service_categories_list",
+        "service_categories_show",
+        "service_categories_new",
+        "service_categories_edit",
+        "service_categories_delete",
+        "service_categories_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.service_categories_show",
+      "fields": {
+        "capability_id": "host.channels.service_categories_show",
+        "context_id": "host.channels.c.service_categories_id",
+        "object_id": "host.channels.o.service_categories",
+        "entry": "GET /api/v1/service_categories/{serviceCategoryId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/service_categories/{serviceCategoryId}，读取并对照 类别名称",
+        "after": "200，返回单项。返回 id、name、description。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。返回 id、name、description。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务类别",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "name",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.service_categoriesResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "service_categories_show",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_encode",
+        "service_categories_load",
+        "service_categories_find",
+        "pick",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.service_categories_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。name 和可选 description。",
+          "名称不能为空，修改时要有相应的原类别。"
+        ],
+        "preparation": [
+          "指定类别名，可用描述区分不同记录。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.service_categories_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建服务分类时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "service_categories_new",
+              "service_categories_decode"
+            ],
+            "behavior_id": "host.channels.b.service_categories_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "类别名称非空，修改时原类别存在",
+            "then": "继续保存类别",
+            "otherwise": "缺少名称或保存校验发现编号不存在则为参数异常",
+            "refs": [
+              "service_categories_new",
+              "service_categories_decode",
+              "service_categories_save",
+              "service_categories_check"
+            ],
+            "behavior_id": "host.channels.b.service_categories_new"
+          },
+          {
+            "stage": "background",
+            "kind": "configuration",
+            "when": "已执行到服务分类保存通知分支，订阅动作列表包含本次事件",
+            "then": "向相应地址提交事件和保存后的资料。发送时捕获的异常只记录日志",
+            "otherwise": "未选中该动作的订阅不会收到这次调用",
+            "refs": [
+              "service_categories_new",
+              "subscriptions",
+              "calling"
+            ],
+            "behavior_id": "host.channels.b.service_categories_new"
+          }
+        ]
+      },
+      "refs": [
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "service_categories_new",
+        "service_categories_check",
+        "service_categories_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.service_categories_new",
+      "fields": {
+        "capability_id": "host.channels.service_categories_new",
+        "context_id": "host.channels.c.service_categories_create",
+        "object_id": "host.channels.o.service_categories",
+        "entry": "POST /api/v1/service_categories",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "name 和可选 description。",
+        "action": "提交 POST /api/v1/service_categories，保存返回的 id 与 类别名称",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的服务类别及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "name",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务分类保存订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.service_categoriesKey",
+          "host.channels.r.service_categoriesFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新服务分类，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "service_categories_new",
+              "service_categories_save",
+              "service_categories_find",
+              "service_categories_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "service_categories_new",
+              "service_categories_save",
+              "service_categories_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "service_categories_new",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_save",
+        "service_categories_check",
+        "service_categories_decode",
+        "service_categories_encode",
+        "service_categories_find",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.service_categories_edit",
+      "fields": {
+        "capability_id": "host.channels.service_categories_edit",
+        "context_id": "host.channels.c.service_categories_id",
+        "object_id": "host.channels.o.service_categories",
+        "entry": "PUT /api/v1/service_categories/{serviceCategoryId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/service_categories/{serviceCategoryId}，写入变更并核对返回值",
+        "after": "保存后触发对应订阅事件，删除使用删除前快照触发删除事件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的服务类别。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务类别",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "name",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "update",
+            "detail": "按路径 id 修改服务类别",
+            "fields": [
+              "name",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务分类保存订阅时读取当前订阅集合及动作"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.service_categoriesKey",
+          "host.channels.r.service_categoriesFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "service_categories_edit",
+              "service_categories_save",
+              "service_categories_find",
+              "service_categories_show",
+              "service_categories_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有服务分类",
+            "observation": 2,
+            "refs": [
+              "service_categories_edit",
+              "service_categories_save",
+              "service_categories_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行服务分类更新",
+            "observation": 3,
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "service_categories_edit",
+              "service_categories_save",
+              "service_categories_find",
+              "service_categories_show",
+              "service_categories_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有服务分类",
+            "observation": 2,
+            "refs": [
+              "service_categories_edit",
+              "service_categories_save",
+              "service_categories_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行服务分类更新",
+            "observation": 3,
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "service_categories_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "service_categories_edit",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_save",
+        "service_categories_check",
+        "service_categories_decode",
+        "service_categories_encode",
+        "service_categories_find",
+        "request",
+        "subscriptions",
+        "calling"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.service_categories_delete",
+      "fields": {
+        "capability_id": "host.channels.service_categories_delete",
+        "context_id": "host.channels.c.service_categories_id",
+        "object_id": "host.channels.o.service_categories",
+        "entry": "DELETE /api/v1/service_categories/{serviceCategoryId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/service_categories/{serviceCategoryId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的服务类别",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          },
+          {
+            "object_id": "host.delivery.o.webhook",
+            "access": "read",
+            "fields": [
+              "actions",
+              "url"
+            ],
+            "detail": "触发服务分类删除订阅时读取当前订阅集合及动作"
+          },
+          {
+            "object_id": "host.channels.o.services",
+            "access": "update",
+            "fields": [
+              "serviceCategoryId"
+            ],
+            "detail": "删除已被服务引用的类别时，外键生效才会解除服务的类别归属"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原服务分类确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "service_categories_delete",
+              "service_categories_remove",
+              "service_categories_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原服务分类确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "service_categories_delete",
+              "service_categories_remove",
+              "service_categories_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "service_categories_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.service_categories",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "service_categories_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "service_categories_delete",
+        "service_categoriesRoute",
+        "path",
+        "service_categories_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "service_categories_remove",
+        "subscriptions",
+        "calling",
+        "ref_9184961e545a4c462d08"
+      ],
+      "gaps": [
+        "解除归属依赖实际外键生效，须重新查服务确认。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.webhooks",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "调用 预约系统 /api/v1/webhooks 的资源操作。"
+        ],
+        "preparation": [
+          "确定订阅名称、地址和预期事件，回查时只需要对照非敏感属性。",
+          "需要指定对象时，从同类列表或新增响应取得 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "查询事件订阅集合时未提供分页参数",
+            "then": "从第 1 页开始，默认每页 20 项。指定 page 与 length 时分别按整数归一到至少 1，偏移为前面各页总长度",
+            "refs": [
+              "webhooks_list",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "给出 sort",
+            "then": "按可映射的字段排序，负号降序，正号或无前缀升序。无映射的项忽略",
+            "refs": [
+              "webhooks_list",
+              "sort"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "传入非空 q",
+            "then": "按订阅名称、地址或事件动作搜索",
+            "otherwise": "未提供关键字时获取当前页",
+            "refs": [
+              "webhooks_list",
+              "webhooks_search"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "webhooks_list",
+              "webhooks_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "资源端抓获无效参数异常",
+            "then": "返回 400 与 success=false",
+            "otherwise": "其他被 json_exception 处理的异常按 500 分支返回，不能推定数据回滚",
+            "refs": [
+              "webhooks_new",
+              "webhooks_show",
+              "webhooks_edit",
+              "fail"
+            ],
+            "behavior_id": "host.channels.b.webhooks_error"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "以返回键 actions 请求排序",
+            "then": "排序映射中是单数 action，找不到复数 actions 映射时该排序项被忽略",
+            "refs": [
+              "webmap",
+              "sort",
+              "fieldMap",
+              "webhooks_encode"
+            ],
+            "behavior_id": "host.channels.b.webhooks_list"
+          }
+        ]
+      },
+      "refs": [
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "webhooks_list",
+        "webhooks_show",
+        "webhooks_new",
+        "webhooks_encode",
+        "webhooks_check",
+        "webhooks_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.webhooks_list",
+      "fields": {
+        "capability_id": "host.channels.webhooks_list",
+        "context_id": "host.channels.c.webhooks",
+        "object_id": "host.channels.o.webhooks",
+        "entry": "GET /api/v1/webhooks",
+        "before": "列表可查询且请求参数可处理",
+        "input": "q、length、page、sort、fields、with。用 q 搜索名称、地址、动作。",
+        "action": "请求 GET /api/v1/webhooks，按需翻页并保留目标记录编号",
+        "after": "200，返回事件订阅数组。按外部键名返回地址、动作、请求头配置、验证设置和备注。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "列表可查询且请求参数可处理",
+            "where": "HTTP 响应",
+            "what": "200，返回事件订阅数组。按外部键名返回地址、动作、请求头配置、验证设置和备注。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配行或分页范围内无记录",
+            "where": "JSON 数组",
+            "what": "返回空数组"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "read",
+            "detail": "按筛选和分页条件读取事件订阅",
+            "fields": [
+              "id",
+              "name",
+              "url",
+              "actions",
+              "secretHeader",
+              "secretToken",
+              "isSslVerified",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.webhooksFilter",
+          "host.channels.r.webhooksResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_list",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_encode",
+        "webhooks_load",
+        "webhooks_find",
+        "pick",
+        "select",
+        "webhooks_search",
+        "length",
+        "paging",
+        "sort"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.webhooks_id",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "请求路径须提供同类资源数字编号。",
+          "只有匹配到记录才继续处理，先查存在性。"
+        ],
+        "preparation": [
+          "确定订阅名称、地址和预期事件，回查时只需要对照非敏感属性。",
+          "保留新增响应的 id 或在结果列表取回该 id。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.webhooks_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.webhooks_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.webhooks_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "给出非空 fields 字段表",
+            "then": "以逗号分隔并去除周围空白，对编码后的结果保留选定字段。需要独立回查时保留编号和对照字段",
+            "otherwise": "未作这种裁剪时按该资源的正常外部字段返回",
+            "refs": [
+              "webhooks_show",
+              "webhooks_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.webhooks_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的事件订阅",
+            "then": "按当前编号返回详情",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "webhooks_show"
+            ],
+            "behavior_id": "host.channels.b.webhooks_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的事件订阅",
+            "then": "按原记录解码，采用路径编号更新",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "webhooks_edit"
+            ],
+            "behavior_id": "host.channels.b.webhooks_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "路径中是可用编号，存在同一资源的事件订阅",
+            "then": "从原记录取得本次删除对象",
+            "otherwise": "查询无匹配时返回 404 空响应，不再处理该记录",
+            "refs": [
+              "webhooks_delete"
+            ],
+            "behavior_id": "host.channels.b.webhooks_delete"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "读取同一实例和同一编号，结果仍包含 id 和本次待核字段",
+            "then": "按本次保存的编号及字段核实事件订阅当前值",
+            "otherwise": "字段被裁去时，不能用显示为空断言原值不存在",
+            "refs": [
+              "webhooks_show",
+              "webhooks_encode",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.webhooks_verify"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "按有效编号读取时查询没有匹配的事件订阅",
+            "then": "返回 404 空响应，未得到详情",
+            "refs": [
+              "webhooks_show"
+            ],
+            "behavior_id": "host.channels.b.webhooks_absent"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径编号已找到事件订阅",
+            "then": "解码以原数据为基础，最终由路径编号指定记录，不能靠请求体更换编号",
+            "refs": [
+              "webhooks_edit",
+              "webhooks_decode"
+            ],
+            "behavior_id": "host.channels.b.webhooks_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "名称和 URL 非空且地址通过校验",
+            "then": "若请求头名称非空，再检查其格式",
+            "otherwise": "字段无效时不进入正常保存分支",
+            "refs": [
+              "webhooks_edit",
+              "webhooks_decode",
+              "webhooks_save",
+              "webhooks_check"
+            ],
+            "behavior_id": "host.channels.b.webhooks_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "有 actions 属性",
+            "then": "按外部键名直接解码保存，保存订阅本身没有发送该事件的步骤",
+            "refs": [
+              "webhooks_decode",
+              "webhooks_save",
+              "webhooks_new",
+              "webhooks_edit"
+            ],
+            "behavior_id": "host.channels.b.webhooks_edit"
+          }
+        ]
+      },
+      "refs": [
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "webhooks_list",
+        "webhooks_show",
+        "webhooks_new",
+        "webhooks_edit",
+        "webhooks_delete",
+        "webhooks_encode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.webhooks_show",
+      "fields": {
+        "capability_id": "host.channels.webhooks_show",
+        "context_id": "host.channels.c.webhooks_id",
+        "object_id": "host.channels.o.webhooks",
+        "entry": "GET /api/v1/webhooks/{webhookId}",
+        "before": "路径标识有效且对象存在",
+        "input": "已有 id，可选 fields 和 with",
+        "action": "以保留的编号请求 GET /api/v1/webhooks/{webhookId}，读取并对照 配置名称及地址",
+        "after": "200，返回单项。按外部键名返回地址、动作、请求头配置、验证设置和备注。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "路径标识有效且对象存在",
+            "where": "HTTP 响应",
+            "what": "200，返回单项。按外部键名返回地址、动作、请求头配置、验证设置和备注。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的事件订阅",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "read",
+            "detail": "定位同一编号后返回对象",
+            "fields": [
+              "id",
+              "name",
+              "url",
+              "actions",
+              "secretHeader",
+              "secretToken",
+              "isSslVerified",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.pick",
+          "host.channels.r.webhooksResult",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "webhooks_show",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_encode",
+        "webhooks_load",
+        "webhooks_find",
+        "pick",
+        "select"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.webhooks_create",
+      "fields": {
+        "actor": "接口调用方",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "采用该资源的创建字段。指定 name、url，按需给 actions、备注、请求头相关配置和 isSslVerified。",
+          "名称和 URL 非空，校验 URL 和非空请求头名称格式。"
+        ],
+        "preparation": [
+          "确定订阅名称、地址和预期事件，回查时只需要对照非敏感属性。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.webhooks_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "新建事件订阅时提交了 id",
+            "then": "解码后移除该 id，再进行保存",
+            "otherwise": "提交未带 id，按实际保存逻辑确定返回编号",
+            "refs": [
+              "webhooks_new",
+              "webhooks_decode"
+            ],
+            "behavior_id": "host.channels.b.webhooks_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "名称和 URL 非空且地址通过校验",
+            "then": "若请求头名称非空，再检查其格式",
+            "otherwise": "字段无效时不进入正常保存分支",
+            "refs": [
+              "webhooks_new",
+              "webhooks_decode",
+              "webhooks_save",
+              "webhooks_check"
+            ],
+            "behavior_id": "host.channels.b.webhooks_new"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "有 actions 属性",
+            "then": "按外部键名直接解码保存，保存订阅本身没有发送该事件的步骤",
+            "refs": [
+              "webhooks_decode",
+              "webhooks_save",
+              "webhooks_new",
+              "webhooks_edit"
+            ],
+            "behavior_id": "host.channels.b.webhooks_new"
+          }
+        ]
+      },
+      "refs": [
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "webhooks_new",
+        "webhooks_check",
+        "webhooks_decode"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.webhooks_new",
+      "fields": {
+        "capability_id": "host.channels.webhooks_new",
+        "context_id": "host.channels.c.webhooks_create",
+        "object_id": "host.channels.o.webhooks",
+        "entry": "POST /api/v1/webhooks",
+        "before": "新建字段满足保存约束且后续处理正常",
+        "input": "指定 name、url，按需给 actions、备注、请求头相关配置和 isSslVerified。",
+        "action": "提交 POST /api/v1/webhooks，保存返回的 id 与 配置名称及地址",
+        "after": "可按返回编号重新查询。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "新建字段满足保存约束且后续处理正常",
+            "where": "HTTP 响应",
+            "what": "201，返回编码后的事件订阅及编号。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "create",
+            "detail": "新增后按生成编号读取",
+            "fields": [
+              "name",
+              "url",
+              "actions",
+              "secretHeader",
+              "secretToken",
+              "isSslVerified",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.webhooksKey",
+          "host.channels.r.webhooksFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "未创建",
+            "to_state": "可按编号读取",
+            "when": "实际插入新事件订阅，保存后回读成功并返回 201",
+            "observation": 0,
+            "refs": [
+              "webhooks_new",
+              "webhooks_save",
+              "webhooks_find",
+              "webhooks_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "准备新增的记录在模型写入前未通过校验",
+            "observation": 1,
+            "refs": [
+              "webhooks_new",
+              "webhooks_save",
+              "webhooks_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "未创建",
+            "to_state": "未创建",
+            "when": "请求未通过 API 入口身份检查，未执行新增",
+            "observation": 2,
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "webhooks_new",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_save",
+        "webhooks_check",
+        "webhooks_decode",
+        "webhooks_encode",
+        "webhooks_find",
+        "request"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.webhooks_edit",
+      "fields": {
+        "capability_id": "host.channels.webhooks_edit",
+        "context_id": "host.channels.c.webhooks_id",
+        "object_id": "host.channels.o.webhooks",
+        "entry": "PUT /api/v1/webhooks/{webhookId}",
+        "before": "对象存在且变更通过保存校验",
+        "input": "路径 id 和要更新的字段。",
+        "action": "请求 PUT /api/v1/webhooks/{webhookId}，写入变更并核对返回值",
+        "after": "可按编号重新查询。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对象存在且变更通过保存校验",
+            "where": "HTTP 响应",
+            "what": "200，返回保存后重新取出的事件订阅。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的事件订阅",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "read",
+            "detail": "先查找同一记录",
+            "fields": [
+              "id",
+              "name",
+              "url",
+              "actions",
+              "secretHeader",
+              "secretToken",
+              "isSslVerified",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "update",
+            "detail": "按路径 id 修改事件订阅",
+            "fields": [
+              "name",
+              "url",
+              "actions",
+              "secretHeader",
+              "secretToken",
+              "isSslVerified",
+              "notes"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.webhooksKey",
+          "host.channels.r.webhooksFields",
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "可按编号读取",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "webhooks_edit",
+              "webhooks_save",
+              "webhooks_find",
+              "webhooks_show",
+              "webhooks_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "资料未通过写前校验时仍保留原有事件订阅",
+            "observation": 2,
+            "refs": [
+              "webhooks_edit",
+              "webhooks_save",
+              "webhooks_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "身份条件不符，未执行事件订阅更新",
+            "observation": 3,
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "按现有路径编号保存修改并返回 200，后续请求仍能读取该编号",
+            "observation": 0,
+            "refs": [
+              "webhooks_edit",
+              "webhooks_save",
+              "webhooks_find",
+              "webhooks_show",
+              "webhooks_encode"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "资料未通过写前校验时仍保留原有事件订阅",
+            "observation": 2,
+            "refs": [
+              "webhooks_edit",
+              "webhooks_save",
+              "webhooks_check",
+              "fail"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "身份条件不符，未执行事件订阅更新",
+            "observation": 3,
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "webhooks_edit"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "webhooks_edit",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_save",
+        "webhooks_check",
+        "webhooks_decode",
+        "webhooks_encode",
+        "webhooks_find",
+        "request"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.webhooks_delete",
+      "fields": {
+        "capability_id": "host.channels.webhooks_delete",
+        "context_id": "host.channels.c.webhooks_id",
+        "object_id": "host.channels.o.webhooks",
+        "entry": "DELETE /api/v1/webhooks/{webhookId}",
+        "before": "编号对应记录且删除处理正常",
+        "input": "路径 id",
+        "action": "请求 DELETE /api/v1/webhooks/{webhookId}，核对响应后按原编号查找",
+        "after": "删除处理成功时该编号不再匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "编号对应记录且删除处理正常",
+            "where": "HTTP 响应",
+            "what": "204，无正文。"
+          },
+          {
+            "outcome": "empty",
+            "when": "该编号没有匹配的事件订阅",
+            "where": "HTTP 响应",
+            "what": "404，空响应体，停止本次操作"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "read",
+            "detail": "检查原编号是否存在",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "access": "delete",
+            "detail": "按原编号执行删除",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "可按编号读取",
+            "to_state": "已删除",
+            "when": "原事件订阅确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "webhooks_delete",
+              "webhooks_remove",
+              "webhooks_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "可按编号读取",
+            "to_state": "可按编号读取",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已更新",
+            "to_state": "已删除",
+            "when": "原事件订阅确实被删除，处理完成返回 204。按相同编号重新核对",
+            "observation": 0,
+            "refs": [
+              "webhooks_delete",
+              "webhooks_remove",
+              "webhooks_show"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已更新",
+            "to_state": "已更新",
+            "when": "未通过接口身份要求，本次未执行删除",
+            "observation": 3,
+            "refs": [
+              "webhooks_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.webhooks",
+            "from_state": "已删除",
+            "to_state": "已删除",
+            "when": "编号已删除且未复用，本次按该编号查找无匹配行",
+            "observation": 1,
+            "refs": [
+              "webhooks_delete"
+            ],
+            "outcome": "empty"
+          }
+        ]
+      },
+      "refs": [
+        "webhooks_delete",
+        "webhooksRoute",
+        "path",
+        "webhooks_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "webhooks_remove"
+      ],
+      "gaps": [
+        "外部写入或读取订阅配置本身不能证明事件已启用或送达。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.list",
+      "fields": {
+        "actor": "配置接口调用者",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "按分页和关键词查找。"
+        ],
+        "preparation": [
+          "确认有使用权限的实例及要查的名称。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.settings_list"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提供非空 q",
+            "then": "按设置名或值进行搜索，参数 page、length 下限均为 1，默认第 1 页、20 条",
+            "otherwise": "没有关键字时从普通设置集合取当前页",
+            "refs": [
+              "s_list",
+              "s_search",
+              "paging",
+              "length"
+            ],
+            "behavior_id": "host.channels.b.settings_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "已经分页的结果中有不予显示的项",
+            "then": "从当前页移除这些项并重排索引，可能返回空页，未另取下一页递补",
+            "refs": [
+              "s_list",
+              "s_exclude"
+            ],
+            "behavior_id": "host.channels.b.settings_list"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "有非空 fields",
+            "then": "在 name 和 value 的对外表示中保留指定字段",
+            "otherwise": "未裁剪时每项只有 name 和 value 两个键",
+            "refs": [
+              "s_list",
+              "s_pick",
+              "pick",
+              "select"
+            ],
+            "behavior_id": "host.channels.b.settings_list"
+          }
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_list",
+        "s_pick",
+        "s_search",
+        "paging",
+        "sort",
+        "length",
+        "pick",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.settings_list",
+      "fields": {
+        "capability_id": "host.channels.settings_list",
+        "context_id": "host.channels.c.list",
+        "object_id": "host.channels.o.setting",
+        "entry": "GET /api/v1/settings",
+        "before": "身份有效",
+        "input": "q、length、page、sort、fields",
+        "action": "按需用 q 搜索配置名称或值，读取可见页",
+        "after": "过滤后对配置结果重新编号。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有可见项",
+            "where": "JSON",
+            "what": "200，配置数组"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配或本页均被过滤",
+            "where": "JSON",
+            "what": "空数组"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.setting",
+            "access": "read",
+            "detail": "列表按关键词、分页和保护名单过滤",
+            "fields": [
+              "name",
+              "value"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.paging",
+          "host.channels.r.sort",
+          "host.channels.r.pick",
+          "host.channels.r.filter",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_list",
+        "s_pick",
+        "s_search",
+        "paging",
+        "sort",
+        "length",
+        "pick",
+        "select"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.channels.c.setting",
+      "fields": {
+        "actor": "配置接口调用者",
+        "configuration": [
+          "可用已配置的接口凭据或有效的管理员帐号"
+        ],
+        "prerequisites": [
+          "名称只用小写字母、数字或下划线，避开受保护配置。"
+        ],
+        "preparation": [
+          "从可见列表选择目标配置，保留原名和原值。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.settings_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "Bearer 令牌和本站非空配置相符，或通过管理员账户验证",
+            "then": "继续执行本次 API 资源操作",
+            "otherwise": "两种条件均未通过时返回 401，停止资源处理",
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径名称只由小写英文字母、数字、下划线组成且至少一个字符",
+            "then": "继续检查名称能否由该入口处理",
+            "otherwise": "格式不匹配时返回 400",
+            "refs": [
+              "s_route",
+              "s_name",
+              "s_read",
+              "s_abort"
+            ],
+            "behavior_id": "host.channels.b.settings_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "名称属于四个不开放项之一",
+            "then": "返回 403，不执行后续读写",
+            "otherwise": "允许的名称按路径定位",
+            "refs": [
+              "s_exclude",
+              "s_read",
+              "s_abort"
+            ],
+            "behavior_id": "host.channels.b.settings_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "路径名称只由小写英文字母、数字、下划线组成且至少一个字符",
+            "then": "继续检查名称能否由该入口处理",
+            "otherwise": "格式不匹配时返回 400",
+            "refs": [
+              "s_route",
+              "s_name",
+              "s_save",
+              "s_abort"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "名称属于四个不开放项之一",
+            "then": "返回 403，不执行后续读写",
+            "otherwise": "允许的名称按路径定位",
+            "refs": [
+              "s_exclude",
+              "s_save",
+              "s_abort"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "可读的普通配置名称未匹配到记录",
+            "then": "正常响应仍给出 name，未另设默认时值为 null。不能仅按这个值断言是否有行",
+            "otherwise": "匹配项取其 value，值为 null 时也走默认值",
+            "refs": [
+              "s_read",
+              "s_readvalue",
+              "nameDefault"
+            ],
+            "behavior_id": "host.channels.b.settings_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "state",
+            "when": "可维护的非空名称已存在",
+            "then": "沿用原 id 更新该值",
+            "otherwise": "若本来不存在则按同一名称新增",
+            "refs": [
+              "s_save",
+              "s_writevalue",
+              "s_persist",
+              "s_validate",
+              "putSetting"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "写入 helper 完成且返回正常响应",
+            "then": "响应回显的是本次请求的值。应另按设置名读取新值",
+            "refs": [
+              "s_save",
+              "s_writevalue",
+              "s_read",
+              "s_readvalue"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          },
+          {
+            "stage": "readback",
+            "kind": "input",
+            "when": "名称格式不允许",
+            "then": "先返回 400，不执行写入",
+            "otherwise": "格式允许但属于禁止项时返回 403",
+            "refs": [
+              "s_save",
+              "s_name",
+              "s_abort"
+            ],
+            "behavior_id": "host.channels.b.blocked"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "名称恰为单个 0",
+            "then": "格式检查后读取 helper 对键执行 empty 判断，仍会触发参数异常",
+            "refs": [
+              "s_read",
+              "s_name",
+              "nameDefault",
+              "fail"
+            ],
+            "behavior_id": "host.channels.b.settings_show"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "普通名称恰为单个 0 且准备新增同名设置",
+            "then": "名称虽满足字符规则，保存模型仍将其判为空名并拒绝",
+            "refs": [
+              "s_name",
+              "s_writevalue",
+              "s_persist",
+              "s_validate",
+              "fail"
+            ],
+            "behavior_id": "host.channels.b.settings_edit"
+          }
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_read",
+        "s_name",
+        "s_readvalue",
+        "s_abort",
+        "s_save",
+        "s_writevalue",
+        "s_persist",
+        "s_validate",
+        "s_list"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.settings_show",
+      "fields": {
+        "capability_id": "host.channels.settings_show",
+        "context_id": "host.channels.c.setting",
+        "object_id": "host.channels.o.setting",
+        "entry": "GET /api/v1/settings/{settingName}",
+        "before": "可读名称",
+        "input": "路径配置名",
+        "action": "按相同配置名重新读取，核对 name 与 value",
+        "after": "未查到时读取默认值，不能仅凭空值区分空配置和不存在。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在非空配置",
+            "where": "JSON",
+            "what": "200，返回 name 和对应值"
+          },
+          {
+            "outcome": "empty",
+            "when": "未找到且无另设默认值",
+            "where": "JSON",
+            "what": "返回 name 和 null"
+          },
+          {
+            "outcome": "invalid",
+            "when": "名称格式不允许",
+            "where": "HTTP",
+            "what": "400，停止"
+          },
+          {
+            "outcome": "denied",
+            "when": "属于受保护配置",
+            "where": "HTTP",
+            "what": "403，停止"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径名称为单个数字 0 且到达该读取方法",
+            "where": "HTTP 响应",
+            "what": "名称格式检查通过，但读取 helper 判键为空并抛出无效参数异常，返回 400"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.setting",
+            "access": "read",
+            "detail": "按名称取值",
+            "fields": [
+              "name",
+              "value"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.name",
+          "host.channels.r.failure"
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_read",
+        "s_name",
+        "s_readvalue",
+        "s_abort",
+        "nameDefault"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.channels.b.settings_edit",
+      "fields": {
+        "capability_id": "host.channels.settings_edit",
+        "context_id": "host.channels.c.setting",
+        "object_id": "host.channels.o.setting",
+        "entry": "PUT /api/v1/settings/{settingName}",
+        "before": "名称有效且允许更改",
+        "input": "路径名与 value",
+        "action": "指定配置名和目标值，提交修改后记下响应",
+        "after": "响应回显请求的配置名和输入值。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "保存正常",
+            "where": "JSON",
+            "what": "200，name、value"
+          },
+          {
+            "outcome": "invalid",
+            "when": "名称格式不允许",
+            "where": "HTTP",
+            "what": "400，停止"
+          },
+          {
+            "outcome": "denied",
+            "when": "属于受保护配置",
+            "where": "HTTP",
+            "what": "403，停止"
+          },
+          {
+            "outcome": "denied",
+            "when": "接口身份条件未通过",
+            "where": "HTTP 响应",
+            "what": "401，停止资源处理"
+          },
+          {
+            "outcome": "failure",
+            "when": "抛出一般错误进入异常响应",
+            "where": "HTTP 响应",
+            "what": "500，读取 message，不能仅凭异常断定之前的写入全部回滚"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无效参数异常进入异常响应",
+            "where": "HTTP 响应",
+            "what": "400，读取 success=false 和 message"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.channels.o.setting",
+            "access": "read",
+            "detail": "按 name 取原记录",
+            "fields": [
+              "name"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "access": "create",
+            "detail": "名称尚不存在则准备插入",
+            "fields": [
+              "name",
+              "value"
+            ]
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "access": "update",
+            "detail": "原名称已存在时更新",
+            "fields": [
+              "value"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.api",
+            "access": "read",
+            "fields": [
+              "api_token"
+            ],
+            "detail": "请求进入时读取当前站点的 API 令牌，未凭此通过时另检查管理员身份"
+          }
+        ],
+        "rule_ids": [
+          "host.channels.r.apiAuth",
+          "host.channels.r.name",
+          "host.channels.r.value",
+          "host.channels.r.failure"
+        ],
+        "changes": [
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "不存在",
+            "to_state": "存在",
+            "when": "可维护名称首次保存成功，按该名称新增",
+            "observation": 0,
+            "refs": [
+              "s_save",
+              "s_writevalue",
+              "s_persist",
+              "putSetting"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "存在",
+            "to_state": "值已更新",
+            "when": "已存在同名项且本次更新完成",
+            "observation": 0,
+            "refs": [
+              "s_save",
+              "s_writevalue",
+              "s_persist",
+              "putSetting"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "存在",
+            "to_state": "存在",
+            "when": "已有设置项不允许由此接口维护，检查时终止",
+            "observation": 2,
+            "refs": [
+              "s_save",
+              "s_exclude",
+              "s_abort"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "值已更新",
+            "to_state": "值已更新",
+            "when": "已存在同名项且本次更新完成",
+            "observation": 0,
+            "refs": [
+              "s_save",
+              "s_writevalue",
+              "s_persist",
+              "putSetting"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "值已更新",
+            "to_state": "值已更新",
+            "when": "已有设置项不允许由此接口维护，检查时终止",
+            "observation": 2,
+            "refs": [
+              "s_save",
+              "s_exclude",
+              "s_abort"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "存在",
+            "to_state": "存在",
+            "when": "接口身份校验未通过，未执行写入",
+            "observation": 3,
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "值已更新",
+            "to_state": "值已更新",
+            "when": "接口身份校验未通过，未执行写入",
+            "observation": 3,
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "不存在",
+            "to_state": "不存在",
+            "when": "接口身份校验未通过，未执行写入",
+            "observation": 3,
+            "refs": [
+              "s_entry",
+              "auth",
+              "denied"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.channels.o.setting",
+            "from_state": "不存在",
+            "to_state": "不存在",
+            "when": "名称不符合格式要求，创建前被拒绝",
+            "observation": 1,
+            "refs": [
+              "s_save",
+              "s_name",
+              "s_abort"
+            ],
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "refs": [
+        "s_route",
+        "s_entry",
+        "auth",
+        "denied",
+        "json",
+        "fail",
+        "s_exclude",
+        "s_save",
+        "s_name",
+        "s_writevalue",
+        "s_persist",
+        "s_validate",
+        "s_abort",
+        "nameDefault",
+        "putSetting"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [],
+  "notes": [
+    {
+      "tickets": [],
+      "ids": [
+        "host.channels.x.services_list",
+        "host.channels.x.services_show",
+        "host.channels.x.services_new",
+        "host.channels.x.services_edit",
+        "host.channels.x.services_delete",
+        "host.channels.x.service_categories_list",
+        "host.channels.x.service_categories_show",
+        "host.channels.x.service_categories_new",
+        "host.channels.x.service_categories_edit",
+        "host.channels.x.service_categories_delete",
+        "host.channels.x.webhooks_list",
+        "host.channels.x.webhooks_show",
+        "host.channels.x.webhooks_new",
+        "host.channels.x.webhooks_edit",
+        "host.channels.x.webhooks_delete",
+        "host.channels.x.settings_list",
+        "host.channels.x.settings_show",
+        "host.channels.x.settings_edit"
+      ],
+      "reason": "重查本地契约，原引证截在外部说明链接处，已逐项改指 servers 中的 API 前缀。交互仍按契约相对路径登记，实际请求由前缀和路由确认。"
+    },
+    {
+      "tickets": [
+        "Q-05c61ebe74b924db",
+        "Q-3a2dcbe21e5cd55b",
+        "Q-466f8bc11d343e2f",
+        "Q-7935c16f6f9148b5",
+        "Q-e3c5627e8d43f8fb",
+        "Q-43dd1ad132571667"
+      ],
+      "ids": [
+        "host.channels.c.services",
+        "host.channels.b.services_list",
+        "host.channels.c.services_id",
+        "host.channels.b.services_show",
+        "host.channels.c.services_create",
+        "host.channels.b.services_new",
+        "host.channels.b.services_edit",
+        "host.channels.b.services_delete"
+      ],
+      "reason": "沿服务资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。服务的编辑字段和接口返回字段不一致。用户可见的连带删除附带外键生效条件。"
+    },
+    {
+      "tickets": [
+        "Q-e3600da17467174c",
+        "Q-e63e13de02b01ce3",
+        "Q-e66f56e9b4a55035",
+        "Q-e9a27c367565936b",
+        "Q-f48e5258d6b6def4",
+        "Q-2eff48b99618b859"
+      ],
+      "ids": [
+        "host.channels.c.service_categories",
+        "host.channels.b.service_categories_list",
+        "host.channels.c.service_categories_id",
+        "host.channels.b.service_categories_show",
+        "host.channels.c.service_categories_create",
+        "host.channels.b.service_categories_new",
+        "host.channels.b.service_categories_edit",
+        "host.channels.b.service_categories_delete"
+      ],
+      "reason": "沿服务分类资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。复核关联服务仍然保留，删除类别和删除服务的影响不同。"
+    },
+    {
+      "tickets": [
+        "Q-0fa297389777325d",
+        "Q-17a7b8f3c53c4d72",
+        "Q-81edffa82ed95368",
+        "Q-966336104f977328",
+        "Q-b1b8f30e515a83ef",
+        "Q-a46a94ce49c36c19"
+      ],
+      "ids": [
+        "host.channels.c.webhooks",
+        "host.channels.b.webhooks_list",
+        "host.channels.c.webhooks_id",
+        "host.channels.b.webhooks_show",
+        "host.channels.c.webhooks_create",
+        "host.channels.b.webhooks_new",
+        "host.channels.b.webhooks_edit",
+        "host.channels.b.webhooks_delete"
+      ],
+      "reason": "沿事件订阅资源接收端分别核实集合、单项、保存和删除条件。将编号无匹配与写入前拒绝区分，成功删除状态以实际移除为条件。核对 actions 的检索、排序映射与实际投递时点。"
+    },
+    {
+      "tickets": [
+        "Q-a40ae1efe4a8a5fc",
+        "Q-d36d1ef28402e092",
+        "Q-ecd11ca4a334e921",
+        "Q-4418d625a5c56c32"
+      ],
+      "ids": [
+        "host.channels.c.list",
+        "host.channels.b.settings_list",
+        "host.channels.c.setting",
+        "host.channels.b.settings_show",
+        "host.channels.b.settings_edit"
+      ],
+      "reason": "按名称检查单项读写、首次创建、当前页的过滤顺序、缺项返回与名称为 0 的反例。必须通过独立请求核对保存结果。"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+import {z} from 'zod'
+import type {WriteRoute} from './http.ts'
+
+// Structural checks at the HTTP boundary. Domain rules and user-facing validation
+// stay in the service so the CLI, workspace recovery and HTTP use the same rules.
+const text=z.string()
+const flag=z.boolean()
+const num=z.number()
+const path={path:text}
+const revision={revision:num}
+const settings=z.object({
+  mode:z.enum(['static','agent']),modelId:text,localOnly:flag,parallel:num,rounds:num,maxCalls:num
+}).partial()
+const source=z.object({
+  key:text,path:text,repository:text,github:flag,adapter:z.enum(['source','angular','openapi']),
+  wholeRepository:flag,include:z.array(text),exclude:z.array(text)
+}).partial().required({key:true})
+const library={name:text,description:text.optional(),sources:z.array(source).optional(),settings:settings.optional()}
+const empty=z.object({})
+export const inputs={
+  probe:z.object({library_id:text,terms:z.array(text).optional(),kind:text.optional()}),
+  choose:empty,revoke:z.object(path),manifest:z.object(path),refs:z.object(path),
+  directory:z.object({path:text.optional(),manifests:flag.optional()}),
+  tree:z.object({...path,ref:text.optional(),sub:text.optional(),expectedCommit:text.optional()}),
+  create:z.object(library),edit:z.object({...library,archived:flag}).partial().extend(revision),
+  check:z.object(revision),run:z.object({ticket:text.optional()}),
+  publish:z.object({id:text,label:text.optional(),expected:text.nullable(),release:num}),
+  compare:z.object({from:text,to:text}),
+  saveModel:z.object({id:text.optional(),revision:num.optional(),name:text,model:text,endpoint:text,
+    apiKey:text.optional(),enabled:flag.optional(),clearKey:flag.optional(),makeDefault:flag.optional(),
+    parallel:num.optional(),timeout:num.optional()}),
+  test:z.object(revision),default:z.object(revision),remove:z.object(revision),retry:empty,cancel:empty
+} satisfies Record<WriteRoute,z.ZodType>

@@ -1,0 +1,3747 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "sources": {
+    "admin": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 188,
+      "end": 189,
+      "anchor": "// From this step, only Administrators are allowed"
+    },
+    "env": {
+      "repo": "site",
+      "path": "app/pkg/env/env.go",
+      "start": 274,
+      "end": 283,
+      "anchor": "// IsBillingEnabled returns true if Stripe is configured and running in multi-tenant m"
+    },
+    "guard": {
+      "repo": "site",
+      "path": "public/services/fider.ts",
+      "start": 86,
+      "end": 88,
+      "anchor": "public get isReadOnly(): boolean {"
+    },
+    "gpage": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 111,
+      "end": 118,
+      "anchor": "<ErrorBoundary onError={logProductionError}>"
+    },
+    "home": {
+      "repo": "site",
+      "path": "public/pages/Home/Home.page.tsx",
+      "start": 132,
+      "end": 141,
+      "anchor": "<ShareFeedback"
+    },
+    "msg": {
+      "repo": "site",
+      "path": "public/components/FreePlanLimitNotice.tsx",
+      "start": 7,
+      "end": 35,
+      "anchor": "const FREE_PLAN_POST_LIMIT = 250"
+    },
+    "notice": {
+      "repo": "site",
+      "path": "public/components/ReadOnlyNotice.tsx",
+      "start": 7,
+      "end": 27,
+      "anchor": "if (!fider.isReadOnly) {"
+    },
+    "ro": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 151,
+      "end": 162,
+      "anchor": "// BlockLockedTenants blocks requests on locked tenants as they are in read-only mode"
+    },
+    "lp": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 246,
+      "end": 253,
+      "anchor": "// Available to any authenticated user"
+    },
+    "la": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 290,
+      "end": 292,
+      "anchor": "staffApi.Use(middlewares.BlockLockedTenants())"
+    },
+    "ld": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 319,
+      "end": 320,
+      "anchor": "adminApi.Use(middlewares.BlockLockedTenants())"
+    },
+    "paid": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 281,
+      "end": 288,
+      "anchor": "proStaffApi := staffApi.Group()"
+    },
+    "padmin": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 311,
+      "end": 317,
+      "anchor": "proAdminApi.Use(middlewares.RequirePro())"
+    },
+    "way": {
+      "repo": "site",
+      "path": "app/handlers/roadmap.go",
+      "start": 15,
+      "end": 31,
+      "anchor": "func RoadmapPage() web.HandlerFunc {"
+    },
+    "card": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 39,
+      "end": 76,
+      "anchor": "const PlanCard = (props: PlanCardProps) => {"
+    },
+    "price": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 148,
+      "end": 168,
+      "anchor": "const freeFeatures = [\"250 suggestions\", \"Unlimited voters\", \"Your own subdomain or cu"
+    },
+    "link": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 78,
+      "end": 92,
+      "anchor": "<VStack spacing={2} className={`pt-4 border-t c-plan-card__light ${props.isHighlighted"
+    },
+    "get": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 49,
+      "end": 73,
+      "anchor": "func getStripeBillingState(ctx context.Context, q *query.GetStripeBillingState) error "
+    },
+    "pay": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 73,
+      "end": 103,
+      "anchor": "func createCheckoutSession(c *web.Context, priceID string) error {"
+    },
+    "sku": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 113,
+      "end": 124,
+      "anchor": "func CreateStripeCheckoutSession() web.HandlerFunc {"
+    },
+    "bind": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 75,
+      "end": 101,
+      "anchor": "func activateStripeSubscription(ctx context.Context, c *cmd.ActivateStripeSubscription"
+    },
+    "grant": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 103,
+      "end": 113,
+      "anchor": "_, err = trx.Execute(`"
+    },
+    "unbind": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 116,
+      "end": 141,
+      "anchor": "func cancelStripeSubscription(ctx context.Context, c *cmd.CancelStripeSubscription) er"
+    },
+    "select": {
+      "repo": "site",
+      "path": "app/services/sqlstore/dbEntities/tenant.go",
+      "start": 43,
+      "end": 48,
+      "anchor": "// Self-hosted: all features are available (isPro = true)"
+    },
+    "domain": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 303,
+      "end": 321,
+      "anchor": "func getTenantByDomain(ctx context.Context, q *query.GetTenantByDomain) error {"
+    },
+    "display": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 181,
+      "end": 220,
+      "anchor": "{isPaddleCustomer && <PaddleMigrationBanner />}"
+    },
+    "sort": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 123,
+      "end": 126,
+      "anchor": "const isPaddleCustomer = Boolean(props.paddleSubscriptionID && !props.stripeSubscripti"
+    },
+    "web": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 28,
+      "end": 48,
+      "anchor": "func IncomingStripeWebhook() web.HandlerFunc {"
+    },
+    "complete": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 53,
+      "end": 62,
+      "anchor": "func handleCheckoutSessionCompleted(c *web.Context, event stripe.Event) error {"
+    },
+    "legacy": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 65,
+      "end": 80,
+      "anchor": "// handleSubscriptionCheckoutCompleted handles the legacy mode=subscription flow."
+    },
+    "req": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 85,
+      "end": 105,
+      "anchor": "func handleSetupCheckoutCompleted(c *web.Context, session *stripe.CheckoutSession) err"
+    },
+    "cardpay": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 109,
+      "end": 126,
+      "anchor": "// In setup mode the address lives on the Customer, not on session.CustomerDetails."
+    },
+    "tax": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 127,
+      "end": 142,
+      "anchor": "subParams := &stripe.SubscriptionParams{"
+    },
+    "repeat": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 143,
+      "end": 159,
+      "anchor": "// session.ID is stable per Checkout session, so a retried webhook returns the same su"
+    },
+    "live": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 236,
+      "end": 258,
+      "anchor": "func liveSubscriptionID(c *web.Context, tenantID int) (string, error) {"
+    },
+    "create": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 160,
+      "end": 180,
+      "anchor": "if newSub == nil {"
+    },
+    "status": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 182,
+      "end": 195,
+      "anchor": "// Only activate the tenant if Stripe collected payment on the first invoice. Otherwis"
+    },
+    "later": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 200,
+      "end": 232,
+      "anchor": "func handleSubscriptionUpdated(c *web.Context, event stripe.Event) error {"
+    },
+    "grantif": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 264,
+      "end": 294,
+      "anchor": "func activateTenant(c *web.Context, tenantID int, customerID, subscriptionID string) e"
+    },
+    "end": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 311,
+      "end": 339,
+      "anchor": "func handleSubscriptionDeleted(c *web.Context, event stripe.Event) error {"
+    },
+    "ignore": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 340,
+      "end": 352,
+      "anchor": "if !cancel.Result {"
+    },
+    "send": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 297,
+      "end": 309,
+      "anchor": "func updateUserListPlan(c *web.Context, tenantID int, plan enum.Plan) {"
+    },
+    "job": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 43,
+      "end": 57,
+      "anchor": "func UserListUpdateCompany(action *dto.UserListUpdateCompany) worker.Task {"
+    },
+    "r_223_228": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 223,
+      "end": 228,
+      "anchor": "if env.IsBillingEnabled() {"
+    },
+    "h_billing_17_33": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 17,
+      "end": 33,
+      "anchor": "func ManageBilling() web.HandlerFunc {"
+    },
+    "A_ManageBilling_123_127": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 123,
+      "end": 126,
+      "anchor": "const isPaddleCustomer = Boolean(props.paddleSubscriptionID && !props.stripeSubscriptionID)"
+    },
+    "A_ManageBilling_181_220": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 181,
+      "end": 220,
+      "anchor": "{isPaddleCustomer && <PaddleMigrationBanner />}"
+    },
+    "I_FreePlanLimitNotice_14_32": {
+      "repo": "site",
+      "path": "public/components/FreePlanLimitNotice.tsx",
+      "start": 14,
+      "end": 32,
+      "anchor": "export const FreePlanLimitNotice = (props: FreePlanLimitNoticeProps) => {"
+    },
+    "L_Home_140": {
+      "repo": "site",
+      "path": "public/pages/Home/Home.page.tsx",
+      "start": 140,
+      "end": 144,
+      "anchor": "<FreePlanLimitNotice countPerStatus={props.countPerStatus} />"
+    },
+    "I_ReadOnlyNotice_7_25": {
+      "repo": "site",
+      "path": "public/components/ReadOnlyNotice.tsx",
+      "start": 7,
+      "end": 25,
+      "anchor": "if (!fider.isReadOnly) {"
+    },
+    "m_tenant_151_160": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 151,
+      "end": 160,
+      "anchor": "// BlockLockedTenants blocks requests on locked tenants as they are in read-only mode"
+    },
+    "b_tenant_43_68": {
+      "repo": "site",
+      "path": "app/services/sqlstore/dbEntities/tenant.go",
+      "start": 43,
+      "end": 68,
+      "anchor": "// Self-hosted: all features are available (isPro = true)"
+    },
+    "m_tenant_139_147": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 139,
+      "end": 147,
+      "anchor": "// RequirePro blocks requests from non-pro tenants (free hosted customers)"
+    },
+    "h_roadmap_15": {
+      "repo": "site",
+      "path": "app/handlers/roadmap.go",
+      "start": 15,
+      "end": 19,
+      "anchor": "func RoadmapPage() web.HandlerFunc {"
+    },
+    "A_ManageBilling_138_146": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 138,
+      "end": 146,
+      "anchor": "const startCheckout = async () => {"
+    },
+    "h_billing_73_109": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 73,
+      "end": 109,
+      "anchor": "func createCheckoutSession(c *web.Context, priceID string) error {"
+    },
+    "h_billing_113": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 113,
+      "end": 117,
+      "anchor": "func CreateStripeCheckoutSession() web.HandlerFunc {"
+    },
+    "A_ManageBilling_150_159": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 150,
+      "end": 158,
+      "anchor": "const startAnnualCheckout = async () => {"
+    },
+    "h_billing_120": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 120,
+      "end": 124,
+      "anchor": "func CreateStripeAnnualCheckoutSession() web.HandlerFunc {"
+    },
+    "A_ManageBilling_128_136": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 128,
+      "end": 136,
+      "anchor": "const openPortal = async () => {"
+    },
+    "h_billing_38_66": {
+      "repo": "site",
+      "path": "app/handlers/billing.go",
+      "start": 38,
+      "end": 66,
+      "anchor": "func CreateStripePortalSession() web.HandlerFunc {"
+    },
+    "A_ManageBilling_197_219": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+      "start": 197,
+      "end": 219,
+      "anchor": "{isPaddleCustomer && ("
+    },
+    "d_billing_75_105": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 75,
+      "end": 105,
+      "anchor": "func activateStripeSubscription(ctx context.Context, c *cmd.ActivateStripeSubscription) error {"
+    },
+    "r_74_78": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 74,
+      "end": 78,
+      "anchor": "// Stripe webhooks (before CSRF middleware)"
+    },
+    "stripe_28_48": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 28,
+      "end": 48,
+      "anchor": "func IncomingStripeWebhook() web.HandlerFunc {"
+    },
+    "stripe_85_139": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 85,
+      "end": 139,
+      "anchor": "func handleSetupCheckoutCompleted(c *web.Context, session *stripe.CheckoutSession) error {"
+    },
+    "stripe_153_190": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 153,
+      "end": 190,
+      "anchor": "if iter.Next() {"
+    },
+    "stripe_53_80": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 53,
+      "end": 80,
+      "anchor": "func handleCheckoutSessionCompleted(c *web.Context, event stripe.Event) error {"
+    },
+    "stripe_182_193": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 182,
+      "end": 193,
+      "anchor": "// Only activate the tenant if Stripe collected payment on the first invoice. Otherwise"
+    },
+    "stripe_264_294": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 264,
+      "end": 294,
+      "anchor": "func activateTenant(c *web.Context, tenantID int, customerID, subscriptionID string) error {"
+    },
+    "d_billing_75_113": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 75,
+      "end": 113,
+      "anchor": "func activateStripeSubscription(ctx context.Context, c *cmd.ActivateStripeSubscription) error {"
+    },
+    "stripe_198_232": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 198,
+      "end": 232,
+      "anchor": "// handleSubscriptionUpdated activates the tenant when a subscription that was created"
+    },
+    "stripe_311_352": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 311,
+      "end": 352,
+      "anchor": "func handleSubscriptionDeleted(c *web.Context, event stripe.Event) error {"
+    },
+    "d_billing_116_141": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 116,
+      "end": 141,
+      "anchor": "func cancelStripeSubscription(ctx context.Context, c *cmd.CancelStripeSubscription) error {"
+    },
+    "stripe_297_308": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 297,
+      "end": 308,
+      "anchor": "func updateUserListPlan(c *web.Context, tenantID int, plan enum.Plan) {"
+    },
+    "userlist_160_177": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 160,
+      "end": 176,
+      "anchor": "func updateUserListCompany(ctx context.Context, c *cmd.UserListUpdateCompany) error {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.plan",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "查看方案与使用权限"
+        ],
+        "name": "查看当前方案、可用权益与升级入口",
+        "entries": [
+          "Site Settings → Billing（/admin/billing）"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "r_223_228",
+        "h_billing_17_33",
+        "A_ManageBilling_123_127",
+        "A_ManageBilling_181_220",
+        "admin",
+        "env"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.limits",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "查看方案与使用权限"
+        ],
+        "name": "查看免费方案的建议数量提醒",
+        "entries": [
+          "首页反馈区的免费额度提示"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "I_FreePlanLimitNotice_14_32",
+        "L_Home_140",
+        "msg"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.locked",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "查看方案与使用权限"
+        ],
+        "name": "查看站点只读限制与账单入口",
+        "entries": [
+          "站点顶部只读提示与受限操作"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "I_ReadOnlyNotice_7_25",
+        "m_tenant_151_160",
+        "guard",
+        "gpage",
+        "lp"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.pro",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "查看方案与使用权限"
+        ],
+        "name": "核对自托管及托管站点的高级功能访问",
+        "entries": [
+          "Roadmap 页面与需 Pro 的审核接口"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "b_tenant_43_68",
+        "m_tenant_139_147",
+        "h_roadmap_15",
+        "paid",
+        "way"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.monthly",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "订阅与自助管理"
+        ],
+        "name": "启动月度升级结账并返回站点",
+        "entries": [
+          "Billing → Pro → Upgrade to Pro"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageBilling_138_146",
+        "h_billing_73_109",
+        "h_billing_113",
+        "admin",
+        "env",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.annual",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "订阅与自助管理"
+        ],
+        "name": "启动年度升级结账并返回站点",
+        "entries": [
+          "Billing → Pro 权益列表 → Option to pay annually"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageBilling_150_159",
+        "h_billing_120",
+        "admin",
+        "env",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.portal",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "订阅与自助管理"
+        ],
+        "name": "打开Stripe客户门户管理现有订阅",
+        "entries": [
+          "Billing → Manage Billing 或 Downgrade"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageBilling_128_136",
+        "h_billing_38_66",
+        "admin",
+        "env",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.migrate",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "订阅与自助管理"
+        ],
+        "name": "从旧Paddle方案切换为Stripe方案",
+        "entries": [
+          "Billing → Switch to new Pro Plan"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageBilling_197_219",
+        "d_billing_75_105",
+        "admin",
+        "env",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.receive",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "接收并校验Stripe事件和处理结果",
+        "entries": [
+          "POST /webhooks/stripe"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "r_74_78",
+        "stripe_28_48",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.setup",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "根据结账资料创建订阅并处理英国税率",
+        "entries": [
+          "checkout.session.completed 的 setup 会话"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_85_139",
+        "stripe_153_190",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.legacy",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "处理旧版订阅模式的结账完成回调",
+        "entries": [
+          "checkout.session.completed 的旧版会话"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_53_80",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.upgrade",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "在订阅符合条件时激活 Pro 并保护当前订阅",
+        "entries": [
+          "回调确认激活时"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_182_193",
+        "stripe_264_294",
+        "d_billing_75_113",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.retry",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "在未付款订阅更新后按最新状态尝试激活",
+        "entries": [
+          "customer.subscription.updated"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_198_232",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.cancel",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "当前订阅结束后撤销相应权益",
+        "entries": [
+          "customer.subscription.deleted"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_311_352",
+        "d_billing_116_141",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.billing.sync",
+      "fields": {
+        "domain": "方案与计费",
+        "feature_path": [
+          "付款确认与权益更新"
+        ],
+        "name": "在满足条件时尝试向 Userlist 同步站点方案",
+        "entries": [
+          "订阅激活或实际降级后的公司更新"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "stripe_297_308",
+        "userlist_160_177",
+        "job",
+        "domain"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.billing.c.admin",
+      "fields": {
+        "actor": "托管站点管理员",
+        "configuration": [
+          "多站点模式且配置 Stripe 服务密钥才注册账单页和三个操作。"
+        ],
+        "prerequisites": [
+          "已登录，有本站管理员权限。"
+        ],
+        "preparation": [
+          "记下站点和当前的方案标识，区分旧客户。"
+        ]
+      },
+      "refs": [
+        "admin",
+        "env",
+        "r_223_228",
+        "sort"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.billing.c.visitor",
+      "fields": {
+        "actor": "站点访问者或已登录成员",
+        "configuration": [
+          "锁定状态决定只读提示。"
+        ],
+        "prerequisites": [
+          "已打开站点。"
+        ],
+        "preparation": [
+          "区分管理员、普通成员和访客，保留原方案。"
+        ]
+      },
+      "refs": [
+        "notice",
+        "ro",
+        "guard",
+        "gpage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.billing.c.staff",
+      "fields": {
+        "actor": "有审核权限的工作人员或管理员",
+        "configuration": [
+          "单站点自动具备 Pro，多站点按本站权益。"
+        ],
+        "prerequisites": [
+          "当前站点存在。"
+        ],
+        "preparation": [
+          "核对站点注册方式、订阅来源及用户角色。"
+        ]
+      },
+      "refs": [
+        "select",
+        "domain",
+        "paid",
+        "padmin",
+        "m_tenant_139_147"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.billing.c.provider",
+      "fields": {
+        "actor": "外部账单事件发送方",
+        "configuration": [
+          "回调有自己的接收路由，事件需通过校验。"
+        ],
+        "prerequisites": [
+          "可能已有本站订阅，回调顺序不保证。"
+        ],
+        "preparation": [
+          "按站点编号、会话和订阅编号区分本次事件及历史事件。"
+        ]
+      },
+      "refs": [
+        "r_74_78",
+        "web",
+        "later",
+        "live"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.billing.c.external",
+      "fields": {
+        "actor": "方案变更的 Userlist 接收方",
+        "configuration": [
+          "开启 UserList 并成功查到站点才能入队。"
+        ],
+        "prerequisites": [
+          "本站激活或实际降级。"
+        ],
+        "preparation": [
+          "保留站点编号与域名，核对关联的公司。"
+        ]
+      },
+      "refs": [
+        "domain",
+        "grantif",
+        "ignore",
+        "send",
+        "job",
+        "userlist_160_177"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.ent",
+      "fields": {
+        "name": "站点有效权益",
+        "identity": [
+          "站点 ID"
+        ],
+        "attributes": [
+          "isPro 有效权益、status、prevent_indexing、是否启用审核。",
+          "多租户需结合订阅来源。锁定与是否 Pro 是两个条件。"
+        ],
+        "states": [
+          "免费",
+          "旧方案享有 Pro",
+          "Stripe Pro",
+          "单站点默认 Pro"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.bill",
+            "description": "站点可以没有账单行；有时按站点编号读取。"
+          }
+        ]
+      },
+      "refs": [
+        "select",
+        "domain",
+        "b_tenant_43_68",
+        "grant",
+        "unbind",
+        "guard"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.bill",
+      "fields": {
+        "name": "当前账单绑定",
+        "identity": [
+          "tenant_id"
+        ],
+        "attributes": [
+          "stripe_customer_id、stripe_subscription_id、paddle_subscription_id。无记录时返回空状态。",
+          "同站点重新绑定会替换客户和订阅并清除旧平台编号。"
+        ],
+        "states": [
+          "空",
+          "旧平台",
+          "已绑定",
+          "取消订阅后保留客户"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.sub",
+            "description": "只保存当前 Stripe 订阅，过期事件不一定对应它。"
+          },
+          {
+            "target_id": "host.billing.o.ent",
+            "description": "写入或解除绑定会更改同站点权益。"
+          }
+        ]
+      },
+      "refs": [
+        "get",
+        "bind",
+        "unbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.counts",
+      "fields": {
+        "name": "首页各状态建议数",
+        "identity": [
+          "当前站点及状态"
+        ],
+        "attributes": [
+          "按状态计数，免费提醒在浏览器中求和排除 Deleted。"
+        ],
+        "states": [
+          "不足 250",
+          "达到或超过 250"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.ent",
+            "description": "只有满足免费站点管理员条件时才提示额度。"
+          }
+        ]
+      },
+      "refs": [
+        "home",
+        "msg"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.session",
+      "fields": {
+        "name": "卡片结账会话",
+        "identity": [
+          "会话 ID"
+        ],
+        "attributes": [
+          "tenant_id 和 price_id 同时进入会话和 SetupIntent 元数据。",
+          "setup 模式仅卡方式，要求账单地址，每次创建客户。会话成功和取消分别带返回标记。"
+        ],
+        "states": [
+          "已创建",
+          "结账返回",
+          "取消返回"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.sub",
+            "description": "按会话客户查询已有订阅，未找到时才尝试创建。"
+          }
+        ]
+      },
+      "refs": [
+        "pay",
+        "h_billing_73_109",
+        "repeat"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.sub",
+      "fields": {
+        "name": "外部订阅",
+        "identity": [
+          "Stripe 订阅编号"
+        ],
+        "attributes": [
+          "customer、price、default_payment_method、metadata.tenant_id、status。",
+          "账单地址取自客户。英国地址需要设默认税率。"
+        ],
+        "states": [
+          "incomplete",
+          "active",
+          "trialing",
+          "canceled",
+          "incomplete_expired"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.bill",
+            "description": "激活时按站点落当前订阅，重复回调会与现有编号比较。"
+          }
+        ]
+      },
+      "refs": [
+        "cardpay",
+        "tax",
+        "status",
+        "later",
+        "live"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.event",
+      "fields": {
+        "name": "账单回调事件",
+        "identity": [
+          "事件类型和会话或订阅编号"
+        ],
+        "attributes": [
+          "完成事件的数据含会话模式。更新事件需带变更前的状态。删除事件取元数据里的站点编号。"
+        ],
+        "states": [
+          "待分派",
+          "已跳过",
+          "已处理",
+          "处理失败"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.session",
+            "description": "完成事件分新旧模式。"
+          },
+          {
+            "target_id": "host.billing.o.sub",
+            "description": "更新需再按订阅编号取状态，删除必须匹配当前绑定。"
+          }
+        ]
+      },
+      "refs": [
+        "web",
+        "complete",
+        "later",
+        "end"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.billing.o.profile",
+      "fields": {
+        "name": "公司方案更新消息",
+        "identity": [
+          "TenantID 对应外部公司 Identifier"
+        ],
+        "attributes": [
+          "站点名称、Plan。Plan 数值大于 0 时带 plan 字符串属性。"
+        ],
+        "states": [
+          "未入队",
+          "已提交任务",
+          "向外部发出更新请求"
+        ],
+        "associations": [
+          {
+            "target_id": "host.billing.o.ent",
+            "description": "由站点方案变化触发，查询方式可能无法关联该站点。"
+          }
+        ]
+      },
+      "refs": [
+        "send",
+        "job",
+        "userlist_160_177"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.gate",
+      "fields": {
+        "subject": "Billing 入口",
+        "layer": "路由",
+        "when": "多站点且服务密钥非空",
+        "effect": "需管理员权限，页面及门户、月度、年度三项操作一起开通。"
+      },
+      "refs": [
+        "admin",
+        "env",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.paddle",
+      "fields": {
+        "subject": "当前方案卡片",
+        "layer": "展示",
+        "when": "有 Paddle 订阅号且没有 Stripe 订阅号",
+        "effect": "标为 Legacy Pro；其他情况按 isPro 选 Pro 或 Free。"
+      },
+      "refs": [
+        "sort",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.limit",
+      "fields": {
+        "subject": "额度提示",
+        "layer": "页面",
+        "when": "启用计费且已登录的免费站点管理员",
+        "effect": "首页收到的状态数排除 Deleted 后总数 ≥250 才显示到达额度提示。"
+      },
+      "refs": [
+        "msg",
+        "home"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.readonly",
+      "fields": {
+        "subject": "锁定站点",
+        "layer": "界面与服务",
+        "when": "状态 Locked",
+        "effect": "普通只读提示，管理员另见 Billing 链接。带锁定拦截的操作返回 402 空对象。"
+      },
+      "refs": [
+        "guard",
+        "notice",
+        "lp",
+        "la",
+        "ld",
+        "ro"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.single",
+      "fields": {
+        "subject": "有效方案",
+        "layer": "服务",
+        "when": "加载站点时",
+        "effect": "单站点总为 Pro。多站点取 is_pro 或有效 Paddle 绑定；未获 Pro 时即使配置审核也不启用。"
+      },
+      "refs": [
+        "select",
+        "domain",
+        "b_tenant_43_68"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.access",
+      "fields": {
+        "subject": "高级权益",
+        "layer": "服务",
+        "when": "多站点未获 Pro",
+        "effect": "受 RequirePro 限制的审核操作禁止，Roadmap 不预载三个状态的帖子。"
+      },
+      "refs": [
+        "paid",
+        "padmin",
+        "m_tenant_139_147",
+        "way"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.card",
+      "fields": {
+        "subject": "获取结账地址",
+        "layer": "服务",
+        "when": "请求结账",
+        "effect": "月与年分别使用 PriceID 和 AnnualPriceID，收集卡与账单地址，并用当前站点生成两个返回地址。"
+      },
+      "refs": [
+        "sku",
+        "pay"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.customer",
+      "fields": {
+        "subject": "客户门户",
+        "layer": "服务",
+        "when": "当前账单没有客户编号",
+        "effect": "拒绝创建门户会话并提示 No Stripe customer found。"
+      },
+      "refs": [
+        "h_billing_38_66",
+        "get"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.dispatch",
+      "fields": {
+        "subject": "回调类型",
+        "layer": "服务",
+        "when": "校验通过后",
+        "effect": "仅分派结账完成、订阅更新和订阅删除。忽略的事件也可收到成功响应。"
+      },
+      "refs": [
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.setup",
+      "fields": {
+        "subject": "卡扣款资料",
+        "layer": "服务",
+        "when": "处理 setup 会话",
+        "effect": "须有客户、SetupIntent、可解析的站点编号和 price_id 键；查询后须有支付方式。"
+      },
+      "refs": [
+        "req",
+        "cardpay"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.vat",
+      "fields": {
+        "subject": "税率",
+        "layer": "服务",
+        "when": "客户地址国家为 GB",
+        "effect": "必须取得配置的 UKVATTaxRateID，否则在创建前失败。其他国家不走这个分支。"
+      },
+      "refs": [
+        "tax",
+        "cardpay"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.repeat",
+      "fields": {
+        "subject": "重复结账",
+        "layer": "服务",
+        "when": "创建订阅之前",
+        "effect": "按客户查询所有状态的订阅，只取第一条。已有则复用；否则若站点有受保护订阅则跳过。创建时以会话 ID 防止重复。"
+      },
+      "refs": [
+        "repeat",
+        "create",
+        "live"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.live",
+      "fields": {
+        "subject": "旧订阅保护",
+        "layer": "服务",
+        "when": "按站点检查现有绑定",
+        "effect": "无编号、资源不存在、canceled 或 incomplete_expired 允许重新绑定；其余状态保留现有编号，其他查询错误失败。"
+      },
+      "refs": [
+        "live"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.paid",
+      "fields": {
+        "subject": "新订阅生效",
+        "layer": "服务",
+        "when": "setup 订阅已取得",
+        "effect": "仅 active 或 trialing 进入激活；未完成时也可能收到成功响应。"
+      },
+      "refs": [
+        "status",
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.legacy",
+      "fields": {
+        "subject": "旧版结账",
+        "layer": "服务",
+        "when": "完成事件的模式并非 setup",
+        "effect": "解析元数据中站点编号，使用客户和订阅编号直接进入激活保护。此处未重新检查首笔发票状态。"
+      },
+      "refs": [
+        "complete",
+        "legacy",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.guard",
+      "fields": {
+        "subject": "覆盖保护",
+        "layer": "服务",
+        "when": "准备激活且本站已有另一受保护订阅",
+        "effect": "保留原绑定，回调成功返回，不自动取消新订阅。"
+      },
+      "refs": [
+        "live",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.on",
+      "fields": {
+        "subject": "开通",
+        "layer": "持久化",
+        "when": "允许激活",
+        "effect": "更新或创建本站绑定，清除旧平台编号，is_pro=true、状态 Active、prevent_indexing=false。"
+      },
+      "refs": [
+        "grantif",
+        "bind",
+        "grant"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.later",
+      "fields": {
+        "subject": "延迟激活",
+        "layer": "服务",
+        "when": "订阅更新前的状态为 incomplete",
+        "effect": "按编号再取最新订阅，只处理 active 或 trialing 且带客户和可解析站点编号的情况。其他原状态直接跳过。"
+      },
+      "refs": [
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.off",
+      "fields": {
+        "subject": "撤销",
+        "layer": "持久化",
+        "when": "删除事件携带站点编号且订阅与该站点当前编号相同",
+        "effect": "只清订阅号，保留客户，撤销 Pro、禁止索引。无匹配不变更权益。"
+      },
+      "refs": [
+        "end",
+        "ignore",
+        "unbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.billing.r.sync",
+      "fields": {
+        "subject": "对外同步",
+        "layer": "任务",
+        "when": "激活或实际降级时",
+        "effect": "启用且按编号字符串作为域名能查到站点才入队，不能假定一定匹配。"
+      },
+      "refs": [
+        "grantif",
+        "ignore",
+        "send",
+        "domain",
+        "job"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.plan",
+      "fields": {
+        "capability_id": "host.billing.plan",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Site Settings → Billing（/admin/billing）",
+        "before": "管理员进入当前站点。",
+        "input": "本站域名",
+        "action": "打开 Billing，比较卡片和 CURRENT 标记。",
+        "after": "得到当前站点的方案。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "载入完成",
+            "where": "Billing",
+            "what": "Free 为 $0/月，Pro 为 $25/月。旧客户可见 Legacy Pro 和迁移提示。"
+          },
+          {
+            "outcome": "empty",
+            "when": "无账单行",
+            "where": "账单数据",
+            "what": "返回空的绑定信息，展示仍按站点有效方案。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "读取三种计费编号。"
+          },
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "read",
+            "detail": "取当前 Pro 权益。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.paddle",
+          "host.billing.r.single"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "h_billing_17_33",
+        "get",
+        "card",
+        "sort",
+        "display",
+        "select",
+        "domain"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.limits",
+      "fields": {
+        "capability_id": "host.billing.limits",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.counts",
+        "entry": "首页反馈区的免费额度提示",
+        "before": "管理员进入当前站点。",
+        "input": "首页各状态的帖子数量",
+        "action": "打开首页核对提示，达标时可点链接到 Billing。",
+        "after": "仅提示额度。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "满足显示条件",
+            "where": "首页",
+            "what": "出现 250 条和升级提示。"
+          },
+          {
+            "outcome": "empty",
+            "when": "未达标、非管理员或已有 Pro",
+            "where": "首页",
+            "what": "不显示此提示。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.counts",
+            "access": "read",
+            "detail": "汇总非删除计数。"
+          },
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "read",
+            "detail": "核对免费状态。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.limit"
+        ]
+      },
+      "refs": [
+        "msg",
+        "home"
+      ],
+      "gaps": [
+        "提示本身不足以证明第 251 条提交会被拦截。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.locked",
+      "fields": {
+        "capability_id": "host.billing.locked",
+        "context_id": "host.billing.c.visitor",
+        "object_id": "host.billing.o.ent",
+        "entry": "站点顶部只读提示与受限操作",
+        "before": "访问当前站点。",
+        "input": "站点状态与当前身份",
+        "action": "访问已锁定站点，查看顶部提示和发布入口。",
+        "after": "有管理权限者可访问账单链接。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "站点锁定且调用受限操作",
+            "where": "新增帖子接口",
+            "what": "返回 402 和空对象。"
+          },
+          {
+            "outcome": "success",
+            "when": "锁定并以管理员登录",
+            "where": "顶部",
+            "what": "除只读提示外可访问 Billing。其他访客只见只读提示。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "read",
+            "detail": "读 Locked 状态。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.readonly"
+        ]
+      },
+      "refs": [
+        "guard",
+        "gpage",
+        "notice",
+        "ro",
+        "lp",
+        "la",
+        "ld",
+        "home"
+      ],
+      "gaps": [
+        "只确认绑定拦截的操作，不能外推为全部接口。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.pro",
+      "fields": {
+        "capability_id": "host.billing.pro",
+        "context_id": "host.billing.c.staff",
+        "object_id": "host.billing.o.ent",
+        "entry": "Roadmap 页面与需 Pro 的审核接口",
+        "before": "已具备相应角色。",
+        "input": "当前站点与角色",
+        "action": "核对 Roadmap 初始数据和审核操作。",
+        "after": "按权益进入功能。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "托管免费站点",
+            "where": "审核操作",
+            "what": "受限的审核接口拒绝。"
+          },
+          {
+            "outcome": "success",
+            "when": "Pro 或单站点",
+            "where": "路线图",
+            "what": "尝试载入计划中、已开始、已完成三组数据。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "read",
+            "detail": "检查有效权益。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.single",
+          "host.billing.r.access"
+        ]
+      },
+      "refs": [
+        "select",
+        "domain",
+        "b_tenant_43_68",
+        "paid",
+        "padmin",
+        "m_tenant_139_147",
+        "way"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.monthly",
+      "fields": {
+        "capability_id": "host.billing.monthly",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.session",
+        "entry": "Billing → Pro → Upgrade to Pro",
+        "before": "管理员进入当前站点。",
+        "input": "本站编号和月度价格",
+        "action": "选择升级按钮，取得跳转地址后进入结账。",
+        "after": "发起 setup 会话，完成或取消时按相应标记返回。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得 url",
+            "where": "浏览器",
+            "what": "跳到外部结账地址。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回非成功",
+            "where": "Billing",
+            "what": "解除加载状态。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在外部取消并按取消地址返回",
+            "where": "地址栏",
+            "what": "回到 /admin/billing?checkout=cancelled。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "使用 PriceID 发起卡片设置，成功返回地址带 checkout=success。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.card"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_138_146",
+        "display",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228"
+      ],
+      "gaps": [
+        "返回的 URL 标记本身不证明站点已经激活。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.monthly",
+      "fields": {
+        "behavior_id": "host.billing.b.monthly",
+        "operation": "POST /_api/admin/billing/checkout",
+        "sender": "Billing",
+        "receiver": "站点结账服务与 Stripe",
+        "mode": "sync",
+        "correlation": [
+          "当前站点编号",
+          "会话 ID"
+        ],
+        "mapping": [
+          "服务按端点指定 PriceID，传入站点和价格元数据。"
+        ],
+        "result": "成功返回 url 供浏览器跳转，失败解除加载。",
+        "rule_ids": [
+          "host.billing.r.card",
+          "host.billing.r.gate"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_138_146",
+        "display",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.annual",
+      "fields": {
+        "capability_id": "host.billing.annual",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.session",
+        "entry": "Billing → Pro 权益列表 → Option to pay annually",
+        "before": "管理员进入当前站点。",
+        "input": "本站编号和年度价格",
+        "action": "选择Pro 卡权益中的年度链接，取得跳转地址后进入结账。",
+        "after": "发起 setup 会话，完成或取消时按相应标记返回。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得 url",
+            "where": "浏览器",
+            "what": "跳到外部结账地址。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回非成功",
+            "where": "Billing",
+            "what": "解除加载状态。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "在外部取消并按取消地址返回",
+            "where": "地址栏",
+            "what": "回到 /admin/billing?checkout=cancelled。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "使用 AnnualPriceID 发起卡片设置，成功返回地址带 checkout=success。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.card"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_150_159",
+        "price",
+        "link",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228"
+      ],
+      "gaps": [
+        "返回的 URL 标记本身不证明站点已经激活。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.annual",
+      "fields": {
+        "behavior_id": "host.billing.b.annual",
+        "operation": "POST /_api/admin/billing/checkout/annual",
+        "sender": "Billing",
+        "receiver": "站点结账服务与 Stripe",
+        "mode": "sync",
+        "correlation": [
+          "当前站点编号",
+          "会话 ID"
+        ],
+        "mapping": [
+          "服务按端点指定 AnnualPriceID，传入站点和价格元数据。"
+        ],
+        "result": "成功返回 url 供浏览器跳转，失败解除加载。",
+        "rule_ids": [
+          "host.billing.r.card",
+          "host.billing.r.gate"
+        ]
+      },
+      "refs": [
+        "A_ManageBilling_150_159",
+        "price",
+        "link",
+        "pay",
+        "h_billing_73_109",
+        "sku",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.portal",
+      "fields": {
+        "capability_id": "host.billing.portal",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Billing → Manage Billing 或 Downgrade",
+        "before": "管理员进入当前站点。",
+        "input": "当前站点绑定的 Stripe 客户",
+        "action": "已是当前 Pro 时选 Manage Billing 或 Free 卡上的 Downgrade。",
+        "after": "可跳到外部管理界面，返回地址指向 Billing。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "客户和门户会话有效",
+            "where": "页面",
+            "what": "跳转至返回的 URL。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "客户编号为空",
+            "where": "门户接口",
+            "what": "400，No Stripe customer found。"
+          },
+          {
+            "outcome": "failure",
+            "when": "返回非成功",
+            "where": "页面",
+            "what": "恢复可操作状态。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "按本站提取 Stripe 客户号。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.customer"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "display",
+        "A_ManageBilling_128_136",
+        "h_billing_38_66",
+        "get"
+      ],
+      "gaps": [
+        "点击 Downgrade 仅打开门户，未见直接降级写入。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.migrate",
+      "fields": {
+        "capability_id": "host.billing.migrate",
+        "context_id": "host.billing.c.admin",
+        "object_id": "host.billing.o.bill",
+        "entry": "Billing → Switch to new Pro Plan",
+        "before": "管理员进入当前站点。",
+        "input": "当前为 Legacy Pro",
+        "action": "点击 Switch to new Pro Plan 进入月度结账。",
+        "after": "进入与普通升级相同的结账。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "完成前",
+            "where": "Billing",
+            "what": "原 Legacy Pro 仍是当前方案。"
+          },
+          {
+            "outcome": "success",
+            "when": "后续激活成功且重新加载",
+            "where": "Billing",
+            "what": "按 Stripe 绑定展示 Pro。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "识别是否仅有旧编号。"
+          },
+          {
+            "object_id": "host.billing.o.session",
+            "access": "create",
+            "detail": "走月度结账。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.paddle",
+          "host.billing.r.on"
+        ]
+      },
+      "refs": [
+        "sort",
+        "display",
+        "A_ManageBilling_138_146",
+        "pay",
+        "bind",
+        "grant",
+        "get"
+      ],
+      "gaps": [
+        "本地移除旧编号不能证实旧平台已停止扣款。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.receive",
+      "fields": {
+        "capability_id": "host.billing.receive",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.event",
+        "entry": "POST /webhooks/stripe",
+        "before": "收到对应账单事件。",
+        "input": "事件正文和签名头",
+        "action": "向账单回调地址送达事件。",
+        "after": "按类型进入独立处理分支。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "识别三种类型之一",
+            "where": "接收服务",
+            "what": "转到相应处理，结果由对应分支决定。"
+          },
+          {
+            "outcome": "empty",
+            "when": "其他事件",
+            "where": "回调响应",
+            "what": "成功返回空对象，不更新站点。"
+          },
+          {
+            "outcome": "failure",
+            "when": "不能确认事件",
+            "where": "回调响应",
+            "what": "接收失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.event",
+            "access": "consume",
+            "detail": "接收并区分完成、变更和结束。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.dispatch"
+        ]
+      },
+      "refs": [
+        "r_74_78",
+        "web",
+        "complete"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.setup",
+      "fields": {
+        "capability_id": "host.billing.setup",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.sub",
+        "entry": "checkout.session.completed 的 setup 会话",
+        "before": "收到对应账单事件。",
+        "input": "完成的 setup 会话",
+        "action": "按客户地址、支付方式、站点和价格处理新订阅或复用该客户的订阅。",
+        "after": "订阅符合条件时进入站点激活判定。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得 active 或 trialing 订阅",
+            "where": "处理方",
+            "what": "继续判断是否允许激活。"
+          },
+          {
+            "outcome": "pending",
+            "when": "订阅仍为 incomplete",
+            "where": "回调与站点",
+            "what": "成功返回空对象，不授予本次权益；可等待后续订阅更新。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "客户无订阅但站点已有受保护订阅",
+            "where": "回调",
+            "what": "成功返回，不创建第二份。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "缺必要信息、支付方式或英国税率设置",
+            "where": "回调",
+            "what": "处理失败。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取客户、查询或创建订阅失败",
+            "where": "回调",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "read",
+            "detail": "读取客户、元数据和支付设置。"
+          },
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "防止同站点重复订阅。"
+          },
+          {
+            "object_id": "host.billing.o.sub",
+            "access": "read",
+            "detail": "按客户查已有订阅的首条及状态。"
+          },
+          {
+            "object_id": "host.billing.o.sub",
+            "access": "create",
+            "detail": "无复用项且允许时创建订阅。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.setup",
+          "host.billing.r.vat",
+          "host.billing.r.repeat",
+          "host.billing.r.live",
+          "host.billing.r.paid"
+        ]
+      },
+      "refs": [
+        "complete",
+        "req",
+        "cardpay",
+        "tax",
+        "repeat",
+        "create",
+        "live",
+        "status",
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.legacy",
+      "fields": {
+        "capability_id": "host.billing.legacy",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.session",
+        "entry": "checkout.session.completed 的旧版会话",
+        "before": "收到对应账单事件。",
+        "input": "旧会话的客户和订阅",
+        "action": "读取非 setup 会话的元数据。",
+        "after": "交给通用激活保护。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "站点编号可解析且有关联数据",
+            "where": "激活端",
+            "what": "传入客户和订阅。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "站点编号缺失或无法解析",
+            "where": "回调",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.session",
+            "access": "read",
+            "detail": "区分旧版会话。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.legacy"
+        ]
+      },
+      "refs": [
+        "complete",
+        "legacy",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.upgrade",
+      "fields": {
+        "capability_id": "host.billing.upgrade",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.bill",
+        "entry": "回调确认激活时",
+        "before": "收到对应账单事件。",
+        "input": "待激活站点、客户和订阅",
+        "action": "检查已存订阅保护，再绑定并开通。",
+        "after": "本站变为 Active、Pro，允许索引。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "写入完成",
+            "where": "回调及本站",
+            "what": "成功返回，可重查账单。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "本站有其他受保护订阅",
+            "where": "回调及本站",
+            "what": "成功返回但保留原订阅。"
+          },
+          {
+            "outcome": "failure",
+            "when": "确认旧订阅或激活写入失败",
+            "where": "回调",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "update",
+            "detail": "按 tenant_id 新增或替换，清除旧平台绑定。",
+            "fields": [
+              "stripe_customer_id",
+              "stripe_subscription_id",
+              "paddle_subscription_id"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "update",
+            "detail": "启用 Pro 和 Active，取消禁止索引。",
+            "fields": [
+              "is_pro",
+              "status",
+              "prevent_indexing"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.sub",
+            "access": "read",
+            "detail": "验证现有订阅是否受保护。"
+          },
+          {
+            "object_id": "host.billing.o.profile",
+            "access": "publish",
+            "detail": "配置及查询允许时提交 Pro 更新。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.guard",
+          "host.billing.r.live",
+          "host.billing.r.on",
+          "host.billing.r.sync"
+        ]
+      },
+      "refs": [
+        "live",
+        "grantif",
+        "bind",
+        "grant",
+        "send"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.retry",
+      "fields": {
+        "capability_id": "host.billing.retry",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.sub",
+        "entry": "customer.subscription.updated",
+        "before": "收到对应账单事件。",
+        "input": "事件中订阅编号与之前状态",
+        "action": "等待订阅更新，按编号获取当前订阅。",
+        "after": "符合条件时重新进入激活保护。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "原为 incomplete，最新为 active 或 trialing，且客户和站点有效",
+            "where": "激活端",
+            "what": "传递站点、客户和当前订阅。"
+          },
+          {
+            "outcome": "empty",
+            "when": "原状态不同、最新状态不符、无客户或缺少站点键",
+            "where": "回调",
+            "what": "成功返回但不激活。"
+          },
+          {
+            "outcome": "failure",
+            "when": "重读失败或站点编号解析失败",
+            "where": "回调",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.event",
+            "access": "consume",
+            "detail": "判断是否来自未完成状态。"
+          },
+          {
+            "object_id": "host.billing.o.sub",
+            "access": "read",
+            "detail": "忽略陈旧状态，按事件编号再查。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.later"
+        ]
+      },
+      "refs": [
+        "web",
+        "status",
+        "later"
+      ],
+      "gaps": [
+        "未把外部再次付款或支付时限当作本站保证。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.cancel",
+      "fields": {
+        "capability_id": "host.billing.cancel",
+        "context_id": "host.billing.c.provider",
+        "object_id": "host.billing.o.bill",
+        "entry": "customer.subscription.deleted",
+        "before": "收到对应账单事件。",
+        "input": "删除事件的站点和订阅编号",
+        "action": "核对当前绑定后移除订阅并恢复免费限制。",
+        "after": "仅匹配才改为免费、禁止索引。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "删除当前绑定",
+            "where": "回调与站点",
+            "what": "成功返回；订阅号清空，客户号保留。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "旧订阅或其他编号",
+            "where": "回调与站点",
+            "what": "成功返回但保留当前绑定和权益。"
+          },
+          {
+            "outcome": "empty",
+            "when": "缺少站点元数据键",
+            "where": "回调",
+            "what": "忽略。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "站点编号不是整数",
+            "where": "回调",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.event",
+            "access": "consume",
+            "detail": "消费订阅删除。"
+          },
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "update",
+            "detail": "按站点和当前订阅双重条件清除。",
+            "fields": [
+              "stripe_subscription_id"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.ent",
+            "access": "update",
+            "detail": "撤销权益、禁止索引。",
+            "fields": [
+              "is_pro",
+              "prevent_indexing"
+            ]
+          },
+          {
+            "object_id": "host.billing.o.profile",
+            "access": "publish",
+            "detail": "若满足条件，提交 Free 更新。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.off",
+          "host.billing.r.sync"
+        ]
+      },
+      "refs": [
+        "web",
+        "end",
+        "ignore",
+        "unbind",
+        "send"
+      ],
+      "gaps": [
+        "解除订阅的更新未把状态改成 Locked。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.billing.b.sync",
+      "fields": {
+        "capability_id": "host.billing.sync",
+        "context_id": "host.billing.c.external",
+        "object_id": "host.billing.o.profile",
+        "entry": "订阅激活或实际降级后的公司更新",
+        "before": "本地权益已变更。",
+        "input": "公司标识、名称和方案",
+        "action": "确认启用，按站点编号的字符串查询域名并尝试排队推送。",
+        "after": "已入队时异步投递。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "查到且任务运行",
+            "where": "外部请求",
+            "what": "使用站点编号作为公司标识，正值方案写入 plan。"
+          },
+          {
+            "outcome": "empty",
+            "when": "未启用、未查到或查询出错",
+            "where": "任务队列",
+            "what": "不提交公司更新。"
+          },
+          {
+            "outcome": "failure",
+            "when": "对外发送失败",
+            "where": "任务",
+            "what": "任务失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.billing.o.profile",
+            "access": "consume",
+            "detail": "任务将方案、名称和编号转为公司更新。"
+          }
+        ],
+        "rule_ids": [
+          "host.billing.r.sync"
+        ]
+      },
+      "refs": [
+        "send",
+        "domain",
+        "job",
+        "userlist_160_177"
+      ],
+      "gaps": [
+        "查询比较的是子域名或 CNAME。站点编号字符串未必能查到正确公司，无法确认外部最终状态。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.plan",
+      "fields": {
+        "behavior_id": "host.billing.b.plan",
+        "operation": "GET /admin/billing",
+        "sender": "站点管理员",
+        "receiver": "本站账单页",
+        "mode": "sync",
+        "correlation": [
+          "站点 ID"
+        ],
+        "mapping": [
+          "按站点查客户号、新旧订阅号，并带站点当前 isPro。"
+        ],
+        "result": "返回 Billing 数据，按当前标记展示。",
+        "rule_ids": [
+          "host.billing.r.gate",
+          "host.billing.r.paddle"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "h_billing_17_33",
+        "get",
+        "sort",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.lock",
+      "fields": {
+        "behavior_id": "host.billing.b.locked",
+        "operation": "POST /api/v1/posts",
+        "sender": "已登录成员",
+        "receiver": "成员接口",
+        "mode": "sync",
+        "correlation": [
+          "当前站点"
+        ],
+        "mapping": [
+          "写入前检查是否锁定。"
+        ],
+        "result": "锁定返回 402。",
+        "rule_ids": [
+          "host.billing.r.readonly"
+        ]
+      },
+      "refs": [
+        "lp",
+        "ro"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.pro",
+      "fields": {
+        "behavior_id": "host.billing.b.pro",
+        "operation": "POST /api/v1/admin/moderation/posts/:id/approve",
+        "sender": "审核人员",
+        "receiver": "帖子审核服务",
+        "mode": "sync",
+        "correlation": [
+          "站点和帖子 id"
+        ],
+        "mapping": [
+          "对该操作检查站点有效方案。"
+        ],
+        "result": "无 Pro 时禁止。",
+        "rule_ids": [
+          "host.billing.r.access"
+        ]
+      },
+      "refs": [
+        "paid",
+        "m_tenant_139_147"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.portal",
+      "fields": {
+        "behavior_id": "host.billing.b.portal",
+        "operation": "POST /_api/admin/billing/portal",
+        "sender": "Billing",
+        "receiver": "本站账单服务与 Stripe",
+        "mode": "sync",
+        "correlation": [
+          "站点及 Stripe 客户编号"
+        ],
+        "mapping": [
+          "读取当前账单，按客户编号创建门户会话，返回本站账单地址。"
+        ],
+        "result": "成功返回 url，客户号为空则 400。",
+        "rule_ids": [
+          "host.billing.r.customer",
+          "host.billing.r.gate"
+        ]
+      },
+      "refs": [
+        "r_223_228",
+        "A_ManageBilling_128_136",
+        "h_billing_38_66",
+        "get"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.web",
+      "fields": {
+        "behavior_id": "host.billing.b.receive",
+        "operation": "POST /webhooks/stripe",
+        "sender": "Stripe",
+        "receiver": "本站账单回调",
+        "mode": "async",
+        "correlation": [
+          "事件类型和关联编号"
+        ],
+        "mapping": [
+          "分派完成、更新、删除。"
+        ],
+        "result": "校验失败走错误，未知类型也可正常返回。",
+        "rule_ids": [
+          "host.billing.r.dispatch"
+        ]
+      },
+      "refs": [
+        "r_74_78",
+        "web"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.create",
+      "fields": {
+        "behavior_id": "host.billing.b.setup",
+        "operation": "checkout.session.completed → 创建或复用订阅",
+        "sender": "卡片结账回调",
+        "receiver": "Stripe",
+        "mode": "async",
+        "correlation": [
+          "checkout ID",
+          "客户 ID",
+          "tenant_id"
+        ],
+        "mapping": [
+          "客户提供国家，SetupIntent 提供支付方式，price_id 指定订阅项。",
+          "GB 加税率。会话 ID 作为本次创建幂等标识。"
+        ],
+        "result": "获取订阅后按状态继续或等待。",
+        "rule_ids": [
+          "host.billing.r.setup",
+          "host.billing.r.vat",
+          "host.billing.r.repeat",
+          "host.billing.r.paid"
+        ]
+      },
+      "refs": [
+        "req",
+        "cardpay",
+        "tax",
+        "repeat",
+        "create",
+        "status"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.retry",
+      "fields": {
+        "behavior_id": "host.billing.b.retry",
+        "operation": "customer.subscription.updated → 按编号重取订阅",
+        "sender": "账单回调",
+        "receiver": "Stripe",
+        "mode": "async",
+        "correlation": [
+          "订阅号",
+          "tenant_id"
+        ],
+        "mapping": [
+          "只对之前为 incomplete 者发起重读。"
+        ],
+        "result": "按最新状态判断，不因旧事件直接开通。",
+        "rule_ids": [
+          "host.billing.r.later"
+        ]
+      },
+      "refs": [
+        "web",
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.activation",
+      "fields": {
+        "behavior_id": "host.billing.b.upgrade",
+        "operation": "激活站点订阅",
+        "sender": "订阅事件处理方",
+        "receiver": "站点计费服务",
+        "mode": "async",
+        "correlation": [
+          "站点 ID",
+          "订阅 ID"
+        ],
+        "mapping": [
+          "记录 Stripe 客户和订阅，清旧号；同时更新有效权限及索引开关。"
+        ],
+        "result": "成功生效或保留已有其他受保护订阅。",
+        "rule_ids": [
+          "host.billing.r.on",
+          "host.billing.r.live",
+          "host.billing.r.guard"
+        ]
+      },
+      "refs": [
+        "live",
+        "grantif",
+        "bind",
+        "grant"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.remove",
+      "fields": {
+        "behavior_id": "host.billing.b.cancel",
+        "operation": "customer.subscription.deleted → 移除本站当前订阅",
+        "sender": "Stripe 事件处理方",
+        "receiver": "站点计费服务",
+        "mode": "async",
+        "correlation": [
+          "tenant_id",
+          "当前订阅编号"
+        ],
+        "mapping": [
+          "匹配才清除编号、撤销 Pro 并禁止索引。"
+        ],
+        "result": "旧事件成功返回但不产生降级。",
+        "rule_ids": [
+          "host.billing.r.off"
+        ]
+      },
+      "refs": [
+        "end",
+        "ignore",
+        "unbind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.billing.x.sync",
+      "fields": {
+        "behavior_id": "host.billing.b.sync",
+        "operation": "更新 Userlist 公司方案",
+        "sender": "本站后台任务",
+        "receiver": "Userlist",
+        "mode": "async",
+        "correlation": [
+          "站点编号的十进制字符串"
+        ],
+        "mapping": [
+          "TenantID 映射到 Identifier，附名称以及满足条件的 plan。"
+        ],
+        "result": "入队取决于域名查询，任务出错不等同于本地开通失败。",
+        "rule_ids": [
+          "host.billing.r.sync"
+        ]
+      },
+      "refs": [
+        "domain",
+        "send",
+        "job",
+        "userlist_160_177"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.plan.monthly",
+      "fields": {
+        "from_id": "host.billing.plan",
+        "to_id": "host.billing.monthly",
+        "kind": "条件交接",
+        "reason": "当前方案决定主按钮是否发起结账。"
+      },
+      "refs": [
+        "sort",
+        "display",
+        "A_ManageBilling_138_146"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.plan.portal",
+      "fields": {
+        "from_id": "host.billing.plan",
+        "to_id": "host.billing.portal",
+        "kind": "条件交接",
+        "reason": "当前 Pro 的管理和降级共用客户门户。"
+      },
+      "refs": [
+        "sort",
+        "display",
+        "A_ManageBilling_128_136"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.plan.migrate",
+      "fields": {
+        "from_id": "host.billing.plan",
+        "to_id": "host.billing.migrate",
+        "kind": "条件交接",
+        "reason": "仅有旧绑定时切换旧方案。"
+      },
+      "refs": [
+        "sort",
+        "display"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.migrate.monthly",
+      "fields": {
+        "from_id": "host.billing.migrate",
+        "to_id": "host.billing.monthly",
+        "kind": "条件交接",
+        "reason": "同一按钮处理逻辑。"
+      },
+      "refs": [
+        "display",
+        "A_ManageBilling_138_146"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.limits.plan",
+      "fields": {
+        "from_id": "host.billing.limits",
+        "to_id": "host.billing.plan",
+        "kind": "条件交接",
+        "reason": "额度提示给出账单页入口。"
+      },
+      "refs": [
+        "msg",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.locked.plan",
+      "fields": {
+        "from_id": "host.billing.locked",
+        "to_id": "host.billing.plan",
+        "kind": "条件交接",
+        "reason": "管理员只读提示链接到账单页，需另满足入口配置。"
+      },
+      "refs": [
+        "notice",
+        "r_223_228"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.plan.annual",
+      "fields": {
+        "from_id": "host.billing.plan",
+        "to_id": "host.billing.annual",
+        "kind": "条件交接",
+        "reason": "Pro 卡的权益链接也可以单独发起年度结账。"
+      },
+      "refs": [
+        "price",
+        "link",
+        "A_ManageBilling_150_159"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.monthly.setup",
+      "fields": {
+        "from_id": "host.billing.monthly",
+        "to_id": "host.billing.setup",
+        "kind": "条件交接",
+        "reason": "月度价格经元数据进入卡片结账完成事件。"
+      },
+      "refs": [
+        "sku",
+        "pay",
+        "req",
+        "tax"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.annual.setup",
+      "fields": {
+        "from_id": "host.billing.annual",
+        "to_id": "host.billing.setup",
+        "kind": "条件交接",
+        "reason": "年度价格也由完成事件处理。"
+      },
+      "refs": [
+        "sku",
+        "pay",
+        "req",
+        "tax"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.receive.setup",
+      "fields": {
+        "from_id": "host.billing.receive",
+        "to_id": "host.billing.setup",
+        "kind": "条件交接",
+        "reason": "完成事件按模式分派。"
+      },
+      "refs": [
+        "web",
+        "complete"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.receive.legacy",
+      "fields": {
+        "from_id": "host.billing.receive",
+        "to_id": "host.billing.legacy",
+        "kind": "条件交接",
+        "reason": "兼容旧会话。"
+      },
+      "refs": [
+        "web",
+        "complete",
+        "legacy"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.receive.retry",
+      "fields": {
+        "from_id": "host.billing.receive",
+        "to_id": "host.billing.retry",
+        "kind": "条件交接",
+        "reason": "更新事件分派。"
+      },
+      "refs": [
+        "web",
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.receive.cancel",
+      "fields": {
+        "from_id": "host.billing.receive",
+        "to_id": "host.billing.cancel",
+        "kind": "条件交接",
+        "reason": "删除事件分派。"
+      },
+      "refs": [
+        "web",
+        "end"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.setup.upgrade",
+      "fields": {
+        "from_id": "host.billing.setup",
+        "to_id": "host.billing.upgrade",
+        "kind": "条件交接",
+        "reason": "满足首次开通状态进入激活保护。"
+      },
+      "refs": [
+        "status",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.setup.retry",
+      "fields": {
+        "from_id": "host.billing.setup",
+        "to_id": "host.billing.retry",
+        "kind": "条件交接",
+        "reason": "未完成时后续事件可以触发。"
+      },
+      "refs": [
+        "status",
+        "later"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.legacy.upgrade",
+      "fields": {
+        "from_id": "host.billing.legacy",
+        "to_id": "host.billing.upgrade",
+        "kind": "条件交接",
+        "reason": "旧会话传递站点和订阅。"
+      },
+      "refs": [
+        "legacy",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.retry.upgrade",
+      "fields": {
+        "from_id": "host.billing.retry",
+        "to_id": "host.billing.upgrade",
+        "kind": "条件交接",
+        "reason": "以最新可激活状态进入同一保护。"
+      },
+      "refs": [
+        "later",
+        "grantif"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.plan",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.plan",
+        "kind": "后续可见影响",
+        "reason": "更改有效方案及当前绑定。"
+      },
+      "refs": [
+        "get",
+        "sort",
+        "display",
+        "grantif",
+        "bind",
+        "grant"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.pro",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.pro",
+        "kind": "后续可见影响",
+        "reason": "改变有效权益和审核资格。"
+      },
+      "refs": [
+        "select",
+        "paid",
+        "b_tenant_43_68",
+        "grantif",
+        "bind",
+        "grant"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.sync",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.sync",
+        "kind": "后续可见影响",
+        "reason": "符合查询条件才提交方案。"
+      },
+      "refs": [
+        "send",
+        "domain",
+        "job",
+        "grantif",
+        "bind",
+        "grant"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.cancel.plan",
+      "fields": {
+        "from_id": "host.billing.cancel",
+        "to_id": "host.billing.plan",
+        "kind": "后续可见影响",
+        "reason": "更改有效方案及当前绑定。"
+      },
+      "refs": [
+        "get",
+        "sort",
+        "display",
+        "end",
+        "unbind",
+        "ignore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.cancel.pro",
+      "fields": {
+        "from_id": "host.billing.cancel",
+        "to_id": "host.billing.pro",
+        "kind": "后续可见影响",
+        "reason": "改变有效权益和审核资格。"
+      },
+      "refs": [
+        "select",
+        "paid",
+        "b_tenant_43_68",
+        "end",
+        "unbind",
+        "ignore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.cancel.sync",
+      "fields": {
+        "from_id": "host.billing.cancel",
+        "to_id": "host.billing.sync",
+        "kind": "后续可见影响",
+        "reason": "符合查询条件才提交方案。"
+      },
+      "refs": [
+        "send",
+        "domain",
+        "job",
+        "end",
+        "unbind",
+        "ignore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.portal",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.portal",
+        "kind": "后续可见影响",
+        "reason": "绑定后的客户号可请求门户会话。"
+      },
+      "refs": [
+        "bind",
+        "get",
+        "h_billing_38_66"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.locked",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.locked",
+        "kind": "后续可见影响",
+        "reason": "激活写入 Active，会改变只读状态。"
+      },
+      "refs": [
+        "grant",
+        "guard",
+        "notice"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.billing.rel.upgrade.cancel",
+      "fields": {
+        "from_id": "host.billing.upgrade",
+        "to_id": "host.billing.cancel",
+        "kind": "后续可见影响",
+        "reason": "仅当前订阅可降级。"
+      },
+      "refs": [
+        "bind",
+        "unbind"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.billing.checkout",
+      "goal": "由升级入口进入结账并在回调成功后核对计费状态",
+      "start": "管理员在托管站点打开 Billing。",
+      "end": "若回调成功绑定，在同一站点重读方案。若中途退出或未生效，重看本站状态。",
+      "gaps": [
+        "外部跳转返回与回调没有固定先后，不能只看 checkout=success。"
+      ],
+      "steps": [
+        {
+          "step_id": "enter",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [],
+          "provides": [
+            "站点编号"
+          ],
+          "next": [
+            {
+              "to_step": "begin",
+              "when": "当前为 Free，选择 Upgrade to Pro。",
+              "refs": [
+                "display",
+                "sort"
+              ]
+            },
+            {
+              "to_step": "annual",
+              "when": "选择年度付款链接。",
+              "refs": [
+                "price",
+                "link"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "begin",
+          "behavior_id": "host.billing.b.monthly",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "event",
+              "when": "提交后另收到结账完成事件。",
+              "refs": [
+                "pay",
+                "web",
+                "complete"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "用户取消后回到 Billing，重新核对。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "annual",
+          "behavior_id": "host.billing.b.annual",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "event",
+              "when": "提交后另收到结账完成事件。",
+              "refs": [
+                "pay",
+                "web",
+                "complete"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "用户取消后回到 Billing，重新核对。",
+              "refs": [
+                "pay",
+                "h_billing_17_33"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "event",
+          "behavior_id": "host.billing.b.receive",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [
+            "完成事件"
+          ],
+          "next": [
+            {
+              "to_step": "resolve",
+              "when": "会话模式为 setup。",
+              "refs": [
+                "web",
+                "complete",
+                "req"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "resolve",
+          "behavior_id": "host.billing.b.setup",
+          "needs": [
+            "完成事件",
+            "站点编号"
+          ],
+          "provides": [
+            "可激活订阅"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "首次即满足状态条件。",
+              "refs": [
+                "status",
+                "grantif"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "存在受保护订阅，不创建第二份，回看原方案。",
+              "refs": [
+                "create",
+                "get"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "exit",
+              "when": "订阅仍未完成，可先看原方案并等待更新。",
+              "refs": [
+                "status",
+                "get"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.billing.b.upgrade",
+          "needs": [
+            "可激活订阅",
+            "站点编号"
+          ],
+          "provides": [
+            "本次Pro绑定"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "本次已经写入，重新打开本站账单页。",
+              "refs": [
+                "grant",
+                "bind",
+                "get",
+                "h_billing_17_33"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "已有别的受保护订阅，回看原方案。",
+              "refs": [
+                "grantif",
+                "get"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [
+            "最新账单"
+          ],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "用返回的编号和方案确认本次写入。",
+              "refs": [
+                "h_billing_17_33",
+                "sort",
+                "display"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "最新账单",
+            "站点编号",
+            "本次Pro绑定"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "exit",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "read",
+        "observe": "check",
+        "scope": [
+          "站点编号"
+        ],
+        "compare": [
+          "本次Pro绑定"
+        ],
+        "link": "回调按站点更新绑定与权益。重新进入同一站点的 Billing，核对返回的 Stripe 订阅号、isPro 与 CURRENT 标记。",
+        "ambiguity": "页面标记无法区分同类方案的两份订阅。需将页面数据的订阅号与事件对齐，排除并发切换和过期事件。",
+        "refs": {
+          "write": [
+            "bind",
+            "grant"
+          ],
+          "read": [
+            "get",
+            "h_billing_17_33"
+          ],
+          "observe": [
+            "display",
+            "sort"
+          ],
+          "link": [
+            "grantif",
+            "get",
+            "domain"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.billing.delayed",
+      "goal": "首笔付款未完成后通过状态更新确认权益",
+      "start": "订阅创建后首笔未完成。",
+      "end": "仅在收到符合条件的更新并通过激活保护时开通，否则保留原方案。",
+      "gaps": [
+        "依赖后续事件触发，不能把延迟场景当成系统自动重试收费。"
+      ],
+      "steps": [
+        {
+          "step_id": "pending",
+          "behavior_id": "host.billing.b.setup",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "status",
+              "when": "首次 incomplete，等待订阅变更事件。",
+              "refs": [
+                "status",
+                "later"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "status",
+          "behavior_id": "host.billing.b.retry",
+          "needs": [],
+          "provides": [
+            "最新可激活订阅"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "最新已 active 或 trialing 且关联有效。",
+              "refs": [
+                "later",
+                "grantif"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "尚不满足激活条件，查看原方案。",
+              "refs": [
+                "later",
+                "get"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.billing.b.upgrade",
+          "needs": [
+            "最新可激活订阅"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "本次激活成功，回到本站。",
+              "refs": [
+                "grantif",
+                "get",
+                "display"
+              ]
+            },
+            {
+              "to_step": "exit",
+              "when": "保护原订阅，重新查看。",
+              "refs": [
+                "grantif",
+                "get"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "exit",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.billing.downgrade",
+      "goal": "订阅结束后重读方案并核对高级功能限制",
+      "start": "托管站点收到订阅结束事件。",
+      "end": "撤销后重看当前状态并核对审核资格；旧事件保留原绑定。",
+      "gaps": [
+        "仅限本站未另有有效旧绑定，且核对操作的角色正确。"
+      ],
+      "steps": [
+        {
+          "step_id": "event",
+          "behavior_id": "host.billing.b.receive",
+          "needs": [],
+          "provides": [
+            "站点编号",
+            "删除事件订阅号"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "事件标注本站编号并携带订阅号。",
+              "refs": [
+                "web",
+                "end"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.billing.b.cancel",
+          "needs": [
+            "站点编号",
+            "删除事件订阅号"
+          ],
+          "provides": [
+            "本次免费状态"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "匹配当前订阅才重新读取变更后的状态。",
+              "refs": [
+                "unbind",
+                "get",
+                "h_billing_17_33"
+              ]
+            },
+            {
+              "to_step": "unchanged",
+              "when": "历史订阅结束，本站保留原绑定。",
+              "refs": [
+                "ignore",
+                "get"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [
+            "更新后账单"
+          ],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "核对返回数据和当前卡片。",
+              "refs": [
+                "sort",
+                "h_billing_17_33",
+                "display"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "站点编号",
+            "本次免费状态",
+            "更新后账单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "access",
+              "when": "无旧平台权益，再核对受限操作。",
+              "refs": [
+                "select",
+                "paid",
+                "m_tenant_139_147",
+                "unbind"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "access",
+          "behavior_id": "host.billing.b.pro",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "unchanged",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [
+            "站点编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "read",
+        "observe": "check",
+        "scope": [
+          "站点编号"
+        ],
+        "compare": [
+          "本次免费状态"
+        ],
+        "link": "回调按站点更新绑定与权益。重新进入同一站点的 Billing，核对返回的 Stripe 订阅号、isPro 与 CURRENT 标记。",
+        "ambiguity": "页面标记无法区分同类方案的两份订阅。需将页面数据的订阅号与事件对齐，排除并发切换和过期事件。",
+        "refs": {
+          "write": [
+            "unbind"
+          ],
+          "read": [
+            "get",
+            "h_billing_17_33"
+          ],
+          "observe": [
+            "display",
+            "sort"
+          ],
+          "link": [
+            "end",
+            "unbind",
+            "get"
+          ]
+        }
+      }
+    }
+  ]
+}

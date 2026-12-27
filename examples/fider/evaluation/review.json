@@ -1,0 +1,3280 @@
+{
+  "format": "review.v1",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "reference_digest": "d75ba45edda6f0f5f8a923bfbcaecaaa08ae91a9688e3aece8bfbd91d4d10009",
+  "knowledge_digest": "8fd75f53c1c175cba13231b204092c7456b3a158a9e2a7953e630f710ea53d21",
+  "decisions": {
+    "op.001": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.global"
+      ],
+      "note": "阅读器 GET /feed/global.atom，站点按 query、tags 查帖并返回全站 Atom。"
+    },
+    "op.002": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.comments"
+      ],
+      "note": "GET /feed/posts/:path 保留整段 path，服务去掉 .atom 后按帖子编号生成评论订阅。"
+    },
+    "op.003": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.robots"
+      ],
+      "note": "GET /robots.txt 对应爬虫规则文本，按请求基址追加站点地图地址。"
+    },
+    "op.004": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.policy"
+      ],
+      "note": "浏览器 GET /privacy，按 privacy.md 选择政策外链跳转或本地内容。"
+    },
+    "op.005": {
+      "status": "hit",
+      "ids": [
+        "host.billing.x.web"
+      ],
+      "note": "Stripe 向 /webhooks/stripe POST 事件，本站验签并分派结账完成、订阅更新及删除。"
+    },
+    "op.006": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.terms"
+      ],
+      "note": "GET /terms 对应条款，外部地址与本地 terms.md 两种来源清楚。"
+    },
+    "op.007": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.email"
+      ],
+      "note": "建站表单 POST /_api/tenants，指出名称、子域名与邮箱如何用于申请并安排验证邮件。"
+    },
+    "op.008": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.availability"
+      ],
+      "note": "GET /_api/tenants/:subdomain/availability 取路径子域并转小写，表单识别响应中的冲突消息。"
+    },
+    "op.009": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.entry"
+      ],
+      "note": "申请人 GET /signup，按站点模式和主机决定建站页面、重定向或拒绝。"
+    },
+    "op.010": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.authorize"
+      ],
+      "note": "GET /oauth/:provider 从登录按钮发起，校验 redirect 后跳往授权服务。"
+    },
+    "op.011": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.callback"
+      ],
+      "note": "GET /oauth/:provider/callback 从授权方接回浏览器，按 state 恢复目标并处理可选 code。"
+    },
+    "op.012": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.map"
+      ],
+      "note": "GET /sitemap.xml 取本站基址与帖子编号、slug 生成 XML，私密站点不提供。"
+    },
+    "op.013": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.letterImage"
+      ],
+      "note": "GET /static/avatars/letter/:id/:name 明确按成员编号和姓名生成 PNG 字母头像。"
+    },
+    "op.014": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.gravatar"
+      ],
+      "note": "GET /static/avatars/gravatar/:id/*name 保留姓名通配段，按成员邮箱查 Gravatar 或回退字母图。"
+    },
+    "op.015": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.icon"
+      ],
+      "note": "GET /static/favicon/*bkey 明确依请求路径中的图键查图及处理参数，也区分缺图和内置图。"
+    },
+    "op.016": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.readImage"
+      ],
+      "note": "GET /static/images/*bkey 对应已上传图片，按键取原图或按 size 缩放返回。"
+    },
+    "op.017": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.resource"
+      ],
+      "note": "GET /static/custom/:md5.css 的摘要段、站点选择和当前 CSS 响应均明确。"
+    },
+    "op.018": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.activate"
+      ],
+      "note": "GET /signup/verify 带查询参数 k，验证建站申请后建管理员并带登录身份回站。"
+    },
+    "op.019": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.resend"
+      ],
+      "note": "同一 POST /_api/signup/resend 交代替换旧键，还明确最近一笔申请的选择与无记录限制。"
+    },
+    "op.020": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.logout"
+      ],
+      "note": "GET /signout 对应退出，刷新已登录成员的会话版本并移除 Cookie、转回首页。"
+    },
+    "op.021": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.match"
+      ],
+      "note": "GET /oauth/:provider/token 在原站接收 handoff，先按提供方身份再按邮箱匹配成员。"
+    },
+    "op.022": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.echo"
+      ],
+      "note": "GET /oauth/:provider/echo 用于诊断，按交接结果呈现错误或外部原文、解析资料和角色配置。"
+    },
+    "op.023": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.signinPage"
+      ],
+      "note": "GET /signin 明确私密站点出登录页、公开站点回基址以及 redirect 的传递。"
+    },
+    "op.024": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.prefill"
+      ],
+      "note": "GET /signin/complete 将查询参数 code 预填到补资料页面的 k，留待后续提交。"
+    },
+    "op.025": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.notInvited"
+      ],
+      "note": "GET /not-invited 对应无资格新建账号时的未受邀页面，响应为 403。"
+    },
+    "op.026": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.access"
+      ],
+      "note": "GET /access-denied 对应角色不符重定向后的权限错误页，返回 403。"
+    },
+    "op.027": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.magic"
+      ],
+      "note": "GET /signin/verify 从登录邮件读取 k 并按登录用途验证，说明登录跳转和待补资料的分流。"
+    },
+    "op.028": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.open"
+      ],
+      "note": "GET /invite/verify 明确取查询键 k 校验邀请用途，根据邮箱有无账号展示资料页或重定向。"
+    },
+    "op.029": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.complete"
+      ],
+      "note": "POST /_api/signin/complete 提交用途、链接键和姓名，服务按键取邮箱，成功建号并设 Cookie。"
+    },
+    "op.030": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.request"
+      ],
+      "note": "POST /_api/signin 按邮箱查账号，以 userExists 和 signUpAllowed 指引页面后续步骤。"
+    },
+    "op.031": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.new"
+      ],
+      "note": "新成员 POST /_api/signin/newuser，提交姓名和邮箱，查重通过后记录登录凭据。"
+    },
+    "op.032": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.verify"
+      ],
+      "note": "POST /_api/signin/verify 使用邮箱和数字码，校验后可能登录或要求补资料。"
+    },
+    "op.033": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.resend"
+      ],
+      "note": "验证码表单 POST /_api/signin/resend 只传邮箱，按资格和额度决定是否重发。"
+    },
+    "op.034": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.restore"
+      ],
+      "note": "GET /admin/danger-zone/cancel 由邮件链接发起，查询键 k 用于查找并撤销预约，再转管理页。"
+    },
+    "op.035": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_home"
+      ],
+      "note": "GET / 是看板首页请求，筛选参数用于搜索并返回帖子、标签和状态计数等首屏数据。"
+    },
+    "op.036": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_map"
+      ],
+      "note": "页头 GET /roadmap，明确按部署与方案返回三列帖子及标签或升级页面。"
+    },
+    "op.037": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_detail"
+      ],
+      "note": "明确单列 GET /posts/:number 这一无短名形式，按编号找帖并可转往完整地址。"
+    },
+    "op.038": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_detail"
+      ],
+      "note": "明确 GET /posts/:number/:slug，核短名后返回帖子详情、关注状态、讨论等页面数据。"
+    },
+    "op.039": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.profile"
+      ],
+      "note": "GET /settings 返回登录成员的资料和 userSettings，说明菜单与保存后重读两个来源。"
+    },
+    "op.040": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_center"
+      ],
+      "note": "GET /notifications 读取本人通知页，按 read 分组展示未读和近期已读通知。"
+    },
+    "op.041": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_read"
+      ],
+      "note": "GET /notifications/:id 按本人和通知编号读取，标记已读并跳转，另说明单条无列表时间限制。"
+    },
+    "op.042": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_panel"
+      ],
+      "note": "铃铛 GET /_api/notifications/unread，明确取活动通知数组，包含近期已读项。"
+    },
+    "op.043": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.confirm"
+      ],
+      "note": "GET /change-email/verify 校验 k 与登录成员，说明改绑跳转及确认时邮箱已被占用的分支。"
+    },
+    "op.044": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.erase"
+      ],
+      "note": "DELETE /_api/user 由本人确认框发起，按会话删除当前账号并清理登录 Cookie。"
+    },
+    "op.045": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.generate"
+      ],
+      "note": "个人设置 POST /_api/user/regenerate-apikey，覆盖本人的密钥并返回新的 apiKey。"
+    },
+    "op.046": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.save"
+      ],
+      "note": "POST /_api/user/settings 合并提交本人姓名、头像与偏好，成功后重载设置页。"
+    },
+    "op.047": {
+      "status": "hit",
+      "ids": [
+        "host.signin.io.change"
+      ],
+      "note": "POST /_api/user/change-email 只提交拟用地址，按会话保存改绑申请并显示确认提示。"
+    },
+    "op.048": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_all_center"
+      ],
+      "note": "POST /_api/notifications/read-all 对本站本人全部未读执行标记，成功后重新取通知页。"
+    },
+    "op.049": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_badge"
+      ],
+      "note": "页头 GET /_api/notifications/unread/total，只取本人的未读数 total 决定圆点显示。"
+    },
+    "op.050": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.general"
+      ],
+      "note": "GET /admin 进入常规设置页，站点名称、欢迎内容、徽标等初始化到表单。"
+    },
+    "op.051": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.advanced"
+      ],
+      "note": "GET /admin/advanced 载入高级设置，列明页面属性 customCSS 和 allowedSchemes。"
+    },
+    "op.052": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.privacy"
+      ],
+      "note": "GET /admin/privacy 返回隐私设置页，以私密、注册、订阅和审核状态初始化控件。"
+    },
+    "op.053": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.compose"
+      ],
+      "note": "侧栏 GET /admin/invitations 载入邀请页，基于当前站点和邀请人初始化文案。"
+    },
+    "op.054": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.list"
+      ],
+      "note": "GET /admin/users 是成员管理页首屏，结合 query、roles、page 读成员及总页数。"
+    },
+    "op.055": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.list"
+      ],
+      "note": "GET /admin/tags 是标签管理页面，按站点读取并展示公开、私有标签。"
+    },
+    "op.056": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.providers"
+      ],
+      "note": "GET /admin/authentication 呈现认证管理页，返回登录方式、状态及回调地址。"
+    },
+    "op.057": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.inspect"
+      ],
+      "note": "GET /_api/admin/oauth/:provider 按行内 provider 取本站自定义认证配置，供编辑页使用。"
+    },
+    "op.058": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.queue"
+      ],
+      "note": "GET /admin/moderation 先出审核页面，随后才另发 items 请求。"
+    },
+    "op.059": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.items"
+      ],
+      "note": "GET /_api/admin/moderation/items 汇合待审帖及评论并返回 items，补充作者 ID 关联和信任字段限制。"
+    },
+    "op.060": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.count"
+      ],
+      "note": "GET /_api/admin/moderation/count 返回待审总数，明确页头计数与队列分组分别请求。"
+    },
+    "op.061": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.owner"
+      ],
+      "note": "管理员 GET /admin/danger-zone，页面取得 isOwner 与 scheduledDeletionAt 以显示可用操作。"
+    },
+    "op.062": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.schedule"
+      ],
+      "note": "DELETE /_api/admin/tenant 核对子域名和所有者后预约删站，返回计划时间并安排发信。"
+    },
+    "op.063": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.cancel"
+      ],
+      "note": "所有者 POST /_api/admin/tenant/cancel-deletion，清空本站预约并返回空对象。"
+    },
+    "op.064": {
+      "status": "missing",
+      "ids": [],
+      "note": "交互中只有 posts.csv、backup.zip、tags.json 三个下载请求，缺少打开导出管理页本身的 GET /admin/export。"
+    },
+    "op.065": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.csv"
+      ],
+      "note": "GET /admin/export/posts.csv 下载帖子 CSV，进一步给出公开编号、计数和标签列的来源。"
+    },
+    "op.066": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.x.backup"
+      ],
+      "note": "GET /admin/export/backup.zip 返回站点 ZIP，区分表记录、文件内容和文件列举不全的情况。"
+    },
+    "op.067": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.export"
+      ],
+      "note": "GET /admin/export/tags.json 导出本站标签数组，附件名称与 JSON 类型明确。"
+    },
+    "op.068": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.import"
+      ],
+      "note": "POST /_api/admin/import/tags 接收标签数组，按名查重并返回创建、跳过和错误统计。"
+    },
+    "op.069": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.list"
+      ],
+      "note": "GET /admin/webhooks 读取本站回调配置，管理页按名称排列。"
+    },
+    "op.070": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.create"
+      ],
+      "note": "POST /_api/admin/webhook 提交完整回调配置，服务返回新建的 id。"
+    },
+    "op.071": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.edit"
+      ],
+      "note": "PUT /_api/admin/webhook/:id 按路径编号更新表单配置，补充空对象响应未区分编号未命中。"
+    },
+    "op.072": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.delete"
+      ],
+      "note": "DELETE /_api/admin/webhook/:id 按行编号删除回调，说明成功响应未报告编号是否存在。"
+    },
+    "op.073": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.test"
+      ],
+      "note": "POST /_api/admin/webhook/test/:id 按编号试发并读 success，区分本地回调不存在的 404。"
+    },
+    "op.074": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.preview"
+      ],
+      "note": "POST /_api/admin/webhook/preview 传 type、url、content，分别返回两份模板预览值和错误。"
+    },
+    "op.075": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.x.help"
+      ],
+      "note": "GET /_api/admin/webhook/props/:type 按类型取示例，交代成功后管理页展示属性与函数。"
+    },
+    "op.076": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.name"
+      ],
+      "note": "General 表单 POST /_api/admin/settings/general，随整组字段提交 title 更新站名，成功后回首页。"
+    },
+    "op.077": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.css"
+      ],
+      "note": "高级表单 POST /_api/admin/settings/advanced，提交 customCSS 和 allowedSchemes 后重载。"
+    },
+    "op.078": {
+      "status": "hit",
+      "ids": [
+        "host.settings.io.private"
+      ],
+      "note": "POST /_api/admin/settings/privacy 发送私密、订阅、审核与注册设置，记录成功和冲突响应。"
+    },
+    "op.079": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.email"
+      ],
+      "note": "POST /_api/admin/settings/emailauth 传 isEmailAuthAllowed 更新邮箱登录开关，失败时界面回滚。"
+    },
+    "op.080": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.create",
+        "host.oauth.io.edit"
+      ],
+      "note": "POST /_api/admin/oauth 对应自定义提供方配置保存，区分空 provider 创建和带原 provider 编辑。"
+    },
+    "op.081": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.io.system"
+      ],
+      "note": "POST /_api/admin/oauth/:provider/status 由内置方式开关发起，按正文中的提供方和启用值更新，补充失败时的显示风险。"
+    },
+    "op.082": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.role"
+      ],
+      "note": "POST /_api/admin/roles/:role/users 的角色来自路径，目标 userID 来自正文，作用于成员角色。"
+    },
+    "op.083": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.block"
+      ],
+      "note": "PUT /_api/admin/users/:userID/block 以 userID 指定待封禁成员，并区分响应成功与实际命中。"
+    },
+    "op.084": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.unblock"
+      ],
+      "note": "DELETE /_api/admin/users/:userID/block 对目标成员解除封禁，明确未命中也可能返回空对象。"
+    },
+    "op.085": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.trust"
+      ],
+      "note": "PUT /_api/admin/users/:userID/trust 设置信任并恢复活跃，补充未命中时的响应边界。"
+    },
+    "op.086": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.untrust"
+      ],
+      "note": "DELETE /_api/admin/users/:userID/trust 清除目标信任标记，并指出成功响应无变更行数。"
+    },
+    "op.087": {
+      "status": "hit",
+      "ids": [
+        "host.billing.x.plan"
+      ],
+      "note": "GET /admin/billing 是账单管理页请求，按站点读取客户号、新旧订阅及当前方案。"
+    },
+    "op.088": {
+      "status": "hit",
+      "ids": [
+        "host.billing.x.portal"
+      ],
+      "note": "POST /_api/admin/billing/portal 以 Stripe 客户号创建门户会话，返回跳转 URL 或缺客户错误。"
+    },
+    "op.089": {
+      "status": "hit",
+      "ids": [
+        "host.billing.x.monthly"
+      ],
+      "note": "POST /_api/admin/billing/checkout 对应按 PriceID 创建结账会话，返回跳转地址。"
+    },
+    "op.090": {
+      "status": "hit",
+      "ids": [
+        "host.billing.x.annual"
+      ],
+      "note": "POST /_api/admin/billing/checkout/annual 单独对应年度价格 AnnualPriceID，返回结账 URL。"
+    },
+    "op.091": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_similar"
+      ],
+      "note": "标题框或客户端 GET /api/v1/similarposts，按 query 检索相似建议，返回最多五条。"
+    },
+    "op.092": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_list"
+      ],
+      "note": "GET /api/v1/posts 按视图、标签、状态、审核和条数条件搜索，返回匹配帖子数组。"
+    },
+    "op.093": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.public"
+      ],
+      "note": "GET /api/v1/tags 无需帖子号，按站点和访问身份返回可见标签数组。"
+    },
+    "op.094": {
+      "status": "hit",
+      "ids": [
+        "host.browse.io_open"
+      ],
+      "note": "页内详情 GET /api/v1/posts/:number，按选中编号获取单帖 JSON 初始化详情。"
+    },
+    "op.095": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_list"
+      ],
+      "note": "GET /api/v1/posts/:number/comments 按编号返回含附件及表情的评论，明确刷新失败保留原数组。"
+    },
+    "op.096": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_single"
+      ],
+      "note": "GET /api/v1/posts/:number/comments/:id 同时按帖子和评论定位，特别说明公开接口不能省略帖子条件。"
+    },
+    "op.097": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_users"
+      ],
+      "note": "GET /api/v1/taggable-users 取姓名数组，说明 query 未在服务端过滤，编辑器另生成临时索引。"
+    },
+    "op.098": {
+      "status": "hit",
+      "ids": [
+        "host.posts.votesAll"
+      ],
+      "note": "GET /api/v1/posts/:number/votes 从公开号取投票名单，按查看者身份决定是否带邮箱。"
+    },
+    "op.099": {
+      "status": "hit",
+      "ids": [
+        "host.posts.postNew"
+      ],
+      "note": "发帖弹窗 POST /api/v1/posts，映射标题、描述、图片和标签，按返回编号与 slug 转到详情。"
+    },
+    "op.100": {
+      "status": "hit",
+      "ids": [
+        "host.posts.putEdit"
+      ],
+      "note": "PUT /api/v1/posts/:number 用原编号定位帖子并更新标题、正文和附件，补充省略正文及空附件数组的差异。"
+    },
+    "op.101": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_react"
+      ],
+      "note": "POST /api/v1/posts/:number/comments/:id/reactions/:reaction 定位帖子、评论和表情，写明新增与删除对应的 added 布尔值。"
+    },
+    "op.102": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_add"
+      ],
+      "note": "POST /api/v1/posts/:number/comments 提交评论正文及附件，按帖保存并返回新评论 id。"
+    },
+    "op.103": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_edit"
+      ],
+      "note": "post.ts 94–96 的 PUT /api/v1/posts/:number/comments/:id 与处理器匹配，补充更新正文附件时保留父评论和作者。"
+    },
+    "op.104": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.io_delete"
+      ],
+      "note": "post.ts 98–100 的 DELETE /api/v1/posts/:number/comments/:id 对应单条评论删除，另说明不遍历子回复。"
+    },
+    "op.105": {
+      "status": "hit",
+      "ids": [
+        "host.posts.addVote"
+      ],
+      "note": "POST /api/v1/posts/:number/votes 用帖子公开号和当前成员提交投票，说明重复票也可能成功响应。"
+    },
+    "op.106": {
+      "status": "hit",
+      "ids": [
+        "host.posts.removeVote"
+      ],
+      "note": "DELETE /api/v1/posts/:number/votes 对指定帖子撤销本人的票，返回空对象。"
+    },
+    "op.107": {
+      "status": "hit",
+      "ids": [
+        "host.posts.toggleVote"
+      ],
+      "note": "POST /api/v1/posts/:number/votes/toggle 按当前用户是否已投选择加票或撤票，返回 voted。"
+    },
+    "op.108": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_follow"
+      ],
+      "note": "POST /api/v1/posts/:number/subscription 将路径编号转成帖子 ID，为当前成员写入或恢复关注。"
+    },
+    "op.109": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.io_unfollow"
+      ],
+      "note": "DELETE /api/v1/posts/:number/subscription 对指定帖子记录当前成员取消关注，成功后切换按钮。"
+    },
+    "op.110": {
+      "status": "hit",
+      "ids": [
+        "host.posts.postStatus"
+      ],
+      "note": "PUT /api/v1/posts/:number/status 按目标帖号提交处理状态、回应和原帖编号，成功回读。"
+    },
+    "op.111": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.api"
+      ],
+      "note": "GET /api/v1/users 返回筛选成员与分页信息，另明确超出末页时空列表和总数的区别。"
+    },
+    "op.112": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.send"
+      ],
+      "note": "POST /api/v1/invitations/send 提交文案和收件人数组，校验后受理正式邀请并返回空对象。"
+    },
+    "op.113": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.sample"
+      ],
+      "note": "POST /api/v1/invitations/sample 提交主题和正文，用登录成员邮箱及占位文字生成样信。"
+    },
+    "op.114": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.approve_post"
+      ],
+      "note": "POST /api/v1/admin/moderation/posts/:id/approve 按帖 ID 批准待审帖，实际变更才安排补发。"
+    },
+    "op.115": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.decline_post"
+      ],
+      "note": "POST /api/v1/admin/moderation/posts/:id/decline 以帖 ID 拒绝内容，标记删除并清理通知。"
+    },
+    "op.116": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.approve_comment"
+      ],
+      "note": "POST /api/v1/admin/moderation/comments/:id/approve 按评论 ID 批准，补发另取决于父帖。"
+    },
+    "op.117": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.decline_comment"
+      ],
+      "note": "POST /api/v1/admin/moderation/comments/:id/decline 拒绝目标评论，记录删除时间和处理人。"
+    },
+    "op.118": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.assign"
+      ],
+      "note": "POST /api/v1/posts/:number/tags/:slug 对应选择器增加标签，按帖子编号和标签短名建立关联。"
+    },
+    "op.119": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.remove"
+      ],
+      "note": "DELETE /api/v1/posts/:number/tags/:slug 对应撤销特定帖子和该短名标签的关联。"
+    },
+    "op.120": {
+      "status": "hit",
+      "ids": [
+        "host.members.x.create"
+      ],
+      "note": "POST /api/v1/users 以 reference 和邮箱定位或创建本站成员，返回 id。"
+    },
+    "op.121": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.create"
+      ],
+      "note": "POST /api/v1/tags 提交名称、颜色与公开标志，创建并返回含短名的标签。"
+    },
+    "op.122": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.edit"
+      ],
+      "note": "PUT /api/v1/tags/:slug 由旧短名定位标签，按 ID 修改再返回更新后的标签。"
+    },
+    "op.123": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.delete"
+      ],
+      "note": "DELETE /api/v1/tags/:slug 用原短名定位，删除标签及其关联，成功返回空对象。"
+    },
+    "op.124": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.verify_post"
+      ],
+      "note": "POST /api/v1/admin/moderation/posts/:id/approve-and-verify 以帖子 ID 取作者，批准帖子并信任作者。"
+    },
+    "op.125": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.block_post"
+      ],
+      "note": "POST /api/v1/admin/moderation/posts/:id/decline-and-block 通过原帖确定作者，先封禁再拒绝帖子。"
+    },
+    "op.126": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.verify_comment"
+      ],
+      "note": "POST /api/v1/admin/moderation/comments/:id/approve-and-verify 按评论 ID 批准评论并信任原作者。"
+    },
+    "op.127": {
+      "status": "hit",
+      "ids": [
+        "host.curation.x.block_comment"
+      ],
+      "note": "POST /api/v1/admin/moderation/comments/:id/decline-and-block 由评论 ID 找到并封禁作者，再拒绝评论。"
+    },
+    "op.128": {
+      "status": "hit",
+      "ids": [
+        "host.posts.removePost"
+      ],
+      "note": "DELETE /api/v1/posts/:number 按公开号删除帖子，可传说明，服务检查引用并写入删除状态。"
+    },
+    "cap.001": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.availability"
+      ],
+      "note": "注册页的 subdomain 输入与可用性检查均写明，服务端用校验消息区分可用与否。"
+    },
+    "cap.002": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.email",
+        "host.lifecycle.activate"
+      ],
+      "note": "姓名、邮箱和 Confirm 对应申请新站，建站邮件中的验证链接明确用于激活。提交分支排入该邮件任务，未把排队视为送达。"
+    },
+    "cap.003": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.social"
+      ],
+      "note": "明确第三方身份确认建站并取得管理员会话，未说明站点直接处于已激活状态。仅凭会话建立无法判断是否仍有待激活限制。"
+    },
+    "cap.004": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.resend"
+      ],
+      "note": "待激活页可重发激活邮件，处理端核实站点待激活后替换密钥并排入发送任务。"
+    },
+    "cap.005": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.activate"
+      ],
+      "note": "建站信的 /signup/verify 入口明确连接激活与首位管理员登录，处理端激活、注册管理员并设置会话。"
+    },
+    "cap.006": {
+      "status": "hit",
+      "ids": [
+        "host.signin.request"
+      ],
+      "note": "给出已有账户邮箱的 Continue with Email 入口、发送登录邮件和验证码步骤，符合查询命中后发送带码邮件的分支。"
+    },
+    "cap.007": {
+      "status": "hit",
+      "ids": [
+        "host.signin.request",
+        "host.signin.register"
+      ],
+      "note": "邮箱注册分支列出邮箱查询条件与新用户 Your name → Sign up 两个入口，表单沿用已填邮箱并连同姓名申请注册。"
+    },
+    "cap.008": {
+      "status": "hit",
+      "ids": [
+        "host.signin.verify"
+      ],
+      "note": "在验证码输入框提交以登录，验证通过后服务端为相应用户写入登录凭证。"
+    },
+    "cap.009": {
+      "status": "hit",
+      "ids": [
+        "host.signin.resend"
+      ],
+      "note": "列出普通输入页及锁定页的 Get a new code，操作会请求新码并恢复输入。"
+    },
+    "cap.010": {
+      "status": "hit",
+      "ids": [
+        "host.signin.magic"
+      ],
+      "note": "登录邮件的备用链接指向 /signin/verify，按登录密钥验证身份后进入站点。"
+    },
+    "cap.011": {
+      "status": "hit",
+      "ids": [
+        "host.signin.complete"
+      ],
+      "note": "给出首次登录补全姓名的表单和提交入口，源码可见缺姓名时展示页面并校验补全请求。"
+    },
+    "cap.012": {
+      "status": "hit",
+      "ids": [
+        "host.members.redeem"
+      ],
+      "note": "明确从邀请邮件 /invite/verify 进入验证，已有用户登录或补全资料后加入，与邀请类型的验证处理对应。"
+    },
+    "cap.013": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.authorize",
+        "host.oauth.callback",
+        "host.oauth.login"
+      ],
+      "note": "提供方按钮、授权回调和回站登录入口相接，回调将身份交给站点完成登录。"
+    },
+    "cap.014": {
+      "status": "hit",
+      "ids": [
+        "host.signin.logout"
+      ],
+      "note": "头像菜单 Sign out 和退出路径均明确，退出处理会移除登录凭证并返回首页。"
+    },
+    "cap.015": {
+      "status": "hit",
+      "ids": [
+        "host.signin.bearer"
+      ],
+      "note": "指出工作人员以 Bearer 密钥请求业务 API，并列出用户和帖子接口示例，对应按密钥加载用户的分支。"
+    },
+    "cap.016": {
+      "status": "hit",
+      "ids": [
+        "host.signin.impersonate"
+      ],
+      "note": "明确管理员用 X-Fider-UserID 指定站内成员代操作，查询同时约束用户编号与管理员所在站点。"
+    },
+    "cap.017": {
+      "status": "hit",
+      "ids": [
+        "host.browse.search"
+      ],
+      "note": "首页 Search 输入框用于搜索建议并清除条件，查询结果进入反馈列表。"
+    },
+    "cap.018": {
+      "status": "hit",
+      "ids": [
+        "host.browse.tags",
+        "host.browse.status",
+        "host.browse.mine",
+        "host.browse.voted"
+      ],
+      "note": "Filter 中分别标出标签、状态、My Posts 和 My Votes，四类条件均传入列表检索。"
+    },
+    "cap.019": {
+      "status": "hit",
+      "ids": [
+        "host.browse.sort"
+      ],
+      "note": "首页 Sort by 可在趋势、最近、投票和讨论量排序间切换，与排序控件选项相符。"
+    },
+    "cap.020": {
+      "status": "hit",
+      "ids": [
+        "host.browse.more"
+      ],
+      "note": "列表底部 View more posts 明确保留查询条件，点击只增加结果上限并按现有条件重新查询。"
+    },
+    "cap.021": {
+      "status": "hit",
+      "ids": [
+        "host.browse.similar"
+      ],
+      "note": "新建议标题输入时显示相似帖子，检索由撰写过程触发，可检查是否已有相同反馈。"
+    },
+    "cap.022": {
+      "status": "hit",
+      "ids": [
+        "host.browse.detail"
+      ],
+      "note": "列出按编号及带短名的详情地址，服务端按站内编号查帖并校正短名。"
+    },
+    "cap.023": {
+      "status": "partial",
+      "ids": [
+        "host.browse.overlay",
+        "host.discussion.comments"
+      ],
+      "note": "写明从卡片打开浮层详情，也列出帖子 Discussion 与评论接口，但未明确浮层内同时加载讨论。需从组件调用自行补出这一联系。"
+    },
+    "cap.024": {
+      "status": "hit",
+      "ids": [
+        "host.browse.roadmap"
+      ],
+      "note": "Roadmap 入口下明确列出计划中、进行中和已完成，和服务端三组查询对应。"
+    },
+    "cap.025": {
+      "status": "hit",
+      "ids": [
+        "host.browse.expand"
+      ],
+      "note": "给出各列底部 Show more，按所选列扩大上限并刷新本列项目。"
+    },
+    "cap.026": {
+      "status": "hit",
+      "ids": [
+        "host.browse.feed"
+      ],
+      "note": "明确 /feed/global.atom 提供全站帖子订阅源，处理端把帖子转成 Atom 条目。"
+    },
+    "cap.027": {
+      "status": "hit",
+      "ids": [
+        "host.browse.comments"
+      ],
+      "note": "写出按帖号构造的 .atom 订阅地址，处理端解析编号并把对应讨论加入订阅源。"
+    },
+    "cap.028": {
+      "status": "hit",
+      "ids": [
+        "host.browse.feedlink"
+      ],
+      "note": "全站和单帖订阅入口均提供地址复制，与订阅弹窗写入剪贴板的动作对应。"
+    },
+    "cap.029": {
+      "status": "hit",
+      "ids": [
+        "host.settings.theme"
+      ],
+      "note": "页头 Toggle theme 切换个人浅色和深色主题，切换器更新并记住所选主题。"
+    },
+    "cap.030": {
+      "status": "hit",
+      "ids": [
+        "host.settings.terms"
+      ],
+      "note": "登录区 Privacy Policy 与 /privacy 均明确，映射到隐私政策文档或配置的外部页面。"
+    },
+    "cap.031": {
+      "status": "hit",
+      "ids": [
+        "host.settings.terms"
+      ],
+      "note": "列出 Terms of Service 与 /terms，对应独立的服务条款页面。"
+    },
+    "cap.032": {
+      "status": "hit",
+      "ids": [
+        "host.settings.sitemap"
+      ],
+      "note": "明确 /sitemap.xml 提供公开站点的帖子地图，XML 逐项列出本站帖子地址。"
+    },
+    "cap.033": {
+      "status": "hit",
+      "ids": [
+        "host.settings.robots",
+        "host.settings.sitemap"
+      ],
+      "note": "爬虫规则入口是 /robots.txt，站点地图条目还写明该文件末尾指向地图，与动态追加的地址吻合。"
+    },
+    "cap.034": {
+      "status": "hit",
+      "ids": [
+        "host.posts.create"
+      ],
+      "note": "新建议提交按钮与创建帖子接口均列出，表单携带标题、描述等数据创建新反馈。"
+    },
+    "cap.035": {
+      "status": "hit",
+      "ids": [
+        "host.posts.draft"
+      ],
+      "note": "写明从首页或登录返回时恢复未提交建议，编辑器从缓存初始化标题、正文、标签和附件。"
+    },
+    "cap.036": {
+      "status": "hit",
+      "ids": [
+        "host.curation.newpost"
+      ],
+      "note": "新帖表单的 Tags 和提交的 tags 数组均明确，创建时开关启用会逐个分配标签。"
+    },
+    "cap.037": {
+      "status": "hit",
+      "ids": [
+        "host.posts.edit"
+      ],
+      "note": "详情菜单 Edit 可改标题和描述，保存操作将新值传给指定帖号的更新请求。"
+    },
+    "cap.038": {
+      "status": "hit",
+      "ids": [
+        "host.posts.delete"
+      ],
+      "note": "详情 Delete 确认弹窗可选填删除原因，服务端将说明一并写入删除回应。"
+    },
+    "cap.039": {
+      "status": "hit",
+      "ids": [
+        "host.posts.respond"
+      ],
+      "note": "团队回应与状态修改均落在 Update Status，工作人员可填写回应并提交所选状态。"
+    },
+    "cap.040": {
+      "status": "hit",
+      "ids": [
+        "host.posts.duplicate",
+        "host.posts.original"
+      ],
+      "note": "Duplicate 表单明确搜索并指定原帖后提交，服务端以该原帖标记当前建议重复。"
+    },
+    "cap.041": {
+      "status": "hit",
+      "ids": [
+        "host.browse.link"
+      ],
+      "note": "帖子操作栏有 Copy link，执行时复制当前帖子地址。"
+    },
+    "cap.042": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.comments"
+      ],
+      "note": "列出帖子讨论区与按帖号读取评论的接口，服务端查到目标帖子后返回评论列表。"
+    },
+    "cap.043": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.comment"
+      ],
+      "note": "单条评论入口同时标明帖号和评论编号，查询限制评论必须属于该帖。"
+    },
+    "cap.044": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.add"
+      ],
+      "note": "讨论区 Leave a comment 后点 Post，提交正文创建该帖的顶层评论。"
+    },
+    "cap.045": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.reply",
+        "host.discussion.nested"
+      ],
+      "note": "顶层评论和已有回复下均有 Reply，同一会话下提交，回复他人的回复可预填提及。"
+    },
+    "cap.046": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.edit"
+      ],
+      "note": "评论菜单 Edit 可修改并保存内容，对应按帖子和评论编号更新的操作。"
+    },
+    "cap.047": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.delete"
+      ],
+      "note": "评论菜单 Delete 后确认删除，组件调用目标评论的删除操作并通知列表刷新。"
+    },
+    "cap.048": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.link"
+      ],
+      "note": "评论 Copy link 带有 #comment-ID 定位锚点，与设置页面片段再复制完整地址的实现一致。"
+    },
+    "cap.049": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.users"
+      ],
+      "note": "写明确切的可提及用户接口和候选菜单，处理端返回用户名列表供筛选。"
+    },
+    "cap.050": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.mention"
+      ],
+      "note": "Mention 或 @ 可触发候选列表，按键与点击选中成员的入口均有记录。"
+    },
+    "cap.051": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.format"
+      ],
+      "note": "描述和评论工具栏可设置强调、标题、列表等正文格式，编辑器提供相应的格式切换。"
+    },
+    "cap.052": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.linkedit"
+      ],
+      "note": "Insert Link 和快捷键均为正文插入链接的入口，编辑器写入含目标地址的文本。"
+    },
+    "cap.053": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.attach",
+        "host.discussion.saveimages"
+      ],
+      "note": "工具栏可插入图片，评论 Post 或 Save 会随内容提交附件，服务端将上传图片关联到评论。"
+    },
+    "cap.054": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.attach",
+        "host.discussion.saveimages"
+      ],
+      "note": "明确发帖或编辑帖子时提交所插入的图片，创建处理将图片上传并关联目标帖子。"
+    },
+    "cap.055": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.viewimage"
+      ],
+      "note": "列出按文件键和尺寸读取图片的入口，处理端按 size 返回原图或尺寸处理结果。"
+    },
+    "cap.056": {
+      "status": "hit",
+      "ids": [
+        "host.posts.vote"
+      ],
+      "note": "列出详情 Vote for this idea 和新增投票接口，对应把当前用户加入该帖投票列表。"
+    },
+    "cap.057": {
+      "status": "hit",
+      "ids": [
+        "host.posts.unvote"
+      ],
+      "note": "Voted! 和撤票接口指向移除本人的投票，区别于首次加票。"
+    },
+    "cap.058": {
+      "status": "hit",
+      "ids": [
+        "host.posts.toggle"
+      ],
+      "note": "单独列出 votes/toggle 接口，根据已有投票增删并返回 voted，未将详情页分开的两个操作当成此接口。"
+    },
+    "cap.059": {
+      "status": "hit",
+      "ids": [
+        "host.posts.voters",
+        "host.posts.lookup"
+      ],
+      "note": "详情 Voters 区展示投票人，另写明可展开名单的入口，弹窗按帖号加载投票人。"
+    },
+    "cap.060": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.react"
+      ],
+      "note": "给出评论的表情按钮和已有表情入口，可添加、撤回并按切换结果更新计数。"
+    },
+    "cap.061": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.follow"
+      ],
+      "note": "Follow 与单帖订阅请求明确对应，服务端给当前帖增加订阅者。"
+    },
+    "cap.062": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.unfollow"
+      ],
+      "note": "详情 Following 可取消关注，退订请求移除当前用户的单帖订阅。"
+    },
+    "cap.063": {
+      "status": "hit",
+      "ids": [
+        "host.signin.profile"
+      ],
+      "note": "头像菜单 My Settings 进入本人资料和当前设置，页面载入当前用户设置。"
+    },
+    "cap.064": {
+      "status": "hit",
+      "ids": [
+        "host.signin.name",
+        "host.signin.avatar",
+        "host.signin.upload"
+      ],
+      "note": "个人设置的 Name 与 Avatar 选择、上传入口齐全，保存时名称、头像种类及图片一同提交。"
+    },
+    "cap.065": {
+      "status": "hit",
+      "ids": [
+        "host.signin.avatar"
+      ],
+      "note": "个人资料的 Letter 选项和头像图片入口对应姓名首字母头像，所引设置页说明由个人姓名缩写生成，图片处理据此绘制。"
+    },
+    "cap.066": {
+      "status": "hit",
+      "ids": [
+        "host.signin.avatar"
+      ],
+      "note": "给出个人 Gravatar 头像及读取图片的入口，所引设置页和图像处理均对应用户本人的邮箱及头像回退。"
+    },
+    "cap.067": {
+      "status": "hit",
+      "ids": [
+        "host.signin.change"
+      ],
+      "note": "个人 Email 的 change 和 Confirm 用于申请新邮箱，处理端保存验证信息并排入确认邮件任务。"
+    },
+    "cap.068": {
+      "status": "hit",
+      "ids": [
+        "host.signin.confirm"
+      ],
+      "note": "新邮箱确认链接指向 /change-email/verify，验证密钥和本人身份后更新邮箱。"
+    },
+    "cap.069": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.channels"
+      ],
+      "note": "通知设置各事件行可分别切换 Web 和 Email，保存时提交变更后的渠道设置。"
+    },
+    "cap.070": {
+      "status": "hit",
+      "ids": [
+        "host.signin.key"
+      ],
+      "note": "My Settings 下的 Regenerate API Key 对应重新生成并返回当前用户密钥的操作。"
+    },
+    "cap.071": {
+      "status": "hit",
+      "ids": [
+        "host.signin.erase"
+      ],
+      "note": "个人设置的 Delete My Account 需确认，处理端删除当前用户资料并清除登录会话。"
+    },
+    "cap.072": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.inbox"
+      ],
+      "note": "铃铛和独立通知页均写明，/notifications 页面加载当前用户的通知列表。"
+    },
+    "cap.073": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.badge"
+      ],
+      "note": "给出未读总数查询入口，服务端返回 total，页头依据计数显示提醒圆点。"
+    },
+    "cap.074": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.read"
+      ],
+      "note": "点击标题按编号打开一条通知，标记已读后跳到该条通知指向的页面。"
+    },
+    "cap.075": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.readall"
+      ],
+      "note": "通知面板和独立页均列出 Mark All as Read，单次请求标记全部通知已读。"
+    },
+    "cap.076": {
+      "status": "hit",
+      "ids": [
+        "host.settings.title",
+        "host.settings.welcome",
+        "host.settings.prompt"
+      ],
+      "note": "General 的看板标题、欢迎标题和正文、Invitation 各有设置入口，并说明邀请文案实际显示在首页新建议按钮。"
+    },
+    "cap.077": {
+      "status": "hit",
+      "ids": [
+        "host.settings.template"
+      ],
+      "note": "Default for New Ideas 对应新帖默认描述模板，首页撰写框无缓存草稿时会预填。"
+    },
+    "cap.078": {
+      "status": "hit",
+      "ids": [
+        "host.settings.logo"
+      ],
+      "note": "General 中 Your Logo 可更换或清除站点标志，对应上传器和首页品牌图。"
+    },
+    "cap.079": {
+      "status": "partial",
+      "ids": [
+        "host.settings.domain"
+      ],
+      "note": "明确 Custom Domain 的绑定、解除和访问，但 CNAME、ALIAS 仅作为别名，未说明填入域名后能查看 DNS 记录指引。"
+    },
+    "cap.080": {
+      "status": "hit",
+      "ids": [
+        "host.settings.locale"
+      ],
+      "note": "General 的 Locale 用于选择站点语言，所选值会随站点设置保存。"
+    },
+    "cap.081": {
+      "status": "hit",
+      "ids": [
+        "host.settings.css"
+      ],
+      "note": "Advanced 的 Custom CSS 用于自定义样式，并给出页面加载所设样式表的入口。"
+    },
+    "cap.082": {
+      "status": "hit",
+      "ids": [
+        "host.settings.schemes"
+      ],
+      "note": "明确 Allowed URL Schemes 和 URL 匹配规则，可在高级设置中调整允许的链接模式。"
+    },
+    "cap.083": {
+      "status": "hit",
+      "ids": [
+        "host.settings.private"
+      ],
+      "note": "Privacy 中的 Private Board 可切换看板公开性，私密时限制匿名查看。"
+    },
+    "cap.084": {
+      "status": "partial",
+      "ids": [
+        "host.settings.signup"
+      ],
+      "note": "列出 Disable Sign-ups 及禁止自行注册的作用，缺少公开看板可独立关闭注册、仍公开可见这一条件。"
+    },
+    "cap.085": {
+      "status": "hit",
+      "ids": [
+        "host.settings.feed"
+      ],
+      "note": "Privacy 的 ATOM Feed 可开关站点订阅源，全站和评论源入口均可定位。"
+    },
+    "cap.086": {
+      "status": "hit",
+      "ids": [
+        "host.curation.enable"
+      ],
+      "note": "给出 Content Moderation 开关和保存入口，隐私表单与服务端均处理审核启用状态。"
+    },
+    "cap.087": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.email"
+      ],
+      "note": "认证管理中的 Email address 开关可修改站点邮箱认证许可，与服务端更新字段一致。"
+    },
+    "cap.088": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.providers"
+      ],
+      "note": "Authentication 页列出内置与自定义提供方及可用状态，页面数据来自站点登录提供方列表。"
+    },
+    "cap.089": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.system"
+      ],
+      "note": "内置登录方式有分提供方的启停开关，处理端按提供方和启用值更新当前站点。"
+    },
+    "cap.090": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.inspect"
+      ],
+      "note": "自定义提供方 Edit 入口先按提供方读取本站配置，和获取配置详情的操作对应。"
+    },
+    "cap.091": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.create",
+        "host.oauth.edit"
+      ],
+      "note": "明确 Add new 与 Edit 两个入口，表单保存第三方认证服务、凭据及资料字段映射。"
+    },
+    "cap.092": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.test",
+        "host.oauth.mapping"
+      ],
+      "note": "Test 页的原始资料与 Parsed Profile 已列出，映射记录明确包括角色，对应测试页的 Roles 与配置检查。"
+    },
+    "cap.093": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.csv"
+      ],
+      "note": "Export 页的 posts.csv 下载对应把站点帖子转成 CSV 并作为附件返回。"
+    },
+    "cap.094": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.backup"
+      ],
+      "note": "Export 页的 backup.zip 包含站点数据及文件，服务端打包站点表数据和存储的文件。"
+    },
+    "cap.095": {
+      "status": "hit",
+      "ids": [
+        "host.members.search",
+        "host.members.filter",
+        "host.members.page"
+      ],
+      "note": "Members 的搜索框、角色筛选和分页各有入口，三个操作共享列表查询的关键词、角色及页码参数。"
+    },
+    "cap.096": {
+      "status": "hit",
+      "ids": [
+        "host.members.create"
+      ],
+      "note": "管理员创建成员接口明确包括复用用户，处理端按外部引用或邮箱查找，未找到时才创建。"
+    },
+    "cap.097": {
+      "status": "hit",
+      "ids": [
+        "host.members.role"
+      ],
+      "note": "成员等级切换中的角色操作与管理接口均明确，处理端按用户编号保存新角色。"
+    },
+    "cap.098": {
+      "status": "hit",
+      "ids": [
+        "host.members.block"
+      ],
+      "note": "列出成员等级和封禁接口，封禁操作把本站目标用户设为已封禁。"
+    },
+    "cap.099": {
+      "status": "hit",
+      "ids": [
+        "host.members.unblock"
+      ],
+      "note": "恢复被封禁成员的操作有独立的解除封禁请求，服务端恢复其活跃状态。"
+    },
+    "cap.100": {
+      "status": "hit",
+      "ids": [
+        "host.members.trust"
+      ],
+      "note": "成员等级可授予信任，指定用户的 trust 写入请求设置可信标志。"
+    },
+    "cap.101": {
+      "status": "hit",
+      "ids": [
+        "host.members.untrust"
+      ],
+      "note": "撤销信任有独立请求，服务端将站内目标用户的可信标志清除。"
+    },
+    "cap.102": {
+      "status": "hit",
+      "ids": [
+        "host.members.sample"
+      ],
+      "note": "Sample Invite 明确寄给自己，处理端在当前用户有邮箱时以该地址为样信收件人。"
+    },
+    "cap.103": {
+      "status": "hit",
+      "ids": [
+        "host.members.send"
+      ],
+      "note": "确认页可一次发出多份邀请，服务端排入批量任务并为各收件人分别生成邀请链接。"
+    },
+    "cap.104": {
+      "status": "hit",
+      "ids": [
+        "host.curation.list"
+      ],
+      "note": "Tags 管理页和列表接口明确覆盖可见标签，查询按访问身份限制私有标签。"
+    },
+    "cap.105": {
+      "status": "hit",
+      "ids": [
+        "host.curation.create"
+      ],
+      "note": "Add new tag 后保存对应新建分支，按名称、颜色和公开性创建标签。"
+    },
+    "cap.106": {
+      "status": "hit",
+      "ids": [
+        "host.curation.edit"
+      ],
+      "note": "标签行 Edit 后可改名称、颜色和公开范围，按现有短名找到目标后更新。"
+    },
+    "cap.107": {
+      "status": "hit",
+      "ids": [
+        "host.curation.delete"
+      ],
+      "note": "给出标签行 Delete 与确认入口，调用按标签短名删除的管理操作。"
+    },
+    "cap.108": {
+      "status": "hit",
+      "ids": [
+        "host.curation.assign"
+      ],
+      "note": "已有帖子详情可选择标签添加，分配请求按帖号与标签短名建立关联。"
+    },
+    "cap.109": {
+      "status": "hit",
+      "ids": [
+        "host.curation.remove"
+      ],
+      "note": "Edit tags 下可点已选标签旁的移除按钮，处理端仅删除指定帖与标签的关联。"
+    },
+    "cap.110": {
+      "status": "hit",
+      "ids": [
+        "host.curation.export"
+      ],
+      "note": "标签管理页可直接下载 tags.json，导出处理将站点标签序列化为 JSON 附件。"
+    },
+    "cap.111": {
+      "status": "hit",
+      "ids": [
+        "host.curation.import"
+      ],
+      "note": "Import tags.json 选择文件上传，处理端解析标签数组并反馈创建、跳过和错误。"
+    },
+    "cap.112": {
+      "status": "hit",
+      "ids": [
+        "host.curation.queue"
+      ],
+      "note": "审核页与 items 接口对应，未批准的帖子和评论按类型列出并可打开原文。"
+    },
+    "cap.113": {
+      "status": "hit",
+      "ids": [
+        "host.curation.count"
+      ],
+      "note": "给出 count 查询入口，能取得待审帖子及评论总数，还区分了页头有无提示与实际计数。"
+    },
+    "cap.114": {
+      "status": "hit",
+      "ids": [
+        "host.curation.approve_post"
+      ],
+      "note": "审核队列或原帖的 Publish 明确针对待审帖子，按帖子 ID 更新批准状态。"
+    },
+    "cap.115": {
+      "status": "hit",
+      "ids": [
+        "host.curation.decline_post"
+      ],
+      "note": "待审帖子 Delete 对应帖子拒绝接口，服务端将目标帖设为删除状态。"
+    },
+    "cap.116": {
+      "status": "hit",
+      "ids": [
+        "host.curation.approve_comment"
+      ],
+      "note": "列出针对待审评论的 Publish，处理端更新评论批准状态并核对父帖。"
+    },
+    "cap.117": {
+      "status": "hit",
+      "ids": [
+        "host.curation.decline_comment"
+      ],
+      "note": "队列或评论原文中的 Delete 对应拒绝评论操作，落到删除该条评论。"
+    },
+    "cap.118": {
+      "status": "hit",
+      "ids": [
+        "host.curation.verify_post"
+      ],
+      "note": "帖子的 Publish & Trust 是组合操作，先批准帖子再授予发帖人可信身份。"
+    },
+    "cap.119": {
+      "status": "hit",
+      "ids": [
+        "host.curation.verify_comment"
+      ],
+      "note": "评论项 Publish & Trust 既批准评论又设置信任，目标是该条评论的作者。"
+    },
+    "cap.120": {
+      "status": "hit",
+      "ids": [
+        "host.curation.block_post"
+      ],
+      "note": "帖子项 Delete & Block 明确组合拒绝与封禁，处理端取得帖主后先封禁再拒绝帖子。"
+    },
+    "cap.121": {
+      "status": "hit",
+      "ids": [
+        "host.curation.block_comment"
+      ],
+      "note": "评论项 Delete & Block 将封禁评论作者与拒绝其评论放在一次操作中。"
+    },
+    "cap.122": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.list"
+      ],
+      "note": "Site Settings 的 Webhooks 列表载入已配置的回调，逐项展示事件类型和状态。"
+    },
+    "cap.123": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.create"
+      ],
+      "note": "Add new webhook 后保存地址及内容模板，对应创建新回调并返回编号的处理。"
+    },
+    "cap.124": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.edit",
+        "host.webhooks.enable"
+      ],
+      "note": "Edit 与 Enabled 开关分别说明修改配置和启停，保存时按既有回调编号一并更新。"
+    },
+    "cap.125": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.delete"
+      ],
+      "note": "列表 Delete 后确认 Delete webhook，按所选回调编号执行删除。"
+    },
+    "cap.126": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.test"
+      ],
+      "note": "已保存记录的 Test 使用示例数据，处理端按编号加载保存的回调并发起测试。"
+    },
+    "cap.127": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.preview"
+      ],
+      "note": "模板诊断的 Preview 覆盖地址和正文，按事件示例渲染后分别显示结果或解析错误。"
+    },
+    "cap.128": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.help"
+      ],
+      "note": "模板帮助入口提供指定事件的可用属性，后台按事件类型返回示例属性。"
+    },
+    "cap.129": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.post",
+        "host.webhooks.comment",
+        "host.webhooks.change",
+        "host.webhooks.deletepost"
+      ],
+      "note": "明确列出新帖、评论、状态变更和删除四种外部回调，事件任务按类型触发启用的出站请求。"
+    },
+    "cap.130": {
+      "status": "hit",
+      "ids": [
+        "host.billing.plan"
+      ],
+      "note": "保留 Billing 当前方案与权益，补充管理员侧栏及免费站点路线图入口。两条路径都指向按订阅状态展示方案的计费页。"
+    },
+    "cap.131": {
+      "status": "hit",
+      "ids": [
+        "host.billing.monthly",
+        "host.billing.plan"
+      ],
+      "note": "Billing 仍以 Upgrade to Pro 发起月付 Pro 结账，新增的计费页面导航入口不改变卡片连接的常规结账操作。"
+    },
+    "cap.132": {
+      "status": "hit",
+      "ids": [
+        "host.billing.annual"
+      ],
+      "note": "Pro 权益中的 Option to pay annually 发起年度结账，独立入口使用年度价格。"
+    },
+    "cap.133": {
+      "status": "hit",
+      "ids": [
+        "host.billing.portal"
+      ],
+      "note": "Manage Billing 或 Downgrade 通往 Stripe 客户门户，服务端为已有客户创建订阅管理会话。"
+    },
+    "cap.134": {
+      "status": "hit",
+      "ids": [
+        "host.billing.receive",
+        "host.billing.setup",
+        "host.billing.legacy",
+        "host.billing.retry",
+        "host.billing.cancel"
+      ],
+      "note": "Stripe 接收入口与结账完成、订阅更新、订阅删除事件均明确，分别对应创建或激活订阅、更新时核对及结束时撤销权益。"
+    },
+    "cap.135": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.owner"
+      ],
+      "note": "Danger Zone 展示预约删除时间及本人是否拥有所有者权限，对应页面的计划时间和身份判断。"
+    },
+    "cap.136": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.schedule"
+      ],
+      "note": "整站删除入口要求填写子域名确认，处理端保存预约时间并排入含撤销链接的邮件任务。"
+    },
+    "cap.137": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.cancel"
+      ],
+      "note": "明确由所有者在管理页 Cancel deletion，服务端核对当前登录者为本站所有者后解除预约。"
+    },
+    "cap.138": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.restore"
+      ],
+      "note": "写明通过预约邮件的 Cancel the scheduled deletion 链接免登录撤销，服务端按链接密钥确定站点。"
+    },
+    "cap.139": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.purge"
+      ],
+      "note": "整站删除的到期清理任务按预约日期处理站点，回读确认会取消订阅、清理文件并删除站点数据。"
+    },
+    "ctx.001": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.c.first"
+      ],
+      "note": "已说明允许注册且单站尚无站点才是建站场景，未说明已有站点再进建站页会回首页。参照需以全局未关闭注册为前提。"
+    },
+    "ctx.002": {
+      "status": "hit",
+      "ids": [
+        "host.signin.ctx.guest"
+      ],
+      "note": "明确多站按请求主机选站，并且不会装入禁用站点，与 MultiTenant 的两个判断吻合。"
+    },
+    "ctx.003": {
+      "status": "hit",
+      "ids": [
+        "host.signin.ctx.guest"
+      ],
+      "note": "已写明待激活站点优先显示 Pending Activation，引用的站点拦截和路由顺序支持这一结果。"
+    },
+    "ctx.004": {
+      "status": "missing",
+      "ids": [],
+      "note": "同维只见私密站点未登录访问受限页先转登录、公开站点允许匿名访问。没有直达 /signin 时展示登录页或回首页的分流。"
+    },
+    "ctx.005": {
+      "status": "hit",
+      "ids": [
+        "host.billing.c.admin"
+      ],
+      "note": "明确多站点模式和配置 Stripe 服务密钥须同时满足，才注册账单页和三个操作。"
+    },
+    "ctx.006": {
+      "status": "partial",
+      "ids": [
+        "host.billing.c.staff"
+      ],
+      "note": "明确单站自动具备 Pro。多站只说按本站权益，未说明 Pro 标记与 Paddle 订阅满足其一即可。"
+    },
+    "ctx.007": {
+      "status": "partial",
+      "ids": [
+        "host.oauth.ctx.guest"
+      ],
+      "note": "已写进入登录控件要求 Cookie 可用，缺少禁用时只显示 Cookies Required 提示的结果。"
+    },
+    "ctx.008": {
+      "status": "partial",
+      "ids": [
+        "host.oauth.ctx.guest"
+      ],
+      "note": "访客登录入口中列了弹窗，未点明未登录时由顶栏 Sign in 按钮打开。"
+    },
+    "ctx.009": {
+      "status": "missing",
+      "ids": [],
+      "note": "只说明首页可起草、载入本地草稿，未说待继续发布标志控制窗口初始打开。实际显示还受站点只读条件限制。"
+    },
+    "ctx.010": {
+      "status": "partial",
+      "ids": [
+        "host.posts.compose",
+        "host.settings.ctx.idea"
+      ],
+      "note": "提到模板、浏览器草稿会影响初值，也要求对照有无草稿，未说空白描述按无草稿处理且优先预填站点模板。"
+    },
+    "ctx.011": {
+      "status": "partial",
+      "ids": [
+        "host.curation.c.draft",
+        "host.posts.compose"
+      ],
+      "note": "写到开启标签且有可见项、携短名进入首页与草稿合并。未明确缓存与地址栏标签去重取并集后只选现有 slug。"
+    },
+    "ctx.012": {
+      "status": "missing",
+      "ids": [],
+      "note": "区分了独立地址与列表浮层，未说明直达页预取订阅、评论、标签、附件及最多 24 份不含邮箱的票。名单接口权限无法代替详情页预取条件。"
+    },
+    "ctx.013": {
+      "status": "partial",
+      "ids": [
+        "host.browse.ctx_map",
+        "host.browse.ctx_column"
+      ],
+      "note": "单站或 Pro 才展示实际路线图以及列的展开前提明确，缺少初次按三个状态各取 10 条并同时取标签。"
+    },
+    "ctx.014": {
+      "status": "hit",
+      "ids": [
+        "host.signin.ctx.staff"
+      ],
+      "note": "明确个人设置 API Key 区块仅管理员和协作者可见，所引角色判定正好涵盖这两类人。"
+    },
+    "ctx.015": {
+      "status": "partial",
+      "ids": [
+        "host.curation.c.review"
+      ],
+      "note": "写明已登录协作者或管理员及审核开启时的页头提示，缺少待办数大于零才渲染入口。"
+    },
+    "ctx.016": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有免费站点按非删除帖合计达到 250 向已登录管理员提示升级的条件。空看板提示、计费入口和只读状态均不能替代。"
+    },
+    "ctx.017": {
+      "status": "hit",
+      "ids": [
+        "host.signin.ctx.self",
+        "host.notifications.ctx_inbox"
+      ],
+      "note": "个人设置限定本站已登录成员，通知也明确登录后读取本人消息，两者都在身份校验之后。"
+    },
+    "ctx.018": {
+      "status": "partial",
+      "ids": [
+        "host.settings.ctx.staff",
+        "host.members.c.staff",
+        "host.oauth.ctx.staff"
+      ],
+      "note": "明确两类角色可打开 Site Settings。成员管理只泛称管理页面，认证配置只提目标方式和回调，未把两类角色可访问的 Users、Authentication 页面逐一说清。"
+    },
+    "ctx.019": {
+      "status": "partial",
+      "ids": [
+        "host.curation.c.review"
+      ],
+      "note": "明确工作人员查看审核队列需 Pro，提及页头提示却未说明独立的待审数量读取也受 Pro 限制。"
+    },
+    "ctx.020": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.c.manager"
+      ],
+      "note": "明确非单站点才提供 Danger Zone 管理路由，由已登录管理员访问页面，包括非所有者。"
+    },
+    "ctx.021": {
+      "status": "hit",
+      "ids": [
+        "host.curation.c.author",
+        "host.posts.voter",
+        "host.notifications.ctx_member"
+      ],
+      "note": "发帖和评论共用已登录、未锁站条件。投撤票以及详情的 Follow、Following 也分别写明这两个前提。"
+    },
+    "ctx.022": {
+      "status": "hit",
+      "ids": [
+        "host.posts.staff"
+      ],
+      "note": "站点未锁定时由协作者或管理员在 More actions 或按帖子编号调用状态接口，角色限制明确。"
+    },
+    "ctx.023": {
+      "status": "partial",
+      "ids": [
+        "host.members.c.staff",
+        "host.members.c.invite"
+      ],
+      "note": "列出了两类工作人员和成员管理、邀请投递的场景，未明确他们能查询用户且样信、正式邀请两种发送都获准。"
+    },
+    "ctx.024": {
+      "status": "partial",
+      "ids": [
+        "host.curation.c.reviewAdmin",
+        "host.notifications.ctx_moderator"
+      ],
+      "note": "组合审核写明管理员和 Pro，另有批准并信任作者仅管理员可用。未说明拒绝并封禁作者也属于该组合权限范围。"
+    },
+    "ctx.025": {
+      "status": "partial",
+      "ids": [
+        "host.settings.ctx.domain"
+      ],
+      "note": "录入了多站点管理员保存自定义域名的场景，未明确单站隐藏该字段、多站非管理员只能查看。"
+    },
+    "ctx.026": {
+      "status": "partial",
+      "ids": [
+        "host.settings.ctx.links",
+        "host.settings.ctx.owner"
+      ],
+      "note": "额外协议配置提到扩展开关，另有管理员可以写 Advanced。未明确该输入框随开关显示且对非管理员禁用。"
+    },
+    "ctx.027": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅提醒区分旧客户，未给出有 Paddle 且无 Stripe 订阅的判别条件，也未说明页面采用迁移客户展示。"
+    },
+    "ctx.028": {
+      "status": "missing",
+      "ids": [],
+      "note": "明确配置 Stripe 服务密钥是注册账单操作的条件，但没有要求进入门户的站点已经具备 Stripe 客户编号。"
+    },
+    "obj.001": {
+      "status": "hit",
+      "ids": [
+        "host.settings.obj.site",
+        "host.settings.obj.visibility"
+      ],
+      "note": "站点列平台子域、自定义域名和语言，明确关联每站一套隐私设置，其中区分公开私密、注册及内容审核。"
+    },
+    "obj.002": {
+      "status": "hit",
+      "ids": [
+        "host.signin.obj.site"
+      ],
+      "note": "可用、待激活、锁定、停用四态齐全，所引前端 identity.ts 22–27 也完整列出四态。"
+    },
+    "obj.003": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.o.schedule"
+      ],
+      "note": "按站点保存预约时间、申请人编号和撤销键，三项与预约写入列相符。"
+    },
+    "obj.004": {
+      "status": "hit",
+      "ids": [
+        "host.members.o.user"
+      ],
+      "note": "按所属站点及用户 ID 识别成员，列出角色、状态、信任标记及多种提供方关联。"
+    },
+    "obj.005": {
+      "status": "hit",
+      "ids": [
+        "host.members.o.user"
+      ],
+      "note": "成员列出的 active、blocked、deleted 与状态枚举相符。"
+    },
+    "obj.006": {
+      "status": "hit",
+      "ids": [
+        "host.signin.obj.ticket"
+      ],
+      "note": "按用途及链接键定位，明列目标邮箱、数字码、累计尝试、截止与首次标记时间。"
+    },
+    "obj.007": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.obj.config"
+      ],
+      "note": "配置区分启停，并列授权地址、资料映射、受信和角色允许列表。"
+    },
+    "obj.008": {
+      "status": "partial",
+      "ids": [
+        "host.members.o.invite"
+      ],
+      "note": "有主题、正文、地址数组及逐项生成邀请凭据，区分样信操作，但没说明邀请请求自身另含样本标记。"
+    },
+    "obj.009": {
+      "status": "hit",
+      "ids": [
+        "host.members.o.directory",
+        "host.members.o.user"
+      ],
+      "note": "分页对象列 users、totalCount、totalPages、page 和 limit，所关联的成员对象明确目录额外返回邮箱。"
+    },
+    "obj.010": {
+      "status": "hit",
+      "ids": [
+        "host.posts.post"
+      ],
+      "note": "明确区分内部 id 与站内 number，按本站最大编号加一，作者为当前用户。"
+    },
+    "obj.011": {
+      "status": "hit",
+      "ids": [
+        "host.browse.obj_post"
+      ],
+      "note": "标题、短名、描述和当前人的 hasVoted 均在建议对象内，另列 votesCount 及 commentsCount。"
+    },
+    "obj.012": {
+      "status": "hit",
+      "ids": [
+        "host.posts.post"
+      ],
+      "note": "区分处理状态和 isApproved，同时注明至多一份当前回应和多对多标签。"
+    },
+    "obj.013": {
+      "status": "hit",
+      "ids": [
+        "host.posts.post"
+      ],
+      "note": "对象完整列举 open、planned、started、completed、declined、duplicate 及 deleted。"
+    },
+    "obj.014": {
+      "status": "hit",
+      "ids": [
+        "host.browse.obj_response"
+      ],
+      "note": "回应含文字、时间和回应人，重复引用另含原帖编号、标题、短名及状态。"
+    },
+    "obj.015": {
+      "status": "hit",
+      "ids": [
+        "host.posts.post"
+      ],
+      "note": "草稿关联单列创建成功返回的 id、number、title、slug、isApproved 五项，与新增处理的回执一致。"
+    },
+    "obj.016": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.obj_comment"
+      ],
+      "note": "归属站点和内部帖子，创建记录作者，顶层无 parentId、回复含该编号。"
+    },
+    "obj.017": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.obj_comment"
+      ],
+      "note": "正文与审核标记、可选编辑人和时间均有说明，并区分列表所带附件键和表情统计。"
+    },
+    "obj.018": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.obj_reaction"
+      ],
+      "note": "按 emoji 聚合 count 和 includesMe，说明成员标记对当前用户计算。"
+    },
+    "obj.019": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.obj_attachment"
+      ],
+      "note": "同一关系行明确站点、内部帖子、可空评论、文件键及操作者 user_id。"
+    },
+    "obj.020": {
+      "status": "hit",
+      "ids": [
+        "host.posts.attachment"
+      ],
+      "note": "输入含 bkey、remove 和可选 upload，上传项内含文件名、内容类型和图片数据。"
+    },
+    "obj.021": {
+      "status": "hit",
+      "ids": [
+        "host.curation.o.tag"
+      ],
+      "note": "以站点和标签 id 识别，另列 name、slug、color、isPublic。"
+    },
+    "obj.022": {
+      "status": "hit",
+      "ids": [
+        "host.curation.o.file"
+      ],
+      "note": "导入仅取 name、color、isPublic，明确与导出项区分，回执另列 created、skipped、errors。"
+    },
+    "obj.023": {
+      "status": "hit",
+      "ids": [
+        "host.curation.o.item"
+      ],
+      "note": "以 type 与 id 组合识别，列有帖子定位、标题或正文、含邮箱的作者和创建时间。"
+    },
+    "obj.024": {
+      "status": "partial",
+      "ids": [
+        "host.posts.ballot"
+      ],
+      "note": "有投票时间、投票者和按条件返回的邮箱，未说明头像地址也可省略。"
+    },
+    "obj.025": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.obj_sub"
+      ],
+      "note": "按站点、成员及帖子定位，区分没有显式记录与状态 0 的取消记录，和冲突时改为停用的写法一致。"
+    },
+    "obj.026": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.obj_notice"
+      ],
+      "note": "以本站收件人限定通知，列标题、相对路径、关联帖子、作者编号及初始未读。"
+    },
+    "obj.027": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.obj_log"
+      ],
+      "note": "分别以帖子或评论标识内容，并明确每行保存站点、成员与创建时间。该时间是日志记录时间，不能证明实际送达。"
+    },
+    "obj.028": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.o.hook"
+      ],
+      "note": "名称、事件类型、状态、URL、正文、HTTP 方法与请求头映射俱全，表单初始化和数据库读写互证。"
+    },
+    "obj.029": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.o.hook"
+      ],
+      "note": "明确区分 Enabled、Disabled、Failed，所引列表图标也按这三态分支。"
+    },
+    "obj.030": {
+      "status": "hit",
+      "ids": [
+        "host.billing.o.bill"
+      ],
+      "note": "账单按 tenant_id 定位，Stripe 客户号和订阅号、Paddle 订阅号各列其值。"
+    },
+    "obj.031": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.o.report"
+      ],
+      "note": "导出行的 14 列说明覆盖票数、评论数、状态、回应、原帖编号与标题、标签。"
+    },
+    "cap.140": {
+      "status": "partial",
+      "ids": [
+        "host.webhooks.test",
+        "host.webhooks.failure"
+      ],
+      "note": "列出 Test 和失败详情入口，未明确详情来自当前测试失败结果。需从列表组件补出两者关系，无法仅凭记录区分测试失败与正常投递失败。"
+    },
+    "cap.141": {
+      "status": "partial",
+      "ids": [
+        "host.notifications.suppress"
+      ],
+      "note": "记录了同步投递异常地址和后续抑制，未说明定时触发和近期范围。按上次成功时间取数的含义仅见于源码。"
+    },
+    "cap.142": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.purge"
+      ],
+      "note": "明确后台定时清理超过保留期的通知，任务注册与按创建时间删除历史通知的处理均可核对。"
+    },
+    "rule.001": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.r.length"
+      ],
+      "note": "明确 3 至 40，首尾只许字母数字，中间另许连字符，与长度判断及正则吻合。"
+    },
+    "rule.002": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.r.legal"
+      ],
+      "note": "建站条款说明启用时须同意，对应服务检查法律配置和同意位。"
+    },
+    "rule.003": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.r.wait"
+      ],
+      "note": "按最近未验证建站申请的创建时间计算，不足一分钟拒发并提示剩余整秒。"
+    },
+    "rule.004": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.rate"
+      ],
+      "note": "同站同邮箱按登录用途统计近一小时创建记录，已达 10 条就阻止再发。"
+    },
+    "rule.005": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.tries"
+      ],
+      "note": "数字码只选本站同邮箱同登录用途的最新未使用且未过期记录，符合倒序取一条。"
+    },
+    "rule.006": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.links"
+      ],
+      "note": "区分已核验超过五分钟和超过原截止时间，两种情况都写出 410 即 Gone。"
+    },
+    "rule.007": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.bypass"
+      ],
+      "note": "邮箱开关关闭时按所填邮箱查本站账号，仅管理员可通过普通登录申请授权。"
+    },
+    "rule.008": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.signup"
+      ],
+      "note": "受邀验证允许建号，普通邮箱须公开、未禁注册且开启邮箱认证。"
+    },
+    "rule.009": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.rule.trust"
+      ],
+      "note": "明确自定义来源受信时，可在私有或暂停注册的站点创建新成员。"
+    },
+    "rule.010": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.rule.last"
+      ],
+      "note": "明确关闭内置方式时邮箱已关且活跃总数恰为一就拒绝，条件与代码一致。"
+    },
+    "rule.011": {
+      "status": "hit",
+      "ids": [
+        "host.members.r.ownership"
+      ],
+      "note": "管理员只能改他人角色，本人请求在授权环节被拒。"
+    },
+    "rule.012": {
+      "status": "hit",
+      "ids": [
+        "host.members.r.recipients",
+        "host.members.r.sample"
+      ],
+      "note": "正式邮件按收件数组长度限定 1 至 30 项，样信明确跳过收件人检查。"
+    },
+    "rule.013": {
+      "status": "hit",
+      "ids": [
+        "host.posts.titleNew"
+      ],
+      "note": "新标题先去首尾并压缩连续空白，按字节校验下限 10、上限 100。"
+    },
+    "rule.014": {
+      "status": "hit",
+      "ids": [
+        "host.posts.tagWrite"
+      ],
+      "note": "明确启用随帖标签时，普通用户提交已取到的私有标签会被拒。"
+    },
+    "rule.015": {
+      "status": "hit",
+      "ids": [
+        "host.posts.editWindow"
+      ],
+      "note": "协作者与管理员可改，其他人须为原作者且距创建不超过一小时，含边界。"
+    },
+    "rule.016": {
+      "status": "hit",
+      "ids": [
+        "host.posts.slugUnique"
+      ],
+      "note": "按生成的 slug 检查本站冲突，明确修改同一帖子除外。"
+    },
+    "rule.017": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.rule_content",
+        "host.discussion.rule_count"
+      ],
+      "note": "新评论要求正文非空且至多 4000 字节，上传规则另列评论图片最多 2 张。"
+    },
+    "rule.018": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.rule_reply"
+      ],
+      "note": "parentId 必须指向同帖、可见、未删、已批的根评论，与父项读取及顶层检查一致。"
+    },
+    "rule.019": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.rule_emoji"
+      ],
+      "note": "八个表情逐一与服务白名单相符，并说明其他输入报 reaction 错误。"
+    },
+    "rule.020": {
+      "status": "hit",
+      "ids": [
+        "host.posts.originGuard"
+      ],
+      "note": "判重原帖编号不能等于自身且必须能查到，找不到会报原帖字段错误。"
+    },
+    "rule.021": {
+      "status": "hit",
+      "ids": [
+        "host.posts.deleteGate"
+      ],
+      "note": "说明同站任何 original_id 指向目标都阻止删除。"
+    },
+    "rule.022": {
+      "status": "hit",
+      "ids": [
+        "host.posts.ballotState"
+      ],
+      "note": "已完成、已拒绝和重复三态都不允许更改，写明服务跳过投票与撤票。"
+    },
+    "rule.023": {
+      "status": "hit",
+      "ids": [
+        "host.browse.rule_one"
+      ],
+      "note": "单帖按角色区分，协作者和管理员可见全部，普通成员仅额外看本人待审，匿名仅已批。"
+    },
+    "rule.024": {
+      "status": "hit",
+      "ids": [
+        "host.browse.rule_approval"
+      ],
+      "note": "无非空团队审核条件时，连协作者与管理员也只见已批加本人待审。"
+    },
+    "rule.025": {
+      "status": "hit",
+      "ids": [
+        "host.posts.voterPrivacy"
+      ],
+      "note": "明确投票名单接口仅已登录协作者或管理员取邮箱，空值另省略。"
+    },
+    "rule.026": {
+      "status": "hit",
+      "ids": [
+        "host.settings.rule.couple"
+      ],
+      "note": "直接说明同一次提交私密和订阅同时为真会被整组拒绝。"
+    },
+    "rule.027": {
+      "status": "hit",
+      "ids": [
+        "host.curation.r.name",
+        "host.curation.r.distinct"
+      ],
+      "note": "标签名必填、最多 30 字节，并显式按新名称生成 slug 排除当前 ID 后查重。"
+    },
+    "rule.028": {
+      "status": "hit",
+      "ids": [
+        "host.curation.r.fileInput"
+      ],
+      "note": "导入颜色先修剪转大写，只查 6 字节长度，指出未检查十六进制字符。"
+    },
+    "rule.029": {
+      "status": "hit",
+      "ids": [
+        "host.members.r.paging"
+      ],
+      "note": "成员目录的非正 page 回到 1，非正 limit 取 10，超过 100 截断。"
+    },
+    "rule.030": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.r.owner"
+      ],
+      "note": "以本站当前有效管理员中的最小编号确定所有者，对应活跃筛选后升序取首项。"
+    },
+    "rule.031": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.r.body"
+      ],
+      "note": "指出先查 100000 字节，另有超过 10000 字节的独立失败条件。"
+    },
+    "rule.032": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.r.confirm"
+      ],
+      "note": "预约时须逐字匹配当前子域，服务不符返回 400。参照的完全相同指绑定后的值，默认绑定会先去除首尾空白。"
+    },
+    "beh.001": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.b.availability"
+      ],
+      "note": "非空输入、无消息视为可用和标记更新都有，延迟只写停顿后，缺少约 500 毫秒。"
+    },
+    "beh.002": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.b.resend"
+      ],
+      "note": "有先让旧键到期、再建 48 小时新键，但“原申请人信息”未点明取原待激活记录的姓名和邮箱两项。"
+    },
+    "beh.003": {
+      "status": "hit",
+      "ids": [
+        "host.signin.act.request"
+      ],
+      "note": "初次申请按邮箱查人，未找到的两条分支均不发信，查到才继续验证记录和发信。"
+    },
+    "beh.004": {
+      "status": "hit",
+      "ids": [
+        "host.signin.act.lockout"
+      ],
+      "note": "明确 code 含 Too many attempts 时锁定并清除原错误。"
+    },
+    "beh.005": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.act.match"
+      ],
+      "note": "先用本站提供方及外部编号匹配，未找到且存在外部邮箱时才改按邮箱查。"
+    },
+    "beh.006": {
+      "status": "hit",
+      "ids": [
+        "host.signin.act.logout"
+      ],
+      "note": "已认证退出先更新成员会话版本，成功后删除本机 auth 并跳回首页。"
+    },
+    "beh.007": {
+      "status": "hit",
+      "ids": [
+        "host.billing.b.locked"
+      ],
+      "note": "明确锁站调用受限操作时新增帖接口返回 402 和空对象，所引写拦截器统一以 JSON 返回。"
+    },
+    "beh.008": {
+      "status": "hit",
+      "ids": [
+        "host.settings.act.terms"
+      ],
+      "note": "外链配置优先跳转，无外链才读本地正文，读不到为 404。"
+    },
+    "beh.009": {
+      "status": "partial",
+      "ids": [
+        "host.browse.act_pending"
+      ],
+      "note": "明确菜单 pending 改传 moderation=pending，但没有写出发给接口的 statuses 数组会滤掉 pending。"
+    },
+    "beh.010": {
+      "status": "hit",
+      "ids": [
+        "host.browse.act_more"
+      ],
+      "note": "已达当前上限显示 View more posts，取当前上限或 30 再加 10。"
+    },
+    "beh.011": {
+      "status": "partial",
+      "ids": [
+        "host.browse.act_similar"
+      ],
+      "note": "有相似结果最多五条，仅笼统称常规状态，没有说明按相关度降序和排除重复、已删。"
+    },
+    "beh.012": {
+      "status": "hit",
+      "ids": [
+        "host.browse.act_detail"
+      ],
+      "note": "说明按编号打开时缺少短名或短名已过期，若与当前值不同则 307 到当前地址。"
+    },
+    "beh.013": {
+      "status": "partial",
+      "ids": [
+        "host.posts.sendPost"
+      ],
+      "note": "说明创建时补齐缺失的 Markdown 图片引用，未说明先按键去重以及附加在描述末尾。"
+    },
+    "beh.014": {
+      "status": "hit",
+      "ids": [
+        "host.posts.sendPost",
+        "host.posts.readCreated"
+      ],
+      "note": "发布行为明确清草稿、审核位决定提示和按回执编号短名跳转，创建后详情明确消费该次会话提示，分别给出已发布与待审内容。"
+    },
+    "beh.015": {
+      "status": "hit",
+      "ids": [
+        "host.posts.saveEdit"
+      ],
+      "note": "服务成功后退出编辑，立即将卡片标题与正文替换成本地输入。"
+    },
+    "beh.016": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.act_nested"
+      ],
+      "note": "提交沿用根 ID，对他人回复且无已有草稿时预填对方显示名提及。"
+    },
+    "beh.017": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.act_react"
+      ],
+      "note": "added 两个分支分别加减人数并更新本人标记，降到零移除整项。"
+    },
+    "beh.018": {
+      "status": "partial",
+      "ids": [
+        "host.curation.b.assign",
+        "host.curation.b.remove"
+      ],
+      "note": "补充整组完成后的本地替换及抛错例外，仍未明确单次选择如何取增删差集并发提交。"
+    },
+    "beh.019": {
+      "status": "partial",
+      "ids": [
+        "host.curation.b.decline_post"
+      ],
+      "note": "有审核拒绝将帖子标为已删除，字段提到 response，但未说明写入审核拒绝文案。"
+    },
+    "beh.020": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.act_image"
+      ],
+      "note": "处理繁忙为 503 并带 5 秒 Retry-After，另列普通处理不成功时退回原文件。"
+    },
+    "beh.021": {
+      "status": "hit",
+      "ids": [
+        "host.members.b.create"
+      ],
+      "note": "登记先查引用，未命中才回退邮箱，命中复用原 ID，均未命中则新增 visitor。"
+    },
+    "beh.022": {
+      "status": "partial",
+      "ids": [
+        "host.members.b.level"
+      ],
+      "note": "有只提交变动属性、列举 role、status、isTrusted 和成功替换行，但字段列举未声明这三类请求的先后顺序。"
+    },
+    "beh.023": {
+      "status": "hit",
+      "ids": [
+        "host.curation.b.import"
+      ],
+      "note": "说明成功保留导入结果，标签列表仍为导入前页面数据，符合只更新状态未重载的实际处理。"
+    },
+    "beh.024": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.b.create"
+      ],
+      "note": "新建成功将返回编号与原输入合成本地新行，按名称插入当前列表。"
+    },
+    "beh.025": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.b.enable"
+      ],
+      "note": "编辑 Failed 配置不主动切换就保存会更新为 Disabled，所引处理器及保存语句也落实了此转换。"
+    },
+    "beh.026": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.act.edit"
+      ],
+      "note": "按提供方重取旧配置，未修改或留空的客户端密钥沿用旧值。"
+    },
+    "beh.027": {
+      "status": "hit",
+      "ids": [
+        "host.signin.act.profile"
+      ],
+      "note": "个人设置载入明确说明用本人已保存的键覆盖角色默认，所引用户查询按此顺序合成通知设置。"
+    },
+    "beh.028": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.act_all_panel"
+      ],
+      "note": "提交成功将未读置于近期组前，清空原组并把本地计数置零。"
+    },
+    "beh.029": {
+      "status": "partial",
+      "ids": [
+        "host.notifications.act_center",
+        "host.notifications.act_panel"
+      ],
+      "note": "独立页与下拉均写出本人未读及近期已读，按更新时间排列，但未限定最近 30 天和倒序。"
+    },
+    "beh.030": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.b.restore"
+      ],
+      "note": "明确匹配才清空预约，空键、已换键或查不到仍跳到相同危险区管理页。"
+    },
+    "beh.031": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.b.purge"
+      ],
+      "note": "说明每轮只处理最早到期的一条，没有写五分钟一次的周期。"
+    },
+    "rel.001": {
+      "status": "hit",
+      "ids": [
+        "host.posts.initialBallot"
+      ],
+      "note": "发帖到投票的关系明确成功发帖为当前作者新增初始一票。"
+    },
+    "rel.002": {
+      "status": "hit",
+      "ids": [
+        "host.connections.posts.create.to.notifications.auto"
+      ],
+      "note": "创建帖子直接交接自动关注，注明写入对象是创建者，并与初始投票区分。"
+    },
+    "rel.003": {
+      "status": "hit",
+      "ids": [
+        "host.connections.discussion.add.to.notifications.auto"
+      ],
+      "note": "评论为作者尝试关注原帖，已有明确退订则保留，与非强制插入冲突时跳过相符。"
+    },
+    "rel.004": {
+      "status": "hit",
+      "ids": [
+        "host.posts.mergeVote"
+      ],
+      "note": "标重后依次取源帖每位投票人交给原帖投票逻辑，明确仍受状态和唯一性约束。"
+    },
+    "rel.005": {
+      "status": "hit",
+      "ids": [
+        "host.posts.protectedOrigin"
+      ],
+      "note": "标重和删除直接关联，只要目标仍被当作原帖引用就不能删除。"
+    },
+    "rel.006": {
+      "status": "partial",
+      "ids": [
+        "host.curation.rel.delete.display"
+      ],
+      "note": "指出删除标签会同时清除各帖关联，未交代在本站先删该标签关联再删标签的顺序。"
+    },
+    "rel.007": {
+      "status": "hit",
+      "ids": [
+        "host.curation.rel.edit.feed"
+      ],
+      "note": "明确按帖子关联重取标签，Atom 分类只加公开名称。"
+    },
+    "rel.008": {
+      "status": "partial",
+      "ids": [
+        "host.posts.submitResult"
+      ],
+      "note": "有按审核位选一次性提示和跳转详情，未说明详情读取并删除发帖时保存的会话标记。"
+    },
+    "rel.009": {
+      "status": "hit",
+      "ids": [
+        "host.browse.rel_overlay_record"
+      ],
+      "note": "打开按编号取帖，有改动返回首页时再取同帖并在原位置替换，符合列表按编号更新。"
+    },
+    "rel.010": {
+      "status": "hit",
+      "ids": [
+        "host.browse.rel_expand_overlay",
+        "host.browse.rel_expand_list"
+      ],
+      "note": "列查询用单状态视图，从详情改动返回按三列各自原上限重读，与分列请求一致。"
+    },
+    "rel.011": {
+      "status": "hit",
+      "ids": [
+        "host.members.rel.role.approval"
+      ],
+      "note": "明确访客仅在未受信任时才需审核新内容，直接给出了信任标志对访客的影响。"
+    },
+    "rel.012": {
+      "status": "hit",
+      "ids": [
+        "host.members.rel.trust.unblock"
+      ],
+      "note": "直接说明授予信任同时将用户状态切换为活跃。"
+    },
+    "rel.013": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.rel_auto_approval",
+        "host.notifications.rel_auto_newpost"
+      ],
+      "note": "同一发布入口区分待审仅进入审核提醒和已批进入常规新建议提醒。"
+    },
+    "rel.014": {
+      "status": "partial",
+      "ids": [
+        "host.connections.curation.approve_post.to.notifications.release",
+        "host.notifications.rel_approval_release"
+      ],
+      "note": "明确待审转为已批准、首次通过才处理暂缓通知，未说明派发前按 ID 重新取帖。"
+    },
+    "rel.015": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.rel_release_newcomment"
+      ],
+      "note": "明确只有所属帖子已批准时才补发评论通知，对应父帖待审分支不入队。"
+    },
+    "rel.016": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.rel.enable.comment"
+      ],
+      "note": "新评论外发的前提明确要求评论本身和所属帖子均已批准。"
+    },
+    "rel.017": {
+      "status": "hit",
+      "ids": [
+        "host.posts.statusChange"
+      ],
+      "note": "明确同状态修订已有回应文字时跳过状态通知，所引任务入口即比较前后状态并返回。"
+    },
+    "rel.018": {
+      "status": "partial",
+      "ids": [
+        "host.webhooks.after.onDelete",
+        "host.notifications.rel_deleted_hook"
+      ],
+      "note": "补充先派删除回调再检查说明，写明无成员提醒也可有回调，仍未明确无说明就跳过订阅者通知。"
+    },
+    "rel.019": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.rel_reply_mention",
+        "host.discussion.rel_nested_parent"
+      ],
+      "note": "明确按提及渠道资格筛选被回复的根作者，同一人同一渠道先回复再考虑提及。"
+    },
+    "rel.020": {
+      "status": "partial",
+      "ids": [
+        "host.notifications.rel_mention_edit",
+        "host.notifications.rel_release_newpost",
+        "host.discussion.rel_nested_parent"
+      ],
+      "note": "编辑去重、批准人排除和回复时排除本人各有提及，未明确通用选人时同时排除作者、指定跳过者及此内容已有提及记录的人。"
+    },
+    "rel.021": {
+      "status": "partial",
+      "ids": [
+        "host.notifications.rel_suppress_delivery"
+      ],
+      "note": "说明有抑制时间的成员在邮件选人时被排除，未明确这一标记仅限邮件、不会过滤站内渠道。"
+    },
+    "rel.022": {
+      "status": "hit",
+      "ids": [
+        "host.connections.signin.confirm.to.notifications.suppress"
+      ],
+      "note": "明确验证并更换邮箱后会清除投递抑制，引用的同站用户更新也将原标记置空。"
+    },
+    "rel.023": {
+      "status": "partial",
+      "ids": [
+        "host.members.rel.role.sync"
+      ],
+      "note": "说明角色切换分派 Userlist 更新或删除，未说明仅启用集成时才异步入队。"
+    },
+    "rel.024": {
+      "status": "partial",
+      "ids": [
+        "host.webhooks.rel.test.disable"
+      ],
+      "note": "试发失败可能影响真实接收资格，但没有说明 DisableOnFailure 决定是否持久写入 Failed。"
+    },
+    "rel.025": {
+      "status": "partial",
+      "ids": [
+        "host.oauth.rel.roles.login"
+      ],
+      "note": "写出角色配置改变可能换掉其他成员会话版本，未说明修改后角色路径和允许列表均非空才执行。"
+    },
+    "rel.026": {
+      "status": "partial",
+      "ids": [
+        "host.signin.rel.erase.voters",
+        "host.signin.rel.erase.inbox"
+      ],
+      "note": "明确删除本人在本站的投票和本人署名的通知，未说明本人订阅和作为接收人的通知也被删除。"
+    },
+    "rel.027": {
+      "status": "partial",
+      "ids": [
+        "host.billing.rel.upgrade.locked",
+        "host.billing.rel.upgrade.pro",
+        "host.connections.billing.upgrade.to.settings.indexing"
+      ],
+      "note": "有激活写 Active、改变权益和重设索引标记，未写清除旧 Paddle 编号，索引修改方向也不明确。"
+    },
+    "rel.028": {
+      "status": "hit",
+      "ids": [
+        "host.billing.rel.upgrade.cancel",
+        "host.connections.billing.cancel.to.curation.pending",
+        "host.connections.billing.cancel.to.settings.indexing"
+      ],
+      "note": "仅当前订阅可降级，明确降级失去 Pro 并开启禁止索引，旧删除事件不触发。"
+    },
+    "rel.029": {
+      "status": "partial",
+      "ids": [
+        "host.connections.lifecycle.purge.to.billing.plan",
+        "host.lifecycle.after.purge_asset"
+      ],
+      "note": "有停订和文件可能已先被清除的影响，但未交代停订、清文件、删站点数据的完整顺序。"
+    },
+    "rel.030": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.rel.purge.completion"
+      ],
+      "note": "仅称清理成功后按条件通知所有者，未给出必须有所有者流程的撤销键。"
+    },
+    "cap.143": {
+      "status": "hit",
+      "ids": [
+        "host.posts.lookup"
+      ],
+      "note": "明确从 Voters 展开名单后按姓名搜索，输入框在已加载投票名单上做不区分大小写的姓名匹配。"
+    },
+    "cap.144": {
+      "status": "hit",
+      "ids": [
+        "host.settings.favicon",
+        "host.settings.logo"
+      ],
+      "note": "定制图标采用带标志键的 favicon 地址，结合上传站点标志的入口，可将该自定义图片用作网站图标。"
+    },
+    "jr.001": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.activate_site"
+      ],
+      "note": "由邮箱创建待激活新站，申请人从原邮箱进入对应站点的验证链接，激活后带新站管理员身份回同域首页复核。"
+    },
+    "jr.002": {
+      "status": "partial",
+      "ids": [
+        "host.signin.signin"
+      ],
+      "note": "有匿名进私密站、已有成员收码、签发身份及按 redirect 回原址，原址只称受限页面，未明确是一篇具体帖子及回到该帖。"
+    },
+    "jr.003": {
+      "status": "hit",
+      "ids": [
+        "host.signin.join"
+      ],
+      "note": "开放注册且邮箱未登记，提交姓名后取当次数字码验证，验码步骤明列按记录建活跃访客并签发身份，随后回查本人资料。"
+    },
+    "jr.004": {
+      "status": "hit",
+      "ids": [
+        "host.members.invite"
+      ],
+      "note": "工作人员向未登记邮箱正式发邀，收件人开本人链接补姓名，成功后在同站目录按邀请邮箱核对新账号。"
+    },
+    "jr.005": {
+      "status": "hit",
+      "ids": [
+        "host.signin.email"
+      ],
+      "note": "登录者申请目标地址，由本人开新地址收到的确认信，更新后转设置重读原账号只读 Email。"
+    },
+    "jr.006": {
+      "status": "hit",
+      "ids": [
+        "host.posts.publish"
+      ],
+      "note": "提交步骤交接本次标题、描述、编号、短名及审核位，成功分支按回执打开同帖，详情含已批准提示并核对正文和标题。"
+    },
+    "jr.007": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.mention_reply"
+      ],
+      "note": "在已有根下点他人回复，提交后用原帖编号和新回复 ID 再查 parentId 与正文，明确无新增嵌套。另区分页面刷新集合与手动查单条。"
+    },
+    "jr.008": {
+      "status": "hit",
+      "ids": [
+        "host.posts.progress"
+      ],
+      "note": "工作人员在详情选择新状态并填说明，提交成功按原编号重读，核对状态徽标与团队回应正文。"
+    },
+    "jr.009": {
+      "status": "partial",
+      "ids": [
+        "host.browse.filter_view",
+        "host.browse.after_unvote"
+      ],
+      "note": "有浮层返回原筛选，且另有撤票后回查原行票数的情境。缺少新增投票后回到原筛选核对新票数的路径。"
+    },
+    "jr.010": {
+      "status": "hit",
+      "ids": [
+        "host.browse.roadmap_detail"
+      ],
+      "note": "某列已满转展开步骤，点该列 Show more，传列名及原上限加 10，成功只替换该列数据与上限。"
+    },
+    "jr.011": {
+      "status": "hit",
+      "ids": [
+        "host.curation.publish_review"
+      ],
+      "note": "开启审核后以未受信普通成员发帖，工作人员按 ID 和编号在队列批准，换非作者匿名身份按原编号读到同一标题和正文。"
+    },
+    "jr.012": {
+      "status": "hit",
+      "ids": [
+        "host.notifications.inbox_flow"
+      ],
+      "note": "本人选带帖子目标的未读通知，按本站及收件人核对标记，随 307 到对应帖子，再按通知 ID 核实已读。"
+    },
+    "jr.013": {
+      "status": "hit",
+      "ids": [
+        "host.settings.confirm_welcome"
+      ],
+      "note": "管理员在本站 General 保存本次欢迎标题与介绍，成功回同站根地址，重读并核对欢迎区标题和 Markdown 正文。"
+    },
+    "jr.014": {
+      "status": "partial",
+      "ids": [
+        "host.curation.tag_edit"
+      ],
+      "note": "按原短名定位同一 ID，修改后 Tags 行显示新名、颜色和返回短名，未说明服务按新 slug 重新查得返回对象。"
+    },
+    "jr.015": {
+      "status": "hit",
+      "ids": [
+        "host.curation.transfer"
+      ],
+      "note": "管理员保留导出数组中的原项并加入新名，导入成功在结果中分别核对 created 和 skipped，之后另行重开列表。"
+    },
+    "jr.016": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.trial"
+      ],
+      "note": "创建回调后按返回编号定位新行 Test，测试步骤明确成功时显示 Successfully triggered webhook。"
+    },
+    "jr.017": {
+      "status": "hit",
+      "ids": [
+        "host.billing.checkout"
+      ],
+      "note": "管理员选择升级结账，完成事件进入 setup，创建有效订阅后绑定并开通 Pro，再开本站账单按编号与方案确认。"
+    },
+    "jr.018": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.via_panel"
+      ],
+      "note": "所有者从未预约到提交，看到返回的预约时间后在危险区点取消，清空时间并重新打开核对无预约。"
+    },
+    "jr.019": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.replace_link"
+      ],
+      "note": "重发步骤包含不足一分钟显示剩余秒数，冷却未完按提示再次提交回到同一步，成功显示验证邮件已发提示。"
+    },
+    "jr.020": {
+      "status": "hit",
+      "ids": [
+        "host.settings.signup_limit"
+      ],
+      "note": "先在公开站关闭自助注册，再以未知邮箱登录，终步将提示未找到账号并禁注册与允许注册时进入姓名步骤明确分开。"
+    },
+    "jr.021": {
+      "status": "hit",
+      "ids": [
+        "host.signin.retry"
+      ],
+      "note": "已有成员连续输错至锁定，从 Get a new code 进入重发。成功反馈明确清掉旧码、解除锁定并恢复输入。"
+    },
+    "jr.022": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.login_flow"
+      ],
+      "note": "授权回调交换资料并匹配本站成员，非豁免普通成员不符合角色限制走拒绝分支，转入 Access Denied。"
+    },
+    "jr.023": {
+      "status": "partial",
+      "ids": [
+        "host.signin.email"
+      ],
+      "note": "确认步骤新增他人有效键回首页分支且说明不更新，但收信到确认仍只允许申请人保持同一身份点击，缺切换账号后开信的路径。"
+    },
+    "jr.024": {
+      "status": "hit",
+      "ids": [
+        "host.posts.publish"
+      ],
+      "note": "弹窗验码并取得身份后续发，标题校验失败保留已登录视图、字段错误和草稿，修正后回到提交步骤。"
+    },
+    "jr.025": {
+      "status": "hit",
+      "ids": [
+        "host.posts.remove"
+      ],
+      "note": "管理员删除仍被重复帖引用的原帖被拒，删除弹窗显示引用错误，可 Cancel 退出且原帖保留。"
+    },
+    "jr.026": {
+      "status": "hit",
+      "ids": [
+        "host.discussion.delete_root"
+      ],
+      "note": "删除有回复的根后重读原帖集合，按父 ID 定位，显示删除占位并保留回复，缺根时不再提供 Reply。"
+    },
+    "jr.027": {
+      "status": "hit",
+      "ids": [
+        "host.members.multi"
+      ],
+      "note": "先改角色成功再封禁返回失败，停止后续请求并按相同查询重取原成员页，要求事先记下原页码和筛选，并区分重载也失败。"
+    },
+    "jr.028": {
+      "status": "hit",
+      "ids": [
+        "host.oauth.email_state"
+      ],
+      "note": "新增保存返回失败后回退开关、重进认证设置核对的分支，提交步骤明示 Unable to save this setting.。"
+    },
+    "jr.029": {
+      "status": "partial",
+      "ids": [
+        "host.curation.transfer"
+      ],
+      "note": "选文件步骤还区分非数组提前返回不复位选择器，仍仅有数组成功、解析失败重选两条路径，缺可解析非数组的独立拒绝分支。"
+    },
+    "jr.030": {
+      "status": "hit",
+      "ids": [
+        "host.webhooks.trial"
+      ],
+      "note": "按已保存回调编号试发，业务失败时标记该行为 Failed，从本次失败结果进入详情查看错误与解析值。"
+    },
+    "jr.031": {
+      "status": "hit",
+      "ids": [
+        "host.billing.delayed"
+      ],
+      "note": "首次 incomplete 不开通，等待更新事件按订阅号重查当前状态，符合 active 或 trialing 及关联条件后才激活站点。"
+    },
+    "jr.032": {
+      "status": "hit",
+      "ids": [
+        "host.lifecycle.undo"
+      ],
+      "note": "所有者预约后从本次邮件链接撤销，步骤明确点击无需管理登录，匹配清除后以管理员身份重新进入核实计划已空。"
+    },
+    "jr.033": {
+      "status": "partial",
+      "ids": [
+        "host.lifecycle.close"
+      ],
+      "note": "新增取消失败中止清理并核实站点可见的分支，未说明该预约仍可在后续轮次重试。"
+    },
+    "beh.032": {
+      "status": "partial",
+      "ids": [
+        "host.browse.act_open",
+        "host.notifications.act_modal"
+      ],
+      "note": "明确登录者在浮层另试订阅 GET，失败或解析异常静默保留初值，未交代响应成功时如何回填。服务路由中也未发现对应 GET。"
+    },
+    "rule.033": {
+      "status": "hit",
+      "ids": [
+        "host.signin.rule.all"
+      ],
+      "note": "明确无 API 密钥放宽时，all 或超过上限的有效值都限为 1000，引用含该常量和两处分支。"
+    },
+    "rel.031": {
+      "status": "missing",
+      "ids": [],
+      "note": "补充旧页可能提交本地禁注册值，未涉及字段缺失时服务保留本站既有值这一兼容逻辑。"
+    }
+  }
+}

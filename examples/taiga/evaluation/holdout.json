@@ -1,0 +1,725 @@
+{
+  "format": "intent-benchmark.v1",
+  "items": [
+    {
+      "id": "hold.000117405ecf4d9c",
+      "truth": "product",
+      "text": "在取餐屏按取号码回查，能看到后厨实际出餐时间和延迟原因。店长按周导出迟出餐记录。",
+      "why": "回查和导出是门店管理能力。"
+    },
+    {
+      "id": "hold.39bf0f22dff4423a",
+      "truth": "product",
+      "text": "如果房间里有遗留预订，到前台点“清场”。系统先列出占用人，清场确认后才释放门禁。",
+      "why": "给出前台人员解除预订和放行的真实操作。"
+    },
+    {
+      "id": "hold.f1f167146b8f429f",
+      "truth": "product",
+      "text": "Payroll rounds the total hours for a shift, even when the employee clocks out for several breaks.",
+      "why": "产品按班次总时长取整。"
+    },
+    {
+      "id": "hold.b0d3a223d28b4098",
+      "truth": "design",
+      "text": "房间预订这块每轮都从空房开始。做完清场把门禁状态、占用人和预订号复原，免得下一轮沿用。",
+      "why": "为隔离后续检查恢复多项环境状态。"
+    },
+    {
+      "id": "hold.5f685c6a474141a6",
+      "truth": "design",
+      "text": "删用例之前先截下已签发报告的步骤区，删完再截一次。两张图只允许刷新时间不同，作为这次升级的放行条件。",
+      "why": "指定前后比对区域、可接受差异及发布门槛。"
+    },
+    {
+      "id": "hold.80269d066b474410",
+      "truth": "design",
+      "text": "Force two print test failures on one device. Sign off on the queue change only if a single ticket carries both failures.",
+      "why": "改变设备状态制造重复失败并指定新队列的通过条件。"
+    },
+    {
+      "id": "hold.b0d6aec19d544185",
+      "truth": "product",
+      "text": "在争议页勾选两次扣款，再点“并排核对”。终端号和授权时间不同的地方会标蓝。",
+      "why": "指出持卡人发起争议时使用的并排核对功能及差异显示。"
+    },
+    {
+      "id": "hold.22c9bc3f1d074e50",
+      "truth": "design",
+      "text": "退团前把群定位和司机收到的上车点记在同一张图上，离团后回到两端逐项划掉消失的内容，供本轮改版签字。",
+      "why": "要求改版核查者采集并对照动作前后的跨端证据。"
+    },
+    {
+      "id": "hold.b550172700f54490",
+      "truth": "product",
+      "text": "编辑字幕时，先检查重叠，再运行断句检测。蓝色下划线是建议，导出前可以逐条忽略。",
+      "why": "说明剪辑人员实际使用的两项字幕检测工具。"
+    },
+    {
+      "id": "hold.e0018391f62c4e33",
+      "truth": "design",
+      "text": "恢复草稿只挑末次自动保存的那条。正文前后各埋一行不同的字，恢复中段后另外两行要原样在场才算过。",
+      "why": "在正文埋入观测标记并设置恢复范围的通过条件。"
+    },
+    {
+      "id": "hold.8577dd1a81e64b55",
+      "truth": "design",
+      "text": "For the drawer update, make the second scan disagree by one digit. An open drawer on that run blocks rollout.",
+      "why": "为升级设置单个差异并据开柜结果阻止发布。"
+    },
+    {
+      "id": "hold.c00bc627f0694939",
+      "truth": "product",
+      "text": "点“发送测试邮件”会跳过发送日历，只投递到模板编辑人的邮箱，退订按钮不可用。",
+      "why": "指明邮件工具自带的试寄功能及其限制。"
+    },
+    {
+      "id": "hold.73a147a01e6345b6",
+      "truth": "product",
+      "text": "麦克风测试只留最近一段录音。换输入设备会清掉上一段并重启倒计时。",
+      "why": "陈述录音测试模块的留存和切换行为。"
+    },
+    {
+      "id": "hold.c8540550989242aa",
+      "truth": "product",
+      "text": "旧照片修复完，把对比条拖到左边看成片，拉到右边看原图，松手会记住上次位置。",
+      "why": "介绍修图工具提供的对比方式和位置记忆。"
+    },
+    {
+      "id": "hold.4a5892a804cc4d61",
+      "truth": "design",
+      "text": "Keep one plate number fixed and vary only the spaces and dashes. Log each hit count next to the one from the previous build.",
+      "why": "控制其他变量，对照新旧版本命中数。"
+    },
+    {
+      "id": "hold.c5839888b48c411e",
+      "truth": "design",
+      "text": "本周排班改动的判断依据是替换前后两份名单。除缺席司机一行外，哪怕多动一个车次也算本轮没过。",
+      "why": "把差异范围设为一次软件改动的通过标准。"
+    },
+    {
+      "id": "hold.cbad20d05cea4f4f",
+      "truth": "design",
+      "text": "探针测试页先造两次超时，中间夹一次成功，再接三次超时。拿逐次截图查灰点计数有没有重新开始。",
+      "why": "设计连续与被打断的超时序列，借此确认计数重置。"
+    },
+    {
+      "id": "hold.d7ab026eff8a4787",
+      "truth": "product",
+      "text": "电子秤校零时请移走秤盘上的物品，等零点灯常亮后再放回。计价屏会清除上一次的单价。",
+      "why": "描述电子秤正常校零操作、等待条件与联动显示。"
+    },
+    {
+      "id": "hold.47948a7086184d46",
+      "truth": "product",
+      "text": "对讲机配对页有个‘试音’键。按住说话，松开后底座回放最近五秒，重新按下会覆盖上一段。",
+      "why": "试音和回放是面向用户的设备能力。"
+    },
+    {
+      "id": "hold.91aa7d98f0b94cd6",
+      "truth": "design",
+      "text": "Between runs wipe saved names and restore the school logo by hand, so the next sign-in check starts from a clean kiosk.",
+      "why": "指示人为清场以隔离两轮登录核查。"
+    },
+    {
+      "id": "hold.92baaebb46554f89",
+      "truth": "design",
+      "text": "Shut the lid halfway through each battery test step in turn. Record the resume point after each open to spot skipped steps.",
+      "why": "轮流选择不同步骤的中途合盖来核查恢复点。"
+    },
+    {
+      "id": "hold.92b5b45cab4745d7",
+      "truth": "product",
+      "text": "网页录制器允许在回放时间线上添加断言。断言失败时，侧栏会保留当帧截图供作者标注。",
+      "why": "断言是一种可由录制器作者配置并查看的产品对象。"
+    },
+    {
+      "id": "hold.7f789cbf406c4d39",
+      "truth": "design",
+      "text": "给断句检测留一条既重叠又缺标点的字幕，两项检查换个顺序各开一次，比较导出时被忽略的提示。",
+      "why": "设置复合错误并对照执行顺序来检查检测器行为。"
+    },
+    {
+      "id": "hold.225d4008892e439a",
+      "truth": "product",
+      "text": "从‘找回草稿’里挑最后一次自动保存的内容，和当前稿比较后，可以只恢复某一段，不动其他段落。",
+      "why": "挑选与比较服务于用户恢复文稿。"
+    },
+    {
+      "id": "hold.1234d766ab4e42e1",
+      "truth": "product",
+      "text": "The proofing desk sends every fifth label to a second reader, including reprints.",
+      "why": "业务系统每五张触发一次复核且包含重印件。"
+    },
+    {
+      "id": "hold.34a60a64dc584242",
+      "truth": "product",
+      "text": "If a scale drops offline, the packing station holds that carton until a fresh weight arrives.",
+      "why": "称重中断会阻止包装站继续处理该箱。"
+    },
+    {
+      "id": "hold.77be6c765da841d9",
+      "truth": "product",
+      "text": "选择‘只看差异’，就能把旧版处方目录和待发布目录并排查看。药品编码相同但包装变化的行标成橙色。",
+      "why": "产品提供目录版本对照功能和差异标记。"
+    },
+    {
+      "id": "hold.b214c25d73844672",
+      "truth": "design",
+      "text": "For the test kitchen update, scale two recipes to twelve portions by hand. Use those totals to judge the cost comparison, then repeat for one portion.",
+      "why": "先独立计算再切换份数复核新版成本算法。"
+    },
+    {
+      "id": "hold.9e942c2020234ad4",
+      "truth": "product",
+      "text": "At close, the bar manager pairs each void with its original tab. Unpaired voids stay in the morning queue.",
+      "why": "对账与异常队列是酒吧交班流程。"
+    },
+    {
+      "id": "hold.c038d7a6bf9f4fec",
+      "truth": "product",
+      "text": "实验室把已停用的测试标准锁为只读。正在编写的检测单仍能查看原标准和附件。",
+      "why": "说明检测实验室管理软件对历史标准的访问控制。"
+    },
+    {
+      "id": "hold.7bf59e8edb3249e3",
+      "truth": "product",
+      "text": "账单页允许先抽取十笔退款，和渠道流水逐笔对账。勾选有差额的行后可以直接建追款单。",
+      "why": "抽样和对账是财务人员发起追款的业务入口。"
+    },
+    {
+      "id": "hold.da0e56c343204e96",
+      "truth": "product",
+      "text": "The search box ignores spaces in a plate number. Dashes still matter.",
+      "why": "说明车牌检索时如何处理空格和连字符。"
+    },
+    {
+      "id": "hold.527bd83f444845d6",
+      "truth": "design",
+      "text": "校零改动只认录像里零点灯常亮那一帧，单价晚一帧清掉也按不同步登记。",
+      "why": "指定改版核查所用画面、观察时点和不合格判据。"
+    },
+    {
+      "id": "hold.222c3b6617fd44db",
+      "truth": "design",
+      "text": "测试报告的合订本留一份签发版、一份补发版，开关前后各装订一次，检查目录是否刚好多一行。",
+      "why": "组合两种版本与开关状态，指定目录数量变化供核查。"
+    },
+    {
+      "id": "hold.2c0a8b5f0a464823",
+      "truth": "design",
+      "text": "撤回申请前抄下柜码，再换到没登录过的终端输入。两边操作日志连同终端提示一起交，最后把占用的柜子释放。",
+      "why": "围绕临时凭据安排异机复现、取证与收尾。"
+    },
+    {
+      "id": "hold.0d29b748798b4f7f",
+      "truth": "design",
+      "text": "留住第一次打的标签，补打两次后把三张打乱交给扫码员。只给他尾号表，收回识别结果再揭晓哪张最新。",
+      "why": "通过隐藏顺序和独立答案检查新旧标签识别。"
+    },
+    {
+      "id": "hold.44d997095f9c4379",
+      "truth": "design",
+      "text": "旧照片修复页的对比条分别停在最左、居中和最右，每次离开再进，把跳回中间的那一档记到改版问题单。",
+      "why": "刻意按位置分档重进页面，收集恢复异常。"
+    },
+    {
+      "id": "hold.f2d174dc17f947db",
+      "truth": "design",
+      "text": "回查晚出餐先固定同一天的三张小票。用厨打机的原始时间逐张核，少显示一张或差一分钟都要给这次更新开问题单。",
+      "why": "抽取材料与独立凭据并给出问题判定阈值。"
+    },
+    {
+      "id": "hold.fbbc7a7657094663",
+      "truth": "design",
+      "text": "比色面板本轮不用跑完所有组合。各纸张和油墨至少露面一次，再把历史色差最大的三组补进去。",
+      "why": "规定验证比色面板时怎样缩减并补充组合。"
+    },
+    {
+      "id": "hold.c1df51aa24434747",
+      "truth": "product",
+      "text": "退团后，拼车群里该成员的临时定位会删除。已发给司机的上车点保留到行程结束。",
+      "why": "说明退团对两处位置数据的保留期影响。"
+    },
+    {
+      "id": "hold.99e21e3c8a264b14",
+      "truth": "product",
+      "text": "助听器的左右声道测试结束后，佩戴者可以单独回放没听清的那一侧。",
+      "why": "左右声道测试和回放是设备向佩戴者提供的功能。"
+    },
+    {
+      "id": "hold.5b3567ab075f44bd",
+      "truth": "design",
+      "text": "面单核验器改版后，五十张里要混入旧版识别错的三张，余下从两个网点对半拿，拿不齐的那张不限。",
+      "why": "为检验改版效果指定既有错例和跨网点样本构成。"
+    },
+    {
+      "id": "hold.ebdd66f1a9f145cd",
+      "truth": "product",
+      "text": "系统在每月第一天重置赠送的下载次数。付费包的余量另记，月底跨时区出差也按账户所在时区结转。",
+      "why": "明确下载权益结转和时区口径。"
+    },
+    {
+      "id": "hold.796f8dc2f28e4ed1",
+      "truth": "product",
+      "text": "The test kitchen scales each recipe to twelve portions before comparing ingredient costs. Chefs can override the serving count.",
+      "why": "试验厨房工具按统一份量换算并允许厨师改写。"
+    },
+    {
+      "id": "hold.e09d251893fa4ff0",
+      "truth": "product",
+      "text": "客服在退保页能看见原保费、已用天数和退款额。点开计算明细，分币舍入差额单独占一行。",
+      "why": "描述保费明细页可见的业务字段。"
+    },
+    {
+      "id": "hold.a57d93d709f14eea",
+      "truth": "product",
+      "text": "停车月卡续期按自然月算。月底没有同一日的，续到该月最后一天。",
+      "why": "规定月卡续期的日期折算规则。"
+    },
+    {
+      "id": "hold.d92d796e0ead4dd8",
+      "truth": "product",
+      "text": "仓库里相同名称的测试用例可以并存。按编号导入时，只有编号相同才会提示覆盖。",
+      "why": "用例管理软件的重名处理与导入冲突提示。"
+    },
+    {
+      "id": "hold.93dbdfe12a834199",
+      "truth": "product",
+      "text": "包裹称重为零时先挂起结算，待分拣口补扫。后台每天列出仍未补扫的零重件。",
+      "why": "零重件的结算暂停和日终待办属于物流规则。"
+    },
+    {
+      "id": "hold.ec8b603da59743af",
+      "truth": "design",
+      "text": "麦克风测试换设备那一步专挑倒计时剩一秒再切，连换两次，录下来查第一段有没有混进最后一段。",
+      "why": "特选临界时点与重复切换次数来寻找残留录音。"
+    },
+    {
+      "id": "hold.8b1516c4cf4c452d",
+      "truth": "design",
+      "text": "月初结转这一项保留两个余量相同的账户，一个用东京时区，一个用伦敦时区。调完时钟做完这轮以后，机器的时间同步记得打开。",
+      "why": "准备平行账户并指定时间干预和环境恢复步骤。"
+    },
+    {
+      "id": "hold.64ebd4f655bd4961",
+      "truth": "product",
+      "text": "测试报告的合订本只收录签发版。想把补发版本也装进去，请在装订页打开“包含补发”。",
+      "why": "描述档案装订功能的默认选择和可选范围。"
+    },
+    {
+      "id": "hold.6099acce4d754c9c",
+      "truth": "product",
+      "text": "在结算台导入银行文件时，只有对方账号和金额都相同才自动销账。剩下的交给出纳认领。",
+      "why": "字段匹配和人工认领为结算规则。"
+    },
+    {
+      "id": "hold.67800131f2824d5a",
+      "truth": "design",
+      "text": "Pick one frame per cut in the old and new editors. Set the pairs side by side and flag any shift in skin tone.",
+      "why": "抽取同帧并以旧版为参照寻找新版偏色。"
+    },
+    {
+      "id": "hold.3bcc63197c624801",
+      "truth": "design",
+      "text": "Pin the first page and slip a single dot onto each copy in turn. The new viewer only gets a pass if both dots are outlined.",
+      "why": "人工加入已知差异作为判定新版查看器的基准。"
+    },
+    {
+      "id": "hold.192c5aad0c8f41fe",
+      "truth": "design",
+      "text": "发送测试邮件时把编辑人换成另一位，核一遍两个收件箱，原编辑人还能收到就退回本次修改。",
+      "why": "选用账号变更场景和双信箱结果作为接受修改的条件。"
+    },
+    {
+      "id": "hold.fa23e0d49317496e",
+      "truth": "design",
+      "text": "这版盘点能否交付，以磅单净重与页上差值为准。容差线正下方、线上和正上方各留一份录屏。",
+      "why": "以软件交付为目标设置边界输入及证据留存要求。"
+    },
+    {
+      "id": "hold.f59727a4f41b4dda",
+      "truth": "design",
+      "text": "这版抽签每组只放一名到场和一名缺席的孩子，先让缺席的中签，递补完再调换两人身份重来。",
+      "why": "安排两次特定中签结果来检查抽签递补逻辑。"
+    },
+    {
+      "id": "hold.ddafe34c47504943",
+      "truth": "design",
+      "text": "这轮盘点器改动，每个冷柜随机挑三种就够了，但要多带一个已售罄的货号，专门看零库存会不会挡住交班。",
+      "why": "选择代表货号及额外边界，观察改动效果。"
+    },
+    {
+      "id": "hold.6b0de03f82eb4beb",
+      "truth": "design",
+      "text": "底座和耳机都播同一段七秒的报站音，听回放时以第三秒开头为合格。两台设备的实录文件都随本次交付存档。",
+      "why": "限定音源、判断标准和本次提交所需凭据。"
+    },
+    {
+      "id": "hold.6f70ba6fd7da4bf2",
+      "truth": "design",
+      "text": "退款对账改版只取十笔，五笔原路退、五笔余额退。把渠道流水和页面金额左右排好，任一差额都要拦下这次上线。",
+      "why": "规定改版放行使用的样本结构与比对准则。"
+    },
+    {
+      "id": "hold.70da2e8474554d6b",
+      "truth": "design",
+      "text": "扫码改动只看倒数一秒、刚归零和归零后一秒这三个时刻。每次从同一张未派工单开始，把落入异常池的时刻标在录屏上。",
+      "why": "要求用临界时刻分别操作并对齐观察结果。"
+    },
+    {
+      "id": "hold.5ddfcccce608497c",
+      "truth": "design",
+      "text": "Clone a test case with both a file and a prior run. Compare the two detail panes and flag any copied run history.",
+      "why": "特选同时具备两种关联的对象来检查复制范围。"
+    },
+    {
+      "id": "hold.16900b678e444a88",
+      "truth": "product",
+      "text": "监考员点‘交卷核对’后，座位表与已收答卷按准考证号匹配。缺卷的座位会留在补收名单。",
+      "why": "考试管理系统完成匹配并生成业务清单。"
+    },
+    {
+      "id": "hold.0f4b7fbb65324e29",
+      "truth": "product",
+      "text": "打印机自检从纸盒各送一张，纸张出口的光电开关没有复位就停机，面板点亮对应的纸盒。",
+      "why": "自检和停机是设备内置动作。"
+    },
+    {
+      "id": "hold.370307e944fe4a88",
+      "truth": "product",
+      "text": "每天闭店后，盘点器会从每个冷柜随机挑出三种商品。轮值店员录完实数才能交班。",
+      "why": "每天的随机抽取和交班条件由门店盘点器执行。"
+    },
+    {
+      "id": "hold.46d22b28783041f5",
+      "truth": "design",
+      "text": "上架前留出相邻两格，把其中一格临时挂到外仓名下。扫完两格都要记下蜂鸣次数，结束时把仓号改回来。",
+      "why": "为观察设备反应预置条件、收集结果并还原。"
+    },
+    {
+      "id": "hold.2e3160a795f94d7f",
+      "truth": "product",
+      "text": "The battery test pauses when the lid shuts. Open the lid to resume at the last completed step.",
+      "why": "内建电池测试支持合盖暂停和开盖恢复。"
+    },
+    {
+      "id": "hold.f8fb2e5e72474a88",
+      "truth": "product",
+      "text": "A failed print test adds the device to the repair queue. A second failure updates the same ticket.",
+      "why": "打印自测故障会创建或更新维修工单。"
+    },
+    {
+      "id": "hold.75bdec983cc541b6",
+      "truth": "product",
+      "text": "支付终端的测试交易会打印带水印的小票，日结明细中另列，实收合计不包含它。",
+      "why": "说明测试交易在收银产品中的票据及会计处理。"
+    },
+    {
+      "id": "hold.63851153ef5f40ed",
+      "truth": "product",
+      "text": "面单核验器支持从当日发件中随机抽取五十张，按网点把不合规项发回站长。",
+      "why": "产品负责样本抽取、核验和分发整改清单。"
+    },
+    {
+      "id": "hold.4ecda027fbd142b0",
+      "truth": "product",
+      "text": "撤回排队申请后，分配给申请人的临时柜码立即失效。前台可在操作日志按柜号查询撤回人。",
+      "why": "描述撤回后权限失效及日志检索。"
+    },
+    {
+      "id": "hold.7d0b011a6d1e417a",
+      "truth": "product",
+      "text": "录音棚的连通测试通过后会自动撤掉测试音，推子回到原位，耳机仍静音。",
+      "why": "音频设备测试完成后的三项状态变化。"
+    },
+    {
+      "id": "hold.b8d5f0fd245047b0",
+      "truth": "product",
+      "text": "转播车换机位前，值班员按清单核对两路信号。任一路缺声，切换台都会撤回预切指令。",
+      "why": "说明值班员的切换流程和设备安全拦截。"
+    },
+    {
+      "id": "hold.5c0c9fba42dd4674",
+      "truth": "design",
+      "text": "测试标准停用这一块从在编和已归档的单子各找一张，按原链接打开附件，两个结果分开登记供版本评审。",
+      "why": "选择不同单据状态对比附件可读性以评价版本。"
+    },
+    {
+      "id": "hold.4979151ae4844492",
+      "truth": "design",
+      "text": "连通测试先把推子放到非零位，耳机静音开与关各来一次，前后位置和声音状态对不上的标进缺陷单。",
+      "why": "专门准备初值和静音组合，按结果登记异常。"
+    },
+    {
+      "id": "hold.e21fce20b94642e9",
+      "truth": "product",
+      "text": "自提袋贴有两张标签时，以最后打印的那张为准。扫描旧签会显示新签尾号，店员可据此换签。",
+      "why": "解释实体袋标签替换后的识别反馈。"
+    },
+    {
+      "id": "hold.2c519c9e23f845d8",
+      "truth": "product",
+      "text": "本周的备用车名单按线路轮换。调度员可以把缺席司机替换掉，系统保留替换前后的排班供月底算薪。",
+      "why": "业务留存由排班和算薪流程需要。"
+    },
+    {
+      "id": "hold.49d1c79553b24972",
+      "truth": "design",
+      "text": "号码租用每轮结束都从测试数据管理器归还，发过短信的号码另做标记，不给下一轮混用。",
+      "why": "规定多轮验证间的资源回收和数据隔离。"
+    },
+    {
+      "id": "hold.40cbf746d00345a3",
+      "truth": "design",
+      "text": "用例导入要带两行同名的，一行改编号、一行沿用旧编号。只记录哪行出现覆盖提示，其他列本轮不看。",
+      "why": "限定输入差异与观察范围，用于检查导入冲突判断。"
+    },
+    {
+      "id": "hold.5f030015765b4ea6",
+      "truth": "design",
+      "text": "纸盒各放一张就行，第二盒故意用短纸。把自检前后的面板各拍一张，短纸通过却不亮灯就退回这个版本。",
+      "why": "刻意布置异常和采集凭据来判断版本。"
+    },
+    {
+      "id": "hold.5bc91bff1a894fee",
+      "truth": "design",
+      "text": "Make the fifth label a reprint, then move it to sixth place. Compare the two reader queues to catch a counting error.",
+      "why": "安排重印件恰好跨过抽取边界来发现计数错误。"
+    },
+    {
+      "id": "hold.68e5448fcc2f4ba7",
+      "truth": "design",
+      "text": "Give the seating chart two families and one seat too few. Use the hand-drawn plan to score how the update handles standby passengers.",
+      "why": "创建座位不足条件并给出人工参照结果以评估更新。"
+    },
+    {
+      "id": "hold.c1f6a1896d964571",
+      "truth": "product",
+      "text": "从用例库删除一条用例不会改动已经签发的报告，报告详情仍能展开当时的步骤。",
+      "why": "明确用例删除与历史报告内容的独立保存。"
+    },
+    {
+      "id": "hold.26e48b7bd34f45c0",
+      "truth": "product",
+      "text": "To compare scans, pin the first page as a reference. The viewer outlines marks present on only one copy.",
+      "why": "描述扫描查看器的基准页和差异标识。"
+    },
+    {
+      "id": "hold.1357461186b04cc6",
+      "truth": "product",
+      "text": "先扫箱码，再扫货位。两次扫描的仓号不一致时，手持机会响两声，货品仍留在待上架区。",
+      "why": "陈述仓库上架操作及设备反馈。"
+    },
+    {
+      "id": "hold.18763af9b0594107",
+      "truth": "design",
+      "text": "月卡续期拿一月三十一日做起点，平年闰年各走一遍，两个二月的最后一天都要对得上。",
+      "why": "指定容易出错的日期和年份组合来检验续费计算。"
+    },
+    {
+      "id": "hold.fe4b045457514ef6",
+      "truth": "product",
+      "text": "With split fares on, the first rider to book pays any spare cent. The receipt shows the split.",
+      "why": "说明分摊余数归属和收据展示。"
+    },
+    {
+      "id": "hold.ab234d57b8bd471b",
+      "truth": "product",
+      "text": "导播台的声画对齐功能会各取片头、片尾十秒，只要一处超过两帧就亮黄灯。",
+      "why": "内建对齐功能自行选取片段并发出黄灯提示。"
+    },
+    {
+      "id": "hold.afbd41864794469d",
+      "truth": "product",
+      "text": "工位屏上的剩余时长按秒倒数，降到零仍未扫码的工单会转入异常池，班长能从那里重新派发。",
+      "why": "倒计时和路由是正常车间流程。"
+    },
+    {
+      "id": "hold.7ef365ecc1b84bea",
+      "truth": "product",
+      "text": "On the night shift, scan the seal twice. The drawer opens only if the two readings match.",
+      "why": "双读一致是夜班打开钱柜的业务条件。"
+    },
+    {
+      "id": "hold.71077f29154f49e8",
+      "truth": "design",
+      "text": "Leave one void unpaired at close just for this run. Save its tab number and use it to check the morning queue.",
+      "why": "为本轮特留未配对作废单，追查次日列表是否准确。"
+    },
+    {
+      "id": "hold.a98a536a85c54565",
+      "truth": "design",
+      "text": "这轮换机位先断主路声音，再换成只断备路，最后两路都断，逐次记下预切指令有没有撤回。",
+      "why": "用刻意组合的失声条件检查拦截效果。"
+    },
+    {
+      "id": "hold.8b8bc2d8f5014340",
+      "truth": "product",
+      "text": "When you clone a test case, its attachments go with it. Run history stays with the original.",
+      "why": "说明用例管理软件复制时的关联对象处理。"
+    },
+    {
+      "id": "hold.9a6c63aff66644ca",
+      "truth": "product",
+      "text": "The seating chart groups families first, then fills the remaining seats from the standby list in order.",
+      "why": "座位分配的先后规则。"
+    },
+    {
+      "id": "hold.94b5f6a7f56143e9",
+      "truth": "design",
+      "text": "Split the same shift around three breaks, then enter it as one block. Count any difference in rounded hours against the patch.",
+      "why": "刻意改变输入拆分方式，比较补丁计算结果。"
+    },
+    {
+      "id": "hold.8a7037f7f0ad4b68",
+      "truth": "product",
+      "text": "名单里的孩子分到校内、校外两组。每组先抽一人试讲，缺席就按抽签顺序递补。",
+      "why": "抽签与递补是试讲活动的业务规则。"
+    },
+    {
+      "id": "hold.bd99944d7963433a",
+      "truth": "design",
+      "text": "零重件改动只看分拣口补扫前后，故意留一件过夜不扫，明天用它来查日报有没有漏收。",
+      "why": "人为保留异常包裹以验证日终清单。"
+    },
+    {
+      "id": "hold.3a1a2104cf86495e",
+      "truth": "design",
+      "text": "Cut the scale feed once before the weight lands and once just after. Note which carton the station held in each run for release review.",
+      "why": "选择故障注入时机并留存结果供发布评估。"
+    },
+    {
+      "id": "hold.50134d3f69fc4597",
+      "truth": "product",
+      "text": "在测试数据管理器里选择“归还”，租用的号码立即释放，已发出的短信保留到当晚。",
+      "why": "归还操作及号码和短信的生命周期属于产品规则。"
+    },
+    {
+      "id": "hold.fcb926db37134fff",
+      "truth": "design",
+      "text": "终端升级后拿两笔等额交易，一笔走测试、一笔实收，日结只多一笔的金额才算过。",
+      "why": "用相同金额的双交易构造可直接核算的升级检查。"
+    },
+    {
+      "id": "hold.2efdac946c164e31",
+      "truth": "design",
+      "text": "给录制器的回放断言故意填错一位，再换成正确值，两次侧栏截图放一起，排除旧图残留。",
+      "why": "主动引入一次失败再恢复输入，以观察界面是否残留。"
+    },
+    {
+      "id": "hold.aa068c7425a44d2a",
+      "truth": "design",
+      "text": "少传一份答卷，先记下那个座位号再点‘交卷核对’。只要补收名单不是单独这一席，今天的交付就先停。",
+      "why": "制造缺失输入并限定通过时唯一可接受的结果。"
+    },
+    {
+      "id": "hold.80018fa5a2e44340",
+      "truth": "design",
+      "text": "退保金额别拿页面自己的明细当依据。找两份天数不同的短险，用费率表单独算到分，最后只比到账数。",
+      "why": "指定独立计算来源及比对终点来判断系统计算。"
+    },
+    {
+      "id": "hold.56751a8922494d42",
+      "truth": "design",
+      "text": "银行文件分成三份，依次只改对方账号、只改金额、两者都不动。销账这一块的结论就看三份里哪份被自动认领。",
+      "why": "将字段组合设置成三组对照材料来评价实现。"
+    },
+    {
+      "id": "hold.ee465fc1afd6473a",
+      "truth": "product",
+      "text": "运营后台每晚合并同一手机号的积分流水。冲正行与原交易成对展示，方便门店核账。",
+      "why": "按手机号归并、配对展示均是产品内置处理。"
+    },
+    {
+      "id": "hold.8acc163571e94480",
+      "truth": "product",
+      "text": "勾选“同时比较”后，每种纸张都会配上全部油墨色卡，色差最大的三组单独列在上方。",
+      "why": "完整组合和排序是印刷比色工具生成的业务结果。"
+    },
+    {
+      "id": "hold.13ee33219c854e28",
+      "truth": "design",
+      "text": "导播台这轮只用片头错三帧、片尾错三帧的两条片子，哪条没亮黄灯都先别把新版推到演播厅。",
+      "why": "为发布决策特意分开布置错位位置并定义否决条件。"
+    },
+    {
+      "id": "hold.d08bf251be3d4959",
+      "truth": "design",
+      "text": "夜间合并先挑一条有冲正、一条没冲正的手机号流水，将合并前的余额另算一遍，天亮后拿它判定新算法有没有多记。",
+      "why": "专为审核算法准备两类流水和独立计算基准。"
+    },
+    {
+      "id": "hold.91ee5b7d1d3a499d",
+      "truth": "product",
+      "text": "租车还车单会保留交车与收车两组照片。定损员可以锁住相同角度，滑动查看新增划痕。",
+      "why": "两组照片的对照用于真实业务定损。"
+    },
+    {
+      "id": "hold.aa206a167c854ab6",
+      "truth": "design",
+      "text": "新旧目录各放同一个药品编码，改包装、改名称、两者都改各留一行。并排截图时只认第一列橙色标记，别把字号变化算进去。",
+      "why": "安排输入组合、截取并指定识别依据来检查对照功能。"
+    },
+    {
+      "id": "hold.c72ca63f06ed40e3",
+      "truth": "product",
+      "text": "The editor picks one frame per cut and puts the frames side by side for the colorist.",
+      "why": "自动按剪切点选帧供调色师查看。"
+    },
+    {
+      "id": "hold.788a67c60d864549",
+      "truth": "design",
+      "text": "左右声道测试的回放改完，看左侧漏听和右侧漏听各一轮，两轮都要能单独回放，串到对耳的直接打回。",
+      "why": "分别安排左右侧漏听并为新版本规定回放判断条件。"
+    },
+    {
+      "id": "hold.e80d2ca9be7d4c7b",
+      "truth": "design",
+      "text": "还车单升级前固定两组照片和相机角度，升级后重复滑动，拿旧版同位置截图作底，偏出边框的单独标出来。",
+      "why": "将旧版截图用作升级后的受控对照以找显示偏差。"
+    },
+    {
+      "id": "hold.d73a30f023574402",
+      "truth": "product",
+      "text": "网点盘点完成后请保留原始磅单。复核员以磅单净重为准，超出容差的批次转仓库主管。",
+      "why": "说明仓库盘点中人员留存凭证、确定差异和上报的职责。"
+    },
+    {
+      "id": "hold.efa4ba1406c94330",
+      "truth": "design",
+      "text": "For split fares, use a total that leaves a cent over. Swap the booking order and check who gets the extra cent both times.",
+      "why": "特选有余数的总价，交换顺序核查分摊行为。"
+    },
+    {
+      "id": "hold.cc6892402529440c",
+      "truth": "product",
+      "text": "探针测试页按地区列出往返耗时。连续三次超时，地图上的站点才变灰。",
+      "why": "探针测试页提供的地域统计及站点状态规则。"
+    },
+    {
+      "id": "hold.86b1a6d3e3934661",
+      "truth": "product",
+      "text": "酒店房控的灯带测试按房间号顺次亮灯。工程部可以暂停队列，单独重跑某一间。",
+      "why": "酒店工程部使用的灯带测试是产品功能。"
+    },
+    {
+      "id": "hold.db64a62b4ea147ae",
+      "truth": "design",
+      "text": "灯带测试这一版在首间、中间和末间各暂停一回，单间重跑之后看下一盏亮的是不是原队列的后继。",
+      "why": "安排三个暂停位置来检查手动重跑后的队列恢复。"
+    },
+    {
+      "id": "hold.6225a96a8c84475d",
+      "truth": "product",
+      "text": "After each class the kiosk wipes saved names and reloads the school logo for the next group.",
+      "why": "自助终端课后自动清除姓名并恢复图标。"
+    },
+    {
+      "id": "hold.b43c8004000b4ffd",
+      "truth": "design",
+      "text": "争议页这次改动，留一组终端号不同的双扣，另一组只动授权时间，蓝色标记要分开看。",
+      "why": "人为构造两个隔离变化的输入以判断改版是否正确。"
+    }
+  ]
+}

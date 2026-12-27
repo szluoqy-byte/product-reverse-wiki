@@ -1,0 +1,5010 @@
+{
+  "format": "audit.v1",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "items": [
+    {
+      "id": "cap.001",
+      "dimension": "capabilities",
+      "label": "网站接入方可在其他页面的 iframe 中嵌入公开预约页",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 105,
+        "end": 115,
+        "anchor": "allow_iframe_embedding()"
+      }
+    },
+    {
+      "id": "cap.002",
+      "dimension": "capabilities",
+      "label": "客户可按服务分类浏览并选择可约项目",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_type_step.php",
+        "start": 56,
+        "end": 69,
+        "anchor": "echo '<optgroup label=\"' . e($group_label) . '\">';"
+      }
+    },
+    {
+      "id": "cap.003",
+      "dimension": "capabilities",
+      "label": "客户可在预约前查看项目时长、价格及地点等服务信息",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 1001,
+        "end": 1015,
+        "anchor": "additionalInfoParts.push(`${lang('price')}: ${Number(service.price).toFixed(2)} ${App.Utils.String.escapeHtml(service.currency)}`);"
+      }
+    },
+    {
+      "id": "cap.004",
+      "dimension": "capabilities",
+      "label": "客户可从能提供所选项目的人员中指定服务人员",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 373,
+        "end": 391,
+        "anchor": "$selectProvider.append(new Option(provider.first_name + ' ' + provider.last_name, provider.id));"
+      }
+    },
+    {
+      "id": "cap.005",
+      "dimension": "capabilities",
+      "label": "客户可选择“任意服务人员”，由系统为所选时段匹配可接单人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 624,
+        "end": 634,
+        "anchor": "$appointment['id_users_provider'] = $this->search_any_provider($appointment['id_services'], $date, $hour);"
+      }
+    },
+    {
+      "id": "cap.006",
+      "dimension": "capabilities",
+      "label": "客户可从带有服务或人员参数的专属链接开始预约",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 199,
+        "end": 224,
+        "anchor": "const selectedProviderId = App.Utils.Url.queryParam('provider');"
+      }
+    },
+    {
+      "id": "cap.007",
+      "dimension": "capabilities",
+      "label": "预约页可使用链接参数预填客户联系资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 263,
+        "end": 284,
+        "anchor": "prefillFromQueryParam('#phone-number', 'phone');"
+      }
+    },
+    {
+      "id": "cap.008",
+      "dimension": "capabilities",
+      "label": "客户可在月历中辨认可约日期并选日查询",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 373,
+        "end": 393,
+        "anchor": "unavailableDates.map((unavailableDate) => new Date(unavailableDate + 'T00:00')),"
+      }
+    },
+    {
+      "id": "cap.009",
+      "dimension": "capabilities",
+      "label": "客户可用带日期的预约链接预选月历中可用的一天",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 395,
+        "end": 407,
+        "anchor": "App.Utils.UI.setDateTimePickerValue($selectDate, dateQueryParamMoment.toDate());"
+      }
+    },
+    {
+      "id": "cap.010",
+      "dimension": "capabilities",
+      "label": "客户可从当日可约时刻中选定预约时间",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 554,
+        "end": 558,
+        "anchor": "$availableHours.on('click', '.available-hour', (event) => {"
+      }
+    },
+    {
+      "id": "cap.011",
+      "dimension": "capabilities",
+      "label": "客户可选择时区查看可约时刻",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 103,
+        "end": 123,
+        "anchor": ".tz(selectedTimezone);"
+      }
+    },
+    {
+      "id": "cap.012",
+      "dimension": "capabilities",
+      "label": "客户可随预约填写联系方式、自定义资料和预约备注",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 849,
+        "end": 870,
+        "anchor": "custom_field_1: $customField1.val(),"
+      }
+    },
+    {
+      "id": "cap.013",
+      "dimension": "capabilities",
+      "label": "客户可选择在浏览器记住或清除联系资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 1145,
+        "end": 1159,
+        "anchor": "clearCustomerInfo();"
+      }
+    },
+    {
+      "id": "cap.014",
+      "dimension": "capabilities",
+      "label": "客户可在最终确认前核对所选服务、人员、时段及费用",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 772,
+        "end": 794,
+        "anchor": "$('#appointment-details').html(`"
+      }
+    },
+    {
+      "id": "cap.015",
+      "dimension": "capabilities",
+      "label": "客户可打开并同意预约服务条款",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_final_step.php",
+        "start": 57,
+        "end": 67,
+        "anchor": "<?= strtr(lang('read_and_agree_to_terms_and_conditions'), ["
+      }
+    },
+    {
+      "id": "cap.016",
+      "dimension": "capabilities",
+      "label": "客户可打开并同意预约隐私政策",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_final_step.php",
+        "start": 69,
+        "end": 79,
+        "anchor": "<?= strtr(lang('read_and_agree_to_privacy_policy'), ["
+      }
+    },
+    {
+      "id": "cap.017",
+      "dimension": "capabilities",
+      "label": "客户可在公开预约页打开 Cookie 告知内容",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 83,
+        "end": 100,
+        "anchor": "'data-bs-target': '#cookie-notice-modal',"
+      }
+    },
+    {
+      "id": "cap.018",
+      "dimension": "capabilities",
+      "label": "客户可从预约页访问已配置的法律声明和网站主体信息链接",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_footer.php",
+        "start": 17,
+        "end": 25,
+        "anchor": "<a href=\"<?= e($imprint_url) ?>\" target=\"_blank\"><?= lang('imprint') ?></a>"
+      }
+    },
+    {
+      "id": "cap.019",
+      "dimension": "capabilities",
+      "label": "客户可在预约确认时按页面要求完成图形验证码或 ALTCHA 验证",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_final_step.php",
+        "start": 26,
+        "end": 48,
+        "anchor": "<?php if (setting('altcha_enabled') === '1'): ?>"
+      }
+    },
+    {
+      "id": "cap.020",
+      "dimension": "capabilities",
+      "label": "客户可在线提交新预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 548,
+        "end": 568,
+        "anchor": "$appointment_id = $this->appointments_model->save($appointment);"
+      }
+    },
+    {
+      "id": "cap.021",
+      "dimension": "capabilities",
+      "label": "客户可查看预约登记成功提示并返回预约页",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_confirmation.php",
+        "start": 11,
+        "end": 25,
+        "anchor": "<h3 class=\"text-success fw-semibold mb-4\"><?= lang('appointment_registered') ?></h3>"
+      }
+    },
+    {
+      "id": "cap.022",
+      "dimension": "capabilities",
+      "label": "客户可从确认页打开预填预约信息的 Google 日历页面",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_confirmation.php",
+        "start": 27,
+        "end": 34,
+        "anchor": ") ?>\" id=\"add-to-google-calendar\" class=\"btn btn-outline-primary px-4 py-2\" target=\"_blank\">"
+      }
+    },
+    {
+      "id": "cap.023",
+      "dimension": "capabilities",
+      "label": "客户可在管理页调出已有预约及其客户资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 930,
+        "end": 955,
+        "anchor": "$selectService.val(appointment.id_services).trigger('change');"
+      }
+    },
+    {
+      "id": "cap.024",
+      "dimension": "capabilities",
+      "label": "客户可自助改约并提交对原预约的修改",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 863,
+        "end": 884,
+        "anchor": "data.appointment_hash = vars('appointment_data').hash;"
+      }
+    },
+    {
+      "id": "cap.025",
+      "dimension": "capabilities",
+      "label": "客户可在管理页填写取消原因并取消预约",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 570,
+        "end": 590,
+        "anchor": "$cancelAppointmentForm.submit();"
+      }
+    },
+    {
+      "id": "cap.026",
+      "dimension": "capabilities",
+      "label": "客户可在开放自助删除时申请删除自己的个人资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/booking.js",
+        "start": 613,
+        "end": 632,
+        "anchor": "App.Http.Booking.deletePersonalInformation(vars('customer_token'));"
+      }
+    },
+    {
+      "id": "cap.027",
+      "dimension": "capabilities",
+      "label": "调用方可在预约提交之外单独登记客户同意记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Consents.php",
+        "start": 62,
+        "end": 84,
+        "anchor": "$consent['id'] = $this->consents_model->save($consent);"
+      }
+    },
+    {
+      "id": "cap.028",
+      "dimension": "capabilities",
+      "label": "后台用户可用用户名和密码登录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Login.php",
+        "start": 130,
+        "end": 152,
+        "anchor": "$user_data = $this->accounts->check_login($username, $password);"
+      }
+    },
+    {
+      "id": "cap.029",
+      "dimension": "capabilities",
+      "label": "已关联目录的后台用户可使用 LDAP 账户登录",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ldap_client.php",
+        "start": 69,
+        "end": 84,
+        "anchor": "$user_bind = @ldap_bind($connection, $user['ldap_dn'], $password);"
+      }
+    },
+    {
+      "id": "cap.030",
+      "dimension": "capabilities",
+      "label": "后台用户可退出当前会话",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Logout.php",
+        "start": 26,
+        "end": 39,
+        "anchor": "$this->session->sess_destroy();"
+      }
+    },
+    {
+      "id": "cap.031",
+      "dimension": "capabilities",
+      "label": "忘记密码的用户可用用户名和邮箱申请重置邮件",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Recovery.php",
+        "start": 128,
+        "end": 145,
+        "anchor": "$this->email_messages->send_password_reset_link($reset_link, $reset_data['email'], $settings);"
+      }
+    },
+    {
+      "id": "cap.032",
+      "dimension": "capabilities",
+      "label": "用户可经邮件中的重置链接设置新密码",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Recovery.php",
+        "start": 282,
+        "end": 300,
+        "anchor": "$this->accounts->reset_password_with_token($token, $password);"
+      }
+    },
+    {
+      "id": "cap.033",
+      "dimension": "capabilities",
+      "label": "后台用户可更新自己的姓名、联系方式等账户资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/account.js",
+        "start": 131,
+        "end": 152,
+        "anchor": "email: $email.val(),"
+      }
+    },
+    {
+      "id": "cap.034",
+      "dimension": "capabilities",
+      "label": "后台用户可更改自己的登录名并在保存前获知重名提示",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/account.js",
+        "start": 181,
+        "end": 190,
+        "anchor": "App.Http.Account.validateUsername(vars('user_id'), username).done((response) => {"
+      }
+    },
+    {
+      "id": "cap.035",
+      "dimension": "capabilities",
+      "label": "后台用户可在个人账户页更改登录密码",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 130,
+        "end": 140,
+        "anchor": "$this->verify_current_password(request('current_password', ''));"
+      }
+    },
+    {
+      "id": "cap.036",
+      "dimension": "capabilities",
+      "label": "后台用户可保存自己的语言及时区偏好",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 140,
+        "end": 147,
+        "anchor": "'timezone' => $account['timezone'],"
+      }
+    },
+    {
+      "id": "cap.037",
+      "dimension": "capabilities",
+      "label": "后台用户可选择个人默认日历视图",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/account.php",
+        "start": 136,
+        "end": 142,
+        "anchor": "<select id=\"calendar-view\" class=\"form-select required\">"
+      }
+    },
+    {
+      "id": "cap.038",
+      "dimension": "capabilities",
+      "label": "后台用户可在账户页选择是否接收预约通知",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/account.php",
+        "start": 171,
+        "end": 183,
+        "anchor": "<input class=\"form-check-input\" id=\"notifications\" type=\"checkbox\">"
+      }
+    },
+    {
+      "id": "cap.039",
+      "dimension": "capabilities",
+      "label": "访问者可切换当前页面语言",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/lang.js",
+        "start": 62,
+        "end": 68,
+        "anchor": "App.Http.Localization.changeLanguage(language).done(() => document.location.reload());"
+      }
+    },
+    {
+      "id": "cap.040",
+      "dimension": "capabilities",
+      "label": "后台用户可通过“关于”页查看当前版本",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/about.php",
+        "start": 23,
+        "end": 33,
+        "anchor": "<?= config('version') ?>"
+      }
+    },
+    {
+      "id": "cap.041",
+      "dimension": "capabilities",
+      "label": "后台用户可在“关于”页浏览产品博客的最新文章",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/about.php",
+        "start": 37,
+        "end": 59,
+        "anchor": "<?= e($post['title']) ?>"
+      }
+    },
+    {
+      "id": "cap.042",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找客户档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 410,
+        "end": 420,
+        "anchor": "App.Http.Customers.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.043",
+      "dimension": "capabilities",
+      "label": "后台可新增客户档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 97,
+        "end": 105,
+        "anchor": "$customers.on('click', '#add-customer', () => {"
+      }
+    },
+    {
+      "id": "cap.044",
+      "dimension": "capabilities",
+      "label": "后台可修改已有客户档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 112,
+        "end": 120,
+        "anchor": "$customers.on('click', '#edit-customer', () => {"
+      }
+    },
+    {
+      "id": "cap.045",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的客户档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 216,
+        "end": 222,
+        "anchor": "App.Http.Customers.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.046",
+      "dimension": "capabilities",
+      "label": "后台可从客户档案查看该客户的预约并跳转到相应日历记录",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/customers.js",
+        "start": 353,
+        "end": 373,
+        "anchor": "'href': App.Utils.Url.siteUrl(`calendar/reschedule/${appointment.hash}`),"
+      }
+    },
+    {
+      "id": "cap.047",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找服务分类",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 173,
+        "end": 182,
+        "anchor": "App.Http.ServiceCategories.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.048",
+      "dimension": "capabilities",
+      "label": "后台可新增服务分类",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 81,
+        "end": 89,
+        "anchor": "$serviceCategories.on('click', '#add-service-category', () => {"
+      }
+    },
+    {
+      "id": "cap.049",
+      "dimension": "capabilities",
+      "label": "后台可修改已有服务分类",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 96,
+        "end": 104,
+        "anchor": "$serviceCategories.on('click', '#edit-service-category', () => {"
+      }
+    },
+    {
+      "id": "cap.050",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的服务分类",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/service_categories.js",
+        "start": 229,
+        "end": 235,
+        "anchor": "App.Http.ServiceCategories.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.051",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找服务项目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 421,
+        "end": 431,
+        "anchor": "App.Http.Services.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.052",
+      "dimension": "capabilities",
+      "label": "后台可新增服务项目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 108,
+        "end": 116,
+        "anchor": "$services.on('click', '#add-service', () => {"
+      }
+    },
+    {
+      "id": "cap.053",
+      "dimension": "capabilities",
+      "label": "后台可修改已有服务项目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 188,
+        "end": 196,
+        "anchor": "$services.on('click', '#edit-service', () => {"
+      }
+    },
+    {
+      "id": "cap.054",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的服务项目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 262,
+        "end": 268,
+        "anchor": "App.Http.Services.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.055",
+      "dimension": "capabilities",
+      "label": "后台可把服务项目归入指定服务分类",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 151,
+        "end": 164,
+        "anchor": "id_service_categories: $serviceCategoryId.val() || undefined,"
+      }
+    },
+    {
+      "id": "cap.056",
+      "dimension": "capabilities",
+      "label": "后台可为项目设置价格和币种",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 151,
+        "end": 158,
+        "anchor": "price: $price.val(),"
+      }
+    },
+    {
+      "id": "cap.057",
+      "dimension": "capabilities",
+      "label": "后台可维护向客户展示的服务介绍和地点",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 151,
+        "end": 159,
+        "anchor": "location: $location.val(),"
+      }
+    },
+    {
+      "id": "cap.058",
+      "dimension": "capabilities",
+      "label": "后台可设置服务项目的默认日历颜色",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 151,
+        "end": 162,
+        "anchor": "color: App.Components.ColorSelection.getColor($color),"
+      }
+    },
+    {
+      "id": "cap.059",
+      "dimension": "capabilities",
+      "label": "后台可设置服务时长和相邻可选时刻的间隔",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 152,
+        "end": 162,
+        "anchor": "slot_interval: $slotInterval.val(),"
+      }
+    },
+    {
+      "id": "cap.060",
+      "dimension": "capabilities",
+      "label": "后台可按服务项目设置同一时段可接待的人数",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/services.php",
+        "start": 108,
+        "end": 122,
+        "anchor": "<input id=\"attendants-number\" class=\"form-control required\" type=\"number\" min=\"1\">"
+      }
+    },
+    {
+      "id": "cap.061",
+      "dimension": "capabilities",
+      "label": "后台可将服务项目设为私有，使其从公开预约候选中隐藏",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 342,
+        "end": 356,
+        "anchor": "$this->db->where('services.is_private', false);"
+      }
+    },
+    {
+      "id": "cap.062",
+      "dimension": "capabilities",
+      "label": "后台可指定哪些服务人员提供某个项目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 163,
+        "end": 176,
+        "anchor": "service.providers.push($(checkboxEl).attr('data-id'));"
+      }
+    },
+    {
+      "id": "cap.063",
+      "dimension": "capabilities",
+      "label": "后台可获取预选服务或服务人员的专属预约链接",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/services.js",
+        "start": 386,
+        "end": 404,
+        "anchor": "'?service=' + encodeURIComponent(service.id) + '&provider=' + encodeURIComponent(serviceProviderId),"
+      }
+    },
+    {
+      "id": "cap.064",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找管理员账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/admins.js",
+        "start": 403,
+        "end": 413,
+        "anchor": "App.Http.Admins.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.065",
+      "dimension": "capabilities",
+      "label": "后台可新增管理员账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/admins.js",
+        "start": 135,
+        "end": 143,
+        "anchor": "$admins.on('click', '#add-admin', () => {"
+      }
+    },
+    {
+      "id": "cap.066",
+      "dimension": "capabilities",
+      "label": "后台可修改已有管理员账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/admins.js",
+        "start": 151,
+        "end": 159,
+        "anchor": "$admins.on('click', '#edit-admin', () => {"
+      }
+    },
+    {
+      "id": "cap.067",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的管理员账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/admins.js",
+        "start": 268,
+        "end": 274,
+        "anchor": "App.Http.Admins.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.068",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找秘书账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 443,
+        "end": 453,
+        "anchor": "App.Http.Secretaries.search(keyword, filterLimit).done((response) => {"
+      }
+    },
+    {
+      "id": "cap.069",
+      "dimension": "capabilities",
+      "label": "后台可新增秘书账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 138,
+        "end": 146,
+        "anchor": "$secretaries.on('click', '#add-secretary', () => {"
+      }
+    },
+    {
+      "id": "cap.070",
+      "dimension": "capabilities",
+      "label": "后台可修改已有秘书账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 157,
+        "end": 165,
+        "anchor": "$secretaries.on('click', '#edit-secretary', () => {"
+      }
+    },
+    {
+      "id": "cap.071",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的秘书账户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 297,
+        "end": 303,
+        "anchor": "App.Http.Secretaries.destroy(id).done(() => {"
+      }
+    },
+    {
+      "id": "cap.072",
+      "dimension": "capabilities",
+      "label": "后台可为秘书分配所负责的服务人员",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/secretaries.js",
+        "start": 218,
+        "end": 237,
+        "anchor": "secretary.providers.push($(checkbox).attr('data-id'));"
+      }
+    },
+    {
+      "id": "cap.073",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找服务人员档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 519,
+        "end": 529,
+        "anchor": "App.Http.Providers.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.074",
+      "dimension": "capabilities",
+      "label": "后台可新增服务人员档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 106,
+        "end": 114,
+        "anchor": "$providers.on('click', '#add-provider', () => {"
+      }
+    },
+    {
+      "id": "cap.075",
+      "dimension": "capabilities",
+      "label": "后台可修改已有服务人员档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 134,
+        "end": 142,
+        "anchor": "$providers.on('click', '#edit-provider', () => {"
+      }
+    },
+    {
+      "id": "cap.076",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的服务人员档案",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 301,
+        "end": 307,
+        "anchor": "App.Http.Providers.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.077",
+      "dimension": "capabilities",
+      "label": "后台可为服务人员设置登录名或更改其登录密码",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 204,
+        "end": 228,
+        "anchor": "provider.settings.password = $password.val();"
+      }
+    },
+    {
+      "id": "cap.078",
+      "dimension": "capabilities",
+      "label": "后台可在人员资料中关联 LDAP 目录条目的 DN",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 189,
+        "end": 205,
+        "anchor": "ldap_dn: $ldapDn.val(),"
+      }
+    },
+    {
+      "id": "cap.079",
+      "dimension": "capabilities",
+      "label": "后台可为服务人员设置是否接收通知",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 200,
+        "end": 210,
+        "anchor": "notifications: Number($notifications.prop('checked')),"
+      }
+    },
+    {
+      "id": "cap.080",
+      "dimension": "capabilities",
+      "label": "后台可将服务人员设为私有，使其从公开预约候选中隐藏",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 669,
+        "end": 683,
+        "anchor": "$this->db->where('users.is_private', false);"
+      }
+    },
+    {
+      "id": "cap.081",
+      "dimension": "capabilities",
+      "label": "后台可为单个服务人员设置每周工作计划",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 200,
+        "end": 209,
+        "anchor": "working_plan: JSON.stringify(workingPlan),"
+      }
+    },
+    {
+      "id": "cap.082",
+      "dimension": "capabilities",
+      "label": "后台可在个人工作计划中安排工间休息",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/providers.php",
+        "start": 312,
+        "end": 325,
+        "anchor": "<button type=\"button\" class=\"add-break btn btn-primary\">"
+      }
+    },
+    {
+      "id": "cap.083",
+      "dimension": "capabilities",
+      "label": "后台可把个人工作计划重置为公司的工作计划",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/providers.js",
+        "start": 255,
+        "end": 262,
+        "anchor": "workingPlanManager.setup(companyWorkingPlan);"
+      }
+    },
+    {
+      "id": "cap.084",
+      "dimension": "capabilities",
+      "label": "后台可为服务人员添加指定日期范围的排班例外",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/working_plan.js",
+        "start": 588,
+        "end": 593,
+        "anchor": "App.Components.WorkingPlanExceptionsModal.add().done((workingPlanException) => {"
+      }
+    },
+    {
+      "id": "cap.085",
+      "dimension": "capabilities",
+      "label": "后台可修改已有的人员排班例外",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/working_plan.js",
+        "start": 602,
+        "end": 611,
+        "anchor": "App.Components.WorkingPlanExceptionsModal.edit(workingPlanException).done("
+      }
+    },
+    {
+      "id": "cap.086",
+      "dimension": "capabilities",
+      "label": "后台可移除人员的排班例外",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 283,
+        "end": 300,
+        "anchor": "App.Http.Calendar.deleteWorkingPlanException(exception.id, providerId, successCallback);"
+      }
+    },
+    {
+      "id": "cap.087",
+      "dimension": "capabilities",
+      "label": "后台可将排班例外设为停工日或指定临时工作和休息时间",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/working_plan_exceptions_modal.js",
+        "start": 180,
+        "end": 195,
+        "anchor": "breaks: isNonWorkingDay ? [] : getBreaks(),"
+      }
+    },
+    {
+      "id": "cap.088",
+      "dimension": "capabilities",
+      "label": "后台可在常规日历中按日、周或月查看日程",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1333,
+        "end": 1343,
+        "anchor": "right: 'timeGridDay,timeGridWeek,dayGridMonth',"
+      }
+    },
+    {
+      "id": "cap.089",
+      "dimension": "capabilities",
+      "label": "后台可在表格日历中按日期和服务人员分栏对照日程",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_table_view.js",
+        "start": 1403,
+        "end": 1415,
+        "anchor": "const $providerColumn = $('<div/>', {class: 'provider-column'}).appendTo($dateColumn);"
+      }
+    },
+    {
+      "id": "cap.090",
+      "dimension": "capabilities",
+      "label": "后台可按人员或项目筛选日历，也可查看全部",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1270,
+        "end": 1297,
+        "anchor": "$selectFilterItem.append(new Option(lang('all'), FILTER_TYPE_ALL, true, true));"
+      }
+    },
+    {
+      "id": "cap.091",
+      "dimension": "capabilities",
+      "label": "后台可在人员日历中查看工作时间以外的时段及工间休息",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1040,
+        "end": 1055,
+        "anchor": "events.push(...createWorkHoursUnavailability(calendarDate, dayPlan, viewEnd));"
+      }
+    },
+    {
+      "id": "cap.092",
+      "dimension": "capabilities",
+      "label": "后台可在日历查看全局封锁的时段及备注",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 319,
+        "end": 333,
+        "anchor": "...createPopoverRow('name', data.name || '-'),"
+      }
+    },
+    {
+      "id": "cap.093",
+      "dimension": "capabilities",
+      "label": "后台可点开日历事件查看预约时间、状态和相关人员",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 283,
+        "end": 294,
+        "anchor": "...createPopoverRow('status', data.status || '-'),"
+      }
+    },
+    {
+      "id": "cap.094",
+      "dimension": "capabilities",
+      "label": "后台可从预约详情打开客户或服务人员地址的地图链接",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 30,
+        "end": 43,
+        "anchor": "href: 'https://google.com/maps/place/' + data.join(','),"
+      }
+    },
+    {
+      "id": "cap.095",
+      "dimension": "capabilities",
+      "label": "后台用户可从预约详情打开拨号或邮件应用联系客户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 292,
+        "end": 303,
+        "anchor": "renderPhoneIcon(customer.phone_number),"
+      }
+    },
+    {
+      "id": "cap.096",
+      "dimension": "capabilities",
+      "label": "后台可打开预约所附的视频会议链接",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 264,
+        "end": 279,
+        "anchor": "href: data.meeting_link,"
+      }
+    },
+    {
+      "id": "cap.097",
+      "dimension": "capabilities",
+      "label": "后台可从含预约标识的链接直接定位到日历编辑窗口",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 1380,
+        "end": 1384,
+        "anchor": "populateAppointmentModal(vars('edit_appointment'));"
+      }
+    },
+    {
+      "id": "cap.098",
+      "dimension": "capabilities",
+      "label": "后台可从日历为客户新建预约",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 257,
+        "end": 277,
+        "anchor": "$insertAppointment.on('click', () => {"
+      }
+    },
+    {
+      "id": "cap.099",
+      "dimension": "capabilities",
+      "label": "后台可在新建预约时检索并选用已有客户",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 343,
+        "end": 364,
+        "anchor": "$customerId.val(customer.id);"
+      }
+    },
+    {
+      "id": "cap.100",
+      "dimension": "capabilities",
+      "label": "后台可在安排预约时同时登记新客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 366,
+        "end": 379,
+        "anchor": "$customer['id'] = $this->customers_model->save($customer);"
+      }
+    },
+    {
+      "id": "cap.101",
+      "dimension": "capabilities",
+      "label": "后台可为已有预约更换服务项目或服务人员",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 100,
+        "end": 122,
+        "anchor": "appointment.id = $appointmentId.val();"
+      }
+    },
+    {
+      "id": "cap.102",
+      "dimension": "capabilities",
+      "label": "后台可从状态列表中选择预约状态",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/appointments_modal.php",
+        "start": 138,
+        "end": 147,
+        "anchor": "<?php foreach ($appointment_status_options as $appointment_status_option): ?>"
+      }
+    },
+    {
+      "id": "cap.103",
+      "dimension": "capabilities",
+      "label": "后台可为单次预约记录备注",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 106,
+        "end": 117,
+        "anchor": "notes: $appointmentNotes.val(),"
+      }
+    },
+    {
+      "id": "cap.104",
+      "dimension": "capabilities",
+      "label": "后台可为单次预约指定日历颜色",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 106,
+        "end": 117,
+        "anchor": "color: App.Components.ColorSelection.getColor($appointmentColor),"
+      }
+    },
+    {
+      "id": "cap.105",
+      "dimension": "capabilities",
+      "label": "后台可手动填写预约地点和会议链接",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/appointments_modal.php",
+        "start": 123,
+        "end": 135,
+        "anchor": "<input id=\"appointment-meeting-link\" class=\"form-control\" placeholder=\"https://\">"
+      }
+    },
+    {
+      "id": "cap.106",
+      "dimension": "capabilities",
+      "label": "后台可选择保存预约时是否向相关人员发送通知",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 196,
+        "end": 214,
+        "anchor": "isUpdate ? lang('notify_users_on_update_question') : lang('notify_users_on_create_question'),"
+      }
+    },
+    {
+      "id": "cap.107",
+      "dimension": "capabilities",
+      "label": "后台遇到人员日程冲突时可决定放弃或继续保存预约",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/appointments_modal.js",
+        "start": 227,
+        "end": 245,
+        "anchor": "promptNotifyUsersAndSave(true);"
+      }
+    },
+    {
+      "id": "cap.108",
+      "dimension": "capabilities",
+      "label": "后台可在日历上拖动预约，同步调整起止时间",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 585,
+        "end": 596,
+        "anchor": "function handleAppointmentDrop(info, eventData) {"
+      }
+    },
+    {
+      "id": "cap.109",
+      "dimension": "capabilities",
+      "label": "后台可拖动预约边界调整结束时间",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 489,
+        "end": 494,
+        "anchor": "function handleAppointmentResize(info, eventData) {"
+      }
+    },
+    {
+      "id": "cap.110",
+      "dimension": "capabilities",
+      "label": "后台可通过更新提示撤销刚才的预约时间调整",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 598,
+        "end": 615,
+        "anchor": "{label: lang('undo'), function: undoFunction},"
+      }
+    },
+    {
+      "id": "cap.111",
+      "dimension": "capabilities",
+      "label": "后台可从日历删除预约，并可选择附带取消原因发送通知",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 367,
+        "end": 383,
+        "anchor": "App.Http.Calendar.deleteAppointment(appointmentId, reason, true).done(() => {"
+      }
+    },
+    {
+      "id": "cap.112",
+      "dimension": "capabilities",
+      "label": "后台可在日历中新增指定人员的不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/unavailabilities_modal.js",
+        "start": 104,
+        "end": 118,
+        "anchor": "App.Layouts.Backend.displayNotification(lang('unavailability_saved'));"
+      }
+    },
+    {
+      "id": "cap.113",
+      "dimension": "capabilities",
+      "label": "后台可编辑已登记不可用时段的人员和备注",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 195,
+        "end": 212,
+        "anchor": "$unavailabilitiesModal.find('.modal-header h3').text(lang('edit_unavailability_title'));"
+      }
+    },
+    {
+      "id": "cap.114",
+      "dimension": "capabilities",
+      "label": "后台可在日历上移动人员不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 627,
+        "end": 633,
+        "anchor": "function handleUnavailabilityDrop(info, eventData) {"
+      }
+    },
+    {
+      "id": "cap.115",
+      "dimension": "capabilities",
+      "label": "后台可拖动边界调整人员不可用时段的时长",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 523,
+        "end": 531,
+        "anchor": "function handleUnavailabilityResize(info, eventData) {"
+      }
+    },
+    {
+      "id": "cap.116",
+      "dimension": "capabilities",
+      "label": "后台可撤销刚才对人员不可用时段的时间调整",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 635,
+        "end": 655,
+        "anchor": "{label: lang('undo'), function: undoFunction},"
+      }
+    },
+    {
+      "id": "cap.117",
+      "dimension": "capabilities",
+      "label": "不可用时段发生冲突时，后台可选择继续封锁该时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 143,
+        "end": 163,
+        "anchor": "saveUnavailability(unavailability, successCallback, errorCallback, true);"
+      }
+    },
+    {
+      "id": "cap.118",
+      "dimension": "capabilities",
+      "label": "后台可在日历删除人员不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_default_view.js",
+        "start": 330,
+        "end": 344,
+        "anchor": "App.Http.Calendar.deleteUnavailability(data.id).done(() => {"
+      }
+    },
+    {
+      "id": "cap.119",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 209,
+        "end": 218,
+        "anchor": "App.Http.BlockedPeriods.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.120",
+      "dimension": "capabilities",
+      "label": "后台可新增全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 86,
+        "end": 94,
+        "anchor": "$blockedPeriods.on('click', '#add-blocked-period', () => {"
+      }
+    },
+    {
+      "id": "cap.121",
+      "dimension": "capabilities",
+      "label": "后台可修改已有全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 104,
+        "end": 112,
+        "anchor": "$blockedPeriods.on('click', '#edit-blocked-period', () => {"
+      }
+    },
+    {
+      "id": "cap.122",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/blocked_periods.js",
+        "start": 265,
+        "end": 271,
+        "anchor": "App.Http.BlockedPeriods.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.123",
+      "dimension": "capabilities",
+      "label": "后台可维护机构名称、联系邮箱和网站",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/general_settings.php",
+        "start": 36,
+        "end": 62,
+        "anchor": "<input id=\"company-email\" data-field=\"company_email\" class=\"required form-control\">"
+      }
+    },
+    {
+      "id": "cap.124",
+      "dimension": "capabilities",
+      "label": "后台可上传、预览或移除机构标志",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/general_settings.js",
+        "start": 131,
+        "end": 149,
+        "anchor": "$companyLogoPreview.attr('src', base64);"
+      }
+    },
+    {
+      "id": "cap.125",
+      "dimension": "capabilities",
+      "label": "后台可设置机构配色和页面主题",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/general_settings.php",
+        "start": 98,
+        "end": 124,
+        "anchor": "<select id=\"theme\" data-field=\"theme\" class=\"form-select\">"
+      }
+    },
+    {
+      "id": "cap.126",
+      "dimension": "capabilities",
+      "label": "后台可设置日期时间格式和每周起始日",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/general_settings.php",
+        "start": 150,
+        "end": 177,
+        "anchor": "<select class=\"form-select\" id=\"time-format\" data-field=\"time_format\">"
+      }
+    },
+    {
+      "id": "cap.127",
+      "dimension": "capabilities",
+      "label": "后台可设置系统默认语言和时区",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/general_settings.php",
+        "start": 197,
+        "end": 222,
+        "anchor": "'id=\"default-timezone\" data-field=\"default_timezone\" class=\"form-select required\"',"
+      }
+    },
+    {
+      "id": "cap.128",
+      "dimension": "capabilities",
+      "label": "后台可制定公司每周营业时间及休息安排",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/business_settings.js",
+        "start": 66,
+        "end": 87,
+        "anchor": "name: 'company_working_plan',"
+      }
+    },
+    {
+      "id": "cap.129",
+      "dimension": "capabilities",
+      "label": "后台可将一份工作计划批量应用至全部服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Business_settings.php",
+        "start": 129,
+        "end": 148,
+        "anchor": "$this->providers_model->set_setting($provider['id'], 'working_plan', $working_plan);"
+      }
+    },
+    {
+      "id": "cap.130",
+      "dimension": "capabilities",
+      "label": "后台可设置客户预约或改期所需的最短提前时间",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/business_settings.php",
+        "start": 97,
+        "end": 108,
+        "anchor": "<input id=\"book-advance-timeout\" data-field=\"book_advance_timeout\" class=\"form-control\""
+      }
+    },
+    {
+      "id": "cap.131",
+      "dimension": "capabilities",
+      "label": "后台可设置未来可预约的天数上限",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/business_settings.php",
+        "start": 112,
+        "end": 123,
+        "anchor": "<input id=\"future-booking-limit\" data-field=\"future_booking_limit\" class=\"form-control\""
+      }
+    },
+    {
+      "id": "cap.132",
+      "dimension": "capabilities",
+      "label": "后台可维护预约状态的候选列表",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/business_settings.js",
+        "start": 89,
+        "end": 94,
+        "anchor": "name: 'appointment_status_options',"
+      }
+    },
+    {
+      "id": "cap.133",
+      "dimension": "capabilities",
+      "label": "后台可选择预约资料中哪些标准字段显示、哪些必填",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 89,
+        "end": 108,
+        "anchor": "data-field=\"require_email\">"
+      }
+    },
+    {
+      "id": "cap.134",
+      "dimension": "capabilities",
+      "label": "后台可给预约表单的自定义字段命名并设置显示与必填状态",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 262,
+        "end": 281,
+        "anchor": "data-field=\"label_custom_field_<?= $i ?>\""
+      }
+    },
+    {
+      "id": "cap.135",
+      "dimension": "capabilities",
+      "label": "后台可开启或关闭向客户发送预约通知",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 300,
+        "end": 312,
+        "anchor": "data-field=\"customer_notifications\">"
+      }
+    },
+    {
+      "id": "cap.136",
+      "dimension": "capabilities",
+      "label": "后台可配置是否按预约关系限制员工查阅客户资料",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Permissions.php",
+        "start": 61,
+        "end": 82,
+        "anchor": "$limit_customer_access = setting('limit_customer_access');"
+      }
+    },
+    {
+      "id": "cap.137",
+      "dimension": "capabilities",
+      "label": "后台可设置客户提交预约前是否需要验证码",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 332,
+        "end": 344,
+        "anchor": "data-field=\"require_captcha\">"
+      }
+    },
+    {
+      "id": "cap.138",
+      "dimension": "capabilities",
+      "label": "后台可控制预约页是否列出“任意服务人员”选项",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 348,
+        "end": 360,
+        "anchor": "data-field=\"display_any_provider\">"
+      }
+    },
+    {
+      "id": "cap.139",
+      "dimension": "capabilities",
+      "label": "后台可控制预约页是否显示后台登录入口",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 364,
+        "end": 376,
+        "anchor": "data-field=\"display_login_button\">"
+      }
+    },
+    {
+      "id": "cap.140",
+      "dimension": "capabilities",
+      "label": "后台可配置是否提供客户自助删除个人资料的入口",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 381,
+        "end": 393,
+        "anchor": "data-field=\"display_delete_personal_information\">"
+      }
+    },
+    {
+      "id": "cap.141",
+      "dimension": "capabilities",
+      "label": "后台可暂停在线预约并设置停用期间的提示",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/booking_settings.php",
+        "start": 397,
+        "end": 419,
+        "anchor": "data-field=\"disable_booking\">"
+      }
+    },
+    {
+      "id": "cap.142",
+      "dimension": "capabilities",
+      "label": "后台可编辑 Cookie 告知内容并选择是否显示",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 105,
+        "end": 113,
+        "anchor": "name: 'cookie_notice_content',"
+      }
+    },
+    {
+      "id": "cap.143",
+      "dimension": "capabilities",
+      "label": "后台可维护服务条款并控制其在预约页的显示",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 115,
+        "end": 123,
+        "anchor": "name: 'terms_and_conditions_content',"
+      }
+    },
+    {
+      "id": "cap.144",
+      "dimension": "capabilities",
+      "label": "后台可维护隐私政策并控制其在预约页的显示",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 125,
+        "end": 133,
+        "anchor": "name: 'privacy_policy_content',"
+      }
+    },
+    {
+      "id": "cap.145",
+      "dimension": "capabilities",
+      "label": "后台可配置法律声明和网站主体信息的链接",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 135,
+        "end": 143,
+        "anchor": "name: 'legal_notice_url',"
+      }
+    },
+    {
+      "id": "cap.146",
+      "dimension": "capabilities",
+      "label": "后台可设置客户数据保留天数",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/legal_settings.js",
+        "start": 145,
+        "end": 150,
+        "anchor": "name: 'data_retention_days',"
+      }
+    },
+    {
+      "id": "cap.147",
+      "dimension": "capabilities",
+      "label": "系统可按通知设置向客户发送新预约或预约变更邮件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 75,
+        "end": 95,
+        "anchor": "$subject = $manage_mode ? lang('appointment_details_changed') : lang('appointment_booked');"
+      }
+    },
+    {
+      "id": "cap.148",
+      "dimension": "capabilities",
+      "label": "系统可按个人偏好向相关工作人员发送预约安排邮件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 105,
+        "end": 125,
+        "anchor": "$subject = $manage_mode ? lang('appointment_details_changed') : lang('appointment_added_to_your_plan');"
+      }
+    },
+    {
+      "id": "cap.149",
+      "dimension": "capabilities",
+      "label": "系统可将预约取消及取消原因以邮件通知相关人员",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Notifications.php",
+        "start": 255,
+        "end": 274,
+        "anchor": "$this->CI->email_messages->send_appointment_deleted("
+      }
+    },
+    {
+      "id": "cap.150",
+      "dimension": "capabilities",
+      "label": "收件人可按自己的时区查看预约邮件中的起止时间",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 83,
+        "end": 100,
+        "anchor": "$appointment_start->setTimezone($custom_timezone);"
+      }
+    },
+    {
+      "id": "cap.151",
+      "dimension": "capabilities",
+      "label": "收件人可从预约邮件中查看已指定的预约状态",
+      "source": {
+        "repo": "app",
+        "path": "application/views/emails/appointment_saved_email.php",
+        "start": 466,
+        "end": 475,
+        "anchor": "<?= e($appointment['status']) ?>"
+      }
+    },
+    {
+      "id": "cap.152",
+      "dimension": "capabilities",
+      "label": "客户可从附有会议地址的预约邮件打开会议链接",
+      "source": {
+        "repo": "app",
+        "path": "application/views/emails/appointment_saved_email.php",
+        "start": 507,
+        "end": 520,
+        "anchor": "href=\"<?= e($appointment['meeting_link']) ?>\""
+      }
+    },
+    {
+      "id": "cap.153",
+      "dimension": "capabilities",
+      "label": "收件人可使用预约邮件中的日历邀请文件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 111,
+        "end": 119,
+        "anchor": "$php_mailer->addStringAttachment($ics_stream, 'invitation.ics', PHPMailer::ENCODING_BASE64, 'text/calendar');"
+      }
+    },
+    {
+      "id": "cap.154",
+      "dimension": "capabilities",
+      "label": "后台可设置 Google 日历同步功能和应用接入信息",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/google_calendar_settings.php",
+        "start": 43,
+        "end": 56,
+        "anchor": "data-field=\"google_sync_feature\">"
+      }
+    },
+    {
+      "id": "cap.155",
+      "dimension": "capabilities",
+      "label": "后台可控制确认页是否显示添加到 Google 日历的入口",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/google_calendar_settings.php",
+        "start": 96,
+        "end": 106,
+        "anchor": "data-field=\"display_add_to_google_calendar\">"
+      }
+    },
+    {
+      "id": "cap.156",
+      "dimension": "capabilities",
+      "label": "后台可为选中的服务人员授权关联 Google 日历",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 90,
+        "end": 103,
+        "anchor": "const authUrl = App.Utils.Url.siteUrl('google/oauth/' + $('#select-filter-item').val());"
+      }
+    },
+    {
+      "id": "cap.157",
+      "dimension": "capabilities",
+      "label": "后台可选定 Google 账户中的具体同步日历",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 165,
+        "end": 186,
+        "anchor": "App.Http.Google.selectGoogleCalendar(providerId, googleCalendarId).done(() => {"
+      }
+    },
+    {
+      "id": "cap.158",
+      "dimension": "capabilities",
+      "label": "后台可手动触发服务人员的 Google 日历同步",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 199,
+        "end": 207,
+        "anchor": "App.Http.Google.syncWithGoogle(providerId)"
+      }
+    },
+    {
+      "id": "cap.159",
+      "dimension": "capabilities",
+      "label": "后台可停用服务人员的 Google 日历同步",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 137,
+        "end": 152,
+        "anchor": "App.Http.Google.disableProviderSync(provider.id);"
+      }
+    },
+    {
+      "id": "cap.160",
+      "dimension": "capabilities",
+      "label": "系统可将已连接 Google 日历中的忙碌事件转为本地不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 426,
+        "end": 439,
+        "anchor": "$CI->unavailabilities_model->save($local_event);"
+      }
+    },
+    {
+      "id": "cap.161",
+      "dimension": "capabilities",
+      "label": "后台可设置允许连接的 CalDAV 主机",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/caldav_settings.php",
+        "start": 41,
+        "end": 49,
+        "anchor": "<textarea id=\"caldav-allowed-hosts\" data-field=\"caldav_allowed_hosts\""
+      }
+    },
+    {
+      "id": "cap.162",
+      "dimension": "capabilities",
+      "label": "后台可把服务人员连接到指定 CalDAV 日历",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 79,
+        "end": 92,
+        "anchor": "$provider['settings']['caldav_sync'] = true;"
+      }
+    },
+    {
+      "id": "cap.163",
+      "dimension": "capabilities",
+      "label": "后台可手动触发服务人员的 CalDAV 日历同步",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 403,
+        "end": 413,
+        "anchor": "App.Http.Caldav.syncWithCaldav(providerId)"
+      }
+    },
+    {
+      "id": "cap.164",
+      "dimension": "capabilities",
+      "label": "后台可停用服务人员的 CalDAV 同步",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_sync.js",
+        "start": 384,
+        "end": 395,
+        "anchor": "App.Http.Caldav.disableProviderSync(provider.id);"
+      }
+    },
+    {
+      "id": "cap.165",
+      "dimension": "capabilities",
+      "label": "系统可将 CalDAV 日历的忙碌事件转为本地不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 349,
+        "end": 360,
+        "anchor": "$CI->unavailabilities_model->save($local_event);"
+      }
+    },
+    {
+      "id": "cap.166",
+      "dimension": "capabilities",
+      "label": "系统可将同步区间内的 CalDAV 重复日程展开为各次事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 402,
+        "end": 417,
+        "anchor": "$expanded_vcalendar = $vcalendar->expand(new DateTime($start_date_time), new DateTime($end_date_time));"
+      }
+    },
+    {
+      "id": "cap.167",
+      "dimension": "capabilities",
+      "label": "系统可在保存预约时自动写入已启用同步的外部日历",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 65,
+        "end": 87,
+        "anchor": "$this->CI->google_sync->update_appointment($appointment, $provider, $service, $customer, $settings);"
+      }
+    },
+    {
+      "id": "cap.168",
+      "dimension": "capabilities",
+      "label": "系统可在删除预约时同步移除关联的外部日历事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 107,
+        "end": 125,
+        "anchor": "$this->CI->google_sync->delete_appointment($provider, $appointment['id_google_calendar']);"
+      }
+    },
+    {
+      "id": "cap.169",
+      "dimension": "capabilities",
+      "label": "系统可把新建或修改的个人不可用时段同步到外部日历",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 137,
+        "end": 156,
+        "anchor": "$this->CI->google_sync->update_unavailability($provider, $unavailability);"
+      }
+    },
+    {
+      "id": "cap.170",
+      "dimension": "capabilities",
+      "label": "系统可在解除个人不可用时段时移除对应的外部日历事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Synchronization.php",
+        "start": 174,
+        "end": 192,
+        "anchor": "$this->CI->caldav_sync->delete_event($provider, $unavailability['id_caldav_calendar']);"
+      }
+    },
+    {
+      "id": "cap.171",
+      "dimension": "capabilities",
+      "label": "系统可在同步时将外部日历中已关联事件的时间变更写回本地日程",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 248,
+        "end": 270,
+        "anchor": "$local_event['start_datetime'] = $caldav_event_start->format('Y-m-d H:i:s');"
+      }
+    },
+    {
+      "id": "cap.172",
+      "dimension": "capabilities",
+      "label": "系统可在同步时移除 Google 日历已删除事件对应的本地日程",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 325,
+        "end": 335,
+        "anchor": "$events_model->delete($local_event['id']);"
+      }
+    },
+    {
+      "id": "cap.173",
+      "dimension": "capabilities",
+      "label": "系统可在同步时移除 CalDAV 已取消事件对应的本地日程",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 231,
+        "end": 236,
+        "anchor": "throw new Exception('Event is cancelled, remove the record from Easy!Appointments.');"
+      }
+    },
+    {
+      "id": "cap.174",
+      "dimension": "capabilities",
+      "label": "服务人员可把外部日历事件标为空闲，让同步解除关联的本地不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 253,
+        "end": 260,
+        "anchor": "strcasecmp((string) $google_event->getTransparency(), 'transparent') === 0"
+      }
+    },
+    {
+      "id": "cap.175",
+      "dimension": "capabilities",
+      "label": "后台可设置是否为同步到 Google 日历的预约生成 Meet 链接",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/google_calendar_settings.php",
+        "start": 83,
+        "end": 94,
+        "anchor": "data-field=\"google_meet_link_generation\">"
+      }
+    },
+    {
+      "id": "cap.176",
+      "dimension": "capabilities",
+      "label": "启用 Google Meet 后，系统可为同步的预约生成视频会议链接",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 247,
+        "end": 264,
+        "anchor": "$appointment['meeting_link'] = $meeting_link;"
+      }
+    },
+    {
+      "id": "cap.177",
+      "dimension": "capabilities",
+      "label": "后台可在集成设置中开启或关闭 Jitsi",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/jitsi_settings.php",
+        "start": 41,
+        "end": 49,
+        "anchor": "data-field=\"jitsi_enabled\">"
+      }
+    },
+    {
+      "id": "cap.178",
+      "dimension": "capabilities",
+      "label": "启用 Jitsi 后，系统可为在线预约生成 Jitsi 会议链接",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 513,
+        "end": 516,
+        "anchor": "$appointment['meeting_link'] = $this->jitsi_client->generate_link();"
+      }
+    },
+    {
+      "id": "cap.179",
+      "dimension": "capabilities",
+      "label": "后台可配置并启用 LDAP 目录接入",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/ldap_settings.php",
+        "start": 41,
+        "end": 63,
+        "anchor": "data-field=\"ldap_is_active\">"
+      }
+    },
+    {
+      "id": "cap.180",
+      "dimension": "capabilities",
+      "label": "后台可自定义 LDAP 搜索过滤条件与字段映射",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/ldap_settings.php",
+        "start": 98,
+        "end": 114,
+        "anchor": "data-field=\"ldap_field_mapping\"></textarea>"
+      }
+    },
+    {
+      "id": "cap.181",
+      "dimension": "capabilities",
+      "label": "后台可将 LDAP 过滤条件或字段映射还原为默认值",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/ldap_settings.js",
+        "start": 153,
+        "end": 164,
+        "anchor": "const defaultFieldMapping = vars('ldap_default_field_mapping');"
+      }
+    },
+    {
+      "id": "cap.182",
+      "dimension": "capabilities",
+      "label": "后台可从 LDAP 目录检索人员条目",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/ldap_settings.js",
+        "start": 118,
+        "end": 138,
+        "anchor": "App.Http.LdapSettings.search(keyword).done((entries) => {"
+      }
+    },
+    {
+      "id": "cap.183",
+      "dimension": "capabilities",
+      "label": "后台可选择本地角色并提交 LDAP 人员导入",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/components/ldap_import_modal.js",
+        "start": 127,
+        "end": 143,
+        "anchor": "httpClient.store(user).done(() => {"
+      }
+    },
+    {
+      "id": "cap.184",
+      "dimension": "capabilities",
+      "label": "后台可为预约页面设置 Google Analytics 统计标识",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/google_analytics_settings.php",
+        "start": 35,
+        "end": 43,
+        "anchor": "class=\"form-control\" data-field=\"google_analytics_code\">"
+      }
+    },
+    {
+      "id": "cap.185",
+      "dimension": "capabilities",
+      "label": "后台可设置 Matomo 统计地址和站点编号",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/matomo_analytics_settings.php",
+        "start": 35,
+        "end": 54,
+        "anchor": "<input id=\"matomo-analytics-site-id\" data-field=\"matomo_analytics_site_id\""
+      }
+    },
+    {
+      "id": "cap.186",
+      "dimension": "capabilities",
+      "label": "后台可配置 ALTCHA 作为表单验证码方案",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/altcha_settings.php",
+        "start": 42,
+        "end": 62,
+        "anchor": "data-field=\"altcha_enabled\">"
+      }
+    },
+    {
+      "id": "cap.187",
+      "dimension": "capabilities",
+      "label": "后台可调整 ALTCHA 的数值上限和有效期",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/altcha_settings.php",
+        "start": 82,
+        "end": 100,
+        "anchor": "data-field=\"altcha_expires\" min=\"60\" max=\"3600\">"
+      }
+    },
+    {
+      "id": "cap.188",
+      "dimension": "capabilities",
+      "label": "后台可在 ALTCHA 设置页生成用于配置的新密钥",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/altcha_settings.js",
+        "start": 100,
+        "end": 105,
+        "anchor": "App.Http.AltchaSettings.generateKey().done((response) => {"
+      }
+    },
+    {
+      "id": "cap.189",
+      "dimension": "capabilities",
+      "label": "后台可为外部程序接入设置 API 令牌",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/api_settings.php",
+        "start": 35,
+        "end": 42,
+        "anchor": "<input id=\"api-token\" class=\"form-control\" data-field=\"api_token\">"
+      }
+    },
+    {
+      "id": "cap.190",
+      "dimension": "capabilities",
+      "label": "后台可按关键词查找 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 297,
+        "end": 307,
+        "anchor": "App.Http.Webhooks.search(keyword, filterLimit).then((response) => {"
+      }
+    },
+    {
+      "id": "cap.191",
+      "dimension": "capabilities",
+      "label": "后台可新增 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 83,
+        "end": 91,
+        "anchor": "$webhooks.on('click', '#add-webhook', () => {"
+      }
+    },
+    {
+      "id": "cap.192",
+      "dimension": "capabilities",
+      "label": "后台可修改已有 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 148,
+        "end": 156,
+        "anchor": "$webhooks.on('click', '#edit-webhook', () => {"
+      }
+    },
+    {
+      "id": "cap.193",
+      "dimension": "capabilities",
+      "label": "后台可删除选定的 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/pages/webhooks.js",
+        "start": 205,
+        "end": 211,
+        "anchor": "App.Http.Webhooks.destroy(id).then(() => {"
+      }
+    },
+    {
+      "id": "cap.194",
+      "dimension": "capabilities",
+      "label": "后台可为 Webhook 选择预约、客户等业务对象的保存或删除事件",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 89,
+        "end": 108,
+        "anchor": "WEBHOOK_APPOINTMENT_DELETE,"
+      }
+    },
+    {
+      "id": "cap.195",
+      "dimension": "capabilities",
+      "label": "外部系统可通过 Webhook 接收订阅事件及相关业务数据",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Webhooks_client.php",
+        "start": 85,
+        "end": 92,
+        "anchor": "'action' => $action,"
+      }
+    },
+    {
+      "id": "cap.196",
+      "dimension": "capabilities",
+      "label": "接入方可按服务项目、人员和日期独立查询可约时刻",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Availabilities_api_v1.php",
+        "start": 57,
+        "end": 76,
+        "anchor": "$available_hours = $this->availability->get_available_hours($date, $service, $provider);"
+      }
+    },
+    {
+      "id": "cap.197",
+      "dimension": "capabilities",
+      "label": "接入方可按服务名称、客户信息等关键词查找预约",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Appointments_model.php",
+        "start": 485,
+        "end": 502,
+        "anchor": "->or_like('services.name', $keyword)"
+      }
+    },
+    {
+      "id": "cap.198",
+      "dimension": "capabilities",
+      "label": "接入方可筛选指定日期或起止区间的预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 66,
+        "end": 86,
+        "anchor": "$where['DATE(start_datetime) >='] = (new DateTime($from))->format('Y-m-d');"
+      }
+    },
+    {
+      "id": "cap.199",
+      "dimension": "capabilities",
+      "label": "接入方可按服务项目、服务人员或客户筛选预约名单",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 90,
+        "end": 114,
+        "anchor": "? $this->appointments_model->get($where, $limit, $offset, $order_by)"
+      }
+    },
+    {
+      "id": "cap.200",
+      "dimension": "capabilities",
+      "label": "接入方可按关键词查找人员不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Unavailabilities_model.php",
+        "start": 324,
+        "end": 346,
+        "anchor": "->where('is_unavailability', true)"
+      }
+    },
+    {
+      "id": "cap.201",
+      "dimension": "capabilities",
+      "label": "接入方可查询指定日期范围内的全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 66,
+        "end": 82,
+        "anchor": "? $this->blocked_periods_model->get($where, $limit, $offset, $order_by)"
+      }
+    },
+    {
+      "id": "cap.202",
+      "dimension": "capabilities",
+      "label": "接入方可用起止日期中的关键词检索排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Working_plan_exceptions_model.php",
+        "start": 263,
+        "end": 276,
+        "anchor": "->like('start_date', $keyword)"
+      }
+    },
+    {
+      "id": "cap.203",
+      "dimension": "capabilities",
+      "label": "接入方可按人员和日期区间查找排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 56,
+        "end": 82,
+        "anchor": "$where['id_users_provider'] = (int) $provider_id;"
+      }
+    },
+    {
+      "id": "cap.204",
+      "dimension": "capabilities",
+      "label": "接入方可获取附带关联服务、人员和客户信息的预约集合",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 147,
+        "end": 164,
+        "anchor": "$appointment['customer'] = $this->customers_model->find("
+      }
+    },
+    {
+      "id": "cap.205",
+      "dimension": "capabilities",
+      "label": "接入方可随服务人员信息一并获取其提供的服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Providers_model.php",
+        "start": 796,
+        "end": 811,
+        "anchor": "'services' => $this->db"
+      }
+    },
+    {
+      "id": "cap.206",
+      "dimension": "capabilities",
+      "label": "接入方可随秘书信息一并获取其负责的服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Secretaries_model.php",
+        "start": 615,
+        "end": 630,
+        "anchor": "'providers' => $this->db"
+      }
+    },
+    {
+      "id": "cap.207",
+      "dimension": "capabilities",
+      "label": "接入方可随服务项目信息一并获取所属分类",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Services_model.php",
+        "start": 477,
+        "end": 489,
+        "anchor": "'category' => $this->db"
+      }
+    },
+    {
+      "id": "cap.208",
+      "dimension": "capabilities",
+      "label": "接入方可随不可用时段一并获取对应的服务人员资料",
+      "source": {
+        "repo": "app",
+        "path": "application/models/Unavailabilities_model.php",
+        "start": 400,
+        "end": 412,
+        "anchor": "'provider' => $this->db"
+      }
+    },
+    {
+      "id": "cap.209",
+      "dimension": "capabilities",
+      "label": "接入方可按多个支持的字段对记录升序或降序排列",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Api.php",
+        "start": 210,
+        "end": 229,
+        "anchor": "$direction = $direction_operator === '-' ? 'DESC' : 'ASC';"
+      }
+    },
+    {
+      "id": "cap.210",
+      "dimension": "capabilities",
+      "label": "接入方可按页读取资源集合",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Api.php",
+        "start": 176,
+        "end": 190,
+        "anchor": "return ($page - 1) * $this->request_limit();"
+      }
+    },
+    {
+      "id": "cap.211",
+      "dimension": "capabilities",
+      "label": "接入方可指定所需字段以精简返回记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": "$this->services_model->only($service, $fields);"
+      }
+    },
+    {
+      "id": "cap.212",
+      "dimension": "capabilities",
+      "label": "接入方可查询 API 允许读取的系统设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 58,
+        "end": 74,
+        "anchor": "array_filter($settings, fn($setting) => !in_array($setting['name'], self::PROTECTED_SETTINGS, true)),"
+      }
+    },
+    {
+      "id": "cap.213",
+      "dimension": "capabilities",
+      "label": "接入方可按设置名称写入允许修改的配置值",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 110,
+        "end": 126,
+        "anchor": "setting([$name => $value]);"
+      }
+    },
+    {
+      "id": "io.001",
+      "dimension": "interactions",
+      "label": "GET /api/v1/appointments，查询预约列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 112,
+        "end": 130,
+        "anchor": ": $this->appointments_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.002",
+      "dimension": "interactions",
+      "label": "GET /api/v1/appointments/{id}，按编号读取单条预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 187,
+        "end": 199,
+        "anchor": "$appointment = $this->appointments_model->find($id);"
+      }
+    },
+    {
+      "id": "io.003",
+      "dimension": "interactions",
+      "label": "POST /api/v1/appointments，创建预约并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 223,
+        "end": 231,
+        "anchor": "json_response($created_appointment, 201);"
+      }
+    },
+    {
+      "id": "io.004",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/appointments/{id}，按编号更新预约并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 299,
+        "end": 312,
+        "anchor": "$appointment_id = $this->appointments_model->save($appointment);"
+      }
+    },
+    {
+      "id": "io.005",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/appointments/{id}，按编号删除预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Appointments_api_v1.php",
+        "start": 354,
+        "end": 368,
+        "anchor": "$this->appointments_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.006",
+      "dimension": "interactions",
+      "label": "GET /api/v1/admins，查询管理员列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Admins_api_v1.php",
+        "start": 56,
+        "end": 72,
+        "anchor": ": $this->admins_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.007",
+      "dimension": "interactions",
+      "label": "GET /api/v1/admins/{id}，按编号读取单条管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Admins_api_v1.php",
+        "start": 98,
+        "end": 110,
+        "anchor": "$admin = $this->admins_model->find($id);"
+      }
+    },
+    {
+      "id": "io.008",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admins，创建管理员并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Admins_api_v1.php",
+        "start": 134,
+        "end": 142,
+        "anchor": "json_response($created_admin, 201);"
+      }
+    },
+    {
+      "id": "io.009",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/admins/{id}，按编号更新管理员并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Admins_api_v1.php",
+        "start": 168,
+        "end": 181,
+        "anchor": "$admin_id = $this->admins_model->save($admin);"
+      }
+    },
+    {
+      "id": "io.010",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/admins/{id}，按编号删除管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Admins_api_v1.php",
+        "start": 205,
+        "end": 209,
+        "anchor": "$this->admins_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.011",
+      "dimension": "interactions",
+      "label": "GET /api/v1/service_categories，查询服务分类列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->service_categories_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.012",
+      "dimension": "interactions",
+      "label": "GET /api/v1/service_categories/{id}，按编号读取单条服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 96,
+        "end": 108,
+        "anchor": "$service_category = $this->service_categories_model->find($id);"
+      }
+    },
+    {
+      "id": "io.013",
+      "dimension": "interactions",
+      "label": "POST /api/v1/service_categories，创建服务分类并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 128,
+        "end": 136,
+        "anchor": "json_response($created_service_category, 201);"
+      }
+    },
+    {
+      "id": "io.014",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/service_categories/{id}，按编号更新服务分类并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 162,
+        "end": 175,
+        "anchor": "$service_category_id = $this->service_categories_model->save($service_category);"
+      }
+    },
+    {
+      "id": "io.015",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/service_categories/{id}，按编号删除服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Service_categories_api_v1.php",
+        "start": 199,
+        "end": 203,
+        "anchor": "$this->service_categories_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.016",
+      "dimension": "interactions",
+      "label": "GET /api/v1/customers，查询客户列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->customers_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.017",
+      "dimension": "interactions",
+      "label": "GET /api/v1/customers/{id}，按编号读取单条客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 100,
+        "end": 108,
+        "anchor": "$customer = $this->customers_model->find($id);"
+      }
+    },
+    {
+      "id": "io.018",
+      "dimension": "interactions",
+      "label": "POST /api/v1/customers，创建客户并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 128,
+        "end": 136,
+        "anchor": "json_response($created_customer, 201);"
+      }
+    },
+    {
+      "id": "io.019",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/customers/{id}，按编号更新客户并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 162,
+        "end": 175,
+        "anchor": "$customer_id = $this->customers_model->save($customer);"
+      }
+    },
+    {
+      "id": "io.020",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/customers/{id}，按编号删除客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Customers_api_v1.php",
+        "start": 205,
+        "end": 209,
+        "anchor": "$this->customers_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.021",
+      "dimension": "interactions",
+      "label": "GET /api/v1/providers，查询服务人员列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->providers_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.022",
+      "dimension": "interactions",
+      "label": "GET /api/v1/providers/{id}，按编号读取单条服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 96,
+        "end": 108,
+        "anchor": "$provider = $this->providers_model->find($id);"
+      }
+    },
+    {
+      "id": "io.023",
+      "dimension": "interactions",
+      "label": "POST /api/v1/providers，创建服务人员并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 144,
+        "end": 152,
+        "anchor": "json_response($created_provider, 201);"
+      }
+    },
+    {
+      "id": "io.024",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/providers/{id}，按编号更新服务人员并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 178,
+        "end": 191,
+        "anchor": "$provider_id = $this->providers_model->save($provider);"
+      }
+    },
+    {
+      "id": "io.025",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/providers/{id}，按编号删除服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Providers_api_v1.php",
+        "start": 215,
+        "end": 219,
+        "anchor": "$this->providers_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.026",
+      "dimension": "interactions",
+      "label": "GET /api/v1/secretaries，查询秘书列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Secretaries_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->secretaries_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.027",
+      "dimension": "interactions",
+      "label": "GET /api/v1/secretaries/{id}，按编号读取单条秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Secretaries_api_v1.php",
+        "start": 94,
+        "end": 102,
+        "anchor": "$secretary = $this->secretaries_model->find($id);"
+      }
+    },
+    {
+      "id": "io.028",
+      "dimension": "interactions",
+      "label": "POST /api/v1/secretaries，创建秘书并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Secretaries_api_v1.php",
+        "start": 130,
+        "end": 138,
+        "anchor": "json_response($created_secretary, 201);"
+      }
+    },
+    {
+      "id": "io.029",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/secretaries/{id}，按编号更新秘书并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Secretaries_api_v1.php",
+        "start": 164,
+        "end": 177,
+        "anchor": "$secretary_id = $this->secretaries_model->save($secretary);"
+      }
+    },
+    {
+      "id": "io.030",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/secretaries/{id}，按编号删除秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Secretaries_api_v1.php",
+        "start": 201,
+        "end": 205,
+        "anchor": "$this->secretaries_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.031",
+      "dimension": "interactions",
+      "label": "GET /api/v1/services，查询服务项目列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->services_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.032",
+      "dimension": "interactions",
+      "label": "GET /api/v1/services/{id}，按编号读取单条服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 96,
+        "end": 108,
+        "anchor": "$service = $this->services_model->find($id);"
+      }
+    },
+    {
+      "id": "io.033",
+      "dimension": "interactions",
+      "label": "POST /api/v1/services，创建服务项目并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 128,
+        "end": 136,
+        "anchor": "json_response($created_service, 201);"
+      }
+    },
+    {
+      "id": "io.034",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/services/{id}，按编号更新服务项目并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 162,
+        "end": 175,
+        "anchor": "$service_id = $this->services_model->save($service);"
+      }
+    },
+    {
+      "id": "io.035",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/services/{id}，按编号删除服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Services_api_v1.php",
+        "start": 199,
+        "end": 203,
+        "anchor": "$this->services_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.036",
+      "dimension": "interactions",
+      "label": "GET /api/v1/unavailabilities，查询个人不可用时段列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 54,
+        "end": 70,
+        "anchor": ": $this->unavailabilities_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.037",
+      "dimension": "interactions",
+      "label": "GET /api/v1/unavailabilities/{id}，按编号读取单条个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 96,
+        "end": 108,
+        "anchor": "$unavailability = $this->unavailabilities_model->find($id);"
+      }
+    },
+    {
+      "id": "io.038",
+      "dimension": "interactions",
+      "label": "POST /api/v1/unavailabilities，创建个人不可用时段并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 128,
+        "end": 136,
+        "anchor": "json_response($created_unavailability, 201);"
+      }
+    },
+    {
+      "id": "io.039",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/unavailabilities/{id}，按编号更新个人不可用时段并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 162,
+        "end": 175,
+        "anchor": "$unavailability_id = $this->unavailabilities_model->save($unavailability);"
+      }
+    },
+    {
+      "id": "io.040",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/unavailabilities/{id}，按编号删除个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Unavailabilities_api_v1.php",
+        "start": 199,
+        "end": 203,
+        "anchor": "$this->unavailabilities_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.041",
+      "dimension": "interactions",
+      "label": "GET /api/v1/webhooks，查询 Webhook 订阅列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Webhooks_api_v1.php",
+        "start": 53,
+        "end": 69,
+        "anchor": ": $this->webhooks_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.042",
+      "dimension": "interactions",
+      "label": "GET /api/v1/webhooks/{id}，按编号读取单条 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Webhooks_api_v1.php",
+        "start": 95,
+        "end": 107,
+        "anchor": "$webhook = $this->webhooks_model->find($id);"
+      }
+    },
+    {
+      "id": "io.043",
+      "dimension": "interactions",
+      "label": "POST /api/v1/webhooks，创建 Webhook 订阅并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Webhooks_api_v1.php",
+        "start": 127,
+        "end": 133,
+        "anchor": "json_response($created_webhook, 201);"
+      }
+    },
+    {
+      "id": "io.044",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/webhooks/{id}，按编号更新 Webhook 订阅并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Webhooks_api_v1.php",
+        "start": 159,
+        "end": 170,
+        "anchor": "$webhook_id = $this->webhooks_model->save($webhook);"
+      }
+    },
+    {
+      "id": "io.045",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/webhooks/{id}，按编号删除 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Webhooks_api_v1.php",
+        "start": 192,
+        "end": 194,
+        "anchor": "$this->webhooks_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.046",
+      "dimension": "interactions",
+      "label": "GET /api/v1/blocked_periods，查询全局封锁时段列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 80,
+        "end": 96,
+        "anchor": ": $this->blocked_periods_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.047",
+      "dimension": "interactions",
+      "label": "GET /api/v1/blocked_periods/{id}，按编号读取单条全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 122,
+        "end": 134,
+        "anchor": "$blocked_period = $this->blocked_periods_model->find($id);"
+      }
+    },
+    {
+      "id": "io.048",
+      "dimension": "interactions",
+      "label": "POST /api/v1/blocked_periods，创建全局封锁时段并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 154,
+        "end": 162,
+        "anchor": "json_response($created_blocked_period, 201);"
+      }
+    },
+    {
+      "id": "io.049",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/blocked_periods/{id}，按编号更新全局封锁时段并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 188,
+        "end": 201,
+        "anchor": "$blocked_period_id = $this->blocked_periods_model->save($blocked_period);"
+      }
+    },
+    {
+      "id": "io.050",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/blocked_periods/{id}，按编号删除全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Blocked_periods_api_v1.php",
+        "start": 225,
+        "end": 229,
+        "anchor": "$this->blocked_periods_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.051",
+      "dimension": "interactions",
+      "label": "GET /api/v1/working_plan_exceptions，查询排班例外列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 85,
+        "end": 101,
+        "anchor": ": $this->working_plan_exceptions_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.052",
+      "dimension": "interactions",
+      "label": "GET /api/v1/working_plan_exceptions/{id}，按编号读取单条排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 127,
+        "end": 139,
+        "anchor": "$working_plan_exception = $this->working_plan_exceptions_model->find($id);"
+      }
+    },
+    {
+      "id": "io.053",
+      "dimension": "interactions",
+      "label": "POST /api/v1/working_plan_exceptions，创建排班例外并返回新记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 159,
+        "end": 165,
+        "anchor": "json_response($created_working_plan_exception, 201);"
+      }
+    },
+    {
+      "id": "io.054",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/working_plan_exceptions/{id}，按编号更新排班例外并返回保存结果",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 191,
+        "end": 202,
+        "anchor": "$working_plan_exception_id = $this->working_plan_exceptions_model->save($working_plan_exception);"
+      }
+    },
+    {
+      "id": "io.055",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/working_plan_exceptions/{id}，按编号删除排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Working_plan_exceptions_api_v1.php",
+        "start": 224,
+        "end": 226,
+        "anchor": "$this->working_plan_exceptions_model->delete($id);"
+      }
+    },
+    {
+      "id": "io.056",
+      "dimension": "interactions",
+      "label": "GET /api/v1/settings，查询允许读取的设置列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 58,
+        "end": 74,
+        "anchor": "array_filter($settings, fn($setting) => !in_array($setting['name'], self::PROTECTED_SETTINGS, true)),"
+      }
+    },
+    {
+      "id": "io.057",
+      "dimension": "interactions",
+      "label": "GET /api/v1/settings/{name}，按名称读取设置值",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 85,
+        "end": 99,
+        "anchor": "$value = setting($name);"
+      }
+    },
+    {
+      "id": "io.058",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/settings/{name}，按名称提交 value 变更设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Settings_api_v1.php",
+        "start": 110,
+        "end": 126,
+        "anchor": "setting([$name => $value]);"
+      }
+    },
+    {
+      "id": "io.059",
+      "dimension": "interactions",
+      "label": "GET /api/v1/availabilities，按服务人员、服务项目和日期查询可预约时刻",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/api/v1/Availabilities_api_v1.php",
+        "start": 57,
+        "end": 76,
+        "anchor": "$available_hours = $this->availability->get_available_hours($date, $service, $provider);"
+      }
+    },
+    {
+      "id": "io.060",
+      "dimension": "interactions",
+      "label": "POST /appointments/search，按关键词检索预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Appointments.php",
+        "start": 97,
+        "end": 105,
+        "anchor": "$appointments = $this->appointments_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.061",
+      "dimension": "interactions",
+      "label": "GET /appointments/find，按编号读取单条预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Appointments.php",
+        "start": 199,
+        "end": 219,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.062",
+      "dimension": "interactions",
+      "label": "POST /appointments/store，新增预约，接收 JSON 字符串 appointment",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Appointments.php",
+        "start": 143,
+        "end": 154,
+        "anchor": "$appointment = json_decode(request('appointment'), true);"
+      }
+    },
+    {
+      "id": "io.063",
+      "dimension": "interactions",
+      "label": "POST /appointments/update，修改预约，接收 JSON 字符串 appointment",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Appointments.php",
+        "start": 230,
+        "end": 241,
+        "anchor": "$appointment = json_decode(request('appointment'), true);"
+      }
+    },
+    {
+      "id": "io.064",
+      "dimension": "interactions",
+      "label": "POST /appointments/destroy，按编号删除预约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Appointments.php",
+        "start": 293,
+        "end": 309,
+        "anchor": "$this->appointments_model->delete($appointment_id);"
+      }
+    },
+    {
+      "id": "io.065",
+      "dimension": "interactions",
+      "label": "POST /admins/search，按关键词检索管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 129,
+        "end": 137,
+        "anchor": "$admins = $this->admins_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.066",
+      "dimension": "interactions",
+      "label": "GET /admins/find，按编号读取单条管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 187,
+        "end": 205,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.067",
+      "dimension": "interactions",
+      "label": "POST /admins/store，新增管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 159,
+        "end": 173,
+        "anchor": "$admin_id = $this->admins_model->save($admin);"
+      }
+    },
+    {
+      "id": "io.068",
+      "dimension": "interactions",
+      "label": "POST /admins/update，修改管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 227,
+        "end": 241,
+        "anchor": "$admin_id = $this->admins_model->save($admin);"
+      }
+    },
+    {
+      "id": "io.069",
+      "dimension": "interactions",
+      "label": "POST /admins/destroy，按编号删除管理员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Admins.php",
+        "start": 266,
+        "end": 285,
+        "anchor": "$this->admins_model->delete($admin_id);"
+      }
+    },
+    {
+      "id": "io.070",
+      "dimension": "interactions",
+      "label": "POST /service_categories/search，按关键词检索服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Service_categories.php",
+        "start": 101,
+        "end": 109,
+        "anchor": "$service_categories = $this->service_categories_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.071",
+      "dimension": "interactions",
+      "label": "GET /service_categories/find，按编号读取单条服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Service_categories.php",
+        "start": 155,
+        "end": 177,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.072",
+      "dimension": "interactions",
+      "label": "POST /service_categories/store，新增服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Service_categories.php",
+        "start": 131,
+        "end": 141,
+        "anchor": "$service_category_id = $this->service_categories_model->save($service_category);"
+      }
+    },
+    {
+      "id": "io.073",
+      "dimension": "interactions",
+      "label": "POST /service_categories/update，修改服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Service_categories.php",
+        "start": 199,
+        "end": 209,
+        "anchor": "$service_category_id = $this->service_categories_model->save($service_category);"
+      }
+    },
+    {
+      "id": "io.074",
+      "dimension": "interactions",
+      "label": "POST /service_categories/destroy，按编号删除服务分类",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Service_categories.php",
+        "start": 234,
+        "end": 252,
+        "anchor": "$this->service_categories_model->delete($service_category_id);"
+      }
+    },
+    {
+      "id": "io.075",
+      "dimension": "interactions",
+      "label": "POST /customers/search，按关键词检索客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 193,
+        "end": 201,
+        "anchor": "$customers = $this->customers_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.076",
+      "dimension": "interactions",
+      "label": "GET /customers/find，按编号读取单条客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 144,
+        "end": 168,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.077",
+      "dimension": "interactions",
+      "label": "POST /customers/store，新增客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 270,
+        "end": 280,
+        "anchor": "$customer_id = $this->customers_model->save($customer);"
+      }
+    },
+    {
+      "id": "io.078",
+      "dimension": "interactions",
+      "label": "POST /customers/update，修改客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 307,
+        "end": 321,
+        "anchor": "$customer_id = $this->customers_model->save($customer);"
+      }
+    },
+    {
+      "id": "io.079",
+      "dimension": "interactions",
+      "label": "POST /customers/destroy，按编号删除客户",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Customers.php",
+        "start": 348,
+        "end": 366,
+        "anchor": "$this->customers_model->delete($customer_id);"
+      }
+    },
+    {
+      "id": "io.080",
+      "dimension": "interactions",
+      "label": "POST /providers/search，按关键词检索服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Providers.php",
+        "start": 158,
+        "end": 166,
+        "anchor": "$providers = $this->providers_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.081",
+      "dimension": "interactions",
+      "label": "GET /providers/find，按编号读取单条服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Providers.php",
+        "start": 216,
+        "end": 234,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.082",
+      "dimension": "interactions",
+      "label": "POST /providers/store，新增服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Providers.php",
+        "start": 188,
+        "end": 202,
+        "anchor": "$provider_id = $this->providers_model->save($provider);"
+      }
+    },
+    {
+      "id": "io.083",
+      "dimension": "interactions",
+      "label": "POST /providers/update，修改服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Providers.php",
+        "start": 256,
+        "end": 270,
+        "anchor": "$provider_id = $this->providers_model->save($provider);"
+      }
+    },
+    {
+      "id": "io.084",
+      "dimension": "interactions",
+      "label": "POST /providers/destroy，按编号删除服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Providers.php",
+        "start": 295,
+        "end": 309,
+        "anchor": "$this->providers_model->delete($provider_id);"
+      }
+    },
+    {
+      "id": "io.085",
+      "dimension": "interactions",
+      "label": "POST /secretaries/search，按关键词检索秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Secretaries.php",
+        "start": 143,
+        "end": 151,
+        "anchor": "$secretaries = $this->secretaries_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.086",
+      "dimension": "interactions",
+      "label": "GET /secretaries/find，按编号读取单条秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Secretaries.php",
+        "start": 201,
+        "end": 219,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.087",
+      "dimension": "interactions",
+      "label": "POST /secretaries/store，新增秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Secretaries.php",
+        "start": 173,
+        "end": 187,
+        "anchor": "$secretary_id = $this->secretaries_model->save($secretary);"
+      }
+    },
+    {
+      "id": "io.088",
+      "dimension": "interactions",
+      "label": "POST /secretaries/update，修改秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Secretaries.php",
+        "start": 241,
+        "end": 253,
+        "anchor": "$secretary_id = $this->secretaries_model->save($secretary);"
+      }
+    },
+    {
+      "id": "io.089",
+      "dimension": "interactions",
+      "label": "POST /secretaries/destroy，按编号删除秘书",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Secretaries.php",
+        "start": 278,
+        "end": 292,
+        "anchor": "$this->secretaries_model->delete($secretary_id);"
+      }
+    },
+    {
+      "id": "io.090",
+      "dimension": "interactions",
+      "label": "POST /services/search，按关键词检索服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Services.php",
+        "start": 123,
+        "end": 131,
+        "anchor": "$services = $this->services_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.091",
+      "dimension": "interactions",
+      "label": "GET /services/find，按编号读取单条服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Services.php",
+        "start": 182,
+        "end": 200,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.092",
+      "dimension": "interactions",
+      "label": "POST /services/store，新增服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Services.php",
+        "start": 158,
+        "end": 168,
+        "anchor": "$service_id = $this->services_model->save($service);"
+      }
+    },
+    {
+      "id": "io.093",
+      "dimension": "interactions",
+      "label": "POST /services/update，修改服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Services.php",
+        "start": 222,
+        "end": 232,
+        "anchor": "$service_id = $this->services_model->save($service);"
+      }
+    },
+    {
+      "id": "io.094",
+      "dimension": "interactions",
+      "label": "POST /services/destroy，按编号删除服务项目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Services.php",
+        "start": 257,
+        "end": 271,
+        "anchor": "$this->services_model->delete($service_id);"
+      }
+    },
+    {
+      "id": "io.095",
+      "dimension": "interactions",
+      "label": "POST /unavailabilities/search，按关键词检索个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Unavailabilities.php",
+        "start": 70,
+        "end": 78,
+        "anchor": "$unavailabilities = $this->unavailabilities_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.096",
+      "dimension": "interactions",
+      "label": "GET /unavailabilities/find，按编号读取单条个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Unavailabilities.php",
+        "start": 165,
+        "end": 189,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.097",
+      "dimension": "interactions",
+      "label": "POST /unavailabilities/store，新增个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Unavailabilities.php",
+        "start": 127,
+        "end": 147,
+        "anchor": "$unavailability_id = $this->unavailabilities_model->save($unavailability);"
+      }
+    },
+    {
+      "id": "io.098",
+      "dimension": "interactions",
+      "label": "POST /unavailabilities/update，修改个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Unavailabilities.php",
+        "start": 211,
+        "end": 231,
+        "anchor": "$unavailability_id = $this->unavailabilities_model->save($unavailability);"
+      }
+    },
+    {
+      "id": "io.099",
+      "dimension": "interactions",
+      "label": "POST /unavailabilities/destroy，按编号删除个人不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Unavailabilities.php",
+        "start": 260,
+        "end": 281,
+        "anchor": "$this->unavailabilities_model->delete($unavailability_id);"
+      }
+    },
+    {
+      "id": "io.100",
+      "dimension": "interactions",
+      "label": "POST /webhooks/search，按关键词检索 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 131,
+        "end": 139,
+        "anchor": "$webhooks = $this->webhooks_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.101",
+      "dimension": "interactions",
+      "label": "GET /webhooks/find，按编号读取单条 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 243,
+        "end": 261,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.102",
+      "dimension": "interactions",
+      "label": "POST /webhooks/store，新增 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 161,
+        "end": 172,
+        "anchor": "$webhook_id = $this->webhooks_model->save($webhook);"
+      }
+    },
+    {
+      "id": "io.103",
+      "dimension": "interactions",
+      "label": "POST /webhooks/update，修改 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 192,
+        "end": 203,
+        "anchor": "$webhook_id = $this->webhooks_model->save($webhook);"
+      }
+    },
+    {
+      "id": "io.104",
+      "dimension": "interactions",
+      "label": "POST /webhooks/destroy，按编号删除 Webhook 订阅",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Webhooks.php",
+        "start": 223,
+        "end": 235,
+        "anchor": "$this->webhooks_model->delete($webhook_id);"
+      }
+    },
+    {
+      "id": "io.105",
+      "dimension": "interactions",
+      "label": "POST /blocked_periods/search，按关键词检索全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Blocked_periods.php",
+        "start": 106,
+        "end": 114,
+        "anchor": "$blocked_periods = $this->blocked_periods_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.106",
+      "dimension": "interactions",
+      "label": "GET /blocked_periods/find，按编号读取单条全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Blocked_periods.php",
+        "start": 160,
+        "end": 182,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.107",
+      "dimension": "interactions",
+      "label": "POST /blocked_periods/store，新增全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Blocked_periods.php",
+        "start": 136,
+        "end": 146,
+        "anchor": "$blocked_period_id = $this->blocked_periods_model->save($blocked_period);"
+      }
+    },
+    {
+      "id": "io.108",
+      "dimension": "interactions",
+      "label": "POST /blocked_periods/update，修改全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Blocked_periods.php",
+        "start": 204,
+        "end": 214,
+        "anchor": "$blocked_period_id = $this->blocked_periods_model->save($blocked_period);"
+      }
+    },
+    {
+      "id": "io.109",
+      "dimension": "interactions",
+      "label": "POST /blocked_periods/destroy，按编号删除全局封锁时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Blocked_periods.php",
+        "start": 239,
+        "end": 257,
+        "anchor": "$this->blocked_periods_model->delete($blocked_period_id);"
+      }
+    },
+    {
+      "id": "io.110",
+      "dimension": "interactions",
+      "label": "POST /working_plan_exceptions/search，按关键词检索排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 70,
+        "end": 88,
+        "anchor": ": $this->working_plan_exceptions_model->search($keyword, $limit, $offset, $order_by);"
+      }
+    },
+    {
+      "id": "io.111",
+      "dimension": "interactions",
+      "label": "GET /working_plan_exceptions/find，按编号读取单条排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 155,
+        "end": 179,
+        "anchor": "public function find(): void"
+      }
+    },
+    {
+      "id": "io.112",
+      "dimension": "interactions",
+      "label": "POST /working_plan_exceptions/store，接收新增排班例外的请求",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 120,
+        "end": 144,
+        "anchor": "$working_plan_exception_id = $this->working_plan_exceptions_model->save($working_plan_exception);"
+      }
+    },
+    {
+      "id": "io.113",
+      "dimension": "interactions",
+      "label": "POST /working_plan_exceptions/update，接收修改排班例外的请求",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 206,
+        "end": 230,
+        "anchor": "$working_plan_exception_id = $this->working_plan_exceptions_model->save($working_plan_exception);"
+      }
+    },
+    {
+      "id": "io.114",
+      "dimension": "interactions",
+      "label": "POST /working_plan_exceptions/destroy，按编号删除排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 257,
+        "end": 275,
+        "anchor": "$this->working_plan_exceptions_model->delete($working_plan_exception_id);"
+      }
+    },
+    {
+      "id": "io.115",
+      "dimension": "interactions",
+      "label": "GET /working_plan_exceptions/get_by_provider，按服务人员编号读取其排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Working_plan_exceptions.php",
+        "start": 283,
+        "end": 305,
+        "anchor": "$working_plan_exceptions = $this->working_plan_exceptions_model->get_by_provider((int) $provider_id);"
+      }
+    },
+    {
+      "id": "io.116",
+      "dimension": "interactions",
+      "label": "GET /booking，向用户提供可选服务项目与服务人员的预约页面",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 147,
+        "end": 154,
+        "anchor": "$available_services = $this->services_model->get_available_services(true);"
+      }
+    },
+    {
+      "id": "io.117",
+      "dimension": "interactions",
+      "label": "GET /booking/reschedule/{hash}，带预约标识进入客户自助管理页",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 93,
+        "end": 107,
+        "anchor": "html_vars(['appointment_hash' => $appointment_hash]);"
+      }
+    },
+    {
+      "id": "io.118",
+      "dimension": "interactions",
+      "label": "GET /booking/get_unavailable_dates，查询所选月份不可预约的日期",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 866,
+        "end": 880,
+        "anchor": "json_response($unavailable_dates);"
+      }
+    },
+    {
+      "id": "io.119",
+      "dimension": "interactions",
+      "label": "POST /booking/get_available_hours，查询所选服务和人员在指定日期的可约时刻",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/booking_http_client.js",
+        "start": 63,
+        "end": 83,
+        "anchor": "const url = App.Utils.Url.siteUrl('booking/get_available_hours');"
+      }
+    },
+    {
+      "id": "io.120",
+      "dimension": "interactions",
+      "label": "POST /booking/register，提交客户和预约资料以登记或改约",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking.php",
+        "start": 368,
+        "end": 385,
+        "anchor": "$manage_mode = filter_var($post_data['manage_mode'] ?? false, FILTER_VALIDATE_BOOLEAN);"
+      }
+    },
+    {
+      "id": "io.121",
+      "dimension": "interactions",
+      "label": "GET /booking_confirmation/of/{hash}，凭预约标识读取登记确认页",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_confirmation.php",
+        "start": 45,
+        "end": 71,
+        "anchor": "$occurrences = $this->appointments_model->get(['hash' => $appointment_hash]);"
+      }
+    },
+    {
+      "id": "io.122",
+      "dimension": "interactions",
+      "label": "POST /booking_cancellation/of/{hash}，提交取消原因以取消指定预约",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/booking_cancellation_frame.php",
+        "start": 11,
+        "end": 25,
+        "anchor": "action=\"<?= site_url('booking_cancellation/of/' . $appointment_data['hash']) ?>\">"
+      }
+    },
+    {
+      "id": "io.123",
+      "dimension": "interactions",
+      "label": "POST /privacy/delete_personal_information，凭客户令牌申请删除个人资料",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Privacy.php",
+        "start": 58,
+        "end": 79,
+        "anchor": "$this->customers_model->delete($customer_id);"
+      }
+    },
+    {
+      "id": "io.124",
+      "dimension": "interactions",
+      "label": "POST /consents/save，接收单独的同意记录",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Consents.php",
+        "start": 46,
+        "end": 59,
+        "anchor": "$consent = request('consent');"
+      }
+    },
+    {
+      "id": "io.125",
+      "dimension": "interactions",
+      "label": "GET /calendar，按 view 参数选择后台日历视图",
+      "source": {
+        "repo": "app",
+        "path": "application/views/pages/calendar.php",
+        "start": 84,
+        "end": 96,
+        "anchor": "<a class=\"btn btn-light mb-0\" href=\"<?= site_url('calendar?view=table') ?>\""
+      }
+    },
+    {
+      "id": "io.126",
+      "dimension": "interactions",
+      "label": "GET /calendar/reschedule/{hash}，带预约标识进入后台日历编辑入口",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 108,
+        "end": 127,
+        "anchor": "$this->index($appointment_hash);"
+      }
+    },
+    {
+      "id": "io.127",
+      "dimension": "interactions",
+      "label": "POST /calendar/get_calendar_appointments，按日期区间与筛选条件读取常规视图日程",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 276,
+        "end": 287,
+        "anchor": "const url = App.Utils.Url.siteUrl('calendar/get_calendar_appointments');"
+      }
+    },
+    {
+      "id": "io.128",
+      "dimension": "interactions",
+      "label": "POST /calendar/get_calendar_appointments_for_table_view，按日期区间读取表格视图日程",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 765,
+        "end": 780,
+        "anchor": "'appointments' => $this->appointments_model->get(["
+      }
+    },
+    {
+      "id": "io.129",
+      "dimension": "interactions",
+      "label": "POST /calendar/check_provider_conflict，预查指定服务人员在给定时段的冲突",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 303,
+        "end": 320,
+        "anchor": "$has_conflict = $this->appointments_model->has_provider_conflict("
+      }
+    },
+    {
+      "id": "io.130",
+      "dimension": "interactions",
+      "label": "POST /calendar/save_appointment，从日历保存预约，可一并传递客户资料",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 35,
+        "end": 56,
+        "anchor": "const url = App.Utils.Url.siteUrl('calendar/save_appointment');"
+      }
+    },
+    {
+      "id": "io.131",
+      "dimension": "interactions",
+      "label": "POST /calendar/delete_appointment，从日历删除预约，可传取消原因和通知选择",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/calendar_http_client.js",
+        "start": 108,
+        "end": 118,
+        "anchor": "const url = App.Utils.Url.siteUrl('calendar/delete_appointment');"
+      }
+    },
+    {
+      "id": "io.132",
+      "dimension": "interactions",
+      "label": "POST /calendar/save_unavailability，在日历中保存人员的不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 614,
+        "end": 636,
+        "anchor": "$unavailability_id = $this->unavailabilities_model->save($unavailability);"
+      }
+    },
+    {
+      "id": "io.133",
+      "dimension": "interactions",
+      "label": "POST /calendar/delete_unavailability，在日历中删除指定的不可用时段",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 660,
+        "end": 676,
+        "anchor": "$this->unavailabilities_model->delete($unavailability_id);"
+      }
+    },
+    {
+      "id": "io.134",
+      "dimension": "interactions",
+      "label": "POST /calendar/save_working_plan_exception，在日历中为指定人员保存排班例外并返回编号",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 696,
+        "end": 710,
+        "anchor": "$exception_id = $this->providers_model->save_working_plan_exception($provider_id, $working_plan_exception);"
+      }
+    },
+    {
+      "id": "io.135",
+      "dimension": "interactions",
+      "label": "POST /calendar/delete_working_plan_exception，在日历中按编号删除排班例外",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Calendar.php",
+        "start": 728,
+        "end": 743,
+        "anchor": "$this->working_plan_exceptions_model->delete($exception_id);"
+      }
+    },
+    {
+      "id": "io.136",
+      "dimension": "interactions",
+      "label": "POST /login/validate，提交用户名与密码登录后台",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Login.php",
+        "start": 130,
+        "end": 152,
+        "anchor": "$user_data = $this->accounts->check_login($username, $password);"
+      }
+    },
+    {
+      "id": "io.137",
+      "dimension": "interactions",
+      "label": "GET /logout，结束当前登录会话",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Logout.php",
+        "start": 26,
+        "end": 39,
+        "anchor": "$this->session->sess_destroy();"
+      }
+    },
+    {
+      "id": "io.138",
+      "dimension": "interactions",
+      "label": "POST /recovery/perform，用用户名和邮箱请求重置链接",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Recovery.php",
+        "start": 105,
+        "end": 130,
+        "anchor": "$reset_data = $this->accounts->generate_reset_token($username, $email);"
+      }
+    },
+    {
+      "id": "io.139",
+      "dimension": "interactions",
+      "label": "GET /recovery/reset，携带邮件中的 token 打开重置页面",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Recovery.php",
+        "start": 199,
+        "end": 220,
+        "anchor": "$user = $this->accounts->validate_reset_token($token);"
+      }
+    },
+    {
+      "id": "io.140",
+      "dimension": "interactions",
+      "label": "POST /recovery/complete，凭重置令牌提交新密码和确认值",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/password_reset_http_client.js",
+        "start": 29,
+        "end": 47,
+        "anchor": "const url = App.Utils.Url.siteUrl('recovery/complete');"
+      }
+    },
+    {
+      "id": "io.141",
+      "dimension": "interactions",
+      "label": "POST /account/save，提交当前账户资料和偏好",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 122,
+        "end": 140,
+        "anchor": "$this->users_model->save($account);"
+      }
+    },
+    {
+      "id": "io.142",
+      "dimension": "interactions",
+      "label": "POST /account/validate_username，按用户编号检查用户名是否可用",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Account.php",
+        "start": 177,
+        "end": 194,
+        "anchor": "$is_valid = $this->users_model->validate_username($username, $user_id);"
+      }
+    },
+    {
+      "id": "io.143",
+      "dimension": "interactions",
+      "label": "POST /localization/change_language，选择本次会话使用的语言",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Localization.php",
+        "start": 39,
+        "end": 58,
+        "anchor": "session(['language' => $language]);"
+      }
+    },
+    {
+      "id": "io.144",
+      "dimension": "interactions",
+      "label": "GET /captcha，获取图形验证码",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Captcha.php",
+        "start": 36,
+        "end": 51,
+        "anchor": "$captcha_builder->output();"
+      }
+    },
+    {
+      "id": "io.145",
+      "dimension": "interactions",
+      "label": "GET /captcha/altcha_challenge，获取启用的 ALTCHA 质询",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Captcha.php",
+        "start": 57,
+        "end": 78,
+        "anchor": "$challenge = $this->altcha_client->create_challenge();"
+      }
+    },
+    {
+      "id": "io.146",
+      "dimension": "interactions",
+      "label": "POST /general_settings/save，提交并保存通用设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/General_settings.php",
+        "start": 137,
+        "end": 157,
+        "anchor": "$this->settings_model->save($setting);"
+      }
+    },
+    {
+      "id": "io.147",
+      "dimension": "interactions",
+      "label": "POST /booking_settings/save，提交并保存预约设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Booking_settings.php",
+        "start": 104,
+        "end": 126,
+        "anchor": "$settings = request('booking_settings', []);"
+      }
+    },
+    {
+      "id": "io.148",
+      "dimension": "interactions",
+      "label": "POST /business_settings/save，提交并保存营业设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Business_settings.php",
+        "start": 104,
+        "end": 118,
+        "anchor": "$settings = request('business_settings', []);"
+      }
+    },
+    {
+      "id": "io.149",
+      "dimension": "interactions",
+      "label": "POST /legal_settings/save，提交并保存法律及隐私设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Legal_settings.php",
+        "start": 93,
+        "end": 107,
+        "anchor": "$settings = request('legal_settings', []);"
+      }
+    },
+    {
+      "id": "io.150",
+      "dimension": "interactions",
+      "label": "POST /api_settings/save，提交并保存 API 设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Api_settings.php",
+        "start": 87,
+        "end": 97,
+        "anchor": "$settings = request('api_settings', []);"
+      }
+    },
+    {
+      "id": "io.151",
+      "dimension": "interactions",
+      "label": "POST /ldap_settings/save，提交并保存 LDAP 目录设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Ldap_settings.php",
+        "start": 91,
+        "end": 101,
+        "anchor": "$settings = request('ldap_settings', []);"
+      }
+    },
+    {
+      "id": "io.152",
+      "dimension": "interactions",
+      "label": "POST /google_calendar_settings/save，提交并保存 Google 日历设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google_calendar_settings.php",
+        "start": 100,
+        "end": 105,
+        "anchor": "$google_calendar_settings = request('google_calendar_settings', []);"
+      }
+    },
+    {
+      "id": "io.153",
+      "dimension": "interactions",
+      "label": "POST /caldav_settings/save，提交并保存 CalDAV 主机设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav_settings.php",
+        "start": 80,
+        "end": 85,
+        "anchor": "$caldav_settings = request('caldav_settings', []);"
+      }
+    },
+    {
+      "id": "io.154",
+      "dimension": "interactions",
+      "label": "POST /jitsi_settings/save，提交并保存 Jitsi 会议设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Jitsi_settings.php",
+        "start": 84,
+        "end": 89,
+        "anchor": "$jitsi_settings = request('jitsi_settings', []);"
+      }
+    },
+    {
+      "id": "io.155",
+      "dimension": "interactions",
+      "label": "POST /google_analytics_settings/save，提交并保存 Google Analytics 设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google_analytics_settings.php",
+        "start": 87,
+        "end": 97,
+        "anchor": "$settings = request('google_analytics_settings', []);"
+      }
+    },
+    {
+      "id": "io.156",
+      "dimension": "interactions",
+      "label": "POST /matomo_analytics_settings/save，提交并保存 Matomo 统计设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Matomo_analytics_settings.php",
+        "start": 87,
+        "end": 106,
+        "anchor": "$settings = request('matomo_analytics_settings', []);"
+      }
+    },
+    {
+      "id": "io.157",
+      "dimension": "interactions",
+      "label": "POST /altcha_settings/save，提交并保存 ALTCHA 设置",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Altcha_settings.php",
+        "start": 95,
+        "end": 100,
+        "anchor": "$altcha_settings = request('altcha_settings', []);"
+      }
+    },
+    {
+      "id": "io.158",
+      "dimension": "interactions",
+      "label": "POST /business_settings/apply_global_working_plan，把提交的工作计划应用到全部服务人员",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Business_settings.php",
+        "start": 129,
+        "end": 148,
+        "anchor": "$this->providers_model->set_setting($provider['id'], 'working_plan', $working_plan);"
+      }
+    },
+    {
+      "id": "io.159",
+      "dimension": "interactions",
+      "label": "POST /ldap_settings/search，按关键词查询目录条目",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Ldap_settings.php",
+        "start": 114,
+        "end": 133,
+        "anchor": "$entries = $this->ldap_client->search($keyword);"
+      }
+    },
+    {
+      "id": "io.160",
+      "dimension": "interactions",
+      "label": "POST /altcha_settings/generate_key，为 ALTCHA 配置生成新密钥",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Altcha_settings.php",
+        "start": 112,
+        "end": 123,
+        "anchor": "'hmac_key' => $hmac_key,"
+      }
+    },
+    {
+      "id": "io.161",
+      "dimension": "interactions",
+      "label": "GET /google/oauth/{providerId}，为指定服务人员发起 Google 授权跳转",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 484,
+        "end": 503,
+        "anchor": "header('Location: ' . $this->google_sync->get_auth_url($oauth_state));"
+      }
+    },
+    {
+      "id": "io.162",
+      "dimension": "interactions",
+      "label": "Google 授权回调 /google/oauth_callback，处理授权码以关联服务人员的日历",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 549,
+        "end": 569,
+        "anchor": "$token = $this->google_sync->authenticate($code);"
+      }
+    },
+    {
+      "id": "io.163",
+      "dimension": "interactions",
+      "label": "POST /google/get_google_calendars，获取指定服务人员关联的 Google 日历列表",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 605,
+        "end": 621,
+        "anchor": "$calendars = $this->google_sync->get_google_calendars();"
+      }
+    },
+    {
+      "id": "io.164",
+      "dimension": "interactions",
+      "label": "POST /google/select_google_calendar，保存服务人员选定的 Google 日历",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 632,
+        "end": 652,
+        "anchor": "$this->providers_model->set_setting($provider_id, 'google_calendar', $calendar_id);"
+      }
+    },
+    {
+      "id": "io.165",
+      "dimension": "interactions",
+      "label": "GET /google/sync/{providerId}，请求同步指定服务人员的 Google 日历",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/google_http_client.js",
+        "start": 81,
+        "end": 84,
+        "anchor": "const url = App.Utils.Url.siteUrl('google/sync/' + providerId);"
+      }
+    },
+    {
+      "id": "io.166",
+      "dimension": "interactions",
+      "label": "POST /google/disable_provider_sync，停用指定服务人员的 Google 日历同步",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 672,
+        "end": 688,
+        "anchor": "$this->providers_model->set_setting($provider_id, 'google_sync', false);"
+      }
+    },
+    {
+      "id": "io.167",
+      "dimension": "interactions",
+      "label": "POST /caldav/connect_to_server，测试 CalDAV 连接并为服务人员启用同步",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 76,
+        "end": 91,
+        "anchor": "$this->caldav_sync->test_connection($caldav_url, $caldav_username, $caldav_password);"
+      }
+    },
+    {
+      "id": "io.168",
+      "dimension": "interactions",
+      "label": "GET /caldav/sync/{providerId}，请求同步指定服务人员的 CalDAV 日历",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/http/caldav_http_client.js",
+        "start": 81,
+        "end": 84,
+        "anchor": "const url = App.Utils.Url.siteUrl('caldav/sync/' + providerId);"
+      }
+    },
+    {
+      "id": "io.169",
+      "dimension": "interactions",
+      "label": "POST /caldav/disable_provider_sync，停用指定服务人员的 CalDAV 同步",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Caldav.php",
+        "start": 443,
+        "end": 462,
+        "anchor": "$provider['settings']['caldav_sync'] = false;"
+      }
+    },
+    {
+      "id": "io.170",
+      "dimension": "interactions",
+      "label": "向匹配订阅的 Webhook 地址发送 POST，请求中的 JSON 携带 action 和 payload",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Webhooks_client.php",
+        "start": 85,
+        "end": 92,
+        "anchor": "$response = $client->post($webhook['url'], ["
+      }
+    },
+    {
+      "id": "io.171",
+      "dimension": "interactions",
+      "label": "通过邮件服务发送预约保存通知，附带 invitation.ics 日历邀请",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 99,
+        "end": 119,
+        "anchor": "$php_mailer->addStringAttachment($ics_stream, 'invitation.ics', PHPMailer::ENCODING_BASE64, 'text/calendar');"
+      }
+    },
+    {
+      "id": "io.172",
+      "dimension": "interactions",
+      "label": "通过邮件服务发送预约取消通知，模板接收取消原因",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 164,
+        "end": 182,
+        "anchor": "$subject = lang('appointment_cancelled_title');"
+      }
+    },
+    {
+      "id": "io.173",
+      "dimension": "interactions",
+      "label": "通过邮件服务发送含密码重置链接的邮件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Email_messages.php",
+        "start": 222,
+        "end": 239,
+        "anchor": "public function send_password_reset_link(string $reset_link, string $recipient_email, array $settings): void"
+      }
+    },
+    {
+      "id": "io.174",
+      "dimension": "interactions",
+      "label": "登录时尝试使用本地账户关联的 LDAP DN 向目录服务器绑定",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ldap_client.php",
+        "start": 69,
+        "end": 85,
+        "anchor": "$user_bind = @ldap_bind($connection, $user['ldap_dn'], $password);"
+      }
+    },
+    {
+      "id": "io.175",
+      "dimension": "interactions",
+      "label": "向 LDAP 目录发送带查询过滤条件的搜索请求并读取条目",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Ldap_client.php",
+        "start": 129,
+        "end": 147,
+        "anchor": "$result = @ldap_search($connection, $base_dn, $interpolated_filter);"
+      }
+    },
+    {
+      "id": "io.176",
+      "dimension": "interactions",
+      "label": "“关于”页从产品网站请求 RSS 动态",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/About.php",
+        "start": 119,
+        "end": 140,
+        "anchor": "$rss_content = @file_get_contents($rss_url, false, $context);"
+      }
+    },
+    {
+      "id": "io.177",
+      "dimension": "interactions",
+      "label": "配置 UA 标识时，通过 Google Analytics 发送页面浏览事件",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/google_analytics_script.php",
+        "start": 7,
+        "end": 22,
+        "anchor": "ga(\"send\", \"pageview\");"
+      }
+    },
+    {
+      "id": "io.178",
+      "dimension": "interactions",
+      "label": "配置 G- 标识时，加载并配置 Google 统计标签 gtag",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/google_analytics_script.php",
+        "start": 25,
+        "end": 36,
+        "anchor": "gtag(\"config\", \"<?= e($google_analytics_code) ?>\");"
+      }
+    },
+    {
+      "id": "io.179",
+      "dimension": "interactions",
+      "label": "浏览器按 Matomo 地址和站点编号配置页面浏览跟踪",
+      "source": {
+        "repo": "app",
+        "path": "application/views/components/matomo_analytics_script.php",
+        "start": 8,
+        "end": 24,
+        "anchor": "_paq.push(['setTrackerUrl', u + 'matomo.php']);"
+      }
+    },
+    {
+      "id": "io.180",
+      "dimension": "interactions",
+      "label": "生成指向 Google 日历的 TEMPLATE 链接，供客户打开预填预约的日历页面",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 636,
+        "end": 656,
+        "anchor": "return 'https://calendar.google.com/calendar/render?' . $query;"
+      }
+    },
+    {
+      "id": "io.181",
+      "dimension": "interactions",
+      "label": "Google 授权回调使用授权码向 Google 请求令牌",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 158,
+        "end": 169,
+        "anchor": "$response = $this->client->fetchAccessTokenWithAuthCode($code);"
+      }
+    },
+    {
+      "id": "io.182",
+      "dimension": "interactions",
+      "label": "Google 授权完成后，弹窗向打开它的页面发送 oauth_success 消息",
+      "source": {
+        "repo": "app",
+        "path": "application/controllers/Google.php",
+        "start": 567,
+        "end": 575,
+        "anchor": "echo '<script>window.opener && window.opener.postMessage(\"oauth_success\", window.location.origin); window.close();</script>';"
+      }
+    },
+    {
+      "id": "io.183",
+      "dimension": "interactions",
+      "label": "同步时向 Google 请求刷新访问令牌",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 181,
+        "end": 189,
+        "anchor": "$this->client->refreshToken($refresh_token);"
+      }
+    },
+    {
+      "id": "io.184",
+      "dimension": "interactions",
+      "label": "通过 Google 日历客户端查询账户的日历清单",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 580,
+        "end": 594,
+        "anchor": "$calendar_list = $this->service->calendarList->listCalendarList();"
+      }
+    },
+    {
+      "id": "io.185",
+      "dimension": "interactions",
+      "label": "按同步起止时间向 Google 日历请求事件列表",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 517,
+        "end": 527,
+        "anchor": "$events = $this->service->events->listEvents($google_calendar, $params);"
+      }
+    },
+    {
+      "id": "io.186",
+      "dimension": "interactions",
+      "label": "按日历及事件编号读取单个 Google 日历事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 501,
+        "end": 504,
+        "anchor": "return $this->service->events->get($provider['settings']['google_calendar'], $google_event_id);"
+      }
+    },
+    {
+      "id": "io.187",
+      "dimension": "interactions",
+      "label": "向服务人员的 Google 日历新增预约事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 241,
+        "end": 256,
+        "anchor": "$created_event = $this->service->events->insert($provider['settings']['google_calendar'], $event, ["
+      }
+    },
+    {
+      "id": "io.188",
+      "dimension": "interactions",
+      "label": "向 Google 日历提交已有预约事件的修改",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 327,
+        "end": 347,
+        "anchor": "$updated_event = $this->service->events->update("
+      }
+    },
+    {
+      "id": "io.189",
+      "dimension": "interactions",
+      "label": "从服务人员的 Google 日历删除关联的预约事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 410,
+        "end": 413,
+        "anchor": "$this->service->events->delete($provider['settings']['google_calendar'], $google_event_id);"
+      }
+    },
+    {
+      "id": "io.190",
+      "dimension": "interactions",
+      "label": "向 Google 日历新增人员不可用事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 425,
+        "end": 442,
+        "anchor": "return $this->service->events->insert($provider['settings']['google_calendar'], $event);"
+      }
+    },
+    {
+      "id": "io.191",
+      "dimension": "interactions",
+      "label": "向 Google 日历更新人员不可用事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 455,
+        "end": 475,
+        "anchor": "return $this->service->events->update($provider['settings']['google_calendar'], $event->getId(), $event);"
+      }
+    },
+    {
+      "id": "io.192",
+      "dimension": "interactions",
+      "label": "从 Google 日历删除人员不可用事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 486,
+        "end": 489,
+        "anchor": "$this->service->events->delete($provider['settings']['google_calendar'], $google_event_id);"
+      }
+    },
+    {
+      "id": "io.193",
+      "dimension": "interactions",
+      "label": "启用 Google Meet 时，随 Google 日历事件请求创建视频会议",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Google_sync.php",
+        "start": 241,
+        "end": 256,
+        "anchor": "$conference_solution_key->setType('hangoutsMeet');"
+      }
+    },
+    {
+      "id": "io.194",
+      "dimension": "interactions",
+      "label": "使用 PROPFIND 检查所连接的 CalDAV 地址是否为日历集合",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 774,
+        "end": 795,
+        "anchor": "$response = $client->request('PROPFIND', '', ["
+      }
+    },
+    {
+      "id": "io.195",
+      "dimension": "interactions",
+      "label": "使用 REPORT 按时间范围向 CalDAV 服务器查询日历事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 1050,
+        "end": 1070,
+        "anchor": "return $client->request('REPORT', '', ["
+      }
+    },
+    {
+      "id": "io.196",
+      "dimension": "interactions",
+      "label": "按 UID 发送 CalDAV REPORT，以查找已有事件的资源地址",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 863,
+        "end": 879,
+        "anchor": "<c:prop-filter name=\"UID\">"
+      }
+    },
+    {
+      "id": "io.197",
+      "dimension": "interactions",
+      "label": "使用 GET 从 CalDAV 服务器读取单个事件资源",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 199,
+        "end": 212,
+        "anchor": "$response = $client->request('GET', $uri);"
+      }
+    },
+    {
+      "id": "io.198",
+      "dimension": "interactions",
+      "label": "使用 PUT 向 CalDAV 服务器写入预约的 iCalendar 数据",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 78,
+        "end": 99,
+        "anchor": "$client->request('PUT', $uri, ["
+      }
+    },
+    {
+      "id": "io.199",
+      "dimension": "interactions",
+      "label": "使用 PUT 向 CalDAV 服务器写入人员不可用时段的 iCalendar 数据",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 127,
+        "end": 145,
+        "anchor": "$client->request('PUT', $uri, ["
+      }
+    },
+    {
+      "id": "io.200",
+      "dimension": "interactions",
+      "label": "使用 DELETE 移除 CalDAV 服务器上的日历事件",
+      "source": {
+        "repo": "app",
+        "path": "application/libraries/Caldav_sync.php",
+        "start": 162,
+        "end": 183,
+        "anchor": "$client->request('DELETE', $uri);"
+      }
+    },
+    {
+      "id": "io.201",
+      "dimension": "interactions",
+      "label": "从预约详情以地址拼成 Google Maps 地点链接，供浏览器打开",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 30,
+        "end": 43,
+        "anchor": "href: 'https://google.com/maps/place/' + data.join(','),"
+      }
+    },
+    {
+      "id": "io.202",
+      "dimension": "interactions",
+      "label": "从预约详情使用 mailto 链接将客户邮箱交给邮件应用",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 52,
+        "end": 65,
+        "anchor": "href: 'mailto:' + email,"
+      }
+    },
+    {
+      "id": "io.203",
+      "dimension": "interactions",
+      "label": "从预约详情使用 tel 链接将客户号码交给拨号应用",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 73,
+        "end": 86,
+        "anchor": "href: 'tel:' + phone,"
+      }
+    },
+    {
+      "id": "io.204",
+      "dimension": "interactions",
+      "label": "从预约详情通过已保存的 meeting_link 在新窗口或标签页打开会议地址",
+      "source": {
+        "repo": "app",
+        "path": "assets/js/utils/calendar_event_popover.js",
+        "start": 265,
+        "end": 279,
+        "anchor": "href: data.meeting_link,"
+      }
+    }
+  ]
+}

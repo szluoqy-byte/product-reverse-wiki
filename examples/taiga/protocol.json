@@ -1,0 +1,70 @@
+{
+  "format": "trial-policy.v2",
+  "snapshot_id": "S-5cf4ffc952b984fb2fe0",
+  "created_at": "2026-12-27T04:27:10.231Z",
+  "timing": "提取过程中、完整初稿合并前登记。独立参照由另一上下文封存，仅有摘要和总数。盲法依靠角色分离与操作顺序，摘要只用于校验内容。",
+  "goal": "通过语言无关的生产代码取证，自动发现当前产品既有功能和旅程。评价知识的广度、深度、证据支持和测试设计混入风险。",
+  "input": [
+    "四仓同一发布标签下的固定提交及仓内生产配置",
+    "模型独立发现的计划与同轮提交",
+    "由这些产物和生产代码产生的查漏问题"
+  ],
+  "exclude": [
+    "预设业务流程和产品适配器",
+    "需求与测试用例、产品说明文档、旧 Wiki",
+    "部署运行、外部运行数据",
+    "独立参照内容和评分"
+  ],
+  "execution": "当前 Codex 宿主模型承担发现、三个提取分工及跨域合并，另两个独立模型上下文承担两个提取分工，第四个上下文承担独立参照和同维判定。未调用项目服务内配置的模型网关。",
+  "plan_digest": "d233a39c990f9a54b03fc24deda9f3ecbba462b468a8875044b2e77128032a63",
+  "reference": {
+    "algorithm": "sha256-json",
+    "sha256": "ee95c1643881f632c687d2470ce0b66cc8afcc304664064244f8645e5c3b5901",
+    "items": 400
+  },
+  "stages": [
+    "依据首次发现计划进行全产品归纳并汇总不同任务的交接，按原算法和新算法分别构建，要求知识摘要相同。",
+    "用均衡查漏队列、原始定位和未引代码自主补充或修正。",
+    "跨任务核对对象投影、条件与结果交接、异常和知识边界。仍无证据则记录限制。"
+  ],
+  "stop": "完成两轮修订后先封存再读取独立参照。评分之后不回填本次产物。允许先修正格式和证据定位错误。",
+  "assessment": "参照项各有且只有一个维度及广度或深度标注。只算同维有依据的严格命中，部分不折算分。核对每个检查项的初稿和末版，报告改进和退化。目的抽样不能外推为全产品召回率。",
+  "sampling": {
+    "population": "final",
+    "per_group": 12,
+    "groups": [
+      "goals",
+      "conditions",
+      "lifecycle",
+      "causes"
+    ],
+    "selection": "按已有 sampleFinal 快照和声明摘要去重排序，同一条知识在一个声明组内至多抽一次。"
+  },
+  "assurance": {
+    "limit": 12,
+    "axes": [
+      "capabilities",
+      "contexts",
+      "objects",
+      "rules",
+      "behaviors",
+      "relations",
+      "interactions",
+      "journeys"
+    ],
+    "salt": "record.v1",
+    "selection": "末版每维按 digest([salt,snapshot_id,维度,id]) 排序抽前 12 条，另纳入每条机器提示涉及的记录。按整条知识复查有无测试设计混入和主要陈述是否有证据。独立分配给没有撰写该记录的模型上下文。"
+  },
+  "intent": {
+    "format": "intent-benchmark.v1",
+    "digest": "0ff3c391cabe447940584f671307de571f1ebdc32b66356c7fda59dc98f55f9b",
+    "items": 136,
+    "metric": "区分明确阻止和仅提示，分别报告设计检出、产品误拦与人工复核量。独立于真实产品评分。",
+    "previous_sha256": "baf1c902beb3ec9889618ec1cc0662d319f56a5dc5c8db0dd35d20a0a7b03166",
+    "current_sha256": "0cc001f55e31b63f4fed005f523fc02607bdd38fbdb6659e4f21664f199eb37e"
+  },
+  "distribution": {
+    "limit": 20,
+    "metric": "对相同初稿比较原算法首 20 题与新算法的首 20 题涉及维度数，不把首屏多样性解释为知识质量。"
+  }
+}

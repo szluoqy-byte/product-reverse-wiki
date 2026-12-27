@@ -1,0 +1,1407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "存量产品系统知识 v0.3",
+  "description": "固定生产源码中的实现事实、静态推断和未知项。供测试设计前查阅。排除需求预期、测试选择、数据构造、断言、测试执行与覆盖建议。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "purpose",
+    "snapshot_id",
+    "build_id",
+    "evidence_file",
+    "scope",
+    "gaps",
+    "capabilities",
+    "contexts",
+    "objects",
+    "rules",
+    "behaviors",
+    "relations",
+    "interactions",
+    "journeys"
+  ],
+  "properties": {
+    "format": {
+      "const": "product-wiki.v0.3"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_file": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context"
+      },
+      "uniqueItems": true
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      },
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      },
+      "uniqueItems": true
+    },
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/behavior"
+      },
+      "uniqueItems": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "uniqueItems": true
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interaction"
+      },
+      "uniqueItems": true
+    },
+    "journeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/journey"
+      },
+      "uniqueItems": true
+    },
+    "purpose": {
+      "const": "existing_product_behavior"
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/capabilityFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "context": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/contextFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "object": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/objectFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/ruleFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "behavior": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/behaviorFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/relationFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/interactionFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "journey": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        },
+        {
+          "$ref": "#/$defs/journeyFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "where",
+        "when",
+        "what",
+        "refs"
+      ],
+      "properties": {
+        "refs": {
+          "description": "此反馈的代码依据。无定位依据时省略整条观察，在 gaps 说明。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "invalid",
+            "denied",
+            "conflict",
+            "empty",
+            "cancelled",
+            "failure",
+            "expired",
+            "partial",
+            "pending"
+          ]
+        },
+        "where": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "what": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "该条件下产品返回、显示或发出的内容。"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "behavior_id",
+        "carry",
+        "next"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "behavior_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "carry": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "next": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "when",
+        "to_step"
+      ],
+      "properties": {
+        "exception": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "observation",
+            "resolution"
+          ],
+          "properties": {
+            "observation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "resolution": {
+              "enum": [
+                "stop",
+                "retry",
+                "recover",
+                "wait"
+              ]
+            }
+          }
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "to_step": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_id"
+      ],
+      "properties": {
+        "field_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "value_type": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "initial_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "allow_blank": {
+          "type": "boolean"
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "options_source": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "options": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "format": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "readback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "write",
+        "read",
+        "observe",
+        "scope",
+        "displayed",
+        "observation",
+        "link",
+        "refs"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "direct",
+            "indirect"
+          ]
+        },
+        "write": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "read": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observe": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "link": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "refs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "write",
+            "read",
+            "observe",
+            "link"
+          ],
+          "properties": {
+            "write": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "read": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "observe": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "link": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "displayed": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "observation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limitation": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "description": "可选的写入、再次读取与展示关联。displayed 描述读取后实际展示的字段，无需携带原始输入作比较。",
+      "if": {
+        "properties": {
+          "method": {
+            "const": "indirect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "limitation"
+        ],
+        "properties": {
+          "limitation": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "basis",
+        "evidence_ids",
+        "gaps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "basis": {
+          "enum": [
+            "direct",
+            "inferred"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "description": "实现未明处、证据限制或冲突。禁止写成待执行测试。"
+        }
+      }
+    },
+    "capabilityFields": {
+      "title": "能力与入口",
+      "type": "object",
+      "required": [
+        "domain",
+        "feature_path",
+        "name",
+        "aliases",
+        "entries",
+        "depth"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "feature_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "goals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "goal",
+              "scope",
+              "result",
+              "behavior_ids",
+              "refs"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "goal": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "result": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "behavior_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "depth": {
+          "enum": [
+            "inventory",
+            "detailed"
+          ]
+        }
+      }
+    },
+    "contextFields": {
+      "title": "角色、配置与数据依赖",
+      "type": "object",
+      "required": [
+        "actor",
+        "configuration",
+        "prerequisites"
+      ],
+      "properties": {
+        "actor": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "configuration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "behavior_id",
+              "stage",
+              "kind",
+              "when",
+              "then",
+              "refs"
+            ],
+            "properties": {
+              "behavior_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "stage": {
+                "enum": [
+                  "entry",
+                  "submit",
+                  "receiver",
+                  "readback",
+                  "background"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "role",
+                  "configuration",
+                  "data",
+                  "time",
+                  "state",
+                  "scope",
+                  "input"
+                ]
+              },
+              "when": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "then": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "otherwise": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "data_dependencies": {
+          "description": "具体动作使用的业务数据与实际来源。不为测试指定准备手段或样本。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "behavior_id",
+              "kind",
+              "data",
+              "source",
+              "refs"
+            ],
+            "properties": {
+              "behavior_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "kind": {
+                "enum": [
+                  "existing",
+                  "input",
+                  "session",
+                  "response",
+                  "configuration",
+                  "external"
+                ]
+              },
+              "data": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "object_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "objectFields": {
+      "title": "业务对象与状态",
+      "type": "object",
+      "required": [
+        "name",
+        "identity",
+        "states"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "identity": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "associations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target_id",
+              "description"
+            ],
+            "properties": {
+              "target_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "description": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "ruleFields": {
+      "title": "字段与业务规则",
+      "type": "object",
+      "required": [
+        "subject",
+        "layer",
+        "when",
+        "effect"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "layer": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "effect": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "field": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "behaviorFields": {
+      "title": "有条件的操作与结果",
+      "type": "object",
+      "required": [
+        "capability_id",
+        "context_id",
+        "object_id",
+        "entry",
+        "before",
+        "input",
+        "action",
+        "rule_ids",
+        "observations",
+        "after"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "object_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "before": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "input": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "角色操作、系统事件或自动处理。产品自身的审核、校验、重试如实保留。"
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "uniqueItems": true
+        },
+        "after": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "已有实现能支持的后续状态或未知边界。"
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "object_id",
+              "access",
+              "detail"
+            ],
+            "properties": {
+              "object_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "access": {
+                "enum": [
+                  "read",
+                  "create",
+                  "update",
+                  "delete",
+                  "publish",
+                  "consume"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_state",
+            "to_state"
+          ],
+          "properties": {
+            "from_state": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "to_state": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "object_id",
+              "from_state",
+              "to_state",
+              "when",
+              "observation",
+              "outcome",
+              "refs"
+            ],
+            "properties": {
+              "object_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "from_state": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "to_state": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "when": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "recorded_failure": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "操作失败后，系统另外保存了什么失败状态。由本分支 refs 与对应观察 refs 分别取证。"
+              },
+              "observation": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outcome": {
+                "enum": [
+                  "success",
+                  "invalid",
+                  "denied",
+                  "conflict",
+                  "empty",
+                  "cancelled",
+                  "failure",
+                  "expired",
+                  "partial",
+                  "pending"
+                ]
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationFields": {
+      "title": "功能关联与影响线索",
+      "type": "object",
+      "required": [
+        "from_id",
+        "to_id",
+        "kind",
+        "reason"
+      ],
+      "properties": {
+        "from_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "to_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "write",
+            "read",
+            "scope",
+            "when",
+            "timing",
+            "result",
+            "refs"
+          ],
+          "properties": {
+            "write": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "behavior_id",
+                "object_id",
+                "access"
+              ],
+              "properties": {
+                "behavior_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "access": {
+                  "enum": [
+                    "create",
+                    "update",
+                    "delete",
+                    "publish"
+                  ]
+                }
+              }
+            },
+            "read": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "behavior_id",
+                "object_id",
+                "access"
+              ],
+              "properties": {
+                "behavior_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "access": {
+                  "enum": [
+                    "read",
+                    "consume"
+                  ]
+                }
+              }
+            },
+            "scope": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "when": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "timing": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "except": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "refs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "write",
+                "read",
+                "link"
+              ],
+              "properties": {
+                "write": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "read": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "link": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "interactionFields": {
+      "title": "接口与系统协作",
+      "type": "object",
+      "required": [
+        "behavior_id",
+        "sender",
+        "receiver",
+        "operation",
+        "mode",
+        "correlation",
+        "mapping",
+        "rule_ids",
+        "result"
+      ],
+      "properties": {
+        "behavior_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sender": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "receiver": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "mode": {
+          "enum": [
+            "sync",
+            "async",
+            "unknown"
+          ]
+        },
+        "correlation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "mapping": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "result": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "journeyFields": {
+      "title": "业务旅程与条件分支",
+      "type": "object",
+      "required": [
+        "goal",
+        "start",
+        "steps",
+        "end"
+      ],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "end": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "readback": {
+          "$ref": "#/$defs/readback"
+        }
+      }
+    }
+  },
+  "$id": "https://product-wiki.invalid/schema/product-wiki.schema.json"
+}

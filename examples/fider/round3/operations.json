@@ -1,0 +1,477 @@
+{
+  "format": "revision.v1",
+  "task": "operations",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "e5ec48ee4d22cbe1a49a88a2a1da61cef5da6a718f2ca4ed7b5284ea3e9eb0ed",
+  "inspection_digest": "be06c725cf6973143e3eed904a38f17a8c369db9eca13abee0025af21d773a32",
+  "sources": {
+    "moduleLoad": {
+      "repo": "site",
+      "path": "public/AsyncPages.tsx",
+      "start": 3,
+      "end": 25,
+      "anchor": "type LazyImport = () => Promise<{ default: ComponentType<any> }>"
+    },
+    "moduleMap": {
+      "repo": "site",
+      "path": "public/AsyncPages.tsx",
+      "start": 24,
+      "end": 39,
+      "anchor": "const load = (fn: LazyImport) => lazy(() => retry(() => fn()))"
+    },
+    "moduleMount": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 56,
+      "end": 68,
+      "anchor": "useEffect(() => {"
+    },
+    "spinner": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 10,
+      "end": 16,
+      "anchor": "import { AsyncPage } from \"./AsyncPages\""
+    },
+    "appRender": {
+      "repo": "site",
+      "path": "public/index.tsx",
+      "start": 106,
+      "end": 121,
+      "anchor": "const rootElement = document.getElementById(\"root\")"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.route",
+      "fields": {
+        "name": "待显示的站内页面内容",
+        "identity": [
+          "当前应用内的页面名 page"
+        ],
+        "states": [
+          "已取得页面数据",
+          "等待显示内容",
+          "已就绪",
+          "载入失败"
+        ],
+        "attributes": [
+          "按 page 复用同一份延迟加载的页面定义，路径中的参数、标题和导航序号不作为该缓存的区分键。",
+          "实际显示使用本次导航序号和参数。成功更新历史地址、收到页面数据与实际显示内容有先后之分。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.operations.o.screen",
+            "description": "不同历史项可以要求同一页的内容，页面地址并非加载缓存的唯一标识。"
+          },
+          {
+            "target_id": "host.operations.o.payload",
+            "description": "页面名由已收到的数据提供。"
+          }
+        ]
+      },
+      "refs": [
+        "moduleLoad",
+        "moduleMap",
+        "moduleMount",
+        "resp"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.module",
+      "fields": {
+        "subject": "站内目标页的加载失败",
+        "layer": "浏览器",
+        "when": "已经拿到页面名，首次加载对应内容时出现拒绝",
+        "effect": "仅对动态加载内容的动作递减尝试次数。最多执行六次（含首次），第一次失败后约一秒触发下一轮，后续等待设为两秒，最后一次失败也要经过等待才抛出。未见在此重发页面查询或原业务提交。"
+      },
+      "refs": [
+        "moduleLoad",
+        "moduleMap",
+        "moduleMount"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.navigate",
+      "fields": {
+        "capability_id": "host.operations.navigation",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.screen",
+        "entry": "站内链接或历史项",
+        "before": "已有页面。",
+        "input": "同源链接、浏览器前进或后退",
+        "action": "点击同源链接，或在浏览器前进与后退。",
+        "after": "地址及标题切换至响应对应的页面，或改为浏览器直接载入。 有效页面数据仍需加载对应页面内容。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得有效的页面数据",
+            "where": "地址栏和页头",
+            "what": "按重定向后的最终地址更新路径和标题。普通导航滚到页首，前进后退不执行这次滚动。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求异常、非 JSON 或无 page",
+            "where": "浏览器",
+            "what": "转为整页载入目标地址。"
+          },
+          {
+            "outcome": "success",
+            "when": "历史项由当前页面的浮层管理",
+            "where": "建议浮层",
+            "what": "交给浮层自身处理，不再触发全局页面切换。"
+          },
+          {
+            "outcome": "failure",
+            "when": "内容类型提示是 JSON，实际解析异常",
+            "where": "站内跳转",
+            "what": "解析在请求捕获范围外，无法从该分支保证整页回退。 解析失败发生在更新地址和标题之前。"
+          },
+          {
+            "outcome": "partial",
+            "when": "服务器响应为错误状态但仍包含有效 page",
+            "where": "页面",
+            "what": "仍可显示该错误页并更新历史地址和标题。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "推入或替换历史项，更新页面信息。",
+            "fields": [
+              "page",
+              "title"
+            ]
+          },
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "消费同源导航响应，包括带 page 的错误页。"
+          },
+          {
+            "object_id": "host.operations.o.context",
+            "access": "update",
+            "detail": "将站点、用户、设置和页面信息替换为本次导航结果。"
+          },
+          {
+            "object_id": "host.browse.obj_overlay",
+            "access": "read",
+            "detail": "通过所属页面判断是否由浮层处理历史记录。"
+          },
+          {
+            "object_id": "host.operations.o.route",
+            "access": "create",
+            "detail": "按页面标识查找，首次访问为此页建立延迟加载项。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.spa",
+          "host.operations.r.fback",
+          "host.operations.r.swap"
+        ]
+      },
+      "refs": [
+        "click",
+        "client",
+        "app",
+        "spa",
+        "page",
+        "shape",
+        "choices",
+        "person",
+        "init",
+        "props",
+        "rev",
+        "restore",
+        "overlay",
+        "restorePost",
+        "resp",
+        "brokenBody",
+        "moduleLoad",
+        "moduleMap",
+        "moduleMount"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.operations.x.screen",
+      "fields": {
+        "behavior_id": "host.operations.b.navigate",
+        "operation": "GET 目标站内页面",
+        "sender": "浏览器",
+        "receiver": "页面服务",
+        "mode": "sync",
+        "correlation": [
+          "目标 URL",
+          "最终响应 URL"
+        ],
+        "mapping": [
+          "Accept 取 application/json，并附 X-Fider-Navigation 标记。",
+          "page、title 和参数用于页面更新。",
+          "站点及登录信息与设置更新当前页面环境，页面类错误也可以带 page。",
+          "以 page 选择内容，向目标页交付本次页面参数。"
+        ],
+        "result": "可得到页面负载或触发整页载入。",
+        "rule_ids": [
+          "host.operations.r.spa",
+          "host.operations.r.fback",
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "client",
+        "app",
+        "page",
+        "format",
+        "shape",
+        "choices",
+        "person",
+        "resp",
+        "init",
+        "moduleMount",
+        "moduleMap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.module",
+      "fields": {
+        "capability_id": "host.operations.navigation",
+        "context_id": "host.operations.c.page",
+        "object_id": "host.operations.o.route",
+        "entry": "站内目标页的内容区域",
+        "before": "已取得页面数据，页面内容尚未就绪。",
+        "input": "本次要显示的页面名与参数",
+        "action": "进入还未打开过的页面，区分加载提示、目标内容和意外错误页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得本页内容",
+            "where": "当前页面",
+            "what": "使用本次页面参数显示目标内容。"
+          },
+          {
+            "outcome": "pending",
+            "when": "内容仍在加载，或加载拒绝后仍有重试",
+            "where": "页面内容区",
+            "what": "有 Loader 等待分支，重试无需用户再次提交操作。"
+          },
+          {
+            "outcome": "failure",
+            "when": "各次加载都被拒绝",
+            "where": "内容区域",
+            "what": "最后一次等待后失败。若抛出的渲染异常被应用错误边界捕获，转入意外错误页。"
+          }
+        ],
+        "after": "显示内容或由应用级错误页承接。",
+        "effects": [
+          {
+            "object_id": "host.operations.o.route",
+            "access": "read",
+            "detail": "按返回的页面名选择所需内容。"
+          },
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "就绪后按本次导航显示，失败时检查错误反馈。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.module"
+        ]
+      },
+      "refs": [
+        "moduleLoad",
+        "moduleMap",
+        "moduleMount",
+        "spinner",
+        "appRender",
+        "catch",
+        "view"
+      ],
+      "gaps": [
+        "没有证明每次尝试都会产生独立网络请求，也不能保证失败后原地点击就能清空缓存。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.after.module",
+      "fields": {
+        "from_id": "host.operations.navigation",
+        "to_id": "host.operations.clienterror",
+        "kind": "错误处理",
+        "reason": "站内请求完成后目标页内容仍可能加载失败。错误边界捕获时走前端错误反馈。与导航请求未取到页面数据时整页跳转的条件不同。"
+      },
+      "refs": [
+        "resp",
+        "moduleLoad",
+        "moduleMap",
+        "moduleMount",
+        "appRender",
+        "catch"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.operations.load",
+      "goal": "区分站内跳转未拿到页面和取得页面后仍无法显示",
+      "start": "在已可用的应用内点击站内页面入口。",
+      "end": "识别整页打开、页面内容重试、恢复显示与前端错误反馈。",
+      "steps": [
+        {
+          "step_id": "link",
+          "behavior_id": "host.operations.b.navigate",
+          "needs": [],
+          "provides": [
+            "页面名"
+          ],
+          "next": [
+            {
+              "to_step": "body",
+              "when": "返回有效页面数据并交给显示区域。",
+              "refs": [
+                "resp",
+                "app",
+                "moduleMount",
+                "moduleMap"
+              ]
+            },
+            {
+              "to_step": "full",
+              "when": "未取得可用的页面响应，走原站内入口的整页跳转。",
+              "refs": [
+                "resp",
+                "spa"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "body",
+          "behavior_id": "host.operations.b.module",
+          "needs": [
+            "页面名"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "body",
+              "when": "本页内容加载尚有尝试时继续等待，重试发生在内容载入。",
+              "refs": [
+                "moduleLoad",
+                "moduleMap"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "ready",
+              "when": "加载完成后以新参数显示目标页。",
+              "refs": [
+                "moduleMap",
+                "moduleMount"
+              ]
+            },
+            {
+              "to_step": "catch",
+              "when": "全部尝试失败，渲染异常被外层错误组件接住。",
+              "refs": [
+                "moduleLoad",
+                "moduleMount",
+                "appRender",
+                "catch"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "catch",
+          "behavior_id": "host.operations.b.capture",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "show",
+              "when": "应用响应异常，查看错误提示和可能的返回入口。",
+              "refs": [
+                "catch",
+                "index",
+                "view"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "show",
+          "behavior_id": "host.operations.b.notice",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "full",
+          "behavior_id": "host.operations.b.fallback",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "ready",
+          "behavior_id": "host.operations.b.module",
+          "needs": [
+            "页面名"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "就绪步骤核对同一次显示结果，不再次点击入口。Loader 是否肉眼可见依赖加载和渲染时机。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-00bdc8a8c4b75aae",
+        "Q-41e54d02730af553",
+        "Q-c54b1d8863a65e57",
+        "Q-bb22f7525534a155"
+      ],
+      "ids": [
+        "host.operations.o.route",
+        "host.operations.r.module",
+        "host.operations.b.navigate",
+        "host.operations.x.screen",
+        "host.operations.b.module",
+        "host.operations.after.module",
+        "host.operations.load"
+      ],
+      "reason": "从未引用的 retry 片段回到站内导航、页面内容与错误接收端，区分三种失败位置、不同输入与恢复结果。"
+    }
+  ]
+}

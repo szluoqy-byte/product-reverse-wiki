@@ -1,0 +1,2748 @@
+{
+  "format": "review.v1",
+  "snapshot_id": "S-5cf4ffc952b984fb2fe0",
+  "reference_digest": "ee95c1643881f632c687d2470ce0b66cc8afcc304664064244f8645e5c3b5901",
+  "knowledge_digest": "f432d88d2d350486bb271afaf95f44e7a199cab68b3fb235c14316089ad18923",
+  "decisions": {
+    "Q011": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.user"
+      ],
+      "note": "账户标识直接列唯一用户名、唯一邮箱，并说明启用标志默认真。"
+    },
+    "Q012": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.address",
+        "host.space.o.recovery"
+      ],
+      "note": "两条凭证记录都明确归属用户，恢复用 token，确认用 email_token，另列 new_email 与 verified_email。"
+    },
+    "Q013": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.entry"
+      ],
+      "note": "存储条目明确按所属用户和键唯一，值为可空 JSON。"
+    },
+    "Q014": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.session"
+      ],
+      "note": "会话区分本地访问和续期凭据，未把两者明确列为登录用户响应中的 auth_token 和 refresh。"
+    },
+    "Q050": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.project"
+      ],
+      "note": "项目标识明确 slug 唯一，列名称、描述，并区分所有者外键和经 Membership 的成员关联。"
+    },
+    "Q051": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.member"
+      ],
+      "note": "成员资格明确项目、角色必填，空用户承载邀请，用户和项目组合唯一并有管理标志。"
+    },
+    "Q052": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.role"
+      ],
+      "note": "项目角色下列出了权限列表、所属项目和是否参与估算。"
+    },
+    "Q053": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.landing"
+      ],
+      "note": "设置对象明确同一项目和用户只有一项，缺省首页为时间线。"
+    },
+    "Q054": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.modules"
+      ],
+      "note": "区分项目自身的开关与扩展配置，但未列待办、看板、史诗、问题、Wiki 五项独立开关。"
+    },
+    "Q101": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.e"
+      ],
+      "note": "史诗身份含项目及 ref，属性明确主题、颜色和所属状态。"
+    },
+    "Q102": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.e",
+        "host.work.o.link"
+      ],
+      "note": "显式关联记录含独立排序及唯一配对，史诗可含多故事且故事可属于多史诗。"
+    },
+    "Q103": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.u"
+      ],
+      "note": "用户故事标明项目、可空迭代及 backlog_order、sprint_order、kanban_order 三个独立顺序。"
+    },
+    "Q104": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.rp"
+      ],
+      "note": "角色估点以故事和角色组合唯一，指向项目点数选项。"
+    },
+    "Q105": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.status"
+      ],
+      "note": "已分开归档和关闭标志并注明项目与在制上限，没说这个上限可为空。"
+    },
+    "Q106": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.limit"
+      ],
+      "note": "独立的泳道状态记录以二者组合唯一，另有可空整数上限。"
+    },
+    "Q107": {
+      "status": "partial",
+      "ids": [
+        "host.work.o.u"
+      ],
+      "note": "主负责人和协作名单、来源问题都有，未说明来源任务引用。"
+    },
+    "Q156": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.s"
+      ],
+      "note": "迭代给出项目内名称与 slug 各自唯一、计划起止和 closed 初值。"
+    },
+    "Q157": {
+      "status": "partial",
+      "ids": [
+        "host.work.o.s"
+      ],
+      "note": "区分已关闭和全部故事的角色估点汇总，欠缺迭代总点与完成点的直接表示及三类任务计数。"
+    },
+    "Q158": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.t"
+      ],
+      "note": "任务以项目及 ref 定位，父故事可选，有独立任务及未排迭代两种状态，迭代可清空。"
+    },
+    "Q159": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.t"
+      ],
+      "note": "任务明列两个排序范围、finished_date 和 is_iocaine 标志。"
+    },
+    "Q160": {
+      "status": "hit",
+      "ids": [
+        "host.work.o.i"
+      ],
+      "note": "项目内问题有 ref、四类分类与状态字段，也有可选的迭代关系。"
+    },
+    "Q161": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.target"
+      ],
+      "note": "引用解析有项目、类别和内部编号，但没有项目与 ref 的唯一约束及底层通用关联。"
+    },
+    "Q211": {
+      "status": "partial",
+      "ids": [
+        "host.collab.o.page"
+      ],
+      "note": "项目与 slug、正文、首位作者及最近修改者均已列出，未写正文可空。"
+    },
+    "Q212": {
+      "status": "hit",
+      "ids": [
+        "host.collab.o.link"
+      ],
+      "note": "侧栏链接把项目与 href 的组合列为独立身份，模型引证确认该组合唯一，标题与顺序均有记录。"
+    },
+    "Q213": {
+      "status": "hit",
+      "ids": [
+        "host.collab.o.entry"
+      ],
+      "note": "历史条目明确含评论原文与 HTML、旧版本列表、删除人及删除时间。"
+    },
+    "Q214": {
+      "status": "hit",
+      "ids": [
+        "host.collab.o.file"
+      ],
+      "note": "附件标明项目、对象类型和编号，弃用与来自评论是两个独立属性。"
+    },
+    "Q215": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.custom"
+      ],
+      "note": "字段定义给出项目、名称、说明、类型、排序及 extra 选项。"
+    },
+    "Q216": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.customData"
+      ],
+      "note": "说明每工作项有一份可版本化字典和独立定位，未直接指明 JSON 存储类型以及史诗、任务各自的一对一字段。"
+    },
+    "Q217": {
+      "status": "hit",
+      "ids": [
+        "host.space.o.deadline"
+      ],
+      "note": "截止信息分别列日期与原因，并明确日期可空、原因可留白。"
+    },
+    "Q218": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.media"
+      ],
+      "note": "项目图和用户图的类别、五段路径与文件名已列出，缺附件令牌查询参数。"
+    },
+    "Q273": {
+      "status": "hit",
+      "ids": [
+        "host.social.o.policy"
+      ],
+      "note": "通知设置以用户与项目组合作身份，引证的唯一约束吻合，列出了常规及实时级别和站内开关。"
+    },
+    "Q274": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.watch"
+      ],
+      "note": "订阅身份包括类型、编号、用户，项目仅列属性，没有四者联合唯一的描述。"
+    },
+    "Q275": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.message"
+      ],
+      "note": "列出接收人、事件类型、资料和两个时间，未明确读取时间可以为空。"
+    },
+    "Q276": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.entry"
+      ],
+      "note": "动态条目列出事件类型、对象及变化数据，未区分对象类型与 ID、命名空间、可空项目和数据内容类型。"
+    },
+    "Q277": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.packet"
+      ],
+      "note": "会话、对象主键、事件数据已有，未明确区分内部操作类型与内容类型。"
+    },
+    "Q278": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.subscription"
+      ],
+      "note": "主题订阅写出连接、路由、选项和关联会话，未说明保留已认证身份。"
+    },
+    "Q279": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.duty"
+      ],
+      "note": "工作台事项已分指派与关注两栏，有项目编号，未说明每栏四类对象及补入项目资料。"
+    },
+    "Q280": {
+      "status": "partial",
+      "ids": [
+        "host.space.o.projectRow"
+      ],
+      "note": "项目列表项说明 slight 为轻量表示，未说明发现模式额外装入策略、喜欢状态和个人权限等。"
+    },
+    "Q340": {
+      "status": "missing",
+      "ids": [],
+      "note": "备份对象只交代文件与 JSON 正文，未记载导出的工作项、页面及时间线集合。"
+    },
+    "Q341": {
+      "status": "missing",
+      "ids": [],
+      "note": "普通史诗关系不是导入表示，未找到以故事 ref 加顺序、可选来源项目定位的导入项。"
+    },
+    "Q342": {
+      "status": "missing",
+      "ids": [],
+      "note": "只有应用授权关系，未建档应用本身的字符串标识、应用名或回跳地址。"
+    },
+    "Q343": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.o.access"
+      ],
+      "note": "已按用户和应用定位授权，但没有明确列出授权码、访问令牌及 state 三项。"
+    },
+    "Q344": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.o.hook"
+      ],
+      "note": "项目外发配置具备所属项目、名称、接收地址和密钥。"
+    },
+    "Q345": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.o.log"
+      ],
+      "note": "日志列配置、地址、请求响应内容、状态及耗时，缺请求头与响应头。"
+    },
+    "Q346": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅外部来源条目笼统提到成员绑定，未给映射的键或值。"
+    },
+    "Q347": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.o.incoming"
+      ],
+      "note": "外部引用用于关联问题，未写平台与地址配对及项目默认分类。"
+    },
+    "Q386": {
+      "status": "partial",
+      "ids": [
+        "host.work.o.detail"
+      ],
+      "note": "详情对象明确关联四类工作项与阻塞信息，未明示统一的默认未阻塞标志和原因备注字段。"
+    },
+    "Q387": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.fan"
+      ],
+      "note": "项目喜欢对象写明用户与项目关联，未说明对象类型、对象 ID 与用户联合唯一。"
+    },
+    "Q388": {
+      "status": "partial",
+      "ids": [
+        "host.social.o.vote"
+      ],
+      "note": "支持记录按对象类型、编号及用户区分并提及汇总量，缺独立计数表的唯一组合和默认零值。"
+    },
+    "Q389": {
+      "status": "partial",
+      "ids": [
+        "host.work.o.view"
+      ],
+      "note": "个人筛选以名称映射条件且区分问题页，未写每类条件的普通键与 exclude_ 排除键。"
+    },
+    "Q002": {
+      "status": "hit",
+      "ids": [
+        "host.space.recover"
+      ],
+      "note": "入口同时列登录页找回、forgot-password 和带 token 的 change-password 页面。"
+    },
+    "Q003": {
+      "status": "hit",
+      "ids": [
+        "host.space.avatar"
+      ],
+      "note": "个人资料将更换头像和使用 Gravatar 分列，并写明后者移除上传头像。"
+    },
+    "Q004": {
+      "status": "partial",
+      "ids": [
+        "host.space.profileExport"
+      ],
+      "note": "明确取得个人资料及已有头像的归档地址，没有说明 ZIP 格式和里面的资料 CSV。"
+    },
+    "Q037": {
+      "status": "hit",
+      "ids": [
+        "host.space.create"
+      ],
+      "note": "分列新建 Scrum 和 Kanban 的两条前端路径。"
+    },
+    "Q038": {
+      "status": "hit",
+      "ids": [
+        "host.space.clone"
+      ],
+      "note": "复制目标明写复用源项目和指定成员，复制控制器和表单的引证对应两项选择。"
+    },
+    "Q039": {
+      "status": "partial",
+      "ids": [
+        "host.space.capture"
+      ],
+      "note": "已有按项目 ID 创建独立模板及配置的接口，没有说模板要具名。"
+    },
+    "Q040": {
+      "status": "hit",
+      "ids": [
+        "host.space.removeAll"
+      ],
+      "note": "统一移除指定用户的适用范围明确为本人持有的全部或仅私有项目。"
+    },
+    "Q041": {
+      "status": "hit",
+      "ids": [
+        "host.space.roster",
+        "host.space.roles"
+      ],
+      "note": "同一项目设置中，成员页与权限下的角色管理各有独立入口。"
+    },
+    "Q042": {
+      "status": "hit",
+      "ids": [
+        "host.space.request",
+        "host.space.transfer",
+        "host.space.receive"
+      ],
+      "note": "项目移交按申请、持有人向成员发起、收件人接受或拒绝分别写明，邮件交接对应接收入口。"
+    },
+    "Q043": {
+      "status": "hit",
+      "ids": [
+        "host.space.landing"
+      ],
+      "note": "设置明确按个人参与的每个项目选择并保存首页。"
+    },
+    "Q087": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.elist",
+        "host.work.c.eadd"
+      ],
+      "note": "史诗面板分批列出史诗，新增入口打开表单，成功后关闭弹窗并重取列表。"
+    },
+    "Q088": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.estory",
+        "host.work.c.ecompose"
+      ],
+      "note": "同一史诗详情关联区明确区分选择已有故事和一次新建一个或多个故事。"
+    },
+    "Q089": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.bforecast"
+      ],
+      "note": "待办里的速度预测按历史交付速度选择并显示待排故事集合。"
+    },
+    "Q090": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.bmove",
+        "host.work.c.bsort"
+      ],
+      "note": "既有将待办故事纳入迭代的目标，也明确允许在迭代和待办间重新排期，双向拖动的引证吻合。"
+    },
+    "Q091": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.kmove"
+      ],
+      "note": "明列多卡一起选中移动，跨状态和泳道的目标变更由批量排序处理。"
+    },
+    "Q092": {
+      "status": "hit",
+      "ids": [
+        "host.space.limit"
+      ],
+      "note": "分开描述修改普通故事状态的数量限制与泳道、状态组合的上限。"
+    },
+    "Q093": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.udetail"
+      ],
+      "note": "详情按故事 ID 加载子任务，已有迭代时另读迭代，两处均明确。"
+    },
+    "Q143": {
+      "status": "partial",
+      "ids": [
+        "host.work.c.sadd",
+        "host.work.c.sedit",
+        "host.work.c.sdel"
+      ],
+      "note": "迭代新增、编辑和编辑窗口内删除齐全，但未写删除前需要确认。"
+    },
+    "Q144": {
+      "status": "partial",
+      "ids": [
+        "host.work.c.sopen"
+      ],
+      "note": "选择类别和三类未完成事项均写到，但起点误写为目标迭代任务板。"
+    },
+    "Q145": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.tadd",
+        "host.work.c.tbulk"
+      ],
+      "note": "迭代板有单建和批量任务入口，单建明确能携带父故事并继承迭代。"
+    },
+    "Q146": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.aissue"
+      ],
+      "note": "任务板菜单清空问题迭代归属并移除该行，明确保留项目内问题。"
+    },
+    "Q147": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.ilist",
+        "host.work.c.iadd",
+        "host.work.c.ibulk"
+      ],
+      "note": "问题清单明列分页查阅、项目问题页单建和批量登记三类入口。"
+    },
+    "Q148": {
+      "status": "partial",
+      "ids": [
+        "host.work.c.ipromote",
+        "host.work.c.tpromote"
+      ],
+      "note": "问题与任务提升及删除源任务均有，两个能力只写提升按钮，缺确认操作。"
+    },
+    "Q149": {
+      "status": "partial",
+      "ids": [
+        "host.social.c.resolve"
+      ],
+      "note": "仅标明 resolver 解析业务标识，未交代项目 slug、对象引用号或板块 slug 的定位。"
+    },
+    "Q195": {
+      "status": "partial",
+      "ids": [
+        "host.collab.c.pages",
+        "host.collab.c.detail"
+      ],
+      "note": "已列页面目录与带 slug 的详情路径，没有 Wiki 根地址转 home。"
+    },
+    "Q196": {
+      "status": "hit",
+      "ids": [
+        "host.collab.c.pin",
+        "host.collab.c.sort"
+      ],
+      "note": "侧栏新增及链接列表排序均建档，导航和排序实现对应这两个独立入口。"
+    },
+    "Q197": {
+      "status": "hit",
+      "ids": [
+        "host.collab.c.revise",
+        "host.collab.c.delete",
+        "host.collab.c.restore"
+      ],
+      "note": "修改、删除、恢复均以独立评论操作列出，历史接口和讨论区实现能对应这些动作。"
+    },
+    "Q198": {
+      "status": "partial",
+      "ids": [
+        "host.collab.c.versions"
+      ],
+      "note": "只有按评论读取各版本的能力，缺单条评论进入历史弹窗。"
+    },
+    "Q199": {
+      "status": "hit",
+      "ids": [
+        "host.collab.c.add",
+        "host.collab.c.order",
+        "host.collab.c.filter"
+      ],
+      "note": "附件区新增、批量调整顺序及显示隐藏弃用项均明确，上传、重排和列表实现分别支持。"
+    },
+    "Q200": {
+      "status": "partial",
+      "ids": [
+        "host.space.image",
+        "host.collab.c.delivery"
+      ],
+      "note": "用户和项目图像给出了上游转发，附件只写领取文件，未写经代理交接。"
+    },
+    "Q201": {
+      "status": "hit",
+      "ids": [
+        "host.space.custom"
+      ],
+      "note": "自定义字段维护明确适用四类工作项，项目属性页面与各类定义接口共同支持。"
+    },
+    "Q202": {
+      "status": "hit",
+      "ids": [
+        "host.space.mergeTags"
+      ],
+      "note": "明确指定保留的目标和待合并的多个来源标签。"
+    },
+    "Q255": {
+      "status": "hit",
+      "ids": [
+        "host.space.work"
+      ],
+      "note": "首页工作台分列跨项目指派给本人和关注的开放事项。"
+    },
+    "Q256": {
+      "status": "hit",
+      "ids": [
+        "host.space.discover"
+      ],
+      "note": "发现页分别给出了精选、活跃榜和喜欢榜的入口与结果。"
+    },
+    "Q257": {
+      "status": "partial",
+      "ids": [
+        "host.social.c.find"
+      ],
+      "note": "已知按项目跨类型搜索，未在能力中明列史诗、故事、任务、问题和 Wiki 五类覆盖。"
+    },
+    "Q258": {
+      "status": "hit",
+      "ids": [
+        "host.work.c.members",
+        "host.work.c.contrib"
+      ],
+      "note": "团队页既能按角色筛成员，也明确提供按成员展示的项目活动贡献统计。"
+    },
+    "Q259": {
+      "status": "hit",
+      "ids": [
+        "host.social.c.profile",
+        "host.social.c.usertime",
+        "host.social.c.projecttime"
+      ],
+      "note": "资料、用户和项目时间线入口各自列出，三个入口的路由和接收代码能对应。"
+    },
+    "Q260": {
+      "status": "partial",
+      "ids": [
+        "host.social.c.follow",
+        "host.social.c.like"
+      ],
+      "note": "项目关注、取消及独立的喜欢与取消都有，但未写关注时可选择通知级别。"
+    },
+    "Q262": {
+      "status": "partial",
+      "ids": [
+        "host.social.c.feedback"
+      ],
+      "note": "有反馈提交目的和接口，未列反馈弹窗的成功或失败提示。"
+    },
+    "Q263": {
+      "status": "hit",
+      "ids": [
+        "host.social.c.levels",
+        "host.social.c.policy"
+      ],
+      "note": "个人通知设置可分别选择邮件、实时级别及每个项目的站内开关，三种设置页面引证相符。"
+    },
+    "Q264": {
+      "status": "partial",
+      "ids": [
+        "host.social.c.inbox",
+        "host.social.c.read",
+        "host.social.c.all"
+      ],
+      "note": "站内列表、单条标读后打开地址及批量已读均写到，未说明列表可以继续加载。"
+    },
+    "Q324": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.c.export",
+        "host.bridge.c.reports"
+      ],
+      "note": "项目管理明确分别提供取得整项目备份的导出入口和工作项 reports 入口。"
+    },
+    "Q325": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.c.reports",
+        "host.bridge.c.revoke",
+        "host.work.c.csv"
+      ],
+      "note": "提及四类既有报表链接与开关，未明确四类各自生成、重置及删除标识。"
+    },
+    "Q326": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.c.file",
+        "host.bridge.c.load"
+      ],
+      "note": "项目导入入口可选择上传备份文件并据此建项目，Taiga 文件控制器和导入处理器直接对应。"
+    },
+    "Q327": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列 dump_project 命令行按多个短名分别导出及压缩的能力。"
+    },
+    "Q328": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.c.remote",
+        "host.bridge.c.board",
+        "host.bridge.c.jira",
+        "host.bridge.c.asana"
+      ],
+      "note": "已有外部来源选择及 Trello、Jira、Asana 迁入，未明列 GitHub 项目迁入。"
+    },
+    "Q329": {
+      "status": "missing",
+      "ids": [],
+      "note": "未找到 Pivotal 命令行选择项目和按邮箱映射用户的独立能力。"
+    },
+    "Q330": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.c.grant",
+        "host.bridge.c.intro"
+      ],
+      "note": "批准后返回外部应用已有，缺授权页取消后退回。"
+    },
+    "Q331": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.c.probe",
+        "host.bridge.c.logs",
+        "host.bridge.c.replay"
+      ],
+      "note": "试发、历史列表、从历史记录重新投递均为明确目标，对应同一项目 Webhook 管理流程。"
+    },
+    "Q332": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.c.receive",
+        "host.bridge.c.ref",
+        "host.bridge.c.sync",
+        "host.bridge.c.comments"
+      ],
+      "note": "有推送引用、问题和评论接收能力，缺逐平台支持范围，尤其未限定 Gogs 仅支持推送。"
+    },
+    "Q001": {
+      "status": "missing",
+      "ids": [],
+      "note": "初稿的注册开关与登录页没有说明匿名访客在顶栏能看到什么。"
+    },
+    "Q005": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.store"
+      ],
+      "note": "详情键在路径中，按当前账户隔离查询，匿名查询集为空。"
+    },
+    "Q006": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.login"
+      ],
+      "note": "密码正确、账户有效、非系统用户三个条件共同决定普通登录能否签发凭据。"
+    },
+    "Q007": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.signup"
+      ],
+      "note": "分开列出页面和服务端公开注册开关，以及前端未启用转未找到、后端拒绝。"
+    },
+    "Q008": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.registered"
+      ],
+      "note": "重发的当前用户身份、尚未验证、令牌存在、待确认与当前地址相同均写明。"
+    },
+    "Q009": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.registered",
+        "host.space.c.guest"
+      ],
+      "note": "明确本人改密要求认证、恢复按令牌定位，恢复角色只写访问者，未明确无需登录。"
+    },
+    "Q010": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.registered"
+      ],
+      "note": "写明资料中的语言候选由语言接口提供，缺主题配置与已编译主题取交集。"
+    },
+    "Q044": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.creator",
+        "host.space.c.admin"
+      ],
+      "note": "项目创建条件明确已登录，管理上下文分别标注更新和删除的项目管理权要求。"
+    },
+    "Q045": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.admin"
+      ],
+      "note": "批量邀请同一动作分别写了项目管理权、未受限和请求者邮箱确认，未确认返回错误。"
+    },
+    "Q046": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.owner"
+      ],
+      "note": "持有人才可发起转让，所选用户存在且有项目成员记录才设置令牌。"
+    },
+    "Q047": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.creator"
+      ],
+      "note": "源项目从清单取得短名再读成员，非本人默认全选，名额计算加回本人。"
+    },
+    "Q048": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.super"
+      ],
+      "note": "直接给出具备超级用户权限才可从当前项目提取并保存模板。"
+    },
+    "Q049": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.view"
+      ],
+      "note": "条件对普通成员、非成员登录和匿名分别说明角色、公开与匿名权限的合并范围。"
+    },
+    "Q094": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.elist",
+        "host.work.x.eform"
+      ],
+      "note": "史诗面板先判断模块，再查 view_epics，两个失败出口不同，新增入口另验 add_epic。"
+    },
+    "Q095": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.epick"
+      ],
+      "note": "候选取当前用户 unblocked 项，修改项目或检索词即重新查询故事。"
+    },
+    "Q096": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.erel",
+        "host.work.x.erorder"
+      ],
+      "note": "关联区按 view_epics 或已有故事展示，重排拖动和修改另看 modify_epic，相关显示控件和排序权限均有支持。"
+    },
+    "Q097": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.blist",
+        "host.work.x.klist"
+      ],
+      "note": "两个板都单列模块开关条件，关闭各自进入权限拒绝处理。"
+    },
+    "Q098": {
+      "status": "partial",
+      "ids": [
+        "host.work.x.ubulk"
+      ],
+      "note": "角色和登录要求写对，未记录故事批建还会因项目阻塞被拒。"
+    },
+    "Q099": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.klist",
+        "host.work.x.kzoom"
+      ],
+      "note": "常规集合为未归档故事，归档需手动展开，等级至少二时请求任务及附件。"
+    },
+    "Q100": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.xu"
+      ],
+      "note": "故事更换项目同时要求原故事可删除、目标可新增，另列更新授权。"
+    },
+    "Q150": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.sdel"
+      ],
+      "note": "编辑窗口删除入口按 delete_milestone 显示。"
+    },
+    "Q151": {
+      "status": "partial",
+      "ids": [
+        "host.work.x.sopen"
+      ],
+      "note": "候选确实取项目内开放迭代并排除当前，但把已打开的源任务板写成了目标任务板，混淆当前迭代。"
+    },
+    "Q152": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.sroll"
+      ],
+      "note": "先判断源迭代修改权，再对选中非空类别另查项目修改权，任务包含在对应检查内。"
+    },
+    "Q153": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.alist"
+      ],
+      "note": "迭代板条件是项目启用待办，列状态来自项目定义并按 order 排序。"
+    },
+    "Q154": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.ipromote",
+        "host.work.x.tpromote"
+      ],
+      "note": "两个服务端提升分支均要求已登录，问题用 add_us，任务用 view_tasks，且明确区分页面按钮权限。"
+    },
+    "Q155": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.idetail"
+      ],
+      "note": "进入问题详情时要求有 view_milestones 且带 milestone，才继续读取迭代。"
+    },
+    "Q203": {
+      "status": "hit",
+      "ids": [
+        "host.collab.p.wiki"
+      ],
+      "note": "页面上下文要求启用 Wiki，失败且具备 add_wiki_page 才生成空白模型。"
+    },
+    "Q204": {
+      "status": "hit",
+      "ids": [
+        "host.collab.p.wiki"
+      ],
+      "note": "新增权限单独满足，查看权限则还要求非空列表，侧栏显示条件准确。"
+    },
+    "Q205": {
+      "status": "partial",
+      "ids": [
+        "host.collab.p.editor",
+        "host.collab.p.recover"
+      ],
+      "note": "作者及管理员、删除人及管理员的角色分工已有，但只引到史诗权限等，缺三类目标的服务端适用范围。"
+    },
+    "Q206": {
+      "status": "hit",
+      "ids": [
+        "host.collab.p.file"
+      ],
+      "note": "已明确可编辑或已有附件任一成立即展示，否则隐藏。"
+    },
+    "Q207": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.media"
+      ],
+      "note": "项目和用户图像直接转发、附件另验访问值均有，未说明附件值来自链接参数。"
+    },
+    "Q208": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.dueview",
+        "host.work.x.dateset"
+      ],
+      "note": "日期展示条件区分有日期与非按钮模式无标记，详情设置有按钮且关闭时禁止打开，控件来源一致。"
+    },
+    "Q209": {
+      "status": "missing",
+      "ids": [],
+      "note": "只有按字段类型泛查查看或修改权，未记录史诗字段值实际沿用故事的 view_us 与 modify_us。"
+    },
+    "Q210": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.admin"
+      ],
+      "note": "合并标签归在项目管理权下，合并本身只写标签存在条件，未写项目锁定检查。"
+    },
+    "Q265": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.registered"
+      ],
+      "note": "工作台按已取得的用户加载，未登录直接转发现页。"
+    },
+    "Q266": {
+      "status": "partial",
+      "ids": [
+        "host.social.p.search"
+      ],
+      "note": "已知按对应资源查看权分别调度，五个分类的适用范围没有展开。"
+    },
+    "Q267": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.registered"
+      ],
+      "note": "联系项目要求登录和开启联系，私有项目还查成员资格。"
+    },
+    "Q268": {
+      "status": "hit",
+      "ids": [
+        "host.work.x.contrib"
+      ],
+      "note": "任务列由看板或待办控制，问题及 Wiki 列各有独立模块开关。"
+    },
+    "Q269": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.visitor"
+      ],
+      "note": "资料路径 slug 转 username 已写明，缺无 slug 取当前用户的入口分支。"
+    },
+    "Q270": {
+      "status": "partial",
+      "ids": [
+        "host.social.p.client"
+      ],
+      "note": "首稿写浏览器允许或未拒绝时申请，未说清不支持与已拒绝的不同结果。"
+    },
+    "Q271": {
+      "status": "partial",
+      "ids": [
+        "host.space.c.live"
+      ],
+      "note": "明确未配置 eventsUrl 不发起连接、支持相对路径，未写相对地址按页面协议选 ws 或 wss。"
+    },
+    "Q272": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.live",
+        "host.social.p.client"
+      ],
+      "note": "连接同时有通过校验的 token 和 sessionId 才记录身份，主题订阅条件要求已认证。"
+    },
+    "Q333": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.p.admin",
+        "host.bridge.p.in"
+      ],
+      "note": "项目导出和单项导入属管理上下文，整包上传导入为登录用户，权限表对应三项。"
+    },
+    "Q334": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.p.external"
+      ],
+      "note": "前端按来源开关展示，服务端分别注册已启用来源，双端开关独立。"
+    },
+    "Q335": {
+      "status": "missing",
+      "ids": [],
+      "note": "来源授权与导入人的泛称没有说明 GitHub 四类导入操作全部要求登录。"
+    },
+    "Q336": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.p.external"
+      ],
+      "note": "有 Jira 服务地址与敏捷或普通分支，未明确项目和地址同时必需。"
+    },
+    "Q337": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.p.user"
+      ],
+      "note": "登录授权用户按个人范围查询，有 application 则进一步过滤，未传则取个人全部授权。"
+    },
+    "Q338": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.p.hook"
+      ],
+      "note": "项目集成管理员为操作前提，日志重发在所属项目阻止状态下中断，发送权限与重发处理对应。"
+    },
+    "Q339": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.p.delivery"
+      ],
+      "note": "明确站点开启出站通知，未明列隐藏历史跳过及公共设置与容器的相反默认值。"
+    },
+    "Q385": {
+      "status": "hit",
+      "ids": [
+        "host.space.c.admin"
+      ],
+      "note": "项目成员名额允许时显示添加入口，达到上限时显示上限说明。"
+    },
+    "Q015": {
+      "status": "partial",
+      "ids": [
+        "host.space.r.terms"
+      ],
+      "note": "注册规则已写缺失或假值均拒绝，但没明确在公开与邀请分流前共同检查。"
+    },
+    "Q016": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.fullname"
+      ],
+      "note": "指明注册接口姓名上限 36，内容经清洗改变或含小写协议加冒号被拒。"
+    },
+    "Q017": {
+      "status": "partial",
+      "ids": [
+        "host.space.r.newpass"
+      ],
+      "note": "已说明新密码至少六字符，已有密码时还须交验旧密码只见于条件，未列入同维规则。"
+    },
+    "Q018": {
+      "status": "partial",
+      "ids": [
+        "host.space.r.name",
+        "host.space.r.regMail"
+      ],
+      "note": "用户名和邮箱两项都按忽略大小写查重，未给出先查用户名再查邮箱的顺序。"
+    },
+    "Q019": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.vuser"
+      ],
+      "note": "用户存储规则限定登录用户及本人键，不允许同一用户重复创建同一个键。"
+    },
+    "Q055": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.pprivate"
+      ],
+      "note": "项目创建表单初始公开，仅公开无名额而私有可用时切到私有。"
+    },
+    "Q056": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.quota"
+      ],
+      "note": "明确所有者和目标类别范围，项目数达到即拒，已确认用户与待确认邮箱分别去重合计，成员严格超额才拒。"
+    },
+    "Q057": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.transferToken"
+      ],
+      "note": "转让需匹配项目保存值、七天时限及当前处理用户编号三项。"
+    },
+    "Q058": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.memberRole"
+      ],
+      "note": "批量邀请角色按 ID 去重后与提交项目的角色对照，明确归属限制。"
+    },
+    "Q059": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.canLeave"
+      ],
+      "note": "管理员是所有者或排除本人后没有其他启用管理员都不能退出。"
+    },
+    "Q060": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.scrum"
+      ],
+      "note": "明确停用待办保存时清空迭代总量和故事点总量。"
+    },
+    "Q061": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.slug"
+      ],
+      "note": "缺省短名按 DEFAULT_PROJECT_SLUG_PREFIX 配置，以名称或所有者用户名加名称生成唯一值。"
+    },
+    "Q108": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.estatus"
+      ],
+      "note": "指定外项目史诗状态被拒，未指定取本项目默认值。"
+    },
+    "Q109": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.uclosed"
+      ],
+      "note": "无状态、无任务、有任务三个分支及每个任务须有已关闭状态均已列明。"
+    },
+    "Q110": {
+      "status": "partial",
+      "ids": [
+        "host.work.r.points"
+      ],
+      "note": "网页合计跳过空值并以问号呈现全部未知，缺模型合计为 null 的说明。"
+    },
+    "Q111": {
+      "status": "partial",
+      "ids": [
+        "host.work.r.points"
+      ],
+      "note": "写清故事的已有可估算角色与项目点值约束，缺校验失败分别返回估点字段错误的结果。"
+    },
+    "Q112": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.laneDelete"
+      ],
+      "note": "多条泳道时不能删除默认泳道，另区分最后一条的处理。"
+    },
+    "Q113": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.kposition"
+      ],
+      "note": "前后卡互斥，参考对象还须同项目、目标状态和泳道，未指定时也要同为空。"
+    },
+    "Q114": {
+      "status": "partial",
+      "ids": [
+        "host.work.r.crossstatus"
+      ],
+      "note": "按状态 slug 重映射及缺项取目标默认值明确，但缺目标外的迭代和泳道参数置空。"
+    },
+    "Q162": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.sdate"
+      ],
+      "note": "模型只按起日晚于止日拒绝，明确同日不触发。"
+    },
+    "Q163": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.sclosed"
+      ],
+      "note": "三组事项至少一个且全部关闭才可关闭，空迭代不满足。"
+    },
+    "Q164": {
+      "status": "missing",
+      "ids": [],
+      "note": "当期迭代的选择不能说明新增表单的起止日来源，未找到这条默认日期规则。"
+    },
+    "Q165": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.tscope"
+      ],
+      "note": "任务有关联故事时先以故事迭代覆盖任务的迭代。"
+    },
+    "Q166": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.crossstatus",
+        "host.work.r.crossclass"
+      ],
+      "note": "同一跨项目更新对状态按 slug、另三项按名称重映射，各自缺失使用目标默认值，两个规则均引到问题迁移。"
+    },
+    "Q167": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.iscope"
+      ],
+      "note": "问题保存约束明确严重程度、优先级和类型均须属于本项目。"
+    },
+    "Q168": {
+      "status": "partial",
+      "ids": [
+        "host.work.r.burn"
+      ],
+      "note": "有按日累计到结束日及计划首日处理，未写理想点按起止日差计算和同日递减零的分支。"
+    },
+    "Q219": {
+      "status": "hit",
+      "ids": [
+        "host.collab.r.href"
+      ],
+      "note": "未给 href 时按标题、在本项目现有链接内生成唯一地址。"
+    },
+    "Q220": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.comment"
+      ],
+      "note": "纯评论规则明确剔除 version，仅剩 comment 时可凭评论权限，含其他字段转修改权限，工作项权限组件直接支持。"
+    },
+    "Q221": {
+      "status": "partial",
+      "ids": [
+        "host.work.r.occ"
+      ],
+      "note": "交集冲突拒绝与无冲突递增已有，未写按版差限定最近多少次变更。"
+    },
+    "Q222": {
+      "status": "hit",
+      "ids": [
+        "host.collab.r.project"
+      ],
+      "note": "附件写入同时要求宿主存在且项目与提交值一致。"
+    },
+    "Q223": {
+      "status": "missing",
+      "ids": [],
+      "note": "未记载附件令牌校验所用的请求路径或最大有效期。"
+    },
+    "Q224": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.fieldMap"
+      ],
+      "note": "值为字典，全部键同时受当前工作项类别和宿主项目约束。"
+    },
+    "Q225": {
+      "status": "hit",
+      "ids": [
+        "host.work.r.duecolor"
+      ],
+      "note": "写明项目分类型配置、默认底色、有序阈值覆盖及缺失时内置颜色回退。"
+    },
+    "Q226": {
+      "status": "partial",
+      "ids": [
+        "host.space.r.dueTemplate"
+      ],
+      "note": "明确非空配置不能重新生成，但没写默认项不能删。"
+    },
+    "Q281": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.findType"
+      ],
+      "note": "招募、Scrum、Kanban 各自对应招募标志、待办开关、看板开关。"
+    },
+    "Q282": {
+      "status": "partial",
+      "ids": [
+        "host.social.r.weight",
+        "host.social.r.limit"
+      ],
+      "note": "已写三档字段权重、每类 150 上限，缺按匹配分排序。"
+    },
+    "Q283": {
+      "status": "missing",
+      "ids": [],
+      "note": "发现模式展示项目的筛选和地图权限不是发现统计总量，未写公开项目加具匿名查看权的私有项目。"
+    },
+    "Q284": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅有订阅、偏好与提及过滤，未记载变更通知按成员和参与人分别选择级别的规则。"
+    },
+    "Q285": {
+      "status": "hit",
+      "ids": [
+        "host.social.r.recipient"
+      ],
+      "note": "站内候选只保留本项目已开启通知者，并明确排除操作者。"
+    },
+    "Q286": {
+      "status": "hit",
+      "ids": [
+        "host.social.r.filterSession"
+      ],
+      "note": "消息和当前会话相同且未打开 selfNotification 才跳过转发，订阅消息处理直接支持。"
+    },
+    "Q287": {
+      "status": "partial",
+      "ids": [
+        "host.social.r.watch"
+      ],
+      "note": "已写默认 involved 和级别选项，未说服务拒绝非法级别。"
+    },
+    "Q288": {
+      "status": "hit",
+      "ids": [
+        "host.social.r.relevant"
+      ],
+      "note": "按参数是否出现过滤，明确排除工作项与 Wiki 删除和项目变更。"
+    },
+    "Q348": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.format"
+      ],
+      "note": "文件必填，application/gzip 先解压，JSON 顶层须是字典。"
+    },
+    "Q349": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.slug",
+        "host.bridge.r.quota"
+      ],
+      "note": "文件导入同一处理段既移除冲突短名、覆盖所有者邮箱，又以公开性和成员邮箱判断容量。"
+    },
+    "Q350": {
+      "status": "missing",
+      "ids": [],
+      "note": "未见导入史诗关联时拒绝非空外部项目 slug 的规则，跨项目数据导出不能替代该条件。"
+    },
+    "Q351": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.jiraIssues"
+      ],
+      "note": "普通 Jira 两个问题型模式分别跳过子项和将其一并转为问题。"
+    },
+    "Q352": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.git"
+      ],
+      "note": "默认按故事处理，选择 issues 则使用 scrum 模板并切换为问题。"
+    },
+    "Q353": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.limit"
+      ],
+      "note": "按同一 Webhook 的日志编号倒序只保留最近十条。"
+    },
+    "Q354": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.r.issue"
+      ],
+      "note": "关闭来源问题优先找配置状态，无匹配按顺序取首个已关闭类状态。"
+    },
+    "Q390": {
+      "status": "hit",
+      "ids": [
+        "host.space.r.regPwd"
+      ],
+      "note": "注册密码分别记录公开表单四字符、两类注册接口六字符下限。"
+    },
+    "Q024": {
+      "status": "missing",
+      "ids": [],
+      "note": "更改密码影响下次登录的关系没有描述恢复令牌如何定位用户并在重置后被清空。"
+    },
+    "Q025": {
+      "status": "missing",
+      "ids": [],
+      "note": "只见注销影响登录，未列持有项目受限或成员记录清理。"
+    },
+    "Q026": {
+      "status": "hit",
+      "ids": [
+        "host.space.l.mailAsk"
+      ],
+      "note": "关系直接写明邮箱变更成功会删除本人的 dont_ask_premise_newsletter 条目，影响下次询问。"
+    },
+    "Q027": {
+      "status": "partial",
+      "ids": [
+        "host.space.l.originalToken"
+      ],
+      "note": "已连接注册未验证邮箱和后续重发，但将待验证地址与验证令牌概括为确认值，没有明确区分两项。"
+    },
+    "Q068": {
+      "status": "hit",
+      "ids": [
+        "host.space.l.migrate"
+      ],
+      "note": "确认原角色删除、替代角色同项目、moveTo 缺失不迁移及受影响成员。"
+    },
+    "Q069": {
+      "status": "missing",
+      "ids": [],
+      "note": "首版缺已有角色估算资格变化带来的故事估点补建与清理关系。"
+    },
+    "Q070": {
+      "status": "hit",
+      "ids": [
+        "host.space.l.landingRoute"
+      ],
+      "note": "项目根入口读取本人的项目首页，未设置时转时间线。"
+    },
+    "Q071": {
+      "status": "partial",
+      "ids": [
+        "host.space.l.flagOrder",
+        "host.space.l.createMine"
+      ],
+      "note": "写明绑定用户的当前项目置零、其余顺序递增，消费端是个人项目列表，未指明个人项目设置列表也按该值排序。"
+    },
+    "Q072": {
+      "status": "missing",
+      "ids": [],
+      "note": "成员保存与个人项目顺序关系有记录，未建立成员保存时按需补建通知策略的关系。"
+    },
+    "Q073": {
+      "status": "partial",
+      "ids": [
+        "host.space.l.privacyAccess"
+      ],
+      "note": "切私有清空外部和匿名权限已写明，未交代切公开把匿名权限集并入两者。"
+    },
+    "Q122": {
+      "status": "missing",
+      "ids": [],
+      "note": "故事重新排期后的目标列表有更新，未记录已有故事换迭代会同步不一致的子任务。"
+    },
+    "Q123": {
+      "status": "missing",
+      "ids": [],
+      "note": "由问题或任务生成故事的详情关联不含回写源记录历史中的新编号和主题及通知。"
+    },
+    "Q124": {
+      "status": "hit",
+      "ids": [
+        "host.space.l.closure"
+      ],
+      "note": "明确故事或任务状态保存信号会重算使用该状态的故事完成情况。"
+    },
+    "Q125": {
+      "status": "missing",
+      "ids": [],
+      "note": "初稿只说明首泳道复制上限，未说接纳存量故事或被设成默认。"
+    },
+    "Q126": {
+      "status": "missing",
+      "ids": [],
+      "note": "看板泳道相关关系没有建立按项目保存折叠开关与重新加载恢复之间的依赖。"
+    },
+    "Q127": {
+      "status": "partial",
+      "ids": [
+        "host.work.l.kclosed"
+      ],
+      "note": "看板移动后的关闭标志参与重算已完成点数，但没写历史快照和关闭变化且有迭代时重算迭代。"
+    },
+    "Q128": {
+      "status": "partial",
+      "ids": [
+        "host.work.l.compose"
+      ],
+      "note": "已连接新故事与史诗关联列表，缺先建故事、后写关联、再补角色估点的顺序。"
+    },
+    "Q175": {
+      "status": "missing",
+      "ids": [],
+      "note": "任务改挂后更新板上位置或任务列表都未说明重新计算新旧父故事的关闭状态。"
+    },
+    "Q176": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有关系从任务完成日期追到迭代燃尽的按任务数分摊和首日归并。"
+    },
+    "Q177": {
+      "status": "missing",
+      "ids": [],
+      "note": "问题移入或移出后的清单刷新不表示新旧迭代关闭状态都重算。"
+    },
+    "Q178": {
+      "status": "missing",
+      "ids": [],
+      "note": "任务提升后故事沿用主题和来源说明，未记录投票明细、计数重定向或截止和阻塞资料迁移。"
+    },
+    "Q179": {
+      "status": "missing",
+      "ids": [],
+      "note": "删除迭代释放故事的关系之外，缺少针对任务的父故事级联删除和迭代引用置空。"
+    },
+    "Q180": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列出四类工作项在新建或换项目时重新取得编号的关系。"
+    },
+    "Q181": {
+      "status": "missing",
+      "ids": [],
+      "note": "同页按筛选重载问题有记载，列表参数按项目保存并交给按引用号打开的详情未见记录。"
+    },
+    "Q235": {
+      "status": "hit",
+      "ids": [
+        "host.collab.l.pinpage"
+      ],
+      "note": "写明同项目 href 对应页面 slug、缺页且有权才随链接建页，无权可能仅建链接。"
+    },
+    "Q236": {
+      "status": "hit",
+      "ids": [
+        "host.collab.l.old",
+        "host.connections.l.mention"
+      ],
+      "note": "两项关系直接指向同一次评论编辑，留存原正文版本，实际识别出新增提及者才发信号。"
+    },
+    "Q237": {
+      "status": "missing",
+      "ids": [],
+      "note": "未建立从 Markdown 链接中的附件标识到当前项目文件地址刷新的关系。"
+    },
+    "Q238": {
+      "status": "missing",
+      "ids": [],
+      "note": "新增字段定义后旧对象可显示空值，未说明四类宿主新建时独立初始化字段值记录。"
+    },
+    "Q239": {
+      "status": "partial",
+      "ids": [
+        "host.space.l.tagMix"
+      ],
+      "note": "已连接四类工作项的来源标签与目标名称和颜色，但没有说明替换后去重。"
+    },
+    "Q240": {
+      "status": "missing",
+      "ids": [],
+      "note": "未写自定义字段的值变化记在所属工作项的历史快照上。"
+    },
+    "Q241": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列出删除附件与所属对象历史快照的因果关系。"
+    },
+    "Q261": {
+      "status": "partial",
+      "ids": [
+        "host.social.l.fans"
+      ],
+      "note": "喜欢关系能进入同项目的粉丝结果已写明，未明列按对象类型与项目 ID 共同筛选。"
+    },
+    "Q297": {
+      "status": "missing",
+      "ids": [],
+      "note": "未记载历史到时间线的生成关系及导入、隐藏、操作者主键缺失三种跳过条件。"
+    },
+    "Q298": {
+      "status": "missing",
+      "ids": [],
+      "note": "成员事件的关系未追到时间线，也未写未接受邀请与所有者例外。"
+    },
+    "Q299": {
+      "status": "missing",
+      "ids": [],
+      "note": "首版没有以项目关注或取消为触发条件的通知策略变动关系。"
+    },
+    "Q300": {
+      "status": "missing",
+      "ids": [],
+      "note": "提及后通知过滤没有表达评论者和被提及者加入关注。"
+    },
+    "Q301": {
+      "status": "missing",
+      "ids": [],
+      "note": "未将用户故事新增指派名单与站内偏好过滤相连。"
+    },
+    "Q302": {
+      "status": "hit",
+      "ids": [
+        "host.social.l.push",
+        "host.social.l.news"
+      ],
+      "note": "按接收人记录并发布消息，转发到个人主题后客户端按路由回调重载通知，两项首尾指向同一投递能力。"
+    },
+    "Q303": {
+      "status": "missing",
+      "ids": [],
+      "note": "未列待办接收故事与迭代两种变更后分别重新查询分页、迭代和统计的关系。"
+    },
+    "Q304": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有把看板状态或泳道变更消息与弹窗打开时延迟刷新、关闭时直接刷新相连。"
+    },
+    "Q363": {
+      "status": "missing",
+      "ids": [],
+      "note": "初稿只解释任务报表链接对项目匹配的影响，缺问题清单。"
+    },
+    "Q364": {
+      "status": "missing",
+      "ids": [],
+      "note": "导入关系没有说明故事自定义字段由名称换为新 ID 字符串和跳过 null 值。"
+    },
+    "Q365": {
+      "status": "missing",
+      "ids": [],
+      "note": "未连接项目包内问题、任务的还原结果和故事来源引用号的再次关联。"
+    },
+    "Q366": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有从角色与成员导入追到所有者管理资格补建、缺成员取首角色。"
+    },
+    "Q367": {
+      "status": "partial",
+      "ids": [
+        "host.connections.l.hookEdit",
+        "host.bridge.l.enabled"
+      ],
+      "note": "已说明历史更新经提交回调触发项目外发配置，未完整覆盖新增、修改、删除按类型分流。"
+    },
+    "Q368": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.l.comment"
+      ],
+      "note": "已有按平台与问题地址匹配评论并写入，缺三类对象的覆盖和后续通知。"
+    },
+    "Q369": {
+      "status": "missing",
+      "ids": [],
+      "note": "授权记录能按用户和应用查询，未追踪应用访问令牌用于身份识别或无匹配时报错。"
+    },
+    "Q394": {
+      "status": "missing",
+      "ids": [],
+      "note": "喜欢记录与粉丝名单有关，未记录按喜欢和时间线分别计算总计以及近周、月、年统计。"
+    },
+    "Q395": {
+      "status": "missing",
+      "ids": [],
+      "note": "未说明喜欢操作同步更新当前项目及个人项目列表的标记与人数，也缺列表查无项目的跳过分支。"
+    },
+    "Q396": {
+      "status": "partial",
+      "ids": [
+        "host.work.l.savedFilters"
+      ],
+      "note": "同账户、项目和模块的远端个人筛选失败按空映射处理已有，缺问题候选并行读取和专用后缀定位。"
+    },
+    "Q032": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.recover"
+      ],
+      "note": "忘记密码步骤接收用户名或邮箱，邮件所带恢复值交给新密码表单，写入成功后有明确提示并回登录。"
+    },
+    "Q033": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.verify"
+      ],
+      "note": "注册邮箱确认成功且已登录时，验证步骤重取当前会话本人的资料后回首页，所引查询使用该用户 ID。未登录转登录页。"
+    },
+    "Q034": {
+      "status": "missing",
+      "ids": [],
+      "note": "初稿没有从邮件注销链接进入、消费令牌并退出会话的旅程。"
+    },
+    "Q035": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.refresh"
+      ],
+      "note": "401 续期步骤排除了登录页，续期报错交给清理步骤，清除两项凭据和用户缓存，并带原目标或 force_next 进入登录。"
+    },
+    "Q036": {
+      "status": "partial",
+      "ids": [
+        "host.space.flow.verify"
+      ],
+      "note": "公开注册步骤交代了凭据与资料缓存、next 及首页分支，但没有交代本地表单须先通过校验才会提交。"
+    },
+    "Q080": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.create"
+      ],
+      "note": "类型选择提供模板，创建步骤写明缺名称或说明不发起请求，成功更新个人项目并以新短名进入项目。"
+    },
+    "Q081": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.duplicate"
+      ],
+      "note": "按短名载入源项目和候选人，复制步骤取得源编号及所选用户，成功进入返回的新短名并刷新本人项目。"
+    },
+    "Q082": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.accept"
+      ],
+      "note": "邀请页从令牌取得项目短名，已有账号登录步骤带上令牌，将成员记录关联到登录用户再进入邀请项目。"
+    },
+    "Q083": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.accept"
+      ],
+      "note": "预览后可携邀请令牌走 private 注册，创建新账户并回填成员记录，成功按邀请短名进入项目。"
+    },
+    "Q084": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.roleMove"
+      ],
+      "note": "角色选择、替代删除和重新加载顺序明确，删除步骤说明 moveTo 驱动成员及邀请角色批量改写。"
+    },
+    "Q085": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.transfer"
+      ],
+      "note": "从发信交接到接收人持令牌接受，必要时升为管理员，换主清令牌，重取项目成功才进入管理详情。"
+    },
+    "Q086": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.accept"
+      ],
+      "note": "邀请旅程首步已列路由令牌读取及其失败出口，查询失败时提示未找到并转登录。"
+    },
+    "Q136": {
+      "status": "missing",
+      "ids": [],
+      "note": "没有把项目检索、选择已有故事、保存和重读串起来，拆成新故事属另一条路径。"
+    },
+    "Q137": {
+      "status": "partial",
+      "ids": [
+        "host.work.j.epic"
+      ],
+      "note": "有创建后取返回编号、等待附件上传再刷新，但未交代逐文件上传同时使用新史诗及其项目两个标识。"
+    },
+    "Q138": {
+      "status": "missing",
+      "ids": [],
+      "note": "未见确认并以双方编号解除关联再重读的旅程。"
+    },
+    "Q139": {
+      "status": "missing",
+      "ids": [],
+      "note": "待办排期旅程没有连续拖动入队、按 ID 回填本地迭代及处理队首请求的先后关系。"
+    },
+    "Q140": {
+      "status": "hit",
+      "ids": [
+        "host.connections.j.story"
+      ],
+      "note": "检索结果交出项目和故事引用号，详情按该对参数取故事，再按内部编号列任务，有迭代另取迭代。"
+    },
+    "Q141": {
+      "status": "partial",
+      "ids": [
+        "host.work.j.reorder"
+      ],
+      "note": "移动步骤有状态、泳道、批量排序及重绘 WIP，但刷新筛选候选未说明选中了状态条件还要重载内容。"
+    },
+    "Q142": {
+      "status": "missing",
+      "ids": [],
+      "note": "有看板在制品显示，缺两类上限保存所触发的不同重载。"
+    },
+    "Q188": {
+      "status": "partial",
+      "ids": [
+        "host.work.j.plan"
+      ],
+      "note": "保存步骤写到输入起止日、成功关闭、提示和重取迭代及项目统计，遗漏发送前的日期格式转换。"
+    },
+    "Q189": {
+      "status": "hit",
+      "ids": [
+        "host.work.j.attach"
+      ],
+      "note": "从迭代链接用项目与迭代两个 slug 解出 ID，交给板内加载步骤，含按 sprint_order 排故事及本轮任务和问题加载。"
+    },
+    "Q190": {
+      "status": "missing",
+      "ids": [],
+      "note": "任务板有查看问题和关联入口，未给出按 ref 重取、确认清空迭代、保存后移除或报错的解绑流程。"
+    },
+    "Q191": {
+      "status": "partial",
+      "ids": [
+        "host.work.j.roll"
+      ],
+      "note": "各类请求独立且聚合后刷新已说明，没展开含故事整体初始化与仅任务或问题局部重载。"
+    },
+    "Q192": {
+      "status": "hit",
+      "ids": [
+        "host.work.j.promote"
+      ],
+      "note": "旅程的任务详情步骤按项目和任务编号读取，已有迭代与上级故事时再按两项关联 ID 分别读取。"
+    },
+    "Q193": {
+      "status": "hit",
+      "ids": [
+        "host.work.j.promote"
+      ],
+      "note": "提升步骤含二次确认、生成故事、删除来源任务，回读说明首个 ref 和原项目 slug 组成新详情地址。"
+    },
+    "Q194": {
+      "status": "hit",
+      "ids": [
+        "host.work.j.ipromote"
+      ],
+      "note": "问题提升确认后创建故事并保留问题，详情收到成功事件，按原项目和问题编号重读。"
+    },
+    "Q248": {
+      "status": "hit",
+      "ids": [
+        "host.collab.j.create"
+      ],
+      "note": "页面步骤按项目、slug 取文档，失败且可新增时建未保存模型，编辑首次保存才创建，随后刷新活动并提示。"
+    },
+    "Q249": {
+      "status": "hit",
+      "ids": [
+        "host.collab.j.links"
+      ],
+      "note": "输入标题按回车新建，成功交回侧栏重载并渲染，侧栏步骤另列创建完成但重拉失败的专用错误。"
+    },
+    "Q250": {
+      "status": "hit",
+      "ids": [
+        "host.collab.j.versions"
+      ],
+      "note": "评论编辑步骤明确保存旧正文、重读列表并结束编辑，重读后的评论继续提供历史入口。"
+    },
+    "Q251": {
+      "status": "partial",
+      "ids": [
+        "host.collab.j.versions"
+      ],
+      "note": "版本步骤有活动编号、补用户资料和弹窗旧版清单，未明确版本请求还需内容类型和对象编号。"
+    },
+    "Q252": {
+      "status": "partial",
+      "ids": [
+        "host.collab.j.upload"
+      ],
+      "note": "通过校验入队、本地追加、重算和广播已列，缺成功后从上传中队列移出的动作。"
+    },
+    "Q253": {
+      "status": "missing",
+      "ids": [],
+      "note": "附件旅程停在点击预览或窗口打开，未覆盖受保护服务验路径、验令牌和带子路径的内部转交。"
+    },
+    "Q254": {
+      "status": "hit",
+      "ids": [
+        "host.space.flow.mergeTags"
+      ],
+      "note": "先指定保留目标再选其他行，来源非空才确认，成功清临时选择并重新加载同项目标签。"
+    },
+    "Q315": {
+      "status": "missing",
+      "ids": [],
+      "note": "个人项目排序没有追踪两个开放事项集合的项目关联、合并和倒排。"
+    },
+    "Q316": {
+      "status": "partial",
+      "ids": [
+        "host.space.flow.more"
+      ],
+      "note": "条件切换回第一页、继续增页和结果追加都有，未说明新条件清空旧结果及加载时阻止重复分页。"
+    },
+    "Q317": {
+      "status": "hit",
+      "ids": [
+        "host.social.j.search"
+      ],
+      "note": "项目检索步骤根据关键词重新查询时要求取消旧请求，按当前项目读取，返回后更新各组内容和计数。"
+    },
+    "Q318": {
+      "status": "partial",
+      "ids": [
+        "host.space.flow.contact"
+      ],
+      "note": "从联系团队到创建记录、排队向管理者发送及前端仅确认受理已写，欠缺启用 Celery 和按留言记录 ID 交后台的细节。"
+    },
+    "Q319": {
+      "status": "missing",
+      "ids": [],
+      "note": "项目联系是面向项目管理者的留言，未收录提交站点反馈、使用当前姓名邮箱并关窗提示的旅程。"
+    },
+    "Q320": {
+      "status": "hit",
+      "ids": [
+        "host.social.j.notice"
+      ],
+      "note": "列表交出所点通知编号，单条写回完成后按同址重载、异址导航分流，另有已处理广播。"
+    },
+    "Q321": {
+      "status": "hit",
+      "ids": [
+        "host.social.j.dismiss"
+      ],
+      "note": "全部已读按用户批量改读取时间，成功后广播，组件再按未读条件加载列表。"
+    },
+    "Q322": {
+      "status": "missing",
+      "ids": [],
+      "note": "未见周期 ping、收到 pong 清零及达到未响应阈值重连的心跳流程。"
+    },
+    "Q323": {
+      "status": "missing",
+      "ids": [],
+      "note": "未见浏览器接收变更、展示、点击及定时关闭的推送旅程。"
+    },
+    "Q379": {
+      "status": "hit",
+      "ids": [
+        "host.connections.j.settings"
+      ],
+      "note": "上传备份后同步创建的 201 响应交出新项目资料，刷新个人项目列表后按 slug 进入其管理详情。"
+    },
+    "Q380": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.j.async"
+      ],
+      "note": "受理与后台写文件、结果邮件中下载地址及删除日期清楚，缺受理返回 export_id 与按 TTL 调度删除。"
+    },
+    "Q381": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.j.outside"
+      ],
+      "note": "GitHub 项目选择步骤用外部编号取用户，提交项目资料后进入成员选择，汇总映射并连同项目资料发起迁入。"
+    },
+    "Q382": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.j.authorize"
+      ],
+      "note": "应用编号和 state 查授权，已有码直接按响应下一地址跳转，无码留在授权页，同意成功再跳转。"
+    },
+    "Q383": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.j.retry"
+      ],
+      "note": "从当前配置历史交出日志编号重发，接口返回后按原 Webhook 编号再取投递日志。"
+    },
+    "Q384": {
+      "status": "missing",
+      "ids": [],
+      "note": "外部导入和问题评论同步都未覆盖推送提交引用改变状态、写历史发通知并跳过已处理引用的旅程。"
+    },
+    "Q399": {
+      "status": "partial",
+      "ids": [
+        "host.space.flow.invite"
+      ],
+      "note": "逐人配角色、重取项目后关窗广播已表述，未说清配对使用角色编号且整批提交。"
+    },
+    "Q400": {
+      "status": "partial",
+      "ids": [
+        "host.social.j.voteList"
+      ],
+      "note": "支持问题成功后重读并广播、失败提示均有，未交代按问题 ID 撤票的对应路径。"
+    },
+    "Q028": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.login"
+      ],
+      "note": "普通认证有 username、password、normal 和返回的两项凭据，未说客户端保存两项，邀请登录的保存说明不能代替普通分支。"
+    },
+    "Q029": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.refresh"
+      ],
+      "note": "刷新交互用 refresh 发 POST 换取 auth_token，成功以新 Bearer 重发原请求，映射可核对客户端本地读取及换头。"
+    },
+    "Q030": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.export"
+      ],
+      "note": "个人导出接口及响应中指向 ZIP 的 url 已列，未交代网页取值后另开窗口。"
+    },
+    "Q031": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.verifyEmail",
+        "host.space.i.confirmMail"
+      ],
+      "note": "已有验证页共用 change_email 和按 email_token 定位账户，但 204 之外未说明置已验证及清空待变更邮箱和令牌。"
+    },
+    "Q074": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.invite"
+      ],
+      "note": "批量请求列出 project_id、bulk_memberships 和 invitation_extra_text，未交代附言可省略。"
+    },
+    "Q075": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.clone"
+      ],
+      "note": "复制路径中的源 ID 与 users 对象数组表述准确，缺服务端取其中 id 进行额度核查。"
+    },
+    "Q076": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.transfer"
+      ],
+      "note": "转让请求标明项目 ID、user 和 reason，未覆盖接收方查用户并核实是现有成员。"
+    },
+    "Q077": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.invite.1"
+      ],
+      "note": "发信交互绑定每条新建成员记录，已关联账户发成员通知，未绑定时按邀请邮箱发送含令牌的邀请。"
+    },
+    "Q078": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.resend"
+      ],
+      "note": "以成员记录编号发 POST 重发邀请，服务按现有记录选信件模板并返回 204。"
+    },
+    "Q079": {
+      "status": "missing",
+      "ids": [],
+      "note": "复制交互止于传用户数组和取得新项目，缺源成员到新项目角色的 slug 映射与管理员标志传递。"
+    },
+    "Q135": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.laneLimit",
+        "host.space.i.mainLimit"
+      ],
+      "note": "两项交互对同一上限分流。有关联号时按泳道状态关联号更新，否则按普通故事状态号更新，两处均用 PATCH 传 wip_limit。"
+    },
+    "Q187": {
+      "status": "missing",
+      "ids": [],
+      "note": "通用解析只称按类型用 ref 或 slug，未说明通用 ref 的数字优先次序、查看权或非数字的 Wiki 回退。"
+    },
+    "Q242": {
+      "status": "hit",
+      "ids": [
+        "host.collab.i.open"
+      ],
+      "note": "by_slug 把项目和 slug 组成同页查询，定位后再读该页，所引接收方法由匹配页主键取详情。"
+    },
+    "Q243": {
+      "status": "partial",
+      "ids": [
+        "host.collab.i.preview"
+      ],
+      "note": "渲染请求列两参数及返回 data，缺客户端空内容替换为空格和服务端对两项有效性的要求。"
+    },
+    "Q244": {
+      "status": "hit",
+      "ids": [
+        "host.collab.i.revise"
+      ],
+      "note": "地址段使用对象编号，查询 id 传评论条目编号，新正文放在请求体 comment。"
+    },
+    "Q245": {
+      "status": "hit",
+      "ids": [
+        "host.collab.i.add"
+      ],
+      "note": "表单含 project、object_id、attached_file 和 from_comment，服务从文件取大小及名称，上传人对应当前请求用户。"
+    },
+    "Q246": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.fieldValues"
+      ],
+      "note": "明列 tasks 资源以对应工作项 ID 取值，前端按任务编号查，接收端证据中的 lookup_field 为 task_id。"
+    },
+    "Q247": {
+      "status": "partial",
+      "ids": [
+        "host.collab.i.order"
+      ],
+      "note": "批量排序列宿主、前项及待移动项，也写到归属检查，但未说明首位例外及移动列表内各附件须同属宿主。"
+    },
+    "Q305": {
+      "status": "hit",
+      "ids": [
+        "host.social.i.find"
+      ],
+      "note": "GET 检索传 project 及作为关键词的 text，接收端按项目范围分组返回结果。"
+    },
+    "Q306": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.find",
+        "host.space.i.findMore"
+      ],
+      "note": "检索和增页记录了 q、page、order_by、模块条件及追加，翻页头未指明读取 X-Pagination-Next 判断能否继续。"
+    },
+    "Q307": {
+      "status": "partial",
+      "ids": [
+        "host.space.i.contact"
+      ],
+      "note": "联系 POST 传项目编号并将 message 转为 comment，只称服务指定 user，未写明取当前请求人。"
+    },
+    "Q308": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.contact.1"
+      ],
+      "note": "按留言编号读取，按有管理权的成员发信并排除发件人，Reply-To 填留言者邮箱。"
+    },
+    "Q309": {
+      "status": "hit",
+      "ids": [
+        "host.social.i.read",
+        "host.social.i.all"
+      ],
+      "note": "单条路径带通知编号用 PATCH，整组按身份在集合级 POST 且不传单条编号。"
+    },
+    "Q310": {
+      "status": "partial",
+      "ids": [
+        "host.social.i.inbox"
+      ],
+      "note": "页号、可选 only_unread 和 objects、total 映射都有，未说明懒分页及从响应头判下页。"
+    },
+    "Q311": {
+      "status": "hit",
+      "ids": [
+        "host.space.i.live"
+      ],
+      "note": "网页事件客户端通过 WebSocket 发 auth，data 明列 token、sessionId，服务取得身份后可接受订阅。"
+    },
+    "Q312": {
+      "status": "missing",
+      "ids": [],
+      "note": "只见通用订阅和身份认证，未给出个人实时主题的用户后缀如何处理。"
+    },
+    "Q313": {
+      "status": "partial",
+      "ids": [
+        "host.social.i.push2"
+      ],
+      "note": "路由键从消息属性写回并转发给客户端已列，未交代浏览器如何按键调用回调并传入 data。"
+    },
+    "Q314": {
+      "status": "partial",
+      "ids": [
+        "host.social.i.push"
+      ],
+      "note": "有使用 RabbitMQ 时按路由键发布的交互，缺指定交换机及两种提交时机。"
+    },
+    "Q129": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.estory"
+      ],
+      "note": "POST 的 epic 和 user_story、地址和正文共用史诗编号均已列，未明确后端建关系时采用路径值。"
+    },
+    "Q130": {
+      "status": "hit",
+      "ids": [
+        "host.work.i.ecompose"
+      ],
+      "note": "批量请求从嵌套路径取史诗号，project_id 和 bulk_userstories 提供目标项目与文本，响应是该史诗全部关联。"
+    },
+    "Q131": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.ubulk"
+      ],
+      "note": "批量故事请求列出项目、状态、泳道和多行主题，未说明创建对象以本次请求用户为所有者。"
+    },
+    "Q132": {
+      "status": "hit",
+      "ids": [
+        "host.work.i.blist"
+      ],
+      "note": "网页查询以项目和 milestone=null 限定待办，响应列分页以外的总数头。收发代码对应项目未排期故事数的生成和读取。"
+    },
+    "Q133": {
+      "status": "hit",
+      "ids": [
+        "host.work.i.bsort"
+      ],
+      "note": "按项目传故事 ID 列表和可选迭代，明确有前项优先发送 after，否则可用 before。"
+    },
+    "Q134": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.kmove"
+      ],
+      "note": "看板排序交互指出泳道可选，缺虚拟值 -1 先转空再省略及服务端按无泳道处理的映射。"
+    },
+    "Q182": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.slist"
+      ],
+      "note": "迭代列表按项目返回开闭两类总数头，客户端将其转成整数的步骤未写。"
+    },
+    "Q183": {
+      "status": "hit",
+      "ids": [
+        "host.work.i.sroll.tasks"
+      ],
+      "note": "源迭代编号进入路径，请求带项目、目标迭代和 bulk_tasks，重排后明确返回无内容。"
+    },
+    "Q184": {
+      "status": "hit",
+      "ids": [
+        "host.work.i.tbulk"
+      ],
+      "note": "批量任务带项目、迭代、us_id 与主题文本，并说明未给状态时取默认任务状态。"
+    },
+    "Q185": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.amove"
+      ],
+      "note": "有 set-orders 的额外顺序及 Taiga-Info-Order-Updated 返回，缺任务板解读并应用响应排序映射。"
+    },
+    "Q186": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.ibulk"
+      ],
+      "note": "请求中的项目、迭代及 bulk_issues 主题清楚，未指明服务端以请求用户为所有者。"
+    },
+    "Q370": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.i.file"
+      ],
+      "note": "明确文件放入表单的 dump 字段，未列向 importer/load_dump 发起 POST 的方法及路径。"
+    },
+    "Q371": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅按响应状态分流导入结果，未将私有性和成员数响应头用于区分三种额度不足原因。"
+    },
+    "Q372": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.i.board"
+      ],
+      "note": "Trello 迁入有来源项目、人员匹配和模板，缺保留外部引用选项和由前端指定 Kanban。"
+    },
+    "Q373": {
+      "status": "missing",
+      "ids": [],
+      "note": "只见传递人员映射或推荐账号，未收录按字符串邮箱、无匹配置空以及其他值按用户编号查找的分流。"
+    },
+    "Q374": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.i.grant"
+      ],
+      "note": "授权交互说明提交 application、state，但未标明 application-tokens/authorize 地址和返回授权码资料。"
+    },
+    "Q375": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.i.validate"
+      ],
+      "note": "交互列出应用、授权码、state 及匹配失败，未交代成功清码及访问令牌的复用或生成。"
+    },
+    "Q376": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.i.auto"
+      ],
+      "note": "出站通知列动作、对象、操作者和时间，未写 JSON POST 及变更内容的传递。"
+    },
+    "Q377": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.i.replay"
+      ],
+      "note": "重发以日志编号定位，组合旧 request_data 和当前地址与密钥，返回本次新日志。"
+    },
+    "Q378": {
+      "status": "missing",
+      "ids": [],
+      "note": "交互中没有按实例发送每日遥测事件和附带版本、启动时间、类型及主机信息的描述。"
+    },
+    "Q397": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.i.locale",
+        "host.space.i.prefs"
+      ],
+      "note": "个人设置取语言清单，GET locales 交互明确配置项映射到 code、name、bidi。"
+    },
+    "Q398": {
+      "status": "partial",
+      "ids": [
+        "host.work.i.vremove",
+        "host.work.i.vremove.keep",
+        "host.work.i.vput",
+        "host.work.i.vpost"
+      ],
+      "note": "个人存储的空集删除、非空 PUT 及失败 POST 已列，但这些交互仅定位共用模块键，未把问题清单的自定义筛选接到该存储链。"
+    },
+    "Q020": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.login"
+      ],
+      "note": "普通登录成功同时启动实时连接并进入目标或首页，认证资料错误等失败有授权信息错误提示。"
+    },
+    "Q021": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.newEmail"
+      ],
+      "note": "区分无效和已占用邮箱，合法变更只替换待处理邮箱及令牌并向新地址发信，原生效地址未变。"
+    },
+    "Q022": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.avatar"
+      ],
+      "note": "头像操作区分缺文件和不可识别图片，成功保存并用响应中的账户模型更新资料。"
+    },
+    "Q023": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.closeUser"
+      ],
+      "note": "注销行为明确禁用密码、保留停用账户、改写用户名和邮箱，列出 date_cancelled 为本次写入字段。"
+    },
+    "Q062": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.moduleConfig",
+        "host.space.b.mergeConfig"
+      ],
+      "note": "读取返回项目 config，更新对顶层键做合并并保存，成功 204 且不返回对象。"
+    },
+    "Q063": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.delete"
+      ],
+      "note": "解除项目所有权并标记删除中先于后续清理，启用 Celery 时 204 仅对应后台任务已提交。"
+    },
+    "Q064": {
+      "status": "partial",
+      "ids": [
+        "host.space.b.decline"
+      ],
+      "note": "拒绝前验令牌、成功清空并通知原所有者都已说明，但未写清拒绝通知用邮件发送。"
+    },
+    "Q065": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.removeUsers"
+      ],
+      "note": "按持有项目逐一检查，任一项目阻止离开时列全项目名并返回 400，整批尚未删除。"
+    },
+    "Q066": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.dropRole"
+      ],
+      "note": "无替代项报不可全部删除并停在提交前，有候选在确认框中选择承接角色。"
+    },
+    "Q067": {
+      "status": "partial",
+      "ids": [
+        "host.space.b.create"
+      ],
+      "note": "有按模板初始化、角色可用时创建所有者管理员资格，缺未指定时取默认模板及角色找不到时取首项。"
+    },
+    "Q121": {
+      "status": "partial",
+      "ids": [
+        "host.space.b.addLane"
+      ],
+      "note": "有正常新建泳道时建状态关联并读取主状态上限，未交代首泳道复制、其余泳道上限留空。"
+    },
+    "Q115": {
+      "status": "hit",
+      "ids": [
+        "host.work.b.epick"
+      ],
+      "note": "选择器按项目检索后从候选剔除当前史诗已关联的故事，所引过滤逻辑按故事 id 比对。"
+    },
+    "Q116": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.kassign"
+      ],
+      "note": "看板分派明确空集合一并清空主负责人，没说原主负责人落选时换首人，故事详情的选择行为不是这一入口。"
+    },
+    "Q117": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.ubulk"
+      ],
+      "note": "一行一故事及成功回传故事清单已说明，批量接口未给状态时回落项目默认值没有写出。"
+    },
+    "Q118": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.wip"
+      ],
+      "note": "写到接近、达到及超出三种显示，缺非归档约束、接近恰差一张及超出后标线仍在上限处。"
+    },
+    "Q119": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.closure"
+      ],
+      "note": "故事重算的两条状态变化明确，首次达关闭写当前时间，变回未完成清掉完成时间。"
+    },
+    "Q120": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.bforecast"
+      ],
+      "note": "预测使用顺序累计点数，没说明速度须为正、累计严格超过才停止且超出的故事已纳入。"
+    },
+    "Q169": {
+      "status": "hit",
+      "ids": [
+        "host.work.b.afilter"
+      ],
+      "note": "选择条件或搜索后无结果会设置 notFoundTasks，任务板显示无匹配状态。"
+    },
+    "Q170": {
+      "status": "hit",
+      "ids": [
+        "host.work.b.sroll"
+      ],
+      "note": "结转提示区分只剩问题与其他遗漏类型，后一分支包含已移动数及原迭代仍有未完成项时保持开放。"
+    },
+    "Q171": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.istatus",
+        "host.work.b.iinline"
+      ],
+      "note": "问题详情和行内修改只称随状态处理完成时间，缺关闭且尚无时间才写、重新开放清空的条件。"
+    },
+    "Q172": {
+      "status": "hit",
+      "ids": [
+        "host.work.b.ilist"
+      ],
+      "note": "明确仅最近发起的问题清单请求能更新条目、当前页、总量和每页大小。"
+    },
+    "Q173": {
+      "status": "hit",
+      "ids": [
+        "host.work.b.ibulk"
+      ],
+      "note": "每行问题使用项目默认类型、状态、优先级和严重程度，成功以模型数组返回并广播。"
+    },
+    "Q174": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.xt"
+      ],
+      "note": "迁移任务会清除非目标项目的迭代与上级故事，但只概括换用目标状态，缺按 slug 匹配失败取默认状态。"
+    },
+    "Q391": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.unblock"
+      ],
+      "note": "解除后标记和说明一并清空已述，未明确清空是服务端保存时自动执行。"
+    },
+    "Q227": {
+      "status": "hit",
+      "ids": [
+        "host.collab.b.create",
+        "host.collab.b.edit"
+      ],
+      "note": "缺编号的本地模型走首次创建，已有编号则更新原页，两条成功分支均刷新活动并提示。"
+    },
+    "Q228": {
+      "status": "partial",
+      "ids": [
+        "host.collab.b.new",
+        "host.collab.b.links"
+      ],
+      "note": "重取失败清空输入并给加载错误有说明，但将恢复焦点选中原值限定在含 __all__ 的错误，实际创建失败即恢复。"
+    },
+    "Q229": {
+      "status": "hit",
+      "ids": [
+        "host.collab.b.delete"
+      ],
+      "note": "原评论写入删除人和日期，已有删除标记再次删除会返回已删除错误。"
+    },
+    "Q230": {
+      "status": "hit",
+      "ids": [
+        "host.collab.b.restore"
+      ],
+      "note": "恢复清除删除人和日期，两者原本都为空时明确返回未删除错误。"
+    },
+    "Q231": {
+      "status": "partial",
+      "ids": [
+        "host.collab.b.add",
+        "host.collab.b.oversize"
+      ],
+      "note": "有按配置上限在浏览器拒绝且不入队，缺该附件分支本地构造的 413 状态。"
+    },
+    "Q232": {
+      "status": "partial",
+      "ids": [
+        "host.collab.b.serve"
+      ],
+      "note": "有禁止访问及允许时 200 空响应体配 X-Accel-Redirect，但前者仅概括不满足条件，未列缺令牌和令牌校验失败。"
+    },
+    "Q233": {
+      "status": "hit",
+      "ids": [
+        "host.collab.b.list",
+        "host.collab.b.filter"
+      ],
+      "note": "载入默认只列未弃用项，开关打开可见全部，关闭仍统计弃用数量。"
+    },
+    "Q234": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.itemTags"
+      ],
+      "note": "保存行为明确按标签名小写去重，带配色而项目未登记的名称补入颜色表。"
+    },
+    "Q289": {
+      "status": "hit",
+      "ids": [
+        "host.space.b.profile"
+      ],
+      "note": "资料路由取用户名查账户，停用用户在客户端进入找不到页面。"
+    },
+    "Q290": {
+      "status": "hit",
+      "ids": [
+        "host.social.b.find"
+      ],
+      "note": "单一类别异常时保留空数组，其他分类结果继续合计并展示各组数量。"
+    },
+    "Q291": {
+      "status": "hit",
+      "ids": [
+        "host.social.b.levels"
+      ],
+      "note": "偏好保存步骤包含普通通知以及实时通知，失败有错误提示并恢复原选项勾选。"
+    },
+    "Q292": {
+      "status": "partial",
+      "ids": [
+        "host.social.b.inbox"
+      ],
+      "note": "匿名请求返回空对象、未读筛选及按接收人和时间查找已写，未明确限登录本人并要求读取时间为空。"
+    },
+    "Q293": {
+      "status": "hit",
+      "ids": [
+        "host.social.b.read",
+        "host.social.b.all"
+      ],
+      "note": "单条写当前时间，全部已读批量为当前用户全部通知刷新读取时间。"
+    },
+    "Q294": {
+      "status": "hit",
+      "ids": [
+        "host.social.b.subscribe",
+        "host.social.b.unsub"
+      ],
+      "note": "订阅按连接和路由键登记，重复时先停旧订阅再建新订阅，退订会停止并移除该键。"
+    },
+    "Q295": {
+      "status": "missing",
+      "ids": [],
+      "note": "仅有作用域退订，未记载连接关闭时销毁订阅管理并移除客户端登记。"
+    },
+    "Q296": {
+      "status": "partial",
+      "ids": [
+        "host.space.b.live"
+      ],
+      "note": "初稿仅载达到连接错误上限时记录停用，缺累计、低于阈值时随机延迟重连。"
+    },
+    "Q392": {
+      "status": "partial",
+      "ids": [
+        "host.social.b.up"
+      ],
+      "note": "首次投票增加计数、重复仍为已支持有记载，但未明确重复不会再计票及新增明细成功才加一。"
+    },
+    "Q393": {
+      "status": "hit",
+      "ids": [
+        "host.social.b.down"
+      ],
+      "note": "撤销仅移除本人对该项的记录并扣减一次，无记录时仍以成功结果保持未支持。"
+    },
+    "Q355": {
+      "status": "hit",
+      "ids": [
+        "host.bridge.b.export"
+      ],
+      "note": "导出区分同步返回 URL 打开下载、202 提示异步处理及 429 服务繁忙提示。"
+    },
+    "Q356": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.b.finish"
+      ],
+      "note": "已有后台已知导入错误时按所带项目清理并通知，未分清先清关联数据再删除项目的步骤。"
+    },
+    "Q357": {
+      "status": "missing",
+      "ids": [],
+      "note": "Asana 迁入行为没有成员读取时两种不同请求错误及识别本地账号后附名片字段的处理。"
+    },
+    "Q358": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.b.intro"
+      ],
+      "note": "已有授权时更新保存本次状态已列，未说明刷新授权码及首次查询仅构造待授权对象、不立即保存。"
+    },
+    "Q359": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.b.receive"
+      ],
+      "note": "定位项目、阻止受限项目、解析 JSON 及未注册事件返回空内容均有，未明确检查签名。"
+    },
+    "Q360": {
+      "status": "partial",
+      "ids": [
+        "host.bridge.b.sync"
+      ],
+      "note": "已有按平台与 URL 匹配、更新内容并留历史通知，缺编辑时的具体标题与说明以及找不到就新建。"
+    },
+    "Q361": {
+      "status": "partial",
+      "ids": [
+        "host.work.b.ci"
+      ],
+      "note": "问题报表列缺 uuid 报 404 和 issues.csv 文件名，缺按引用号排序。"
+    },
+    "Q362": {
+      "status": "missing",
+      "ids": [],
+      "note": "初稿只列发送请求异常，未述禁止私有地址且校验失败即生成双零日志的分支。"
+    }
+  }
+}

@@ -1,0 +1,4049 @@
+{
+  "format": "revision.v2",
+  "snapshot_id": "S-5cf4ffc952b984fb2fe0",
+  "base_digest": "f311bcba8c06978323384133e579388af7e851a1f7353cdb56282580d1d144b6",
+  "inspection_digest": "bb7263332b598da133d21ffb7f312c0ee59ae9c9ca66e91ae058289e9a15153d",
+  "task": "collab",
+  "sources": {
+    "collab_9320185f7bb639b": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.jade",
+      "start": 40,
+      "end": 53,
+      "anchor": ".comment-options(ng-if=\"vm.canEditDeleteComment() && !vm.editMode\")"
+    },
+    "collab_96584978a212fcc": {
+      "repo": "back",
+      "path": "taiga/projects/history/permissions.py",
+      "start": 16,
+      "end": 31,
+      "anchor": "class IsCommentDeleter(PermissionComponent):"
+    },
+    "collab_ca7e357aee5f2af": {
+      "repo": "back",
+      "path": "taiga/projects/history/permissions.py",
+      "start": 34,
+      "end": 55,
+      "anchor": "class EpicHistoryPermission(TaigaResourcePermission):"
+    },
+    "collab_2635267c2f076ad": {
+      "repo": "back",
+      "path": "taiga/projects/history/permissions.py",
+      "start": 58,
+      "end": 71,
+      "anchor": "class IssueHistoryPermission(TaigaResourcePermission):"
+    },
+    "collab_d90db58e8afe46f": {
+      "repo": "back",
+      "path": "taiga/projects/history/serializers.py",
+      "start": 18,
+      "end": 34,
+      "anchor": "class HistoryEntrySerializer(serializers.LightSerializer):"
+    },
+    "collab_a3f8c8391bd1823": {
+      "repo": "back",
+      "path": "taiga/projects/history/models.py",
+      "start": 41,
+      "end": 48,
+      "anchor": "id = models.CharField(primary_key=True, max_length=255, unique=True,"
+    },
+    "collab_b59cc3ac2f058ee": {
+      "repo": "back",
+      "path": "taiga/projects/history/models.py",
+      "start": 63,
+      "end": 71,
+      "anchor": "comment = models.TextField(blank=True)"
+    },
+    "collab_53be0a31d251d9d": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comments.jade",
+      "start": 16,
+      "end": 31,
+      "anchor": "tg-comment.comment("
+    },
+    "collab_6247a04e3e59e2d": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 74,
+      "end": 92,
+      "anchor": "obj = self.get_object()"
+    },
+    "collab_2955681ed4c601d": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.jade",
+      "start": 34,
+      "end": 38,
+      "anchor": ".comment-editor("
+    },
+    "collab_6b4211dd9d841e2": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.controller.coffee",
+      "start": 27,
+      "end": 29,
+      "anchor": "checkCancelComment: (event) ->"
+    },
+    "collab_08ac9b42497de04": {
+      "repo": "front",
+      "path": "app/modules/history/history.controller.coffee",
+      "start": 69,
+      "end": 70,
+      "anchor": "toggleEditMode: (commentId) ->"
+    },
+    "collab_7429f199a2b6470": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 74,
+      "end": 78,
+      "anchor": "obj = self.get_object()"
+    },
+    "collab_a5a721c489bcda8": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 142,
+      "end": 156,
+      "anchor": "@detail_route(methods=['post'])"
+    },
+    "collab_0cd3fbbdaadc7b8": {
+      "repo": "back",
+      "path": "taiga/projects/history/api.py",
+      "start": 155,
+      "end": 161,
+      "anchor": "if not history_entry.delete_comment_date and not history_entry.delete_commen"
+    },
+    "collab_10e1845573bec35": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.jade",
+      "start": 75,
+      "end": 83,
+      "anchor": "a.toggle-deleted-comment("
+    },
+    "collab_094ded3e0a5e2da": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.controller.coffee",
+      "start": 24,
+      "end": 25,
+      "anchor": "hideDeletedComment: () ->"
+    },
+    "collab_a9e7f4ec0a884c6": {
+      "repo": "front",
+      "path": "app/modules/history/comments/comment.jade",
+      "start": 8,
+      "end": 19,
+      "anchor": ".comment-wrapper(ng-if=\"!vm.comment.delete_comment_date\")"
+    },
+    "collab_027f6a4c9212807": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/nav.coffee",
+      "start": 32,
+      "end": 43,
+      "anchor": "addWikiLinkPermission = $scope.project.my_permissions.indexOf(\"add_wiki_link"
+    },
+    "collab_8f07c1d3534e3e3": {
+      "repo": "front",
+      "path": "app/partials/wiki/wiki-nav.jade",
+      "start": 19,
+      "end": 35,
+      "anchor": "ul.sortable.wiki-link-container"
+    },
+    "collab_81e7534806ab1aa": {
+      "repo": "front",
+      "path": "app/coffee/modules/base/repository.coffee",
+      "start": 50,
+      "end": 66,
+      "anchor": "saveAll: (models, patch=true) ->"
+    },
+    "collab_4ad73247adc9676": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/permissions.py",
+      "start": 37,
+      "end": 45,
+      "anchor": "class WikiLinkPermission(TaigaResourcePermission):"
+    },
+    "collab_5a78c2675c39509": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/permissions.py",
+      "start": 15,
+      "end": 23,
+      "anchor": "class WikiPagePermission(TaigaResourcePermission):"
+    },
+    "collab_9284ed7f2d572ad": {
+      "repo": "back",
+      "path": "taiga/permissions/permissions.py",
+      "start": 55,
+      "end": 71,
+      "anchor": "def check_permissions(self, request, view, obj=None):"
+    },
+    "collab_79de2d66dcaab3e": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 46,
+      "end": 49,
+      "anchor": "@scope.$on(\"wiki:links:move\", @.moveLink)"
+    },
+    "collab_7363a72b2f5220a": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/nav.coffee",
+      "start": 66,
+      "end": 70,
+      "anchor": "drake.on 'dragend', (item) ->"
+    },
+    "collab_245a967e7848a4a": {
+      "repo": "back",
+      "path": "taiga/projects/wiki/models.py",
+      "start": 83,
+      "end": 93,
+      "anchor": "title = models.CharField(max_length=500, null=False, blank=False)"
+    },
+    "collab_ac2a92f18539c51": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/nav.coffee",
+      "start": 86,
+      "end": 96,
+      "anchor": "$el.on \"click\", \".js-delete-link\", (event) ->"
+    },
+    "collab_45ada6473592d0e": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 128,
+      "end": 133,
+      "anchor": "loadInitialData: ->"
+    },
+    "collab_f8c6e841b80d9b9": {
+      "repo": "front",
+      "path": "app/coffee/modules/wiki/main.coffee",
+      "start": 80,
+      "end": 87,
+      "anchor": "loadProject: ->"
+    },
+    "collab_7e7dc5785fe9b20": {
+      "repo": "front",
+      "path": "app/partials/wiki/wiki-nav.jade",
+      "start": 12,
+      "end": 17,
+      "anchor": "li.wiki-link.fixed-link"
+    },
+    "collab_d403fcf4d9310dd": {
+      "repo": "front",
+      "path": "app/modules/components/attachment/attachment.controller.coffee",
+      "start": 15,
+      "end": 20,
+      "anchor": "constructor: (@attachmentsService, @translate) ->"
+    },
+    "collab_0396296e687a7ce": {
+      "repo": "front",
+      "path": "app/modules/components/attachment/attachment.jade",
+      "start": 43,
+      "end": 53,
+      "anchor": ".editable.editable-attachment-deprecated(ng-if=\"vm.attachment.get('editable'"
+    },
+    "collab_b0a5928605681b1": {
+      "repo": "front",
+      "path": "app/modules/components/attachments-full/attachments-full.service.coffee",
+      "start": 116,
+      "end": 136,
+      "anchor": "updateAttachment: (toUpdateAttachment, type) ->"
+    },
+    "collab_2d398a57a7f108c": {
+      "repo": "back",
+      "path": "taiga/projects/attachments/permissions.py",
+      "start": 25,
+      "end": 42,
+      "anchor": "class EpicAttachmentPermission(TaigaResourcePermission):"
+    },
+    "collab_2295320e832a5a2": {
+      "repo": "back",
+      "path": "taiga/projects/attachments/permissions.py",
+      "start": 45,
+      "end": 62,
+      "anchor": "class TaskAttachmentPermission(TaigaResourcePermission):"
+    },
+    "collab_52db41896da77a8": {
+      "repo": "front",
+      "path": "app/modules/components/attachments-full/attachments-full.service.coffee",
+      "start": 122,
+      "end": 136,
+      "anchor": "patch = taiga.patch(oldAttachment.get('file'), toUpdateAttachment.get('file'"
+    },
+    "collab_87427492cec5071": {
+      "repo": "front",
+      "path": "app/modules/components/attachment/attachment.controller.coffee",
+      "start": 37,
+      "end": 47,
+      "anchor": "attachment = @.attachment.merge({"
+    },
+    "collab_41974d6b2aed49a": {
+      "repo": "front",
+      "path": "app/modules/components/attachments-full/attachments-full.controller.coffee",
+      "start": 30,
+      "end": 32,
+      "anchor": "taiga.defineImmutableProperty @, 'deprecatedsCount', () => return @attachmen"
+    },
+    "collab_f9201a8dd887b7a": {
+      "repo": "back",
+      "path": "taiga/projects/attachments/validators.py",
+      "start": 51,
+      "end": 64,
+      "anchor": "def validate_bulk_attachments(self, attrs, source):"
+    },
+    "collab_f312f148975b5d9": {
+      "repo": "back",
+      "path": "taiga/projects/models.py",
+      "start": 194,
+      "end": 205,
+      "anchor": "is_contact_activated = models.BooleanField(default=True, null=False, blank=T"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.edit",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "编辑和保存 Wiki 内容",
+        "aliases": [],
+        "entries": [
+          "Wiki 正文"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目文档维护者",
+            "goal": "更新项目文档正文",
+            "scope": "已有页面且编辑区可用",
+            "result": "保存成功后刷新活动并提示",
+            "refs": [
+              "collab_53fb22a269b0e65",
+              "collab_cd9354b4b288dd8"
+            ],
+            "behavior_ids": [
+              "host.collab.b.edit"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_81ba1d8d05199b5",
+        "collab_e57f29102def936"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.render",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "渲染 Markdown 内容",
+        "aliases": [],
+        "entries": [
+          "POST wiki/render"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "调用 Wiki 渲染服务的客户端",
+            "goal": "取得正文渲染内容",
+            "scope": "指定项目及正文",
+            "result": "返回渲染数据",
+            "refs": [
+              "collab_004a1cb3f135206"
+            ],
+            "behavior_ids": [
+              "host.collab.b.preview"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_004a1cb3f135206",
+        "collab_81563b3ae5a900a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.remove",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "删除 Wiki 页面",
+        "aliases": [],
+        "entries": [
+          "Wiki 详情"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目文档维护者",
+            "goal": "从项目内删除文档",
+            "scope": "可删除的页面",
+            "result": "成功后转到项目 Wiki 入口",
+            "refs": [
+              "collab_0b7f396b0d35509",
+              "collab_7935d92f9d17083",
+              "collab_0cdeb7df8f80c70"
+            ],
+            "behavior_ids": [
+              "host.collab.b.remove"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_0b7f396b0d35509"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.sort",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "调整 Wiki 链接顺序",
+        "aliases": [],
+        "entries": [
+          "链接列表"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目文档维护者",
+            "goal": "调整侧栏文档链接顺序",
+            "scope": "可以拖动链接的导航区",
+            "result": "列表先按拖放位置改变，修改过的链接再分别更新",
+            "refs": [
+              "collab_9ed7dae5e50a092",
+              "collab_81e7534806ab1aa",
+              "collab_aca395f101a00e6"
+            ],
+            "behavior_ids": [
+              "host.collab.b.sort"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_65af13261eae0d5",
+        "collab_8f0c64fcab3c0bc"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.unpin",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "移除 Wiki 链接",
+        "aliases": [],
+        "entries": [
+          "侧栏链接删除"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目文档维护者",
+            "goal": "移除侧栏中的一个链接",
+            "scope": "有权删除且可见的导航项",
+            "result": "移除成功后重载项目链接",
+            "refs": [
+              "collab_a0152b4a33807d2",
+              "collab_4575e1de7822725",
+              "collab_43e61dc396f5748"
+            ],
+            "behavior_ids": [
+              "host.collab.b.unpin"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_e2e117a133c47b7"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.history",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "浏览对象的历史记录",
+        "aliases": [],
+        "entries": [
+          "history/{类型}/{id}"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目历史读者",
+            "goal": "浏览对象活动",
+            "scope": "当前对象非评论变更",
+            "result": "逐页载入差异活动",
+            "refs": [
+              "collab_3d42eccc755337b",
+              "collab_1b41c798626fbaa"
+            ],
+            "behavior_ids": [
+              "host.collab.b.history"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_60a9d3d9a649f9c",
+        "collab_3d42eccc755337b"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.versions",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "读取评论各版内容",
+        "aliases": [],
+        "entries": [
+          "comment_versions"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "评论作者或项目管理者",
+            "goal": "查阅评论的旧版正文",
+            "scope": "已编辑且有相应历史访问资格",
+            "result": "读取本条评论的版本列表",
+            "refs": [
+              "collab_ee698998ae69e48",
+              "collab_a8c440bfce737a6"
+            ],
+            "behavior_ids": [
+              "host.collab.b.versions"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_09df9e10c06f321"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.revise",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "修改评论",
+        "aliases": [],
+        "entries": [
+          "edit_comment"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "评论作者或项目管理者",
+            "goal": "修改已有的评论正文",
+            "scope": "仍可修改的评论",
+            "result": "保留旧内容并重新加载讨论区",
+            "refs": [
+              "collab_0139450abfc1735",
+              "collab_c990342828434e1"
+            ],
+            "behavior_ids": [
+              "host.collab.b.revise"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_daeee4b4e4e821b"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.delete",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "删除评论",
+        "aliases": [],
+        "entries": [
+          "delete_comment"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "评论作者或项目管理者",
+            "goal": "移除一条已有评论",
+            "scope": "有权删除且尚未删除",
+            "result": "原行显示为带删除信息的记录",
+            "refs": [
+              "collab_86db13ab3fc6d97",
+              "collab_d980c0fc1c9d779"
+            ],
+            "behavior_ids": [
+              "host.collab.b.delete"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_f87a0674182ffeb"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.restore",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "恢复评论",
+        "aliases": [],
+        "entries": [
+          "undelete_comment"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "删除操作人或项目管理者",
+            "goal": "将已标记删除的评论恢复显示",
+            "scope": "有资格的删除人或项目管理者",
+            "result": "标记移除，列表重新加载",
+            "refs": [
+              "collab_79ba10eae18e812",
+              "collab_e910aff97942b79"
+            ],
+            "behavior_ids": [
+              "host.collab.b.restore"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_9437fc765fc3bcc"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.add",
+      "fields": {
+        "domain": "文件协作",
+        "feature_path": [
+          "附件管理"
+        ],
+        "name": "为项目内容添加附件",
+        "aliases": [],
+        "entries": [
+          "各对象 attachments 入口"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "可管理对象附件的项目成员",
+            "goal": "为现有对象添加附件",
+            "scope": "对象及所属项目一致",
+            "result": "上传结果加入当前附件集合",
+            "refs": [
+              "collab_f92c2d25b41db63",
+              "collab_a04a5ed76e03830",
+              "collab_384e07ca77dffd9"
+            ],
+            "behavior_ids": [
+              "host.collab.b.add"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_f5aa16767af85a4",
+        "collab_d8369bb54e1a643"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.del",
+      "fields": {
+        "domain": "文件协作",
+        "feature_path": [
+          "附件管理"
+        ],
+        "name": "移除附件",
+        "aliases": [],
+        "entries": [
+          "attachments/{id}"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "可管理对象附件的项目成员",
+            "goal": "移除已有附件",
+            "scope": "选中对象的现有附件",
+            "result": "移除成功后更新当前显示",
+            "refs": [
+              "collab_7fc29c3734b23b7",
+              "collab_15ddd8ccd302cbb",
+              "collab_8fb8c4801cf6450"
+            ],
+            "behavior_ids": [
+              "host.collab.b.deleteFile"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_e6fca20ddd4a23a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.create",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "项目 Wiki"
+        ],
+        "name": "为尚无内容的页面创建正文",
+        "aliases": [],
+        "entries": [
+          "Wiki 页面编辑区"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目文档维护者",
+            "goal": "在空白地址写入文档",
+            "scope": "可创建页面的当前项目",
+            "result": "触发同地址重新读取并刷新活动",
+            "refs": [
+              "collab_2a5a61b30f4eff2",
+              "collab_53fb22a269b0e65",
+              "collab_79de2d66dcaab3e"
+            ],
+            "behavior_ids": [
+              "host.collab.b.create"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_2a5a61b30f4eff2",
+        "collab_9555d98eb85ee59"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.wiki",
+      "fields": {
+        "actor": "项目文档读者",
+        "configuration": [
+          "项目启用 Wiki 模块"
+        ],
+        "prerequisites": [
+          "已定位项目"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.pages",
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "Wiki 已启用",
+            "then": "进入文档目录",
+            "otherwise": "进入无权访问处理",
+            "refs": [
+              "collab_0fd45aab5b5496b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.open",
+            "stage": "entry",
+            "kind": "role",
+            "when": "读取失败且有 add_wiki_page",
+            "then": "生成本地空白正文",
+            "otherwise": "不创建本地页面模型",
+            "refs": [
+              "collab_2a5a61b30f4eff2"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.links",
+            "stage": "entry",
+            "kind": "role",
+            "when": "有新增权限，或有查看权限且列表非空",
+            "then": "显示侧栏",
+            "refs": [
+              "collab_9ed94748c6e5bc9"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.rev",
+            "stage": "readback",
+            "kind": "data",
+            "when": "有下一页响应头",
+            "then": "可继续读取下一页",
+            "otherwise": "不继续分页",
+            "refs": [
+              "collab_a21a36a42d88580",
+              "collab_f0c5d34fb429d6a"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.links",
+            "stage": "entry",
+            "kind": "role",
+            "when": "能添加链接，或有查看权限且存在链接",
+            "then": "显示导航区",
+            "otherwise": "不展示该区域",
+            "refs": [
+              "collab_9ed94748c6e5bc9",
+              "collab_3cb91e6f891bbe5"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.open",
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "项目启用 Wiki",
+            "then": "沿项目及地址读取页面",
+            "otherwise": "触发权限拒绝处理。调用处未据此直接返回",
+            "refs": [
+              "collab_d8c43b95e041417",
+              "collab_45ada6473592d0e"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.open",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "拥有查看页面权限或管理员授权",
+            "then": "可读取已存在页面",
+            "otherwise": "新建入口另受新增资格控制",
+            "refs": [
+              "collab_caccbc2b5bbc50c",
+              "collab_4e25130657d968c",
+              "collab_2a5a61b30f4eff2"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.home",
+            "stage": "entry",
+            "kind": "state",
+            "when": "侧栏已显示",
+            "then": "可选用固定首页链接",
+            "otherwise": "还可直接访问项目 Wiki 根地址",
+            "refs": [
+              "collab_9ed94748c6e5bc9",
+              "collab_7e7dc5785fe9b20",
+              "collab_bdd99b2e1bd3919"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.open",
+            "kind": "existing",
+            "data": "页面地址",
+            "source": "来源于目录行的 slug，根入口默认 home。",
+            "refs": [
+              "collab_4eec263ac343976",
+              "collab_c20abb25f6018bc"
+            ],
+            "object_id": "host.collab.o.page"
+          },
+          {
+            "behavior_id": "host.collab.b.links",
+            "kind": "existing",
+            "data": "项目编号",
+            "source": "打开 Wiki 时从项目资料读取。",
+            "refs": [
+              "collab_04ef44df84c616d",
+              "collab_9dd63b7f68875c1"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.rev",
+            "kind": "response",
+            "data": "是否有下一页",
+            "source": "由结果中的 x-pagination-next 决定",
+            "refs": [
+              "collab_a21a36a42d88580"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.links",
+            "kind": "existing",
+            "data": "导航范围",
+            "source": "项目编号用于加载侧栏链接，项目 slug 和链接 href 用于目标导航",
+            "refs": [
+              "collab_c340464f9651113",
+              "collab_c26199f177bbab0"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.home",
+            "kind": "existing",
+            "data": "项目路径",
+            "source": "首页链接使用当前项目的 slug",
+            "refs": [
+              "collab_7e7dc5785fe9b20"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_d8c43b95e041417",
+        "collab_8d3382c413032c0"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.author",
+      "fields": {
+        "actor": "项目文档维护者",
+        "configuration": [
+          "Wiki 模块已启用"
+        ],
+        "prerequisites": [
+          "进入项目文档区域"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.create",
+            "stage": "submit",
+            "kind": "role",
+            "when": "新页面具有 add_wiki_page 权限",
+            "then": "允许编辑新页面",
+            "otherwise": "编辑区不可写",
+            "refs": [
+              "collab_120b5cfb38f177a",
+              "collab_e6bb6c0f430b4d6"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.edit",
+            "stage": "entry",
+            "kind": "role",
+            "when": "已有页面且具备 modify_wiki_page",
+            "then": "允许修改正文",
+            "otherwise": "正文以只读方式显示",
+            "refs": [
+              "collab_e6dbb12cdb20fdf",
+              "collab_576bf0edd6fc6e6"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.remove",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "普通成员拥有 delete_wiki_page",
+            "then": "可通过删除权限判断",
+            "refs": [
+              "collab_caccbc2b5bbc50c"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.new",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "有新建文档权限",
+            "then": "按项目和 href 取得或创建文档",
+            "otherwise": "跳过建页，链接仍可保存",
+            "refs": [
+              "collab_66c0704ed5784c1",
+              "collab_1c52f82b90f9902"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.sort",
+            "stage": "entry",
+            "kind": "role",
+            "when": "具有 add_wiki_link",
+            "then": "启用拖动控件",
+            "refs": [
+              "collab_1a7dfc04e912aa0",
+              "collab_369e80eaf6c6748"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.sort",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "普通成员具有 modify_wiki_link",
+            "then": "可通过更新权限",
+            "refs": [
+              "collab_5c394316c63f98e"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.edit",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "请求版本落后且待修改字段与近期变化重合",
+            "then": "拒绝版本冲突",
+            "otherwise": "未触发此项冲突的更新继续处理",
+            "refs": [
+              "collab_0570efc0c17d9bc",
+              "collab_7b5b0b970119b81"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.saveError",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "保存请求被拒绝",
+            "then": "执行失败通知",
+            "otherwise": "成功时会刷新活动",
+            "refs": [
+              "collab_208306227a6d6ec",
+              "collab_53fb22a269b0e65"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.new",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "链接新增后，拥有新增页面权限",
+            "then": "按项目与 href 取得或创建对应页面",
+            "otherwise": "权限不足时跳过页面创建，保留链接",
+            "refs": [
+              "collab_66c0704ed5784c1",
+              "collab_1c52f82b90f9902"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.sort",
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前项目权限包含 add_wiki_link",
+            "then": "显示手柄并初始化拖动",
+            "otherwise": "不会在这里初始化拖动",
+            "refs": [
+              "collab_027f6a4c9212807",
+              "collab_aca395f101a00e6",
+              "collab_89d080bbf5aad5a"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.sort",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "项目管理员、超级用户或有 modify_wiki_link 权限",
+            "then": "允许更新相应顺序字段",
+            "otherwise": "修改权限条件不满足",
+            "refs": [
+              "collab_4ad73247adc9676",
+              "collab_81e7534806ab1aa"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.unpin",
+            "stage": "entry",
+            "kind": "role",
+            "when": "具备 delete_wiki_link",
+            "then": "展示链接删除按钮",
+            "otherwise": "不渲染该按钮",
+            "refs": [
+              "collab_027f6a4c9212807",
+              "collab_43e61dc396f5748"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.create",
+            "kind": "existing",
+            "data": "页面标识",
+            "source": "从未加载成功的目标页取得项目编号与 slug。",
+            "refs": [
+              "collab_2a5a61b30f4eff2"
+            ],
+            "object_id": "host.collab.o.page"
+          },
+          {
+            "behavior_id": "host.collab.b.edit",
+            "kind": "input",
+            "data": "正文",
+            "source": "由文档编辑器的保存回调传入 content。",
+            "refs": [
+              "collab_9555d98eb85ee59",
+              "collab_f83784c63105a7b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.new",
+            "kind": "input",
+            "data": "标题",
+            "source": "来自侧栏文本框，在 Enter 事件中读取。",
+            "refs": [
+              "collab_cbfbf2acc7ad33f"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.new",
+            "kind": "existing",
+            "data": "项目编号",
+            "source": "沿用已加载的项目。",
+            "refs": [
+              "collab_04ef44df84c616d",
+              "collab_5224b8d1304e007"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.edit",
+            "kind": "existing",
+            "data": "当前文档版本",
+            "source": "按页面获取的版本随前端修改属性提交",
+            "refs": [
+              "collab_02d201c4de574d5",
+              "collab_659096c923a7147",
+              "collab_146d0abedc4420b"
+            ],
+            "object_id": "host.collab.o.page"
+          },
+          {
+            "behavior_id": "host.collab.b.saveError",
+            "kind": "response",
+            "data": "保存失败",
+            "source": "工作项仓储转交的请求拒绝结果",
+            "refs": [
+              "collab_c326ef5f3a82366",
+              "collab_53fb22a269b0e65"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.sort",
+            "kind": "existing",
+            "data": "当前顺序与目标位置",
+            "source": "项目链接数组和被拖动项在侧栏中的新下标",
+            "refs": [
+              "collab_7363a72b2f5220a",
+              "collab_9ed7dae5e50a092"
+            ],
+            "object_id": "host.collab.o.link"
+          },
+          {
+            "behavior_id": "host.collab.b.unpin",
+            "kind": "existing",
+            "data": "待移除的链接标题和记录",
+            "source": "按侧栏行号从当前数组取出链接，标题出现在确认提示中",
+            "refs": [
+              "collab_ac2a92f18539c51",
+              "collab_89d080bbf5aad5a"
+            ],
+            "object_id": "host.collab.o.link"
+          },
+          {
+            "behavior_id": "host.collab.b.create",
+            "kind": "existing",
+            "data": "页面所在项目与地址",
+            "source": "打开文档入口时带入项目，空白模型使用当前路由的 slug",
+            "refs": [
+              "collab_79de2d66dcaab3e",
+              "collab_2a5a61b30f4eff2"
+            ],
+            "object_id": "host.collab.o.page"
+          }
+        ]
+      },
+      "refs": [
+        "collab_120b5cfb38f177a",
+        "collab_8d3382c413032c0",
+        "collab_1c52f82b90f9902"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.open",
+      "fields": {
+        "capability_id": "host.collab.c.detail",
+        "context_id": "host.collab.p.wiki",
+        "object_id": "host.collab.o.page",
+        "entry": "项目 Wiki 或目录标题",
+        "before": "已选择项目",
+        "input": "页面 slug",
+        "action": "点击文档标题，或打开 Wiki 根入口进入 home。",
+        "rule_ids": [
+          "host.collab.r.slug"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "文档详情",
+            "when": "页面返回",
+            "what": "显示正文区域；有页面编号时显示摘要、附件及历史。",
+            "refs": [
+              "collab_a8a31b2d1f5a0e2",
+              "collab_d4d1a5bd25c13b5"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "文档详情",
+            "when": "请求失败且允许添加页面",
+            "what": "界面建立同项目、同 slug 的空白页面模型，尚未保存。",
+            "refs": [
+              "collab_2a5a61b30f4eff2"
+            ]
+          },
+          {
+            "outcome": "denied",
+            "where": "模块加载",
+            "when": "项目未启用 Wiki",
+            "what": "触发权限拒绝处理。",
+            "refs": [
+              "collab_f8c6e841b80d9b9"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "文档页",
+            "when": "页面加载失败且没有 add_wiki_page",
+            "what": "清空当前页面编号，失败处理直接返回，不生成可写的空白模型。",
+            "refs": [
+              "collab_2a5a61b30f4eff2"
+            ]
+          }
+        ],
+        "after": "按项目和 slug 读取页面，取得页面编号后加载附件。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.page",
+            "detail": "按项目及 slug 定位对应页面"
+          },
+          {
+            "object_id": "host.space.o.project",
+            "access": "read",
+            "detail": "根据项目的 Wiki 模块标志决定是否调用权限拒绝处理。"
+          }
+        ]
+      },
+      "refs": [
+        "collab_bdd99b2e1bd3919",
+        "collab_4eec263ac343976",
+        "collab_7bb3e9c7dfb20a5",
+        "collab_589f4c2da53f5c8",
+        "collab_4e25130657d968c",
+        "collab_a8a31b2d1f5a0e2",
+        "collab_d8c43b95e041417",
+        "collab_45ada6473592d0e",
+        "collab_caccbc2b5bbc50c",
+        "collab_f8c6e841b80d9b9",
+        "collab_f312f148975b5d9"
+      ],
+      "gaps": [
+        "客户端的读取失败分支覆盖多种错误，出现空白编辑区不足以说明原页面不存在。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.create",
+      "fields": {
+        "capability_id": "host.collab.c.create",
+        "context_id": "host.collab.p.author",
+        "object_id": "host.collab.o.page",
+        "entry": "未持久化的文档编辑区",
+        "before": "本地模型无页面编号",
+        "input": "正文、项目、slug",
+        "action": "编辑正文后保存新页面。",
+        "rule_ids": [
+          "host.collab.r.slug"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "文档页",
+            "when": "创建成功",
+            "what": "发送页面新增事件，刷新活动并显示成功通知。",
+            "refs": [
+              "collab_abed82a53abcf5e"
+            ]
+          },
+          {
+            "outcome": "failure",
+            "where": "文档页",
+            "when": "保存失败",
+            "what": "显示错误通知。",
+            "refs": [
+              "collab_2a4539f78bbef5c"
+            ]
+          }
+        ],
+        "after": "首次创建成功后，继续编辑受修改权限限制。",
+        "effects": [
+          {
+            "access": "create",
+            "object_id": "host.collab.o.page",
+            "detail": "首次保存页面，设置所有者和最近修改人"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.page",
+            "from_state": "尚未创建",
+            "to_state": "存在",
+            "when": "新建成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_95fd34d41f3c12b",
+              "collab_e57f29102def936",
+              "collab_d5b01d0f6ed34ed"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_278d34010e99b46",
+        "collab_53fb22a269b0e65",
+        "collab_120b5cfb38f177a",
+        "collab_e57f29102def936",
+        "collab_d5b01d0f6ed34ed",
+        "collab_79de2d66dcaab3e",
+        "collab_7bb3e9c7dfb20a5",
+        "collab_bdd99b2e1bd3919"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.edit",
+      "fields": {
+        "capability_id": "host.collab.c.edit",
+        "context_id": "host.collab.p.author",
+        "object_id": "host.collab.o.page",
+        "entry": "已有页面正文区",
+        "before": "当前页面有编号",
+        "input": "编辑后的正文",
+        "action": "在富文本编辑区修改正文并保存。",
+        "rule_ids": [
+          "host.collab.r.version",
+          "host.collab.r.editor"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "文档页",
+            "when": "保存完成",
+            "what": "刷新活动并提示成功。",
+            "refs": [
+              "collab_b5cbf9b03d60105"
+            ]
+          },
+          {
+            "outcome": "failure",
+            "where": "文档页",
+            "when": "保存被拒绝",
+            "what": "显示错误通知。",
+            "refs": [
+              "collab_cde81b49cf88428"
+            ]
+          },
+          {
+            "outcome": "conflict",
+            "where": "保存接口与页面提示",
+            "when": "旧版本的本次提交字段也在近期变化中",
+            "what": "服务给出版本不匹配，页面的失败回调只发送通用错误通知。",
+            "refs": [
+              "collab_9a703ced2c979cb",
+              "collab_c326ef5f3a82366",
+              "collab_53fb22a269b0e65"
+            ]
+          }
+        ],
+        "after": "沿用当前页面，更新最近修改者。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.page",
+            "detail": "以当前页为对象写回 content，更新最近修改人和修改时间"
+          },
+          {
+            "object_id": "host.collab.o.entry",
+            "access": "create",
+            "detail": "若产生可保存的差异则为该页面创建历史条目。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.page",
+            "from_state": "存在",
+            "to_state": "存在",
+            "when": "正文更新成功，页面身份不变",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_6edba79eabaa268",
+              "collab_d5b01d0f6ed34ed"
+            ]
+          },
+          {
+            "object_id": "host.collab.o.page",
+            "from_state": "存在",
+            "to_state": "存在",
+            "when": "版本冲突中止本次写入，仍有当前页面版本",
+            "observation": 2,
+            "outcome": "conflict",
+            "refs": [
+              "collab_0570efc0c17d9bc"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_53fb22a269b0e65",
+        "collab_cd9354b4b288dd8",
+        "collab_e57f29102def936",
+        "collab_43bf5a94bc30540",
+        "collab_0570efc0c17d9bc",
+        "collab_7b5b0b970119b81",
+        "collab_2d3c26c9c72cbdc",
+        "collab_659096c923a7147",
+        "collab_4c6d11ad2774a2a",
+        "collab_1e064bf8db1b99f",
+        "collab_7fe94aa0f3ecb69",
+        "collab_66beb6a067f02d8"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.links",
+      "fields": {
+        "capability_id": "host.collab.c.links",
+        "context_id": "host.collab.p.wiki",
+        "object_id": "host.collab.o.link",
+        "entry": "文档侧栏",
+        "before": "已载入项目",
+        "input": "项目编号",
+        "action": "打开 Wiki，侧栏加载项目内链接。",
+        "rule_ids": [
+          "host.collab.r.perms",
+          "host.collab.r.side"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "导航",
+            "when": "取得列表且满足显示条件",
+            "what": "链接显示标题并指向项目内相应页面。",
+            "refs": [
+              "collab_ec0544abb546590",
+              "collab_89d080bbf5aad5a"
+            ]
+          },
+          {
+            "outcome": "failure",
+            "where": "新增链接后的侧栏",
+            "when": "新建完成但列表加载失败",
+            "what": "清空并收起输入，提示 Error loading wiki links。",
+            "refs": [
+              "collab_58e7b8f267d6c1c"
+            ]
+          }
+        ],
+        "after": "将各链接的 href 解析为目标文档地址。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.link",
+            "detail": "按项目编号读取导航项"
+          }
+        ]
+      },
+      "refs": [
+        "collab_c340464f9651113",
+        "collab_c26199f177bbab0",
+        "collab_f1cf56605df3b55",
+        "collab_7f1427a19081a2f",
+        "collab_89d080bbf5aad5a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.new",
+      "fields": {
+        "capability_id": "host.collab.c.pin",
+        "context_id": "host.collab.p.author",
+        "object_id": "host.collab.o.link",
+        "entry": "Wiki 侧栏 → 添加链接",
+        "before": "可添加链接",
+        "input": "标题",
+        "action": "点击添加按钮，在聚焦的名称框输入标题，按 Enter 提交。",
+        "rule_ids": [
+          "host.collab.r.href",
+          "host.collab.r.title",
+          "host.collab.r.perms",
+          "host.collab.r.side"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "侧栏",
+            "when": "创建请求成功",
+            "what": "发起链接重载，成功后清空并收起输入。",
+            "refs": [
+              "collab_7fd704b005a52e7"
+            ]
+          },
+          {
+            "outcome": "conflict",
+            "where": "名称框",
+            "when": "创建失败且含 __all__ 错误",
+            "what": "原值重新获得焦点并被选中，提示 The link already exists。",
+            "refs": [
+              "collab_abf85cff6a386c3"
+            ]
+          },
+          {
+            "outcome": "cancelled",
+            "where": "侧栏",
+            "when": "输入时按 Esc",
+            "what": "清空并隐藏输入框，恢复添加按钮。",
+            "refs": [
+              "collab_351c09f8812ec67"
+            ]
+          }
+        ],
+        "after": "新增成功触发链接列表重载，Esc 可取消尚未发出的输入。",
+        "effects": [
+          {
+            "access": "create",
+            "object_id": "host.collab.o.link",
+            "detail": "新增项目导航链接"
+          },
+          {
+            "access": "create",
+            "object_id": "host.collab.o.page",
+            "detail": "仅在获准新建文档且同名目标页不存在时一并创建页面。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.link",
+            "from_state": "未添加",
+            "to_state": "已添加",
+            "when": "链接创建成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_09a7a5cbab3c109",
+              "collab_92a432f548e3b0e"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_c50afa41a3b996d",
+        "collab_0945afb2462bd5a",
+        "collab_fba83743e17b798",
+        "collab_09a7a5cbab3c109",
+        "collab_66c0704ed5784c1"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.sort",
+      "fields": {
+        "capability_id": "host.collab.c.sort",
+        "context_id": "host.collab.p.author",
+        "object_id": "host.collab.o.link",
+        "entry": "Wiki 侧栏",
+        "before": "侧栏已显示且有拖动手柄",
+        "input": "新的位置",
+        "action": "纵向拖动列表项至新位置再放开。",
+        "rule_ids": [
+          "host.collab.r.side"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "当前侧栏",
+            "when": "移动事件已处理",
+            "what": "本地数组重新排列，项目的 order 被重新赋值。",
+            "refs": [
+              "collab_9ed7dae5e50a092"
+            ]
+          }
+        ],
+        "after": "前端从零重新编号，saveAll 对有修改的链接分别发出 PATCH。当前移动处理没有等待所有请求返回才调整本地次序。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.link",
+            "detail": "更新列表里的顺序号"
+          }
+        ]
+      },
+      "refs": [
+        "collab_aca395f101a00e6",
+        "collab_9ed7dae5e50a092",
+        "collab_0c84386f0a9c605",
+        "collab_2a6a8f2b318dc3f",
+        "collab_81e7534806ab1aa",
+        "collab_4ad73247adc9676",
+        "collab_245a967e7848a4a"
+      ],
+      "gaps": [
+        "前端开启拖动和接收端允许更新分别使用添加与修改权限，本地顺序未证明批量保存全部成功。",
+        "单条请求失败后的最终排列及页面是否还原缺少证据。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.unpin",
+      "fields": {
+        "capability_id": "host.collab.c.unpin",
+        "context_id": "host.collab.p.author",
+        "object_id": "host.collab.o.link",
+        "entry": "侧栏链接旁的垃圾桶",
+        "before": "页面提供删除链接按钮",
+        "input": "选中的链接",
+        "action": "点击垃圾桶，在含标题的弹窗确认。",
+        "rule_ids": [
+          "host.collab.r.side"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "链接列表",
+            "when": "删除和重读均成功",
+            "what": "关闭确认框并重新渲染。",
+            "refs": [
+              "collab_7fe114aba891365"
+            ]
+          },
+          {
+            "outcome": "failure",
+            "where": "确认框",
+            "when": "删除失败",
+            "what": "显示错误通知。",
+            "refs": [
+              "collab_4db2695c9119514"
+            ]
+          }
+        ],
+        "after": "移除的是导航项，随后重新查询链接。",
+        "effects": [
+          {
+            "access": "delete",
+            "object_id": "host.collab.o.link",
+            "detail": "移除选中的链接"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.link",
+            "from_state": "已添加",
+            "to_state": "已移除",
+            "when": "删除成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_7fe114aba891365"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_43e61dc396f5748",
+        "collab_a0152b4a33807d2",
+        "collab_4575e1de7822725"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.collab.c.deleted",
+      "fields": {
+        "domain": "知识协作",
+        "feature_path": [
+          "历史与评论"
+        ],
+        "name": "展开已删除评论",
+        "aliases": [],
+        "entries": [
+          "已删除评论行"
+        ],
+        "depth": "detailed",
+        "goals": [
+          {
+            "actor": "项目历史读者",
+            "goal": "查看已删除评论的原文",
+            "scope": "已获得的删除记录",
+            "result": "只改变本地显示",
+            "refs": [
+              "collab_0fb7eb83fb75f3c",
+              "collab_1da1abc1b72f0da"
+            ],
+            "behavior_ids": [
+              "host.collab.b.peek"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_47bd2fda0d9411d",
+        "collab_0fb7eb83fb75f3c"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.reader",
+      "fields": {
+        "actor": "项目历史读者",
+        "configuration": [],
+        "prerequisites": [
+          "已打开有历史的对象"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.history",
+            "stage": "readback",
+            "kind": "data",
+            "when": "响应含 x-pagination-next",
+            "then": "可继续翻页",
+            "otherwise": "停用分页",
+            "refs": [
+              "collab_ec3e20677f4df39"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.comments",
+            "stage": "entry",
+            "kind": "role",
+            "when": "存在评论或具有对应评论权限",
+            "then": "显示评论页签",
+            "otherwise": "隐藏评论页签",
+            "refs": [
+              "collab_ec7a8da2ed266c9"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.reverse",
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "本地 orderComments 已设置",
+            "then": "按保存的方向初始化",
+            "otherwise": "沿用未设置状态",
+            "refs": [
+              "collab_5e604f4c2eb22ab"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.comments",
+            "stage": "entry",
+            "kind": "role",
+            "when": "已有评论或拥有评论权限",
+            "then": "展示评论页签",
+            "otherwise": "隐藏该页签",
+            "refs": [
+              "collab_6631bcc52061f2f"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.history",
+            "stage": "readback",
+            "kind": "data",
+            "when": "有下一页响应头",
+            "then": "可继续读取下一页",
+            "otherwise": "不继续分页",
+            "refs": [
+              "collab_a21a36a42d88580",
+              "collab_f0c5d34fb429d6a"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.peek",
+            "stage": "entry",
+            "kind": "state",
+            "when": "评论带删除日期且正文已收起",
+            "then": "提供展开操作",
+            "otherwise": "已经展开时可选择隐藏",
+            "refs": [
+              "collab_acd52684a84140f",
+              "collab_1da1abc1b72f0da"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.comments",
+            "kind": "existing",
+            "data": "对象范围",
+            "source": "由当前对象类型和编号传给历史接口。",
+            "refs": [
+              "collab_728f82170425b5e",
+              "collab_cf857ce67326c5d"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.reverse",
+            "kind": "configuration",
+            "data": "排列方向",
+            "source": "由本地 orderComments 恢复",
+            "refs": [
+              "collab_5e604f4c2eb22ab",
+              "collab_f02585d9db5c826"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.comments",
+            "kind": "existing",
+            "data": "工作项类型、编号",
+            "source": "由当前工作项的详情区传入",
+            "refs": [
+              "collab_fe16d9b3425f567",
+              "collab_728f82170425b5e"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.history",
+            "kind": "response",
+            "data": "是否有下一页",
+            "source": "由结果中的 x-pagination-next 决定",
+            "refs": [
+              "collab_a21a36a42d88580"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.peek",
+            "kind": "response",
+            "data": "可展开内容",
+            "source": "来自历史响应的原始评论属性，删除标记另列",
+            "refs": [
+              "collab_d90db58e8afe46f",
+              "collab_0fb7eb83fb75f3c"
+            ],
+            "object_id": "host.collab.o.entry"
+          }
+        ]
+      },
+      "refs": [
+        "collab_4bc32753b008b44",
+        "collab_6ae3f4debe7c761"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.editor",
+      "fields": {
+        "actor": "评论作者或项目管理者",
+        "configuration": [],
+        "prerequisites": [
+          "已定位该对象下的历史条目"
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.versions",
+            "kind": "existing",
+            "data": "历史条目编号",
+            "source": "从当前评论的 id 传入请求参数 id。",
+            "refs": [
+              "collab_4bbe4c434e41e5b",
+              "collab_4a5cee11d6c26a1"
+            ],
+            "object_id": "host.collab.o.entry"
+          },
+          {
+            "behavior_id": "host.collab.b.revise",
+            "kind": "input",
+            "data": "新正文",
+            "source": "从编辑器保存回调取得，提交为 comment。",
+            "refs": [
+              "collab_9f117b84224df73",
+              "collab_d59c92710d8868f"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.delete",
+            "kind": "existing",
+            "data": "评论编号",
+            "source": "从点击的评论行传递给历史服务。",
+            "refs": [
+              "collab_3ad424e8b5ed166",
+              "collab_1918c11db26091c"
+            ],
+            "object_id": "host.collab.o.entry"
+          },
+          {
+            "behavior_id": "host.collab.b.revise",
+            "kind": "existing",
+            "data": "对象与评论编号",
+            "source": "当前工作项历史区与用户选中的评论行",
+            "refs": [
+              "collab_fe16d9b3425f567",
+              "collab_53be0a31d251d9d"
+            ],
+            "object_id": "host.collab.o.entry"
+          },
+          {
+            "behavior_id": "host.collab.b.delete",
+            "kind": "existing",
+            "data": "对象与评论编号",
+            "source": "当前工作项历史区与用户选中的评论行",
+            "refs": [
+              "collab_fe16d9b3425f567",
+              "collab_53be0a31d251d9d"
+            ],
+            "object_id": "host.collab.o.entry"
+          },
+          {
+            "behavior_id": "host.collab.b.versions",
+            "kind": "existing",
+            "data": "旧版定位信息",
+            "source": "由当前对象类型、对象编号和评论编号组成",
+            "refs": [
+              "collab_ee698998ae69e48",
+              "collab_a8c440bfce737a6"
+            ],
+            "object_id": "host.collab.o.entry"
+          }
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.revise",
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前用户为作者或前端具有 modify_project",
+            "then": "显示编辑和删除控件",
+            "refs": [
+              "collab_d12161d3851c809",
+              "collab_7097aae9c005e32"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.revise",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "已被删除",
+            "then": "返回错误",
+            "otherwise": "请求满足其他条件时保存修改",
+            "refs": [
+              "collab_08cc70297b69741"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.delete",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "已含删除人或删除时间",
+            "then": "拒绝重复删除",
+            "otherwise": "写入删除时间和操作者",
+            "refs": [
+              "collab_989770fe9335352"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.revise",
+            "stage": "entry",
+            "kind": "role",
+            "when": "用户已登录且是评论作者或具有项目修改权限，同时不在编辑模式",
+            "then": "显示编辑和删除控件",
+            "otherwise": "不展示这两个选项",
+            "refs": [
+              "collab_d12161d3851c809",
+              "collab_9320185f7bb639b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.delete",
+            "stage": "entry",
+            "kind": "role",
+            "when": "用户已登录且是评论作者或具有项目修改权限，同时不在编辑模式",
+            "then": "显示编辑和删除控件",
+            "otherwise": "不展示这两个选项",
+            "refs": [
+              "collab_d12161d3851c809",
+              "collab_9320185f7bb639b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.revise",
+            "stage": "receiver",
+            "kind": "input",
+            "when": "提交的 comment 非 null，且原文未删除",
+            "then": "可进入旧版记录处理",
+            "otherwise": "字段缺失或已删除时分别返回错误",
+            "refs": [
+              "collab_b6c28baedf82123"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.versions",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "当前用户为评论作者或满足项目管理资格",
+            "then": "可读取版本",
+            "otherwise": "不能据可见的历史入口推断有读取权限",
+            "refs": [
+              "collab_ca7e357aee5f2af",
+              "collab_2635267c2f076ad",
+              "collab_a8c440bfce737a6"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_fb58d4baa47214b",
+        "collab_1cf950d68a399b6"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.recover",
+      "fields": {
+        "actor": "删除操作人或项目管理者",
+        "configuration": [],
+        "prerequisites": [
+          "评论带有删除标记"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.restore",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "删除者本人或有项目管理资格",
+            "then": "通过恢复身份判断",
+            "refs": [
+              "collab_3d6fa4615e8c54d",
+              "collab_e50021b05811eb2"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.restore",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "请求方是原删除人或满足项目管理条件",
+            "then": "允许继续检查删除标记",
+            "otherwise": "恢复权限不通过",
+            "refs": [
+              "collab_96584978a212fcc",
+              "collab_ca7e357aee5f2af",
+              "collab_2635267c2f076ad",
+              "collab_a5a721c489bcda8"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.restore",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "条目包含删除标记",
+            "then": "清除删除人和日期",
+            "otherwise": "两个字段都没有值时返回未删除的错误",
+            "refs": [
+              "collab_0cd3fbbdaadc7b8"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.restore",
+            "kind": "existing",
+            "data": "目标条目编号",
+            "source": "从待恢复评论行取出，和对象编号一起传入。",
+            "refs": [
+              "collab_3692a7d8ccda5b6",
+              "collab_a8d576d88738e97"
+            ],
+            "object_id": "host.collab.o.entry"
+          },
+          {
+            "behavior_id": "host.collab.b.restore",
+            "kind": "existing",
+            "data": "目标评论和删除标记",
+            "source": "列表给出目标编号，服务在当前对象的历史范围内按编号取得该行",
+            "refs": [
+              "collab_c5d3d92981bbd1e",
+              "collab_79ba10eae18e812"
+            ],
+            "object_id": "host.collab.o.entry"
+          }
+        ]
+      },
+      "refs": [
+        "collab_3d6fa4615e8c54d",
+        "collab_382c6ae0b0ce24f",
+        "collab_fce936e912a20da"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.comments",
+      "fields": {
+        "capability_id": "host.collab.c.comments",
+        "context_id": "host.collab.p.reader",
+        "object_id": "host.collab.o.entry",
+        "entry": "详情 → 评论",
+        "before": "已有评论或有发言权限",
+        "input": "对象类型及编号",
+        "action": "打开评论页签查看评论；切换排列方向时重新载入。",
+        "rule_ids": [
+          "host.collab.r.type",
+          "host.collab.r.post",
+          "host.collab.r.hidden",
+          "host.collab.r.reverse"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论列表",
+            "when": "读取到有正文的记录",
+            "what": "正常评论显示作者和时间，已删除的评论替换为删除者及删除时间。",
+            "refs": [
+              "collab_70f05d1cb3b1096",
+              "collab_fce936e912a20da"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "评论区域",
+            "when": "没有评论且不具备评论权限",
+            "what": "隐藏评论页签。",
+            "refs": [
+              "collab_ec7a8da2ed266c9"
+            ]
+          }
+        ],
+        "after": "反向显示偏好写入本地 orderComments。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.entry",
+            "detail": "读取评论及删除、编辑标记"
+          }
+        ]
+      },
+      "refs": [
+        "collab_728f82170425b5e",
+        "collab_ec7a8da2ed266c9",
+        "collab_f02585d9db5c826",
+        "collab_cf857ce67326c5d",
+        "collab_24ce872eb8c399f",
+        "collab_70f05d1cb3b1096",
+        "collab_fce936e912a20da"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.versions",
+      "fields": {
+        "capability_id": "host.collab.c.versions",
+        "context_id": "host.collab.p.editor",
+        "object_id": "host.collab.o.entry",
+        "entry": "评论的已编辑时间旁 → 显示历史",
+        "before": "存在编辑时间",
+        "input": "活动编号",
+        "action": "点击已编辑评论的历史链接。",
+        "rule_ids": [
+          "host.collab.r.editRole",
+          "host.collab.r.versions",
+          "host.collab.r.toolbar"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "历史弹窗",
+            "when": "请求成功",
+            "what": "返回的旧版本作为弹窗数据，服务端会补充用户信息。",
+            "refs": [
+              "collab_ee698998ae69e48",
+              "collab_8c6d814a8903e91"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "接口",
+            "when": "当前对象下找不到该条目",
+            "what": "返回 404。",
+            "refs": [
+              "collab_5e3c7fb7696dd96"
+            ]
+          }
+        ],
+        "after": "弹窗接收评论旧版列表。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.entry",
+            "detail": "读取同一历史条目的 comment_versions"
+          }
+        ]
+      },
+      "refs": [
+        "collab_90a68ca95547a70",
+        "collab_71b0cf6c92f903d",
+        "collab_ee698998ae69e48",
+        "collab_3cc7de45b54faa9",
+        "collab_a8c440bfce737a6"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.revise",
+      "fields": {
+        "capability_id": "host.collab.c.revise",
+        "context_id": "host.collab.p.editor",
+        "object_id": "host.collab.o.entry",
+        "entry": "评论右侧编辑图标",
+        "before": "评论仍可见",
+        "input": "修改后的正文",
+        "action": "启用编辑，修改文字并保存；编辑中按 Esc 切换编辑状态。",
+        "rule_ids": [
+          "host.collab.r.editRole",
+          "host.collab.r.editBody",
+          "host.collab.r.versions",
+          "host.collab.r.toolbar"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论页签",
+            "when": "编辑完成并重新读取",
+            "what": "显示编辑时间及历史入口。",
+            "refs": [
+              "collab_90a68ca95547a70",
+              "collab_090cbcf2bbbb1e2"
+            ]
+          },
+          {
+            "outcome": "invalid",
+            "where": "编辑接口",
+            "when": "未传 comment",
+            "what": "返回 comment is required。",
+            "refs": [
+              "collab_4e8c538ec5e5273"
+            ]
+          },
+          {
+            "outcome": "conflict",
+            "where": "编辑接口",
+            "when": "已有删除时间或删除人",
+            "what": "提示已删除评论不可编辑。",
+            "refs": [
+              "collab_dac14feaa03038d"
+            ]
+          },
+          {
+            "outcome": "cancelled",
+            "where": "编辑框",
+            "when": "编辑时按 Esc",
+            "what": "触发当前评论的编辑模式切换；这里没有保存请求。",
+            "refs": [
+              "collab_2955681ed4c601d",
+              "collab_6b4211dd9d841e2",
+              "collab_08ac9b42497de04"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "历史接口",
+            "when": "在当前对象的可见历史中找不到目标评论",
+            "what": "返回未找到。",
+            "refs": [
+              "collab_7429f199a2b6470"
+            ]
+          }
+        ],
+        "after": "保存时旧正文加入版本列表，界面重新读取评论并退出编辑模式。服务检查 comment 是否为 null，空字符串在后续评论查询时会被排除。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.entry",
+            "detail": "保存原正文和原 HTML，更新正文、渲染结果和编辑时间。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "正常",
+            "to_state": "已编辑",
+            "when": "首次编辑成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_59d14bceb9d054a"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_871d0b90bb53c5d",
+        "collab_44d1b67d674d21a",
+        "collab_c990342828434e1",
+        "collab_0139450abfc1735",
+        "collab_6247a04e3e59e2d",
+        "collab_9320185f7bb639b",
+        "collab_d12161d3851c809",
+        "collab_c0cb9ca415a1677"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.delete",
+      "fields": {
+        "capability_id": "host.collab.c.delete",
+        "context_id": "host.collab.p.editor",
+        "object_id": "host.collab.o.entry",
+        "entry": "评论右侧删除图标",
+        "before": "已显示评论操作",
+        "input": "当前评论",
+        "action": "点击删除，成功后在本对象内重读评论。",
+        "rule_ids": [
+          "host.collab.r.editRole",
+          "host.collab.r.toolbar"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论列表",
+            "when": "删除成功且记录仍在返回结果中",
+            "what": "显示含删除人和日期的占位行。",
+            "refs": [
+              "collab_fce936e912a20da",
+              "collab_3e3947748e9b492"
+            ]
+          },
+          {
+            "outcome": "conflict",
+            "where": "删除接口",
+            "when": "已存在删除标记",
+            "what": "返回 Comment already deleted。",
+            "refs": [
+              "collab_ad5628a7ec69e6d"
+            ]
+          }
+        ],
+        "after": "删除时间和删除人写入原条目。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.entry",
+            "detail": "设置删除标记，保留原评论。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "正常",
+            "to_state": "已标记删除",
+            "when": "未编辑评论删除成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_aaad6043b181e5c"
+            ]
+          },
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "已编辑",
+            "to_state": "已标记删除",
+            "when": "已编辑评论删除成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_aaad6043b181e5c"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_86db13ab3fc6d97",
+        "collab_1918c11db26091c",
+        "collab_d980c0fc1c9d779"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.peek",
+      "fields": {
+        "capability_id": "host.collab.c.deleted",
+        "context_id": "host.collab.p.reader",
+        "object_id": "host.collab.o.entry",
+        "entry": "已删除评论的展开控件",
+        "before": "有删除日期",
+        "input": "现有评论行",
+        "action": "展开已删除内容；也可再次隐藏。",
+        "rule_ids": [
+          "host.collab.r.hidden"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "删除信息下方",
+            "when": "选择展开",
+            "what": "显示当前条目的原评论内容。",
+            "refs": [
+              "collab_0fb7eb83fb75f3c",
+              "collab_adc96dd8f080a6c"
+            ]
+          },
+          {
+            "outcome": "success",
+            "where": "删除行",
+            "when": "再次选择隐藏",
+            "what": "本地切换隐藏标志，页面不再展示正文。",
+            "refs": [
+              "collab_10e1845573bec35",
+              "collab_0fb7eb83fb75f3c",
+              "collab_094ded3e0a5e2da"
+            ]
+          }
+        ],
+        "after": "在当前行切换可见性，删除状态不变。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.entry",
+            "detail": "从列表已有数据展示正文"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "已标记删除",
+            "to_state": "已标记删除",
+            "when": "展开原文",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_1da1abc1b72f0da",
+              "collab_0fb7eb83fb75f3c"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_acd52684a84140f",
+        "collab_0fb7eb83fb75f3c",
+        "collab_1da1abc1b72f0da",
+        "collab_d90db58e8afe46f"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.restore",
+      "fields": {
+        "capability_id": "host.collab.c.restore",
+        "context_id": "host.collab.p.recover",
+        "object_id": "host.collab.o.entry",
+        "entry": "已删除评论 → 恢复",
+        "before": "已取得删除行",
+        "input": "该评论的编号",
+        "action": "点击恢复图标。",
+        "rule_ids": [
+          "host.collab.r.editRole",
+          "host.collab.r.toolbar"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "恢复接口",
+            "when": "删除标记已清除",
+            "what": "返回 OK，客户端重新查询评论。",
+            "refs": [
+              "collab_c629f023b2e156f",
+              "collab_45739afb7e35134"
+            ]
+          },
+          {
+            "outcome": "conflict",
+            "where": "恢复接口",
+            "when": "删除人和时间均为空",
+            "what": "返回 Comment not deleted。",
+            "refs": [
+              "collab_aee202a8012dafc"
+            ]
+          },
+          {
+            "outcome": "empty",
+            "where": "恢复接口",
+            "when": "指定对象下无对应历史条目",
+            "what": "返回 404。",
+            "refs": [
+              "collab_a8bffba5255abd0"
+            ]
+          }
+        ],
+        "after": "清除删除人和删除时间，成功后重读评论。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.entry",
+            "detail": "移除删除标记，原有编辑信息不在此次清空范围。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "已标记删除",
+            "to_state": "正常",
+            "when": "此前无编辑时间的条目恢复",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_c629f023b2e156f"
+            ]
+          },
+          {
+            "object_id": "host.collab.o.entry",
+            "from_state": "已标记删除",
+            "to_state": "已编辑",
+            "when": "保留先前编辑时间的条目恢复",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_c629f023b2e156f",
+              "collab_90a68ca95547a70"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_c5d3d92981bbd1e",
+        "collab_e910aff97942b79",
+        "collab_79ba10eae18e812"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.file",
+      "fields": {
+        "actor": "对象详情读者",
+        "configuration": [],
+        "prerequisites": [
+          "对象已保存且存在编号"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.list",
+            "stage": "entry",
+            "kind": "role",
+            "when": "可编辑或已有附件",
+            "then": "显示附件区域",
+            "otherwise": "隐藏附件区",
+            "refs": [
+              "collab_fb34228a6a62797"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.filter",
+            "stage": "readback",
+            "kind": "state",
+            "when": "显示弃用项",
+            "then": "使用完整集合",
+            "otherwise": "过滤弃用项",
+            "refs": [
+              "collab_a45b8e52f566934"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.mode",
+            "stage": "entry",
+            "kind": "data",
+            "when": "当前附件数非零",
+            "then": "显示视图按钮",
+            "otherwise": "无切换按钮",
+            "refs": [
+              "collab_8254c89ec7e4d3b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.list",
+            "stage": "entry",
+            "kind": "data",
+            "when": "项目允许编辑对应对象或已有附件",
+            "then": "显示区域",
+            "otherwise": "隐藏附件区",
+            "refs": [
+              "collab_fb34228a6a62797",
+              "collab_8187d4d20f20a03"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.filter",
+            "stage": "entry",
+            "kind": "data",
+            "when": "处于列表模式且存在弃用附件",
+            "then": "显示弃用开关和计数",
+            "otherwise": "此列表开关不显示",
+            "refs": [
+              "collab_5a003d6a0fc15a9",
+              "collab_9f1c08cebd2a349"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.list",
+            "kind": "existing",
+            "data": "所属对象编号",
+            "source": "由当前详情传给附件组件，Wiki 页面使用 wiki.id。",
+            "refs": [
+              "collab_b404f2e02a091a5",
+              "collab_926797080252e2d"
+            ],
+            "object_id": "host.collab.o.page"
+          },
+          {
+            "behavior_id": "host.collab.b.view",
+            "kind": "response",
+            "data": "附件地址",
+            "source": "取当前附件的 url。",
+            "refs": [
+              "collab_3948986b4b88117",
+              "collab_c1903e40a0d286f"
+            ],
+            "object_id": "host.collab.o.file"
+          },
+          {
+            "behavior_id": "host.collab.b.mode",
+            "kind": "configuration",
+            "data": "上次选定的模式",
+            "source": "本地偏好，缺省为 list",
+            "refs": [
+              "collab_73d3ef56a14f4d4"
+            ],
+            "object_id": "host.collab.o.mode"
+          },
+          {
+            "behavior_id": "host.collab.b.list",
+            "kind": "existing",
+            "data": "所属对象和项目",
+            "source": "以页面编号、类型和项目编号作为附件查询入参",
+            "refs": [
+              "collab_b404f2e02a091a5",
+              "collab_ec4049cb7fee4a0"
+            ],
+            "object_id": "host.collab.o.page"
+          },
+          {
+            "behavior_id": "host.collab.b.filter",
+            "kind": "existing",
+            "data": "已载入附件的弃用标志",
+            "source": "当前列表中每项的文件属性",
+            "refs": [
+              "collab_77a9d58047ea7e6"
+            ],
+            "object_id": "host.collab.o.file"
+          }
+        ]
+      },
+      "refs": [
+        "collab_fb34228a6a62797",
+        "collab_fe45b840aa55512",
+        "collab_b404f2e02a091a5"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.upload",
+      "fields": {
+        "actor": "可管理对象附件的项目成员",
+        "configuration": [],
+        "prerequisites": [
+          "已有可编辑的所属对象"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.add",
+            "stage": "submit",
+            "kind": "configuration",
+            "when": "配置了上传上限且文件体积超限",
+            "then": "提示体积过大并拒绝上传",
+            "otherwise": "通过此项校验",
+            "refs": [
+              "collab_207810c432afe49"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.add",
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "项目编号与所属对象一致",
+            "then": "通过项目归属判断",
+            "otherwise": "返回项目不匹配错误",
+            "refs": [
+              "collab_7637d247178b04c"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "stage": "submit",
+            "kind": "data",
+            "when": "属性差异为空",
+            "then": "只更新本地视图",
+            "otherwise": "对文件编号提交改动字段",
+            "refs": [
+              "collab_36d9d5ec9cb4112"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.order",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "所属项目处于阻止状态",
+            "then": "拒绝重排",
+            "refs": [
+              "collab_9d0b8d93f2c7aa1"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具备相应类型修改权限或已登录且为该附件所有者",
+            "then": "通过角色判断",
+            "otherwise": "角色判断不通过",
+            "refs": [
+              "collab_c3d9376d093c1c1",
+              "collab_6d280d1a6ba9a29",
+              "collab_d11ab53bcafde48",
+              "collab_b31c8862332eaa4",
+              "collab_28772c75a1ada59",
+              "collab_c8ba8f1c0ca4089"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.deleteFile",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具备相应类型修改权限或已登录且为该附件所有者",
+            "then": "通过角色判断",
+            "otherwise": "角色判断不通过",
+            "refs": [
+              "collab_c3d9376d093c1c1",
+              "collab_6d280d1a6ba9a29",
+              "collab_d11ab53bcafde48",
+              "collab_b31c8862332eaa4",
+              "collab_28772c75a1ada59",
+              "collab_c8ba8f1c0ca4089"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.order",
+            "stage": "receiver",
+            "kind": "state",
+            "when": "目标项目带阻塞码",
+            "then": "拒绝此次批量排序",
+            "otherwise": "继续确定插入点",
+            "refs": [
+              "collab_27aa4031511576b"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "stage": "submit",
+            "kind": "input",
+            "when": "完成编辑后文件属性与旧文件有差异",
+            "then": "提交局部修改",
+            "otherwise": "只更新本地附件行",
+            "refs": [
+              "collab_b0a5928605681b1"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "调用人具有资源修改资格或是已登录的附件所有人",
+            "then": "可继续局部修改",
+            "otherwise": "不满足对应局部修改表达式",
+            "refs": [
+              "collab_c3d9376d093c1c1",
+              "collab_2d398a57a7f108c",
+              "collab_2295320e832a5a2",
+              "collab_c8ba8f1c0ca4089"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.add",
+            "kind": "input",
+            "data": "文件",
+            "source": "从用户选择集合逐个取出并放入 attached_file。",
+            "refs": [
+              "collab_8611fee9a682ae0",
+              "collab_bd61b57ce936034"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.add",
+            "kind": "existing",
+            "data": "关联范围",
+            "source": "从当前详情绑定的项目和对象取得。",
+            "refs": [
+              "collab_6736e847eb8d46e",
+              "collab_bd61b57ce936034"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.order",
+            "kind": "existing",
+            "data": "前序附件编号",
+            "source": "根据本地重排后的前一项取得，移至首位为空。",
+            "refs": [
+              "collab_7fa08062bc47118"
+            ],
+            "object_id": "host.collab.o.file"
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "kind": "existing",
+            "data": "当前附件",
+            "source": "按列表中选中的文件编号定位",
+            "refs": [
+              "collab_57433bb3e7aae1c"
+            ],
+            "object_id": "host.collab.o.file"
+          },
+          {
+            "behavior_id": "host.collab.b.deleteFile",
+            "kind": "existing",
+            "data": "当前附件",
+            "source": "按列表中选中的文件编号定位",
+            "refs": [
+              "collab_15ddd8ccd302cbb"
+            ],
+            "object_id": "host.collab.o.file"
+          },
+          {
+            "behavior_id": "host.collab.b.order",
+            "kind": "input",
+            "data": "插入位置",
+            "source": "新位置之前的附件编号，首位时为空。",
+            "refs": [
+              "collab_339e5a73205d9f3"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.patch",
+            "kind": "existing",
+            "data": "原始文件属性和附件编号",
+            "source": "按附件编号寻找旧条目，用于计算实际变动的属性",
+            "refs": [
+              "collab_b0a5928605681b1"
+            ],
+            "object_id": "host.collab.o.file"
+          }
+        ]
+      },
+      "refs": [
+        "collab_fb34228a6a62797",
+        "collab_c0b30201a2d595a",
+        "collab_b404f2e02a091a5"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.patch",
+      "fields": {
+        "capability_id": "host.collab.c.update",
+        "context_id": "host.collab.p.upload",
+        "object_id": "host.collab.o.file",
+        "entry": "附件行 → 编辑",
+        "before": "已进入编辑状态",
+        "input": "描述与弃用选项",
+        "action": "编辑描述或切换弃用选项后保存，也可取消编辑。",
+        "rule_ids": [
+          "host.collab.r.descr",
+          "host.collab.r.patch",
+          "host.collab.r.owner",
+          "host.collab.r.patchFlags",
+          "host.collab.r.editFile"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "附件列表",
+            "when": "更新成功",
+            "what": "使用更新后的附件重新计算可见项与弃用数量。",
+            "refs": [
+              "collab_2e3388013fc54cc",
+              "collab_77a9d58047ea7e6"
+            ]
+          },
+          {
+            "outcome": "cancelled",
+            "where": "附件行",
+            "when": "点击取消或按 Esc",
+            "what": "退出编辑模式。",
+            "refs": [
+              "collab_63a16fd032d8e13",
+              "collab_793c864182655ee"
+            ]
+          },
+          {
+            "outcome": "success",
+            "where": "当前编辑行",
+            "when": "文件属性没有变化",
+            "what": "本地再生成展示列表，不发送局部更新。",
+            "refs": [
+              "collab_52db41896da77a8",
+              "collab_87427492cec5071"
+            ]
+          }
+        ],
+        "after": "存在差异时才请求更新，完成后重新计算附件列表。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.file",
+            "detail": "修改描述或 is_deprecated 状态"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.file",
+            "from_state": "有效",
+            "to_state": "已弃用",
+            "when": "选中弃用后保存成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_666960eed530803",
+              "collab_ceb427d67c495c6"
+            ]
+          },
+          {
+            "object_id": "host.collab.o.file",
+            "from_state": "已弃用",
+            "to_state": "有效",
+            "when": "清除弃用选项并保存成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_666960eed530803",
+              "collab_ceb427d67c495c6"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_80d999045d98c45",
+        "collab_a2b1ae6ec14b650",
+        "collab_087dc38758a9b88",
+        "collab_a4099eabae5fe67",
+        "collab_d403fcf4d9310dd",
+        "collab_b0a5928605681b1",
+        "collab_0396296e687a7ce"
+      ],
+      "gaps": [
+        "初始描述使用 getIn，表单初始弃用值使用 get 加数组，模板勾选属性又使用 getIn。仅据静态代码不能断定打开后只改描述时旧标志会怎样保留。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.filter",
+      "fields": {
+        "capability_id": "host.collab.c.filter",
+        "context_id": "host.collab.p.file",
+        "object_id": "host.collab.o.file",
+        "entry": "附件区的弃用项开关",
+        "before": "已有附件集合",
+        "input": "当前显示状态",
+        "action": "切换已弃用项的可见性。",
+        "rule_ids": [
+          "host.collab.r.mode"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "附件列表",
+            "when": "显示开关开启",
+            "what": "显示所有已载入的项，包括已弃用文件。",
+            "refs": [
+              "collab_77a9d58047ea7e6"
+            ]
+          },
+          {
+            "outcome": "success",
+            "where": "附件列表",
+            "when": "开关关闭",
+            "what": "仅未弃用项可见，仍统计弃用数量。",
+            "refs": [
+              "collab_77a9d58047ea7e6"
+            ]
+          }
+        ],
+        "after": "筛选在本地已有列表内进行。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.file",
+            "detail": "读取每个附件的 is_deprecated 标志"
+          }
+        ]
+      },
+      "refs": [
+        "collab_9f7e46ac7ab2642",
+        "collab_cd21b259e61120f",
+        "collab_9f1c08cebd2a349",
+        "collab_77a9d58047ea7e6",
+        "collab_41974d6b2aed49a"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.order",
+      "fields": {
+        "capability_id": "host.collab.c.order",
+        "context_id": "host.collab.p.upload",
+        "object_id": "host.collab.o.file",
+        "entry": "附件排序区",
+        "before": "已选中要移动的附件",
+        "input": "目标位置",
+        "action": "移动附件到目标位置，界面先更新次序再提交排序。",
+        "rule_ids": [
+          "host.collab.r.position",
+          "host.collab.r.mode",
+          "host.collab.r.reorder",
+          "host.collab.r.editFile"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "排序接口",
+            "when": "校验通过且完成重排",
+            "what": "返回本次重排涉及的附件编号和新顺序号。",
+            "refs": [
+              "collab_6629b47e2e2680a",
+              "collab_a9eebd6d1de534d"
+            ]
+          },
+          {
+            "outcome": "invalid",
+            "where": "排序接口",
+            "when": "传入的附件不属于目标对象",
+            "what": "返回参数校验错误。",
+            "refs": [
+              "collab_929d5601f98a3c6",
+              "collab_c4959ccb020799a"
+            ]
+          },
+          {
+            "outcome": "denied",
+            "where": "排序接口",
+            "when": "所属项目处于阻塞状态",
+            "what": "停止处理并报告阻塞。",
+            "refs": [
+              "collab_27aa4031511576b"
+            ]
+          }
+        ],
+        "after": "本地次序从 1 起，排到首位时前一项编号为空。",
+        "effects": [
+          {
+            "access": "update",
+            "object_id": "host.collab.o.file",
+            "detail": "调整目标对象的附件顺序"
+          }
+        ]
+      },
+      "refs": [
+        "collab_8b5cce6460b5c8b",
+        "collab_15877459758b4dc",
+        "collab_c75070b720a903a",
+        "collab_240a2481c2dc661",
+        "collab_e2f9f0b92a16d9a",
+        "collab_a9eebd6d1de534d",
+        "collab_f9201a8dd887b7a"
+      ],
+      "gaps": [
+        "客户端先调整内存顺序，接口失败后是否恢复旧顺序未确认。",
+        "界面先更新了本地顺序，未确认服务拒绝后会自动恢复。",
+        "前端先重排，批量更新的失败分支中没有找到明确的原序恢复依据。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.deleteFile",
+      "fields": {
+        "capability_id": "host.collab.c.del",
+        "context_id": "host.collab.p.upload",
+        "object_id": "host.collab.o.file",
+        "entry": "附件行 → 删除",
+        "before": "已选中附件",
+        "input": "确认框中的文件名",
+        "action": "点击删除并在文件名提示框确认。",
+        "rule_ids": [
+          "host.collab.r.owner",
+          "host.collab.r.editFile"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "附件列表",
+            "when": "删除完成",
+            "what": "关闭确认框，移除附件并重算列表。",
+            "refs": [
+              "collab_15ddd8ccd302cbb",
+              "collab_e3131af9e269032"
+            ]
+          },
+          {
+            "outcome": "failure",
+            "where": "确认框",
+            "when": "移除失败",
+            "what": "显示删除失败通知并结束提交。",
+            "refs": [
+              "collab_0f4750facd9b67f"
+            ]
+          }
+        ],
+        "after": "成功后在本地集合移除所选文件。",
+        "effects": [
+          {
+            "access": "delete",
+            "object_id": "host.collab.o.file",
+            "detail": "移除附件并为所属对象写入历史快照。"
+          }
+        ],
+        "changes": [
+          {
+            "object_id": "host.collab.o.file",
+            "from_state": "有效",
+            "to_state": "移除",
+            "when": "未弃用文件删除成功",
+            "observation": 0,
+            "outcome": "success",
+            "refs": [
+              "collab_15ddd8ccd302cbb",
+              "collab_8fb8c4801cf6450"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_7fc29c3734b23b7",
+        "collab_15ddd8ccd302cbb",
+        "collab_8fb8c4801cf6450"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.collab.p.speaker",
+      "fields": {
+        "actor": "有对应工作项评论权限的读者",
+        "configuration": [],
+        "prerequisites": [
+          "当前项目工作项已载入，评论页签可见"
+        ],
+        "conditions": [
+          {
+            "behavior_id": "host.collab.b.post",
+            "stage": "entry",
+            "kind": "role",
+            "when": "有该类对象评论权限",
+            "then": "显示对应输入框",
+            "otherwise": "没有添加框，仍可能看到已有评论",
+            "refs": [
+              "collab_0a58cd988e088fc",
+              "collab_1416e29841831be",
+              "collab_28fc0c81f7d8a16"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.post",
+            "stage": "submit",
+            "kind": "input",
+            "when": "本次评论有内容",
+            "then": "附在工作项上提交",
+            "otherwise": "此处不向副本追加评论",
+            "refs": [
+              "collab_dc9c17499a3f9a0"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.inline",
+            "stage": "receiver",
+            "kind": "role",
+            "when": "拥有修改权限，或为评论来源并有评论权限",
+            "then": "通过新增权限判断",
+            "otherwise": "权限判断不通过",
+            "refs": [
+              "collab_67cd65593efe70e",
+              "collab_081c7cfbac25878",
+              "collab_ea82f8e0769457b",
+              "collab_cb2bc5acb4df98f",
+              "collab_496a1b26138da28"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.inline",
+            "stage": "submit",
+            "kind": "input",
+            "when": "文件通过大小检查",
+            "then": "加入上传处理",
+            "otherwise": "超限文件显示大小信息",
+            "refs": [
+              "collab_3fbf0417aebbdb0",
+              "collab_aba812d5ea09a1c"
+            ]
+          }
+        ],
+        "data_dependencies": [
+          {
+            "behavior_id": "host.collab.b.post",
+            "kind": "input",
+            "data": "评论文本",
+            "source": "来自编辑器提交内容，必填的组件会调用保存回调",
+            "refs": [
+              "collab_d1a7f2bbbee17a0",
+              "collab_1e732c6e123ae19"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.post",
+            "kind": "existing",
+            "data": "对象类型与编号",
+            "source": "已有工作项的评论页签传入当前工作项",
+            "refs": [
+              "collab_fe16d9b3425f567",
+              "collab_728f82170425b5e"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.inline",
+            "kind": "input",
+            "data": "附件来源",
+            "source": "编辑器以最后一个实参传入 true，经上传队列写入 from_comment",
+            "refs": [
+              "collab_192ce99bc938b91",
+              "collab_3fbf0417aebbdb0",
+              "collab_26b62fddfd46b55"
+            ]
+          },
+          {
+            "behavior_id": "host.collab.b.inline",
+            "kind": "existing",
+            "data": "工作项类别和标识",
+            "source": "由所在评论编辑器的对象与项目提供",
+            "refs": [
+              "collab_3fd29359873b4fe"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "collab_6631bcc52061f2f",
+        "collab_1416e29841831be",
+        "collab_0a58cd988e088fc",
+        "collab_c08c3ae7e24f6b4"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.reverse",
+      "fields": {
+        "capability_id": "host.collab.c.reverse",
+        "context_id": "host.collab.p.reader",
+        "object_id": "host.collab.o.entry",
+        "entry": "评论页签排序入口",
+        "before": "当前对象的评论区可见",
+        "input": "当前方向",
+        "action": "切换排列方向，保存在客户端并重新加载评论。",
+        "rule_ids": [
+          "host.collab.r.reverse"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论区",
+            "when": "开关开启且可以添加评论",
+            "what": "输入框移至评论列表之后，重新读取时对列表应用反转操作。",
+            "refs": [
+              "collab_28fc0c81f7d8a16",
+              "collab_728f82170425b5e",
+              "collab_f02585d9db5c826"
+            ]
+          },
+          {
+            "outcome": "success",
+            "where": "评论区",
+            "when": "开关关闭且可以添加评论",
+            "what": "输入框位于列表上方。",
+            "refs": [
+              "collab_1416e29841831be"
+            ]
+          }
+        ],
+        "after": "方向也决定评论输入框出现在列表上方或下方。",
+        "effects": [
+          {
+            "access": "read",
+            "object_id": "host.collab.o.entry",
+            "detail": "读取非空评论，按当前方向显示。"
+          }
+        ]
+      },
+      "refs": [
+        "collab_5e604f4c2eb22ab",
+        "collab_728f82170425b5e",
+        "collab_f02585d9db5c826",
+        "collab_82f1c778a1960ae",
+        "collab_1416e29841831be",
+        "collab_28fc0c81f7d8a16"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.toolbar",
+      "fields": {
+        "subject": "评论行控件与服务权限",
+        "layer": "评论界面和历史服务",
+        "when": "用户打开评论行",
+        "effect": "正常评论仅对作者或具备 modify_project 的用户显示编辑和删除控件。删除行的恢复入口没有沿用同一模板判断，服务另校验删除人或项目管理资格。查看旧版时服务检查作者或管理资格。"
+      },
+      "refs": [
+        "collab_d12161d3851c809",
+        "collab_90a68ca95547a70",
+        "collab_9320185f7bb639b",
+        "collab_c5d3d92981bbd1e",
+        "collab_96584978a212fcc",
+        "collab_ca7e357aee5f2af",
+        "collab_2635267c2f076ad",
+        "collab_a8c440bfce737a6",
+        "collab_79ba10eae18e812"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.hidden",
+      "fields": {
+        "subject": "删除评论的可见性",
+        "layer": "评论列表",
+        "when": "历史条目有删除时间",
+        "effect": "默认隐藏已删除正文并显示删除者与时间。有查看权限且列表返回相应数据时，原文可在当前页面展开或隐藏，删除标记不会改变。"
+      },
+      "refs": [
+        "collab_1da1abc1b72f0da",
+        "collab_acd52684a84140f",
+        "collab_0fb7eb83fb75f3c",
+        "collab_d90db58e8afe46f"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.versions",
+      "fields": {
+        "subject": "编辑后留存的内容",
+        "layer": "历史服务",
+        "when": "对同一条评论执行修改",
+        "effect": "旧版本保存修改前的正文及其渲染结果，date 取原条目创建时间，user.id 取本次请求用户。当前条目另设编辑时间，不把旧版的 date 当作这次编辑时刻。"
+      },
+      "refs": [
+        "collab_59d14bceb9d054a",
+        "collab_a3f8c8391bd1823",
+        "collab_b59cc3ac2f058ee"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.reverse",
+      "fields": {
+        "subject": "评论栏布局与选项",
+        "layer": "前端历史区",
+        "when": "打开或切换评论排序",
+        "effect": "以本地 orderComments 作为初始方向。切换后保存方向，以同一对象重取评论，按方向显示编辑框。"
+      },
+      "refs": [
+        "collab_5e604f4c2eb22ab",
+        "collab_728f82170425b5e",
+        "collab_f02585d9db5c826",
+        "collab_1416e29841831be",
+        "collab_28fc0c81f7d8a16"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.collab.l.restoreList",
+      "fields": {
+        "from_id": "host.collab.c.restore",
+        "to_id": "host.collab.c.comments",
+        "kind": "data_consumer",
+        "reason": "清除删除标记后重取非空评论，改用普通行模板。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.restore",
+            "object_id": "host.collab.o.entry",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.collab.b.comments",
+            "object_id": "host.collab.o.entry",
+            "access": "read"
+          },
+          "scope": "相同工作项和评论编号",
+          "when": "恢复成功且条目有非空正文",
+          "timing": "重读列表时",
+          "result": "原条目可以按正常评论显示作者及日期。",
+          "refs": {
+            "write": [
+              "collab_79ba10eae18e812"
+            ],
+            "read": [
+              "collab_24ce872eb8c399f",
+              "collab_70f05d1cb3b1096"
+            ],
+            "link": [
+              "collab_e910aff97942b79",
+              "collab_a9e7f4ec0a884c6",
+              "collab_c0cb9ca415a1677"
+            ]
+          },
+          "except": "恢复前的编辑标记可能仍然保留。"
+        }
+      },
+      "refs": [
+        "collab_0cd3fbbdaadc7b8",
+        "collab_a9e7f4ec0a884c6",
+        "collab_e910aff97942b79"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.side",
+      "fields": {
+        "subject": "侧栏操作与保存",
+        "layer": "Wiki 导航与链接服务",
+        "when": "打开当前项目的 Wiki 链接",
+        "effect": "可添加链接或有查看资格且列表有内容时显示侧栏。拖动依赖新增链接权限，删除控件依赖删除链接权限。重新排序按变更项分别提交，仅有新增权限不能保证满足服务的修改权限条件。"
+      },
+      "refs": [
+        "collab_9ed94748c6e5bc9",
+        "collab_027f6a4c9212807",
+        "collab_aca395f101a00e6",
+        "collab_8f07c1d3534e3e3",
+        "collab_9ed7dae5e50a092",
+        "collab_81e7534806ab1aa",
+        "collab_4ad73247adc9676"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.editor",
+      "fields": {
+        "subject": "已有页的正文和评论",
+        "layer": "Wiki 服务",
+        "when": "更新页面且不适用管理员直接授权",
+        "effect": "忽略 version 后只有 comment 键时可凭评论权限提交，其余修改检查页面修改权限。若请求改变项目，检查可以转到目标项目。"
+      },
+      "refs": [
+        "collab_5a78c2675c39509",
+        "collab_9284ed7f2d572ad"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.collab.b.home",
+      "fields": {
+        "capability_id": "host.collab.c.detail",
+        "context_id": "host.collab.p.wiki",
+        "object_id": "host.collab.o.page",
+        "entry": "项目 Wiki 固定首页链接",
+        "before": "已有可见的 Wiki 导航",
+        "input": "当前项目",
+        "action": "选择固定首页链接，项目 Wiki 根地址重定向至 home。",
+        "rule_ids": [],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "文档路由",
+            "when": "使用项目的 Wiki 根入口",
+            "what": "定位到该项目的 wiki/home 地址。",
+            "refs": [
+              "collab_7e7dc5785fe9b20",
+              "collab_bdd99b2e1bd3919"
+            ]
+          }
+        ],
+        "after": "使用当前项目标识和 home 读取文档。"
+      },
+      "refs": [
+        "collab_7e7dc5785fe9b20",
+        "collab_bdd99b2e1bd3919",
+        "collab_79de2d66dcaab3e",
+        "collab_d8c43b95e041417"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.collab.l.reopen",
+      "fields": {
+        "from_id": "host.collab.c.create",
+        "to_id": "host.collab.c.detail",
+        "kind": "data_consumer",
+        "reason": "新增文档触发对应文档的重新加载。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.create",
+            "object_id": "host.collab.o.page",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.collab.b.open",
+            "object_id": "host.collab.o.page",
+            "access": "read"
+          },
+          "scope": "同一项目和页面 slug",
+          "when": "新增事件触发且之后还可查看",
+          "timing": "重新读取当前地址时",
+          "result": "取得已保存页面，正文区外还可显示摘要、附件和历史。",
+          "refs": {
+            "write": [
+              "collab_53fb22a269b0e65"
+            ],
+            "read": [
+              "collab_4e25130657d968c",
+              "collab_7bb3e9c7dfb20a5"
+            ],
+            "link": [
+              "collab_79de2d66dcaab3e",
+              "collab_abed82a53abcf5e",
+              "collab_4e25130657d968c"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "collab_79de2d66dcaab3e",
+        "collab_abed82a53abcf5e",
+        "collab_d4d1a5bd25c13b5"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.collab.l.unpinList",
+      "fields": {
+        "from_id": "host.collab.c.unpin",
+        "to_id": "host.collab.c.links",
+        "kind": "data_consumer",
+        "reason": "移除成功后重新载入链接列表。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.collab.b.unpin",
+            "object_id": "host.collab.o.link",
+            "access": "delete"
+          },
+          "read": {
+            "behavior_id": "host.collab.b.links",
+            "object_id": "host.collab.o.link",
+            "access": "read"
+          },
+          "scope": "原项目的侧栏链接",
+          "when": "删除和重载都成功",
+          "timing": "回调重新绘制时",
+          "result": "移除的那个链接不再显示。",
+          "refs": {
+            "write": [
+              "collab_7fe114aba891365"
+            ],
+            "read": [
+              "collab_c340464f9651113",
+              "collab_f1cf56605df3b55"
+            ],
+            "link": [
+              "collab_7fe114aba891365",
+              "collab_ec0544abb546590"
+            ]
+          },
+          "except": "移除链接没有调用页面删除入口。"
+        }
+      },
+      "refs": [
+        "collab_7fe114aba891365",
+        "collab_9716bb31f5fbee9"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.patchFlags",
+      "fields": {
+        "subject": "附件的描述与弃用开关",
+        "layer": "编辑行",
+        "when": "用户提交修改",
+        "effect": "描述及勾选标志会合入文件属性，标志被转为布尔值。比较旧文件与新文件后，只有存在差异才提交局部修改。"
+      },
+      "refs": [
+        "collab_d403fcf4d9310dd",
+        "collab_a2b1ae6ec14b650",
+        "collab_0396296e687a7ce",
+        "collab_b0a5928605681b1"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.collab.r.editFile",
+      "fields": {
+        "subject": "附件的更新与移除资格",
+        "layer": "附件服务",
+        "when": "对已有关联对象的单份附件做局部更新或删除",
+        "effect": "不同类型使用对应的修改权限。已登录的附件所有人也在这些权限表达式的许可分支中。批量重排把项目送入权限检查，不能从单件附件的所有人分支推断重排资格。"
+      },
+      "refs": [
+        "collab_c3d9376d093c1c1",
+        "collab_2d398a57a7f108c",
+        "collab_2295320e832a5a2",
+        "collab_c8ba8f1c0ca4089",
+        "collab_9d0b8d93f2c7aa1"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.collab.j.create",
+      "goal": "从空白入口创建文档",
+      "start": "在项目可见的 Wiki 侧栏进入尚未建立的首页，具有新增资格",
+      "end": "重新取得首页后显示正文区域。已创建页面的可编辑状态取决于修改权限。",
+      "steps": [
+        {
+          "step_id": "home",
+          "behavior_id": "host.collab.b.home",
+          "needs": [],
+          "provides": [
+            "项目及首页地址"
+          ],
+          "next": [
+            {
+              "to_step": "new",
+              "when": "根入口转到 home 后按项目读取文档",
+              "refs": [
+                "collab_bdd99b2e1bd3919",
+                "collab_d8c43b95e041417"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "new",
+          "behavior_id": "host.collab.b.open",
+          "needs": [
+            "项目及首页地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "页面读取失败且有新增权限，此时使用同项目和 slug 的空白模型进入编辑。",
+              "refs": [
+                "collab_7bb3e9c7dfb20a5",
+                "collab_120b5cfb38f177a"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.collab.b.create",
+          "needs": [
+            "项目及首页地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "创建成功，新增事件触发原地址的加载",
+              "refs": [
+                "collab_79de2d66dcaab3e",
+                "collab_abed82a53abcf5e",
+                "collab_d4d1a5bd25c13b5"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.collab.b.open",
+          "needs": [
+            "项目及首页地址"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.collab.j.versions",
+      "goal": "修改评论并查看旧版内容",
+      "start": "对象详情中已有非空评论",
+      "end": "已编辑评论可从历史弹窗访问旧版本。",
+      "steps": [
+        {
+          "step_id": "list",
+          "behavior_id": "host.collab.b.comments",
+          "needs": [],
+          "provides": [
+            "当前对象",
+            "评论编号"
+          ],
+          "next": [
+            {
+              "to_step": "edit",
+              "when": "允许编辑",
+              "refs": [
+                "collab_fb58d4baa47214b"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "edit",
+          "behavior_id": "host.collab.b.revise",
+          "needs": [
+            "当前对象",
+            "评论编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "保存成功",
+              "refs": [
+                "collab_090cbcf2bbbb1e2"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.collab.b.comments",
+          "needs": [
+            "当前对象"
+          ],
+          "provides": [
+            "带编辑时间的评论"
+          ],
+          "next": [
+            {
+              "to_step": "versions",
+              "when": "打开已编辑评论的历史",
+              "refs": [
+                "collab_90a68ca95547a70"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "versions",
+          "behavior_id": "host.collab.b.versions",
+          "needs": [
+            "当前对象",
+            "评论编号",
+            "带编辑时间的评论"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "readback": {
+        "method": "indirect",
+        "write": "edit",
+        "read": "versions",
+        "observe": "versions",
+        "scope": [
+          "当前对象",
+          "评论编号"
+        ],
+        "displayed": [
+          "该评论的已存版本列表"
+        ],
+        "observation": 0,
+        "link": "编辑前从列表取得评论编号，编辑按该编号更新条目，重新加载后从该条已编辑评论进入历史弹窗，按对象与评论编号查找旧版。",
+        "limitation": "返回该评论的全部可用旧版，未用某一次修改的独立编号定位版本。",
+        "refs": {
+          "write": [
+            "collab_0139450abfc1735"
+          ],
+          "read": [
+            "collab_3cc7de45b54faa9",
+            "collab_a8c440bfce737a6"
+          ],
+          "observe": [
+            "collab_ee698998ae69e48"
+          ],
+          "link": [
+            "collab_c990342828434e1",
+            "collab_90a68ca95547a70",
+            "collab_71b0cf6c92f903d",
+            "collab_a8c440bfce737a6"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.collab.j.deleted",
+      "goal": "删除自己发表的评论后展开原文",
+      "start": "已有可修改的评论，删除入口可见",
+      "end": "重新取得的删除行可以查看或隐藏原文，仍带删除标记。",
+      "steps": [
+        {
+          "step_id": "pick",
+          "behavior_id": "host.collab.b.comments",
+          "needs": [],
+          "provides": [
+            "工作项",
+            "评论编号"
+          ],
+          "next": [
+            {
+              "to_step": "delete",
+              "when": "点击自己评论的删除按钮",
+              "refs": [
+                "collab_9320185f7bb639b",
+                "collab_1918c11db26091c"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "delete",
+          "behavior_id": "host.collab.b.delete",
+          "needs": [
+            "工作项",
+            "评论编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "删除成功时重新读取当前工作项的评论",
+              "refs": [
+                "collab_d980c0fc1c9d779",
+                "collab_1918c11db26091c",
+                "collab_728f82170425b5e"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.collab.b.comments",
+          "needs": [
+            "工作项"
+          ],
+          "provides": [
+            "带删除标记的行"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "找到有删除日期的这条记录，选择展开",
+              "refs": [
+                "collab_acd52684a84140f",
+                "collab_1da1abc1b72f0da"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.collab.b.peek",
+          "needs": [
+            "带删除标记的行"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "readback": {
+        "method": "indirect",
+        "write": "delete",
+        "read": "read",
+        "observe": "open",
+        "scope": [
+          "工作项"
+        ],
+        "displayed": [
+          "删除记录中的原正文"
+        ],
+        "observation": 0,
+        "link": "删除处理写入日期与人员信息。刷新后，模板在对应删除行使用同一条目的正文。",
+        "limitation": "读取对象的全体评论，定位删除行需要能够辨认对应记录。",
+        "refs": {
+          "write": [
+            "collab_d980c0fc1c9d779"
+          ],
+          "read": [
+            "collab_728f82170425b5e",
+            "collab_24ce872eb8c399f"
+          ],
+          "observe": [
+            "collab_0fb7eb83fb75f3c"
+          ],
+          "link": [
+            "collab_1918c11db26091c",
+            "collab_acd52684a84140f",
+            "collab_d90db58e8afe46f"
+          ]
+        }
+      },
+      "gaps": []
+    }
+  ],
+  "notes": [
+    {
+      "reason": "将评论操作控件与服务资格、原文展开与恢复分开。明确旧版本的日期和作者字段来源，反查评论编号及所对应的旧版列表，补入按 Esc 取消与空正文例外。",
+      "ids": [
+        "host.collab.c.history",
+        "host.collab.c.versions",
+        "host.collab.c.revise",
+        "host.collab.c.delete",
+        "host.collab.c.restore",
+        "host.collab.c.deleted",
+        "host.collab.p.reader",
+        "host.collab.p.editor",
+        "host.collab.p.recover",
+        "host.collab.b.comments",
+        "host.collab.b.versions",
+        "host.collab.b.revise",
+        "host.collab.b.delete",
+        "host.collab.b.peek",
+        "host.collab.b.restore",
+        "host.collab.b.reverse",
+        "host.collab.r.toolbar",
+        "host.collab.r.hidden",
+        "host.collab.r.versions",
+        "host.collab.r.reverse",
+        "host.collab.l.restoreList",
+        "host.collab.j.versions",
+        "host.collab.j.deleted"
+      ],
+      "tickets": [
+        "Q-841c2d77e4db3677",
+        "Q-8e06899358bbd400",
+        "Q-152ed618f1c192a4",
+        "Q-846c172b5de4e27c",
+        "Q-c6c16ad17d379e11"
+      ]
+    },
+    {
+      "reason": "分开侧栏显示、拖动、修改与删除资格，补上首页路由、空白模型、创建事件和按原地址读取的衔接。",
+      "ids": [
+        "host.collab.c.edit",
+        "host.collab.c.render",
+        "host.collab.c.remove",
+        "host.collab.c.sort",
+        "host.collab.c.unpin",
+        "host.collab.c.add",
+        "host.collab.c.del",
+        "host.collab.c.create",
+        "host.collab.p.wiki",
+        "host.collab.p.author",
+        "host.collab.b.open",
+        "host.collab.b.create",
+        "host.collab.b.edit",
+        "host.collab.b.links",
+        "host.collab.b.new",
+        "host.collab.b.sort",
+        "host.collab.b.unpin",
+        "host.collab.r.side",
+        "host.collab.r.editor",
+        "host.collab.b.home",
+        "host.collab.l.reopen",
+        "host.collab.l.unpinList",
+        "host.collab.j.create"
+      ],
+      "tickets": [
+        "Q-14933e792140b974",
+        "Q-ae6b12bf0f329beb",
+        "Q-5eadd3af4b59c073"
+      ]
+    },
+    {
+      "reason": "区分临时排列与服务保存、原值勾选与提交属性、单件权限与项目级重排检查。补充评论附件的实际来源。",
+      "ids": [
+        "host.collab.p.file",
+        "host.collab.p.upload",
+        "host.collab.b.patch",
+        "host.collab.b.filter",
+        "host.collab.b.order",
+        "host.collab.b.deleteFile",
+        "host.collab.p.speaker",
+        "host.collab.r.patchFlags",
+        "host.collab.r.editFile"
+      ],
+      "tickets": [
+        "Q-00272fea12d89693",
+        "Q-6733b3f3d05cba61",
+        "Q-02078c8570cc0d16",
+        "Q-f4efe17fa095dc4a"
+      ]
+    },
+    {
+      "reason": "沿对端的项目模块设置核实页面启动时读取的标志，连接到实际项目。",
+      "ids": [
+        "host.collab.b.open"
+      ],
+      "tickets": []
+    }
+  ]
+}

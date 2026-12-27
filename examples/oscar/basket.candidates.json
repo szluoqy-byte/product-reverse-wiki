@@ -1,0 +1,2655 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-989d9c59783879a4590c",
+  "sources": {
+    "mount": {
+      "repo": "store",
+      "path": "src/oscar/config.py",
+      "start": 36,
+      "end": 40,
+      "anchor": "path(\"basket/\", self.basket_app.urls),"
+    },
+    "app": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/apps.py",
+      "start": 15,
+      "end": 21,
+      "anchor": "self.summary_view = get_class(\"basket.views\", \"BasketView\")"
+    },
+    "route": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/apps.py",
+      "start": 25,
+      "end": 28,
+      "anchor": "path(\"\", self.summary_view.as_view(), name=\"summary\"),"
+    },
+    "savedRoute": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/apps.py",
+      "start": 35,
+      "end": 37,
+      "anchor": "path(\"saved/\", login_required(self.saved_view.as_view()), name=\"saved\"),"
+    },
+    "publicDefault": {
+      "repo": "store",
+      "path": "src/oscar/core/application.py",
+      "start": 27,
+      "end": 30,
+      "anchor": "default_permissions = None"
+    },
+    "publicApply": {
+      "repo": "store",
+      "path": "src/oscar/core/application.py",
+      "start": 131,
+      "end": 140,
+      "anchor": "if permissions:"
+    },
+    "nav": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/partials/nav_primary.html",
+      "start": 12,
+      "end": 28,
+      "anchor": "href=\"{% url 'basket:summary' %}\""
+    },
+    "quick": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_quick.html",
+      "start": 38,
+      "end": 39,
+      "anchor": "<a href=\"{% url 'basket:summary' %}\" class=\"btn btn-info btn-sm\">{% trans \"View basket\" %}</a>"
+    },
+    "navSlot": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/layout.html",
+      "start": 17,
+      "end": 23,
+      "anchor": "{% include \"oscar/partials/nav_primary.html\" %}"
+    },
+    "messageSlot": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/layout.html",
+      "start": 36,
+      "end": 43,
+      "anchor": "<div id=\"content_inner\">{% block content %}{% endblock %}</div>"
+    },
+    "script": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/layout.html",
+      "start": 54,
+      "end": 58,
+      "anchor": "<script src=\"{% static \"oscar/js/oscar/ui.js\" %}\"></script>"
+    },
+    "siteInit": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/layout.html",
+      "start": 65,
+      "end": 68,
+      "anchor": "oscar.init();"
+    },
+    "jquery": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/base.html",
+      "start": 35,
+      "end": 40,
+      "anchor": "<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js\"></script>"
+    },
+    "ready": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/base.html",
+      "start": 49,
+      "end": 54,
+      "anchor": "{% block onbodyload %}{% endblock %}"
+    },
+    "messages": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/partials/alert_messages.html",
+      "start": 11,
+      "end": 14,
+      "anchor": "<div id=\"messages\">"
+    },
+    "header": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/basket.html",
+      "start": 17,
+      "end": 22,
+      "anchor": "{% block mini_basket %}{% endblock %}"
+    },
+    "include": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/basket.html",
+      "start": 24,
+      "end": 27,
+      "anchor": "{% include 'oscar/basket/partials/basket_content.html' %}"
+    },
+    "init": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/basket.html",
+      "start": 29,
+      "end": 36,
+      "anchor": "'basketURL': '{% url 'basket:summary' %}'"
+    },
+    "nonempty": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 25,
+      "end": 35,
+      "anchor": "<h4 class=\"col-md-6\">{% trans \"Items to buy now\" %}</h4>"
+    },
+    "form": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 37,
+      "end": 43,
+      "anchor": "<form method=\"post\" class=\"basket_summary\" id=\"basket_formset\">"
+    },
+    "formId": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 42,
+      "end": 48,
+      "anchor": "{{ form.id }}"
+    },
+    "label": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 56,
+      "end": 59,
+      "anchor": "<h3><a href=\"{{ product.get_absolute_url }}\">{{ line.description }}</a></h3>"
+    },
+    "update": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 60,
+      "end": 68,
+      "anchor": "{% render_field form.quantity class+=\"form-control\" %}"
+    },
+    "actions": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 69,
+      "end": 77,
+      "anchor": "<a href=\"#\" data-id=\"{{ forloop.counter0 }}\" data-behaviours=\"remove\">{% trans \"Remove\" %}</a>"
+    },
+    "errors": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 78,
+      "end": 84,
+      "anchor": "<span class=\"error-block\"><i class=\"fas fa-exclamation\"></i> {{ error }}</span>"
+    },
+    "rowTotal": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 101,
+      "end": 114,
+      "anchor": "{{ line.line_price_incl_tax|currency:line.price_currency }}"
+    },
+    "totals": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 145,
+      "end": 152,
+      "anchor": "{% include 'oscar/basket/partials/basket_totals.html' with editable=1 %}"
+    },
+    "empty": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 166,
+      "end": 173,
+      "anchor": "{% trans \"Your basket is empty.\" %}"
+    },
+    "savedForm": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 175,
+      "end": 188,
+      "anchor": "<form action=\"{% url 'basket:saved' %}\" method=\"post\" id=\"saved_basket_formset\">"
+    },
+    "beforeDiscount": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_totals.html",
+      "start": 14,
+      "end": 27,
+      "anchor": "<td>{% trans \"Basket total (before discounts)\" %}</td>"
+    },
+    "afterDiscount": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_totals.html",
+      "start": 66,
+      "end": 78,
+      "anchor": "<th class=\"total\">{% trans \"Basket total (after discounts)\" %}</th>"
+    },
+    "basketTotal": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_totals.html",
+      "start": 78,
+      "end": 90,
+      "anchor": "<th class=\"total\">{% trans \"Basket total\" %}</th>"
+    },
+    "orderTotal": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_totals.html",
+      "start": 241,
+      "end": 257,
+      "anchor": "<th class=\"total\"><h3>{% trans \"Order total\" %}</h3></th>"
+    },
+    "totalMsg": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/messages/new_total.html",
+      "start": 4,
+      "end": 17,
+      "anchor": "Your basket total is now <strong>{{ total }}</strong>"
+    },
+    "btnMsg": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/messages/new_total.html",
+      "start": 20,
+      "end": 26,
+      "anchor": "<a href=\"{% url 'checkout:index' %}\" class=\"btn btn-primary\">{% trans \"Checkout now\" %}</a>"
+    },
+    "flash": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 5,
+      "end": 19,
+      "anchor": "$('#messages').append($(msgHTML));"
+    },
+    "loading": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 73,
+      "end": 85,
+      "anchor": "$btn_or_input[val]($btn_or_input.data('loading-text'));"
+    },
+    "basketURL": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 107,
+      "end": 114,
+      "anchor": "o.basket.url = options.basketURL || document.URL;"
+    },
+    "otherClicks": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 114,
+      "end": 121,
+      "anchor": "o.basket.checkAndSubmit($(this), 'form', 'DELETE');"
+    },
+    "submit": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 137,
+      "end": 149,
+      "anchor": "$.post(o.basket.url, payload, o.basket.submitFormSuccess, 'json');"
+    },
+    "replace": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 150,
+      "end": 161,
+      "anchor": "$('#content_inner').html(data.content_html);"
+    },
+    "lock": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 171,
+      "end": 180,
+      "anchor": "var inputID = '#id_' + formPrefix + '-' + formID + '-' + idSuffix;"
+    },
+    "formsInit": {
+      "repo": "store",
+      "path": "src/oscar/static_src/oscar/js/oscar/ui.js",
+      "start": 298,
+      "end": 301,
+      "anchor": "o.forms.init();"
+    },
+    "strategy": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 25,
+      "end": 42,
+      "anchor": "basket.strategy = request.strategy"
+    },
+    "lazy": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 55,
+      "end": 58,
+      "anchor": "request.basket = SimpleLazyObject(load_full_basket)"
+    },
+    "context": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 113,
+      "end": 118,
+      "anchor": "response.context_data[\"basket\"] = request.basket"
+    },
+    "user": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 141,
+      "end": 152,
+      "anchor": "basket, __ = manager.get_or_create(owner=request.user)"
+    },
+    "merge": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 162,
+      "end": 178,
+      "anchor": "self.merge_baskets(basket, cookie_basket)"
+    },
+    "cookie": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/middleware.py",
+      "start": 216,
+      "end": 226,
+      "anchor": "pk=basket_id, owner=None, status=Basket.OPEN"
+    },
+    "open": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/managers.py",
+      "start": 4,
+      "end": 13,
+      "anchor": "return super().get_queryset().filter(status=self.status_filter)"
+    },
+    "defaultModels": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/models.py",
+      "start": 17,
+      "end": 30,
+      "anchor": "class Line(AbstractLine):"
+    },
+    "statuses": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 51,
+      "end": 67,
+      "anchor": "(OPEN, _(\"Open - currently active\")),"
+    },
+    "editable": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 80,
+      "end": 81,
+      "anchor": "editable_statuses = (OPEN, SAVED)"
+    },
+    "managers": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 89,
+      "end": 91,
+      "anchor": "open = OpenBasketManager()"
+    },
+    "cache": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 93,
+      "end": 102,
+      "anchor": "self._lines = None"
+    },
+    "lines": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 143,
+      "end": 151,
+      "anchor": "self.lines.select_related(\"product\", \"stockrecord\")"
+    },
+    "max": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 153,
+      "end": 163,
+      "anchor": "max_allowed = basket_threshold - total_basket_quantity"
+    },
+    "delta": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 171,
+      "end": 180,
+      "anchor": ") = line.purchase_info.availability.is_purchase_permitted(qty)"
+    },
+    "stockTotal": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 182,
+      "end": 195,
+      "anchor": "total_lines_quantity = self.basket_quantity(line) + qty"
+    },
+    "threshold": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 197,
+      "end": 203,
+      "anchor": "if max_allowed is not None and qty > max_allowed:"
+    },
+    "sameStock": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 205,
+      "end": 214,
+      "anchor": "matching_lines = self.lines.filter(stockrecord=line.stockrecord)"
+    },
+    "reference": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 427,
+      "end": 440,
+      "anchor": "base = \"%s_%s\" % (product.id, stockrecord.id)"
+    },
+    "emptyModel": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 465,
+      "end": 470,
+      "anchor": "return self.id is None or self.num_lines == 0"
+    },
+    "tax": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 472,
+      "end": 481,
+      "anchor": "[line.is_tax_known for line in self.all_lines()]"
+    },
+    "excl": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 483,
+      "end": 488,
+      "anchor": "return self._get_total(\"line_price_excl_tax_incl_discounts\")"
+    },
+    "incl": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 495,
+      "end": 500,
+      "anchor": "return self._get_total(\"line_price_incl_tax_incl_discounts\")"
+    },
+    "counts": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 561,
+      "end": 569,
+      "anchor": "return sum(line.quantity for line in self.all_lines())"
+    },
+    "guard": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 607,
+      "end": 612,
+      "anchor": "return self.status in self.editable_statuses"
+    },
+    "belongs": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 686,
+      "end": 697,
+      "anchor": "related_name=\"lines\","
+    },
+    "quantity": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 699,
+      "end": 711,
+      "anchor": "quantity = models.PositiveIntegerField(_(\"Quantity\"), default=1)"
+    },
+    "unique": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 739,
+      "end": 744,
+      "anchor": "unique_together = (\"basket\", \"line_reference\")"
+    },
+    "save": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 762,
+      "end": 767,
+      "anchor": "raise PermissionDenied("
+    },
+    "purchase": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 917,
+      "end": 926,
+      "anchor": "self._info = self.basket.strategy.fetch_for_line(self, self.stockrecord)"
+    },
+    "priceEx": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 951,
+      "end": 954,
+      "anchor": "return self.quantity * self.unit_price_excl_tax"
+    },
+    "priceIn": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 1016,
+      "end": 1019,
+      "anchor": "return self.quantity * self.unit_price_incl_tax"
+    },
+    "description": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 1021,
+      "end": 1036,
+      "anchor": "d = \"%s (%s)\" % (d, \", \".join(ops))"
+    },
+    "field": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 93,
+      "end": 99,
+      "anchor": "label=_(\"Quantity\"), min_value=0, required=False, initial=1"
+    },
+    "maxWidget": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 108,
+      "end": 119,
+      "anchor": "self.fields[\"quantity\"].widget.attrs[\"max\"] = max_allowed_quantity"
+    },
+    "missing": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 121,
+      "end": 132,
+      "anchor": "self._errors = ErrorDict()"
+    },
+    "quantityClean": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 134,
+      "end": 139,
+      "anchor": "qty = self.cleaned_data[\"quantity\"] or 0"
+    },
+    "allowed": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 141,
+      "end": 152,
+      "anchor": "qty_delta = qty - self.instance.quantity"
+    },
+    "permission": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/forms.py",
+      "start": 154,
+      "end": 162,
+      "anchor": "is_available, reason = policy.is_purchase_permitted(quantity=qty)"
+    },
+    "make": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/formsets.py",
+      "start": 12,
+      "end": 18,
+      "anchor": "return super()._construct_form(i, strategy=self.strategy, **kwargs)"
+    },
+    "delete": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/formsets.py",
+      "start": 20,
+      "end": 33,
+      "anchor": "return form.cleaned_data[\"quantity\"] == 0"
+    },
+    "skip": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/formsets.py",
+      "start": 35,
+      "end": 43,
+      "anchor": "return [f for f in self.forms if f.instance.id]"
+    },
+    "factory": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/formsets.py",
+      "start": 46,
+      "end": 48,
+      "anchor": "Line, form=BasketLineForm, formset=BaseBasketLineFormSet, extra=0, can_delete=True"
+    },
+    "parent": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 12,
+      "end": 17,
+      "anchor": "from extra_views import ModelFormSetView"
+    },
+    "load": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 19,
+      "end": 26,
+      "anchor": "BasketLineForm, AddToBasketForm, BasketVoucherForm, SavedLineForm = get_classes("
+    },
+    "view": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 34,
+      "end": 45,
+      "anchor": "formset_class = BasketLineFormSet"
+    },
+    "queryset": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 47,
+      "end": 52,
+      "anchor": "return self.request.basket.all_lines()"
+    },
+    "shipping": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 114,
+      "end": 123,
+      "anchor": "shipping_charge = method.calculate(self.request.basket)"
+    },
+    "saved": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 125,
+      "end": 140,
+      "anchor": "context[\"saved_formset\"] = formset"
+    },
+    "order": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 142,
+      "end": 151,
+      "anchor": "context[\"order_total\"] = OrderTotalCalculator().calculate("
+    },
+    "successURL": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 153,
+      "end": 154,
+      "anchor": "return safe_referrer(self.request, \"basket:summary\")"
+    },
+    "before": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 156,
+      "end": 165,
+      "anchor": "offers_before = self.request.basket.applied_offers()"
+    },
+    "move": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 167,
+      "end": 184,
+      "anchor": "self.move_line_to_saved_basket(line)"
+    },
+    "write": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 186,
+      "end": 191,
+      "anchor": "response = super().formset_valid(formset)"
+    },
+    "reload": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 193,
+      "end": 201,
+      "anchor": "id=self.request.basket.id"
+    },
+    "apply": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 203,
+      "end": 206,
+      "anchor": "self.request.basket, offers_before, offers_after, include_buttons=False"
+    },
+    "cleanRead": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 208,
+      "end": 219,
+      "anchor": "formset = self.get_formset()(queryset=self.get_queryset(), **kwargs)"
+    },
+    "normal": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 221,
+      "end": 223,
+      "anchor": "BasketMessageGenerator().apply_messages(self.request, offers_before)"
+    },
+    "json": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 225,
+      "end": 234,
+      "anchor": "{\"content_html\": basket_html, \"messages\": flash_messages.as_dict()}"
+    },
+    "invalidDelete": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 242,
+      "end": 251,
+      "anchor": "self.remove_deleted_forms(formset)"
+    },
+    "invalid": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 253,
+      "end": 263,
+      "anchor": "\"Please correct any validation errors below.\""
+    },
+    "normalError": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 265,
+      "end": 266,
+      "anchor": "return super().formset_invalid(formset)"
+    },
+    "remove": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 279,
+      "end": 288,
+      "anchor": "form.instance.delete()"
+    },
+    "reindex": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 293,
+      "end": 305,
+      "anchor": "form_data[prefixed_field_name] = str(form_index)"
+    },
+    "cleanAgain": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/views.py",
+      "start": 307,
+      "end": 315,
+      "anchor": "formset.full_clean()"
+    },
+    "totalInfo": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/utils.py",
+      "start": 22,
+      "end": 32,
+      "anchor": "new_total_messages.append((messages.INFO, msg))"
+    },
+    "offerLost": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/utils.py",
+      "start": 34,
+      "end": 40,
+      "anchor": "offer_messages.append((messages.WARNING, msg))"
+    },
+    "offerGained": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/utils.py",
+      "start": 42,
+      "end": 48,
+      "anchor": "offer_messages.append((messages.SUCCESS, msg))"
+    },
+    "buildMsg": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/utils.py",
+      "start": 58,
+      "end": 62,
+      "anchor": "message_list.extend(self.get_new_total_messages(basket, include_buttons))"
+    },
+    "noAjaxMsg": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/utils.py",
+      "start": 64,
+      "end": 76,
+      "anchor": "messages.add_message(request, level, msg, extra_tags=\"safe noicon\")"
+    },
+    "headSize": {
+      "repo": "store",
+      "path": "src/oscar/templates/oscar/basket/partials/basket_content.html",
+      "start": 25,
+      "end": 35,
+      "anchor": "d-none d-md-block"
+    },
+    "unit": {
+      "repo": "store",
+      "path": "src/oscar/apps/basket/abstract_models.py",
+      "start": 928,
+      "end": 945,
+      "anchor": "return self.purchase_info.price.incl_tax"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.basket.quantityChange",
+      "fields": {
+        "domain": "购物篮",
+        "feature_path": [
+          "Basket",
+          "Items to buy now",
+          "Quantity"
+        ],
+        "name": "修改当前购物篮中一行的数量",
+        "aliases": [
+          "Update",
+          "更新数量"
+        ],
+        "entries": [
+          "主导航 Basket（小屏入口）",
+          "非空快捷购物篮片段中的 View basket",
+          "购物篮摘要页 basket:summary"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "mount",
+        "app",
+        "route",
+        "nav",
+        "navSlot",
+        "quick",
+        "include",
+        "nonempty",
+        "update",
+        "submit",
+        "view",
+        "header"
+      ],
+      "gaps": [
+        "清单未包含 mini_basket.html，无法确认哪些页面嵌入 View basket 所在的快捷片段。"
+      ]
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.basket.review",
+      "fields": {
+        "domain": "购物篮",
+        "feature_path": [
+          "Basket",
+          "Items to buy now",
+          "Total"
+        ],
+        "name": "核对更新后的商品数量与金额",
+        "aliases": [
+          "Totals",
+          "Basket total",
+          "Order total"
+        ],
+        "entries": [
+          "Basket 页更新后的明细区及消息区"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "messageSlot",
+        "rowTotal",
+        "totals",
+        "basketTotal",
+        "orderTotal",
+        "reload",
+        "cleanRead",
+        "json",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.basket.removeLine",
+      "fields": {
+        "domain": "购物篮",
+        "feature_path": [
+          "Basket",
+          "Items to buy now",
+          "Remove"
+        ],
+        "name": "从当前购物篮移除商品行",
+        "aliases": [
+          "数量置零",
+          "清空数量"
+        ],
+        "entries": [
+          "Quantity 清空或填写 0 后点击 Update",
+          "同一行的 Remove"
+        ],
+        "depth": "detailed"
+      },
+      "refs": [
+        "actions",
+        "otherClicks",
+        "lock",
+        "quantityClean",
+        "delete",
+        "empty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.basket.later",
+      "fields": {
+        "domain": "购物篮",
+        "feature_path": [
+          "Basket",
+          "Save for later"
+        ],
+        "name": "将商品移至稍后购买",
+        "aliases": [
+          "Items to buy later"
+        ],
+        "entries": [
+          "已登录用户在商品行点击 Save for later"
+        ],
+        "depth": "inventory"
+      },
+      "refs": [
+        "actions",
+        "move",
+        "savedForm"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.basket.changesTotals",
+      "fields": {
+        "from_id": "host.basket.quantityChange",
+        "to_id": "host.basket.review",
+        "kind": "修改后重新计算",
+        "reason": "有效的 AJAX 更新触发同篮重读，按当前策略重新应用优惠、计算运费和预计订单金额，再把明细、总计和消息交给页面。"
+      },
+      "refs": [
+        "reload",
+        "apply",
+        "shipping",
+        "order",
+        "cleanRead",
+        "json",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.basket.zeroRemoves",
+      "fields": {
+        "from_id": "host.basket.quantityChange",
+        "to_id": "host.basket.removeLine",
+        "kind": "共享提交入口",
+        "reason": "可删除的表单集中，清空数量或填 0 后点 Update 与勾选 DELETE 都会标记该行待删除。"
+      },
+      "refs": [
+        "quantityClean",
+        "delete",
+        "factory",
+        "actions"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.basket.movesInstead",
+      "fields": {
+        "from_id": "host.basket.quantityChange",
+        "to_id": "host.basket.later",
+        "kind": "互斥的保存路径",
+        "reason": "同一表单含 Save for later。若有效表单中有行成功移入稍后购买，视图跳过普通数量保存。该次刷新无法证明其他数量改动已保存。"
+      },
+      "refs": [
+        "actions",
+        "otherClicks",
+        "move",
+        "write"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.basket.shopper",
+      "fields": {
+        "actor": "使用当前购物篮的访客或已登录顾客",
+        "configuration": [
+          "使用清单中的默认 BasketView、行表单、模型和 BasketMiddleware，路由 basket:summary 在商店的 basket/ 下可用。",
+          "局部刷新需页面成功加载 jQuery 和 Oscar 的 ui.js，且服务端将该 POST 识别为 AJAX。"
+        ],
+        "prerequisites": [
+          "当前会话的 Open 购物篮已保存，目标行已在 Items to buy now 中，且有可用库存记录。",
+          "普通更新时不要同时触发 Remove 或 Save for later。"
+        ],
+        "preparation": [
+          "先记录目标行的商品描述、选项、数量。若存在同名商品，可结合表单行标识区分。有其他行时，同时记下它们的数量。",
+          "选一个与原数量不同、库存和购买限额允许的正整数。",
+          "保持同一账号或访客会话。每次等响应完成后再操作。"
+        ]
+      },
+      "refs": [
+        "app",
+        "route",
+        "savedRoute",
+        "publicDefault",
+        "publicApply",
+        "user",
+        "cookie",
+        "merge",
+        "open",
+        "defaultModels",
+        "field",
+        "view",
+        "strategy",
+        "lazy",
+        "navSlot",
+        "script",
+        "jquery",
+        "ready",
+        "init",
+        "reload",
+        "formId",
+        "label",
+        "update",
+        "description",
+        "stockTotal",
+        "priceIn"
+      ],
+      "gaps": [
+        "具体站点是否替换了模型、模板和策略，是否启用该中间件及静态文件如何部署，清单中未给出。"
+      ]
+    },
+    {
+      "dimension": "objects",
+      "id": "host.basket.basket",
+      "fields": {
+        "name": "请求对应的购物篮",
+        "identity": [
+          "服务端按 request.basket.id 标识同一个篮。已登录时按账号取 Open 篮，访客沿用有效 Cookie 对应的无主 Open 篮。",
+          "稍后购买另取该账号的 Saved 篮，界面使用独立表单。"
+        ],
+        "states": [
+          "Open",
+          "Merged",
+          "Saved",
+          "Frozen",
+          "Submitted"
+        ]
+      },
+      "refs": [
+        "statuses",
+        "managers",
+        "open",
+        "user",
+        "cookie",
+        "saved",
+        "savedForm",
+        "reload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.basket.line",
+      "fields": {
+        "name": "当前购物篮中的商品行",
+        "identity": [
+          "以同一购物篮内的行主键为准。行表单同时带有 form.id 和本行的 Quantity。",
+          "篮内 line_reference 唯一，参考商品、库存记录和选项生成。同一商品可以有多行，展示描述包含商品及选项。"
+        ],
+        "states": []
+      },
+      "refs": [
+        "belongs",
+        "quantity",
+        "unique",
+        "reference",
+        "description",
+        "formId",
+        "label",
+        "update"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.current",
+      "fields": {
+        "subject": "当前购物篮",
+        "layer": "请求与路由",
+        "when": "顾客访问购物篮摘要或提交修改时",
+        "effect": "摘要路由没有 saved/ 的显式登录限制。已登录按账号取或建 Open 篮，有访客篮时会合并。访客 Cookie 只接受签名有效且匹配无主 Open 篮的记录，无可用篮时先实例化新篮。登录切换后须重新确认目标行。"
+      },
+      "refs": [
+        "app",
+        "route",
+        "savedRoute",
+        "publicDefault",
+        "publicApply",
+        "managers",
+        "open",
+        "user",
+        "merge",
+        "cookie",
+        "lazy"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.rowKey",
+      "fields": {
+        "subject": "目标商品行",
+        "layer": "模型与模板",
+        "when": "同一商品有多种定制选项或同名行时",
+        "effect": "先从当前篮的行集合定位，再比对 form.id 与描述。Remove 用的 data-id 是从 0 开始的表单序号，行主键来自 form.id。表单重排后不能沿用旧序号。"
+      },
+      "refs": [
+        "lines",
+        "belongs",
+        "unique",
+        "description",
+        "formId",
+        "label",
+        "actions",
+        "lock",
+        "reindex"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.whole",
+      "fields": {
+        "subject": "Update 的提交范围",
+        "layer": "模板与 JavaScript",
+        "when": "对 Items to buy now 的任一行点击 Update 并触发表单提交时",
+        "effect": "每个 Update 都在同一个 #basket_formset 内。脚本序列化整张表单，管理字段、CSRF、各行 ID 和数量一同提交，其他行的修改与错误也会影响本次结果。Items to buy later 使用另一张表单。"
+      },
+      "refs": [
+        "form",
+        "formId",
+        "update",
+        "actions",
+        "savedForm",
+        "submit",
+        "view"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.field",
+      "fields": {
+        "subject": "Quantity",
+        "layer": "行表单",
+        "when": "编辑已有行的数量时",
+        "effect": "允许留空，按不小于 0 的整数校验。1 是字段声明的初始值，已存在行应按当前实例核对。清空或 0 在清洗后均为 0，只有正数会进入限量及购买许可检查。",
+        "field": {
+          "field_id": "quantity",
+          "value_type": "integer",
+          "minimum": 0,
+          "required": false,
+          "allow_blank": true,
+          "initial_value": 1
+        }
+      },
+      "refs": [
+        "field",
+        "quantityClean",
+        "quantity",
+        "queryset",
+        "formId",
+        "update",
+        "cleanRead"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.browserMax",
+      "fields": {
+        "subject": "Quantity 的 max",
+        "layer": "输入控件",
+        "when": "目标实例仍有 ID，页面构建数量控件时",
+        "effect": "候选值是可购数量 num_available 和篮内剩余额度。两者均为真值取较小值，否则按前者或后者取值，仅当结果为真值时设置 max。剩余额度没有加回本行原数量，可能比服务端按差额检查更严。0 不会单独形成 max=0。"
+      },
+      "refs": [
+        "maxWidget",
+        "max",
+        "counts",
+        "allowed",
+        "update"
+      ],
+      "gaps": [
+        "是否实际触发原生拦截和提示文案取决于浏览器及最终渲染属性。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.positive",
+      "fields": {
+        "subject": "数量变动与购买许可",
+        "layer": "表单与购物篮模型",
+        "when": "已有行的新数量大于 0 时",
+        "effect": "先用新数量减原数量得到差额，购买策略先检查差额，再检查当前篮中同一 stockrecord 的数量合计加差额。之后若配置了有效的全篮件数上限，差额不得超过上限减全篮现有件数。全部通过后再按本行新数量检查购买许可。任一步拒绝都可形成数量错误，减少数量也会经过这些检查。"
+      },
+      "refs": [
+        "quantityClean",
+        "allowed",
+        "delta",
+        "sameStock",
+        "stockTotal",
+        "max",
+        "counts",
+        "threshold",
+        "permission",
+        "purchase"
+      ],
+      "gaps": [
+        "清单未包含实际库存策略或 OSCAR_MAX_BASKET_QUANTITY_THRESHOLD 的部署值，无法预设固定上限或保证任意减量都获准。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.errors",
+      "fields": {
+        "subject": "校验失败的反馈",
+        "layer": "表单与视图",
+        "when": "一行被购买策略拒绝、同库存合计不获准或超过全篮上限，且仍有非删除行无效时",
+        "effect": "策略可返回具体原因。同库存合计超限提示多行共同占用库存，全篮超限提示单笔订单件数上限。AJAX 仍会返回绑定的表单及更正错误的警告，页面可保留刚输入的错误值。"
+      },
+      "refs": [
+        "allowed",
+        "delta",
+        "stockTotal",
+        "threshold",
+        "permission",
+        "invalidDelete",
+        "invalid",
+        "json",
+        "errors"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.delete",
+      "fields": {
+        "subject": "数量为零和删除标记",
+        "layer": "表单集",
+        "when": "清空数量、输入 0 或触发 Remove 时",
+        "effect": "普通数量清洗把空值转为 0。可删除的表单集把 0 或 DELETE 当作移除，目标行不应以数量 0 留在明细中。最后一行移除后购物篮进入空态。"
+      },
+      "refs": [
+        "actions",
+        "otherClicks",
+        "lock",
+        "quantityClean",
+        "delete",
+        "factory",
+        "counts",
+        "emptyModel",
+        "empty"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.mixed",
+      "fields": {
+        "subject": "无效表单中的删除",
+        "layer": "视图",
+        "when": "无效表单集同时含待删除行时",
+        "effect": "先删除待删除且仍有 ID 的实例，重排其余字段和管理计数并再次清洗。若原来所有非删除行都有效，则转入有效处理，否则返回校验警告。出现警告时也可能已有行被删除。"
+      },
+      "refs": [
+        "invalidDelete",
+        "remove",
+        "reindex",
+        "cleanAgain",
+        "invalid"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.missing",
+      "fields": {
+        "subject": "提交时已不存在的行",
+        "layer": "行表单与表单集",
+        "when": "绑定的实例已没有 ID 时",
+        "effect": "行表单清洗直接置空，无变更。该表单按删除对待，迭代时只保留有 ID 的实例。没有错误提示或看到其他行均不足以证明目标行更新。"
+      },
+      "refs": [
+        "missing",
+        "delete",
+        "skip",
+        "remove"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.edit",
+      "fields": {
+        "subject": "普通数量保存",
+        "layer": "视图与模型",
+        "when": "表单集有效且没有移入稍后购买的行时",
+        "effect": "视图把普通更新交给 ModelFormSetView 的有效表单处理。默认行模型保存前要求所属篮为 Open 或 Saved，其他状态抛出 PermissionDenied。摘要页按当前篮选行，模型允许 Saved 并不表示摘要页能编辑稍后购买列表。"
+      },
+      "refs": [
+        "parent",
+        "view",
+        "queryset",
+        "move",
+        "write",
+        "defaultModels",
+        "editable",
+        "guard",
+        "save",
+        "saved"
+      ],
+      "gaps": [
+        "父类保存与事务实现在清单外，未证明 SQL 执行细节、回滚范围或 PermissionDenied 的最终页面。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.read",
+      "fields": {
+        "subject": "更新后重新读取",
+        "layer": "服务端",
+        "when": "有效处理返回且判定为 AJAX 时",
+        "effect": "在同一次 POST 内按原购物篮 ID 取得新篮实例，恢复策略并重算优惠。丢弃 data、files 和旧 queryset，从新篮的 all_lines 构建新表单集。列表按主键排序并可在该实例内缓存。没有额外的浏览器 GET。"
+      },
+      "refs": [
+        "reload",
+        "cleanRead",
+        "queryset",
+        "cache",
+        "lines",
+        "submit",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.prices",
+      "fields": {
+        "subject": "Total 和 Totals",
+        "layer": "模型与模板",
+        "when": "刷新后复核目标行及总计时",
+        "effect": "行 Total 取当前单价乘数量的折前金额，按税额是否已知选含税或未税分支。若模板走占位分支则显示破折号。篮级合计按是否有优惠、是否分列税款显示，预计 Order total 还用到配送费和附加费。不能用总金额变化替代行数量核对。 消息中的新合计与页面合计的含税口径可能不同，分列税款时尤其需要区分。"
+      },
+      "refs": [
+        "rowTotal",
+        "priceEx",
+        "priceIn",
+        "totals",
+        "beforeDiscount",
+        "afterDiscount",
+        "basketTotal",
+        "tax",
+        "excl",
+        "incl",
+        "shipping",
+        "order",
+        "orderTotal",
+        "totalMsg",
+        "unit"
+      ],
+      "gaps": [
+        "行 Total 的占位判断引用了未加 line. 前缀的 line_price_excl_tax。未税或零价场景需验证实际展示。配送与结算计算器的内部算法不在清单内。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.messages",
+      "fields": {
+        "subject": "优惠与购物篮消息",
+        "layer": "消息生成与模板",
+        "when": "有效 AJAX 更新重新应用优惠后",
+        "effect": "按变更前后优惠标识的差集分别生成失去优惠的 warning 和新增优惠的 success。新合计为 info，空篮改为清空消息。此处关闭消息中的快捷按钮。普通数量更新不要求出现 success。"
+      },
+      "refs": [
+        "before",
+        "reload",
+        "apply",
+        "offerLost",
+        "offerGained",
+        "totalInfo",
+        "buildMsg",
+        "totalMsg",
+        "btnMsg",
+        "flash"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.callback",
+      "fields": {
+        "subject": "局部刷新",
+        "layer": "JavaScript 与模板",
+        "when": "脚本接到可处理的 JSON 时",
+        "effect": "content_html 替换 #content_inner 的内部内容。#messages 另行清空并按消息级别逐条添加，再复位提交标志。主导航在替换区域之外，不能依赖小屏导航金额随之更新。校验错误与有效响应共用此回调。购物篮页本身将 mini_basket 区块留空。"
+      },
+      "refs": [
+        "messageSlot",
+        "messages",
+        "navSlot",
+        "nav",
+        "replace",
+        "flash",
+        "json",
+        "invalid",
+        "cleanRead",
+        "header"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.basket.loading",
+      "fields": {
+        "subject": "按钮与重复提交",
+        "layer": "JavaScript",
+        "when": "点击有 Updating... 文案的 Update 时",
+        "effect": "通用点击处理在表单没有匹配 :invalid 的控件时异步替换按钮文案并禁用。Remove 等链接会检查提交中标志，普通 Update 的提交处理未执行同样的检查。仅凭按钮变灰不能确认保存或防止所有重复提交。"
+      },
+      "refs": [
+        "siteInit",
+        "formsInit",
+        "loading",
+        "update",
+        "lock",
+        "submit",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.select",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "主导航 Basket 或购物篮摘要页",
+        "before": "同一访客会话或账号已持有非空购物篮。",
+        "input": "目标商品、选项和当前购物篮。",
+        "action": "打开 Basket，按商品描述及选项找到当前购买区的目标行，记下原数量。",
+        "rule_ids": [
+          "host.basket.current",
+          "host.basket.rowKey",
+          "host.basket.field"
+        ],
+        "observations": [
+          {
+            "where": "Basket 的当前购买区",
+            "when": "篮内有行时",
+            "what": "商品行有数量框和 Update。表单包含行标识。小屏下可直接按商品描述及数量框定位，Items to buy now 和 Quantity 表头可能隐藏。"
+          },
+          {
+            "where": "购物篮的空态区域",
+            "when": "没有当前商品行时",
+            "what": "显示 Your basket is empty. 和 Continue shopping，不能在此更新数量。"
+          },
+          {
+            "where": "Items to buy later",
+            "when": "已登录且存在非空稍后购买篮时",
+            "what": "另列保存的商品，独立于当前数量表单。"
+          }
+        ],
+        "after": "确定更新前的篮和目标行。描述无法唯一匹配时，记录同一表单行的 ID 后再继续。"
+      },
+      "refs": [
+        "navSlot",
+        "nav",
+        "mount",
+        "app",
+        "route",
+        "user",
+        "cookie",
+        "context",
+        "view",
+        "queryset",
+        "nonempty",
+        "formId",
+        "label",
+        "update",
+        "saved",
+        "savedForm",
+        "empty",
+        "description",
+        "headSize"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.send",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "目标行 Quantity 与 Update",
+        "before": "页面已完成购物篮脚本初始化，目标行可唯一辨认。",
+        "input": "只改这一行，填入与原值不同的目标数量。保持其他行的字段不变。",
+        "action": "只修改目标行的数量，输入一个与原值不同且允许购买的正整数，点击 Update。",
+        "rule_ids": [
+          "host.basket.whole",
+          "host.basket.field",
+          "host.basket.browserMax",
+          "host.basket.loading"
+        ],
+        "observations": [
+          {
+            "where": "Update 按钮",
+            "when": "未检测到无效控件且点击处理运行时",
+            "what": "按钮可暂时显示 Updating... 并禁用。"
+          },
+          {
+            "where": "浏览器请求",
+            "when": "表单触发 submit 且脚本接管时",
+            "what": "请求目标为 basket:summary，包含管理信息、行 ID 与数量。当前表单中其他行的值也在请求内。"
+          }
+        ],
+        "after": "请求已发出。收到并检查刷新结果之前，数量修改仍未确认。"
+      },
+      "refs": [
+        "jquery",
+        "ready",
+        "script",
+        "siteInit",
+        "init",
+        "basketURL",
+        "submit",
+        "form",
+        "formId",
+        "update",
+        "loading",
+        "actions",
+        "savedForm"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.blocked",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "Quantity 输入框",
+        "before": "控件具有整数、下限或动态 max 等限制。",
+        "input": "例如，当前行已有 3 件，全篮只剩 2 件额度，可购数不少于 4，尝试把 3 改为 4。",
+        "action": "查看实际 max 和表单有效性，再点 Update，检查是否真正出现 POST。",
+        "rule_ids": [
+          "host.basket.browserMax",
+          "host.basket.field",
+          "host.basket.positive",
+          "host.basket.loading"
+        ],
+        "observations": [
+          {
+            "where": "Quantity 与浏览器请求",
+            "when": "浏览器按 max=2 阻止提交时",
+            "what": "此次不会进入提交处理。服务端按差额只会增加 1 件，仍需经过购买许可检查。"
+          }
+        ],
+        "after": "没有请求就不能把结果记为服务端拒绝或保存成功。"
+      },
+      "refs": [
+        "field",
+        "maxWidget",
+        "max",
+        "counts",
+        "allowed",
+        "loading",
+        "submit"
+      ],
+      "gaps": [
+        "该例说明控件与服务端限额口径的区别。浏览器原生校验行为及提示不在清单中。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.accept",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "购物篮摘要的更新请求",
+        "before": "绑定到同一购物篮中的现存行。只改变一个正数，未触发删除或稍后购买。",
+        "input": "整张表单中与目标行 ID 配对的新数量。",
+        "action": "等待数量校验与更新处理，留意是否出现行内错误、删除或移入稍后购买。",
+        "rule_ids": [
+          "host.basket.whole",
+          "host.basket.positive",
+          "host.basket.edit"
+        ],
+        "observations": [
+          {
+            "where": "浏览器等待响应期间",
+            "when": "有效表单交给普通保存处理时",
+            "what": "此时还没有可独立核对的更新后行值。"
+          }
+        ],
+        "after": "普通保存处理已返回，记下本次通过校验的目标数量供回查。"
+      },
+      "refs": [
+        "parent",
+        "load",
+        "view",
+        "queryset",
+        "make",
+        "factory",
+        "field",
+        "quantityClean",
+        "allowed",
+        "permission",
+        "before",
+        "move",
+        "write",
+        "save"
+      ],
+      "gaps": [
+        "extra_views 与 Django 父类的绑定、保存、事务实现在清单外。以新篮查询和同一行的数量为最终判断依据。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.reload",
+      "fields": {
+        "capability_id": "host.basket.review",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.basket",
+        "entry": "同一 POST 的有效 AJAX 分支",
+        "before": "有效表单的普通保存处理已返回，请求被识别为 AJAX。",
+        "input": "原购物篮身份、当前请求策略及更新前优惠。",
+        "action": "等待原购物篮的数据重新载入。本次局部刷新在同一个请求中完成，不需要手工刷新。",
+        "rule_ids": [
+          "host.basket.read",
+          "host.basket.messages",
+          "host.basket.prices"
+        ],
+        "observations": [
+          {
+            "where": "浏览器网络面板",
+            "when": "处理此次 AJAX 更新时",
+            "what": "回查在本次 POST 内进行，页面脚本无需另发一次读取请求。"
+          }
+        ],
+        "after": "获得按原篮重读的当前行集合、对应表单、优惠变化和总计上下文。"
+      },
+      "refs": [
+        "write",
+        "reload",
+        "apply",
+        "cleanRead",
+        "queryset",
+        "lines",
+        "cache",
+        "shipping",
+        "order",
+        "submit",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.render",
+      "fields": {
+        "capability_id": "host.basket.review",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.basket",
+        "entry": "Basket 页的局部内容和消息区",
+        "before": "同篮复查数据已生成。",
+        "input": "重建的行表单集、购物篮、总计和消息。",
+        "action": "查看刷新后的商品明细和消息区，区分表单校验错误与优惠变化提示。",
+        "rule_ids": [
+          "host.basket.callback",
+          "host.basket.messages",
+          "host.basket.prices"
+        ],
+        "observations": [
+          {
+            "where": "Basket 主内容区",
+            "when": "返回的片段被插入时",
+            "what": "更新后的表单、行 Total 和 Totals 同步出现在内容区。"
+          },
+          {
+            "where": "页面消息区",
+            "when": "存在优惠变化时",
+            "what": "可显示新获或失去的优惠。购物篮新合计消息不附 Checkout now 按钮。"
+          }
+        ],
+        "after": "页面已显示本次响应的明细和消息。还须辨认目标行。"
+      },
+      "refs": [
+        "include",
+        "json",
+        "formId",
+        "update",
+        "rowTotal",
+        "totals",
+        "orderTotal",
+        "apply",
+        "buildMsg",
+        "totalMsg",
+        "btnMsg",
+        "messageSlot",
+        "messages",
+        "flash",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.compare",
+      "fields": {
+        "capability_id": "host.basket.review",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "刷新后的 Items to buy now",
+        "before": "本次有效响应已经替换原内容，未同时进行其他更新。",
+        "input": "目标行 ID 与描述、原数量、本次提交通过校验的新数量，以及重读后渲染的商品行。",
+        "action": "按原商品描述和选项找回目标行，核对数量与本次输入一致。确认没有其他行被意外改动。",
+        "rule_ids": [
+          "host.basket.rowKey",
+          "host.basket.read",
+          "host.basket.prices",
+          "host.basket.messages",
+          "host.basket.callback"
+        ],
+        "observations": [
+          {
+            "where": "同一商品行的 Quantity",
+            "when": "新片段中该行 ID 唯一匹配时",
+            "what": "显示本次输入的新数量，与原数量不同。对照行仍应为原数量。"
+          },
+          {
+            "where": "该行 Total 和下方 Totals",
+            "when": "含税单价明确且无优惠、无其他变化时",
+            "what": "该行 Total 可按当前含税单价乘新数量核对。另查 Basket total，不把包含运费等项目的 Order total 当成行金额。"
+          },
+          {
+            "where": "购物篮明细与消息区",
+            "when": "出现数量校验错误或无法确定使用了新数据",
+            "what": "无效提交也可能回显本次输入。不能仅凭刷新或回显判定已保存。必要时重新打开同一购物篮复核。"
+          }
+        ],
+        "after": "同篮同一行的新数量经重新读取和展示确认。只看到总计变化、原输入框的值或成功回调均不足以通过。"
+      },
+      "refs": [
+        "lines",
+        "cleanRead",
+        "formId",
+        "description",
+        "label",
+        "update",
+        "rowTotal",
+        "priceIn",
+        "totals",
+        "basketTotal",
+        "orderTotal",
+        "json",
+        "replace",
+        "invalid",
+        "errors",
+        "offerLost",
+        "flash"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.reject",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "Update 后的行内提示和消息区",
+        "before": "已收到 AJAX 请求。普通表单集中仍有非删除行无效，且没有待删除项。",
+        "input": "例如，选择页面允许提交但购买策略拒绝的正数量，或保留另一行的数量错误。",
+        "action": "核对具体的校验提示及每行错误详情，查找未能更新的商品。",
+        "rule_ids": [
+          "host.basket.positive",
+          "host.basket.errors",
+          "host.basket.callback",
+          "host.basket.whole"
+        ],
+        "observations": [
+          {
+            "where": "消息区",
+            "when": "表单集无效且返回 AJAX 片段时",
+            "what": "出现 Your basket has got some issues. Please correct any validation errors below."
+          },
+          {
+            "where": "有错误的行",
+            "when": "表单附带字段错误时",
+            "what": "数量组标记 error，行内逐项显示错误。输入值可能仍显示在表单里。"
+          }
+        ],
+        "after": "返回原绑定表单供修改，未走普通有效保存和新篮回查。不能把错误值回显记作成功。"
+      },
+      "refs": [
+        "quantityClean",
+        "allowed",
+        "stockTotal",
+        "threshold",
+        "permission",
+        "invalidDelete",
+        "invalid",
+        "json",
+        "errors",
+        "update",
+        "replace",
+        "flash",
+        "formId"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.remove",
+      "fields": {
+        "capability_id": "host.basket.removeLine",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "Quantity 清空或填 0 后点击 Update，或点击 Remove",
+        "before": "目标行存在，其他行有效，无稍后购买动作。",
+        "input": "目标行数量为空、为 0 或勾选 DELETE。",
+        "action": "提交后检查目标行是否消失。若只剩这一行，再检查空篮文案。",
+        "rule_ids": [
+          "host.basket.delete",
+          "host.basket.mixed",
+          "host.basket.callback"
+        ],
+        "observations": [
+          {
+            "where": "Items to buy now",
+            "when": "删除成功并完成 AJAX 回查后",
+            "what": "原行消失。仍有其他行时检查剩余行和总计。"
+          },
+          {
+            "where": "空篮和消息区",
+            "when": "移除最后一行后",
+            "what": "正文显示 Your basket is empty. 和 Continue shopping，消息可显示 Your basket is now empty。"
+          }
+        ],
+        "after": "这是移除结果，不作为保留商品行并修改为正数的成功记录。"
+      },
+      "refs": [
+        "actions",
+        "otherClicks",
+        "lock",
+        "quantityClean",
+        "delete",
+        "factory",
+        "invalidDelete",
+        "remove",
+        "write",
+        "reload",
+        "cleanRead",
+        "empty",
+        "emptyModel",
+        "totalMsg",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.partial",
+      "fields": {
+        "capability_id": "host.basket.removeLine",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.basket",
+        "entry": "多行表单的错误反馈",
+        "before": "表单集中同时有待删除行和无效的非删除行。",
+        "input": "让某行数量为 0，另一行输入能发出请求但被服务端拒绝的数量。",
+        "action": "检查删除行、保留行的错误和管理计数。重新打开同一篮核实哪些行仍然存在。",
+        "rule_ids": [
+          "host.basket.mixed",
+          "host.basket.errors",
+          "host.basket.rowKey"
+        ],
+        "observations": [
+          {
+            "where": "行内和消息区",
+            "when": "仍有非删除行无效时",
+            "what": "可显示校验警告及保留行的具体错误。视图已先对待删除且有 ID 的实例调用删除，剩余表单重新编号。"
+          }
+        ],
+        "after": "删除与数量校验失败可能并存。不能根据校验警告推断所有行都保持原样。"
+      },
+      "refs": [
+        "invalidDelete",
+        "remove",
+        "reindex",
+        "cleanAgain",
+        "invalid",
+        "errors",
+        "json",
+        "replace"
+      ],
+      "gaps": [
+        "此分支未显式重新取得新篮实例，错误页合计是否已排除被删行需另行复核。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.absent",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "提交和刷新间失去匹配的商品行",
+        "before": "先前记录的目标行无法再对应当前篮内的有效实例。",
+        "input": "原商品行 ID、描述和选项。",
+        "action": "刷新后按照原 ID 核对。若无匹配或只能找到同名商品，停止把其他行的数量作为本次结果。",
+        "rule_ids": [
+          "host.basket.rowKey",
+          "host.basket.missing",
+          "host.basket.current"
+        ],
+        "observations": [
+          {
+            "where": "当前购买列表",
+            "when": "绑定实例无 ID 时",
+            "what": "该表单不计为变更，表单集迭代跳过缺少实例 ID 的行。列表仍可能含有其他商品。"
+          }
+        ],
+        "after": "无法确认目标行数量。重新进入原会话的购物篮核对。"
+      },
+      "refs": [
+        "missing",
+        "delete",
+        "skip",
+        "formId",
+        "label",
+        "lines",
+        "merge",
+        "remove"
+      ],
+      "gaps": [
+        "缺失实例如何由框架绑定取决于清单外代码，未确认固定错误消息。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.denied",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "普通保存过程",
+        "before": "若默认行模型实际执行保存时所属篮状态不允许编辑。",
+        "input": "非 Open 且非 Saved 的篮状态。",
+        "action": "把模型权限拒绝与普通数量错误分别记录，检查是否仍有可用的更新结果。",
+        "rule_ids": [
+          "host.basket.edit"
+        ],
+        "observations": [],
+        "after": "默认行模型抛出 PermissionDenied，不能按普通表单校验错误或成功刷新处理。"
+      },
+      "refs": [
+        "editable",
+        "guard",
+        "save",
+        "write"
+      ],
+      "gaps": [
+        "当前篮通常从 Open 范围取得。清单无法证明从摘要页稳定触发此状态的方法或最终 HTTP 响应。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.unconfirmed",
+      "fields": {
+        "capability_id": "host.basket.review",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.line",
+        "entry": "Update 后未得到可用的刷新结果",
+        "before": "浏览器已发出 AJAX 请求。",
+        "input": "未收到可供成功回调使用的 JSON，或重读后的行与提交前记录不符。",
+        "action": "检查是否确实替换了内容，再重新打开同一购物篮，按原行标识核对。",
+        "rule_ids": [
+          "host.basket.loading",
+          "host.basket.callback",
+          "host.basket.rowKey"
+        ],
+        "observations": [
+          {
+            "where": "原购物篮区域",
+            "when": "若回调未运行",
+            "what": "原输入框仍可能显示刚输入的值。提交前消息已清空，按钮可能仍显示 Updating...。"
+          },
+          {
+            "where": "新购物篮区域",
+            "when": "若回调运行但行或数量不匹配",
+            "what": "记录为未验证通过，不能按 HTTP 请求完成推断本次修改生效。"
+          }
+        ],
+        "after": "本次局部更新无法确认。缺少反馈不能说明数据已回滚。"
+      },
+      "refs": [
+        "submit",
+        "replace",
+        "loading",
+        "view",
+        "queryset",
+        "formId",
+        "update"
+      ],
+      "gaps": [
+        "该局部提交函数只注册成功回调。清单未说明全局网络错误处理、重试或按钮恢复。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.basket.fullPage",
+      "fields": {
+        "capability_id": "host.basket.quantityChange",
+        "context_id": "host.basket.shopper",
+        "object_id": "host.basket.basket",
+        "entry": "未使用 AJAX 的普通购物篮提交",
+        "before": "脚本未接管且浏览器实际提交了 POST，服务端未将其识别为 AJAX。",
+        "input": "同一购物篮的行表单。",
+        "action": "查看返回页面及提示。有效时视图应用消息并返回普通处理响应，无效且仍含非删除错误时把警告交给请求并委托父类显示表单。",
+        "rule_ids": [
+          "host.basket.whole",
+          "host.basket.edit",
+          "host.basket.errors"
+        ],
+        "observations": [
+          {
+            "where": "普通页面消息区域",
+            "when": "后续页面采用提供的布局且带有消息时",
+            "what": "按服务端消息标签展示。成功目标由 safe_referrer 和 basket:summary 参与确定。"
+          }
+        ],
+        "after": "无局部 JSON 回调。需要重新从同一购物篮定位行并核实数量。"
+      },
+      "refs": [
+        "form",
+        "submit",
+        "successURL",
+        "write",
+        "reload",
+        "normal",
+        "noAjaxMsg",
+        "invalid",
+        "normalError",
+        "messageSlot",
+        "messages"
+      ],
+      "gaps": [
+        "普通响应的最终跳转和完整错误页由外部父类及辅助函数决定。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.basket.post",
+      "fields": {
+        "behavior_id": "host.basket.send",
+        "sender": "购物篮页 oscar.basket.submitBasketForm",
+        "receiver": "basket:summary 对应的 BasketView",
+        "operation": "以 $.post 发送购物篮表单并期待 JSON",
+        "mode": "async",
+        "correlation": [
+          "顾客的当前会话",
+          "每行同一表单前缀下的 id、quantity"
+        ],
+        "mapping": [
+          "basket.html 初始化时用 basket:summary 生成 basketURL，ui.js 优先用该值，缺失才回退 document.URL。",
+          "委托监听 #basket_formset 的 submit。serializeArray() 收集该表单内的管理字段、CSRF、各行 ID 和数量等。Update 不使用 Remove 链接的 data-id 选取单行。",
+          "basket/ 下空路径映射至 BasketView，表单集只取当前篮中的行并使用请求策略。"
+        ],
+        "rule_ids": [
+          "host.basket.whole",
+          "host.basket.current",
+          "host.basket.rowKey"
+        ],
+        "result": "正常处理与校验错误均可能返回带 content_html 和 messages 的 JSON。"
+      },
+      "refs": [
+        "init",
+        "basketURL",
+        "submit",
+        "form",
+        "formId",
+        "update",
+        "actions",
+        "otherClicks",
+        "mount",
+        "app",
+        "route",
+        "view",
+        "queryset",
+        "json",
+        "invalid"
+      ],
+      "gaps": [
+        "is_ajax 的判断实现未包括在清单中。JSON 是客户端预期的响应格式。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.basket.persist",
+      "fields": {
+        "behavior_id": "host.basket.accept",
+        "sender": "BasketView.formset_valid",
+        "receiver": "ModelFormSetView 的普通保存处理与默认行模型",
+        "operation": "处理已通过校验的当前篮行表单集",
+        "mode": "sync",
+        "correlation": [
+          "当前购物篮",
+          "目标商品行标识",
+          "本次提交的目标数量"
+        ],
+        "mapping": [
+          "查询范围为 request.basket.all_lines()。表单绑定 Line，模型字段仅包含 quantity，表单按实例原数量计算差额。",
+          "正数通过差额、同库存数量、全篮阈值及本行购买许可检查后，普通分支调用 super().formset_valid(formset)。",
+          "默认 Line 的 save 检查 basket.can_be_edited 后委托模型保存。"
+        ],
+        "rule_ids": [
+          "host.basket.positive",
+          "host.basket.edit"
+        ],
+        "result": "普通保存处理正常返回后，AJAX 分支进入同篮重读。这里没有返回单独的新商品行 ID。"
+      },
+      "refs": [
+        "view",
+        "queryset",
+        "formId",
+        "field",
+        "allowed",
+        "permission",
+        "make",
+        "factory",
+        "before",
+        "move",
+        "write",
+        "save",
+        "reload"
+      ],
+      "gaps": [
+        "外部父类如何逐行写入不在清单中。没有据此断言多行提交的原子性。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.basket.readback",
+      "fields": {
+        "behavior_id": "host.basket.reload",
+        "sender": "BasketView 的有效 AJAX 分支",
+        "receiver": "Basket.objects、当前篮的 all_lines 与表单集",
+        "operation": "以原购物篮 ID 重读整篮并重新生成表单集",
+        "mode": "sync",
+        "correlation": [
+          "当前购物篮",
+          "目标商品行标识"
+        ],
+        "mapping": [
+          "使用提交时 self.request.basket.id 取得 Basket 并替换请求里的篮实例。沿用请求策略并应用优惠。",
+          "新实例起始无旧行缓存。get_queryset() 从新篮取 lines，关联商品与库存记录，预取属性和图片，按主键排序。",
+          "移除 data、files 及可能存在的旧 queryset 后重建表单集。按篮读取，目标行 ID 仅用于在结果中匹配，不作为另一次按行查询的参数。"
+        ],
+        "rule_ids": [
+          "host.basket.read",
+          "host.basket.rowKey",
+          "host.basket.messages"
+        ],
+        "result": "本次 POST 得到原篮的新行表单集和重算后的上下文，交给局部模板。"
+      },
+      "refs": [
+        "reload",
+        "apply",
+        "cache",
+        "lines",
+        "belongs",
+        "queryset",
+        "cleanRead",
+        "shipping",
+        "order"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.basket.content",
+      "fields": {
+        "behavior_id": "host.basket.render",
+        "sender": "BasketView.json_response 与 basket_content.html",
+        "receiver": "ui.js 的 submitFormSuccess 和消息组件",
+        "operation": "在同一 AJAX 响应中交还渲染后的购物篮片段和提示",
+        "mode": "async",
+        "correlation": [
+          "本次购物篮 POST 的成功回调",
+          "新片段中每行的 form.id"
+        ],
+        "mapping": [
+          "ctx 中的 formset 逐行绑定 form.instance、form.id、描述及 form.quantity。模板还包含 basket_totals.html。",
+          "局部 HTML 写入 JSON 的 content_html，flash_messages.as_dict() 写入 messages。",
+          "回调替换 #content_inner，清空旧消息，再把 messages 中每个级别的每条提示分发到 #messages。"
+        ],
+        "rule_ids": [
+          "host.basket.prices",
+          "host.basket.messages",
+          "host.basket.callback"
+        ],
+        "result": "明细、合计和提示更新。须进一步核对本次目标行及数量。"
+      },
+      "refs": [
+        "cleanRead",
+        "json",
+        "formId",
+        "label",
+        "update",
+        "totals",
+        "rowTotal",
+        "messageSlot",
+        "messages",
+        "flash",
+        "replace"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.basket.validation",
+      "fields": {
+        "behavior_id": "host.basket.reject",
+        "sender": "BasketView.formset_invalid",
+        "receiver": "局部模板和购物篮 AJAX 成功回调",
+        "operation": "返回原绑定表单、校验警告及行错误",
+        "mode": "async",
+        "correlation": [
+          "当前购物篮",
+          "原绑定表单对应的行"
+        ],
+        "mapping": [
+          "无效分支直接将 formset 和 request.basket 传给上下文。沿用 json_response 返回 HTML 与消息。",
+          "行错误在 form.errors.values 中逐条呈现。脚本与有效分支一样替换内容并重放警告。"
+        ],
+        "rule_ids": [
+          "host.basket.errors",
+          "host.basket.mixed",
+          "host.basket.callback"
+        ],
+        "result": "顾客可修改错误后再提交。该片段中的输入值没有经过有效分支的重新读取。"
+      },
+      "refs": [
+        "invalidDelete",
+        "invalid",
+        "json",
+        "errors",
+        "update",
+        "replace",
+        "flash"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.basket.updateQuantity",
+      "goal": "在已有购物篮中只改一行的数量，确认本次提交后同一行显示了新数量，并检查金额和异常反馈。",
+      "start": "从非空的 Basket 页识别当前购买区的目标行，记录行标识、选项和原数量。",
+      "end": "有效 AJAX 更新在原购物篮重读后逐行核对。只有目标行唯一匹配且数量与本次更改一致才算通过。校验失败、删除、普通页面提交或缺失响应分别结束。",
+      "gaps": [
+        "清单未提供 Django 和 extra_views 的父类实现。已追至有效表单的普通保存调用、默认模型编辑限制及同篮重新读取，未直接核实数据库事务和并发冲突处理。",
+        "静态脚本加载、请求是否被识别为 AJAX、购买策略和具体阈值需按部署确认。"
+      ],
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.basket.select",
+          "needs": [],
+          "provides": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "脚本已初始化，修改目标行并点击 Update，表单触发 submit。",
+              "refs": [
+                "init",
+                "update",
+                "submit"
+              ]
+            },
+            {
+              "to_step": "blocked",
+              "when": "Quantity 控件的约束使浏览器阻止实际提交。",
+              "refs": [
+                "maxWidget",
+                "field",
+                "loading",
+                "submit"
+              ]
+            },
+            {
+              "to_step": "fullPage",
+              "when": "脚本未接管，浏览器普通提交且服务端未认定为 AJAX。",
+              "refs": [
+                "form",
+                "update",
+                "reload",
+                "normal",
+                "normalError"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.basket.send",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量"
+          ],
+          "provides": [
+            "整篮提交内容"
+          ],
+          "next": [
+            {
+              "to_step": "accept",
+              "when": "目标行仍在当前篮内，提交的是不同的正整数。表单集有效，无删除或移入稍后购买，普通保存处理正常返回。",
+              "refs": [
+                "queryset",
+                "quantityClean",
+                "allowed",
+                "permission",
+                "delete",
+                "before",
+                "move",
+                "write"
+              ]
+            },
+            {
+              "to_step": "reject",
+              "when": "没有待删除项，仍有非删除行校验失败，服务端返回 AJAX 警告和绑定表单。",
+              "refs": [
+                "invalidDelete",
+                "invalid",
+                "json"
+              ]
+            },
+            {
+              "to_step": "remove",
+              "when": "目标数量清空或为 0，其他行有效且此次按删除处理。",
+              "refs": [
+                "quantityClean",
+                "delete",
+                "invalidDelete",
+                "remove",
+                "reload"
+              ]
+            },
+            {
+              "to_step": "partial",
+              "when": "表单含待删除项，同时存在无效的非删除行，触发先删除再返回警告的分支。",
+              "refs": [
+                "invalidDelete",
+                "remove",
+                "reindex",
+                "cleanAgain",
+                "invalid"
+              ]
+            },
+            {
+              "to_step": "absent",
+              "when": "绑定目标实例已经没有 ID，表单集迭代跳过该表单。",
+              "refs": [
+                "missing",
+                "delete",
+                "skip"
+              ]
+            },
+            {
+              "to_step": "denied",
+              "when": "默认行模型实际执行保存时发现所属篮不可编辑。",
+              "refs": [
+                "write",
+                "guard",
+                "editable",
+                "save"
+              ]
+            },
+            {
+              "to_step": "unconfirmed",
+              "when": "请求虽已发出，但未取得可供成功回调使用的 JSON。",
+              "refs": [
+                "submit",
+                "replace"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "accept",
+          "behavior_id": "host.basket.accept",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量",
+            "整篮提交内容"
+          ],
+          "provides": [
+            "本次提交的目标数量",
+            "普通保存处理已返回"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "普通保存处理正常返回且 is_ajax 判定成立，视图用原篮 ID 重新读取。",
+              "refs": [
+                "write",
+                "reload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.basket.reload",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "普通保存处理已返回"
+          ],
+          "provides": [
+            "重读后的购物篮明细"
+          ],
+          "next": [
+            {
+              "to_step": "render",
+              "when": "新购物篮实例与重新生成的行表单集进入渲染上下文。",
+              "refs": [
+                "reload",
+                "queryset",
+                "cleanRead",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "render",
+          "behavior_id": "host.basket.render",
+          "needs": [
+            "重读后的购物篮明细"
+          ],
+          "provides": [
+            "本次响应的页面片段和提示"
+          ],
+          "next": [
+            {
+              "to_step": "compare",
+              "when": "新片段已替换内容，目标行能按原行标识唯一定位且 Quantity 与本次提交相符。",
+              "refs": [
+                "formId",
+                "label",
+                "update",
+                "replace"
+              ]
+            },
+            {
+              "to_step": "unconfirmed",
+              "when": "新片段中无法唯一识别原行，或该行数量与本次目标不符。",
+              "refs": [
+                "formId",
+                "label",
+                "update",
+                "replace"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "compare",
+          "behavior_id": "host.basket.compare",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量",
+            "本次提交的目标数量",
+            "重读后的购物篮明细",
+            "本次响应的页面片段和提示"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "blocked",
+          "behavior_id": "host.basket.blocked",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "fullPage",
+          "behavior_id": "host.basket.fullPage",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "reject",
+          "behavior_id": "host.basket.reject",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "remove",
+          "behavior_id": "host.basket.remove",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "partial",
+          "behavior_id": "host.basket.partial",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "absent",
+          "behavior_id": "host.basket.absent",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "denied",
+          "behavior_id": "host.basket.denied",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "unconfirmed",
+          "behavior_id": "host.basket.unconfirmed",
+          "needs": [
+            "当前购物篮",
+            "目标商品行标识",
+            "修改前数量",
+            "整篮提交内容"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "accept",
+        "read": "reload",
+        "observe": "compare",
+        "scope": [
+          "当前购物篮",
+          "目标商品行标识"
+        ],
+        "compare": [
+          "本次提交的目标数量"
+        ],
+        "link": "用当前篮内同一行表单的 id 和 quantity 配对提交。普通保存返回后，同一次 AJAX 请求按原篮 ID 重新查询。视图从新篮所有行建立未绑定原 POST 值的表单集，在新片段中按原行 ID 和商品选项定位对应的 Quantity，与本次提交的新数量比对。",
+        "ambiguity": "行号会重排，同名商品也可能分属不同行。用描述、选项和原数量辨认，必要时核对表单行标识。校验失败也会更新页面和回显输入，检查具体错误。优惠变化也可能触发警告。若无法确认行或存在并发提交，重新打开同一购物篮复核。",
+        "refs": {
+          "write": [
+            "write",
+            "allowed",
+            "save"
+          ],
+          "read": [
+            "reload",
+            "queryset",
+            "cleanRead"
+          ],
+          "observe": [
+            "formId",
+            "label",
+            "update",
+            "replace"
+          ],
+          "link": [
+            "form",
+            "submit",
+            "app",
+            "route",
+            "view",
+            "belongs",
+            "lines",
+            "description",
+            "json",
+            "invalid"
+          ]
+        }
+      }
+    }
+  ]
+}

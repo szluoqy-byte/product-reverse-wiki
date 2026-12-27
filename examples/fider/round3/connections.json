@@ -1,0 +1,684 @@
+{
+  "format": "revision.v1",
+  "task": "connections",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "cd1f44cb89bdf3624875440cd7fe40f4ece7e17013bf97268a9a2ef97b62aefa",
+  "inspection_digest": "3f4952619d1aa4d575ef341de811992bd172bc0f415ae430d21f37cb7f358202",
+  "sources": {
+    "signin_S141_161": {
+      "repo": "site",
+      "path": "public/pages/MySettings/MySettings.page.tsx",
+      "start": 141,
+      "end": 161,
+      "anchor": "<div className=\"w-max-7xl\">"
+    },
+    "signin_U302_311": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 302,
+      "end": 311,
+      "anchor": "func getUserByID(ctx context.Context, q *query.G"
+    },
+    "signin_S55_78": {
+      "repo": "site",
+      "path": "public/pages/MySettings/MySettings.page.tsx",
+      "start": 55,
+      "end": 78,
+      "anchor": "private submitNewEmail = async () => {"
+    },
+    "signin_S94_100": {
+      "repo": "site",
+      "path": "public/pages/MySettings/MySettings.page.tsx",
+      "start": 94,
+      "end": 100,
+      "anchor": "private closeModal = () => {"
+    },
+    "signin_S107_134": {
+      "repo": "site",
+      "path": "public/pages/MySettings/MySettings.page.tsx",
+      "start": 107,
+      "end": 134,
+      "anchor": "const changeEmail = ("
+    },
+    "signin_S141_169": {
+      "repo": "site",
+      "path": "public/pages/MySettings/MySettings.page.tsx",
+      "start": 141,
+      "end": 169,
+      "anchor": "<div className=\"w-max-7xl\">"
+    },
+    "signin_X21_40": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 21,
+      "end": 40,
+      "anchor": "func ChangeUserEmail() web.HandlerFunc {"
+    },
+    "signin_AU95_100": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 95,
+      "end": 100,
+      "anchor": "type ChangeUserEmail struct {"
+    },
+    "signin_AU114_143": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 114,
+      "end": 143,
+      "anchor": "func (action *ChangeUserEmail) Validate(ctx cont"
+    },
+    "signin_AU146_164": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 146,
+      "end": 164,
+      "anchor": "func (action *ChangeUserEmail) GetEmail() string"
+    },
+    "signin_TC13_36": {
+      "repo": "site",
+      "path": "app/tasks/change_email.go",
+      "start": 13,
+      "end": 36,
+      "anchor": "func SendChangeEmailConfirmation(action *actions"
+    },
+    "signin_X28_39": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 28,
+      "end": 39,
+      "anchor": "err := bus.Dispatch(c, &cmd.SaveVerificationKey{"
+    },
+    "signin_CM6_9": {
+      "repo": "site",
+      "path": "views/email/change_emailaddress_email.html",
+      "start": 6,
+      "end": 9,
+      "anchor": "<h2 style=\"color:#1c262d;margin:0 0 15px 0;paddi"
+    },
+    "notifications_nKeyDeadline": {
+      "repo": "site",
+      "path": "app/handlers/common.go",
+      "start": 131,
+      "end": 162,
+      "anchor": "func validateKey(kind enum.EmailVerificationKind, key string, c *web.Context) (*entity"
+    },
+    "notifications_nKeyLookup": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 129,
+      "end": 142,
+      "anchor": "func getVerificationByKey(ctx context.Context, q *query.GetVerificationByKey) error {"
+    },
+    "notifications_nKeyVerify": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 180,
+      "end": 189,
+      "anchor": "func setKeyAsVerified(ctx context.Context, c *cmd.SetKeyAsVerified) error {"
+    },
+    "notifications_nExpired": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 264,
+      "end": 271,
+      "anchor": "// Gone returns a 410 error page"
+    },
+    "notifications_nChangeKey": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 20,
+      "end": 40,
+      "anchor": "// ChangeUserEmail register the intent of changing user email"
+    },
+    "signin_P180_187": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 180,
+      "end": 187,
+      "anchor": "func setKeyAsVerified(ctx context.Context, c *cm"
+    },
+    "signin_Uemail": {
+      "repo": "site",
+      "path": "migrations/201712061924_unique_email.up.sql",
+      "start": 1,
+      "end": 2,
+      "anchor": "CREATE UNIQUE INDEX user_email_unique_idx ON users (tenant_id, email) WHERE email != '"
+    },
+    "signin_Err410": {
+      "repo": "site",
+      "path": "public/pages/Error/Error410.page.tsx",
+      "start": 5,
+      "end": 15,
+      "anchor": "const Error410 = () => {"
+    },
+    "signin_Cfail": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 273,
+      "end": 294,
+      "anchor": "// Failure returns a 500 page"
+    },
+    "signin_Setup139_151": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 139,
+      "end": 151,
+      "anchor": "if err := next(c); err != nil {"
+    }
+  },
+  "records": [],
+  "flows": [
+    {
+      "id": "host.connections.two_addresses",
+      "goal": "多次申请换邮箱后，按实际确认顺序从其他成员页面核对结果",
+      "start": "本人有有效的本站登录，保留原成员编号。可收取两个不同且未被占用的新邮箱的确认信。另一名工作人员可以查本站成员。",
+      "end": "确认两份申请实际采用的先后顺序，以原编号重查最终邮箱。区分另一封已失效或被拒绝的情况。",
+      "steps": [
+        {
+          "step_id": "person",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [],
+          "provides": [
+            "站点",
+            "成员号"
+          ],
+          "next": [
+            {
+              "to_step": "applyA",
+              "when": "记录原成员编号和 Email，开始第一次改绑。",
+              "refs": [
+                "signin_S141_161",
+                "signin_S173",
+                "signin_X77_92",
+                "signin_MI53_68",
+                "signin_U302_311",
+                "signin_U391_404",
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "applyA",
+          "behavior_id": "host.signin.act.change",
+          "needs": [
+            "站点",
+            "成员号"
+          ],
+          "provides": [
+            "地址甲",
+            "申请甲"
+          ],
+          "next": [
+            {
+              "to_step": "sendA",
+              "when": "申请甲成功提交，核对邮件与目标地址。",
+              "refs": [
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164",
+                "signin_TC13_36",
+                "signin_X28_39",
+                "signin_CM6_9"
+              ]
+            },
+            {
+              "to_step": "applyA",
+              "when": "目标已被占用，改用可用的目标地址。",
+              "refs": [
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "sendA",
+          "behavior_id": "host.signin.act.changeMail",
+          "needs": [
+            "申请甲",
+            "地址甲"
+          ],
+          "provides": [
+            "甲信"
+          ],
+          "next": [
+            {
+              "to_step": "applyB",
+              "when": "收到甲信先不点。仍在同一账号关闭提示后重新打开 change，清掉保留值，填写不同地址乙。",
+              "refs": [
+                "signin_TC13_36",
+                "signin_X28_39",
+                "signin_CM6_9",
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164"
+              ]
+            },
+            {
+              "to_step": "sendA",
+              "when": "仅受理申请，等待投递再继续。",
+              "refs": [
+                "signin_TC13_36",
+                "signin_X28_39",
+                "signin_CM6_9"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "applyB",
+          "behavior_id": "host.signin.act.change",
+          "needs": [
+            "站点",
+            "成员号",
+            "地址甲"
+          ],
+          "provides": [
+            "地址乙",
+            "申请乙"
+          ],
+          "next": [
+            {
+              "to_step": "sendB",
+              "when": "受理乙后按新地址核对第二份邮件。",
+              "refs": [
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164",
+                "signin_TC13_36",
+                "signin_X28_39",
+                "signin_CM6_9"
+              ]
+            },
+            {
+              "to_step": "applyB",
+              "when": "地址不合规，继续修正。",
+              "refs": [
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "sendB",
+          "behavior_id": "host.signin.act.changeMail",
+          "needs": [
+            "申请乙",
+            "地址乙"
+          ],
+          "provides": [
+            "乙信"
+          ],
+          "next": [
+            {
+              "to_step": "useB",
+              "when": "实际收到乙信，先在本人已登录的同站点会话中打开它。",
+              "refs": [
+                "signin_TC13_36",
+                "signin_X28_39",
+                "signin_CM6_9",
+                "notifications_hs43-74",
+                "notifications_su196-201",
+                "notifications_nKeyDeadline",
+                "notifications_nKeyLookup",
+                "notifications_nKeyVerify",
+                "notifications_nExpired",
+                "notifications_nChangeKey"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "useB",
+          "behavior_id": "host.notifications.act_verify",
+          "needs": [
+            "站点",
+            "成员号",
+            "地址乙",
+            "乙信"
+          ],
+          "provides": [
+            "已采用乙"
+          ],
+          "next": [
+            {
+              "to_step": "confirmB",
+              "when": "本人验证通过，回到个人设置独立核对乙地址。",
+              "refs": [
+                "notifications_hs43-74",
+                "notifications_su196-201",
+                "notifications_nKeyDeadline",
+                "notifications_nKeyLookup",
+                "notifications_nKeyVerify",
+                "notifications_nExpired",
+                "notifications_nChangeKey",
+                "signin_S141_161",
+                "signin_S173",
+                "signin_X77_92",
+                "signin_MI53_68",
+                "signin_U302_311",
+                "signin_U391_404"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "已经过期，410 后不能沿用本次成功标志。",
+              "refs": [
+                "notifications_hs43-74",
+                "notifications_su196-201",
+                "notifications_nKeyDeadline",
+                "notifications_nKeyLookup",
+                "notifications_nKeyVerify",
+                "notifications_nExpired",
+                "notifications_nChangeKey"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "confirmB",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "站点",
+            "成员号",
+            "已采用乙"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "useA",
+              "when": "确认显示乙。再在同一成员会话中打开仍未用过的甲信。",
+              "refs": [
+                "signin_S141_161",
+                "signin_S173",
+                "signin_X77_92",
+                "signin_MI53_68",
+                "signin_U302_311",
+                "signin_U391_404",
+                "signin_S55_78",
+                "signin_S94_100",
+                "signin_S107_134",
+                "signin_S141_169",
+                "signin_X21_40",
+                "signin_P159_176",
+                "signin_AU95_100",
+                "signin_AU114_143",
+                "signin_AU146_164",
+                "signin_X44_74",
+                "signin_U196_204",
+                "signin_K131_161",
+                "signin_P180_187",
+                "signin_Uemail",
+                "signin_Err410",
+                "signin_Cfail",
+                "signin_Setup139_151"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "useA",
+          "behavior_id": "host.signin.act.confirm",
+          "needs": [
+            "站点",
+            "成员号",
+            "地址甲",
+            "甲信"
+          ],
+          "provides": [
+            "最终写入的甲地址"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "甲申请仍在有效期、属于本人且地址没有被占用时，以甲更新同一成员。工作人员在本站以甲的完整地址检索。",
+              "refs": [
+                "signin_X44_74",
+                "signin_U196_204",
+                "signin_K131_161",
+                "signin_P180_187",
+                "signin_Uemail",
+                "signin_Err410",
+                "signin_Cfail",
+                "signin_Setup139_151",
+                "members_scope",
+                "members_match",
+                "members_mapping",
+                "members_withEmail",
+                "members_reload",
+                "members_listResponse",
+                "members_row",
+                "members_table",
+                "members_searchUI"
+              ]
+            },
+            {
+              "to_step": "keepB",
+              "when": "甲已过期，回本人设置核对当前值。",
+              "refs": [
+                "signin_X44_74",
+                "signin_U196_204",
+                "signin_K131_161",
+                "signin_P180_187",
+                "signin_Uemail",
+                "signin_Err410",
+                "signin_Cfail",
+                "signin_Setup139_151",
+                "signin_S141_161",
+                "signin_S173",
+                "signin_X77_92",
+                "signin_MI53_68",
+                "signin_U302_311",
+                "signin_U391_404"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "conflict",
+              "when": "若甲在两封信之间被其他成员取得，写入可能失败。按当前错误页核对，不能按成功值查询。",
+              "refs": [
+                "signin_X44_74",
+                "signin_U196_204",
+                "signin_K131_161",
+                "signin_P180_187",
+                "signin_Uemail",
+                "signin_Err410",
+                "signin_Cfail",
+                "signin_Setup139_151"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.search",
+          "needs": [
+            "站点",
+            "成员号",
+            "最终写入的甲地址"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "keepB",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "站点",
+            "成员号",
+            "已采用乙"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "conflict",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "甲乙只用于标识两份不同的输入。两次均以本人身份操作，实际送达、链接有效期和最终目录载入须分别核对。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "useA",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "站点",
+          "成员号"
+        ],
+        "compare": [
+          "最终写入的甲地址"
+        ],
+        "link": "两份申请分别保存自己的目标值和验证键，执行时按键取得本人编号。按站点和成员编号更新，目录按原编号及完整地址比对，不通过发件先后来判断。",
+        "ambiguity": "须排除搜索结果包含匹配、未更新的旧行、其他会话未登录或目标邮箱被占用。仅收到信不算写入。",
+        "refs": {
+          "write": [
+            "signin_X44_74",
+            "signin_U196_204"
+          ],
+          "read": [
+            "members_scope",
+            "members_match",
+            "members_mapping",
+            "members_reload",
+            "members_listResponse"
+          ],
+          "observe": [
+            "members_withEmail",
+            "members_row",
+            "members_table"
+          ],
+          "link": [
+            "signin_S55_78",
+            "signin_S94_100",
+            "signin_S107_134",
+            "signin_S141_169",
+            "signin_X21_40",
+            "signin_P159_176",
+            "signin_AU95_100",
+            "signin_AU114_143",
+            "signin_AU146_164",
+            "notifications_hs43-74",
+            "notifications_su196-201",
+            "notifications_nKeyDeadline",
+            "notifications_nKeyLookup",
+            "notifications_nKeyVerify",
+            "notifications_nExpired",
+            "notifications_nChangeKey",
+            "signin_X44_74",
+            "signin_U196_204",
+            "signin_K131_161",
+            "signin_P180_187",
+            "signin_Uemail",
+            "signin_Err410",
+            "signin_Cfail",
+            "signin_Setup139_151",
+            "members_scope",
+            "members_match",
+            "members_mapping",
+            "members_withEmail",
+            "members_reload",
+            "members_listResponse",
+            "members_row",
+            "members_table",
+            "members_searchUI"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-fac9a4598cfd282d",
+        "Q-16509f5a690b994e",
+        "Q-64f5e68beb6e4c67",
+        "Q-78108fa943ec8f4d",
+        "Q-7b0fac55b4c764ee",
+        "Q-f4e01392b2d6f22a"
+      ],
+      "ids": [
+        "host.connections.two_addresses"
+      ],
+      "reason": "从同表中不同用途的键回查。邮箱改绑每次各自保存和标记，验证时重查身份与目标，不能套用登录重发的失效逻辑或按发件序号确认最终值。"
+    }
+  ]
+}

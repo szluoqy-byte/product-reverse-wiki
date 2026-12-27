@@ -1,0 +1,2770 @@
+{
+  "format": "discovery.v1",
+  "snapshot_id": "S-8efe2bab424ae0e62653",
+  "sources": {
+    "nav": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 21,
+      "end": 29,
+      "anchor": "<a class=\"nav-link\" routerLink=\"/welcome\" routerLinkActive=\"active\" title=\"home page\">"
+    },
+    "ownmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 40,
+      "end": 54,
+      "anchor": "<a class=\"dropdown-item\" routerLink=\"/owners\">"
+    },
+    "vetmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 66,
+      "end": 80,
+      "anchor": "<a class=\"dropdown-item\" routerLink=\"/vets\">"
+    },
+    "dictmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 84,
+      "end": 94,
+      "anchor": "<a class=\"nav-link\" routerLink=\"/pettypes\" routerLinkActive=\"active\" title=\"pettypes\">"
+    },
+    "routes": {
+      "repo": "client",
+      "path": "src/app/app.routes.ts",
+      "start": 33,
+      "end": 43,
+      "anchor": "{path: '', component: WelcomeComponent},"
+    },
+    "bind": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 37,
+      "end": 43,
+      "anchor": "provideRouter(routes, withComponentInputBinding()),"
+    },
+    "welcome": {
+      "repo": "client",
+      "path": "src/app/parts/welcome/welcome.component.html",
+      "start": 19,
+      "end": 25,
+      "anchor": "<h1 class=\"title\">Welcome to Petclinic</h1>"
+    },
+    "notfound": {
+      "repo": "client",
+      "path": "src/app/parts/page-not-found/page-not-found.component.html",
+      "start": 19,
+      "end": 24,
+      "anchor": "<h2>Not Found - 404 error</h2>"
+    },
+    "root": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/RootRestControllerV1.java",
+      "start": 35,
+      "end": 44,
+      "anchor": "response.sendRedirect(this.servletContextPath + \"/swagger-ui/index.html\");"
+    },
+    "swagger": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/config/SwaggerConfig.java",
+      "start": 39,
+      "end": 45,
+      "anchor": ".title(\"REST Petclinic backend API documentation\")"
+    },
+    "console": {
+      "repo": "service",
+      "path": "src/main/resources/application-h2.properties",
+      "start": 15,
+      "end": 16,
+      "anchor": "spring.h2.console.path=/h2-console"
+    },
+    "profile": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 20,
+      "end": 25,
+      "anchor": "spring.profiles.active=h2,spring-data-jpa"
+    },
+    "off": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 52,
+      "end": 52,
+      "anchor": "petclinic.security.enable=false"
+    },
+    "allow": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java",
+      "start": 15,
+      "end": 26,
+      "anchor": ".anyRequest().permitAll()"
+    },
+    "auth": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 18,
+      "end": 21,
+      "anchor": "@EnableMethodSecurity(prePostEnabled = true) // Enable @PreAuthorize method-level security"
+    },
+    "basic": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 34,
+      "end": 42,
+      "anchor": ".httpBasic(Customizer.withDefaults());"
+    },
+    "checkroles": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 45,
+      "end": 52,
+      "anchor": ".authoritiesByUsernameQuery(\"select username,role from roles where username=?\");"
+    },
+    "roles": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/Roles.java",
+      "start": 5,
+      "end": 11,
+      "anchor": "public final String OWNER_ADMIN = \"ROLE_OWNER_ADMIN\";"
+    },
+    "user": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/UserRestControllerV1.java",
+      "start": 46,
+      "end": 53,
+      "anchor": "public ResponseEntity<UserDto> addUser(UserDto userDto) {"
+    },
+    "saveuser": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/UserServiceImpl.java",
+      "start": 18,
+      "end": 34,
+      "anchor": "throw new IllegalArgumentException(\"User must have at least a role set!\");"
+    },
+    "jdbcuser": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcUserRepositoryImpl.java",
+      "start": 35,
+      "end": 46,
+      "anchor": "updateUserRoles(user);"
+    },
+    "member": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/User.java",
+      "start": 27,
+      "end": 32,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"user\", fetch = FetchType.EAGER)"
+    },
+    "dbrole": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataUserRepository.java",
+      "start": 8,
+      "end": 11,
+      "anchor": "public interface SpringDataUserRepository extends UserRepository, Repository<User, String>  {"
+    },
+    "errbody": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 63,
+      "end": 70,
+      "anchor": "problemDetail.setProperty(\"schemaValidationErrors\", List.<ValidationMessageDto>of());"
+    },
+    "badinput": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 117,
+      "end": 126,
+      "anchor": "HttpStatus status = HttpStatus.BAD_REQUEST;"
+    },
+    "reject": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 134,
+      "end": 147,
+      "anchor": "detail.setProperty(\"schemaValidationErrors\", schemaValidationErrors);"
+    },
+    "general": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 80,
+      "end": 86,
+      "anchor": "HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;"
+    },
+    "integrity": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 97,
+      "end": 107,
+      "anchor": "HttpStatus status = HttpStatus.NOT_FOUND;"
+    },
+    "uierror": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 48,
+      "end": 65,
+      "anchor": "const errorsHeader = error.headers.get('errors');"
+    },
+    "env": {
+      "repo": "client",
+      "path": "src/environments/environment.ts",
+      "start": 24,
+      "end": 27,
+      "anchor": "REST_API_URL: 'http://localhost:9966/petclinic/api/'"
+    },
+    "prod": {
+      "repo": "client",
+      "path": "src/environments/environment.prod.ts",
+      "start": 23,
+      "end": 26,
+      "anchor": "REST_API_URL: 'http://localhost:9966/petclinic/api/'"
+    },
+    "oroutes": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 36,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "obrowse": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 40,
+      "end": 49,
+      "anchor": "? this.ownerService.getOwners()"
+    },
+    "osearch": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 51,
+      "end": 56,
+      "anchor": "this.searchByLastName(this.search().lastName);"
+    },
+    "oreload": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 72,
+      "end": 77,
+      "anchor": "this.ownersResource.reload();"
+    },
+    "ofind": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 23,
+      "end": 35,
+      "anchor": "<button type=\"submit\" class=\"btn btn-secondary\">Find Owner</button>"
+    },
+    "oempty": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 37,
+      "end": 41,
+      "anchor": "<div>No owners with LastName starting with \"{{searchForm.lastName().value()}}\"</div>"
+    },
+    "orows": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "start": 53,
+      "end": 65,
+      "anchor": "<td class=\"ownerFullName\"><a routerLink=\"/owners/{{owner.id}}\" routerLinkActive=\"active\""
+    },
+    "oselect": {
+      "repo": "client",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "start": 64,
+      "end": 70,
+      "anchor": "this.router.navigate(['/owners', owner.id]);"
+    },
+    "oinfo": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 28,
+      "end": 45,
+      "anchor": "<td>{{ owner().telephone }}</td>"
+    },
+    "oactions": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 49,
+      "end": 55,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addPet(owner())\">Add New Pet</button>"
+    },
+    "opets": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 55,
+      "end": 61,
+      "anchor": "@for (pet of owner().pets; track pet.id) {"
+    },
+    "oread": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "onext": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 59,
+      "end": 65,
+      "anchor": "this.router.navigate(['/owners', owner.id, 'pets', 'add']);"
+    },
+    "osvc": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 46,
+      "end": 55,
+      "anchor": ".get<Owner>(this.entityUrl + '/' + ownerId)"
+    },
+    "owrite": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 58,
+      "end": 68,
+      "anchor": ".post<Owner>(this.entityUrl, owner)"
+    },
+    "oquery": {
+      "repo": "client",
+      "path": "src/app/owners/owner.service.ts",
+      "start": 77,
+      "end": 84,
+      "anchor": "url += '?lastName=' + lastName;"
+    },
+    "oadd": {
+      "repo": "client",
+      "path": "src/app/owners/owner-add/owner-add.component.ts",
+      "start": 44,
+      "end": 59,
+      "anchor": "await firstValueFrom(this.ownerService.addOwner({id: null, ...this.owner()} as Owner));"
+    },
+    "oaddbtn": {
+      "repo": "client",
+      "path": "src/app/owners/owner-add/owner-add.component.html",
+      "start": 118,
+      "end": 121,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"ownerForm().invalid()\">Add Owner</button>"
+    },
+    "oedit": {
+      "repo": "client",
+      "path": "src/app/owners/owner-edit/owner-edit.component.ts",
+      "start": 66,
+      "end": 83,
+      "anchor": "await firstValueFrom(this.ownerService.updateOwner(this.id(), owner));"
+    },
+    "oeditbtn": {
+      "repo": "client",
+      "path": "src/app/owners/owner-edit/owner-edit.component.html",
+      "start": 118,
+      "end": 121,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"ownerForm().invalid()\">Update Owner</button>"
+    },
+    "oval": {
+      "repo": "client",
+      "path": "src/app/owners/owner-form.ts",
+      "start": 27,
+      "end": 39,
+      "anchor": "required(path.telephone);"
+    },
+    "olist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 73,
+      "end": 86,
+      "anchor": "public ResponseEntity<List<OwnerDto>> listOwners(String lastName) {"
+    },
+    "osingle": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 88,
+      "end": 96,
+      "anchor": "public ResponseEntity<OwnerDto> getOwner(Integer ownerId) {"
+    },
+    "ocreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 98,
+      "end": 107,
+      "anchor": "public ResponseEntity<OwnerDto> addOwner(OwnerFieldsDto ownerFieldsDto) {"
+    },
+    "oupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 109,
+      "end": 123,
+      "anchor": "public ResponseEntity<OwnerDto> updateOwner(Integer ownerId, OwnerFieldsDto ownerFieldsDto) {"
+    },
+    "odelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 125,
+      "end": 135,
+      "anchor": "public ResponseEntity<OwnerDto> deleteOwner(Integer ownerId) {"
+    },
+    "opage": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/OwnerRestControllerV2.java",
+      "start": 31,
+      "end": 40,
+      "anchor": "public ResponseEntity<OwnerPageDto> listOwnersPage(String lastName, Integer page, Integer size) {"
+    },
+    "ofilter": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 39,
+      "end": 47,
+      "anchor": "@Query(\"SELECT DISTINCT owner FROM Owner owner left join fetch owner.pets WHERE owner.lastName LIKE :lastName%\")"
+    },
+    "ofetch": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataOwnerRepository.java",
+      "start": 55,
+      "end": 57,
+      "anchor": "@Query(\"SELECT owner FROM Owner owner left join fetch owner.pets WHERE owner.id =:id\")"
+    },
+    "omap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/OwnerMapper.java",
+      "start": 18,
+      "end": 27,
+      "anchor": "OwnerDto toOwnerDto(Owner owner);"
+    },
+    "opersist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 50,
+      "end": 51,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"owner\", fetch = FetchType.EAGER)"
+    },
+    "odep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java",
+      "start": 215,
+      "end": 235,
+      "anchor": "List<Visit> visits = pet.getVisits();"
+    },
+    "proutes": {
+      "repo": "client",
+      "path": "src/app/pets/pets.routes.ts",
+      "start": 29,
+      "end": 42,
+      "anchor": "path: 'visits\\/add',"
+    },
+    "pbind": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 36,
+      "end": 42,
+      "anchor": "readonly pet = input.required<Pet>();"
+    },
+    "prow": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 23,
+      "end": 38,
+      "anchor": "<td>{{ pet().name }}</td>"
+    },
+    "pactions": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 41,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addVisit(pet())\">Add Visit</button>"
+    },
+    "pvisits": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 47,
+      "end": 49,
+      "anchor": "<app-visit-list [visits]=\"pet().visits\" />"
+    },
+    "pnext": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 44,
+      "end": 57,
+      "anchor": "this.router.navigate(['/pets', pet.id, 'visits', 'add']);"
+    },
+    "ptypes": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 54,
+      "end": 62,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "ptypeopt": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 70,
+      "end": 76,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "padd": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 81,
+      "end": 95,
+      "anchor": "await firstValueFrom(this.petService.addPet(pet));"
+    },
+    "pback": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 102,
+      "end": 104,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "paddbtn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 91,
+      "end": 92,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"petForm().invalid()\">Save Pet</button>"
+    },
+    "pload": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 54,
+      "end": 67,
+      "anchor": "stream: ({ params }) => this.petService.getPetById(params),"
+    },
+    "pedit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 92,
+      "end": 105,
+      "anchor": "await firstValueFrom(this.petService.updatePet(pet.id, pet));"
+    },
+    "preturn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 112,
+      "end": 114,
+      "anchor": "this.router.navigate(['/owners', owner.id]);"
+    },
+    "peditbtn": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 98,
+      "end": 99,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"petForm().invalid()\">Update Pet</button>"
+    },
+    "pageui": {
+      "repo": "client",
+      "path": "src/app/pets/pet-form.ts",
+      "start": 42,
+      "end": 55,
+      "anchor": "if (date.isBefore(minBirthDate(), 'day')) {"
+    },
+    "pageapi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/validation/PetAgeValidator.java",
+      "start": 17,
+      "end": 33,
+      "anchor": "if (birthDate.isBefore(today.minusYears(50))) {"
+    },
+    "psvc": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 47,
+      "end": 58,
+      "anchor": "return this.http.get<Pet>(this.entityUrl + '/' + petId)"
+    },
+    "ppost": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 61,
+      "end": 66,
+      "anchor": "const ownersUrl = environment.REST_API_URL + `owners/${ownerId}/pets`;"
+    },
+    "pput": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 70,
+      "end": 74,
+      "anchor": "return this.http.put<Pet>(this.entityUrl + '/' + petId, pet)"
+    },
+    "pdel": {
+      "repo": "client",
+      "path": "src/app/pets/pet.service.ts",
+      "start": 77,
+      "end": 81,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + petId)"
+    },
+    "powned": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 187,
+      "end": 198,
+      "anchor": "Pet pet = owner.getPet(petId);"
+    },
+    "pcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 137,
+      "end": 153,
+      "anchor": "public ResponseEntity<PetDto> addPetToOwner(Integer ownerId, PetFieldsDto petFieldsDto) {"
+    },
+    "pownedit": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 155,
+      "end": 170,
+      "anchor": "public ResponseEntity<Void> updateOwnersPet(Integer ownerId, Integer petId, PetFieldsDto petFieldsDto) {"
+    },
+    "pget": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 52,
+      "end": 60,
+      "anchor": "public ResponseEntity<PetDto> getPet(Integer petId) {"
+    },
+    "plist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 62,
+      "end": 70,
+      "anchor": "public ResponseEntity<List<PetDto>> listPets() {"
+    },
+    "ppage": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/PetRestControllerV2.java",
+      "start": 31,
+      "end": 39,
+      "anchor": "public ResponseEntity<PetPageDto> listPetsPage(Integer page, Integer size) {"
+    },
+    "pupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 73,
+      "end": 85,
+      "anchor": "public ResponseEntity<PetDto> updatePet(Integer petId, PetDto petDto) {"
+    },
+    "pdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 87,
+      "end": 96,
+      "anchor": "public ResponseEntity<PetDto> deletePet(Integer petId) {"
+    },
+    "pdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepositoryImpl.java",
+      "start": 36,
+      "end": 43,
+      "anchor": "this.em.createQuery(\"DELETE FROM Visit visit WHERE pet.id=\" + petId).executeUpdate();"
+    },
+    "pmap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+      "start": 19,
+      "end": 25,
+      "anchor": "@Mapping(source = \"owner.id\", target = \"ownerId\")"
+    },
+    "psave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 212,
+      "end": 217,
+      "anchor": "pet.setType(findPetTypeById(pet.getType().getId()));"
+    },
+    "prel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 41,
+      "end": 50,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.EAGER)"
+    },
+    "vorder": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 87,
+      "end": 91,
+      "anchor": "sortedVisits.sort(Comparator.comparing(Visit::getDate).reversed());"
+    },
+    "vroutes": {
+      "repo": "client",
+      "path": "src/app/visits/visits.routes.ts",
+      "start": 28,
+      "end": 33,
+      "anchor": "{path: 'visits', component: VisitListComponent},"
+    },
+    "vbind": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.ts",
+      "start": 37,
+      "end": 43,
+      "anchor": "protected readonly visitList = linkedSignal(() => this.visits() ?? []);"
+    },
+    "vrows": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 33,
+      "end": 40,
+      "anchor": "<td>{{ visit.description }}</td>"
+    },
+    "vempty": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 44,
+      "end": 46,
+      "anchor": "<p class=\"text-secondary mb-0\">No visits yet.</p>"
+    },
+    "vprior": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "start": 73,
+      "end": 80,
+      "anchor": "<app-visit-list [visits]=\"currentPet().visits\" />"
+    },
+    "vload": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 54,
+      "end": 64,
+      "anchor": "params: () => (this.petResource.hasValue() ? this.petResource.value().ownerId : undefined),"
+    },
+    "vadd": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 81,
+      "end": 94,
+      "anchor": "await firstValueFrom(this.visitService.addVisit(visit));"
+    },
+    "vback": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 101,
+      "end": 103,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "veditload": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 53,
+      "end": 67,
+      "anchor": "params: () => (this.visitResource.hasValue() ? this.visitResource.value().petId : undefined),"
+    },
+    "vedit": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 90,
+      "end": 102,
+      "anchor": "await firstValueFrom(this.visitService.updateVisit(visit.id, visit));"
+    },
+    "vreturn": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "start": 109,
+      "end": 111,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "veditbtn": {
+      "repo": "client",
+      "path": "src/app/visits/visit-edit/visit-edit.component.html",
+      "start": 73,
+      "end": 74,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"visitForm().invalid()\">Update Visit</button>"
+    },
+    "vdrop": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.ts",
+      "start": 46,
+      "end": 52,
+      "anchor": "this.visitList.update(visits => visits.filter(v => v !== visit));"
+    },
+    "vsvc": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 47,
+      "end": 58,
+      "anchor": "return this.http.get<Visit>(this.entityUrl + '/' + visitId)"
+    },
+    "vpost": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 61,
+      "end": 68,
+      "anchor": "const visitsUrl = environment.REST_API_URL + `owners/${ownerId}/pets/${petId}/visits`;"
+    },
+    "vput": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 71,
+      "end": 75,
+      "anchor": "return this.http.put<Visit>(this.entityUrl + '/' + visitId, visit)"
+    },
+    "vdel": {
+      "repo": "client",
+      "path": "src/app/visits/visit.service.ts",
+      "start": 78,
+      "end": 82,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + visitId)"
+    },
+    "vown": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 172,
+      "end": 184,
+      "anchor": "public ResponseEntity<VisitDto> addVisitToOwner(Integer ownerId, Integer petId, VisitFieldsDto visitFieldsDto) {"
+    },
+    "vlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 54,
+      "end": 62,
+      "anchor": "public ResponseEntity<List<VisitDto>> listVisits() {"
+    },
+    "vget": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 64,
+      "end": 72,
+      "anchor": "public ResponseEntity<VisitDto> getVisit( Integer visitId) {"
+    },
+    "vcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 74,
+      "end": 83,
+      "anchor": "public ResponseEntity<VisitDto> addVisit(VisitDto visitDto) {"
+    },
+    "vupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 85,
+      "end": 96,
+      "anchor": "public ResponseEntity<VisitDto> updateVisit(Integer visitId, VisitFieldsDto visitDto) {"
+    },
+    "vdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+      "start": 98,
+      "end": 108,
+      "anchor": "public ResponseEntity<VisitDto> deleteVisit(Integer visitId) {"
+    },
+    "vmap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/VisitMapper.java",
+      "start": 14,
+      "end": 26,
+      "anchor": "@Mapping(source = \"pet.id\", target = \"petId\")"
+    },
+    "vsave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 219,
+      "end": 224,
+      "anchor": "visitRepository.save(visit);"
+    },
+    "vrel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "start": 49,
+      "end": 51,
+      "anchor": "@JoinColumn(name = \"pet_id\")"
+    },
+    "vform": {
+      "repo": "client",
+      "path": "src/app/visits/visit-form.ts",
+      "start": 16,
+      "end": 21,
+      "anchor": "maxLength(path.description, 255);"
+    },
+    "vschema": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2198,
+      "end": 2212,
+      "anchor": "visits:"
+    },
+    "oschema": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2058,
+      "end": 2065,
+      "anchor": "pets:"
+    },
+    "dtroutes": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettypes.routes.ts",
+      "start": 28,
+      "end": 32,
+      "anchor": "{path: 'pettypes/add', component: PettypeAddComponent},"
+    },
+    "dtrow": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "start": 35,
+      "end": 43,
+      "anchor": "<input [id]=element_id [readonly]=\"true\" type=\"text\" class=\"form-control\" [value]=\"pettype.name\" />"
+    },
+    "dtform": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "start": 48,
+      "end": 58,
+      "anchor": "<app-pettype-add (newPetType)=\"onNewPettype($event)\">...</app-pettype-add>"
+    },
+    "dtload": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 19,
+      "end": 25,
+      "anchor": "stream: () => this.pettypeService.getPetTypes(),"
+    },
+    "dtremove": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 31,
+      "end": 35,
+      "anchor": "next: () => this.pettypes.update(pettypes => pettypes.filter(currentItem => currentItem.id !== pettype.id)),"
+    },
+    "dtappend": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 38,
+      "end": 44,
+      "anchor": "this.pettypes.update(pettypes => [...pettypes, newPetType]);"
+    },
+    "dtadd": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-add/pettype-add.component.ts",
+      "start": 26,
+      "end": 33,
+      "anchor": "this.pettypeService.addPetType({ id: null, name: this.pettype().name })"
+    },
+    "dtget": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 44,
+      "end": 54,
+      "anchor": "stream: ({ params }) => this.pettypeService.getPetTypeById(params),"
+    },
+    "dtedit": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 63,
+      "end": 70,
+      "anchor": "await firstValueFrom(this.pettypeService.updatePetType(pettype.id, pettype));"
+    },
+    "dtback": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 80,
+      "end": 82,
+      "anchor": "this.router.navigate(['/pettypes']);"
+    },
+    "dtlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 50,
+      "end": 58,
+      "anchor": "public ResponseEntity<List<PetTypeDto>> listPetTypes() {"
+    },
+    "dtread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 60,
+      "end": 68,
+      "anchor": "public ResponseEntity<PetTypeDto> getPetType(Integer petTypeId) {"
+    },
+    "dtcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 70,
+      "end": 78,
+      "anchor": "public ResponseEntity<PetTypeDto> addPetType(PetTypeFieldsDto petTypeFieldsDto) {"
+    },
+    "dtupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 80,
+      "end": 90,
+      "anchor": "public ResponseEntity<PetTypeDto> updatePetType(Integer petTypeId, PetTypeDto petTypeDto) {"
+    },
+    "dtdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 92,
+      "end": 102,
+      "anchor": "public ResponseEntity<PetTypeDto> deletePetType(Integer petTypeId) {"
+    },
+    "dtdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetTypeRepositoryImpl.java",
+      "start": 40,
+      "end": 53,
+      "anchor": "List<Pet> pets = this.em.createQuery(\"SELECT pet FROM Pet pet WHERE type.id=\" + petTypeId).getResultList();"
+    },
+    "dsroutes": {
+      "repo": "client",
+      "path": "src/app/specialties/specialties.routes.ts",
+      "start": 27,
+      "end": 32,
+      "anchor": "{path: 'specialties/:id/edit', component: SpecialtyEditComponent}"
+    },
+    "dsrow": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "start": 35,
+      "end": 43,
+      "anchor": "<input [id]=element_id [readonly]=\"true\" type=\"text\" class=\"form-control\" [value]=\"specialty.name\" />"
+    },
+    "dsform": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "start": 48,
+      "end": 58,
+      "anchor": "<app-specialty-add (newSpeciality)=\"onNewSpecialty($event)\">...</app-specialty-add>"
+    },
+    "dsload": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 41,
+      "end": 47,
+      "anchor": "stream: () => this.specService.getSpecialties(),"
+    },
+    "dsremove": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 53,
+      "end": 57,
+      "anchor": "next: () => this.specialties.update(specialties => specialties.filter(currentItem => currentItem.id !== specialty.id)),"
+    },
+    "dsappend": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 60,
+      "end": 66,
+      "anchor": "this.specialties.update(specialties => [...specialties, newSpecialty]);"
+    },
+    "dsadd": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-add/specialty-add.component.ts",
+      "start": 45,
+      "end": 53,
+      "anchor": "this.specialtyService.addSpecialty({ name: this.speciality().name } as Specialty)"
+    },
+    "dsget": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 44,
+      "end": 54,
+      "anchor": "stream: ({ params }) => this.specialtyService.getSpecialtyById(params),"
+    },
+    "dsedit": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 66,
+      "end": 73,
+      "anchor": "await firstValueFrom(this.specialtyService.updateSpecialty(specialty.id, specialty));"
+    },
+    "dsback": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 80,
+      "end": 82,
+      "anchor": "this.router.navigate(['/specialties']);"
+    },
+    "dslist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 52,
+      "end": 61,
+      "anchor": "public ResponseEntity<List<SpecialtyDto>> listSpecialties() {"
+    },
+    "dsread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 63,
+      "end": 71,
+      "anchor": "public ResponseEntity<SpecialtyDto> getSpecialty(Integer specialtyId) {"
+    },
+    "dscreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 73,
+      "end": 81,
+      "anchor": "public ResponseEntity<SpecialtyDto> addSpecialty(SpecialtyDto specialtyDto) {"
+    },
+    "dsupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 83,
+      "end": 93,
+      "anchor": "public ResponseEntity<SpecialtyDto> updateSpecialty(Integer specialtyId, SpecialtyDto specialtyDto) {"
+    },
+    "dsdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 95,
+      "end": 105,
+      "anchor": "public ResponseEntity<SpecialtyDto> deleteSpecialty(Integer specialtyId) {"
+    },
+    "dsdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataSpecialtyRepositoryImpl.java",
+      "start": 36,
+      "end": 42,
+      "anchor": "this.em.createNativeQuery(\"DELETE FROM vet_specialties WHERE specialty_id=\" + specId).executeUpdate();"
+    },
+    "dvroutes": {
+      "repo": "client",
+      "path": "src/app/vets/vets.routes.ts",
+      "start": 30,
+      "end": 34,
+      "anchor": "{path: 'vets/:id/edit', component: VetEditComponent, resolve: {vet: VetResolver, specs: SpecResolver}}"
+    },
+    "dvrows": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.html",
+      "start": 37,
+      "end": 51,
+      "anchor": "@for (spec of vet.specialties; track spec) {"
+    },
+    "dvlistui": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 39,
+      "end": 45,
+      "anchor": "stream: () => this.vetService.getVets(),"
+    },
+    "dvremove": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 50,
+      "end": 54,
+      "anchor": "next: () => this.vets.update(vets => vets.filter(currentItem => currentItem.id !== vet.id)),"
+    },
+    "dvnext": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 61,
+      "end": 67,
+      "anchor": "this.router.navigate(['/vets', vet.id, 'edit']);"
+    },
+    "dvoptions": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 65,
+      "end": 71,
+      "anchor": "<option [value]=\"spec.id\">{{ spec.name }}</option>"
+    },
+    "dvaddopts": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 46,
+      "end": 52,
+      "anchor": "stream: () => this.specialtyService.getSpecialties(),"
+    },
+    "dvadd": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 61,
+      "end": 68,
+      "anchor": "await firstValueFrom(this.vetService.addVet(vet));"
+    },
+    "dvhome": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 75,
+      "end": 77,
+      "anchor": "this.router.navigate(['/vets']);"
+    },
+    "dvmulti": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.html",
+      "start": 65,
+      "end": 73,
+      "anchor": "<mat-select [compareWith]=\"compareSpecFn\" id=\"spec\" [formField]=\"vetForm.specialties\" multiple>"
+    },
+    "dvget": {
+      "repo": "client",
+      "path": "src/app/vets/vet-resolver.ts",
+      "start": 34,
+      "end": 36,
+      "anchor": "return this.vetService.getVetById(Number(route.paramMap.get('id')));"
+    },
+    "dvgetopts": {
+      "repo": "client",
+      "path": "src/app/specialties/spec-resolver.ts",
+      "start": 34,
+      "end": 36,
+      "anchor": "return this.specialtyService.getSpecialties();"
+    },
+    "dvedit": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "start": 55,
+      "end": 64,
+      "anchor": "await firstValueFrom(this.vetService.updateVet(vet.id, vet));"
+    },
+    "dvback": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "start": 70,
+      "end": 76,
+      "anchor": "this.router.navigate(['/vets']);"
+    },
+    "dvlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 55,
+      "end": 63,
+      "anchor": "public ResponseEntity<List<VetDto>> listVets() {"
+    },
+    "dvread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 65,
+      "end": 73,
+      "anchor": "public ResponseEntity<VetDto> getVet(Integer vetId)  {"
+    },
+    "dvcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 75,
+      "end": 87,
+      "anchor": "public ResponseEntity<VetDto> addVet(VetDto vetDto) {"
+    },
+    "dvupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 89,
+      "end": 108,
+      "anchor": "public ResponseEntity<VetDto> updateVet(Integer vetId,VetDto vetDto)  {"
+    },
+    "dvdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 110,
+      "end": 120,
+      "anchor": "public ResponseEntity<VetDto> deleteVet(Integer vetId) {"
+    },
+    "dvrel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Vet.java",
+      "start": 36,
+      "end": 39,
+      "anchor": "@JoinTable(name = \"vet_specialties\", joinColumns = @JoinColumn(name = \"vet_id\"),"
+    },
+    "oops": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 33,
+      "end": 42,
+      "anchor": "operationId: failingRequest"
+    },
+    "apiuser": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1847,
+      "end": 1853,
+      "anchor": "operationId: addUser"
+    },
+    "apioadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 65,
+      "end": 71,
+      "anchor": "operationId: addOwner"
+    },
+    "apiolist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 97,
+      "end": 103,
+      "anchor": "operationId: listOwners"
+    },
+    "apiopage": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 139,
+      "end": 145,
+      "anchor": "operationId: listOwnersPage"
+    },
+    "apioget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 206,
+      "end": 212,
+      "anchor": "operationId: getOwner"
+    },
+    "apioedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 259,
+      "end": 265,
+      "anchor": "operationId: updateOwner"
+    },
+    "apiodel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 308,
+      "end": 314,
+      "anchor": "operationId: deleteOwner"
+    },
+    "apipadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 362,
+      "end": 368,
+      "anchor": "operationId: addPetToOwner"
+    },
+    "apipown": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 411,
+      "end": 417,
+      "anchor": "operationId: getOwnersPet"
+    },
+    "apipownedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 473,
+      "end": 479,
+      "anchor": "operationId: updateOwnersPet"
+    },
+    "apivown": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 528,
+      "end": 534,
+      "anchor": "operationId: addVisitToOwner"
+    },
+    "apiplist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 838,
+      "end": 844,
+      "anchor": "operationId: listPets"
+    },
+    "apippage": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 872,
+      "end": 878,
+      "anchor": "operationId: listPetsPage"
+    },
+    "apipget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 926,
+      "end": 932,
+      "anchor": "operationId: getPet"
+    },
+    "apipedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 979,
+      "end": 985,
+      "anchor": "operationId: updatePet"
+    },
+    "apipdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1039,
+      "end": 1045,
+      "anchor": "operationId: deletePet"
+    },
+    "apivlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1093,
+      "end": 1099,
+      "anchor": "operationId: listVisits"
+    },
+    "apivadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1126,
+      "end": 1132,
+      "anchor": "operationId: addVisit"
+    },
+    "apivget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1177,
+      "end": 1183,
+      "anchor": "operationId: getVisit"
+    },
+    "apivedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1230,
+      "end": 1236,
+      "anchor": "operationId: updateVisit"
+    },
+    "apivdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1290,
+      "end": 1296,
+      "anchor": "operationId: deleteVisit"
+    },
+    "apitlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 586,
+      "end": 592,
+      "anchor": "operationId: listPetTypes"
+    },
+    "apitadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 619,
+      "end": 625,
+      "anchor": "operationId: addPetType"
+    },
+    "apitget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 670,
+      "end": 676,
+      "anchor": "operationId: getPetType"
+    },
+    "apitedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 723,
+      "end": 729,
+      "anchor": "operationId: updatePetType"
+    },
+    "apitdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 783,
+      "end": 789,
+      "anchor": "operationId: deletePetType"
+    },
+    "apislist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1344,
+      "end": 1350,
+      "anchor": "operationId: listSpecialties"
+    },
+    "apisadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1377,
+      "end": 1383,
+      "anchor": "operationId: addSpecialty"
+    },
+    "apisget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1428,
+      "end": 1434,
+      "anchor": "operationId: getSpecialty"
+    },
+    "apisedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1481,
+      "end": 1487,
+      "anchor": "operationId: updateSpecialty"
+    },
+    "apisdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1541,
+      "end": 1547,
+      "anchor": "operationId: deleteSpecialty"
+    },
+    "apidlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1595,
+      "end": 1601,
+      "anchor": "operationId: listVets"
+    },
+    "apidadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1629,
+      "end": 1635,
+      "anchor": "operationId: addVet"
+    },
+    "apidget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1680,
+      "end": 1686,
+      "anchor": "operationId: getVet"
+    },
+    "apidedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1733,
+      "end": 1739,
+      "anchor": "operationId: updateVet"
+    },
+    "apiddel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1793,
+      "end": 1799,
+      "anchor": "operationId: deleteVet"
+    }
+  },
+  "tasks": [
+    {
+      "id": "owners",
+      "title": "主人档案、诊所入口与账号访问",
+      "scope": "梳理首页、菜单与未知路径，区分服务根路径、仅契约的示例错误和通用异常反馈。按配置核查账号、角色、认证和服务入口，勿把默认配置视为部署事实。覆盖主人列表、前缀搜索、分页、详情、建档、修改、删除，追查空结果与错误的显示差异、删除的关联影响。宠物和就诊的具体操作由 care 负责。待核实启用认证后的实际访问、生成的接口绑定及目录外的运行配置。",
+      "roots": [
+        {
+          "repo": "client",
+          "path": "src/app/app.component.css"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.component.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.config.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.routes.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/error.service.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/owners"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/parts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pets/pet-list/pet-list.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/visits/visit-list/visit-list.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/utils"
+        },
+        {
+          "repo": "client",
+          "path": "src/assets"
+        },
+        {
+          "repo": "client",
+          "path": "src/environments"
+        },
+        {
+          "repo": "client",
+          "path": "src/index.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/main.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/styles.css"
+        },
+        {
+          "repo": "client",
+          "path": "src/tsconfig.app.json"
+        },
+        {
+          "repo": "client",
+          "path": "src/typings.d.ts"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/config"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/mapper"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/model"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/repository"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/advice"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/RootRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/UserRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/OwnerRestControllerV2.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/package-info.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/security"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/service"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/util"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/resources"
+        }
+      ],
+      "features": [
+        {
+          "domain": "诊所访问",
+          "name": "应用入口与导航",
+          "capabilities": [
+            {
+              "id": "host.owners.home",
+              "name": "进入欢迎页并切换业务菜单",
+              "refs": [
+                "nav",
+                "routes",
+                "welcome",
+                "ownmenu",
+                "vetmenu",
+                "dictmenu"
+              ]
+            },
+            {
+              "id": "host.owners.missing",
+              "name": "访问未知页面时查看未找到提示",
+              "refs": [
+                "routes",
+                "notfound"
+              ]
+            },
+            {
+              "id": "host.owners.apihelp",
+              "name": "从服务根路径进入接口说明页",
+              "refs": [
+                "root",
+                "swagger",
+                "profile"
+              ]
+            },
+            {
+              "id": "host.owners.dbconsole",
+              "name": "定位 H2 配置下声明的数据库控制台入口",
+              "refs": [
+                "profile",
+                "console"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "诊所访问",
+          "name": "账号与角色权限",
+          "capabilities": [
+            {
+              "id": "host.owners.account",
+              "name": "通过接口保存用户、启用标志与角色",
+              "refs": [
+                "apiuser",
+                "user",
+                "saveuser",
+                "member",
+                "dbrole",
+                "jdbcuser"
+              ]
+            },
+            {
+              "id": "host.owners.access",
+              "name": "按认证开关和账号角色访问受控接口",
+              "refs": [
+                "off",
+                "allow",
+                "auth",
+                "basic",
+                "checkroles",
+                "roles",
+                "user",
+                "olist",
+                "dvlist",
+                "dtlist"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "诊所访问",
+          "name": "请求异常反馈",
+          "capabilities": [
+            {
+              "id": "host.owners.failure",
+              "name": "获取请求校验、数据约束或其他异常的反馈",
+              "refs": [
+                "errbody",
+                "badinput",
+                "reject",
+                "general",
+                "integrity",
+                "uierror",
+                "env",
+                "prod"
+              ]
+            },
+            {
+              "id": "host.owners.sample",
+              "name": "请求示例错误响应（仅契约声明）",
+              "refs": [
+                "oops"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "主人档案",
+          "name": "主人查找与联络信息",
+          "capabilities": [
+            {
+              "id": "host.owners.list",
+              "name": "浏览主人、联络信息与名下宠物名单",
+              "refs": [
+                "ownmenu",
+                "obrowse",
+                "orows",
+                "osvc",
+                "apiolist",
+                "olist"
+              ]
+            },
+            {
+              "id": "host.owners.search",
+              "name": "按姓氏前缀查找主人并辨认空结果",
+              "refs": [
+                "ofind",
+                "osearch",
+                "oreload",
+                "oempty",
+                "oquery",
+                "apiolist",
+                "olist",
+                "ofilter"
+              ]
+            },
+            {
+              "id": "host.owners.page",
+              "name": "通过接口分页查询全部或指定姓氏前缀的主人",
+              "refs": [
+                "apiopage",
+                "opage",
+                "ofilter"
+              ]
+            },
+            {
+              "id": "host.owners.detail",
+              "name": "查看指定主人的联络资料、宠物与就诊概况",
+              "refs": [
+                "oroutes",
+                "oread",
+                "osvc",
+                "apioget",
+                "osingle",
+                "ofetch",
+                "oinfo",
+                "opets",
+                "prow",
+                "pvisits",
+                "vrows",
+                "oschema"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "主人档案",
+          "name": "主人资料维护",
+          "capabilities": [
+            {
+              "id": "host.owners.create",
+              "name": "填写联络资料为主人建档",
+              "refs": [
+                "ownmenu",
+                "oaddbtn",
+                "oval",
+                "oadd",
+                "owrite",
+                "apioadd",
+                "ocreate",
+                "omap"
+              ]
+            },
+            {
+              "id": "host.owners.edit",
+              "name": "更正主人姓名、地址或电话",
+              "refs": [
+                "oactions",
+                "oeditbtn",
+                "oedit",
+                "owrite",
+                "apioedit",
+                "oupdate"
+              ]
+            },
+            {
+              "id": "host.owners.delete",
+              "name": "通过接口删除主人档案并核查关联记录影响",
+              "refs": [
+                "apiodel",
+                "odelete",
+                "opersist",
+                "prel",
+                "odep"
+              ]
+            }
+          ]
+        }
+      ],
+      "journeys": [
+        {
+          "id": "host.owners.findprofile",
+          "goal": "按姓氏前缀找到目标主人，打开详情核对联系信息与名下宠物",
+          "refs": [
+            "ownmenu",
+            "ofind",
+            "osearch",
+            "oquery",
+            "olist",
+            "ofilter",
+            "orows",
+            "oselect",
+            "oread",
+            "osingle",
+            "oinfo",
+            "opets"
+          ]
+        },
+        {
+          "id": "host.owners.register",
+          "goal": "新建主人后在重新加载的名单中辨认本次登记的联系资料",
+          "refs": [
+            "ownmenu",
+            "oaddbtn",
+            "oadd",
+            "owrite",
+            "ocreate",
+            "oroutes",
+            "obrowse",
+            "osvc",
+            "olist",
+            "orows"
+          ]
+        },
+        {
+          "id": "host.owners.correct",
+          "goal": "修改选定主人的联络资料，返回同一主人详情核对变更",
+          "refs": [
+            "orows",
+            "oread",
+            "oactions",
+            "onext",
+            "oeditbtn",
+            "oedit",
+            "owrite",
+            "oupdate",
+            "oroutes",
+            "osvc",
+            "osingle",
+            "oinfo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "宠物档案与就诊记录",
+      "scope": "按主人、宠物和就诊编号逐步核查详情页、宠物资料及历次就诊，涵盖独立与嵌套接口、分页和未列入菜单的路由。核实日期、类型、关联装载和删除范围。新增和编辑均追至主人详情重读以及目标宠物下的可见字段，区分本地移除。待核实独立路由缺失父输入、跨对象归属校验差异、主人数据未加载即返回及同名或同日记录的辨认限制。",
+      "roots": [
+        {
+          "repo": "client",
+          "path": "src/app/app.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.config.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.routes.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/error.service.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/owners"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pets"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pettypes/pettype.service.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/utils"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/visits"
+        },
+        {
+          "repo": "client",
+          "path": "src/environments"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/mapper"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/model"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/repository"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/advice"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/OwnerRestControllerV2.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v2/PetRestControllerV2.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/validation"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/security"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/service"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/resources"
+        }
+      ],
+      "features": [
+        {
+          "domain": "宠物档案",
+          "name": "宠物查阅",
+          "capabilities": [
+            {
+              "id": "host.care.byperson",
+              "name": "从主人详情查看名下宠物的名字、生日与类型",
+              "refs": [
+                "opets",
+                "oread",
+                "osingle",
+                "ofetch",
+                "opersist",
+                "pbind",
+                "prow",
+                "proutes"
+              ]
+            },
+            {
+              "id": "host.care.listpets",
+              "name": "通过接口列出全部宠物",
+              "refs": [
+                "apiplist",
+                "plist",
+                "psvc",
+                "proutes",
+                "pbind"
+              ]
+            },
+            {
+              "id": "host.care.pagepets",
+              "name": "通过接口分页查询宠物",
+              "refs": [
+                "apippage",
+                "ppage"
+              ]
+            },
+            {
+              "id": "host.care.getpet",
+              "name": "按宠物编号读取档案及关联的主人编号",
+              "refs": [
+                "apipget",
+                "pget",
+                "pmap",
+                "psvc",
+                "pload"
+              ]
+            },
+            {
+              "id": "host.care.ownedpet",
+              "name": "通过接口在指定主人名下查找一只宠物",
+              "refs": [
+                "apipown",
+                "powned",
+                "opersist"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "宠物档案",
+          "name": "宠物登记与维护",
+          "capabilities": [
+            {
+              "id": "host.care.addpet",
+              "name": "为指定主人登记宠物并选择类型",
+              "refs": [
+                "oactions",
+                "onext",
+                "oroutes",
+                "ptypes",
+                "ptypeopt",
+                "paddbtn",
+                "padd",
+                "ppost",
+                "apipadd",
+                "pcreate",
+                "psave",
+                "pageui",
+                "pageapi"
+              ]
+            },
+            {
+              "id": "host.care.editpet",
+              "name": "按宠物编号修改名称、生日或类型",
+              "refs": [
+                "pactions",
+                "pnext",
+                "pload",
+                "peditbtn",
+                "pedit",
+                "pput",
+                "apipedit",
+                "pupdate",
+                "psave"
+              ]
+            },
+            {
+              "id": "host.care.editowned",
+              "name": "通过主人及宠物双编号接口修改宠物资料",
+              "refs": [
+                "apipownedit",
+                "pownedit",
+                "psave",
+                "powned"
+              ]
+            },
+            {
+              "id": "host.care.deletepet",
+              "name": "删除宠物并核查关联就诊的影响",
+              "refs": [
+                "pactions",
+                "pnext",
+                "pdel",
+                "apipdel",
+                "pdelete",
+                "pdep",
+                "prow"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "就诊记录",
+          "name": "就诊历史查阅",
+          "capabilities": [
+            {
+              "id": "host.care.history",
+              "name": "在主人详情或登记就诊时查看指定宠物的历次就诊",
+              "refs": [
+                "opets",
+                "pvisits",
+                "vprior",
+                "vbind",
+                "vrows",
+                "vempty",
+                "vorder",
+                "vschema"
+              ]
+            },
+            {
+              "id": "host.care.listvisits",
+              "name": "通过接口列出全部就诊记录",
+              "refs": [
+                "apivlist",
+                "vlist",
+                "vsvc",
+                "vroutes",
+                "vbind"
+              ]
+            },
+            {
+              "id": "host.care.getvisit",
+              "name": "按就诊编号读取日期、说明及关联宠物编号",
+              "refs": [
+                "apivget",
+                "vget",
+                "vmap",
+                "vsvc",
+                "veditload"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "就诊记录",
+          "name": "就诊登记与维护",
+          "capabilities": [
+            {
+              "id": "host.care.addvisit",
+              "name": "为选定主人的宠物登记就诊日期和说明",
+              "refs": [
+                "pactions",
+                "pnext",
+                "proutes",
+                "vload",
+                "vprior",
+                "vform",
+                "vadd",
+                "vpost",
+                "apivown",
+                "vown",
+                "vsave"
+              ]
+            },
+            {
+              "id": "host.care.postvisit",
+              "name": "通过独立就诊接口按宠物编号登记就诊",
+              "refs": [
+                "apivadd",
+                "vcreate",
+                "vmap",
+                "vrel",
+                "vsave"
+              ]
+            },
+            {
+              "id": "host.care.editvisit",
+              "name": "更正一次就诊的日期或说明",
+              "refs": [
+                "vrows",
+                "vbind",
+                "vroutes",
+                "veditload",
+                "veditbtn",
+                "vedit",
+                "vput",
+                "apivedit",
+                "vupdate"
+              ]
+            },
+            {
+              "id": "host.care.deletevisit",
+              "name": "删除选定的就诊记录",
+              "refs": [
+                "vrows",
+                "vdrop",
+                "vdel",
+                "apivdel",
+                "vdelete",
+                "vempty"
+              ]
+            }
+          ]
+        }
+      ],
+      "journeys": [
+        {
+          "id": "host.care.registerpet",
+          "goal": "从主人详情登记宠物，返回后在该主人名下核对名称、生日和类型",
+          "refs": [
+            "oactions",
+            "onext",
+            "oroutes",
+            "bind",
+            "ptypes",
+            "ptypeopt",
+            "paddbtn",
+            "padd",
+            "ppost",
+            "pcreate",
+            "psave",
+            "pback",
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "opersist",
+            "omap",
+            "opets",
+            "prow"
+          ]
+        },
+        {
+          "id": "host.care.correctpet",
+          "goal": "修改所选宠物的资料，回到所属主人详情核对同一宠物",
+          "refs": [
+            "opets",
+            "pactions",
+            "pnext",
+            "proutes",
+            "pload",
+            "pget",
+            "pmap",
+            "peditbtn",
+            "pedit",
+            "pput",
+            "pupdate",
+            "preturn",
+            "oread",
+            "osingle",
+            "ofetch",
+            "prow"
+          ]
+        },
+        {
+          "id": "host.care.recordvisit",
+          "goal": "选定宠物并登记一次就诊，返回主人详情核对该宠物下的日期和说明",
+          "refs": [
+            "opets",
+            "pactions",
+            "pnext",
+            "proutes",
+            "bind",
+            "vload",
+            "psvc",
+            "pget",
+            "pmap",
+            "vprior",
+            "vadd",
+            "vpost",
+            "vown",
+            "vsave",
+            "vrel",
+            "vback",
+            "oroutes",
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "opersist",
+            "omap",
+            "prel",
+            "vschema",
+            "pvisits",
+            "vbind",
+            "vrows"
+          ]
+        },
+        {
+          "id": "host.care.correctvisit",
+          "goal": "更正一条就诊记录，按该记录所属宠物与主人返回详情核对",
+          "refs": [
+            "opets",
+            "pvisits",
+            "vrows",
+            "vbind",
+            "vroutes",
+            "veditload",
+            "vget",
+            "vmap",
+            "pget",
+            "pmap",
+            "veditbtn",
+            "vedit",
+            "vput",
+            "vupdate",
+            "vreturn",
+            "oroutes",
+            "oread",
+            "osvc",
+            "osingle",
+            "ofetch",
+            "opersist",
+            "prel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "兽医名录、专科与宠物类型",
+      "scope": "追踪兽医、专科、宠物类型三个目录的列表、单项读取和增改删，覆盖菜单、嵌入表单及独立路由。区分新增本地追加、编辑后重读和删除关联影响。追到专科在兽医表单中的单选与多选、宠物类型在登记页的消费。待核实按名称匹配歧义、启用认证后的读写角色、不同存储配置下的删除效果。",
+      "roots": [
+        {
+          "repo": "client",
+          "path": "src/app/app.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.config.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/app.routes.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/error.service.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/owners/owner-detail/owner-detail.component.html"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/owners/owner-detail/owner-detail.component.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/owners/owners.routes.ts"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pets/pet-add"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pets/pet-edit"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/pettypes"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/specialties"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/utils"
+        },
+        {
+          "repo": "client",
+          "path": "src/app/vets"
+        },
+        {
+          "repo": "client",
+          "path": "src/environments"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/mapper"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/model"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/repository"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/advice"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/security"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/java/org/springframework/samples/petclinic/service"
+        },
+        {
+          "repo": "service",
+          "path": "src/main/resources"
+        }
+      ],
+      "features": [
+        {
+          "domain": "兽医管理",
+          "name": "兽医名录",
+          "capabilities": [
+            {
+              "id": "host.catalog.listvets",
+              "name": "浏览兽医姓名和专科",
+              "refs": [
+                "vetmenu",
+                "dvlistui",
+                "dvrows",
+                "apidlist",
+                "dvlist"
+              ]
+            },
+            {
+              "id": "host.catalog.getvet",
+              "name": "按编号读取兽医档案和已选专科",
+              "refs": [
+                "dvroutes",
+                "dvget",
+                "dvgetopts",
+                "apidget",
+                "dvread",
+                "dvrel"
+              ]
+            },
+            {
+              "id": "host.catalog.addvet",
+              "name": "登记兽医并选配专科",
+              "refs": [
+                "dvoptions",
+                "dvaddopts",
+                "dvadd",
+                "apidadd",
+                "dvcreate"
+              ]
+            },
+            {
+              "id": "host.catalog.editvet",
+              "name": "修改兽医姓名与所选专科组合",
+              "refs": [
+                "dvmulti",
+                "dvedit",
+                "apidedit",
+                "dvupdate"
+              ]
+            },
+            {
+              "id": "host.catalog.deletevet",
+              "name": "移除兽医档案",
+              "refs": [
+                "dvrows",
+                "dvremove",
+                "apiddel",
+                "dvdelete"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "兽医管理",
+          "name": "专科目录",
+          "capabilities": [
+            {
+              "id": "host.catalog.listspec",
+              "name": "查看专科目录与可选专科",
+              "refs": [
+                "dictmenu",
+                "dsload",
+                "dsrow",
+                "apislist",
+                "dslist",
+                "dvoptions"
+              ]
+            },
+            {
+              "id": "host.catalog.getspec",
+              "name": "按编号读取专科名称",
+              "refs": [
+                "dsroutes",
+                "dsget",
+                "apisget",
+                "dsread"
+              ]
+            },
+            {
+              "id": "host.catalog.addspec",
+              "name": "新增专科",
+              "refs": [
+                "dsform",
+                "dsadd",
+                "dsappend",
+                "apisadd",
+                "dscreate"
+              ]
+            },
+            {
+              "id": "host.catalog.editspec",
+              "name": "更改专科名称",
+              "refs": [
+                "dsrow",
+                "dsedit",
+                "apisedit",
+                "dsupdate"
+              ]
+            },
+            {
+              "id": "host.catalog.deletespec",
+              "name": "删除专科并核查兽医关联",
+              "refs": [
+                "dsremove",
+                "apisdel",
+                "dsdelete",
+                "dsdep"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "宠物档案",
+          "name": "宠物类型目录",
+          "capabilities": [
+            {
+              "id": "host.catalog.listtypes",
+              "name": "浏览宠物类型与可选类型",
+              "refs": [
+                "dictmenu",
+                "dtload",
+                "dtrow",
+                "apitlist",
+                "dtlist",
+                "ptypeopt"
+              ]
+            },
+            {
+              "id": "host.catalog.gettype",
+              "name": "按编号读取宠物类型",
+              "refs": [
+                "dtroutes",
+                "dtget",
+                "apitget",
+                "dtread"
+              ]
+            },
+            {
+              "id": "host.catalog.addtype",
+              "name": "新增宠物类型",
+              "refs": [
+                "dtform",
+                "dtadd",
+                "dtappend",
+                "apitadd",
+                "dtcreate",
+                "dtroutes"
+              ]
+            },
+            {
+              "id": "host.catalog.edittype",
+              "name": "更改宠物类型名称",
+              "refs": [
+                "dtrow",
+                "dtedit",
+                "apitedit",
+                "dtupdate"
+              ]
+            },
+            {
+              "id": "host.catalog.deletetype",
+              "name": "删除宠物类型并核查宠物和就诊关联",
+              "refs": [
+                "dtremove",
+                "apitdel",
+                "dtdelete",
+                "dtdep"
+              ]
+            }
+          ]
+        }
+      ],
+      "journeys": [
+        {
+          "id": "host.catalog.registervet",
+          "goal": "选择专科登记兽医，返回名录核对姓名与专科",
+          "refs": [
+            "vetmenu",
+            "dvaddopts",
+            "dvoptions",
+            "dvadd",
+            "dvcreate",
+            "dvhome",
+            "dvlistui",
+            "dvlist",
+            "dvrows"
+          ]
+        },
+        {
+          "id": "host.catalog.revisevet",
+          "goal": "更改兽医的专科组合并在名录核对",
+          "refs": [
+            "dvrows",
+            "dvnext",
+            "dvroutes",
+            "dvget",
+            "dvgetopts",
+            "dvmulti",
+            "dvedit",
+            "dvupdate",
+            "dvback",
+            "dvlistui",
+            "dvlist"
+          ]
+        },
+        {
+          "id": "host.catalog.usespec",
+          "goal": "新增专科后在登记兽医时查找新选项",
+          "refs": [
+            "dsform",
+            "dsadd",
+            "dscreate",
+            "dsappend",
+            "vetmenu",
+            "dvaddopts",
+            "dslist",
+            "dvoptions"
+          ]
+        },
+        {
+          "id": "host.catalog.renamespec",
+          "goal": "修改专科名称后在重新加载的目录核对",
+          "refs": [
+            "dsrow",
+            "dsget",
+            "dsedit",
+            "dsupdate",
+            "dsback",
+            "dsload",
+            "dslist"
+          ]
+        },
+        {
+          "id": "host.catalog.usetype",
+          "goal": "新增宠物类型后在主人名下登记宠物时查找新选项",
+          "refs": [
+            "dtform",
+            "dtadd",
+            "dtcreate",
+            "dtappend",
+            "oactions",
+            "onext",
+            "oroutes",
+            "ptypes",
+            "dtlist",
+            "ptypeopt"
+          ]
+        },
+        {
+          "id": "host.catalog.renametype",
+          "goal": "修改宠物类型后在重新加载的目录核对",
+          "refs": [
+            "dtrow",
+            "dtget",
+            "dtedit",
+            "dtupdate",
+            "dtback",
+            "dtload",
+            "dtlist"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3858 @@
+{
+  "format": "revision.v1",
+  "task": "lifecycle",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "b4771f6f456ae00a13047d36f07b9aab6f2cb0553e891be2889eb2923c265932",
+  "inspection_digest": "291df430d4ad2a9caec72b338e2488d37ec7ae613b2c6e0013b0715ae4faeb06",
+  "sources": {
+    "emailPolicy": {
+      "repo": "site",
+      "path": "app/pkg/validate/general.go",
+      "start": 22,
+      "end": 38,
+      "anchor": "func Email(ctx context.Context, email string) []string {"
+    },
+    "terms": {
+      "repo": "site",
+      "path": "app/pkg/env/env.go",
+      "start": 239,
+      "end": 263,
+      "anchor": "func LegalURL(file string) string {"
+    },
+    "legalPage": {
+      "repo": "site",
+      "path": "app/handlers/common.go",
+      "start": 38,
+      "end": 55,
+      "anchor": "func LegalPage(title, file string) web.HandlerFunc {"
+    },
+    "expiredPage": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 252,
+      "end": 284,
+      "anchor": "func (c *Context) NotFound() error {"
+    },
+    "genericError": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 285,
+      "end": 310,
+      "anchor": "if renderErr := c.Page(http.StatusInternalServerError, Props{"
+    },
+    "window": {
+      "repo": "site",
+      "path": "app/pkg/web/util/webutil.go",
+      "start": 44,
+      "end": 75,
+      "anchor": "// SetSignUpAuthCookie sets a temporary domain-wide Auth Token"
+    },
+    "transfer": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 34,
+      "end": 50,
+      "anchor": "cookie, err := c.Request.Cookie(web.CookieAuthName)"
+    },
+    "domain": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 133,
+      "end": 149,
+      "anchor": "if user != nil && c.Tenant() != nil && user.Tenant.ID == c.Tenant().ID {"
+    },
+    "query": {
+      "repo": "site",
+      "path": "app/pkg/dbx/dbx.go",
+      "start": 146,
+      "end": 159,
+      "anchor": "return wrap(err, \"failed to execute trx.Get\")"
+    },
+    "commit": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 140,
+      "end": 153,
+      "anchor": "if err := next(c); err != nil {"
+    },
+    "trying": {
+      "repo": "site",
+      "path": "public/pages/SignUp/PendingActivation.page.tsx",
+      "start": 7,
+      "end": 25,
+      "anchor": "const [isResending, setIsResending] = useState(false)"
+    },
+    "answered": {
+      "repo": "site",
+      "path": "public/pages/SignUp/PendingActivation.page.tsx",
+      "start": 44,
+      "end": 68,
+      "anchor": "{successMessage && ("
+    },
+    "status": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 46,
+      "end": 67,
+      "anchor": "func CreateTenant() web.HandlerFunc {"
+    },
+    "attach": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/attachment.go",
+      "start": 20,
+      "end": 48,
+      "anchor": "func setAttachments(ctx context.Context, c *cmd.SetAttachments) error {"
+    },
+    "blobSQL": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 56,
+      "end": 73,
+      "anchor": "func listBlobs(ctx context.Context, q *query.ListBlobs) error {"
+    },
+    "blobFS": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 52,
+      "end": 72,
+      "anchor": "func listBlobs(ctx context.Context, q *query.ListBlobs) error {"
+    },
+    "tenantFS": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 135,
+      "end": 143,
+      "anchor": "func basePath(ctx context.Context, segment string) string {"
+    },
+    "blobS3": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 76,
+      "end": 106,
+      "anchor": "func listBlobs(ctx context.Context, q *query.ListBlobs) error {"
+    },
+    "s3scope": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 173,
+      "end": 195,
+      "anchor": "func basePath(ctx context.Context, segment string) string {"
+    },
+    "wrap": {
+      "repo": "site",
+      "path": "app/pkg/errors/errors.go",
+      "start": 53,
+      "end": 57,
+      "anchor": "func wrap(err error, skip int, format string, a ...any) error {"
+    },
+    "s3pass": {
+      "repo": "site",
+      "path": "app/pkg/errors/errors.go",
+      "start": 28,
+      "end": 31,
+      "anchor": "// Wrap existing error with additional text"
+    },
+    "bill": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 49,
+      "end": 72,
+      "anchor": "func getStripeBillingState(ctx context.Context, q *query.GetStripeBillingState) error "
+    },
+    "counts": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/post.go",
+      "start": 41,
+      "end": 75,
+      "anchor": "agg_comments AS ("
+    },
+    "slugs": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/post.go",
+      "start": 28,
+      "end": 40,
+      "anchor": "sqlSelectPostsWhere = `\tWITH"
+    },
+    "joins": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/post.go",
+      "start": 94,
+      "end": 112,
+      "anchor": "d.number AS original_number,"
+    },
+    "publicTag": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/post.go",
+      "start": 543,
+      "end": 549,
+      "anchor": "func buildPostQuery(user *entity.User, filter string, moderationFilter string) string "
+    },
+    "team": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 36,
+      "end": 42,
+      "anchor": "func (u *User) IsCollaborator() bool {"
+    },
+    "signupfields": {
+      "repo": "site",
+      "path": "public/pages/SignUp/SignUp.page.tsx",
+      "start": 105,
+      "end": 152,
+      "anchor": "<h3 className=\"text-display mb-2\">1. Who are you?</h3>"
+    },
+    "endPage": {
+      "repo": "site",
+      "path": "app/handlers/danger_zone.go",
+      "start": 119,
+      "end": 132,
+      "anchor": "func CancelTenantDeletion() web.HandlerFunc {"
+    },
+    "old": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 206,
+      "end": 221,
+      "anchor": "func ResendSignUpEmail() web.HandlerFunc {"
+    },
+    "stored": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 324,
+      "end": 340,
+      "anchor": "func getPendingSignUpVerification(ctx context.Context, q *query.GetPendingSignUpVerifi"
+    },
+    "provider": {
+      "repo": "site",
+      "path": "app/models/entity/oauth.go",
+      "start": 8,
+      "end": 21,
+      "anchor": "TenantID  int"
+    },
+    "notice": {
+      "repo": "site",
+      "path": "app/jobs/delete_scheduled_tenants_job.go",
+      "start": 77,
+      "end": 80,
+      "anchor": "if tenant.DeletionCancelKey != \"\" {"
+    },
+    "raw": {
+      "repo": "site",
+      "path": "app/pkg/backup/export.go",
+      "start": 18,
+      "end": 32,
+      "anchor": "columnName := \"tenant_id\""
+    },
+    "linked": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 75,
+      "end": 101,
+      "anchor": "func activateStripeSubscription(ctx context.Context, c *cmd.ActivateStripeSubscription"
+    },
+    "unlink": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/billing.go",
+      "start": 116,
+      "end": 141,
+      "anchor": "func cancelStripeSubscription(ctx context.Context, c *cmd.CancelStripeSubscription) er"
+    },
+    "pricing": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 182,
+      "end": 195,
+      "anchor": "// Only activate the tenant if Stripe collected payment on the first invoice. Otherwis"
+    },
+    "signing": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 130,
+      "end": 156,
+      "anchor": "func SignUp() web.HandlerFunc {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.application",
+      "fields": {
+        "name": "建站申请",
+        "identity": [
+          "拟用子域名和本次身份"
+        ],
+        "attributes": [
+          "姓名、邮箱、站名、子域名初始为空。条款同意、子域名可用初始为否。",
+          "第三方建站使用 token。表单可显示外部姓名和邮箱。",
+          "表单同时传站名、子域名、条款选择和身份资料。可用性提示不控制 Confirm 按钮，身份由服务再次校验。"
+        ],
+        "states": [
+          "编辑中",
+          "提示可用",
+          "提示被占用或不合规则",
+          "提交成功"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "可用性查询并不保留名称，提交时再校验。"
+          },
+          {
+            "target_id": "host.oauth.obj.signup",
+            "description": "外部注册带回的身份填入建站申请，申请还需要站名等其他资料。"
+          },
+          {
+            "target_id": "host.settings.obj.document",
+            "description": "隐私和条款资料是否齐全，决定是否必须同意。"
+          }
+        ]
+      },
+      "refs": [
+        "start",
+        "send",
+        "checkui",
+        "form",
+        "inputs",
+        "signupfields",
+        "terms"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.site",
+      "fields": {
+        "name": "反馈站点",
+        "identity": [
+          "站点 id；通过子域名或自定义域名进入"
+        ],
+        "attributes": [
+          "name、subdomain、status、locale、created_at。",
+          "新建时公开、邮件登录及订阅源启用，禁止索引，内容审核未开启，自定义域名、邀请文案及自定义样式等为空。",
+          "可带 scheduled_deletion_at。是否预约与能否使用是不同字段。",
+          "语言初值来自实例配置。创建时使用站名和子域名，站点编号由保存结果分配。"
+        ],
+        "states": [
+          "Pending",
+          "Active",
+          "已删除"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.verification",
+            "description": "邮件新站按站点、用途和验证键定位。"
+          },
+          {
+            "target_id": "host.lifecycle.o.owner",
+            "description": "管理员集合决定当前所有者。"
+          },
+          {
+            "target_id": "host.lifecycle.o.schedule",
+            "description": "每个站点最多一组当前删除时间、申请人和撤销键。"
+          }
+        ]
+      },
+      "refs": [
+        "persist",
+        "read",
+        "create",
+        "activate",
+        "purge"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.legal",
+      "fields": {
+        "subject": "条款",
+        "layer": "服务",
+        "when": "服务初始化检查时，隐私和条款两份文档分别有外部地址或本地文件",
+        "effect": "两份都具备才要求同意。单份能访问不代表建站强制同意。检查结果保留供后续请求使用。"
+      },
+      "refs": [
+        "form",
+        "more",
+        "terms",
+        "legalPage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.name",
+      "fields": {
+        "subject": "姓名和邮箱长度",
+        "layer": "界面与服务",
+        "when": "填写申请人资料",
+        "effect": "页面姓名最多 100、邮箱 200。服务另拒绝姓名字节长度 >60，邮箱按小写处理。 服务将邮箱转小写后还会按 200 字节及邮箱格式校验。"
+      },
+      "refs": [
+        "form",
+        "identity",
+        "inputs",
+        "emailPolicy"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.email",
+      "fields": {
+        "capability_id": "host.lifecycle.email",
+        "context_id": "host.lifecycle.c.first",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "Sign up → Name、Email → Confirm",
+        "before": "申请人尚未完成本站注册。",
+        "input": "姓名、邮箱、站名、必要时子域名和条款同意",
+        "action": "填写资料，点击 Confirm，单站刷新或多站跳至新站。",
+        "after": "创建待激活站点并排队发送激活邮件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "接受申请",
+            "where": "浏览器",
+            "what": "单站点重新加载，多站点前往新站域名，保留原端口。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "姓名或邮箱缺失、条款或地址不满足",
+            "where": "建站表单",
+            "what": "收集服务错误，留在当前页。"
+          },
+          {
+            "outcome": "denied",
+            "when": "全局禁止创建",
+            "where": "创建请求",
+            "what": "找不到。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "create",
+            "detail": "写入初始设置和待激活状态。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "create",
+            "detail": "按本站创建注册验证信息。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "排队发送本站激活地址。"
+          },
+          {
+            "object_id": "host.lifecycle.o.application",
+            "access": "read",
+            "detail": "使用包含法律条款勾选在内的本次建站申请，提交时再次检查子域名。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.mode",
+          "host.lifecycle.r.who",
+          "host.lifecycle.r.name",
+          "host.lifecycle.r.address",
+          "host.lifecycle.r.legal",
+          "host.lifecycle.r.length",
+          "host.lifecycle.r.reserved",
+          "host.lifecycle.r.kind"
+        ]
+      },
+      "refs": [
+        "signup",
+        "send",
+        "form",
+        "action",
+        "inputs",
+        "identity",
+        "more",
+        "create",
+        "persist",
+        "email",
+        "mail",
+        "status",
+        "signupfields"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.social",
+      "fields": {
+        "capability_id": "host.lifecycle.social",
+        "context_id": "host.lifecycle.c.first",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "使用第三方身份返回 Sign up → Confirm",
+        "before": "申请人尚未完成本站注册。",
+        "input": "外部方式回传的 token 和建站资料",
+        "action": "确认 Hello 行身份后填写站名等，点击 Confirm。",
+        "after": "直接创建 Active 站点和外部身份绑定。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有效身份和站点资料",
+            "where": "站点",
+            "what": "按单站或多站登录流程跳转，直接进入可用站点。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "未能建立有效身份",
+            "where": "建站响应",
+            "what": "缺必要凭据时返回错误。"
+          },
+          {
+            "outcome": "failure",
+            "when": "能在表单展示资料但服务无法解析凭据",
+            "where": "建站响应",
+            "what": "进入通用错误处理，未进入新站创建。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "create",
+            "detail": "创建已激活站点。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "create",
+            "detail": "建立带外部身份的首个管理员。"
+          },
+          {
+            "object_id": "host.lifecycle.o.company",
+            "access": "publish",
+            "detail": "如启用则排队建公司。"
+          },
+          {
+            "object_id": "host.lifecycle.o.application",
+            "access": "read",
+            "detail": "表单发送其取得的第三方身份和本站基本资料。"
+          },
+          {
+            "object_id": "host.oauth.obj.signup",
+            "access": "read",
+            "detail": "服务另解析建站身份，以创建站内管理员。"
+          },
+          {
+            "object_id": "host.lifecycle.o.transfer",
+            "access": "create",
+            "detail": "多站点模式写入 5 分钟的浏览器过渡标志。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.who",
+          "host.lifecycle.r.address",
+          "host.lifecycle.r.legal",
+          "host.lifecycle.r.kind",
+          "host.lifecycle.r.public",
+          "host.lifecycle.r.session"
+        ]
+      },
+      "refs": [
+        "signup",
+        "start",
+        "form",
+        "create",
+        "identity",
+        "send",
+        "social",
+        "auth",
+        "persist",
+        "status",
+        "signupfields",
+        "window",
+        "transfer",
+        "domain",
+        "genericError"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.legal",
+      "fields": {
+        "from_id": "host.settings.terms",
+        "to_id": "host.lifecycle.email",
+        "kind": "启用条件",
+        "reason": "建站时是否需要勾选协议取决于两类法律资料，页面是否可打开只能说明对应单份来源。"
+      },
+      "refs": [
+        "terms",
+        "legalPage",
+        "signupfields",
+        "more"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.session",
+      "fields": {
+        "subject": "第三方建站后登录交接",
+        "layer": "浏览器与服务",
+        "when": "外部方式创建多站点，随后打开新站地址",
+        "effect": "建站使用的过渡登录标志有效期为 5 分钟。若没有本地登录标志，读取时清除过渡标志，核对用户归属当前站点后才建立站内登录。"
+      },
+      "refs": [
+        "social",
+        "window",
+        "transfer",
+        "domain"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.transfer",
+      "fields": {
+        "name": "建站后的临时登录状态",
+        "identity": [
+          "新站编号、首位管理员和当前浏览器"
+        ],
+        "attributes": [
+          "多站点注册成功后短暂存在，供跳转新域时优先读取已有站内会话之后使用。",
+          "前一步用于确认建站身份的凭据和这一步用于登录的状态分开。"
+        ],
+        "states": [
+          "待跳转",
+          "已取出",
+          "已过期",
+          "已转为站内登录"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.owner",
+            "description": "须与当前站点匹配的管理员。"
+          },
+          {
+            "target_id": "host.signin.obj.session",
+            "description": "正常衔接后浏览器可使用本站持久登录状态。"
+          }
+        ]
+      },
+      "refs": [
+        "social",
+        "window",
+        "transfer",
+        "domain",
+        "send"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.revisit",
+      "fields": {
+        "capability_id": "host.lifecycle.activate",
+        "context_id": "host.lifecycle.c.active",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "从外部建站成功跳转、从邮件激活返回或重开新站首页",
+        "before": "已从注册或激活操作返回本站。",
+        "input": "本次新建站点地址",
+        "action": "重开本站首页，核对登录身份及是否仍显示待激活页。",
+        "after": "已激活站点可继续进入首页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "已激活且会话有效",
+            "where": "本站首页",
+            "what": "不再被待激活提示拦截，请求关联本站管理员。"
+          },
+          {
+            "outcome": "pending",
+            "when": "尚未激活",
+            "where": "首页",
+            "what": "仍显示待激活页。"
+          },
+          {
+            "outcome": "partial",
+            "when": "站点已激活，重开时没有可用的站内身份或建站交接状态",
+            "where": "新站入口",
+            "what": "可能以未登录身份进入，单靠能打开首页不能确认管理员身份。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "按站点地址重新定位状态。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "核对登录用户对应站点。"
+          },
+          {
+            "object_id": "host.lifecycle.o.transfer",
+            "access": "consume",
+            "detail": "多站点第三方建站后，当前请求若无既有站内登录标志则尝试交接。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.hold",
+          "host.lifecycle.r.public",
+          "host.lifecycle.r.session"
+        ]
+      },
+      "refs": [
+        "verify",
+        "read",
+        "root",
+        "gate",
+        "m_tenant_94_106",
+        "auth",
+        "social",
+        "window",
+        "transfer",
+        "domain"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.lifecycle.x.social",
+      "fields": {
+        "behavior_id": "host.lifecycle.b.social",
+        "operation": "POST /_api/tenants（外部身份）",
+        "sender": "建站表单",
+        "receiver": "建站服务",
+        "mode": "sync",
+        "correlation": [
+          "站点子域名",
+          "外部身份标识"
+        ],
+        "mapping": [
+          "token 提供名称、邮箱、外部账号和来源。",
+          "单站点直接登录。多站点在 5 分钟内由浏览器中转，和建站之前的外部身份凭据分开。"
+        ],
+        "result": "创建有效站点和管理员身份。",
+        "rule_ids": [
+          "host.lifecycle.r.who",
+          "host.lifecycle.r.public"
+        ]
+      },
+      "refs": [
+        "action",
+        "send",
+        "signup",
+        "social",
+        "auth",
+        "transfer",
+        "domain",
+        "window"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.verification",
+      "fields": {
+        "name": "建站验证记录",
+        "identity": [
+          "站点 id、注册用途、验证键"
+        ],
+        "attributes": [
+          "姓名、邮箱、创建时间、验证时间、到期时间。新键有效期 48 小时。",
+          "重发查最新未验证记录，未按是否已过期过滤。",
+          "已过期和已验证可能同时成立。打开一个过期键后会尝试标记验证，后续重发按未验证过滤。"
+        ],
+        "states": [
+          "未验证",
+          "已到期",
+          "已验证"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "仅待激活站点可以使用。"
+          },
+          {
+            "target_id": "host.lifecycle.o.mail",
+            "description": "发送含键的本站验证链接。"
+          },
+          {
+            "target_id": "host.lifecycle.o.application",
+            "description": "取原申请姓名和邮箱。与成员邀请按验证用途分别检索。"
+          }
+        ]
+      },
+      "refs": [
+        "email",
+        "valid",
+        "newest",
+        "invalidate",
+        "again",
+        "h_common_131_161",
+        "stored",
+        "old",
+        "commit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.spent",
+      "fields": {
+        "subject": "过期旧链接与重发",
+        "layer": "服务",
+        "when": "待激活站点先访问已过期的注册链接，再在同站点点重发",
+        "effect": "过期处理会标记已验证并返回 410。如果标记已提交且没有其他未验证注册记录，取最近记录会落入未找到，重发返回 404。直接重发时未验证记录虽已到期仍可能被取到。"
+      },
+      "refs": [
+        "h_common_131_161",
+        "expiredPage",
+        "commit",
+        "old",
+        "stored",
+        "query"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.resend",
+      "fields": {
+        "capability_id": "host.lifecycle.resend",
+        "context_id": "host.lifecycle.c.pending",
+        "object_id": "host.lifecycle.o.verification",
+        "entry": "待激活页的重发按钮",
+        "before": "本站处于待激活状态。",
+        "input": "当前站点最新未验证申请",
+        "action": "在待激活提示下点重发，等待按钮恢复。",
+        "after": "重发成功后以最新激活链接为准。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "请求成功",
+            "where": "页面",
+            "what": "提示 Verification email sent successfully! Please check your inbox."
+          },
+          {
+            "outcome": "denied",
+            "when": "距离创建时间不到 1 分钟",
+            "where": "页面",
+            "what": "显示剩余秒数。"
+          },
+          {
+            "outcome": "empty",
+            "when": "站点已激活，或取不到未验证注册记录",
+            "where": "重发响应",
+            "what": "404。页面只逐条显示有 errors 列表的错误，不保证显示详细原因。"
+          },
+          {
+            "outcome": "pending",
+            "when": "请求未完成",
+            "where": "重发按钮",
+            "what": "清掉上次提示，按钮禁用并显示 Resending...。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "read",
+            "detail": "查询本站最新未验证记录。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "update",
+            "detail": "把未过期的旧记录设为到期。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "create",
+            "detail": "使用原申请人信息另存 48 小时的新键。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "提交含新链接的通知。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.wait",
+          "host.lifecycle.r.replace",
+          "host.lifecycle.r.hold",
+          "host.lifecycle.r.spent"
+        ]
+      },
+      "refs": [
+        "pending",
+        "hint",
+        "btn",
+        "gate",
+        "actions",
+        "resend",
+        "throttle",
+        "again",
+        "newest",
+        "invalidate",
+        "mail",
+        "old",
+        "stored",
+        "query",
+        "expiredPage",
+        "trying",
+        "answered"
+      ],
+      "gaps": [
+        "查库失败另走错误分支。重发提示只证明请求被接收。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.activate",
+      "fields": {
+        "capability_id": "host.lifecycle.activate",
+        "context_id": "host.lifecycle.c.pending",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "建站邮件的 /signup/verify 链接",
+        "before": "本站处于待激活状态。",
+        "input": "邮件中带键的本站链接",
+        "action": "打开激活链接，按本站验证记录激活并进入首页。",
+        "after": "管理员身份生效，站点变成 Active。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "注册链接有效",
+            "where": "浏览器",
+            "what": "设置用户登录身份，重定向本站。"
+          },
+          {
+            "outcome": "expired",
+            "when": "键已到期且站点仍待激活",
+            "where": "验证响应",
+            "what": "410。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无匹配记录或已激活",
+            "where": "验证响应",
+            "what": "404。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "read",
+            "detail": "按站点及用途查找。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "update",
+            "detail": "成功或过期分支标记已验证。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "update",
+            "detail": "当前站点改为 Active。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "create",
+            "detail": "用验证资料注册管理员。"
+          },
+          {
+            "object_id": "host.lifecycle.o.company",
+            "access": "publish",
+            "detail": "启用同步时排队创建公司。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "consume",
+            "detail": "使用本次站点激活邮件中的链接和键。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.verify",
+          "host.lifecycle.r.public",
+          "host.lifecycle.r.spent"
+        ]
+      },
+      "refs": [
+        "gate",
+        "verify",
+        "valid",
+        "activate",
+        "h_common_131_161",
+        "mail",
+        "expiredPage",
+        "commit",
+        "stored"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.lifecycle.x.resend",
+      "fields": {
+        "behavior_id": "host.lifecycle.b.resend",
+        "operation": "POST /_api/signup/resend",
+        "sender": "待激活页面",
+        "receiver": "建站服务",
+        "mode": "sync",
+        "correlation": [
+          "当前站点和最近未验证申请"
+        ],
+        "mapping": [
+          "无需再输入邮箱，按本站记录替换旧键。",
+          "未验证申请按创建时间倒序取第一项。无记录时不能凭空重新生成链接。"
+        ],
+        "result": "成功返回空对象，未到间隔显示错误。",
+        "rule_ids": [
+          "host.lifecycle.r.wait",
+          "host.lifecycle.r.replace"
+        ]
+      },
+      "refs": [
+        "actions",
+        "pending",
+        "gate",
+        "resend",
+        "again",
+        "newest",
+        "invalidate",
+        "throttle",
+        "stored",
+        "expiredPage",
+        "old",
+        "query"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.spent",
+      "fields": {
+        "from_id": "host.lifecycle.activate",
+        "to_id": "host.lifecycle.resend",
+        "kind": "后续影响",
+        "reason": "先点击已过期的激活链接可能使唯一未验证记录不再可用于重发。"
+      },
+      "refs": [
+        "h_common_131_161",
+        "old",
+        "stored",
+        "query",
+        "expiredPage",
+        "commit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.restore",
+      "fields": {
+        "capability_id": "host.lifecycle.restore",
+        "context_id": "host.lifecycle.c.link",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "删除预约邮件 → Cancel the scheduled deletion",
+        "before": "已获得预约邮件。",
+        "input": "邮件中的 k 参数",
+        "action": "预约处理前打开撤销链接。之后以管理员身份回到本站重查。",
+        "after": "匹配则清空预约，跳转管理页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "匹配当前预约且清除成功",
+            "where": "浏览器",
+            "what": "跳到 /admin/danger-zone。"
+          },
+          {
+            "outcome": "empty",
+            "when": "键为空、已换或未查到",
+            "where": "浏览器",
+            "what": "也跳到管理页，不能据此确认已撤销。"
+          },
+          {
+            "outcome": "failure",
+            "when": "找到记录但撤销处理出错",
+            "where": "响应",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "read",
+            "detail": "按撤销键找目标站点。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "update",
+            "detail": "仅在匹配且执行成功时清空预约。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "consume",
+            "detail": "使用预约邮件内本站撤销地址及键，不使用激活键。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.link"
+        ]
+      },
+      "refs": [
+        "root",
+        "request",
+        "resolve",
+        "key",
+        "clear",
+        "admin"
+      ],
+      "gaps": [
+        "页面回查需要管理员身份，不能保证已开始清理后还能撤销。"
+      ]
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.company",
+      "fields": {
+        "name": "新站外部公司资料",
+        "identity": [
+          "站点编号转为公司 Identifier，用户编号转为成员 Identifier"
+        ],
+        "attributes": [
+          "公司名、方案、子域、发送时生成的时间。首位用户邮箱、姓名、时间。"
+        ],
+        "states": [
+          "任务已排队",
+          "已请求同步"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "当前站点信息决定初始方案。"
+          },
+          {
+            "target_id": "host.members.o.external",
+            "description": "同一外部公司的后续成员资料可随成员角色变化而调整。"
+          }
+        ]
+      },
+      "refs": [
+        "companyReq",
+        "company",
+        "verify",
+        "social"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.owner",
+      "fields": {
+        "name": "站点所有者身份",
+        "identity": [
+          "站点编号、有效管理员的最小用户编号"
+        ],
+        "attributes": [
+          "姓名、邮箱、角色、状态。外部方式还保存身份提供方和用户标识。",
+          "建站首个管理员与后来的有效所有者需分别核对。",
+          "预约通知按发起时的所有者，清理完成通知按清理前重新查询的所有者及邮箱，可能已经不同。"
+        ],
+        "states": [
+          "首位管理员",
+          "当前所有者",
+          "无可用所有者"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "归属指定站点，撤销删除及请求删除都重新核对。"
+          }
+        ]
+      },
+      "refs": [
+        "owner",
+        "social",
+        "verify",
+        "remove",
+        "complete",
+        "request"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.nextAdmin",
+      "fields": {
+        "from_id": "host.lifecycle.owner",
+        "to_id": "host.lifecycle.completion",
+        "kind": "收件人范围",
+        "reason": "预约申请人未用来固定完成通知的收件人。清理时按仍生效的最早管理员重新取邮箱。"
+      },
+      "refs": [
+        "write",
+        "owner",
+        "remove",
+        "complete"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.report",
+      "fields": {
+        "name": "帖子 CSV 导出行",
+        "identity": [
+          "当前站点及建议 number"
+        ],
+        "attributes": [
+          "14 列，含标题、正文、创建信息、票数、评论数、状态、回应人及时间、回应、原帖号和标题、标签。",
+          "时间用 RFC3339，标签以逗号及空格拼接。无回应时相关列为空。",
+          "管理员也是协作者，导出列中的标签按短名聚合，可含非公开标签。票数为本帖投票总数，评论数只算已批准且未删除的评论。"
+        ],
+        "states": [
+          "已写出表头",
+          "已生成附件"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "仅汇总本站可见且满足 all 视图的帖子。"
+          },
+          {
+            "target_id": "host.posts.post",
+            "description": "按同一站点和帖子编号核对导出行。"
+          },
+          {
+            "target_id": "host.curation.o.link",
+            "description": "标签关联在导出当时聚合，不以下载时间之外的页面显示反推。"
+          }
+        ]
+      },
+      "refs": [
+        "header",
+        "values",
+        "csv",
+        "all",
+        "slugs",
+        "joins",
+        "counts",
+        "publicTag",
+        "team",
+        "approved"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.columns",
+      "fields": {
+        "subject": "CSV 计数及标签",
+        "layer": "导出",
+        "when": "符合导出筛选的帖子",
+        "effect": "按编号写入。取投票总数和已批准且未删除的评论数。管理员取得的标签短名不限公开范围。"
+      },
+      "refs": [
+        "values",
+        "all",
+        "slugs",
+        "counts",
+        "publicTag",
+        "team",
+        "joins"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.csv",
+      "fields": {
+        "capability_id": "host.lifecycle.csv",
+        "context_id": "host.lifecycle.c.admin",
+        "object_id": "host.lifecycle.o.report",
+        "entry": "Site Settings → Export → posts.csv",
+        "before": "管理员已登录本站。",
+        "input": "当前站点的帖子",
+        "action": "打开 Export，点击 posts.csv，按编号核对状态、计数与正文。",
+        "after": "下载 CSV。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "导出成功",
+            "where": "下载",
+            "what": "posts.csv，text/csv。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有匹配项",
+            "where": "文件",
+            "what": "仍写表头。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取或转换失败",
+            "where": "下载请求",
+            "what": "失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.report",
+            "access": "create",
+            "detail": "按 all 视图生成带表头的文件。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "读取本租户可见建议。"
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "在本站 all 状态和审核条件内取帖子。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "read",
+            "detail": "把帖子关联的标签短名写入同一列。"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "read",
+            "detail": "用已批准且未删除的评论总数。"
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "read",
+            "detail": "导出当前票数。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.csv",
+          "host.lifecycle.r.visibility",
+          "host.lifecycle.r.columns"
+        ]
+      },
+      "refs": [
+        "admin",
+        "export",
+        "csv",
+        "all",
+        "where",
+        "allView",
+        "sorted",
+        "approved",
+        "header",
+        "values",
+        "slugs",
+        "counts",
+        "joins",
+        "publicTag",
+        "team"
+      ],
+      "gaps": [
+        "页面虽称 all posts，实际状态集有限，不能拿此导出单独证明帖子不存在。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.lifecycle.x.csv",
+      "fields": {
+        "behavior_id": "host.lifecycle.b.csv",
+        "operation": "GET /admin/export/posts.csv",
+        "sender": "管理员",
+        "receiver": "帖子导出",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "建议编号"
+        ],
+        "mapping": [
+          "all 范围经审核筛选后逐行加入列。",
+          "公开编号对应 Number，计数列按帖子汇总，标签短名合并成单列。"
+        ],
+        "result": "返回 text/csv 附件。",
+        "rule_ids": [
+          "host.lifecycle.r.csv",
+          "host.lifecycle.r.visibility"
+        ]
+      },
+      "refs": [
+        "admin",
+        "export",
+        "csv",
+        "all",
+        "where",
+        "allView",
+        "approved",
+        "values",
+        "slugs",
+        "counts",
+        "joins"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.archive",
+      "fields": {
+        "name": "站点备份包",
+        "identity": [
+          "当前站点及下载动作"
+        ],
+        "attributes": [
+          "backup.zip。14 个预设数据表按表名分为 JSON 文件，二进制内容另放在 blobs/文件键。",
+          "用户、设置、帖子、评论、投票、标签及附件等按站点导出。",
+          "预设表包括附件、评论、邮箱验证、通知、自定义登录提供方、帖子、关注、标签关联、票、标签、站点、用户身份绑定、用户和用户设置。逐表按站点读取，不套用帖子 CSV 的状态与可见性条件。"
+        ],
+        "states": [
+          "正在打包",
+          "生成文件",
+          "生成失败"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "站点表按 id 过滤，其他列出的表按 tenant_id。"
+          },
+          {
+            "target_id": "host.lifecycle.o.report",
+            "description": "两个下载同源于本站，帖子范围、字段和关联粒度不同。"
+          },
+          {
+            "target_id": "host.discussion.obj_attachment",
+            "description": "附件记录可用站点、帖子、可空的评论编号和文件键核对。文件清单另取。"
+          }
+        ]
+      },
+      "refs": [
+        "zip",
+        "inside",
+        "binary",
+        "json",
+        "tenant",
+        "raw",
+        "attach",
+        "provider"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.file",
+      "fields": {
+        "name": "站点文件清单项",
+        "identity": [
+          "站点编号及文件键"
+        ],
+        "attributes": [
+          "SQL 按站点与前缀取键，文件系统从站点目录递归列出，S3 按站点前缀请求。",
+          "备份中的 blobs/路径按键生成，附件关联、站点及提供方标志只保存引用。"
+        ],
+        "states": [
+          "可列出",
+          "可读取",
+          "已删除",
+          "清单不完整"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.archive",
+            "description": "仅实际列出并读取的文件才作为独立文件写入。"
+          },
+          {
+            "target_id": "host.oauth.obj.logo",
+            "description": "提供方标志按键与实际文件对应。"
+          },
+          {
+            "target_id": "host.discussion.obj_attachment",
+            "description": "有附件关联时可由 attachment_bkey 关联到文件。"
+          }
+        ]
+      },
+      "refs": [
+        "attach",
+        "provider",
+        "persist",
+        "inside",
+        "binary",
+        "files",
+        "blobSQL",
+        "blobFS",
+        "tenantFS",
+        "blobS3",
+        "s3scope"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.truncated",
+      "fields": {
+        "subject": "对象存储清单",
+        "layer": "存储与下载",
+        "when": "S3 请求本身未报错，但服务返回截断标记",
+        "effect": "请求最多 1000 个键，截断分支在填充结果前返回。这里包装的原错误为空时仍返回空错误，调用方可能按空清单继续。须另核对归档内文件或清理后文件的实际状态。"
+      },
+      "refs": [
+        "blobS3",
+        "s3scope",
+        "wrap",
+        "s3pass",
+        "inside",
+        "binary",
+        "files"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.backup",
+      "fields": {
+        "capability_id": "host.lifecycle.backup",
+        "context_id": "host.lifecycle.c.admin",
+        "object_id": "host.lifecycle.o.archive",
+        "entry": "Site Settings → Export → backup.zip",
+        "before": "管理员已登录本站。",
+        "input": "本站数据与文件",
+        "action": "在 Export 选择 backup.zip，检查表名和文件键。",
+        "after": "下载表 JSON 和文件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "打包成功",
+            "where": "下载",
+            "what": "backup.zip，application/zip。"
+          },
+          {
+            "outcome": "failure",
+            "when": "导出数据或添加文件失败",
+            "where": "下载请求",
+            "what": "处理失败。"
+          },
+          {
+            "outcome": "partial",
+            "when": "S3 清单被截断且空错误被传回，其他打包步骤成功",
+            "where": "下载的归档",
+            "what": "可能有表数据却没有预期的 blobs/ 文件。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "按站点范围获取预设表和文件。"
+          },
+          {
+            "object_id": "host.lifecycle.o.archive",
+            "access": "create",
+            "detail": "构建本次归档附件。"
+          },
+          {
+            "object_id": "host.lifecycle.o.file",
+            "access": "read",
+            "detail": "逐项读取列出的文件内容。"
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "读取本站帖子表行，不复用 CSV 状态过滤。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按站点导出用户表。"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "read",
+            "detail": "按站点导出附件关联表。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.zip",
+          "host.lifecycle.r.truncated"
+        ]
+      },
+      "refs": [
+        "admin",
+        "export",
+        "zip",
+        "inside",
+        "binary",
+        "json",
+        "tenant",
+        "blobS3",
+        "s3scope",
+        "wrap",
+        "s3pass",
+        "raw",
+        "attach"
+      ],
+      "gaps": [
+        "页面称完整备份。仅能确认预设表和文件，未推断可以恢复整站。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.lifecycle.x.backup",
+      "fields": {
+        "behavior_id": "host.lifecycle.b.backup",
+        "operation": "GET /admin/export/backup.zip",
+        "sender": "管理员",
+        "receiver": "站点备份",
+        "mode": "sync",
+        "correlation": [
+          "站点编号",
+          "文件键"
+        ],
+        "mapping": [
+          "按站点限制预设表，文件另按键写入。",
+          "表记录和实际文件单独取。列举不全时，下载成功不足以证明已包含关联文件。"
+        ],
+        "result": "返回 ZIP 附件或处理失败。",
+        "rule_ids": [
+          "host.lifecycle.r.zip"
+        ]
+      },
+      "refs": [
+        "admin",
+        "export",
+        "zip",
+        "inside",
+        "tenant",
+        "binary",
+        "blobS3",
+        "s3scope",
+        "wrap",
+        "s3pass"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.subscription",
+      "fields": {
+        "name": "站点待清理的 Stripe 订阅",
+        "identity": [
+          "站点和已存 Stripe 订阅号"
+        ],
+        "attributes": [
+          "可无订阅号。清理任务按已存编号发起停止。",
+          "本站账单记录缺失时也返回空状态。旧 Paddle 编号与 Stripe 订阅号分别保存，只有后者传入本站清理的取消调用。"
+        ],
+        "states": [
+          "有订阅",
+          "不存在或已取消"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "先在站点范围内读到绑定。"
+          },
+          {
+            "target_id": "host.billing.o.bill",
+            "description": "取清理执行时本站账单中保存的 Stripe 编号。"
+          }
+        ]
+      },
+      "refs": [
+        "stripe",
+        "remove",
+        "bill",
+        "linked",
+        "unlink",
+        "pricing"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.stripe",
+      "fields": {
+        "from_id": "host.lifecycle.o.subscription",
+        "to_id": "host.billing.o.sub",
+        "kind": "representation_of",
+        "reason": "订阅号存在时，同一 Stripe 订阅在清理操作中以其外部编号定位。账单记录本身仍单独建模。"
+      },
+      "refs": [
+        "bill",
+        "stripe",
+        "linked",
+        "pricing"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.binding",
+      "fields": {
+        "from_id": "host.billing.cancel",
+        "to_id": "host.lifecycle.purge",
+        "kind": "后续影响",
+        "reason": "订阅结束回调只在同租户且当前编号匹配时清空订阅号。清空后到期清理会跳过外部停订，过时的回调不能跳过当前订阅。"
+      },
+      "refs": [
+        "unlink",
+        "bill",
+        "stripe"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.purge",
+      "fields": {
+        "capability_id": "host.lifecycle.purge",
+        "context_id": "host.lifecycle.c.worker",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "到期清理任务",
+        "before": "预约时间已到。",
+        "input": "按时间排序的到期站点",
+        "action": "等待定时清理选中当前预约，依次处理订阅、文件和站点数据。",
+        "after": "清理成功后站点记录移除。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "全部清理步骤完成",
+            "where": "站点数据",
+            "what": "移除站点及关联记录，按条件触发完成邮件。"
+          },
+          {
+            "outcome": "pending",
+            "when": "前面仍有更早预约",
+            "where": "清理队列",
+            "what": "本轮只处理第一条，当前预约仍等待。"
+          },
+          {
+            "outcome": "failure",
+            "when": "停订失败且不是资源缺失",
+            "where": "任务",
+            "what": "本轮在删除文件前终止。"
+          },
+          {
+            "outcome": "partial",
+            "when": "部分文件已清或停订后后续步骤失败",
+            "where": "任务",
+            "what": "本轮中断，完成邮件未进入发布环节。"
+          },
+          {
+            "outcome": "partial",
+            "when": "S3 列表截断且返回空错误",
+            "where": "站点访问与存储",
+            "what": "可能继续删除站点却没有逐个清除对应外部文件，原站打不开不足以证明文件清理完成。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "read",
+            "detail": "每次只选最早到期项。"
+          },
+          {
+            "object_id": "host.lifecycle.o.subscription",
+            "access": "delete",
+            "detail": "有 Stripe 编号时尝试取消。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "清理前查届时所有者。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "delete",
+            "detail": "按租户删表情、附件、通知、投票、评论、帖子、标签、认证、回调、用户、计费等，最后删站点。"
+          },
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "查询本站当前绑定的外部订阅编号。"
+          },
+          {
+            "object_id": "host.lifecycle.o.file",
+            "access": "delete",
+            "detail": "按实际列出的键逐项清除。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "delete",
+            "detail": "删除站点行时一并移除预约信息。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.expired",
+          "host.lifecycle.r.cancel",
+          "host.lifecycle.r.remove",
+          "host.lifecycle.r.completion",
+          "host.lifecycle.r.truncated"
+        ]
+      },
+      "refs": [
+        "scheduler",
+        "task",
+        "expired",
+        "remove",
+        "stripe",
+        "files",
+        "tables",
+        "purge",
+        "complete",
+        "bill",
+        "blobS3",
+        "s3scope",
+        "s3pass",
+        "wrap",
+        "notice"
+      ],
+      "gaps": [
+        "未看到对 Paddle 的外部停订步骤，不能将 Stripe 行为泛化。站点移除不保证域名不能被重新注册。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.lifecycle.x.purge",
+      "fields": {
+        "behavior_id": "host.lifecycle.b.purge",
+        "operation": "取消当前 Stripe 订阅",
+        "sender": "清理任务",
+        "receiver": "Stripe",
+        "mode": "async",
+        "correlation": [
+          "站点及 Stripe 订阅号"
+        ],
+        "mapping": [
+          "有订阅才请求取消。",
+          "无账单或无 Stripe 订阅号时跳过外部取消，未读取方案价格。"
+        ],
+        "result": "无资源也可继续，其他失败阻断。",
+        "rule_ids": [
+          "host.lifecycle.r.cancel"
+        ]
+      },
+      "refs": [
+        "remove",
+        "stripe",
+        "bill"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.schedule",
+      "fields": {
+        "name": "删除预约",
+        "identity": [
+          "站点 id；邮件撤销使用当前撤销键"
+        ],
+        "attributes": [
+          "预约时间、申请人用户编号、撤销键。重新调度直接覆盖，撤销时三者一起清空。",
+          "页面按本地时间显示，预约邮件用 UTC。",
+          "清理前仍可能调整预约。邮件按键定位目标站点，返回页却使用当前请求基址，核对时应重开预约原站。"
+        ],
+        "states": [
+          "未预约",
+          "等待生效",
+          "到期待处理",
+          "已撤销"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "从当前站点记录读取预约时间。"
+          },
+          {
+            "target_id": "host.lifecycle.o.owner",
+            "description": "保存申请人，完成通知重新查询届时所有者。"
+          }
+        ]
+      },
+      "refs": [
+        "write",
+        "clear",
+        "expired",
+        "undo",
+        "request",
+        "key",
+        "endPage",
+        "notice"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.owner",
+      "fields": {
+        "capability_id": "host.lifecycle.owner",
+        "context_id": "host.lifecycle.c.manager",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "Site Settings → Danger Zone",
+        "before": "管理员打开托管站点设置。",
+        "input": "站点及当前管理员身份",
+        "action": "进入或重新加载 Danger Zone，核对操作权限与时间。",
+        "after": "依预约和所有者标志展示可执行操作。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有预约",
+            "where": "页面",
+            "what": "按本地时间展示预约日期，所有者可撤销。"
+          },
+          {
+            "outcome": "success",
+            "when": "无预约且是所有者",
+            "where": "页面",
+            "what": "显示可打开删除确认的按钮。"
+          },
+          {
+            "outcome": "denied",
+            "when": "非所有者",
+            "where": "页面",
+            "what": "提示只有所有者可操作。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前站点没有有效管理员可供查询",
+            "where": "入口响应",
+            "what": "所有者查询未找到时走未找到分支，不能认定预约已撤销。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "read",
+            "detail": "重读站点预约时间。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "比对当前用户和首个有效管理员编号。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "读取当前站点和子域名。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.owner"
+        ]
+      },
+      "refs": [
+        "admin",
+        "danger",
+        "owner",
+        "read",
+        "popup",
+        "undo",
+        "warning",
+        "block",
+        "query",
+        "expiredPage"
+      ],
+      "gaps": [
+        "页面把所有者称为创建人。角色或账号有效性更改后须按当前有效管理员重新核对。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.cancel",
+      "fields": {
+        "capability_id": "host.lifecycle.cancel",
+        "context_id": "host.lifecycle.c.owner",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "Danger Zone → Cancel deletion",
+        "before": "本人为当前所有者。",
+        "input": "当前站点",
+        "action": "点击预约提示中的 Cancel deletion。",
+        "after": "清空本站预约，恢复未预约状态。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "响应成功",
+            "where": "管理页",
+            "what": "显示已取消并清掉时间。"
+          },
+          {
+            "outcome": "failure",
+            "when": "响应失败",
+            "where": "管理页",
+            "what": "提示稍后再试。"
+          },
+          {
+            "outcome": "denied",
+            "when": "非所有者调用",
+            "where": "接口",
+            "what": "返回 403，不能据浏览器残留按钮判断仍有权限。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "核对当前所有者。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "update",
+            "detail": "清空三个预约字段。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.owner",
+          "host.lifecycle.r.clear"
+        ]
+      },
+      "refs": [
+        "admin",
+        "actions",
+        "undo",
+        "cancel",
+        "clear",
+        "owner",
+        "permission"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.schedule",
+      "fields": {
+        "capability_id": "host.lifecycle.schedule",
+        "context_id": "host.lifecycle.c.owner",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "Danger Zone → I understand, delete this fider board",
+        "before": "本人为当前所有者。",
+        "input": "与当前子域名完全相同的确认文本",
+        "action": "打开删除弹窗，核对范围与确认词，输入子域名并点 Yes, delete this fider board.",
+        "after": "服务返回预约时间，尚未清理。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "申请成功",
+            "where": "页面",
+            "what": "弹窗关闭，显示计时提示及预约时间。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "子域名不一致",
+            "where": "弹窗或接口",
+            "what": "按钮禁用；直接传错返回 400。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "点击 Cancel",
+            "where": "弹窗",
+            "what": "关闭并清空输入。"
+          },
+          {
+            "outcome": "failure",
+            "when": "服务返回非成功",
+            "where": "提示",
+            "what": "Failed to schedule deletion. Please try again later."
+          },
+          {
+            "outcome": "denied",
+            "when": "不是当前所有者",
+            "where": "服务",
+            "what": "重新核对本人后返回 403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "再次核对所有者。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "update",
+            "detail": "设置或替换站点的当前预约。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "提交带 UTC 时间和撤销链接的邮件。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.owner",
+          "host.lifecycle.r.confirm",
+          "host.lifecycle.r.time"
+        ]
+      },
+      "refs": [
+        "admin",
+        "popup",
+        "confirm",
+        "block",
+        "actions",
+        "danger",
+        "permission",
+        "plan",
+        "write",
+        "request"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.contents",
+      "fields": {
+        "capability_id": "host.lifecycle.backup",
+        "context_id": "host.lifecycle.c.admin",
+        "object_id": "host.lifecycle.o.archive",
+        "entry": "已下载的 backup.zip",
+        "before": "已收到本站 ZIP 附件。",
+        "input": "归档中的 posts、attachments 与 blobs/ 路径",
+        "action": "在备份里核对站点和帖子编号，再按附件记录的文件键核对独立文件。",
+        "after": "区分表记录存在和文件内容可读取。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "对应数据及文件均列出且写入成功",
+            "where": "ZIP",
+            "what": "按数据表文件和 blobs/文件键查找。"
+          },
+          {
+            "outcome": "partial",
+            "when": "有附件引用而相应文件未进入归档",
+            "where": "ZIP",
+            "what": "可能只有表记录，没有能对应的独立文件。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.archive",
+            "access": "read",
+            "detail": "按表名和文件键读取本次备份中的内容。"
+          },
+          {
+            "object_id": "host.lifecycle.o.file",
+            "access": "read",
+            "detail": "核对归档中写入的实际文件路径。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.zip",
+          "host.lifecycle.r.truncated"
+        ]
+      },
+      "refs": [
+        "inside",
+        "binary",
+        "json",
+        "raw",
+        "attach",
+        "blobS3",
+        "wrap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.columns",
+      "fields": {
+        "capability_id": "host.lifecycle.csv",
+        "context_id": "host.lifecycle.c.admin",
+        "object_id": "host.lifecycle.o.report",
+        "entry": "已下载的 posts.csv",
+        "before": "已收到附件。",
+        "input": "待核对的本站建议编号或导出列",
+        "action": "按编号在表头下找正文、状态、评论数和标签短名。",
+        "after": "确认该编号在本次 CSV 中是否有记录，未出现时另外核实状态和审核范围。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在匹配的导出行",
+            "where": "附件",
+            "what": "编号对应帖子信息和聚合列。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有满足条件的帖子",
+            "where": "附件",
+            "what": "仅表头。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.report",
+            "access": "read",
+            "detail": "按编号读取本次下载中的行。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.columns",
+          "host.lifecycle.r.csv",
+          "host.lifecycle.r.visibility"
+        ]
+      },
+      "refs": [
+        "values",
+        "header",
+        "all",
+        "approved",
+        "allView",
+        "counts",
+        "slugs"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.lifecycle.spent",
+      "goal": "区分激活键先过期、先访问与直接重发",
+      "start": "站点仍在待激活页，保留申请邮箱与原激活信。",
+      "end": "确认新信可以激活，或识别已使用的过期键、没有未验证记录及已激活状态。",
+      "steps": [
+        {
+          "step_id": "gate",
+          "behavior_id": "host.lifecycle.b.pending",
+          "needs": [],
+          "provides": [
+            "本站域名"
+          ],
+          "next": [
+            {
+              "to_step": "old",
+              "when": "原信已过期，先用原地址尝试激活。",
+              "refs": [
+                "hint",
+                "mail",
+                "h_common_131_161"
+              ]
+            },
+            {
+              "to_step": "send",
+              "when": "等候后直接请求新信，未先点过期链接。",
+              "refs": [
+                "hint",
+                "btn",
+                "newest",
+                "throttle"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "old",
+          "behavior_id": "host.lifecycle.b.activate",
+          "needs": [
+            "本站域名"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "见到 410 后回到仍处于待激活状态的新站，尝试重发。",
+              "refs": [
+                "h_common_131_161",
+                "expiredPage",
+                "old",
+                "stored"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "notfound",
+              "when": "原记录不存在，或站点已经完成激活。",
+              "refs": [
+                "verify",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.lifecycle.b.resend",
+          "needs": [
+            "本站域名"
+          ],
+          "provides": [
+            "本次新链接"
+          ],
+          "next": [
+            {
+              "to_step": "fresh",
+              "when": "成功并在邮箱收到新链接。",
+              "refs": [
+                "again",
+                "mail",
+                "verify"
+              ]
+            },
+            {
+              "to_step": "notfound",
+              "when": "无其他未验证记录或站点已激活，核对本次响应。",
+              "refs": [
+                "old",
+                "stored",
+                "query",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "send",
+              "when": "等按钮恢复，再根据提示决定是否重发。",
+              "refs": [
+                "trying",
+                "answered",
+                "btn"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fresh",
+          "behavior_id": "host.lifecycle.b.activate",
+          "needs": [
+            "本站域名",
+            "本次新链接"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "新链接有效，登录后跳转。",
+              "refs": [
+                "verify",
+                "mail",
+                "auth"
+              ]
+            },
+            {
+              "to_step": "notfound",
+              "when": "站点已激活，重复打开注册链接。",
+              "refs": [
+                "verify",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.lifecycle.b.revisit",
+          "needs": [
+            "本站域名"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "notfound",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "原键标记是否已提交、是否存在别的历史验证记录以及邮件何时到达均需现场核实。没有推断自动恢复入口。"
+      ]
+    },
+    {
+      "id": "host.lifecycle.activate_site",
+      "goal": "从检查子域名到用激活邮件首次进入新站",
+      "start": "多站点允许建站，申请人打开注册页。",
+      "end": "在新站用激活链接建立管理员身份，再打开同域首页。",
+      "gaps": [
+        "需实际收到外部邮件。未把首页可访问本身当作管理员身份的充分证明。"
+      ],
+      "steps": [
+        {
+          "step_id": "enter",
+          "behavior_id": "host.lifecycle.b.entry",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "candidate",
+              "when": "选择邮件方式并输入拟用子域名。",
+              "refs": [
+                "form",
+                "checkui"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "candidate",
+          "behavior_id": "host.lifecycle.b.availability",
+          "needs": [],
+          "provides": [
+            "候选子域名"
+          ],
+          "next": [
+            {
+              "to_step": "create",
+              "when": "提示可用后补齐其他资料。",
+              "refs": [
+                "form",
+                "send",
+                "checkui"
+              ]
+            },
+            {
+              "to_step": "candidate",
+              "when": "格式不合规则，改名后再查。",
+              "refs": [
+                "sub",
+                "checkui",
+                "form"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "candidate",
+              "when": "已占用时另填名称。",
+              "refs": [
+                "reserved",
+                "checkui",
+                "form"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "create",
+          "behavior_id": "host.lifecycle.b.email",
+          "needs": [
+            "候选子域名"
+          ],
+          "provides": [
+            "新站地址",
+            "申请邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "pending",
+              "when": "创建成功并跳转至新站。",
+              "refs": [
+                "send",
+                "create",
+                "email",
+                "gate"
+              ]
+            },
+            {
+              "to_step": "candidate",
+              "when": "申请错误时保留在表单，修正名称或资料。",
+              "refs": [
+                "send",
+                "form",
+                "more"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "lost",
+              "when": "提交时已禁止建站。",
+              "refs": [
+                "create",
+                "status",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "pending",
+          "behavior_id": "host.lifecycle.b.pending",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "从申请邮箱打开对应站点的验证链接。",
+              "refs": [
+                "hint",
+                "mail",
+                "verify"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.lifecycle.b.activate",
+          "needs": [
+            "新站地址",
+            "申请邮箱"
+          ],
+          "provides": [
+            "已激活管理员"
+          ],
+          "next": [
+            {
+              "to_step": "enterSite",
+              "when": "激活后自带登录身份跳转。",
+              "refs": [
+                "verify",
+                "root",
+                "read",
+                "auth"
+              ]
+            },
+            {
+              "to_step": "lost",
+              "when": "无匹配记录或重复访问已激活站点，停止按原链接激活。",
+              "refs": [
+                "verify",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "enterSite",
+          "behavior_id": "host.lifecycle.b.revisit",
+          "needs": [
+            "新站地址",
+            "已激活管理员"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "wait",
+              "when": "仍显示待激活提示，回到收信环节。",
+              "refs": [
+                "gate",
+                "hint",
+                "m_tenant_94_106"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "wait",
+          "behavior_id": "host.lifecycle.b.pending",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.lifecycle.identity",
+      "goal": "通过外部身份建站，核对首位管理员是否完成登录及公司资料是否发出",
+      "start": "打开建站入口，外部身份方式可选。",
+      "end": "新站激活状态、是否具有管理员身份与是否发出外部公司请求分别确认。",
+      "steps": [
+        {
+          "step_id": "enter",
+          "behavior_id": "host.lifecycle.b.entry",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "confirm",
+              "when": "选择可用的第三方方式，返回后识别身份并填写新站资料。",
+              "refs": [
+                "start",
+                "send",
+                "form"
+              ]
+            },
+            {
+              "to_step": "error",
+              "when": "入口被禁用，确认找不到页面。",
+              "refs": [
+                "page",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "exists",
+              "when": "单站点已经存在，转至现有站点。",
+              "refs": [
+                "signing",
+                "page"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "confirm",
+          "behavior_id": "host.lifecycle.b.social",
+          "needs": [],
+          "provides": [
+            "新站地址"
+          ],
+          "next": [
+            {
+              "to_step": "visit",
+              "when": "提交成功后从浏览器进入新站。",
+              "refs": [
+                "social",
+                "send",
+                "window"
+              ]
+            },
+            {
+              "to_step": "enter",
+              "when": "身份资料不满足，回到注册页重新选择身份。",
+              "refs": [
+                "identity",
+                "start",
+                "form"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "第三方身份未能通过服务解析。",
+              "refs": [
+                "identity",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "visit",
+          "behavior_id": "host.lifecycle.b.revisit",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "company",
+              "when": "成功进入后另行核实异步同步。",
+              "refs": [
+                "social",
+                "companyReq",
+                "company"
+              ]
+            },
+            {
+              "to_step": "sign",
+              "when": "已进入站点但未建立登录身份时，按站内提供的方式登录。",
+              "refs": [
+                "transfer",
+                "domain",
+                "window"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "company",
+          "behavior_id": "host.lifecycle.b.register",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "未启用同步，确认建站本身不依赖外部公司请求。",
+              "refs": [
+                "social",
+                "companyReq"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "sign",
+          "behavior_id": "host.signin.act.open",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.lifecycle.b.revisit",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "exists",
+          "behavior_id": "host.operations.b.tenant",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "第三方真实授权及外部公司是否收到请求无法静态确认。公司同步可异步执行，不要求由浏览器访问触发。"
+      ]
+    },
+    {
+      "id": "host.lifecycle.exports",
+      "goal": "核对同站点的帖子表与附件下载范围",
+      "start": "管理员从 Site Settings 打开 Export，保留待查帖号。",
+      "end": "区分 CSV 无行、归档中数据存在但缺文件、完全下载失败。",
+      "steps": [
+        {
+          "step_id": "csv",
+          "behavior_id": "host.lifecycle.b.csv",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "row",
+              "when": "成功下载到有记录的表格。",
+              "refs": [
+                "csv",
+                "values",
+                "header"
+              ]
+            },
+            {
+              "to_step": "row",
+              "when": "实际只有表头，先核实列和状态条件。",
+              "refs": [
+                "header",
+                "values",
+                "allView"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "取帖子或转换数据失败，查看本次下载请求。",
+              "refs": [
+                "csv",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "row",
+          "behavior_id": "host.lifecycle.b.columns",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "zip",
+              "when": "需核对附件或更多表数据，返回 Export 选择另一下载。",
+              "refs": [
+                "values",
+                "export",
+                "inside"
+              ]
+            },
+            {
+              "to_step": "zip",
+              "when": "无行时若仍需核对，换用同一站点的表数据查找。",
+              "refs": [
+                "header",
+                "allView",
+                "raw",
+                "export"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "zip",
+          "behavior_id": "host.lifecycle.b.backup",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "files",
+              "when": "取得归档，检查归档内容。",
+              "refs": [
+                "zip",
+                "binary",
+                "json"
+              ]
+            },
+            {
+              "to_step": "files",
+              "when": "虽有归档，文件清单却可能被截断，转而核对关联。",
+              "refs": [
+                "inside",
+                "blobS3",
+                "wrap"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "打包失败，查看错误而不沿用上一次的文件。",
+              "refs": [
+                "zip",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "files",
+          "behavior_id": "host.lifecycle.b.contents",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "下载作用域和时刻不同。静态行为无法证明当前实际数据及外部文件是否一致。"
+      ]
+    },
+    {
+      "id": "host.lifecycle.close",
+      "goal": "预约保留至到期并核对站点清理结果与完成通知",
+      "start": "站点所有者确认请求，之后不撤销。",
+      "end": "清理后核对原站无法访问。完成邮件只有满足收件条件才发布。",
+      "gaps": [
+        "单次任务仅选择一项。停订或文件删除失败可阻断，未证明所有外部结果。不会实际触发清理。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [],
+          "provides": [
+            "本站地址",
+            "子域名"
+          ],
+          "next": [
+            {
+              "to_step": "request",
+              "when": "本人是所有者，当前没有预约。",
+              "refs": [
+                "owner",
+                "danger",
+                "block",
+                "confirm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "request",
+          "behavior_id": "host.lifecycle.b.schedule",
+          "needs": [
+            "本站地址",
+            "子域名"
+          ],
+          "provides": [
+            "预约时间"
+          ],
+          "next": [
+            {
+              "to_step": "due",
+              "when": "预约到期，等待任务选择该站点。",
+              "refs": [
+                "write",
+                "expired",
+                "scheduler",
+                "task"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "due",
+          "behavior_id": "host.lifecycle.b.purge",
+          "needs": [
+            "本站地址",
+            "预约时间"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "notice",
+              "when": "已清理且存在当前撤销键，进入收件人检查。",
+              "refs": [
+                "remove",
+                "complete"
+              ]
+            },
+            {
+              "to_step": "gone",
+              "when": "未安排通知但已清理时，回查原地址。",
+              "refs": [
+                "remove",
+                "purge",
+                "complete"
+              ]
+            },
+            {
+              "to_step": "due",
+              "when": "尚未轮到当前站点，等待下一批。",
+              "refs": [
+                "expired",
+                "task"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            },
+            {
+              "to_step": "check",
+              "when": "读取或取消订阅失败，本轮没有进入站点清理。先核实站点是否仍可见。",
+              "refs": [
+                "remove",
+                "stripe"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "check",
+              "when": "外部步骤可能已有变动，后续处理失败，单独复核站点可访问性。",
+              "refs": [
+                "remove",
+                "files"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "gone",
+              "when": "外部文件清单截断且本轮站点移除完成，检查地址但保留文件完整性缺口。",
+              "refs": [
+                "files",
+                "wrap",
+                "blobS3",
+                "purge"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "notice",
+          "behavior_id": "host.lifecycle.b.completion",
+          "needs": [
+            "子域名"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "gone",
+              "when": "以站点资料核对通知，另看原地址。",
+              "refs": [
+                "complete",
+                "purge",
+                "m_tenant_76_89"
+              ]
+            },
+            {
+              "to_step": "gone",
+              "when": "重查所有者没有得到有效邮箱，跳过通知，仍核实原域名。",
+              "refs": [
+                "remove",
+                "complete"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "gone",
+          "behavior_id": "host.lifecycle.b.absent",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "lost",
+              "when": "原站记录已不在且地址未被其他站点占用，查看找不到页面反馈。",
+              "refs": [
+                "m_tenant_76_89",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.operations.b.tenant",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.lifecycle.undo",
+      "goal": "预约删除后通过通知邮件撤销并回查站点状态",
+      "start": "在本站确认所有者身份，当前无预约。",
+      "end": "有效邮件撤销后重读预约已清空；失效链接只记录跳转后看到的真实状态。",
+      "gaps": [
+        "邮件链接撤销本身无需重新登录，但回查以有管理权限为前提。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [],
+          "provides": [
+            "本站地址",
+            "子域名"
+          ],
+          "next": [
+            {
+              "to_step": "request",
+              "when": "本人是所有者，当前没有预约。",
+              "refs": [
+                "owner",
+                "danger",
+                "block",
+                "confirm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "request",
+          "behavior_id": "host.lifecycle.b.schedule",
+          "needs": [
+            "本站地址",
+            "子域名"
+          ],
+          "provides": [
+            "预约时间"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "收到这次预约邮件，打开链接。",
+              "refs": [
+                "request",
+                "plan",
+                "resolve"
+              ]
+            },
+            {
+              "to_step": "cancelled",
+              "when": "未确认而关闭弹窗，回到原页面。",
+              "refs": [
+                "confirm",
+                "popup"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.lifecycle.b.restore",
+          "needs": [
+            "本站地址",
+            "预约时间"
+          ],
+          "provides": [
+            "本次清空状态"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "有效撤销键匹配刚才的预约，清除后用管理员身份重进。",
+              "refs": [
+                "resolve",
+                "key",
+                "clear",
+                "danger",
+                "admin"
+              ]
+            },
+            {
+              "to_step": "unchanged",
+              "when": "旧键或无对应记录也跳转，重新核对是否仍有预约。",
+              "refs": [
+                "resolve",
+                "danger"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "找到键后清空失败，先处理出错响应，不能据此认为已撤销。",
+              "refs": [
+                "resolve",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [
+            "管理页预约状态"
+          ],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "核对该站点重新加载时的预约状态。",
+              "refs": [
+                "danger",
+                "undo",
+                "block"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址",
+            "管理页预约状态",
+            "本次清空状态"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "unchanged",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "cancelled",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "load",
+        "observe": "view",
+        "scope": [
+          "本站地址"
+        ],
+        "compare": [
+          "本次清空状态"
+        ],
+        "link": "预约按当前站点写入或清除。邮件链接按当前撤销键找到该站，随后以管理员身份重读同一站点的预约时间。",
+        "ambiguity": "重定向或页面本地状态不足以确认。先确认原预约存在，排除其他人撤销、重新调度和旧邮件影响。",
+        "refs": {
+          "write": [
+            "resolve",
+            "clear"
+          ],
+          "read": [
+            "read",
+            "danger"
+          ],
+          "observe": [
+            "undo",
+            "block"
+          ],
+          "link": [
+            "request",
+            "key",
+            "danger",
+            "read"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.lifecycle.confirm_date",
+      "goal": "预约删除后重新打开管理页核对时间",
+      "start": "尚未预约并已进入 Danger Zone。",
+      "end": "重开管理页确认预约的生效时间。",
+      "gaps": [
+        "服务时间与浏览器本地时间格式可能不同。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [],
+          "provides": [
+            "本站地址",
+            "子域名"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "本人是所有者，当前没有预约。",
+              "refs": [
+                "owner",
+                "danger",
+                "block",
+                "confirm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.lifecycle.b.schedule",
+          "needs": [
+            "本站地址",
+            "子域名"
+          ],
+          "provides": [
+            "本次预约时间"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "接口返回预约时间，重新加载。",
+              "refs": [
+                "plan",
+                "write",
+                "danger",
+                "read"
+              ]
+            },
+            {
+              "to_step": "apply",
+              "when": "子域名错误时改正，满足逐字匹配才可确认。",
+              "refs": [
+                "permission",
+                "confirm"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "页面打开后已失去所有者身份，服务重新核对并拒绝。",
+              "refs": [
+                "permission",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "操作失败且仍可在页面发起时，核对输入和权限后按提示重试。",
+              "refs": [
+                "popup",
+                "permission",
+                "plan"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [
+            "管理页预约状态"
+          ],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "核对该站点重新加载时的预约状态。",
+              "refs": [
+                "danger",
+                "undo",
+                "block"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址",
+            "管理页预约状态",
+            "本次预约时间"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "load",
+        "observe": "view",
+        "scope": [
+          "本站地址"
+        ],
+        "compare": [
+          "本次预约时间"
+        ],
+        "link": "预约按当前站点写入或清除。邮件链接按当前撤销键找到该站，随后以管理员身份重读同一站点的预约时间。",
+        "ambiguity": "重定向或页面本地状态不足以确认。先确认原预约存在，排除其他人撤销、重新调度和旧邮件影响。",
+        "refs": {
+          "write": [
+            "plan",
+            "write"
+          ],
+          "read": [
+            "read",
+            "danger"
+          ],
+          "observe": [
+            "undo",
+            "block"
+          ],
+          "link": [
+            "request",
+            "key",
+            "danger",
+            "read"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.lifecycle.via_panel",
+      "goal": "通过管理页撤销本站预约并核对清空结果",
+      "start": "所有者打开尚未预约的托管站点。",
+      "end": "管理页直接撤销并重新读取。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [],
+          "provides": [
+            "本站地址",
+            "子域名"
+          ],
+          "next": [
+            {
+              "to_step": "request",
+              "when": "本人是所有者，当前没有预约。",
+              "refs": [
+                "owner",
+                "danger",
+                "block",
+                "confirm"
+              ]
+            },
+            {
+              "to_step": "end",
+              "when": "其他管理员只能看提示，退出删除操作并核实当前站点。",
+              "refs": [
+                "danger",
+                "owner",
+                "warning",
+                "block"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "request",
+          "behavior_id": "host.lifecycle.b.schedule",
+          "needs": [
+            "本站地址",
+            "子域名"
+          ],
+          "provides": [
+            "预约时间"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "看到预约时间后选择 Cancel deletion。",
+              "refs": [
+                "popup",
+                "undo",
+                "actions",
+                "cancel"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.lifecycle.b.cancel",
+          "needs": [
+            "本站地址",
+            "预约时间"
+          ],
+          "provides": [
+            "撤销后时间为空"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "操作返回成功后重开管理页。",
+              "refs": [
+                "undo",
+                "cancel",
+                "clear",
+                "danger"
+              ]
+            },
+            {
+              "to_step": "apply",
+              "when": "撤销失败，按页面提示稍后重试。",
+              "refs": [
+                "undo",
+                "actions"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "提交撤销时已不再是所有者，核实服务拒绝反馈。",
+              "refs": [
+                "cancel",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [
+            "管理页预约状态"
+          ],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "核对该站点重新加载时的预约状态。",
+              "refs": [
+                "danger",
+                "undo",
+                "block"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址",
+            "管理页预约状态",
+            "撤销后时间为空"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "end",
+          "behavior_id": "host.operations.b.tenant",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "load",
+        "observe": "view",
+        "scope": [
+          "本站地址"
+        ],
+        "compare": [
+          "撤销后时间为空"
+        ],
+        "link": "预约按当前站点写入或清除。邮件链接按当前撤销键找到该站，随后以管理员身份重读同一站点的预约时间。",
+        "ambiguity": "重定向或页面本地状态不足以确认。先确认原预约存在，排除其他人撤销、重新调度和旧邮件影响。",
+        "refs": {
+          "write": [
+            "cancel",
+            "clear"
+          ],
+          "read": [
+            "read",
+            "danger"
+          ],
+          "observe": [
+            "undo",
+            "block"
+          ],
+          "link": [
+            "request",
+            "key",
+            "danger",
+            "read"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-229850edcb5f9c7b",
+        "Q-261c8827538ea858",
+        "Q-7a3625c689c53954",
+        "Q-98b925d8d461797f",
+        "Q-0ea2e7e0cbf1bac4",
+        "Q-301cec59847c110f",
+        "Q-82c9f272f03dcfd3",
+        "Q-f04c7dd7092a57b0",
+        "Q-19533d990f354de9"
+      ],
+      "ids": [
+        "host.lifecycle.o.application",
+        "host.lifecycle.o.site",
+        "host.lifecycle.r.legal",
+        "host.lifecycle.r.name",
+        "host.lifecycle.b.email",
+        "host.lifecycle.b.social",
+        "host.lifecycle.after.legal",
+        "host.lifecycle.r.session",
+        "host.lifecycle.o.transfer",
+        "host.lifecycle.b.revisit",
+        "host.lifecycle.x.social"
+      ],
+      "reason": "追到申请的实际消费、协议组合和外部注册两段身份。外部凭据、申请、站点、过渡登录和已登录用户用途不同。client 配置不等同本站申请人。"
+    },
+    {
+      "tickets": [
+        "Q-173b5fbc13c512da",
+        "Q-3c1086f66f70ec1c",
+        "Q-6dc703316baf6559",
+        "Q-ad01fe5f83bb1dba",
+        "Q-12ef41adb7c4816c",
+        "Q-16509f5a690b994e",
+        "Q-320c7d66934c1de3"
+      ],
+      "ids": [
+        "host.lifecycle.o.verification",
+        "host.lifecycle.r.spent",
+        "host.lifecycle.b.resend",
+        "host.lifecycle.b.activate",
+        "host.lifecycle.x.resend",
+        "host.lifecycle.after.spent",
+        "host.lifecycle.b.restore"
+      ],
+      "reason": "按站点、用途、键和验证时间追溯邮箱记录。注册与邀请的查询用途不同。补全过期先后顺序，分别标记两类邮件链接的后续消费。"
+    },
+    {
+      "tickets": [
+        "Q-6e5206165df02421",
+        "Q-e3522edd873f62b0",
+        "Q-78108fa943ec8f4d",
+        "Q-a855807bfb85c6a4",
+        "Q-ae6189a691d548ab"
+      ],
+      "ids": [
+        "host.lifecycle.o.company",
+        "host.lifecycle.o.owner",
+        "host.lifecycle.after.nextAdmin"
+      ],
+      "reason": "管理员、外部公司和预约申请人各自按编号定位。公司同步止于本地外发，外部生效无依据。"
+    },
+    {
+      "tickets": [
+        "Q-4874923b3a14998f",
+        "Q-6b6f65cc326ac932",
+        "Q-076375cd19d9977d",
+        "Q-323b3f716aeb3b47",
+        "Q-35a6f774453d6b93",
+        "Q-83f827159d2188ea",
+        "Q-cfd3e3763610ceb0"
+      ],
+      "ids": [
+        "host.lifecycle.o.report",
+        "host.lifecycle.r.columns",
+        "host.lifecycle.b.csv",
+        "host.lifecycle.x.csv",
+        "host.lifecycle.o.archive",
+        "host.lifecycle.o.file",
+        "host.lifecycle.r.truncated",
+        "host.lifecycle.b.backup",
+        "host.lifecycle.x.backup"
+      ],
+      "reason": "沿导出列核对计数、标签可见范围和附件归属，再区分逐表数据和文件清单。在 S3 截断分支发现归档可能缺文件，未假设运行环境或真实存量。"
+    },
+    {
+      "tickets": [
+        "Q-06458c08c3d3b814",
+        "Q-491519f2e3e92c0c",
+        "Q-5729aa9e4f024f0e",
+        "Q-998824a528dbcdb9",
+        "Q-e79dfcd366f4dae6",
+        "Q-ef2e9cd291d38af1",
+        "Q-0ba63b4246890952",
+        "Q-2c44221f39fb9516",
+        "Q-5a1a5d5e5529bb3d",
+        "Q-676038b334446894",
+        "Q-8614f0611623ca64",
+        "Q-97978eecd368572f",
+        "Q-ab1101b312f4c82a",
+        "Q-d16a5a1813382cc9",
+        "Q-f35cb9d49d608e23"
+      ],
+      "ids": [
+        "host.lifecycle.o.subscription",
+        "host.lifecycle.after.stripe",
+        "host.lifecycle.after.binding",
+        "host.lifecycle.b.purge",
+        "host.lifecycle.x.purge",
+        "host.lifecycle.o.schedule",
+        "host.lifecycle.b.owner",
+        "host.lifecycle.b.cancel",
+        "host.lifecycle.b.schedule"
+      ],
+      "reason": "按当前绑定继续追到订阅取消和站点清理。价格及旧 Paddle 编号不是实际取消依据。区分预约键定位与回跳目标、所有者判断及文件列表缺失。"
+    },
+    {
+      "tickets": [
+        "Q-965b8ec92c1dbf33"
+      ],
+      "ids": [],
+      "reason": "证书配置只用于服务启动与连接，未找到其作为站点申请、邮件验证或删除预约对象的证据。"
+    },
+    {
+      "tickets": [
+        "Q-c7cfbdeebf545cd7",
+        "Q-f519ef1ddbc991ad"
+      ],
+      "ids": [],
+      "reason": "页面引用相同模板或使用同一站点信息，未发现一次读取订阅源或账单方案会更改本站状态。建站时的默认订阅源和有效方案已记录。"
+    },
+    {
+      "tickets": [
+        "Q-229850edcb5f9c7b",
+        "Q-3c1086f66f70ec1c",
+        "Q-7bd81e6d6ad7c22a",
+        "Q-859d77ed5676ef26",
+        "Q-998f70412ba656d4",
+        "Q-9e3b330049ba8cbd",
+        "Q-a3bcfd536d485c76",
+        "Q-bc614caf92fa0ec6"
+      ],
+      "ids": [
+        "host.lifecycle.identity",
+        "host.lifecycle.activate_site",
+        "host.lifecycle.spent"
+      ],
+      "reason": "分别从未验证记录缺失、注册入口受限、外部身份失效和首页仍待激活反查到可继续的位置。未把登录状态、邮件投递和创建公司合为一个成功信号。"
+    },
+    {
+      "tickets": [
+        "Q-4874923b3a14998f",
+        "Q-6b6f65cc326ac932",
+        "Q-d066362aaa6c2396",
+        "Q-f51e0836350e81a1"
+      ],
+      "ids": [
+        "host.lifecycle.b.contents",
+        "host.lifecycle.b.columns",
+        "host.lifecycle.exports"
+      ],
+      "reason": "两种文件有各自的读取终点，只有表头及已下载的部分结果不等于无业务数据。"
+    },
+    {
+      "tickets": [
+        "Q-0befa1a28d19fcff",
+        "Q-2f6fd09512bfb44f",
+        "Q-5729aa9e4f024f0e",
+        "Q-6bcdd8c2c13bd919",
+        "Q-ebd186f485ea188f"
+      ],
+      "ids": [
+        "host.lifecycle.close",
+        "host.lifecycle.undo",
+        "host.lifecycle.confirm_date",
+        "host.lifecycle.via_panel"
+      ],
+      "reason": "按预约、撤销、到期选择、外部停订、文件处理、站点删除和通知依次检查失败去向。允许仍能访问或部分文件未清除，未假定事务覆盖外部副作用。"
+    }
+  ]
+}

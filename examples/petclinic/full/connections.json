@@ -1,0 +1,445 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-8efe2bab424ae0e62653",
+  "sources": {
+    "owners-oread": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "owners-opets": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 55,
+      "end": 61,
+      "anchor": "@for (pet of owner().pets; track pet.id) {"
+    },
+    "owners-oschema": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2058,
+      "end": 2065,
+      "anchor": "pets:"
+    },
+    "care-pbind": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "start": 36,
+      "end": 42,
+      "anchor": "readonly pet = input.required<Pet>();"
+    },
+    "care-pvisits": {
+      "repo": "client",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "start": 47,
+      "end": 49,
+      "anchor": "<app-visit-list [visits]=\"pet().visits\" />"
+    },
+    "owners-oactions": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 49,
+      "end": 55,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addPet(owner())\">Add New Pet</button>"
+    },
+    "owners-onext": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 59,
+      "end": 65,
+      "anchor": "this.router.navigate(['/owners', owner.id, 'pets', 'add']);"
+    },
+    "owners-oroutes": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 36,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "care-padd": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 81,
+      "end": 95,
+      "anchor": "await firstValueFrom(this.petService.addPet(pet));"
+    },
+    "care-pback": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 102,
+      "end": 104,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "owners-odelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 125,
+      "end": 135,
+      "anchor": "public ResponseEntity<OwnerDto> deleteOwner(Integer ownerId) {"
+    },
+    "owners-remove": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 140,
+      "end": 144,
+      "anchor": "ownerRepository.delete(owner);"
+    },
+    "owners-jpadelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",
+      "start": 121,
+      "end": 124,
+      "anchor": "this.em.remove(this.em.contains(owner) ? owner : this.em.merge(owner));"
+    },
+    "owners-opersist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+      "start": 50,
+      "end": 51,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"owner\", fetch = FetchType.EAGER)"
+    },
+    "owners-odep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java",
+      "start": 215,
+      "end": 235,
+      "anchor": "List<Visit> visits = pet.getVisits();"
+    },
+    "care-opets": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 55,
+      "end": 61,
+      "anchor": "@for (pet of owner().pets; track pet.id) {"
+    },
+    "owners-prel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 41,
+      "end": 50,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.EAGER)"
+    },
+    "catalog-typeUrl": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 37,
+      "end": 44,
+      "anchor": "entityUrl = environment.REST_API_URL + 'pettypes';"
+    },
+    "catalog-typelistHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 47,
+      "end": 51,
+      "anchor": "return this.http.get<PetType[]>(this.entityUrl)"
+    },
+    "catalog-dtlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 50,
+      "end": 58,
+      "anchor": "public ResponseEntity<List<PetTypeDto>> listPetTypes() {"
+    },
+    "catalog-petSubmit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 80,
+      "end": 93,
+      "anchor": "type: this.petTypes().find(petType => String(petType.id) === typeId)"
+    },
+    "catalog-ptypeopt": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 70,
+      "end": 76,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "care-ptypes": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 54,
+      "end": 62,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "catalog-petEditLoad": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 56,
+      "end": 66,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "catalog-petEditFill": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 77,
+      "end": 86,
+      "anchor": "return { name, birthDate, typeId: type ? String(type.id) : '' };"
+    },
+    "catalog-petEditUI": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 70,
+      "end": 86,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "catalog-petEditSave": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 92,
+      "end": 103,
+      "anchor": "type: this.petTypes().find(petType => String(petType.id) === typeId)"
+    },
+    "care-pedit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 92,
+      "end": 105,
+      "anchor": "await firstValueFrom(this.petService.updatePet(pet.id, pet));"
+    },
+    "catalog-typeSpring": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetTypeRepository.java",
+      "start": 29,
+      "end": 30,
+      "anchor": "public interface SpringDataPetTypeRepository extends PetTypeRepository, Repository<PetType, Integer>, PetTypeRepositoryOverride {"
+    },
+    "catalog-typeOverride": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/PetTypeRepositoryOverride.java",
+      "start": 27,
+      "end": 30,
+      "anchor": "void delete(PetType petType);"
+    },
+    "catalog-dtdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 92,
+      "end": 102,
+      "anchor": "public ResponseEntity<PetTypeDto> deletePetType(Integer petTypeId) {"
+    },
+    "catalog-dtdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetTypeRepositoryImpl.java",
+      "start": 40,
+      "end": 53,
+      "anchor": "List<Pet> pets = this.em.createQuery(\"SELECT pet FROM Pet pet WHERE type.id=\" + petTypeId).getResultList();"
+    },
+    "care-oread": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "care-prel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 41,
+      "end": 50,
+      "anchor": "@OneToMany(cascade = CascadeType.ALL, mappedBy = \"pet\", fetch = FetchType.EAGER)"
+    },
+    "care-vback": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 101,
+      "end": 103,
+      "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+    },
+    "care-vadd": {
+      "repo": "client",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "start": 81,
+      "end": 94,
+      "anchor": "await firstValueFrom(this.visitService.addVisit(visit));"
+    },
+    "care-vrows": {
+      "repo": "client",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "start": 33,
+      "end": 40,
+      "anchor": "<td>{{ visit.description }}</td>"
+    }
+  },
+  "records": [
+    {
+      "dimension": "relations",
+      "id": "host.links.owners.detail.care.byperson",
+      "fields": {
+        "from_id": "host.owners.detail",
+        "to_id": "host.care.byperson",
+        "kind": "展开关联资料",
+        "reason": "主人详情按返回的 pets 集合渲染每只宠物及其就诊列表。"
+      },
+      "refs": [
+        "owners-oread",
+        "owners-opets",
+        "owners-oschema",
+        "care-pbind",
+        "care-pvisits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.owners.detail.care.addpet",
+      "fields": {
+        "from_id": "host.owners.detail",
+        "to_id": "host.care.addpet",
+        "kind": "传入归属",
+        "reason": "Add New Pet 取当前主人编号进入登记页，保存成功后返回该主人。"
+      },
+      "refs": [
+        "owners-oactions",
+        "owners-onext",
+        "owners-oroutes",
+        "care-padd",
+        "care-pback"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.owners.delete.care.byperson",
+      "fields": {
+        "from_id": "host.owners.delete",
+        "to_id": "host.care.byperson",
+        "kind": "删除影响",
+        "reason": "删除主人会影响名下宠物。JPA 通过关系级联，其他实现需结合实际启用的持久化方式确认。"
+      },
+      "refs": [
+        "owners-odelete",
+        "owners-remove",
+        "owners-jpadelete",
+        "owners-opersist",
+        "owners-odep",
+        "care-opets"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.owners.delete.care.history",
+      "fields": {
+        "from_id": "host.owners.delete",
+        "to_id": "host.care.history",
+        "kind": "删除影响",
+        "reason": "移除主人的关联宠物时，就诊记录也处于清理范围。"
+      },
+      "refs": [
+        "owners-odelete",
+        "owners-remove",
+        "owners-jpadelete",
+        "owners-opersist",
+        "owners-prel",
+        "owners-odep",
+        "care-pvisits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.care.addpet.catalog.listtypes",
+      "fields": {
+        "from_id": "host.care.addpet",
+        "to_id": "host.catalog.listtypes",
+        "kind": "共享选项",
+        "reason": "登记宠物读取类型集合，按选项编号取回对应类型对象后提交。"
+      },
+      "refs": [
+        "catalog-typeUrl",
+        "catalog-typelistHttp",
+        "catalog-dtlist",
+        "catalog-petSubmit",
+        "catalog-ptypeopt",
+        "care-ptypes",
+        "care-padd"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.care.editpet.catalog.listtypes",
+      "fields": {
+        "from_id": "host.care.editpet",
+        "to_id": "host.catalog.listtypes",
+        "kind": "共享选项",
+        "reason": "编辑宠物按现有类型编号回显，保存时在当前选项中按编号查找。"
+      },
+      "refs": [
+        "catalog-dtlist",
+        "catalog-petEditLoad",
+        "catalog-petEditFill",
+        "catalog-petEditUI",
+        "catalog-petEditSave",
+        "care-pedit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.catalog.deletetype.care.byperson",
+      "fields": {
+        "from_id": "host.catalog.deletetype",
+        "to_id": "host.care.byperson",
+        "kind": "删除影响",
+        "reason": "Spring Data 的删除实现会遍历该类型的宠物并执行删除。重新读取主人详情时应关注原宠物是否还在。"
+      },
+      "refs": [
+        "catalog-typeSpring",
+        "catalog-typeOverride",
+        "catalog-dtdelete",
+        "catalog-dtdep",
+        "care-oread",
+        "care-opets"
+      ],
+      "gaps": [
+        "未验证实际启用的存储实现及事务结果。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.catalog.deletetype.care.history",
+      "fields": {
+        "from_id": "host.catalog.deletetype",
+        "to_id": "host.care.history",
+        "kind": "删除影响",
+        "reason": "Spring Data 删除宠物类型的实现还会清理这些宠物的就诊。"
+      },
+      "refs": [
+        "catalog-typeSpring",
+        "catalog-typeOverride",
+        "catalog-dtdelete",
+        "catalog-dtdep",
+        "care-pvisits",
+        "care-prel"
+      ],
+      "gaps": [
+        "未验证实际启用的存储实现及事务结果。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.links.care.addvisit.owners.detail",
+      "fields": {
+        "from_id": "host.care.addvisit",
+        "to_id": "host.owners.detail",
+        "kind": "返回并复查",
+        "reason": "新增成功后按主人编号回到详情。应定位到原宠物并核对该宠物的就诊列表。"
+      },
+      "refs": [
+        "care-vback",
+        "care-vadd",
+        "care-oread",
+        "care-opets",
+        "care-pvisits",
+        "care-vrows",
+        "owners-oroutes",
+        "owners-oschema"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": []
+}

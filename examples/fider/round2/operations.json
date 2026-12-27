@@ -1,0 +1,724 @@
+{
+  "format": "revision.v1",
+  "task": "operations",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "452d4ceb7594b3a772e3dff48bcd44a662293c41648bd34a4039ac619df4b670",
+  "inspection_digest": "6c091b2f874676889f153db0bab920badb4cb6d0c88e76b33bb38435670f37b1",
+  "sources": {
+    "tips": {
+      "repo": "site",
+      "path": "public/services/notify.ts",
+      "start": 1,
+      "end": 12,
+      "anchor": "const toastify = () => import(/* webpackChunkName: \"toastify\" */ \"./toastify\")"
+    },
+    "toast": {
+      "repo": "site",
+      "path": "public/services/toastify.tsx",
+      "start": 9,
+      "end": 32,
+      "anchor": "let hasContainer = false"
+    },
+    "viewroot": {
+      "repo": "site",
+      "path": "views/index.html",
+      "start": 29,
+      "end": 35,
+      "anchor": "{{define \"content\"}}<div id=\"root\"></div><div id=\"root-modal\"></div><div id=\"root-toas"
+    },
+    "panic": {
+      "repo": "site",
+      "path": "app/middlewares/panic.go",
+      "start": 9,
+      "end": 20,
+      "anchor": "func CatchPanic() web.MiddlewareFunc {"
+    },
+    "usePanic": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 19,
+      "end": 24,
+      "anchor": "r.Get(\"/_health\", handlers.Health())"
+    },
+    "letter": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+      "start": 62,
+      "end": 77,
+      "anchor": "private toggleEmailAuth = async (active: boolean) => {"
+    },
+    "ack": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/DangerZone.page.tsx",
+      "start": 38,
+      "end": 54,
+      "anchor": "private confirmDelete = async () => {"
+    },
+    "brokenBody": {
+      "repo": "site",
+      "path": "public/services/navigator.ts",
+      "start": 57,
+      "end": 70,
+      "anchor": "let response: Response"
+    },
+    "ref_oauth_M62_80": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+      "start": 62,
+      "end": 80,
+      "anchor": "private toggleEmailAuth = async (active: boolean"
+    },
+    "ref_oauth_Y49_53": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 49,
+      "end": 53,
+      "anchor": "export const updateTenantEmailAuthAllowed = asyn"
+    },
+    "ref_oauth_X128_143": {
+      "repo": "site",
+      "path": "app/handlers/admin.go",
+      "start": 128,
+      "end": 143,
+      "anchor": "func UpdateEmailAuthAllowed() web.HandlerFunc {"
+    },
+    "ref_oauth_PT66_73": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 66,
+      "end": 73,
+      "anchor": "func updateTenantEmailAuthAllowedSettings(ctx co"
+    },
+    "ref_oauth_M32_38": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+      "start": 32,
+      "end": 38,
+      "anchor": "constructor(props: ManageAuthenticationPageProps"
+    },
+    "ref_oauth_M113_132": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+      "start": 113,
+      "end": 132,
+      "anchor": "<h2 className=\"text-display\">General Authenticat"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.operations.o.payload",
+      "fields": {
+        "name": "应用请求及反馈",
+        "identity": [
+          "目标网址与本次请求方法。"
+        ],
+        "attributes": [
+          "已知 Content-Length 和配置字节数决定是否提前拒绝。",
+          "JSON 失败反馈可含 errors 数组，部分拒绝仅返回空对象。",
+          "站内导航按页面名、标题、设置、页面参数、站点和当前用户重建浏览上下文。页面数据另含本次请求的 contextID。",
+          "普通 JSON 调用以状态码小于 400 为成功。前端先尝试解析 JSON，解析失败走异常分支，不保证进入页面的字段错误处理。",
+          "页面级的错误、业务字段数组和右上角的浮动消息是不同反馈。消息本身没有提供持久化后的状态。"
+        ],
+        "states": [
+          "已提交",
+          "拒绝",
+          "已响应"
+        ],
+        "associations": [
+          {
+            "target_id": "host.operations.o.site",
+            "description": "响应中的站点取自这次访问。"
+          },
+          {
+            "target_id": "host.operations.o.screen",
+            "description": "整页初始数据或导航结果更新当前页面和用户上下文。"
+          }
+        ]
+      },
+      "refs": [
+        "sender",
+        "error",
+        "validate",
+        "max",
+        "limit",
+        "failure",
+        "shape",
+        "choices",
+        "person",
+        "init",
+        "props",
+        "page",
+        "format",
+        "form",
+        "ajax",
+        "usePanic",
+        "panic",
+        "code",
+        "tips",
+        "toast",
+        "viewroot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.errors",
+      "fields": {
+        "capability_id": "host.operations.errors",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.payload",
+        "entry": "受限、缺失或已过期的资源",
+        "before": "已请求目标资源。",
+        "input": "目标地址、访问方式",
+        "action": "查看响应状态、页面标题和可继续的入口。",
+        "after": "收到错误反馈，不能据此认定原操作已完成。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "访问需要身份或权限的资源",
+            "where": "页面或 JSON 接口",
+            "what": "分别对应 401、403。普通 JSON 请求可只得到空对象。"
+          },
+          {
+            "outcome": "empty",
+            "when": "地址不存在或资源未找到",
+            "where": "浏览器",
+            "what": "显示 Page not found。已知站点且页面允许时可点击返回站点首页。"
+          },
+          {
+            "outcome": "expired",
+            "when": "被处理为过期链接",
+            "where": "页面",
+            "what": "显示过期页并返回 410。"
+          },
+          {
+            "outcome": "failure",
+            "when": "未归类的处理错误",
+            "where": "页面",
+            "what": "可能返回 500 错误页。请求取消时相应错误处理直接结束。 未分类的处理异常被捕获时也尝试返回 500 页面。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "区分接收端的状态和实际返回形式。"
+          },
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "create",
+            "detail": "不同模式分别生成错误页数据、HTML 或空的 JSON 对象。"
+          },
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "页面方式进入时可显示错误标题和有限的返回入口。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.response"
+        ]
+      },
+      "refs": [
+        "format",
+        "page",
+        "error",
+        "fail",
+        "notfound",
+        "wrapper",
+        "r_24_35",
+        "u401",
+        "u403",
+        "u404",
+        "u410",
+        "u500",
+        "code",
+        "usePanic",
+        "panic"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.operations.r.code",
+      "fields": {
+        "subject": "接口错误解释",
+        "layer": "网页",
+        "when": "执行普通 JSON 调用",
+        "effect": "先解析响应体再按状态分支。成功状态取数据，500、401、403 分别走全局提示或跳转。其余错误取 errors，缺少该列表时不保证可见字段提示。解析和传输异常会抛错。 上层若继续收到不成功的结果，还能触发单独的业务提示。页面存在消息容器时，提示显示在右上角。"
+      },
+      "refs": [
+        "form",
+        "ajax",
+        "tips",
+        "toast",
+        "viewroot",
+        "letter",
+        "ack"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.login",
+      "fields": {
+        "capability_id": "host.operations.errors",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.payload",
+        "entry": "网页请求失败时的反馈",
+        "before": "网页已载入。",
+        "input": "已登录状态和 JSON 返回码",
+        "action": "在页面执行需要身份的操作并查看后续去向。",
+        "after": "页面可能离开当前功能。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "页面认为已登录但返回 401",
+            "where": "地址栏",
+            "what": "进入 /signin，保留当前路径及查询，不带片段。原请求不会继续走后续成功处理，私密站点显示登录，公开站点重定向首页。"
+          },
+          {
+            "outcome": "denied",
+            "when": "匿名请求返回 401 或返回 403",
+            "where": "网页提示",
+            "what": "分别提示需要登录或无权执行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "JSON 返回 500",
+            "where": "网页提示",
+            "what": "显示处理请求时出现意外错误。 由右上消息提示 An unexpected error occurred while processing your request."
+          },
+          {
+            "outcome": "failure",
+            "when": "网络或响应 JSON 解析失败",
+            "where": "请求方",
+            "what": "抛出请求错误，未保证出现 500 的统一提示。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "解析服务响应。"
+          },
+          {
+            "object_id": "host.operations.o.context",
+            "access": "read",
+            "detail": "区分界面认为已登录与匿名。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.unauthorized",
+          "host.operations.r.response",
+          "host.operations.r.code"
+        ]
+      },
+      "refs": [
+        "failure",
+        "error",
+        "sender",
+        "form",
+        "ajax",
+        "access",
+        "main",
+        "init",
+        "props",
+        "can",
+        "tips",
+        "toast",
+        "viewroot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.response",
+      "fields": {
+        "capability_id": "host.operations.write",
+        "context_id": "host.operations.c.write",
+        "object_id": "host.operations.o.payload",
+        "entry": "普通业务请求的反馈",
+        "before": "收到可以解析的 JSON 反馈。",
+        "input": "本次状态码、错误列表和字段名",
+        "action": "先查看错误列表，区分字段消息、请求过大和仅提示权限的拒绝。",
+        "after": "不把无字段说明当作已保存。",
+        "observations": [
+          {
+            "outcome": "invalid",
+            "when": "收到带 errors 的 400 或 413",
+            "where": "响应",
+            "what": "可按错误数组核对字段或请求过大消息。"
+          },
+          {
+            "outcome": "denied",
+            "when": "普通 JSON 接口匿名 401 或返回 403",
+            "where": "界面",
+            "what": "显示需登录或未授权提示，未必有字段错误。 页面若同时处理失败结果，还可能给出该操作的失败提示。"
+          },
+          {
+            "outcome": "failure",
+            "when": "可解析的 500 响应",
+            "where": "页面提示",
+            "what": "提示遇到意外错误，不能断定更改已生效。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "取状态码及 errors，不执行自动重新提交。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.code",
+          "host.operations.r.response",
+          "host.operations.r.size"
+        ]
+      },
+      "refs": [
+        "limit",
+        "validate",
+        "error",
+        "ajax",
+        "form",
+        "tips",
+        "toast",
+        "viewroot",
+        "ack",
+        "letter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.preview",
+      "fields": {
+        "capability_id": "host.operations.preview",
+        "context_id": "host.operations.c.demo",
+        "object_id": "host.operations.o.screen",
+        "entry": "/_design",
+        "before": "已进入组件展示页。",
+        "input": "示例表单中的标题、状态、Logo 和协议选项等",
+        "action": "在示例表单切换 Open、Started 或 Planned 并查看提示，再点击 Save。",
+        "after": "示例页本地设置错误，不能据此推断已提交业务数据。",
+        "observations": [
+          {
+            "outcome": "invalid",
+            "when": "点击示例 Save",
+            "where": "示例表单",
+            "what": "载入预定义的标题、描述等字段错误。"
+          },
+          {
+            "outcome": "success",
+            "when": "选中某个状态选项",
+            "where": "右上角的成功提示",
+            "what": "显示所选选项值，不会更新真实帖子。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "改变示例错误状态。"
+          }
+        ],
+        "rule_ids": []
+      },
+      "refs": [
+        "r_109",
+        "testUI",
+        "sample",
+        "sampleBtn",
+        "demo",
+        "notify",
+        "tips",
+        "toast",
+        "viewroot"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.operations.after.mail",
+      "fields": {
+        "from_id": "host.oauth.email",
+        "to_id": "host.operations.errors",
+        "kind": "反馈",
+        "reason": "邮箱开关先在本页改变。已登录页面收到 401 时转往登录，本地按失败值回退的逻辑不会在这次等待中继续。403 或可解析的 500 仍会给调用者返回不成功。"
+      },
+      "refs": [
+        "ref_oauth_M62_80",
+        "ref_oauth_Y49_53",
+        "ref_oauth_X128_143",
+        "ref_oauth_PT66_73",
+        "form",
+        "letter",
+        "tips",
+        "toast"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.operations.b.navigate",
+      "fields": {
+        "capability_id": "host.operations.navigation",
+        "context_id": "host.operations.c.visitor",
+        "object_id": "host.operations.o.screen",
+        "entry": "站内链接或历史项",
+        "before": "已有页面。",
+        "input": "同源链接、浏览器前进或后退",
+        "action": "点击同源链接，或在浏览器前进与后退。",
+        "after": "地址及标题切换至响应对应的页面，或改为浏览器直接载入。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "取得有效的页面数据",
+            "where": "地址栏和页头",
+            "what": "按重定向后的最终地址更新路径和标题。普通导航滚到页首，前进后退不执行这次滚动。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求异常、非 JSON 或无 page",
+            "where": "浏览器",
+            "what": "转为整页载入目标地址。"
+          },
+          {
+            "outcome": "success",
+            "when": "历史项由当前页面的浮层管理",
+            "where": "建议浮层",
+            "what": "交给浮层自身处理，不再触发全局页面切换。"
+          },
+          {
+            "outcome": "failure",
+            "when": "内容类型提示是 JSON，实际解析异常",
+            "where": "站内跳转",
+            "what": "解析在请求捕获范围外，无法从该分支保证整页回退。 解析失败发生在更新地址和标题之前。"
+          },
+          {
+            "outcome": "partial",
+            "when": "服务器响应为错误状态但仍包含有效 page",
+            "where": "页面",
+            "what": "仍可显示该错误页并更新历史地址和标题。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.operations.o.screen",
+            "access": "update",
+            "detail": "推入或替换历史项，更新页面信息。",
+            "fields": [
+              "page",
+              "title"
+            ]
+          },
+          {
+            "object_id": "host.operations.o.payload",
+            "access": "read",
+            "detail": "消费同源导航响应，包括带 page 的错误页。"
+          },
+          {
+            "object_id": "host.operations.o.context",
+            "access": "update",
+            "detail": "将站点、用户、设置和页面信息替换为本次导航结果。"
+          },
+          {
+            "object_id": "host.browse.obj_overlay",
+            "access": "read",
+            "detail": "通过所属页面判断是否由浮层处理历史记录。"
+          }
+        ],
+        "rule_ids": [
+          "host.operations.r.spa",
+          "host.operations.r.fback",
+          "host.operations.r.swap"
+        ]
+      },
+      "refs": [
+        "click",
+        "client",
+        "app",
+        "spa",
+        "page",
+        "shape",
+        "choices",
+        "person",
+        "init",
+        "props",
+        "rev",
+        "restore",
+        "overlay",
+        "restorePost",
+        "resp",
+        "brokenBody"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.operations.mail_hint",
+      "goal": "区分邮箱开关本地回退、全局提示和登录跳转",
+      "start": "管理员已进入认证设置，存在其他有效方式，页面停留期间身份或站点状态可能变化。",
+      "end": "重新取得查看权限后，回到本站按保存值核对 Email address。",
+      "steps": [
+        {
+          "step_id": "select",
+          "behavior_id": "host.oauth.act.email",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "msg",
+              "when": "已处理的不成功响应使开关回退。若同时收到 403 或可解析的 500，核对请求层与页面消息。",
+              "refs": [
+                "ref_oauth_M62_80",
+                "ref_oauth_Y49_53",
+                "ref_oauth_X128_143",
+                "ref_oauth_PT66_73",
+                "form"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "leaving",
+              "when": "开关仍处本地更新阶段，原页面认为已登录，普通调用解析到 401 后转登录，本次回调没有得到失败值。",
+              "refs": [
+                "ref_oauth_M62_80",
+                "ref_oauth_Y49_53",
+                "ref_oauth_X128_143",
+                "ref_oauth_PT66_73",
+                "form"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "msg",
+          "behavior_id": "host.operations.b.response",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "403 提示无权，待具备管理员权限再开同站设置。",
+              "refs": [
+                "form",
+                "letter",
+                "ref_oauth_M32_38",
+                "ref_oauth_M113_132"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "open",
+              "when": "500 进入通用提示分支，业务页还会尝试报告无法保存。重新打开核对存储状态。",
+              "refs": [
+                "form",
+                "letter",
+                "ref_oauth_M32_38",
+                "ref_oauth_M113_132"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "leaving",
+          "behavior_id": "host.operations.b.login",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "signin",
+              "when": "确认请求被带回到登录地址，不假设保存已完成。",
+              "refs": [
+                "form",
+                "main",
+                "access"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.oauth.act.providers",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "signin",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "403 和 500 分支以服务确实返回可解析的相应状态为前提。提示条的实际顺序没有保证。跳转后，若需查看原站配置，应重新获得相应身份。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-1f13c372bd56b9c0",
+        "Q-ccf96b497d3c5809",
+        "Q-41e54d02730af553",
+        "Q-44aa50e298468a80",
+        "Q-c54b1d8863a65e57",
+        "Q-bb22f7525534a155"
+      ],
+      "ids": [
+        "host.operations.o.payload",
+        "host.operations.b.errors",
+        "host.operations.r.code",
+        "host.operations.b.login",
+        "host.operations.b.response",
+        "host.operations.b.preview"
+      ],
+      "reason": "对照消息挂载、通用错误和业务页二次处理。提示出现、字段错误和页面错误均不可代替重读。"
+    },
+    {
+      "tickets": [
+        "Q-ccf96b497d3c5809",
+        "Q-41e54d02730af553",
+        "Q-bb22f7525534a155"
+      ],
+      "ids": [
+        "host.operations.mail_hint",
+        "host.operations.after.mail"
+      ],
+      "reason": "跟踪开关的本地值、通用请求层和认证设置的失败处理。未返回的操作不产生可回查的成功提交。"
+    },
+    {
+      "tickets": [
+        "Q-00bdc8a8c4b75aae"
+      ],
+      "ids": [
+        "host.operations.b.navigate"
+      ],
+      "reason": "若 JSON 解析本身抛错，不在导航请求的自动回退范围。未发现此处有重发或恢复入口，保留终止结果。"
+    }
+  ]
+}

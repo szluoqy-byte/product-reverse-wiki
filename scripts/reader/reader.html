@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{signature}}'; base-uri 'none'; form-action 'none'">
+<title>产品知识库</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <button id="menu" class="compact" aria-label="打开目录" aria-controls="rail" aria-expanded="false"></button>
+  <div class="brand">产品知识库</div>
+  <span id="product"></span>
+  <span id="version"></span>
+  <button id="about">版本信息</button>
+</header>
+<button id="shade" aria-label="收起目录" tabindex="-1"></button>
+<aside id="rail" aria-label="知识目录">
+  <label class="search"><input type="search" placeholder="搜索功能、规则或旅程" aria-label="搜索功能、规则或旅程" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+  <nav id="types" aria-label="目录范围"></nav>
+  <div id="tree" aria-live="polite"></div>
+</aside>
+<main tabindex="-1"></main>
+<dialog aria-labelledby="dialog-title">
+  <div class="heading"><h2 id="dialog-title"></h2><button class="close compact" aria-label="关闭"></button></div>
+  <div id="detail"></div>
+</dialog>
+<div id="status" role="status"></div>
+<noscript>请启用 JavaScript 阅读，也可直接打开此构建的 Markdown 目录。</noscript>
+<script type="application/json" id="data">{{data}}</script>
+<script>{{script}}</script>
+</body>
+</html>

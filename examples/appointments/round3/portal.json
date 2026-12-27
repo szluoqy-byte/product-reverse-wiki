@@ -1,0 +1,1407 @@
+{
+  "format": "revision.v1",
+  "task": "portal",
+  "base_digest": "77a26e5d53a6bdaaf2bd71729c6c1459f5373ce46dde279af391f29ee926b712",
+  "inspection_digest": "ad5b82908e9932bf5154cd1847e468246fef6a7eac5926195409154fa3989951",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "createdAdmin": {
+      "repo": "app",
+      "path": "application/models/Admins_model.php",
+      "start": 263,
+      "end": 291,
+      "anchor": "protected function insert(array $admin): int"
+    },
+    "settingsByName": {
+      "repo": "app",
+      "path": "application/helpers/setting_helper.php",
+      "start": 46,
+      "end": 61,
+      "anchor": "if (is_array($key)) {"
+    },
+    "verifyService": {
+      "repo": "app",
+      "path": "application/models/Services_model.php",
+      "start": 171,
+      "end": 189,
+      "anchor": "protected function insert(array $service): int"
+    },
+    "verifyProvider": {
+      "repo": "app",
+      "path": "application/models/Providers_model.php",
+      "start": 313,
+      "end": 336,
+      "anchor": "protected function insert(array $provider): int"
+    },
+    "verifyCustomer": {
+      "repo": "app",
+      "path": "application/models/Customers_model.php",
+      "start": 63,
+      "end": 77,
+      "anchor": "public function save(array $customer): int"
+    },
+    "activeUser": {
+      "repo": "app",
+      "path": "application/libraries/Accounts.php",
+      "start": 169,
+      "end": 176,
+      "anchor": "public function does_account_exist(int $user_id): bool"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.portal.b.create",
+      "fields": {
+        "capability_id": "host.portal.initialize",
+        "context_id": "host.portal.c.setup",
+        "object_id": "host.portal.o.seed",
+        "entry": "POST /installation/perform",
+        "before": "已填写管理员及公司资料。提交时接收端会再检查用户表和资料，不把能填写等同于已通过。",
+        "input": "admin 与 company 两组字段",
+        "action": "提交首次资料，等待创建管理员及初始业务数据",
+        "after": "管理员被写入会话，依次保存企业设置、服务、服务人员和客户。页面收到成功响应后显示成功并在一秒后请求日历。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "全过程完成",
+            "where": "页面",
+            "what": "显示成功并进入日历"
+          },
+          {
+            "outcome": "invalid",
+            "when": "管理员或公司资料在建表前被判定为无效",
+            "where": "HTTP 响应",
+            "what": "400，success=false 与 message"
+          },
+          {
+            "outcome": "partial",
+            "when": "管理员会话已写入，后面的公司或示例资料保存抛错",
+            "where": "响应",
+            "what": "进入异常返回，不能认定先前写入均已撤销"
+          },
+          {
+            "outcome": "conflict",
+            "when": "请求抵达时已经存在用户表",
+            "where": "服务端",
+            "what": "提前返回，不产生新的成功确认"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.portal.o.instance",
+            "access": "create",
+            "detail": "执行迁移取得初始表结构后保存管理员"
+          },
+          {
+            "object_id": "host.portal.o.seed",
+            "access": "create",
+            "detail": "创建并分配服务，随后保存客户",
+            "fields": [
+              "name",
+              "duration",
+              "slot_interval",
+              "attendants_number",
+              "services"
+            ]
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "access": "create",
+            "detail": "设置管理员 id、角色、邮箱、时区、语言和用户名",
+            "fields": [
+              "user_id",
+              "role_slug",
+              "language",
+              "timezone"
+            ]
+          },
+          {
+            "object_id": "host.access.o.account",
+            "access": "create",
+            "fields": [
+              "id",
+              "username",
+              "language",
+              "timezone",
+              "calendar_view"
+            ],
+            "detail": "新增管理员资料，用返回的用户编号建立管理员会话"
+          },
+          {
+            "object_id": "host.settings.o.row",
+            "access": "update",
+            "fields": [
+              "company_name",
+              "company_email",
+              "company_link"
+            ],
+            "detail": "管理员会话建立后按名称写公司设置"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "create",
+            "fields": [
+              "name",
+              "duration",
+              "slot_interval",
+              "attendants_number"
+            ],
+            "detail": "保存首项服务并保留编号用于分配"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "create",
+            "fields": [
+              "services",
+              "language",
+              "timezone"
+            ],
+            "detail": "建立人员并带入刚刚保存的服务编号"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "access": "create",
+            "fields": [
+              "email",
+              "first_name",
+              "last_name"
+            ],
+            "detail": "在人员之后保存示例客户"
+          }
+        ],
+        "rule_ids": [
+          "host.portal.r.exists",
+          "host.portal.r.form",
+          "host.portal.r.company"
+        ],
+        "changes": [
+          {
+            "object_id": "host.portal.o.instance",
+            "from_state": "尚未启用",
+            "to_state": "用户表已存在",
+            "when": "首次迁移和管理员创建均完成",
+            "observation": 0,
+            "refs": [
+              "session",
+              "present",
+              "bad"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.portal.o.instance",
+            "from_state": "尚未启用",
+            "to_state": "尚未启用",
+            "when": "两组输入在迁移前未通过参数校验",
+            "observation": 1,
+            "refs": [
+              "start",
+              "admin",
+              "company",
+              "migrationCheck",
+              "bad",
+              "status"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.portal.o.instance",
+            "from_state": "用户表已存在",
+            "to_state": "用户表已存在",
+            "when": "到达时已存在用户表，直接返回",
+            "observation": 3,
+            "refs": [
+              "start",
+              "present"
+            ],
+            "outcome": "conflict"
+          },
+          {
+            "object_id": "host.portal.o.seed",
+            "from_state": "尚未写入",
+            "to_state": "已按顺序写入",
+            "when": "各步骤完成，返回成功",
+            "observation": 0,
+            "refs": [
+              "session",
+              "data",
+              "person",
+              "customer",
+              "bad"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.portal.o.seed",
+            "from_state": "尚未写入",
+            "to_state": "尚未写入",
+            "when": "两组资料在迁移前即被拒绝",
+            "observation": 1,
+            "refs": [
+              "start",
+              "admin",
+              "company",
+              "session",
+              "bad"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "from_state": "当前尚无登录会话",
+            "to_state": "已建立",
+            "when": "无会话的首次操作者在管理员写入后取得当前管理员会话",
+            "observation": 0,
+            "refs": [
+              "session",
+              "bad"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.portal.o.instance",
+            "from_state": "尚未启用",
+            "to_state": "用户表已存在",
+            "when": "初始迁移已建立用户表并保存管理员，随后公司或示例资料保存失败，表仍存在",
+            "observation": 2,
+            "refs": [
+              "present",
+              "session",
+              "data",
+              "person",
+              "customer",
+              "bad",
+              "status"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.portal.o.seed",
+            "from_state": "尚未写入",
+            "to_state": "中途失败后的状态未核实",
+            "when": "管理员已创建，但在后续建立初始资料时失败，无法从错误响应判定已写至哪一步",
+            "observation": 2,
+            "refs": [
+              "session",
+              "data",
+              "person",
+              "customer",
+              "bad"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "from_state": "当前尚无登录会话",
+            "to_state": "已建立",
+            "when": "当前管理员会话已建立且仍有效，之后保存业务资料发生异常",
+            "observation": 2,
+            "refs": [
+              "session",
+              "data",
+              "bad"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "from_state": "尚未建立",
+            "to_state": "已保存",
+            "when": "首次创建的服务已写入并返回用于分配的编号，全部初始处理成功",
+            "observation": 0,
+            "refs": [
+              "data",
+              "person",
+              "customer",
+              "verifyService"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "from_state": "尚未建立",
+            "to_state": "已保存",
+            "when": "示例服务人员和设置已保存，建立与初始服务的关联，首次设置成功",
+            "observation": 0,
+            "refs": [
+              "data",
+              "person",
+              "customer",
+              "verifyProvider"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.customers.o.customer",
+            "from_state": "尚未建立",
+            "to_state": "已保存",
+            "when": "初次站点尚无同邮箱客户，示例客户实际新增且完成本次设置",
+            "observation": 0,
+            "refs": [
+              "customer",
+              "verifyCustomer"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.settings.o.row",
+            "from_state": "已有同名设置",
+            "to_state": "同名更新",
+            "when": "管理员建立后，公司名称等存在同名设置，本次实际更新且设置正常完成",
+            "observation": 0,
+            "refs": [
+              "data",
+              "settingsByName"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.settings.o.row",
+            "from_state": "未配置时按读取处默认值",
+            "to_state": "新增",
+            "when": "原无对应公司配置行，本次实际插入且初始过程完成",
+            "observation": 0,
+            "refs": [
+              "data",
+              "settingsByName"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "submitForm",
+        "formData",
+        "start",
+        "admin",
+        "company",
+        "session",
+        "data",
+        "person",
+        "customer",
+        "bad",
+        "status",
+        "present",
+        "migrationCheck",
+        "createdAdmin",
+        "settingsByName",
+        "verifyService",
+        "verifyProvider",
+        "verifyCustomer"
+      ],
+      "gaps": [
+        "未运行环境，不能确认部分失败后的可恢复性。",
+        "迁移在管理员和公司资料落库之前。若中途失败，先核实 users 表、当前会话与已落地资料，不能假设重新访问仍能进入首次表单。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.portal.b.reload",
+      "fields": {
+        "capability_id": "host.portal.initialize",
+        "context_id": "host.portal.c.admin",
+        "object_id": "host.portal.o.seed",
+        "entry": "GET /calendar",
+        "before": "首次设置后页面开始请求日历，仍有管理员会话。日历查看权由新请求核实。",
+        "input": "保留当前会话",
+        "action": "在跳转的日历中展开资源筛选",
+        "after": "核实默认视图的人员与服务选项。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "提供服务的人员及关联服务可见",
+            "where": "日历筛选",
+            "what": "人员组列姓名，服务组列名称，可见初始化的 Service 和关联人员。"
+          },
+          {
+            "outcome": "denied",
+            "when": "有会话但缺少查看权限",
+            "where": "HTTP",
+            "what": "403"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.portal.o.seed",
+            "access": "read",
+            "detail": "只取已关联人员和其可服务的有效范围",
+            "fields": [
+              "services",
+              "name"
+            ]
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "access": "read",
+            "detail": "检查角色及当前视图",
+            "fields": [
+              "user_id",
+              "role_slug"
+            ]
+          },
+          {
+            "object_id": "host.catalog.o.service",
+            "access": "read",
+            "fields": [
+              "id",
+              "name"
+            ],
+            "detail": "按角色范围载入日历服务"
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "fields": [
+              "id",
+              "services"
+            ],
+            "detail": "读取可用人员与对应服务编号"
+          }
+        ],
+        "rule_ids": [
+          "host.portal.r.visibility"
+        ]
+      },
+      "refs": [
+        "submitForm",
+        "calendar",
+        "read",
+        "vars",
+        "filter",
+        "byRole",
+        "byService"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.portal.c.admin",
+      "fields": {
+        "actor": "初始化后当前管理员",
+        "configuration": [
+          "导航按角色权限决定。"
+        ],
+        "prerequisites": [
+          "初始化动作返回成功并保留创建的管理员会话。"
+        ],
+        "preparation": [
+          "打开标准日历，核对首批人员与服务筛选项。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "有当前用户且仍有预约查看权限",
+            "then": "继续按角色加载日历资源",
+            "otherwise": "已登录但无权则 403，没有用户且无权则转登录",
+            "refs": [
+              "calendar"
+            ],
+            "behavior_id": "host.portal.b.reload"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "当前人员与服务在可用集合内且通过当前角色筛选",
+            "then": "可在日历筛选项中核对该人员及服务",
+            "otherwise": "服务人员可见本人，秘书限受支持人员，服务也会按人员分配裁剪",
+            "refs": [
+              "read",
+              "vars",
+              "byRole",
+              "byService",
+              "filter"
+            ],
+            "behavior_id": "host.portal.b.reload"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "首次提交已成功，进入日历时仍有管理员会话但不具备预约查看权",
+            "then": "日历响应 403，不能从无人员或服务显示判定初始化结果",
+            "otherwise": "日历获准载入时才按人员和关联服务筛选",
+            "refs": [
+              "submitForm",
+              "session",
+              "calendar"
+            ],
+            "behavior_id": "host.portal.b.reload"
+          }
+        ]
+      },
+      "refs": [
+        "session",
+        "customer",
+        "submitForm",
+        "read",
+        "filter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.portal.b.start_blocked",
+      "fields": {
+        "capability_id": "host.portal.initialize",
+        "context_id": "host.portal.c.setup",
+        "object_id": "host.portal.o.instance",
+        "entry": "首次设置入口或首次提交的响应",
+        "before": "首次设置、提交或随后的日历请求未完成整条核对",
+        "input": "当前地址、提交状态及错误体",
+        "action": "观察是否已被重定向、按钮被禁用或接收端已返回错误",
+        "after": "没有进入正常的创建并核对初始资料路径。",
+        "observations": [
+          {
+            "outcome": "conflict",
+            "when": "进入页面前用户表已存在",
+            "where": "浏览器",
+            "what": "转向默认入口。提交时才发现表已存在则直接返回，不给新的成功确认。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "基础地址以斜杠结尾",
+            "where": "页面",
+            "what": "显示配置提示并禁用按钮。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "接收端保存前参数校验拒绝",
+            "where": "响应",
+            "what": "400 及消息。"
+          },
+          {
+            "outcome": "partial",
+            "when": "管理员会话已写入，后续创建报错",
+            "where": "响应及站点",
+            "what": "返回异常。先前写入可能已生效，用户表还在时再开首次设置将被重定向。"
+          },
+          {
+            "outcome": "denied",
+            "when": "首次设置成功但带会话查看日历的权限不符合",
+            "where": "日历请求",
+            "what": "403，无法以日历筛选项核实初始资料。"
+          }
+        ],
+        "rule_ids": [
+          "host.portal.r.exists",
+          "host.portal.r.form",
+          "host.portal.r.company"
+        ]
+      },
+      "refs": [
+        "install",
+        "default",
+        "start",
+        "url",
+        "present",
+        "admin",
+        "session",
+        "data",
+        "person",
+        "bad",
+        "status",
+        "calendar",
+        "submitForm"
+      ],
+      "gaps": [
+        "仅凭用户表存在不能确认完成了初始人员、服务分配及客户建立。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.portal.c.info",
+      "fields": {
+        "actor": "请求关于页的访问者",
+        "configuration": [
+          "关于页使用个人设置查看权限，页头设置菜单还可因系统设置查看权限而显示。"
+        ],
+        "prerequisites": [
+          "正常阅读需要有效会话和个人设置查看权。会话缺失、指向已移除用户及权限不足会在不同位置停止。"
+        ],
+        "preparation": [
+          "从用户名下拉菜单选 About，或直接访问 /about。动态是否可见还取决于可用缓存和订阅源结果。"
+        ],
+        "conditions": [
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "具备个人设置查看权限",
+            "then": "可进入关于页，显示版本和动态区",
+            "otherwise": "无权且已登录则 403，无权且没有用户则保存目标后转到登录",
+            "refs": [
+              "guard",
+              "main",
+              "view"
+            ],
+            "behavior_id": "host.portal.b.about"
+          },
+          {
+            "stage": "background",
+            "kind": "time",
+            "when": "缓存条目非空且时间戳严格晚于当前时刻减 3600 秒",
+            "then": "直接使用缓存，不重新拉取",
+            "otherwise": "等于该界限、早于该界限或无条目都进入重新获取",
+            "refs": [
+              "ttl",
+              "fresh"
+            ],
+            "behavior_id": "host.portal.b.news"
+          },
+          {
+            "stage": "background",
+            "kind": "data",
+            "when": "获取或解析订阅源失败",
+            "then": "尝试复用尚能读到的旧条目。旧条目非空时还会尝试把获取时间更新为当前时间",
+            "otherwise": "获取、解析成功时取最多十条，非空才尝试写缓存。解析成功但无条目不会走失败兜底",
+            "refs": [
+              "http",
+              "readNews",
+              "reused"
+            ],
+            "behavior_id": "host.portal.b.news"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "回退路径存在旧条目",
+            "then": "仍能看到旧标题和可用日期，不提示动态为空",
+            "otherwise": "没有可回退条目时显示加载错误",
+            "refs": [
+              "http",
+              "reused",
+              "news"
+            ],
+            "behavior_id": "host.portal.b.fallback"
+          },
+          {
+            "stage": "entry",
+            "kind": "data",
+            "when": "条目存在且发布日期非空",
+            "then": "标题链接在新窗口打开，旁边显示格式化日期",
+            "otherwise": "存在条目但无日期时仅保留标题链接",
+            "refs": [
+              "news"
+            ],
+            "behavior_id": "host.portal.b.visible"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "动态条目集合为空",
+            "then": "动态区域给出警告",
+            "otherwise": "有条目时渲染标题链接",
+            "refs": [
+              "news"
+            ],
+            "behavior_id": "host.portal.b.none"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "个人设置查看权不足，账号存在且仍有会话",
+            "then": "关于页拒绝访问，返回 403",
+            "otherwise": "没有会话且缺权限时转到登录，保留目标页",
+            "refs": [
+              "guard",
+              "priv",
+              "cannot"
+            ],
+            "behavior_id": "host.portal.b.denied"
+          }
+        ]
+      },
+      "refs": [
+        "guard",
+        "account",
+        "fresh",
+        "news",
+        "expired"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.portal.c.back",
+      "fields": {
+        "actor": "有后台会话的成员",
+        "configuration": [
+          "正常显示菜单需要会话对应用户仍存在，目标资源有 view 权限。"
+        ],
+        "prerequisites": [
+          "从登录返回或持已有会话发起后台访问。用户存在性在导航显示前检查。"
+        ],
+        "preparation": [
+          "从包含后台页头的页面点击菜单或用户名。"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前角色对菜单对应资源有查看权限",
+            "then": "日历、客户、服务、人员等相应入口可见",
+            "otherwise": "缺少对应查看权时给菜单增加隐藏类，不据此推断直接访问的结果",
+            "refs": [
+              "priv",
+              "nav",
+              "groups"
+            ],
+            "behavior_id": "host.portal.b.nav"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "当前会话含用户编号且用户表存在，但账户已不存在",
+            "then": "销毁会话并以 403 中止",
+            "refs": [
+              "existCall",
+              "expired"
+            ],
+            "behavior_id": "host.portal.b.nav"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "当前日历布局为表格且日历菜单可见",
+            "then": "菜单目标附带 view=table",
+            "otherwise": "其他布局的菜单不附加该参数",
+            "refs": [
+              "nav"
+            ],
+            "behavior_id": "host.portal.b.nav"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "用户名菜单依赖的两类设置均不可看",
+            "then": "用户名入口标记隐藏，不到达点击 About 的步骤",
+            "refs": [
+              "priv",
+              "account"
+            ],
+            "behavior_id": "host.portal.b.no_menu"
+          },
+          {
+            "stage": "receiver",
+            "kind": "state",
+            "when": "旧会话仍带用户编号，但已查询不到原账号",
+            "then": "后台请求进入结束会话和 403 分支",
+            "refs": [
+              "existCall",
+              "expired",
+              "activeUser"
+            ],
+            "behavior_id": "host.portal.b.no_menu"
+          }
+        ]
+      },
+      "refs": [
+        "expired",
+        "nav",
+        "groups",
+        "account",
+        "priv"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.portal.b.nav",
+      "fields": {
+        "capability_id": "host.portal.menu",
+        "context_id": "host.portal.c.back",
+        "object_id": "host.portal.o.access",
+        "entry": "后台页头",
+        "before": "发起带现有会话的后台请求。页面初始化和头部导航是两个判断点。",
+        "input": "相应菜单",
+        "action": "展开导航或点击当前用户名称",
+        "after": "按角色显示可用目标，日历在表格视图下追加 view=table。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "相应查看权限存在",
+            "where": "导航区",
+            "what": "呈现相应菜单，账户下可见 About、Booking、退出等入口"
+          },
+          {
+            "outcome": "denied",
+            "when": "相应资源不可看。对于用户名菜单，系统设置和个人设置均无查看权限",
+            "where": "导航区",
+            "what": "对应菜单标注 d-none"
+          },
+          {
+            "outcome": "expired",
+            "when": "请求持有原会话与用户编号、用户表存在，但该用户行已不存在",
+            "where": "HTTP",
+            "what": "在渲染页头前执行结束会话并响应 403，不能归因于关于页的查看许可。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.portal.o.access",
+            "access": "read",
+            "detail": "按角色取对应资源许可",
+            "fields": [
+              "role_slug",
+              "user_id"
+            ]
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "access": "delete",
+            "fields": [
+              "user_id"
+            ],
+            "detail": "仅在会话用户已不存在时销毁会话"
+          }
+        ],
+        "rule_ids": [
+          "host.portal.r.visibility",
+          "host.portal.r.session"
+        ],
+        "changes": [
+          {
+            "object_id": "host.portal.o.access",
+            "from_state": "已建立",
+            "to_state": "已建立",
+            "when": "当前用户仍存在，有效会话通过检查并显示可用导航，无其他切换",
+            "observation": 0,
+            "refs": [
+              "expired",
+              "existCall",
+              "account",
+              "activeUser"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.portal.o.access",
+            "from_state": "已建立",
+            "to_state": "已建立",
+            "when": "用户存在，菜单可见性仅受角色限制，本次不因隐藏入口而销毁会话",
+            "observation": 1,
+            "refs": [
+              "expired",
+              "activeUser",
+              "priv",
+              "account"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "nav",
+        "groups",
+        "account",
+        "priv",
+        "expired",
+        "existCall",
+        "activeUser"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.portal.b.no_menu",
+      "fields": {
+        "capability_id": "host.portal.menu",
+        "context_id": "host.portal.c.back",
+        "object_id": "host.portal.o.access",
+        "entry": "检查后台入口",
+        "before": "尚未能从用户名菜单打开关于页",
+        "input": "会话状态及当前角色可查看的资源",
+        "action": "先核对是否正常进入页面，再看用户名菜单是否可见。若网页已显示，区分入口隐藏与 About 点击后被拒绝。",
+        "after": "当前没有从用户名菜单进入关于页，不能据此推定产品没有该功能。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "有效会话但两项设置查看权均缺失",
+            "where": "后台页头",
+            "what": "用户名菜单被标为隐藏。"
+          },
+          {
+            "outcome": "expired",
+            "when": "会话中用户编号对应的账户已不存在，进入有效性检查",
+            "where": "后台请求",
+            "what": "会话被结束并收到 403。"
+          }
+        ],
+        "rule_ids": [
+          "host.portal.r.visibility",
+          "host.portal.r.session"
+        ]
+      },
+      "refs": [
+        "account",
+        "priv",
+        "expired",
+        "activeUser",
+        "existCall"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.portal.j_start",
+      "goal": "完成首次设置后核对可用的初始业务资料",
+      "start": "尚未启用的实例，基础地址有效，准备管理员与公司资料。",
+      "end": "创建成功后在日历筛选处间接核实人员和服务。提交前可修正资料，入口不可用或接收端异常时停止，不假设可以重新初始化。",
+      "gaps": [
+        "首次使用回包未给出业务编号，相同名称可能需要另行辨别。",
+        "提交后异常有可能已建表，重新打开仍可能重定向。不能以重定向替代初始资料回查。"
+      ],
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.portal.b.open",
+          "needs": [],
+          "provides": [
+            "当前实例"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "初始表单可用",
+              "refs": [
+                "install",
+                "form"
+              ]
+            },
+            {
+              "to_step": "stopped",
+              "when": "访问时已存在用户表，重定向",
+              "refs": [
+                "install",
+                "present",
+                "default"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "stopped",
+              "when": "打开表单时地址末尾有斜杠，无法点击",
+              "refs": [
+                "url"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.portal.b.fill",
+          "needs": [
+            "当前实例"
+          ],
+          "provides": [
+            "管理员和公司资料"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "校验通过，发送两组资料",
+              "refs": [
+                "submitForm",
+                "formData"
+              ]
+            },
+            {
+              "to_step": "problem",
+              "when": "本地校验拒绝",
+              "refs": [
+                "submitForm",
+                "valid"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "problem",
+          "behavior_id": "host.portal.b.invalid",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "只在页面校验拒绝、没有提交时，修正表单后再次点击安装",
+              "refs": [
+                "valid",
+                "required",
+                "submitForm"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.portal.b.create",
+          "needs": [
+            "当前实例",
+            "管理员和公司资料"
+          ],
+          "provides": [
+            "初始服务名与人员分配"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "收到成功响应，沿用新会话进入日历",
+              "refs": [
+                "session",
+                "submitForm",
+                "calendar"
+              ]
+            },
+            {
+              "to_step": "stopped",
+              "when": "提交资料在前置校验处无效，收到 400",
+              "refs": [
+                "start",
+                "admin",
+                "company",
+                "bad",
+                "status"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "stopped",
+              "when": "管理员会话已经写入，但后续创建中断，保留异常结果",
+              "refs": [
+                "session",
+                "data",
+                "person",
+                "customer",
+                "bad",
+                "status"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "stopped",
+              "when": "打开页面后、提交到达时已建有用户表，接收端提前返回",
+              "refs": [
+                "start",
+                "present"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.portal.b.reload",
+          "needs": [
+            "当前实例",
+            "初始服务名与人员分配"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "stopped",
+              "when": "首次设置已经成功，但当前管理员没有日历查看权。403 出现在读取时",
+              "refs": [
+                "calendar",
+                "submitForm"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "stopped",
+          "behavior_id": "host.portal.b.start_blocked",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "当前实例"
+        ],
+        "compare": [
+          "初始服务名与人员分配"
+        ],
+        "link": "同一新实例创建 Service 后将其编号分配到初始人员。使用刚建立的会话重读日历，候选来自已关联人员与其服务。",
+        "ambiguity": "过滤器分别列出两组数据。仅在新实例且各只有一条目标记录时据此间接确认关联，多项同名时不能唯一辨别。",
+        "refs": {
+          "write": [
+            "data",
+            "person"
+          ],
+          "read": [
+            "read",
+            "byRole",
+            "byService"
+          ],
+          "observe": [
+            "filter"
+          ],
+          "link": [
+            "person",
+            "session",
+            "submitForm",
+            "vars"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.portal.j_about",
+      "goal": "打开关于页查看动态，区分新内容和订阅源失败后的回退",
+      "start": "从持有后台会话的访问者开始。正常路径需用户仍存在，且能够查看个人设置。",
+      "end": "分辨页面访问被拒、有效内容、旧内容回退以及最终仍无内容的警告。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "header",
+          "behavior_id": "host.portal.b.nav",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "用户仍存在，系统设置或个人设置至少一项可查看，展开姓名菜单并选择 About",
+              "refs": [
+                "account",
+                "guard"
+              ]
+            },
+            {
+              "to_step": "no_menu",
+              "when": "两项设置均不可看，用户名菜单隐藏，不能从该入口继续",
+              "refs": [
+                "priv",
+                "account"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "no_menu",
+              "when": "原用户行消失，后台请求在进入页头前结束会话并响应 403",
+              "refs": [
+                "existCall",
+                "expired",
+                "activeUser"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.portal.b.about",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "通过查看条件后读取博客",
+              "refs": [
+                "main",
+                "news"
+              ]
+            },
+            {
+              "to_step": "denied",
+              "when": "已登录但不具有查看个人设置权限",
+              "refs": [
+                "account",
+                "guard",
+                "priv",
+                "cannot"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "denied",
+              "when": "菜单已打开，点击时会话不再有效",
+              "refs": [
+                "guard",
+                "priv",
+                "cannot"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.portal.b.news",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "stale",
+              "when": "读取或解析异常时，尝试复用缓存条目",
+              "refs": [
+                "http",
+                "reused"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "ok",
+              "when": "有可用内容，按页面判断条目是否可用",
+              "refs": [
+                "news",
+                "fresh"
+              ]
+            },
+            {
+              "to_step": "none",
+              "when": "最终没有条目可供展示",
+              "refs": [
+                "news",
+                "fresh"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "stale",
+          "behavior_id": "host.portal.b.fallback",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "none",
+              "when": "读取旧缓存也没有条目，页面显示警告",
+              "refs": [
+                "reused",
+                "news"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "ok",
+              "when": "旧缓存仍有内容，沿用这些标题与链接",
+              "refs": [
+                "reused",
+                "news"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "ok",
+          "behavior_id": "host.portal.b.visible",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "denied",
+          "behavior_id": "host.portal.b.denied",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "none",
+          "behavior_id": "host.portal.b.none",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "no_menu",
+          "behavior_id": "host.portal.b.no_menu",
+          "next": [],
+          "needs": [],
+          "provides": []
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-9e6391382d6a6a93",
+        "Q-9f02f894cf548dbe",
+        "Q-9f89c31c394e8007",
+        "Q-cb92a367fd7b5941",
+        "Q-d436590172fe04a7",
+        "Q-19225a7cd4aa9ef3",
+        "Q-f2791e5baa4ef4aa",
+        "Q-8c779b2e61d51472"
+      ],
+      "ids": [
+        "host.portal.b.create",
+        "host.portal.b.reload",
+        "host.portal.c.admin",
+        "host.portal.b.start_blocked",
+        "host.portal.j_start"
+      ],
+      "reason": "对照先建表、再写入会话和初始资料的顺序。公司设置按保存前是否有同名行分别判断，随后读取失败不能推定实例仍未初始化。"
+    },
+    {
+      "tickets": [
+        "Q-25eefb3ea552776c",
+        "Q-192f0c6a2c75b8af",
+        "Q-a65ddfeb0db931cf",
+        "Q-d416a16317f81cc3",
+        "Q-d92ca5d4b599d644"
+      ],
+      "ids": [
+        "host.portal.c.info",
+        "host.portal.c.back",
+        "host.portal.b.nav",
+        "host.portal.b.no_menu",
+        "host.portal.j_about"
+      ],
+      "reason": "区分打开页面前用户不再存在、页面已打开但菜单隐藏、看得到入口而 About 被拒和未登录的跳转四种情况。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+--- a/src/frameworks/angular/angular-analyzer.ts
++++ b/src/frameworks/angular/angular-analyzer.ts
+@@ -478,3 +478,3 @@
+     const existingRouteByComponentIndex = this.routes.findIndex(
+-      (r) => r.component && pr.component && r.component === pr.component
++      (r) => r.fullPath === pr.fullPath && r.component && pr.component && r.component === pr.component
+     );
+@@ -519,2 +519,4 @@
+ 
++  private readonly activeArrays = new Set<Node>();
++
+   private parseRouteArray(
+@@ -527,2 +529,19 @@
+       node.getElements().forEach((element) => {
++        if (Node.isSpreadElement(element)) {
++          const ref = element.getExpression();
++          if (!Node.isIdentifier(ref)) return;
++          for (const def of ref.getDefinitionNodes()) {
++            if (!Node.isVariableDeclaration(def)) continue;
++            const array = def.getInitializer();
++            if (!array || !Node.isArrayLiteralExpression(array)) continue;
++            if (this.activeArrays.has(array)) continue;
++            this.activeArrays.add(array);
++            try {
++              routes.push(...this.parseRouteArray(array, parentRouteContextFullPath, def.getSourceFile()));
++            } finally {
++              this.activeArrays.delete(array);
++            }
++          }
++          return;
++        }
+         if (Node.isObjectLiteralExpression(element)) {

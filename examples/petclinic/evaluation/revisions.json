@@ -1,0 +1,1536 @@
+{
+  "owners": {
+    "base_digest": "e6bda0468c1cd8a6265cffa1e83c6922cb5fd14a2ff141010403e210aa7f5f17",
+    "records": [
+      {
+        "dimension": "contexts",
+        "id": "host.owners.external",
+        "fields": {
+          "actor": "诊所服务调用方",
+          "configuration": [
+            "服务默认启用 h2 和 spring-data-jpa，认证开关默认关闭。",
+            "petclinic.security.enable 为 false 时，请求过滤链允许全部请求通过。"
+          ],
+          "prerequisites": [
+            "服务已启动，若启用认证需通过 Basic 认证。"
+          ],
+          "preparation": [
+            "确认当前环境的服务上下文、配置组合与认证开关。"
+          ]
+        },
+        "refs": [
+          "profile",
+          "off",
+          "auth",
+          "basic",
+          "allow",
+          "check-con-permit"
+        ],
+        "gaps": [
+          "配置文件给出默认值，运行参数、代理及实际可达性待确认。"
+        ]
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.screen",
+        "fields": {
+          "name": "客户端页面",
+          "identity": [
+            "已匹配的路由"
+          ],
+          "states": [
+            "欢迎页",
+            "未找到页",
+            "主人名单",
+            "新建页",
+            "详情页",
+            "编辑页"
+          ],
+          "attributes": [
+            "空路径和 /welcome 显示 Welcome to Petclinic。Home 和品牌图标都通往 /welcome。",
+            "主人名单、新建、详情、编辑分别使用 /owners、/owners/add、/owners/:id、/owners/:id/edit。详情和编辑中的 id 是主人编号。",
+            "没有路由匹配时，客户端显示 Oops! Page not found ! 和 Not Found - 404 error。"
+          ]
+        },
+        "refs": [
+          "routes",
+          "oroutes",
+          "welcome",
+          "nav",
+          "notfound",
+          "oselect",
+          "readedit"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.endpoint",
+        "fields": {
+          "name": "诊所服务入口",
+          "identity": [
+            "运行上下文与请求路径"
+          ],
+          "states": [],
+          "attributes": [
+            "仓内默认配置使用 9966 端口和 /petclinic/ 上下文。服务根路径重定向到该上下文下的 /swagger-ui/index.html。",
+            "客户端的开发与生产环境配置都将接口基址设为 http://localhost:9966/petclinic/api/。",
+            "默认启用 h2 和 spring-data-jpa。H2 配置开启控制台，路径是上下文下的 /h2-console。"
+          ]
+        },
+        "refs": [
+          "profile",
+          "root",
+          "console",
+          "env",
+          "prod",
+          "server"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.principal",
+        "fields": {
+          "name": "诊所账号与角色",
+          "identity": [
+            "用户名 username 标识一个账号",
+            "每条角色记录有独立编号，H2 中同一账号的角色名不能重复"
+          ],
+          "states": [
+            "启用",
+            "停用"
+          ],
+          "attributes": [
+            "账号包含用户名 username、密码 password、启用标记 enabled 和角色数组 roles。User 接口契约只将 username 列为必填。",
+            "服务端保存 enabled 布尔值。H2 要求密码与启用标记非空，enabled 列的数据库默认值为 true。",
+            "一个账号可以有多个角色，保存账号时至少要有一个。每条角色记录都关联所属用户，角色名 name 在 Role 契约中必填。"
+          ]
+        },
+        "refs": [
+          "userid",
+          "member",
+          "hrole",
+          "enabled",
+          "userbody",
+          "username",
+          "pw",
+          "rolename",
+          "rolefk",
+          "huser",
+          "saveuser",
+          "user"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.problem",
+        "fields": {
+          "name": "请求异常反馈",
+          "identity": [
+            "出错请求地址及响应时间"
+          ],
+          "states": [
+            "参数校验失败",
+            "数据约束冲突",
+            "其他异常"
+          ],
+          "attributes": [
+            "统一异常响应包含状态码 status、请求地址 type、异常类名 title、说明 detail 和时间戳 timestamp。",
+            "schemaValidationErrors 初始为空数组。字段校验失败时，每项给出字段名 field、被拒绝的值 rejectedValue 和提示 defaultMessage。",
+            "客户端若读到 errors 响应头中的首条 errorMessage，会用它替换通用错误信息。"
+          ]
+        },
+        "refs": [
+          "errbody",
+          "integrity",
+          "badinput",
+          "general",
+          "fielddata",
+          "reject",
+          "uierror"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.directory",
+        "fields": {
+          "name": "主人查询结果",
+          "identity": [
+            "本次提交的姓氏条件",
+            "每条记录按主人编号识别"
+          ],
+          "states": [
+            "加载中",
+            "有可用结果",
+            "没有可用值"
+          ],
+          "attributes": [
+            "页面分别保存 Last name 输入框的内容与已提交的检索条件，两者初始均为空字符串。提交空值时查询全部主人。",
+            "名单接收主人数组，逐行显示姓名、地址、城市、电话及名下宠物的名字。点击姓名按主人编号打开详情。",
+            "服务端未找到记录时返回 404。页面在加载结束且没有可用值时显示无匹配提示，提示引用输入框当前值。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.owners.owner",
+              "description": "非分页查询返回匹配的主人档案，每行对应一位主人。"
+            }
+          ]
+        },
+        "refs": [
+          "obrowse",
+          "listdata",
+          "orows",
+          "oempty",
+          "ofind",
+          "osearch",
+          "oreload",
+          "osvc",
+          "oquery",
+          "olist",
+          "oselect"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.resultpage",
+        "fields": {
+          "name": "主人分页结果",
+          "identity": [
+            "姓氏条件、页码与每页条数",
+            "成员按主人编号识别"
+          ],
+          "states": [
+            "有记录",
+            "空页"
+          ],
+          "attributes": [
+            "GET /v2/owners 返回 OwnerPage。content 是当前页的主人数组，page 为从 0 起算的页码，size 为请求的每页条数。缺省时取第 0 页，每页 20 条。",
+            "totalElements 是符合本次查询条件的主人总记录数，totalPages 是匹配的总页数。契约要求这两个总数和 content、page、size 五项都返回。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.owners.owner",
+              "description": "每页 content 包含零到多位主人，成员按主人 id 识别。"
+            }
+          ]
+        },
+        "refs": [
+          "opage",
+          "pageidx",
+          "pagesz",
+          "pagemap",
+          "apiopage",
+          "pageterm",
+          "pageok",
+          "obj-owner-content",
+          "obj-owner-total",
+          "total",
+          "ownid"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.owners.owner",
+        "fields": {
+          "name": "主人档案",
+          "identity": [
+            "主人编号 id，姓名和电话用于辅助辨认"
+          ],
+          "states": [
+            "未建档",
+            "已建档",
+            "已删除"
+          ],
+          "attributes": [
+            "主人表单的五项必填信息为名 firstName、姓 lastName、地址 address、城市 city 和电话 telephone。电话按 10 位数字字符串填写。",
+            "新建表单的五项初值都是空字符串。编辑页按主人编号读取档案，再把五项值复制到表单。",
+            "服务端生成主人编号 id。详情页显示姓名、地址、城市、电话，在 Pets and Visits 下列出名下宠物。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.care.object.pet",
+              "description": "一位主人可以没有宠物，也可拥有多只宠物。主人档案的 pets 数组按宠物 id 区分成员，每只宠物通过 ownerId 关联一位主人。"
+            }
+          ]
+        },
+        "refs": [
+          "ownid",
+          "howner",
+          "ocreate",
+          "oupdate",
+          "odelete",
+          "obj-owner-form",
+          "blankform",
+          "newmodel",
+          "readedit",
+          "clone",
+          "needfive",
+          "name1",
+          "name2",
+          "oval",
+          "phone",
+          "oinfo",
+          "opets",
+          "oschema",
+          "opersist",
+          "prel",
+          "pmap",
+          "hpet"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "behaviors",
+        "id": "host.owners.saveaccount",
+        "fields": {
+          "capability_id": "host.owners.account",
+          "context_id": "host.owners.operator",
+          "object_id": "host.owners.principal",
+          "entry": "POST /users",
+          "before": "有权保存用户",
+          "input": "用户名、认证字段、启用标志及角色集合",
+          "action": "提交账号信息与角色。",
+          "rule_ids": [
+            "host.owners.gate",
+            "host.owners.authority",
+            "host.owners.useridrule",
+            "host.owners.secret",
+            "host.owners.roleformat",
+            "host.owners.memberrule",
+            "host.owners.identity"
+          ],
+          "observations": [
+            {
+              "where": "服务响应",
+              "when": "保存成功",
+              "what": "实现返回 201 与映射后的用户，契约列出 200。"
+            },
+            {
+              "where": "账号保存服务",
+              "when": "非空角色集合进入保存服务，角色名为字符串",
+              "what": "逐项检查角色名。缺少 ROLE_ 前缀时补上，已有该前缀时保留原名。接口契约要求调用方提供带前缀的名称。"
+            },
+            {
+              "where": "保存操作",
+              "when": "角色集合缺失或为空并进入服务",
+              "what": "抛出参数异常，未到达保存调用。"
+            },
+            {
+              "where": "账号存储",
+              "when": "使用 JDBC 且用户名已存在",
+              "what": "更新认证字段和启用标志，清除该用户原角色后按提交集合写入。"
+            }
+          ],
+          "after": "用户和角色按所选持久化配置处理，保存成功本身不能证明后续登录成功。"
+        },
+        "refs": [
+          "apiuser",
+          "user",
+          "userbody",
+          "userok",
+          "userid",
+          "member",
+          "refrole",
+          "acctmap",
+          "saveuser",
+          "jdbcuser",
+          "roledb",
+          "dbrole",
+          "jpauser",
+          "enabled",
+          "rolename"
+        ],
+        "gaps": [
+          "JPA 实现区分新增与合并，默认 Spring Data 的同名账号及原角色保留情况待实测。",
+          "未确认缺少 ROLE_ 前缀的请求能否通过接口校验并进入保存服务。"
+        ]
+      },
+      {
+        "dimension": "behaviors",
+        "id": "host.owners.report",
+        "fields": {
+          "capability_id": "host.owners.failure",
+          "context_id": "host.owners.external",
+          "object_id": "host.owners.problem",
+          "entry": "业务请求响应",
+          "before": "处理时产生异常",
+          "input": "异常类型和请求地址",
+          "action": "查看业务请求状态与错误详情。",
+          "rule_ids": [
+            "host.owners.body",
+            "host.owners.errorui"
+          ],
+          "observations": [
+            {
+              "where": "响应体",
+              "when": "方法参数校验异常交由统一处理",
+              "what": "返回 400。schemaValidationErrors 数组逐项列出字段错误，包含提示文本、字段名 field、被拒值 rejectedValue 和默认提示 defaultMessage。没有字段错误时数组为空。"
+            },
+            {
+              "where": "响应体",
+              "when": "数据完整性异常交由统一处理",
+              "what": "404，并给出数据约束摘要。"
+            },
+            {
+              "where": "响应体",
+              "when": "其他异常由通用处理器捕获",
+              "what": "500，给出通用异常摘要。"
+            },
+            {
+              "where": "网页",
+              "when": "主人新增或修改请求失败",
+              "what": "表单上方显示错误。仅当 errors 响应头的数组首项含有效的 errorMessage 时，网页才以该提示替换通用消息。页面未逐项展示响应体中的 schemaValidationErrors。"
+            }
+          ],
+          "after": "调用方收到错误，页面按对应操作展示。"
+        },
+        "refs": [
+          "errbody",
+          "badinput",
+          "reject",
+          "fielddata",
+          "general",
+          "integrity",
+          "errmsg",
+          "binding",
+          "uierror",
+          "oadd",
+          "oedit",
+          "addalert",
+          "editalert",
+          "problems"
+        ],
+        "gaps": [
+          "控制器直接返回的空体 404 可能没有问题详情。"
+        ]
+      },
+      {
+        "dimension": "relations",
+        "id": "host.owners.link.account.access",
+        "fields": {
+          "from_id": "host.owners.account",
+          "to_id": "host.owners.access",
+          "kind": "权限来源",
+          "reason": "保存账号时，服务只给尚未绑定用户的角色补上本次用户。启用认证后，系统按用户名查询账号的启用状态和角色，保存成功本身不能证明可登录。"
+        },
+        "refs": [
+          "userid",
+          "rolefk",
+          "saveuser",
+          "checkroles",
+          "apiuser",
+          "user",
+          "refrole",
+          "acctmap",
+          "member",
+          "auth",
+          "roledb"
+        ],
+        "gaps": []
+      }
+    ],
+    "sources": {
+      "check-con-permit": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java",
+        "start": 16,
+        "end": 26,
+        "anchor": ".anyRequest().permitAll()"
+      },
+      "obj-owner-form": {
+        "repo": "client",
+        "path": "src/app/owners/owner-form.ts",
+        "start": 4,
+        "end": 11,
+        "anchor": "export interface OwnerFormModel {"
+      },
+      "obj-owner-content": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2067,
+        "end": 2077,
+        "anchor": "description: Pet owners in the requested page."
+      },
+      "obj-owner-total": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2092,
+        "end": 2098,
+        "anchor": "description: Total number of owners matching the request."
+      }
+    }
+  },
+  "care": {
+    "base_digest": "ed38e022058f04c42c56ae3bb2aee03b4e85afeb7c00140b36927d2f01cbfbdc",
+    "records": [
+      {
+        "dimension": "contexts",
+        "id": "host.care.context.addpet",
+        "fields": {
+          "actor": "管理主人名下宠物和就诊的诊所人员",
+          "configuration": [
+            "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+            "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+          ],
+          "prerequisites": [
+            "主人存在，类型列表能提供可选类型。"
+          ],
+          "preparation": [
+            "先查看该主人已有宠物，选易辨认且符合契约的名字，记下类型和生日。",
+            "进入新增页时会按路由传入的主人编号加载主人，同时读取宠物类型集合。"
+          ]
+        },
+        "refs": [
+          "199.20.25",
+          "199.50.52",
+          "186.18.21",
+          "186.34.41",
+          "187.15.26",
+          "188.5.10",
+          "100.23.26",
+          "101.24.27",
+          "ptypes",
+          "ptypeopt",
+          "pcreate",
+          "174.50.58",
+          "check-con-petPrep"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "contexts",
+        "id": "host.care.context.addvisit",
+        "fields": {
+          "actor": "管理主人名下宠物和就诊的诊所人员",
+          "configuration": [
+            "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+            "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。"
+          ],
+          "prerequisites": [
+            "可确定宠物和主人，并可加载宠物所属主人的详情。"
+          ],
+          "preparation": [
+            "可事先记录同宠物同日已有的说明，选能辨认本次登记的描述。",
+            "新增页按路由传入的宠物编号读取宠物，再用该宠物的 ownerId 加载主人。"
+          ]
+        },
+        "refs": [
+          "199.20.25",
+          "199.50.52",
+          "186.18.21",
+          "186.34.41",
+          "187.15.26",
+          "188.5.10",
+          "100.23.26",
+          "101.24.27",
+          "vload",
+          "vprior",
+          "vrows",
+          "pget",
+          "174.50.58",
+          "check-con-visitPrep",
+          "vown"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "contexts",
+        "id": "host.care.context.api",
+        "fields": {
+          "actor": "调用诊所接口的客户端",
+          "configuration": [
+            "默认 H2 与 Spring Data JPA，服务在 /petclinic/api 下，前端开发和生产配置均指向本机 9966 端口。",
+            "安全开关默认关闭。开启时须已通过 Basic 认证且具备 ROLE_OWNER_ADMIN，类型列表另允许 ROLE_VET_ADMIN。",
+            "启用方法授权时，直接创建就诊与从主人名下登记就诊均要求 OWNER_ADMIN。"
+          ],
+          "prerequisites": [
+            "能够调用相应 API，按编号操作时提供路径或请求体所需编号。"
+          ],
+          "preparation": [
+            "可保留上次响应中的资源编号与所属对象编号，便于核查范围和归属。"
+          ]
+        },
+        "refs": [
+          "199.20.25",
+          "199.50.52",
+          "186.18.21",
+          "186.34.41",
+          "187.15.26",
+          "188.5.10",
+          "100.23.26",
+          "101.24.27",
+          "pget",
+          "vget",
+          "powned",
+          "174.50.58",
+          "check-con-visitRole",
+          "vown"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.care.object.pet",
+        "fields": {
+          "name": "宠物档案",
+          "identity": [
+            "宠物 id",
+            "所属主人 ownerId 与所选类型 type.id 为关联编号，名字不能替代 id。"
+          ],
+          "states": [
+            "待登记",
+            "已保存",
+            "已删除"
+          ],
+          "attributes": [
+            "宠物表单必填名称 name、生日 birthDate 和类型编号 typeId。新建时名称和类型编号均为空字符串，生日为 null。编辑时从已有档案回填，类型编号转为字符串。",
+            "提交时生日转为 YYYY-MM-DD，页面按 typeId 查找类型并提交 type 对象。PetFields 契约要求 name、birthDate 和 type，完整类型需要编号和名称。",
+            "主人详情逐只显示宠物名称、生日和类型名称。每只宠物的页面组件单独维护删除成功标记 deleteSuccess，初始为 false。删除请求成功后设为 true，隐藏该宠物及其就诊区域。此标记只存在于页面中。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.owners.owner",
+              "description": "每只宠物归属一位主人，ownerId 记录主人编号。同一位主人可拥有多只宠物。"
+            },
+            {
+              "target_id": "host.catalog.object.type",
+              "description": "每只宠物关联一种类型，多只宠物可以共用同一类型。页面显示类型名，服务端按类型编号关联。"
+            },
+            {
+              "target_id": "host.care.object.visit",
+              "description": "一只宠物可以没有就诊记录，也可以关联多条。主人详情中该宠物的 visits 数组提供就诊列表，服务端按日期从新到旧排列。"
+            }
+          ]
+        },
+        "refs": [
+          "39.27.35",
+          "116.31.46",
+          "prel",
+          "pmap",
+          "211.2183.2205",
+          "201.42.52",
+          "obj-pet-form",
+          "34.31.35",
+          "34.36.50",
+          "34.50.55",
+          "30.69.76",
+          "33.75.82",
+          "padd",
+          "pedit",
+          "211.2170.2187",
+          "211.2320.2345",
+          "211.2197.2216",
+          "pcreate",
+          "pdelete",
+          "opersist",
+          "opets",
+          "pbind",
+          "pnext",
+          "36.19.23",
+          "prow",
+          "pvisits",
+          "120.76.91"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.care.object.visit",
+        "fields": {
+          "name": "就诊记录",
+          "identity": [
+            "就诊 id",
+            "归属宠物 petId，日期和说明用于展示，均无唯一性约束。"
+          ],
+          "states": [
+            "待登记",
+            "已保存",
+            "已删除"
+          ],
+          "attributes": [
+            "就诊日期 date 和描述 description 均必填。新建就诊时，页面表单的日期初值为 null，描述初值为空字符串。提交时日期格式为 YYYY-MM-DD，描述须含非空白字符，最长 255 个字符。",
+            "服务端保存日期、描述和归属宠物。完整 Visit 契约另要求就诊编号 id 和宠物编号 petId。编辑页从已加载的记录复制日期和描述。",
+            "页面以就诊编号区分各行，每行显示日期和描述。删除成功后，页面从本地列表移除该条记录，列表为空时显示「No visits yet.」。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.care.object.pet",
+              "description": "一条就诊记录归属一只宠物，多条记录可以归属同一只宠物。从主人详情新增时，服务端按请求路径中的 petId 关联宠物。"
+            }
+          ]
+        },
+        "refs": [
+          "95.25.31",
+          "116.31.46",
+          "vrel",
+          "vmap",
+          "211.2290.2314",
+          "201.54.60",
+          "86.66.76",
+          "89.73.80",
+          "vform",
+          "vadd",
+          "vpost",
+          "vown",
+          "vupdate",
+          "vdelete",
+          "126.35.44",
+          "211.2273.2278",
+          "211.2279.2289",
+          "prel",
+          "vbind",
+          "vdrop",
+          "vrows",
+          "vempty"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "objects",
+        "id": "host.care.object.petpage",
+        "fields": {
+          "name": "宠物分页结果",
+          "identity": [
+            "GET /v2/pets 的页码 page 和每页条数 size",
+            "当前页成员按宠物编号 id 识别"
+          ],
+          "states": [
+            "有记录",
+            "空页"
+          ],
+          "attributes": [
+            "PetPage 的 content 是当前页的宠物数组。服务端按宠物 id 排序后分页，空页也返回分页结果。",
+            "page 为从 0 起算的页码，size 为请求的每页条数。缺省时取第 0 页，每页 20 条。",
+            "totalElements 为宠物总记录数，totalPages 为总页数。契约要求这两个总数和 content、page、size 五项都返回。",
+            "使用 JDBC 配置时，分页查询载入主人和类型，未载入就诊。即使某只宠物的 visits 数组为空，也不能据此判断它从未就诊。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.care.object.pet",
+              "description": "每页 content 包含零到多只宠物，每个成员都是一份 Pet 档案。"
+            }
+          ]
+        },
+        "refs": [
+          "apippage",
+          "211.880.900",
+          "211.902.914",
+          "ppage",
+          "110.43.50",
+          "159.44.48",
+          "148.79.87",
+          "obj-pet-content",
+          "obj-pet-totals",
+          "211.2151.2156",
+          "211.2183.2205",
+          "137.154.164",
+          "137.172.181",
+          "120.76.91",
+          "pmap",
+          "211.2197.2216"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "behaviors",
+        "id": "host.care.behavior.pagepets",
+        "fields": {
+          "capability_id": "host.care.pagepets",
+          "context_id": "host.care.context.api",
+          "object_id": "host.care.object.petpage",
+          "entry": "GET /v2/pets · listPetsPage",
+          "before": "按接口调用，未依赖详情页控件。",
+          "input": "可选 page、size",
+          "action": "按页读取宠物，查看当前页内容及总数。",
+          "rule_ids": [
+            "host.care.rule.access",
+            "host.care.rule.page",
+            "host.care.rule.size",
+            "host.care.rule.jdbc"
+          ],
+          "observations": [
+            {
+              "where": "接口响应",
+              "when": "请求完成",
+              "what": "200 返回 content、page、size、totalElements、totalPages。没有按空结果返回 404 的分支。"
+            }
+          ],
+          "after": "200 返回 content、page、size、totalElements、totalPages。没有按空结果返回 404 的分支。"
+        },
+        "refs": [
+          "apippage",
+          "211.880.900",
+          "211.902.914",
+          "ppage",
+          "110.43.50",
+          "190.71.75",
+          "159.44.48",
+          "148.79.87",
+          "137.154.161",
+          "137.172.181",
+          "211.2151.2156"
+        ],
+        "gaps": [
+          "契约列出 400，所读控制器不足以确定所有越界参数的实际响应。"
+        ]
+      },
+      {
+        "dimension": "relations",
+        "id": "host.care.relation.getpet.editpet",
+        "fields": {
+          "from_id": "host.care.getpet",
+          "to_id": "host.care.editpet",
+          "kind": "提供原始档案",
+          "reason": "点击 Edit Pet 后，页面按选中宠物的 id 读取档案，再用档案的 ownerId 查询主人，在只读的 Owner 栏显示姓名。Update Pet 按原宠物 id 修改名称、生日和类型，保留原主人。"
+        },
+        "refs": [
+          "pload",
+          "pedit",
+          "pactions",
+          "pnext",
+          "proutes",
+          "psvc",
+          "pget",
+          "pmap",
+          "osvc",
+          "osingle",
+          "33.75.87",
+          "32.21.30",
+          "pput",
+          "pupdate"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "relations",
+        "id": "host.care.relation.getvisit.getpet",
+        "fields": {
+          "from_id": "host.care.getvisit",
+          "to_id": "host.care.getpet",
+          "kind": "提供宠物编号",
+          "reason": "点击 Edit Visit 后，页面先按该行就诊 id 读取记录，再按记录的 petId 查询宠物，最后按宠物的 ownerId 查询主人。上一层取得数据后才继续，宠物资料及主人姓名显示在编辑表单上方。"
+        },
+        "refs": [
+          "veditload",
+          "vmap",
+          "vrows",
+          "vbind",
+          "vroutes",
+          "vsvc",
+          "vget",
+          "psvc",
+          "pget",
+          "pmap",
+          "osvc",
+          "osingle",
+          "89.73.85",
+          "88.26.32"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "relations",
+        "id": "host.care.relation.deletepet.history",
+        "fields": {
+          "from_id": "host.care.deletepet",
+          "to_id": "host.care.history",
+          "kind": "级联删除",
+          "reason": "Delete Pet 使用选中宠物的编号。Spring Data JPA 的删除实现先按该编号删除关联就诊，再删除宠物。请求成功后，页面仅隐藏该宠物及其就诊区，没有重新读取记录。"
+        },
+        "refs": [
+          "pdep",
+          "pvisits",
+          "pactions",
+          "pnext",
+          "pdel",
+          "pdelete",
+          "190.77.81",
+          "159.37.38",
+          "155.27.31",
+          "36.19.23",
+          "opets"
+        ],
+        "gaps": []
+      }
+    ],
+    "sources": {
+      "check-con-petPrep": {
+        "repo": "client",
+        "path": "src/app/pets/pet-add/pet-add.component.ts",
+        "start": 53,
+        "end": 62,
+        "anchor": "stream: ({ params }) => this.ownerService.getOwnerById(params),"
+      },
+      "check-con-visitPrep": {
+        "repo": "client",
+        "path": "src/app/visits/visit-add/visit-add.component.ts",
+        "start": 53,
+        "end": 64,
+        "anchor": "stream: ({ params }) => this.petService.getPetById(params),"
+      },
+      "check-con-visitRole": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+        "start": 74,
+        "end": 82,
+        "anchor": "@PreAuthorize(\"hasRole(@roles.OWNER_ADMIN)\")"
+      },
+      "obj-pet-form": {
+        "repo": "client",
+        "path": "src/app/pets/pet-form.ts",
+        "start": 19,
+        "end": 28,
+        "anchor": "export interface PetFormModel {"
+      },
+      "obj-pet-content": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2112,
+        "end": 2123,
+        "anchor": "description: Pets in the requested page."
+      },
+      "obj-pet-totals": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2137,
+        "end": 2150,
+        "anchor": "description: Total number of pets matching the request."
+      }
+    }
+  },
+  "catalog": {
+    "base_digest": "4a38faa6151a3cee65f46290b4fb96a141900f5ba02e4de34e9d890b26e76246",
+    "records": [
+      {
+        "dimension": "contexts",
+        "id": "host.catalog.context.vetItem",
+        "refs": [
+          "dvrows",
+          "dvread",
+          "dvupdate",
+          "dvdelete",
+          "dvrel",
+          "dvroutes",
+          "dvgetopts",
+          "security",
+          "secOff",
+          "secOn",
+          "basic",
+          "roles",
+          "config",
+          "prod",
+          "dev",
+          "check-con-vetPrep"
+        ],
+        "gaps": [],
+        "fields": {
+          "actor": "兽医目录使用者，开启认证时需 ROLE_VET_ADMIN",
+          "configuration": [
+            "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+            "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+          ],
+          "prerequisites": [
+            "准备目标兽医的编号，成功操作需该对象仍存在。",
+            "编辑页还需成功读取专科集合。"
+          ],
+          "preparation": [
+            "记录原始姓名及已选专科，比较全部专科名称。",
+            "核对删除影响时记录原有专科关联。",
+            "进入兽医编辑页之前，路由分别解析目标兽医和可用的专科选项。"
+          ]
+        }
+      },
+      {
+        "dimension": "objects",
+        "id": "host.catalog.object.vet",
+        "refs": [
+          "vetShape",
+          "id",
+          "person",
+          "dvrel",
+          "sorted",
+          "hVet",
+          "hJoin",
+          "vetId",
+          "vetRequired",
+          "vetSchema",
+          "dvaddopts",
+          "dvoptions",
+          "dvadd",
+          "vetaddHttp",
+          "vetFill",
+          "dvmulti",
+          "dvcreate",
+          "dvupdate",
+          "dvrows",
+          "dvremove",
+          "dvdelete"
+        ],
+        "gaps": [],
+        "fields": {
+          "name": "兽医档案",
+          "identity": [
+            "vetId 对应 Vet.id，姓名可重复",
+            "专科关联由兽医编号、专科编号共同标识"
+          ],
+          "states": [
+            "待登记",
+            "已登记",
+            "已移除"
+          ],
+          "attributes": [
+            "兽医档案包含只读编号 id、名 firstName、姓 lastName 和专科数组 specialties。接口要求返回这四项，专科数组可以为空。",
+            "新增表单的名、姓和专科编号初始均为空字符串。姓名必填，专科为单选，未匹配到选项时提交空数组。编辑表单载入现有姓名和专科，允许多选。",
+            "名单显示兽医姓名和各专科名称。删除成功后页面按兽医编号从本地名单移除该行。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.catalog.object.spec",
+              "description": "兽医与专科是多对多关系。一位兽医可有多个专科，同一专科可由多位兽医共享。新增或编辑时，若提交的专科集合非空，服务端会按名称重新查找专科。"
+            }
+          ]
+        }
+      },
+      {
+        "dimension": "objects",
+        "id": "host.catalog.object.spec",
+        "refs": [
+          "specShape",
+          "id",
+          "named",
+          "specModel",
+          "specId",
+          "hSpec",
+          "dvrel",
+          "hJoin",
+          "specName",
+          "specSchema",
+          "specInit",
+          "dsadd",
+          "specaddHttp",
+          "specaddBody",
+          "dscreate",
+          "dsrow",
+          "dsget",
+          "dsform",
+          "dsappend",
+          "dsremove",
+          "dsdelete"
+        ],
+        "gaps": [],
+        "fields": {
+          "name": "兽医专科",
+          "identity": [
+            "专科编号 specialtyId 对应 Specialty.id。H2 对名称建立普通索引，允许重名。"
+          ],
+          "states": [
+            "待新增",
+            "在目录中",
+            "已删除"
+          ],
+          "attributes": [
+            "Specialty 契约包含只读编号 id 和名称 name，响应中两项都必填。新增表单名称初始为空字符串，必须填写，新增请求只提交名称。",
+            "专科目录只读显示名称。编辑页按专科编号载入资料，编辑的是副本。",
+            "新增成功后页面把返回的专科追加到本地目录，删除成功后按专科编号移除该项。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.catalog.object.vet",
+              "description": "一个专科可关联多位兽医，一位兽医也能关联多个专科。H2 对每一对兽医编号和专科编号只保留一条关联。"
+            }
+          ]
+        }
+      },
+      {
+        "dimension": "objects",
+        "id": "host.catalog.object.type",
+        "refs": [
+          "typeShape",
+          "id",
+          "named",
+          "typeModel",
+          "typeId",
+          "hType",
+          "petLink",
+          "hPet",
+          "typeName",
+          "typeSchema",
+          "typeInit",
+          "dtadd",
+          "typeaddHttp",
+          "typeaddBody",
+          "typeeditBody",
+          "typeMap",
+          "dtcreate",
+          "dtupdate",
+          "dtrow",
+          "dtform",
+          "dtappend",
+          "dtremove",
+          "dtdelete",
+          "ptypeopt",
+          "petSubmit"
+        ],
+        "gaps": [],
+        "fields": {
+          "name": "宠物类型",
+          "identity": [
+            "宠物类型编号 petTypeId 对应 PetType.id。H2 对名称建立普通索引，允许重名。"
+          ],
+          "states": [
+            "待新增",
+            "在目录中",
+            "已删除"
+          ],
+          "attributes": [
+            "完整 PetType 的接口契约要求编号 id 和名称 name 都必填。编号是非负整数。更新类型时请求体使用 PetType，服务端按路径中的类型编号找到记录并更新名称。",
+            "新增类型的请求契约使用 PetTypeFields，只要求名称。页面表单的名称初始为空字符串，提交时附带 id 为 null，服务端创建类型时忽略该编号并生成新编号。",
+            "目录只读显示类型名称。页面在新增成功后追加返回的类型，删除成功后按类型编号从本地目录移除该项。"
+          ],
+          "associations": [
+            {
+              "target_id": "host.care.object.pet",
+              "description": "多只宠物可以共用同一类型，每只宠物只关联一种类型。新增宠物时下拉框显示类型名，用类型编号选择对应的类型对象。"
+            }
+          ]
+        }
+      },
+      {
+        "dimension": "relations",
+        "id": "host.catalog.rel.listspec.addvet",
+        "refs": [
+          "dvaddopts",
+          "dvoptions",
+          "dvadd",
+          "dslist",
+          "vetaddHttp",
+          "dvcreate",
+          "vetMap",
+          "specLookup",
+          "specRepo",
+          "specSpring",
+          "specJpa",
+          "specJdbcNames",
+          "hSpec",
+          "hJoin",
+          "dvrel",
+          "specMap",
+          "sorted",
+          "vetSet",
+          "vetService"
+        ],
+        "gaps": [],
+        "fields": {
+          "from_id": "host.catalog.listspec",
+          "to_id": "host.catalog.addvet",
+          "kind": "候选专科",
+          "reason": "New Veterinarian 的 Specialty 按编号单选，提交对应专科对象或空数组。新增兽医时，服务对非空集合按专科名称去重查询，用查到的专科替换提交的集合后保存。同名专科可能同时关联。"
+        }
+      },
+      {
+        "dimension": "relations",
+        "id": "host.catalog.rel.listspec.editvet",
+        "refs": [
+          "dvroutes",
+          "dvgetopts",
+          "dvmulti",
+          "dvback",
+          "vetFill",
+          "dvedit",
+          "veteditHttp",
+          "dvupdate",
+          "specLookup",
+          "specRepo",
+          "specSpring",
+          "specJpa",
+          "specJdbcNames",
+          "hSpec",
+          "hJoin",
+          "dvrel",
+          "specMap",
+          "sorted",
+          "vetSet",
+          "vetService"
+        ],
+        "gaps": [],
+        "fields": {
+          "from_id": "host.catalog.listspec",
+          "to_id": "host.catalog.editvet",
+          "kind": "候选专科",
+          "reason": "编辑页加载兽医档案和专科目录，按编号回显 Specialties 多选项。Save Vet 提交所选对象。服务找到目标兽医后先清空原关联。若提交了专科，服务按去重后的名称重新查询并用结果替换所选集合。提交空数组则清除全部关联。"
+        }
+      },
+      {
+        "dimension": "relations",
+        "id": "host.catalog.rel.deletespec.listvets",
+        "refs": [
+          "dsdelete",
+          "dsdep",
+          "hJoin",
+          "dvrel",
+          "dvlist",
+          "dvrows",
+          "dsrow",
+          "dsremove",
+          "specdeleteHttp",
+          "specService",
+          "specSpring",
+          "specOverride",
+          "dvlistui",
+          "vetlistHttp",
+          "vetMap"
+        ],
+        "gaps": [],
+        "fields": {
+          "from_id": "host.catalog.deletespec",
+          "to_id": "host.catalog.listvets",
+          "kind": "解除关联",
+          "reason": "在 Specialties 点击 Delete 后，Spring Data JPA 的删除实现按 specialty_id 清理 vet_specialties 中与该专科有关的关联，保留兽医档案。专科页成功后仅移除本地行，重新打开兽医名录才可核对各兽医的其余专科。"
+        }
+      }
+    ],
+    "sources": {
+      "check-con-vetPrep": {
+        "repo": "client",
+        "path": "src/app/vets/vets.routes.ts",
+        "start": 31,
+        "end": 33,
+        "anchor": "resolve: {vet: VetResolver, specs: SpecResolver}"
+      }
+    }
+  },
+  "connections": {
+    "base_digest": "1f3d6645a389efb88a77758b9920259377d81ed957df889cb8ebe114dab0f2a9",
+    "records": [
+      {
+        "dimension": "relations",
+        "id": "host.links.care.addpet.catalog.listtypes",
+        "fields": {
+          "from_id": "host.care.addpet",
+          "to_id": "host.catalog.listtypes",
+          "kind": "类型选择与保存",
+          "reason": "登记宠物时从 Type 选项按编号取出类型对象提交。服务找到主人后清空传入的类型名，再按类型编号重新查询目录，用查询结果替换提交的类型后保存宠物。H2 要求有效的类型外键。"
+        },
+        "refs": [
+          "catalog-typeUrl",
+          "catalog-typelistHttp",
+          "catalog-dtlist",
+          "catalog-petSubmit",
+          "catalog-ptypeopt",
+          "care-ptypes",
+          "care-padd",
+          "deepen-ppost",
+          "deepen-pcreate",
+          "deepen-psave",
+          "deepen-190-146-150",
+          "deepen-201-42-49"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "relations",
+        "id": "host.links.care.editpet.catalog.listtypes",
+        "fields": {
+          "from_id": "host.care.editpet",
+          "to_id": "host.catalog.listtypes",
+          "kind": "类型选择与保存",
+          "reason": "编辑页按宠物原有类型编号回显 Type，提交时按所选编号查找当前选项。服务找到原宠物后，按提交的类型编号重新查询目录并替换类型，再保存宠物。H2 要求有效的类型外键。"
+        },
+        "refs": [
+          "catalog-dtlist",
+          "catalog-petEditLoad",
+          "catalog-petEditFill",
+          "catalog-petEditUI",
+          "catalog-petEditSave",
+          "care-pedit",
+          "deepen-pput",
+          "deepen-pupdate",
+          "deepen-psave",
+          "deepen-190-146-150",
+          "deepen-201-42-49"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "relations",
+        "id": "host.links.care.editpet.owners.detail",
+        "fields": {
+          "from_id": "host.care.editpet",
+          "to_id": "host.owners.detail",
+          "kind": "返回并复查",
+          "reason": "Update Pet 成功后，页面使用已加载的主人编号返回详情。该主人是按宠物的 ownerId 查到的。重读成功后，可在响应的 pets 中按原宠物编号定位，再核对页面上的名称、生日和类型。主人资料未就绪时无法保证能返回正确详情。"
+        },
+        "refs": [
+          "deepen-pload",
+          "deepen-pget",
+          "deepen-33-75-87",
+          "deepen-69-7-9",
+          "care-pedit",
+          "deepen-pput",
+          "deepen-pupdate",
+          "deepen-preturn",
+          "deepen-prow",
+          "deepen-osvc",
+          "deepen-osingle",
+          "deepen-omap",
+          "deepen-pmap",
+          "owners-oread",
+          "owners-oroutes",
+          "owners-opets",
+          "care-pbind",
+          "deepen-211-2190-2197",
+          "owners-oschema"
+        ],
+        "gaps": []
+      },
+      {
+        "dimension": "relations",
+        "id": "host.links.care.editvisit.owners.detail",
+        "fields": {
+          "from_id": "host.care.editvisit",
+          "to_id": "host.owners.detail",
+          "kind": "返回并复查",
+          "reason": "Update Visit 成功后，页面按已加载的主人编号返回详情。编辑页先按就诊的 petId 查宠物，再按宠物的 ownerId 查主人。重读成功后，可在响应中按原宠物编号和就诊编号定位，再核对页面上的日期和说明。主人资料未就绪时无法保证能返回正确详情。"
+        },
+        "refs": [
+          "deepen-veditload",
+          "deepen-vget",
+          "deepen-vmap",
+          "deepen-pget",
+          "deepen-89-73-85",
+          "deepen-69-7-9",
+          "deepen-vedit",
+          "deepen-vput",
+          "deepen-vupdate",
+          "deepen-vreturn",
+          "care-pvisits",
+          "deepen-vbind",
+          "care-vrows",
+          "deepen-vschema",
+          "deepen-211-2297-2304",
+          "deepen-osvc",
+          "deepen-osingle",
+          "deepen-omap",
+          "deepen-pmap",
+          "owners-oread",
+          "owners-oroutes",
+          "owners-opets",
+          "care-pbind",
+          "deepen-211-2190-2197",
+          "owners-oschema"
+        ],
+        "gaps": []
+      }
+    ],
+    "sources": {
+      "deepen-ppost": {
+        "repo": "client",
+        "path": "src/app/pets/pet.service.ts",
+        "start": 61,
+        "end": 66,
+        "anchor": "const ownersUrl = environment.REST_API_URL + `owners/${ownerId}/pets`;"
+      },
+      "deepen-pcreate": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+        "start": 137,
+        "end": 153,
+        "anchor": "public ResponseEntity<PetDto> addPetToOwner(Integer ownerId, PetFieldsDto petFieldsDto) {"
+      },
+      "deepen-psave": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+        "start": 212,
+        "end": 217,
+        "anchor": "pet.setType(findPetTypeById(pet.getType().getId()));"
+      },
+      "deepen-190-146-150": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+        "start": 146,
+        "end": 150,
+        "anchor": "@Override"
+      },
+      "deepen-201-42-49": {
+        "repo": "service",
+        "path": "src/main/resources/db/h2/schema.sql",
+        "start": 42,
+        "end": 49,
+        "anchor": "CREATE TABLE IF NOT EXISTS pets ("
+      },
+      "deepen-pput": {
+        "repo": "client",
+        "path": "src/app/pets/pet.service.ts",
+        "start": 70,
+        "end": 74,
+        "anchor": "return this.http.put<Pet>(this.entityUrl + '/' + petId, pet)"
+      },
+      "deepen-pupdate": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+        "start": 73,
+        "end": 85,
+        "anchor": "public ResponseEntity<PetDto> updatePet(Integer petId, PetDto petDto) {"
+      },
+      "deepen-osvc": {
+        "repo": "client",
+        "path": "src/app/owners/owner.service.ts",
+        "start": 46,
+        "end": 55,
+        "anchor": ".get<Owner>(this.entityUrl + '/' + ownerId)"
+      },
+      "deepen-osingle": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+        "start": 88,
+        "end": 96,
+        "anchor": "public ResponseEntity<OwnerDto> getOwner(Integer ownerId) {"
+      },
+      "deepen-omap": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/mapper/OwnerMapper.java",
+        "start": 18,
+        "end": 27,
+        "anchor": "OwnerDto toOwnerDto(Owner owner);"
+      },
+      "deepen-pmap": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetMapper.java",
+        "start": 19,
+        "end": 25,
+        "anchor": "@Mapping(source = \"owner.id\", target = \"ownerId\")"
+      },
+      "deepen-211-2190-2197": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2190,
+        "end": 2197,
+        "anchor": "title: ID"
+      },
+      "deepen-pload": {
+        "repo": "client",
+        "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+        "start": 54,
+        "end": 67,
+        "anchor": "stream: ({ params }) => this.petService.getPetById(params),"
+      },
+      "deepen-pget": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+        "start": 52,
+        "end": 60,
+        "anchor": "public ResponseEntity<PetDto> getPet(Integer petId) {"
+      },
+      "deepen-33-75-87": {
+        "repo": "client",
+        "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+        "start": 75,
+        "end": 87,
+        "anchor": "protected readonly pet = computed(() => valueOrDefault(this.petResource, this.emptyPet));"
+      },
+      "deepen-69-7-9": {
+        "repo": "client",
+        "path": "src/app/utils/resource-utils.ts",
+        "start": 7,
+        "end": 9,
+        "anchor": "export function valueOrDefault<T>(resource: Resource<T | undefined>, fallback: T): T {"
+      },
+      "deepen-preturn": {
+        "repo": "client",
+        "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+        "start": 112,
+        "end": 114,
+        "anchor": "this.router.navigate(['/owners', owner.id]);"
+      },
+      "deepen-prow": {
+        "repo": "client",
+        "path": "src/app/pets/pet-list/pet-list.component.html",
+        "start": 23,
+        "end": 38,
+        "anchor": "<td>{{ pet().name }}</td>"
+      },
+      "deepen-veditload": {
+        "repo": "client",
+        "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+        "start": 53,
+        "end": 67,
+        "anchor": "params: () => (this.visitResource.hasValue() ? this.visitResource.value().petId : undefined),"
+      },
+      "deepen-vget": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+        "start": 64,
+        "end": 72,
+        "anchor": "public ResponseEntity<VisitDto> getVisit( Integer visitId) {"
+      },
+      "deepen-vmap": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/mapper/VisitMapper.java",
+        "start": 14,
+        "end": 26,
+        "anchor": "@Mapping(source = \"pet.id\", target = \"petId\")"
+      },
+      "deepen-89-73-85": {
+        "repo": "client",
+        "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+        "start": 73,
+        "end": 85,
+        "anchor": "private readonly loadedVisit = computed(() => valueOrDefault(this.visitResource, this.emptyVisit"
+      },
+      "deepen-vedit": {
+        "repo": "client",
+        "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+        "start": 90,
+        "end": 102,
+        "anchor": "await firstValueFrom(this.visitService.updateVisit(visit.id, visit));"
+      },
+      "deepen-vput": {
+        "repo": "client",
+        "path": "src/app/visits/visit.service.ts",
+        "start": 71,
+        "end": 75,
+        "anchor": "return this.http.put<Visit>(this.entityUrl + '/' + visitId, visit)"
+      },
+      "deepen-vupdate": {
+        "repo": "service",
+        "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java",
+        "start": 85,
+        "end": 96,
+        "anchor": "public ResponseEntity<VisitDto> updateVisit(Integer visitId, VisitFieldsDto visitDto) {"
+      },
+      "deepen-vreturn": {
+        "repo": "client",
+        "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+        "start": 109,
+        "end": 111,
+        "anchor": "this.router.navigate(['/owners', this.currentOwner().id]);"
+      },
+      "deepen-vbind": {
+        "repo": "client",
+        "path": "src/app/visits/visit-list/visit-list.component.ts",
+        "start": 37,
+        "end": 43,
+        "anchor": "protected readonly visitList = linkedSignal(() => this.visits() ?? []);"
+      },
+      "deepen-vschema": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2198,
+        "end": 2212,
+        "anchor": "visits:"
+      },
+      "deepen-211-2297-2304": {
+        "repo": "service",
+        "path": "src/main/resources/openapi.yml",
+        "start": 2297,
+        "end": 2304,
+        "anchor": "title: ID"
+      }
+    }
+  }
+}

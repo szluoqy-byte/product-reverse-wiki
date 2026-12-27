@@ -1,0 +1,5827 @@
+{
+  "format": "revision.v1",
+  "task": "access",
+  "base_digest": "e2cefdc16b5d271c82b8e3a71f9ee715df3091eafa37bf100aedccbe43f522ae",
+  "inspection_digest": "84ab2f1a898e8a97fd1fd303365c73612ba4ec053407fe7cc51ff23229ea4cac",
+  "snapshot_id": "S-f9cd99c3397718034204",
+  "sources": {
+    "oldBody": {
+      "repo": "app",
+      "path": "application/views/emails/account_recovery_email.php",
+      "start": 386,
+      "end": 396,
+      "anchor": "<img src=\"cid:logo.png\" alt=\"Logo\" style=\"display:block;max-width:80px;margi"
+    },
+    "oldMail": {
+      "repo": "app",
+      "path": "application/libraries/Email_messages.php",
+      "start": 194,
+      "end": 211,
+      "anchor": "public function send_password(string $password, string $recipient_email, arr"
+    },
+    "resetFoot": {
+      "repo": "app",
+      "path": "application/views/emails/password_reset_email.php",
+      "start": 429,
+      "end": 441,
+      "anchor": "<div class=\"footer\">"
+    },
+    "reqRefresh": {
+      "repo": "app",
+      "path": "assets/js/pages/recovery.js",
+      "start": 31,
+      "end": 33,
+      "anchor": "function refreshCaptcha() {"
+    },
+    "pwdRefresh": {
+      "repo": "app",
+      "path": "assets/js/pages/password_reset.js",
+      "start": 33,
+      "end": 35,
+      "anchor": "function refreshCaptcha() {"
+    },
+    "accountLib": {
+      "repo": "app",
+      "path": "application/views/layouts/account_layout.php",
+      "start": 51,
+      "end": 68,
+      "anchor": "<script src=\"<?= asset_url('assets/js/app.js') ?>\"></script>"
+    },
+    "modalClose": {
+      "repo": "app",
+      "path": "assets/js/utils/message.js",
+      "start": 33,
+      "end": 48,
+      "anchor": "function show(title, message, buttons = null, isDismissible = true) {"
+    },
+    "modalOpen": {
+      "repo": "app",
+      "path": "assets/js/utils/message.js",
+      "start": 83,
+      "end": 109,
+      "anchor": "buttons.forEach((button) => {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.login_page",
+      "fields": {
+        "capability_id": "host.access.login",
+        "context_id": "host.access.c.public",
+        "object_id": "host.access.o.session",
+        "entry": "预约页脚或 login",
+        "before": "可能已登录，亦可能刚从受限页面转入",
+        "input": "当前会话与此前记录的目的页",
+        "action": "从预约页脚点击 Login，或直接打开 login。填写 Username 与 Password，按页面要求完成人机验证。",
+        "after": "未登录时表单持有本次跳转目标，已有会话则转日历。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "无用户会话",
+            "where": "登录页",
+            "what": "出现用户名、密码、Login 与 Forgot Your Password?，验证区按开关显示。"
+          },
+          {
+            "outcome": "partial",
+            "when": "已有 user_id",
+            "where": "预约页脚或直接地址",
+            "what": "页脚入口显示 Backend Section 并指向 calendar。直达 login 同样转 calendar。"
+          },
+          {
+            "outcome": "empty",
+            "when": "预约页关闭显示入口",
+            "where": "页脚",
+            "what": "不出现登录按钮。仍有直接登录地址。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "用 user_id 判断是否转日历，取已有目的地址或缺省日历。打开登录页时公共入口依据会话语言载入翻译。",
+            "fields": [
+              "user_id",
+              "dest_url",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "打开登录表单时取站点名称。",
+            "fields": [
+              "company_name"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "页脚按 display_login_button 决定入口，本人未登录并打开登录表单时另读验证码开关。",
+            "fields": [
+              "require_captcha",
+              "display_login_button"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.challenge",
+            "access": "read",
+            "detail": "决定表单展示哪一种验证方式。",
+            "fields": [
+              "altcha_enabled"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.auth",
+          "host.access.r.mode",
+          "host.access.r.role"
+        ]
+      },
+      "refs": [
+        "dest",
+        "loginbtn",
+        "alias",
+        "booking",
+        "loginvisible",
+        "bookset",
+        "form",
+        "modes",
+        "labels",
+        "normalLogin",
+        "normalLoginView",
+        "langbase",
+        "basevars"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.account.login",
+      "fields": {
+        "from_id": "host.access.account",
+        "to_id": "host.access.login",
+        "kind": "redirects_to",
+        "reason": "未登录直达个人页，保存本页为目的地址并转向登录。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.enter",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_page",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "同一浏览器会话内的个人账户地址",
+          "when": "未登录直接访问 Account，接收端先把本页记作 dest_url 再转 login。",
+          "timing": "这次打开登录表单时",
+          "result": "页面取得账户地址作为认证成功后的目标。",
+          "except": "若目的地址已被另一入口覆盖，以登录页载入时读到的值为准。已有身份直接去日历。",
+          "refs": {
+            "write": [
+              "account"
+            ],
+            "read": [
+              "dest"
+            ],
+            "link": [
+              "account",
+              "dest",
+              "session",
+              "loginout"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "account",
+        "dest"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.login.account",
+      "fields": {
+        "from_id": "host.access.login",
+        "to_id": "host.access.account",
+        "kind": "returns_to",
+        "reason": "从个人页转入并成功登录时回到 account，仍需重新判定查看权。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.account",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "登录建立的会话与其 user_id、role_slug",
+          "when": "认证通过、登录表单原目标是 account。",
+          "timing": "登录成功回调打开 Account 时",
+          "result": "重新按角色检查本人设置权限，并以会话内编号选择用户。",
+          "except": "本人设置不可查看时即使登录成功也会得到 403。",
+          "refs": {
+            "write": [
+              "loginok",
+              "identity"
+            ],
+            "read": [
+              "account",
+              "read",
+              "can"
+            ],
+            "link": [
+              "loginok",
+              "loginout",
+              "account",
+              "read",
+              "can"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "account",
+        "dest",
+        "loginout"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.logout.login",
+      "fields": {
+        "from_id": "host.access.logout",
+        "to_id": "host.access.login",
+        "kind": "links_to",
+        "reason": "退出后 Backend Section 返回登录页，原会话已销毁。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.logout",
+            "object_id": "host.access.o.session",
+            "access": "delete"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_page",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "刚注销的同一浏览器",
+          "when": "注销处理销毁当前会话。",
+          "timing": "从退出页点击 Backend Section 返回登录入口时",
+          "result": "旧编号不再触发已登录转日历分支，无新会话身份时显示登录表单。",
+          "except": "若期间已重新登录，登录入口仍按当时的身份判断。",
+          "refs": {
+            "write": [
+              "logout",
+              "logoutview"
+            ],
+            "read": [
+              "dest"
+            ],
+            "link": [
+              "logout",
+              "logoutview",
+              "session",
+              "dest"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "logout",
+        "logoutview",
+        "dest"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.save.language",
+      "fields": {
+        "from_id": "host.access.save",
+        "to_id": "host.access.language",
+        "kind": "updates",
+        "reason": "保存用户语言时也改写会话，后续以会话语言优先。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.language",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "本人当前浏览器会话的 language",
+          "when": "个人资料保存完成，提交语言已写入会话。",
+          "timing": "同会话下次加载后台页时",
+          "result": "可用语言作为翻译和页脚语言徽标的选择。",
+          "except": "保存回调只即时更新问候，未直接重新翻译当前页面。语言无效时另查请求值或配置。",
+          "refs": {
+            "write": [
+              "saved"
+            ],
+            "read": [
+              "langbase",
+              "footer"
+            ],
+            "link": [
+              "serialize",
+              "saved",
+              "langbase",
+              "footer"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "saved",
+        "langbase",
+        "change"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.login.language",
+      "fields": {
+        "from_id": "host.access.login",
+        "to_id": "host.access.language",
+        "kind": "updates",
+        "reason": "成功登录以用户语言或配置语言重写会话值。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.language",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "本次登录后的浏览器会话",
+          "when": "登录取得用户语言，缺省时取配置语言。",
+          "timing": "登录后下一次后台页面初始化",
+          "result": "会话语言参与翻译与徽标显示，可以覆盖此前访客选择。",
+          "except": "只优先采用列入可用语言的值。",
+          "refs": {
+            "write": [
+              "identity",
+              "loginok",
+              "ldap"
+            ],
+            "read": [
+              "langbase",
+              "footer"
+            ],
+            "link": [
+              "identity",
+              "loginok",
+              "langbase",
+              "footer"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "loginok",
+        "identity",
+        "ldap",
+        "langbase"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.language.login",
+      "fields": {
+        "from_id": "host.access.language",
+        "to_id": "host.access.login",
+        "kind": "data_consumer",
+        "reason": "登录视图按会话语言加载翻译，未保存到账户资料。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.language",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_page",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "同一访客会话，预约页脚到登录页",
+          "when": "在预约页脚选择有效语言，切换请求与重载均成功。",
+          "timing": "尚未登录且从该页打开登录时",
+          "result": "登录视图按会话语言加载翻译，未保存到账户资料。",
+          "except": "登录成功可再次覆盖语言。认证卡片页脚本身未提供该徽标。",
+          "refs": {
+            "write": [
+              "change",
+              "changeui"
+            ],
+            "read": [
+              "langbase",
+              "dest",
+              "form"
+            ],
+            "link": [
+              "booking",
+              "booklang",
+              "changeui",
+              "change",
+              "langbase",
+              "form"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "booking",
+        "booklang",
+        "changeui",
+        "change",
+        "langbase",
+        "form"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.account.relogin",
+      "fields": {
+        "from_id": "host.access.account",
+        "to_id": "host.access.login",
+        "kind": "data_consumer",
+        "reason": "旧会话不再触发自动转 calendar，未登录状态下可以看到登录表单。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.enter",
+            "object_id": "host.access.o.session",
+            "access": "delete"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_page",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "会话的原 user_id 在用户表中已经消失",
+          "when": "公共入口核实失效后销毁会话并终止本次页面请求。",
+          "timing": "用户随后主动重新打开 login 时",
+          "result": "旧会话不再触发自动转 calendar，未登录状态下可以看到登录表单。",
+          "except": "原失效请求以 403 结束，并没有自动打开登录表单。",
+          "refs": {
+            "write": [
+              "base",
+              "exists"
+            ],
+            "read": [
+              "dest"
+            ],
+            "link": [
+              "base",
+              "exists",
+              "dest",
+              "session"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "base",
+        "exists",
+        "dest",
+        "session"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.save",
+      "fields": {
+        "capability_id": "host.access.save",
+        "context_id": "host.access.c.account",
+        "object_id": "host.access.o.account",
+        "entry": "Account → Save",
+        "before": "已打开本人资料",
+        "input": "个人字段、偏好，可选新密码、重输值和当前密码",
+        "action": "保留必填字段，输入本次可辨别的姓名或联系资料，选择日历与通知偏好。仅改密时输入当前密码、两次新密码，再点 Save。",
+        "after": "保存成功同步会话，当前页面清除密码、更新页脚问候。重新打开才从存储回填。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "服务保存完成",
+            "where": "后台通知及页脚",
+            "what": "显示设置已保存，清空密码框，页脚使用当前输入的名姓。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "必填项漏填、邮箱不合规或两次密码不符、漏填当前密码",
+            "where": "表单和通知",
+            "what": "具体错误加设置无效提示，保留输入，可修改后再保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "提供新密码但当前密码未通过",
+            "where": "响应和公共错误框",
+            "what": "拒绝修改，不进入资料保存。"
+          },
+          {
+            "outcome": "denied",
+            "when": "请求方无编辑权限",
+            "where": "保存响应",
+            "what": "服务拒绝并经 JSON 异常报告未获授权。"
+          },
+          {
+            "outcome": "partial",
+            "when": "用户行已写但后续设置更新抛错",
+            "where": "错误响应及重开页面",
+            "what": "返回错误，未见整体撤销，需分开核对用户资料与设置。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "用户不存在、必填资料为空或新密码超长",
+            "where": "保存响应",
+            "what": "接收端返回参数错误，未进入用户更新。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.account",
+            "access": "update",
+            "detail": "过滤字段后按会话编号更新本人和设置，空密码不覆盖。个人日历视图可作日历缺省值，通知供预约邮件判断。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "mobile_number",
+              "phone_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "username",
+              "password",
+              "notifications",
+              "calendar_view",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "update",
+            "detail": "所有保存完成才更新会话中四项资料。",
+            "fields": [
+              "user_email",
+              "username",
+              "timezone",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.access.o.role",
+            "access": "read",
+            "detail": "按会话角色核对个人设置的编辑权限。",
+            "fields": [
+              "slug",
+              "user_settings"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "取会话编号覆盖客户端传入 id，按会话角色判权限。",
+            "fields": [
+              "user_id",
+              "role_slug"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "仅接收非空新密码时按当前用户检查原密码。",
+            "fields": [
+              "id_users",
+              "password"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "update",
+            "detail": "按会话用户编号逐项更新登录与日历偏好，新密码为空则不覆盖原密码。",
+            "fields": [
+              "id_users",
+              "username",
+              "password",
+              "calendar_view",
+              "notifications"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.admin",
+            "access": "update",
+            "detail": "当前会话为管理员时更新本人共用用户资料，不更改该角色或人员分工。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "mobile_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "update",
+            "detail": "当前会话为服务人员时更新本人共用用户资料，不更改该角色或人员分工。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "mobile_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.secretary",
+            "access": "update",
+            "detail": "当前会话为秘书时更新本人共用用户资料，不更改该角色或人员分工。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "phone_number",
+              "mobile_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "update_datetime"
+            ]
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "access": "update",
+            "detail": "校验失败留在表单。成功提交后清空三处密码输入。",
+            "fields": [
+              "password",
+              "current_password"
+            ]
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "access": "read",
+            "detail": "保存时从当前表单重新取输入，包括 Username、语言、时区、日历、通知和资料。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "username",
+              "language",
+              "timezone",
+              "calendar_view",
+              "notifications"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.gate",
+          "host.access.r.self",
+          "host.access.r.values",
+          "host.access.r.password",
+          "host.access.r.lookup"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "用户和个人设置均保存完成",
+            "observation": 0,
+            "refs": [
+              "save",
+              "saved",
+              "edit",
+              "set",
+              "saveui"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "前端校验阻止提交，字段仍可编辑",
+            "observation": 1,
+            "refs": [
+              "valid",
+              "saveui"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "旧密码不符，尚未写本人资料",
+            "observation": 2,
+            "refs": [
+              "old",
+              "save"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "接收即因无编辑权拒绝",
+            "observation": 3,
+            "refs": [
+              "save"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "资料已写，设置未全部保存",
+            "when": "原用户行更新成功但后续设置项抛错",
+            "observation": 4,
+            "refs": [
+              "edit",
+              "set",
+              "saved"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "原账户存在，名姓或邮箱缺失，或更换密码超长，在用户行写入前拒绝",
+            "observation": 5,
+            "refs": [
+              "usercheck",
+              "edit",
+              "max"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "本人修改偏好成功，四项会话资料同步，用户身份不变",
+            "observation": 0,
+            "refs": [
+              "saved",
+              "session"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "前端验证失败，未发出本次写入",
+            "observation": 1,
+            "refs": [
+              "valid",
+              "saveui"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "当前密码有误，在会话赋值前拒绝",
+            "observation": 2,
+            "refs": [
+              "save",
+              "old"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "编辑权不足，先于会话赋值返回",
+            "observation": 3,
+            "refs": [
+              "save"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "设置抛错，未执行后续会话同步",
+            "observation": 4,
+            "refs": [
+              "edit",
+              "set",
+              "saved"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "from_state": "修改中",
+            "to_state": "修改中",
+            "when": "页面阻止无效输入提交，内容仍可编辑。",
+            "observation": 1,
+            "refs": [
+              "valid",
+              "saveui"
+            ],
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "refs": [
+        "valid",
+        "serialize",
+        "saveui",
+        "save",
+        "saved",
+        "old",
+        "postsave",
+        "usercheck",
+        "set",
+        "edit",
+        "view",
+        "provider",
+        "admin",
+        "secretary",
+        "footer",
+        "ajax",
+        "error",
+        "mask",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "allow",
+        "max",
+        "credentials"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.name",
+      "fields": {
+        "capability_id": "host.access.username",
+        "context_id": "host.access.c.name",
+        "object_id": "host.access.o.account",
+        "entry": "Username 输入框",
+        "before": "账户页已打开",
+        "input": "新用户名和脚本提供的可选 user_id",
+        "action": "更改 Username 后移出输入框，观察字段标记。",
+        "after": "异步结果只更改字段提示。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "未发现其他匹配",
+            "where": "Username",
+            "what": "移除无效标记。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "查到匹配项",
+            "where": "Username 和后台通知",
+            "what": "标记无效并提示用户名已存在。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "空用户名或编号类型不合规",
+            "where": "响应",
+            "what": "参数校验失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.account",
+            "access": "read",
+            "detail": "在用户设置中检查该用户名，按非空 user_id 排除指定用户。",
+            "fields": [
+              "username",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "在人员登录设置中检查同名记录，按可选用户编号排除本人。",
+            "fields": [
+              "username",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "access": "update",
+            "detail": "更改用户名后检查可用性并更新字段标记，不直接改写账户。",
+            "fields": [
+              "username"
+            ]
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "access": "read",
+            "detail": "change 处理从当前 Username 取值，排除编号另从脚本值取得。",
+            "fields": [
+              "username"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.lookup"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.editor",
+            "from_state": "资料回填且密码框已清空",
+            "to_state": "修改中",
+            "when": "修改原用户名，预检通过，尚未保存。",
+            "observation": 0,
+            "refs": [
+              "fill",
+              "uniqueui",
+              "postname"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "uniqueui",
+        "postname",
+        "name",
+        "unique",
+        "window",
+        "basevars",
+        "read",
+        "checktype",
+        "valid"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.account.save",
+      "fields": {
+        "from_id": "host.access.account",
+        "to_id": "host.access.save",
+        "kind": "enables",
+        "reason": "回填个人资料，只有具编辑权限才显示并允许保存。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.account",
+            "object_id": "host.access.o.editor",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.access.o.editor",
+            "access": "read"
+          },
+          "scope": "本人账户页的一次表单实例",
+          "when": "登录用户有查看和编辑权，已载入过滤后的账号和个人设置。",
+          "timing": "用户修改后点击 Save 时",
+          "result": "把当前资料、登录名、通知和日历等再次取出，密码仅在新值非空时发送。",
+          "except": "提交编号在接收端被会话编号覆盖。若改动未通过页面校验，不发送。",
+          "refs": {
+            "write": [
+              "read",
+              "fill"
+            ],
+            "read": [
+              "valid",
+              "serialize",
+              "saveui"
+            ],
+            "link": [
+              "read",
+              "fill",
+              "btn",
+              "serialize",
+              "saveui"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "read",
+        "btn",
+        "save",
+        "fill"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.account.username",
+      "fields": {
+        "from_id": "host.access.account",
+        "to_id": "host.access.username",
+        "kind": "triggers",
+        "reason": "个人资料页用户名 change 发起异步查重。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.account",
+            "object_id": "host.access.o.editor",
+            "access": "create"
+          },
+          "read": {
+            "behavior_id": "host.access.b.name",
+            "object_id": "host.access.o.editor",
+            "access": "read"
+          },
+          "scope": "本人账户页的 Username 输入框",
+          "when": "表单回填原登录名，用户随后改变该输入。",
+          "timing": "输入框触发 change 时",
+          "result": "读取改后的用户名并发送独立预检，标记这个表单的输入。",
+          "except": "排除本人所用编号来自脚本变量，不能由隐藏框存在推定已传入。",
+          "refs": {
+            "write": [
+              "read",
+              "fill"
+            ],
+            "read": [
+              "uniqueui",
+              "postname"
+            ],
+            "link": [
+              "fill",
+              "uniqueui",
+              "postname"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "credentials",
+        "uniqueui",
+        "postname"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.username.save",
+      "fields": {
+        "from_id": "host.access.username",
+        "to_id": "host.access.save",
+        "kind": "informs",
+        "reason": "查重只提供提示，保存会重置字段标记，不能等同于最终排重。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.name",
+            "object_id": "host.access.o.editor",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.access.o.editor",
+            "access": "read"
+          },
+          "scope": "同一账户表单上的用户名及校验标记",
+          "when": "用户名改变后预检已在该字段设置冲突提示。",
+          "timing": "下一次点击 Save 进入同步检查时",
+          "result": "先清除本页旧的无效标记，随后按当前用户名取值。不能用旧提示推定本次保存一定被拦截。",
+          "except": "异步回包可能晚于点击，保存并未等待这次预检返回。",
+          "refs": {
+            "write": [
+              "uniqueui"
+            ],
+            "read": [
+              "valid",
+              "serialize",
+              "saveui"
+            ],
+            "link": [
+              "uniqueui",
+              "valid",
+              "serialize"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "uniqueui",
+        "valid",
+        "usercheck"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.save.account",
+      "fields": {
+        "from_id": "host.access.save",
+        "to_id": "host.access.account",
+        "kind": "updates",
+        "reason": "写入同一编号个人资料及偏好，再次进入 Account 才以查询结果核实。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.access.o.account",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.account",
+            "object_id": "host.access.o.account",
+            "access": "read"
+          },
+          "scope": "会话用户编号对应的用户资料和设置",
+          "when": "资料与设置保存完成，重新进入时会话仍为同一用户。",
+          "timing": "再次打开 Account 并读取该用户时",
+          "result": "回填持久化的联系方式、用户名、通知和个人日历偏好。",
+          "except": "三个密码框不回填。局部写入异常时需分别核实用户行和登录设置。",
+          "refs": {
+            "write": [
+              "save",
+              "saved",
+              "edit",
+              "set"
+            ],
+            "read": [
+              "account",
+              "read",
+              "find",
+              "fill"
+            ],
+            "link": [
+              "save",
+              "edit",
+              "set",
+              "read",
+              "find",
+              "fill"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "save",
+        "saved",
+        "edit",
+        "read",
+        "find",
+        "fill"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.save.login",
+      "fields": {
+        "from_id": "host.access.save",
+        "to_id": "host.access.login",
+        "kind": "updates",
+        "reason": "更改的本地用户名和密码供下次本地认证读取。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.staff.o.settings",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.staff.o.settings",
+            "access": "read"
+          },
+          "scope": "当前用户的登录设置，以 id_users 对应 users.id",
+          "when": "个人保存已完成用户名或本地密码更新。",
+          "timing": "下次使用该账户本地登录时",
+          "result": "按当前用户名找到设置并检查当前本地密码，随后取同一用户资料。",
+          "except": "未提供新密码时保留旧密码。本地未通过仍可能尝试已关联的目录。",
+          "refs": {
+            "write": [
+              "save",
+              "edit",
+              "set"
+            ],
+            "read": [
+              "local",
+              "identity"
+            ],
+            "link": [
+              "save",
+              "edit",
+              "set",
+              "local",
+              "identity"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "save",
+        "edit",
+        "set",
+        "local"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.save.request",
+      "fields": {
+        "from_id": "host.access.save",
+        "to_id": "host.access.request",
+        "kind": "data_consumer",
+        "reason": "按两个当前值同时匹配同一账户，命中才生成链接并发往记录邮箱。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.access.o.account",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.account",
+            "access": "read"
+          },
+          "scope": "同一 users.id 及 user_settings.id_users",
+          "when": "已保存新的邮箱或用户名。",
+          "timing": "之后提交用户名与邮箱找回时",
+          "result": "按两个当前值同时匹配同一账户，命中才生成链接并发往记录邮箱。",
+          "except": "只匹配原值或分属不同用户时不发本次邮件，但普通申请仍可显示成功。",
+          "refs": {
+            "write": [
+              "save",
+              "edit",
+              "set"
+            ],
+            "read": [
+              "pair",
+              "requestok"
+            ],
+            "link": [
+              "edit",
+              "set",
+              "pair",
+              "requestok"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "edit",
+        "set",
+        "pair",
+        "requestok"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.save.username",
+      "fields": {
+        "from_id": "host.access.save",
+        "to_id": "host.access.username",
+        "kind": "data_consumer",
+        "reason": "当排除编号为空或不同于该持有人时，返回不可用并在页面标记。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.staff.o.settings",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.name",
+            "object_id": "host.staff.o.settings",
+            "access": "read"
+          },
+          "scope": "用户设置中的 username，跨角色查询",
+          "when": "本人已保存新的用户名，另一用户在个人设置页查询这个名称。",
+          "timing": "预检请求到达查询逻辑时",
+          "result": "当排除编号为空或不同于该持有人时，返回不可用并在页面标记。",
+          "except": "若所传排除编号恰是持有人，查询将其排除。",
+          "refs": {
+            "write": [
+              "save",
+              "edit",
+              "set"
+            ],
+            "read": [
+              "name",
+              "unique"
+            ],
+            "link": [
+              "set",
+              "name",
+              "unique",
+              "uniqueui"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "set",
+        "name",
+        "unique",
+        "uniqueui"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.access.o.mail",
+      "fields": {
+        "name": "重设密码邮件",
+        "identity": [
+          "本次重设链接与匹配到的账户邮箱"
+        ],
+        "attributes": [
+          "重设主题、提示、重设按钮及有效期说明",
+          "模板收到企业名、链接、邮箱和可选公司色",
+          "当前申请调用 send_password_reset_link，使用 password_reset_email 提供重设按钮。独立 send_password 对应另一份直接展示消息的 account_recovery_email 模板。"
+        ],
+        "states": [
+          "已调用发送",
+          "是否送达待外部确认"
+        ],
+        "associations": [
+          {
+            "target_id": "host.access.o.link",
+            "description": "邮件按钮带上本次生成的链接。"
+          }
+        ]
+      },
+      "refs": [
+        "requestok",
+        "mail",
+        "link",
+        "oldBody",
+        "oldMail",
+        "resetFoot"
+      ],
+      "gaps": [
+        "未找到当前找回操作调用旧发信方法的依据，该模板不能证明此流程发送新密码。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.request.reset",
+      "fields": {
+        "from_id": "host.access.request",
+        "to_id": "host.access.reset",
+        "kind": "produces",
+        "reason": "只有正确匹配并实际收到的当前邮件链接可以进入重设表单。再次成功生成会替换原凭据。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.mail",
+            "access": "publish"
+          },
+          "read": {
+            "behavior_id": "host.access.b.open",
+            "object_id": "host.access.o.mail",
+            "access": "consume"
+          },
+          "scope": "同一次匹配账户的收件邮箱和本次邮件中的重设链接",
+          "when": "生成新链接并调用邮件发送，用户实际取得该邮件。",
+          "timing": "点击邮件 Reset Password 按钮时",
+          "result": "用邮件按钮携带的本次 token 打开重设页，随后检查链接。",
+          "except": "申请显示成功不证明投递。链接过期、被替换或已使用时即使收到也不显示密码表单。",
+          "refs": {
+            "write": [
+              "requestok",
+              "mail",
+              "link"
+            ],
+            "read": [
+              "link",
+              "empty",
+              "lookup"
+            ],
+            "link": [
+              "requestok",
+              "mail",
+              "link",
+              "empty",
+              "lookup"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "pair",
+        "newtoken",
+        "requestok",
+        "link",
+        "lookup",
+        "validtoken"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.request.token",
+      "fields": {
+        "from_id": "host.access.request",
+        "to_id": "host.access.reset",
+        "kind": "data_consumer",
+        "reason": "关联用户仍存在且尚未过期时回填本次链接标识，允许设置新密码。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.link",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.open",
+            "object_id": "host.access.o.link",
+            "access": "read"
+          },
+          "scope": "同一用户设置行的当前重设摘要和截止时间",
+          "when": "该用户匹配用户名和邮箱，重设数据写入成功。",
+          "timing": "打开本次邮件并按 token 查询时",
+          "result": "关联用户仍存在且尚未过期时回填本次链接标识，允许设置新密码。",
+          "except": "再次成功申请替换原摘要，旧邮件失效。超过或到达截止点也不再通过。",
+          "refs": {
+            "write": [
+              "pair",
+              "newtoken",
+              "requestok"
+            ],
+            "read": [
+              "empty",
+              "lookup",
+              "validtoken"
+            ],
+            "link": [
+              "newtoken",
+              "requestok",
+              "link",
+              "validtoken",
+              "lookup",
+              "resetform"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "newtoken",
+        "requestok",
+        "link",
+        "validtoken",
+        "lookup",
+        "resetform"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.request.complete",
+      "fields": {
+        "from_id": "host.access.request",
+        "to_id": "host.access.reset",
+        "kind": "data_consumer",
+        "reason": "再按当前摘要及严格未来的期限取用户，更新同一用户的密码并清空链接数据。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.link",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.reset",
+            "object_id": "host.access.o.link",
+            "access": "read"
+          },
+          "scope": "由邮件链接进入的同一份重设表单",
+          "when": "重设数据已经写入，用户打开了表单并提交匹配的新密码。",
+          "timing": "最终提交时再次查询",
+          "result": "再按当前摘要及严格未来的期限取用户，更新同一用户的密码并清空链接数据。",
+          "except": "开表后如有新申请、已完成重设或已到期，本次提交不能再完成。",
+          "refs": {
+            "write": [
+              "newtoken",
+              "requestok"
+            ],
+            "read": [
+              "done",
+              "replace",
+              "validtoken"
+            ],
+            "link": [
+              "newtoken",
+              "resetform",
+              "pwdpre",
+              "postpwd",
+              "done",
+              "replace",
+              "validtoken"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "newtoken",
+        "resetform",
+        "pwdpre",
+        "postpwd",
+        "done",
+        "replace",
+        "validtoken"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.reset.login",
+      "fields": {
+        "from_id": "host.access.reset",
+        "to_id": "host.access.login",
+        "kind": "redirects_to",
+        "reason": "重设成功两秒后转登录，未登录用户可用原用户名及新密码进行本地认证。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.reset",
+            "object_id": "host.staff.o.settings",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.staff.o.settings",
+            "access": "read"
+          },
+          "scope": "链接定位的 id_users 与原账户用户名",
+          "when": "有效链接对应的本地密码已实际更新。",
+          "timing": "成功后约两秒跳转，未登录用户用当前用户名和新密码再次提交时",
+          "result": "读取同一设置行的更新后密码进行本地核对，并以该编号取用户。",
+          "except": "重设本身不会自动登录，有既有会话时 login 页会直接转日历。",
+          "refs": {
+            "write": [
+              "replace",
+              "done"
+            ],
+            "read": [
+              "local",
+              "identity"
+            ],
+            "link": [
+              "replace",
+              "done",
+              "pwdok",
+              "dest",
+              "local",
+              "identity"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "replace",
+        "pwdok",
+        "dest",
+        "local"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.reset.save",
+      "fields": {
+        "from_id": "host.access.reset",
+        "to_id": "host.access.save",
+        "kind": "data_consumer",
+        "reason": "核对当前密码使用重设后的值，旧值已经失效。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.reset",
+            "object_id": "host.staff.o.settings",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.save",
+            "object_id": "host.staff.o.settings",
+            "access": "read"
+          },
+          "scope": "同一用户的本地密码设置",
+          "when": "重设成功后，该用户在个人设置输入另一个新密码。",
+          "timing": "Account 接收非空新密码时",
+          "result": "核对当前密码使用重设后的值，旧值已经失效。",
+          "except": "新密码为空时不触发当前密码检查。",
+          "refs": {
+            "write": [
+              "replace",
+              "done"
+            ],
+            "read": [
+              "save",
+              "old"
+            ],
+            "link": [
+              "replace",
+              "old",
+              "save"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "replace",
+        "old",
+        "save"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.login_submit",
+      "fields": {
+        "capability_id": "host.access.login",
+        "context_id": "host.access.c.public",
+        "object_id": "host.access.o.session",
+        "entry": "Login",
+        "before": "停留在登录表单",
+        "input": "本次用户名、密码及适用的验证码",
+        "action": "核对当前表单，点击 Login。若图形验证码更新，按新图重填。",
+        "after": "凭据有效时建立新会话并前往表单持有的目标页面。失败不会授予目标页权限。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "凭据被接受",
+            "where": "浏览器",
+            "what": "返回 success 后进入此前记录的地址，缺省为日历。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "缺少用户名或密码，或未完成当前验证",
+            "where": "表单",
+            "what": "不提交。缺验证码时显示验证错误。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "图形码错误或 ALTCHA 校验失败",
+            "where": "表单验证区",
+            "what": "提示验证错误并换图或重置组件，停在原表单。"
+          },
+          {
+            "outcome": "denied",
+            "when": "本地及适用的 LDAP 登录均未通过",
+            "where": "登录页",
+            "what": "显示 login_failed，图片模式刷新验证码。"
+          },
+          {
+            "outcome": "denied",
+            "when": "登录请求达到限制",
+            "where": "请求响应",
+            "what": "返回 429 并提示稍后重试。"
+          },
+          {
+            "outcome": "failure",
+            "when": "输入不满足格式或长度限制",
+            "where": "响应与消息框",
+            "what": "参数异常返回 400，有消息时进入公共错误提示。"
+          },
+          {
+            "outcome": "partial",
+            "when": "已取到会话短语但图形码未通过",
+            "where": "验证区",
+            "what": "本次业务未继续，旧图已被消费。页面收到验证失败标记后请求新图。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "consume",
+            "detail": "启用验证时检查本次 ALTCHA 回复，或先删除当前会话的图形码再比对。",
+            "fields": [
+              "captcha_phrase",
+              "captcha",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.account",
+            "access": "read",
+            "detail": "按用户名查本地登录信息，必要时取已关联的 LDAP 用户。",
+            "fields": [
+              "username",
+              "id_users",
+              "ldap_dn",
+              "language",
+              "timezone",
+              "email"
+            ]
+          },
+          {
+            "object_id": "host.access.o.role",
+            "access": "read",
+            "detail": "用用户的角色编号取得会话角色。",
+            "fields": [
+              "id_roles",
+              "slug"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "update",
+            "detail": "成功后重新生成会话编号，设置用户、角色和偏好。",
+            "fields": [
+              "user_id",
+              "user_email",
+              "username",
+              "timezone",
+              "language",
+              "role_slug"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "按 username 查找用户设置，先核对本地密码，必要时按 id_users 回查目录关联。",
+            "fields": [
+              "username",
+              "password",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.ldap",
+            "access": "read",
+            "detail": "本地认证没有结果才尝试已启用的目录主机和端口。",
+            "fields": [
+              "ldap_is_active",
+              "ldap_host",
+              "ldap_port"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.admin",
+            "access": "read",
+            "detail": "登录名对应管理员时，以 id_users 读取该用户邮箱、语言、时区及角色，目录登录还查关联标识。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email",
+              "language",
+              "timezone",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "detail": "登录名对应服务人员时，以 id_users 读取该用户邮箱、语言、时区及角色，目录登录还查关联标识。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email",
+              "language",
+              "timezone",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.secretary",
+            "access": "read",
+            "detail": "登录名对应秘书时，以 id_users 读取该用户邮箱、语言、时区及角色，目录登录还查关联标识。",
+            "fields": [
+              "id",
+              "id_roles",
+              "email",
+              "language",
+              "timezone",
+              "ldap_dn"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "接收时再次判断是否要求验证码。",
+            "fields": [
+              "require_captcha"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.challenge",
+            "access": "read",
+            "detail": "按当前开关选择验证方式。",
+            "fields": [
+              "altcha_enabled"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "read",
+            "detail": "图形模式取当前会话短语，ALTCHA 模式取本表单隐藏回复。",
+            "fields": [
+              "captcha_phrase",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "update",
+            "detail": "进入图形校验分支即移除会话短语，校验失败也不保留原短语。",
+            "fields": [
+              "captcha_phrase"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.limit",
+          "host.access.r.mode",
+          "host.access.r.retry",
+          "host.access.r.cred",
+          "host.access.r.auth"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "已登录",
+            "when": "由未登录表单提交，本地或关联目录认证成功并写入用户信息",
+            "observation": 0,
+            "refs": [
+              "loginok",
+              "identity",
+              "ldap",
+              "session"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "表单检查提前返回",
+            "observation": 1,
+            "refs": [
+              "prelogin"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "验证码被拒，尚未执行账号认证",
+            "observation": 2,
+            "refs": [
+              "loginpic",
+              "loginok"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "没有认证通过的用户，写会话前返回",
+            "observation": 3,
+            "refs": [
+              "loginok"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "登录次数超限，在凭据检查前终止",
+            "observation": 4,
+            "refs": [
+              "loginrate"
+            ],
+            "outcome": "denied"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录",
+            "to_state": "未登录",
+            "when": "参数被拒，未写登录资料",
+            "observation": 5,
+            "refs": [
+              "loginrate",
+              "logincred",
+              "error"
+            ],
+            "outcome": "failure"
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "图形码通过且业务请求成功，短语在比对前已清除",
+            "observation": 0,
+            "refs": [
+              "loginpic"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "旧短语存在但未通过比对，尚未重新取图",
+            "observation": 6,
+            "refs": [
+              "loginpic",
+              "loginreject"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "未登录，已记住账户页",
+            "to_state": "已登录",
+            "when": "使用从 account 跳转的表单完成登录",
+            "observation": 0,
+            "refs": [
+              "dest",
+              "loginok",
+              "loginout"
+            ],
+            "outcome": "success"
+          }
+        ]
+      },
+      "refs": [
+        "form",
+        "loginbtn",
+        "prelogin",
+        "postlogin",
+        "loginreject",
+        "loginout",
+        "loginpic",
+        "logincred",
+        "loginok",
+        "loginrate",
+        "local",
+        "identity",
+        "ldap",
+        "picrefresh",
+        "ajax",
+        "error",
+        "mask",
+        "ldapuser",
+        "ldapdefault",
+        "find",
+        "altverify",
+        "modes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.challenge.login",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.login",
+        "kind": "required_by",
+        "reason": "验证开启时，当前表单消费这次图形码或 ALTCHA 回复，未通过不继续。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.image",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "同一浏览器会话的 captcha_phrase",
+          "when": "页面展示图形验证，接收时仍启用同一模式。",
+          "timing": "提交登录表单并进入图形校验时",
+          "result": "按最近取图对应的会话短语比较回答，比较前移除该短语。",
+          "except": "同会话的另一表单或刷新取图会替换原短语。校验失败后需用新图作答。",
+          "refs": {
+            "write": [
+              "img"
+            ],
+            "read": [
+              "loginpic",
+              "postlogin"
+            ],
+            "link": [
+              "img",
+              "modes",
+              "prelogin",
+              "postlogin",
+              "loginpic"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "loginpic",
+        "modes",
+        "img",
+        "loginreject"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.alt_login",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.login",
+        "kind": "data_consumer",
+        "reason": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.alt",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.login_submit",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "登录页面的同一组件和隐藏回复框",
+          "when": "用户点击 Verify 并完成组件验证，服务端仍要求 ALTCHA。",
+          "timing": "从该表单提交登录时",
+          "result": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+          "except": "本地已完成不保证接收端通过。失败标记会清空隐藏值并重新加载组件。",
+          "refs": {
+            "write": [
+              "widget",
+              "verify"
+            ],
+            "read": [
+              "prelogin",
+              "postlogin",
+              "loginpic",
+              "altverify"
+            ],
+            "link": [
+              "verify",
+              "modes",
+              "prelogin",
+              "postlogin",
+              "loginpic",
+              "altverify"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "verify",
+        "modes",
+        "prelogin",
+        "postlogin",
+        "loginpic",
+        "altverify"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.access.x.image",
+      "fields": {
+        "behavior_id": "host.access.b.image",
+        "operation": "GET captcha",
+        "sender": "表单图片或刷新按钮",
+        "receiver": "Captcha.index",
+        "mode": "sync",
+        "correlation": [
+          "浏览器会话"
+        ],
+        "mapping": [
+          "首次按图片地址获取，刷新附当前时间参数",
+          "登录表单在图形码校验被拒后按当前时间重取图片。",
+          "申请重设表单在图形码校验被拒后按当前时间重取图片。",
+          "重设密码表单在图形码校验被拒后按当前时间重取图片。"
+        ],
+        "result": "返回 JPEG，服务保存该次图形码短语。",
+        "rule_ids": [
+          "host.access.r.mode"
+        ]
+      },
+      "refs": [
+        "modes",
+        "img",
+        "picrefresh",
+        "loginreject",
+        "requestmodes",
+        "reqcheck",
+        "reqRefresh",
+        "resetmodes",
+        "pwdcheck",
+        "pwdRefresh"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.request",
+      "fields": {
+        "capability_id": "host.access.request",
+        "context_id": "host.access.c.request",
+        "object_id": "host.access.o.link",
+        "entry": "Send Reset Link",
+        "before": "已填找回表单",
+        "input": "用户名、邮箱和适用的验证回复",
+        "action": "点击 Send Reset Link，等待提交结束并查看该账户收件箱。",
+        "after": "匹配时生成并保存新链接凭据，调用邮件发送。仅从页面提示无法区分是否匹配。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "提交被处理，包括找不到匹配账户",
+            "where": "申请页",
+            "what": "同样显示已发送的成功提示，按钮恢复。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "图形码错误或 ALTCHA 校验失败",
+            "where": "表单验证区",
+            "what": "提示验证错误并换图或重置组件，停在原表单。"
+          },
+          {
+            "outcome": "pending",
+            "when": "请求尚未结束",
+            "where": "提交按钮",
+            "what": "暂时禁用。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "用户名或邮箱缺失、格式或长度无效",
+            "where": "请求响应",
+            "what": "参数错误，未生成本次链接。"
+          },
+          {
+            "outcome": "partial",
+            "when": "信息没有匹配同一账户",
+            "where": "申请页与邮件调用",
+            "what": "显示成功但未进入此次发信分支，不能凭该提示继续重设。"
+          },
+          {
+            "outcome": "failure",
+            "when": "其他异常未被内部捕获",
+            "where": "请求响应",
+            "what": "外层返回 JSON 错误，已写入的链接未见撤回。"
+          },
+          {
+            "outcome": "partial",
+            "when": "已取到会话短语但图形码未通过",
+            "where": "验证区",
+            "what": "本次业务未继续，旧图已被消费。页面收到验证失败标记后请求新图。"
+          },
+          {
+            "outcome": "partial",
+            "when": "新链接已写入，后续发信步骤抛出异常",
+            "where": "申请响应与重设记录",
+            "what": "未见撤销该链接。内部捕获的 RuntimeException 仍走成功提示，其余异常走外层错误，均未证明送达。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "consume",
+            "detail": "启用验证时检查本次 ALTCHA 回复，或先删除当前会话的图形码再比对。",
+            "fields": [
+              "captcha_phrase",
+              "captcha",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.account",
+            "access": "read",
+            "detail": "联查同一用户的邮箱与用户名。",
+            "fields": [
+              "id",
+              "email",
+              "username",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.access.o.link",
+            "access": "update",
+            "detail": "仅匹配时替换本账户重设凭据和期限，原密码不变。",
+            "fields": [
+              "password_reset_token",
+              "password_reset_expires"
+            ]
+          },
+          {
+            "object_id": "host.access.o.mail",
+            "access": "publish",
+            "detail": "使用匹配记录的邮箱和这次生成的链接调用发信。",
+            "fields": [
+              "email",
+              "reset_link"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "接收时再次判断是否要求验证码。",
+            "fields": [
+              "require_captcha"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.challenge",
+            "access": "read",
+            "detail": "按当前开关选择验证方式。",
+            "fields": [
+              "altcha_enabled"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "read",
+            "detail": "图形模式取当前会话短语，ALTCHA 模式取本表单隐藏回复。",
+            "fields": [
+              "captcha_phrase",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "update",
+            "detail": "进入图形校验分支即移除会话短语，校验失败也不保留原短语。",
+            "fields": [
+              "captcha_phrase"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.general",
+            "access": "read",
+            "detail": "匹配后构造重设邮件的公司信息，空色或默认色按无自定义色处理。",
+            "fields": [
+              "company_name",
+              "company_color",
+              "company_email",
+              "company_link"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "按用户名和同一用户编号联查邮箱。",
+            "fields": [
+              "username",
+              "id_users"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.pair",
+          "host.access.r.cred",
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "图形码通过且业务请求成功，短语在比对前已清除",
+            "observation": 0,
+            "refs": [
+              "requestpic"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "旧短语存在但未通过比对，尚未重新取图",
+            "observation": 6,
+            "refs": [
+              "requestpic",
+              "reqcheck"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "尚未生成",
+            "to_state": "已生成",
+            "when": "首次匹配且已为该用户写入摘要和期限",
+            "observation": 0,
+            "refs": [
+              "pair",
+              "newtoken"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "已生成",
+            "to_state": "可用",
+            "when": "新凭据已写入，用户关联存在，且尚在一小时内",
+            "observation": 0,
+            "refs": [
+              "newtoken",
+              "validtoken"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "已替换",
+            "when": "同一用户再次匹配并写入另一链接时，旧链接失去匹配",
+            "observation": 0,
+            "refs": [
+              "newtoken",
+              "validtoken"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "尚未生成",
+            "to_state": "尚未生成",
+            "when": "人机验证失败，在账户查询前返回",
+            "observation": 1,
+            "refs": [
+              "requestpic"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "尚未生成",
+            "to_state": "尚未生成",
+            "when": "参数不合规，不进入重设数据生成",
+            "observation": 3,
+            "refs": [
+              "requestcred",
+              "requestpic"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "尚未生成",
+            "to_state": "尚未生成",
+            "when": "用户名和邮箱无法匹配同一人，未生成本次链接",
+            "observation": 4,
+            "refs": [
+              "pair",
+              "requestend"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "已替换",
+            "when": "新摘要已覆盖旧值后邮件发送抛错，旧链接已不再匹配",
+            "observation": 7,
+            "refs": [
+              "newtoken",
+              "validtoken",
+              "requestok",
+              "requestend",
+              "mail"
+            ],
+            "outcome": "partial"
+          }
+        ]
+      },
+      "refs": [
+        "reqpre",
+        "reqcheck",
+        "reqok",
+        "postrequest",
+        "requestpic",
+        "requestcred",
+        "pair",
+        "requestok",
+        "requestend",
+        "newtoken",
+        "mail",
+        "ajax",
+        "error",
+        "mask",
+        "altverify",
+        "link",
+        "reqRefresh",
+        "requestmodes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.challenge.request",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.request",
+        "kind": "required_by",
+        "reason": "验证开启时，当前表单消费这次图形码或 ALTCHA 回复，未通过不继续。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.image",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "同一浏览器会话的 captcha_phrase",
+          "when": "页面展示图形验证，接收时仍启用同一模式。",
+          "timing": "提交申请重设表单并进入图形校验时",
+          "result": "按最近取图对应的会话短语比较回答，比较前移除该短语。",
+          "except": "同会话的另一表单或刷新取图会替换原短语。校验失败后需用新图作答。",
+          "refs": {
+            "write": [
+              "img"
+            ],
+            "read": [
+              "requestpic",
+              "postrequest"
+            ],
+            "link": [
+              "img",
+              "requestmodes",
+              "reqpre",
+              "postrequest",
+              "requestpic"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "requestpic",
+        "requestmodes",
+        "img",
+        "reqcheck"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.alt_request",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.request",
+        "kind": "data_consumer",
+        "reason": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.alt",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.request",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "申请重设页面的同一组件和隐藏回复框",
+          "when": "用户点击 Verify 并完成组件验证，服务端仍要求 ALTCHA。",
+          "timing": "从该表单提交申请重设时",
+          "result": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+          "except": "本地已完成不保证接收端通过。失败标记会清空隐藏值并重新加载组件。",
+          "refs": {
+            "write": [
+              "widget",
+              "verify"
+            ],
+            "read": [
+              "reqpre",
+              "postrequest",
+              "requestpic",
+              "altverify"
+            ],
+            "link": [
+              "verify",
+              "requestmodes",
+              "reqpre",
+              "postrequest",
+              "requestpic",
+              "altverify"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "verify",
+        "requestmodes",
+        "reqpre",
+        "postrequest",
+        "requestpic",
+        "altverify"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.reset",
+      "fields": {
+        "capability_id": "host.access.reset",
+        "context_id": "host.access.c.reset",
+        "object_id": "host.access.o.account",
+        "entry": "Reset Password",
+        "before": "链接已通过打开时的检查",
+        "input": "新密码、重输值、原链接和适用验证码",
+        "action": "在 New Password、Retype Password 两处填同一新密码，完成验证并点击 Reset Password。",
+        "after": "再次检查链接，通过后保存新密码并清除重设数据，隐藏表单，约两秒后前往 login。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "重设完成",
+            "where": "重设页",
+            "what": "提示成功，表单隐藏，约两秒后转登录。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "新密码为空或重输不一致",
+            "where": "表单",
+            "what": "对应提示，保留表单供修改。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "图形码错误或 ALTCHA 校验失败",
+            "where": "表单验证区",
+            "what": "提示验证错误并换图或重置组件，停在原表单。"
+          },
+          {
+            "outcome": "expired",
+            "when": "提交时已过期或不再匹配",
+            "where": "请求响应与表单",
+            "what": "服务拒绝。页面用返回消息或通用失败提示并刷新图形码，不能断定显示具体失效原因。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "长度越界",
+            "where": "响应与表单",
+            "what": "服务拒绝，显示消息或失败提示。"
+          },
+          {
+            "outcome": "pending",
+            "when": "请求未结束",
+            "where": "重设按钮",
+            "what": "暂时禁用，请求结束后重新启用。"
+          },
+          {
+            "outcome": "partial",
+            "when": "已取到会话短语但图形码未通过",
+            "where": "验证区",
+            "what": "本次业务未继续，旧图已被消费。页面收到验证失败标记后请求新图。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "consume",
+            "detail": "启用验证时检查本次 ALTCHA 回复，或先删除当前会话的图形码再比对。",
+            "fields": [
+              "captcha_phrase",
+              "captcha",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.link",
+            "access": "consume",
+            "detail": "重新按摘要和截止时间查询，通过后清空两项重设数据。",
+            "fields": [
+              "password_reset_token",
+              "password_reset_expires"
+            ]
+          },
+          {
+            "object_id": "host.access.o.account",
+            "access": "update",
+            "detail": "按链接关联到的用户编号更新本地登录密码。",
+            "fields": [
+              "id_users",
+              "password"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.booking",
+            "access": "read",
+            "detail": "接收时再次判断是否要求验证码。",
+            "fields": [
+              "require_captcha"
+            ]
+          },
+          {
+            "object_id": "host.settings.o.challenge",
+            "access": "read",
+            "detail": "按当前开关选择验证方式。",
+            "fields": [
+              "altcha_enabled"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "read",
+            "detail": "图形模式取当前会话短语，ALTCHA 模式取本表单隐藏回复。",
+            "fields": [
+              "captcha_phrase",
+              "altcha_payload"
+            ]
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "access": "update",
+            "detail": "进入图形校验分支即移除会话短语，校验失败也不保留原短语。",
+            "fields": [
+              "captcha_phrase"
+            ]
+          },
+          {
+            "object_id": "host.access.o.link",
+            "access": "read",
+            "detail": "最终提交再次按摘要和截止时间定位用户。",
+            "fields": [
+              "password_reset_token",
+              "password_reset_expires",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.access.o.link",
+            "access": "update",
+            "detail": "成功写入密码时一并清空同一用户的链接摘要和期限。",
+            "fields": [
+              "password_reset_token",
+              "password_reset_expires",
+              "id_users"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "update",
+            "detail": "按有效链接关联的 id_users 更换本地登录密码。",
+            "fields": [
+              "password",
+              "id_users"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.reset",
+          "host.access.r.token",
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "图形码通过且业务请求成功，短语在比对前已清除",
+            "observation": 0,
+            "refs": [
+              "completepic"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.challenge",
+            "from_state": "图片待输入",
+            "to_state": "图片已消费",
+            "when": "旧短语存在但未通过比对，尚未重新取图",
+            "observation": 6,
+            "refs": [
+              "completepic",
+              "pwdcheck"
+            ],
+            "outcome": "partial"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "已使用",
+            "when": "链接通过最后一次检查，密码与清空重设数据同时写入成功",
+            "observation": 0,
+            "refs": [
+              "replace",
+              "done",
+              "validtoken"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "更新的是同一用户的本地密码，资料记录仍在",
+            "observation": 0,
+            "refs": [
+              "replace",
+              "done"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "可用",
+            "when": "新密码缺失或两次不一致，在页面即停止，期间未过期或被其他操作替换",
+            "observation": 1,
+            "refs": [
+              "pwdpre"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "新密码缺失或两次不一致，在页面即停止",
+            "observation": 1,
+            "refs": [
+              "pwdpre"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "可用",
+            "when": "验证码错误，重设处理未到达密码更新，期间未过期或被其他操作替换",
+            "observation": 2,
+            "refs": [
+              "completepic"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "验证码错误，重设处理未到达密码更新",
+            "observation": 2,
+            "refs": [
+              "completepic"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "可用",
+            "to_state": "可用",
+            "when": "密码长度不合规，写密码前抛错，期间未过期或被其他操作替换",
+            "observation": 4,
+            "refs": [
+              "done",
+              "replace",
+              "max",
+              "pwd"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "密码长度不合规，写密码前抛错",
+            "observation": 4,
+            "refs": [
+              "done",
+              "replace",
+              "max",
+              "pwd"
+            ],
+            "outcome": "invalid"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "已使用",
+            "to_state": "已使用",
+            "when": "提交复查未再匹配，未在此次请求中改写重设数据",
+            "observation": 3,
+            "refs": [
+              "replace",
+              "validtoken"
+            ],
+            "outcome": "expired"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "已过期",
+            "to_state": "已过期",
+            "when": "提交复查未再匹配，未在此次请求中改写重设数据",
+            "observation": 3,
+            "refs": [
+              "replace",
+              "validtoken"
+            ],
+            "outcome": "expired"
+          },
+          {
+            "object_id": "host.access.o.link",
+            "from_state": "已替换",
+            "to_state": "已替换",
+            "when": "提交复查未再匹配，未在此次请求中改写重设数据",
+            "observation": 3,
+            "refs": [
+              "replace",
+              "validtoken"
+            ],
+            "outcome": "expired"
+          },
+          {
+            "object_id": "host.access.o.account",
+            "from_state": "已保存",
+            "to_state": "已保存",
+            "when": "提交复查未匹配，在账户更新前被拒绝",
+            "observation": 3,
+            "refs": [
+              "replace",
+              "validtoken"
+            ],
+            "outcome": "expired"
+          }
+        ]
+      },
+      "refs": [
+        "pwdpre",
+        "pwdcheck",
+        "pwdok",
+        "postpwd",
+        "completepic",
+        "done",
+        "replace",
+        "validtoken",
+        "max",
+        "ajax",
+        "error",
+        "mask",
+        "altverify",
+        "pwdRefresh",
+        "resetmodes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.challenge.reset",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.reset",
+        "kind": "required_by",
+        "reason": "验证开启时，当前表单消费这次图形码或 ALTCHA 回复，未通过不继续。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.image",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.reset",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "同一浏览器会话的 captcha_phrase",
+          "when": "页面展示图形验证，接收时仍启用同一模式。",
+          "timing": "提交重设密码表单并进入图形校验时",
+          "result": "按最近取图对应的会话短语比较回答，比较前移除该短语。",
+          "except": "同会话的另一表单或刷新取图会替换原短语。校验失败后需用新图作答。",
+          "refs": {
+            "write": [
+              "img"
+            ],
+            "read": [
+              "completepic",
+              "postpwd"
+            ],
+            "link": [
+              "img",
+              "resetmodes",
+              "pwdcheck",
+              "postpwd",
+              "completepic"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "completepic",
+        "resetmodes",
+        "img",
+        "pwdcheck"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.alt_reset",
+      "fields": {
+        "from_id": "host.access.challenge",
+        "to_id": "host.access.reset",
+        "kind": "data_consumer",
+        "reason": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.alt",
+            "object_id": "host.access.o.challenge",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.reset",
+            "object_id": "host.access.o.challenge",
+            "access": "read"
+          },
+          "scope": "重设密码页面的同一组件和隐藏回复框",
+          "when": "用户点击 Verify 并完成组件验证，服务端仍要求 ALTCHA。",
+          "timing": "从该表单提交重设密码时",
+          "result": "把本页非空隐藏回复发给接收端，服务端再验证后才继续业务。",
+          "except": "本地已完成不保证接收端通过。失败标记会清空隐藏值并重新加载组件。",
+          "refs": {
+            "write": [
+              "widget",
+              "verify"
+            ],
+            "read": [
+              "pwdcheck",
+              "postpwd",
+              "completepic",
+              "altverify"
+            ],
+            "link": [
+              "verify",
+              "resetmodes",
+              "pwdcheck",
+              "postpwd",
+              "completepic",
+              "altverify"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "verify",
+        "resetmodes",
+        "pwdcheck",
+        "postpwd",
+        "completepic",
+        "altverify"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.x.alt_reset",
+      "dimension": "interactions",
+      "fields": {
+        "behavior_id": "host.access.b.alt",
+        "operation": "表单收到 ALTCHA 校验失败后重置组件",
+        "sender": "登录、申请或重设表单",
+        "receiver": "页面验证组件",
+        "mode": "async",
+        "correlation": [
+          "当前表单的 altcha-widget"
+        ],
+        "mapping": [
+          "收到 altcha_verification 为 false，清空隐藏回复并重新发起获取挑战。"
+        ],
+        "result": "重置后需要再次点击 Verify，若重新加载出错则显示验证不可用。",
+        "rule_ids": [
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ]
+      },
+      "refs": [
+        "loginreject",
+        "reqcheck",
+        "pwdcheck",
+        "reset",
+        "fetch",
+        "widget"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.unavailable",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.challenge",
+        "context_id": "host.access.c.challenge",
+        "object_id": "host.access.o.challenge",
+        "entry": "登录表单的 ALTCHA 区",
+        "before": "组件获取挑战失败",
+        "input": "当前验证容器",
+        "action": "查看验证区，核对是否仍有 Verify 及完成标记。",
+        "after": "初始化失败提示取代加载区，初始空回复没有被填充。",
+        "observations": [
+          {
+            "outcome": "failure",
+            "when": "加载或挑战请求失败",
+            "where": "登录表单",
+            "what": "出现 CAPTCHA verification unavailable，未取得验证回复，尝试提交仍会在前端被拦截。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ]
+      },
+      "refs": [
+        "fetch",
+        "modes",
+        "prelogin",
+        "challenge",
+        "reset"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.access.c.challenge",
+      "fields": {
+        "actor": "看见验证组件的预约或账户表单用户",
+        "configuration": [
+          "require_captcha 初始关。打开后 altcha_enabled 严格等于字符串 1 时使用 ALTCHA，否则输入当前图形码。三种表单提交各自重新读取开关。",
+          "ALTCHA 按配置生成挑战，过期秒数默认 300。图片地址本身未要求开关开启"
+        ],
+        "prerequisites": [
+          "图片回答对应同一会话最后加载的图，ALTCHA 等待加载后点 Verify"
+        ],
+        "preparation": [
+          "留意其他同会话表单是否刷新过图片。重试时使用界面重新加载的内容"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "表单要求人机验证且 ALTCHA 未被选中",
+            "then": "显示图片、回答框和刷新按钮。",
+            "otherwise": "关闭人机验证或使用 ALTCHA 时无图片输入区。",
+            "refs": [
+              "modes",
+              "requestmodes",
+              "resetmodes"
+            ],
+            "behavior_id": "host.access.b.image"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "同一浏览器会话再次 GET 图片",
+            "then": "替换旧短语并输出 JPEG。该接口本身没有重查 require_captcha。",
+            "refs": [
+              "img",
+              "session",
+              "picrefresh"
+            ],
+            "behavior_id": "host.access.b.image"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "表单要求人机验证且 altcha_enabled 为字符串 1",
+            "then": "显示组件容器及初始为空的隐藏回复字段。",
+            "otherwise": "页面不加载该容器的验证操作。",
+            "refs": [
+              "modes",
+              "requestmodes",
+              "resetmodes",
+              "libs",
+              "loginout"
+            ],
+            "behavior_id": "host.access.b.alt"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "请求挑战时 altcha_enabled 仍严格等于字符串 1",
+            "then": "创建带时限的挑战。最大数和过期秒数转整数为零时分别采用 100000、300。",
+            "otherwise": "返回 400，页面初始化失败时展示 CAPTCHA verification unavailable。",
+            "refs": [
+              "alt",
+              "challenge",
+              "alttime"
+            ],
+            "behavior_id": "host.access.b.alt"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "挑战加载成功且用户点击 Verify",
+            "then": "禁用按钮并展示进度，完成后写入隐藏回复，页面可以继续提交。",
+            "otherwise": "还在加载时等待。计算失败时恢复按钮，允许再次点击。",
+            "refs": [
+              "fetch",
+              "widget",
+              "verify"
+            ],
+            "behavior_id": "host.access.b.alt"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "载入失败，提交时隐藏回复仍为空",
+            "then": "停在原表单并显示验证错误。",
+            "refs": [
+              "fetch",
+              "modes",
+              "prelogin"
+            ],
+            "behavior_id": "host.access.b.unavailable"
+          }
+        ]
+      },
+      "refs": [
+        "imgdefault",
+        "altdefault",
+        "altoptions",
+        "modes",
+        "requestmodes",
+        "resetmodes",
+        "loginpic",
+        "requestpic",
+        "completepic",
+        "bookpic",
+        "img",
+        "challenge",
+        "alttime",
+        "fetch",
+        "widget",
+        "verify"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.login_fail",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.login",
+        "context_id": "host.access.c.public",
+        "object_id": "host.access.o.session",
+        "entry": "登录页或公共错误框",
+        "before": "登录请求返回失败",
+        "input": "失败类别及当前表单",
+        "action": "查看提示，若出现公共消息框则点 Close。核对用户名和密码，查看是否已换图。",
+        "after": "没有进入成功跳转。凭据不符会显示登录失败，图片模式换图。普通 HTTP 错误不会进入换图的成功回调。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "认证结果为空",
+            "where": "登录表单",
+            "what": "显示 login_failed，可在当前表单重新输入。"
+          },
+          {
+            "outcome": "failure",
+            "when": "请求返回 HTTP 错误且带消息",
+            "where": "消息框",
+            "what": "显示响应消息并允许关闭。限流提示稍后重试，未见自动重发。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.limit",
+          "host.access.r.mode",
+          "host.access.r.retry",
+          "host.access.r.cred",
+          "host.access.r.auth"
+        ]
+      },
+      "refs": [
+        "form",
+        "loginout",
+        "loginrate",
+        "loginok",
+        "prelogin",
+        "picrefresh",
+        "accountLib",
+        "ajax",
+        "modalClose",
+        "modalOpen"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.access.c.public",
+      "fields": {
+        "actor": "访问预约页或后台的用户",
+        "configuration": [
+          "display_login_button 迁移初值 1，关闭只移除预约页脚入口",
+          "后台 GET login 对已有 user_id 的会话直接转 calendar。无此值才显示表单",
+          "require_captcha 初始关。打开后 altcha_enabled 严格等于字符串 1 时使用 ALTCHA，否则输入当前图形码。三种表单提交各自重新读取开关。",
+          "本地认证无匹配时才尝试 LDAP。ldap_is_active 初值 0，需有 LDAP 扩展、有效目录及本地已关联的账户"
+        ],
+        "prerequisites": [
+          "正常登录需要已有用户名及可用的密码，所到页面还需相应查看权限"
+        ],
+        "preparation": [
+          "从未登录状态先访问 account，便于区分保存的目的地址与直接登录的缺省落点"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "预约页脚启用 display_login_button（初始开启）",
+            "then": "有用户编号显示 Backend Section 去日历，未登录显示 Login。",
+            "otherwise": "页脚不显示此入口，直接打开 login 仍按当前会话决定去向。",
+            "refs": [
+              "booking",
+              "loginvisible",
+              "normalLogin",
+              "normalLoginView",
+              "bookset"
+            ],
+            "behavior_id": "host.access.b.login_page"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "用户编号仍有效且会话已有 user_id",
+            "then": "直接跳到日历。",
+            "otherwise": "没有用户编号时显示登录表单。编号已失效且用户表在时公共入口先拒绝。",
+            "refs": [
+              "dest",
+              "base",
+              "exists"
+            ],
+            "behavior_id": "host.access.b.login_page"
+          },
+          {
+            "stage": "entry",
+            "kind": "data",
+            "when": "显示登录页时会话已有 dest_url",
+            "then": "将该地址交给页面脚本，供验证成功时跳转。",
+            "otherwise": "未设置时采用 calendar。",
+            "refs": [
+              "dest",
+              "session",
+              "loginout"
+            ],
+            "behavior_id": "host.access.b.login_page"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "Username 与 Password 都有输入",
+            "then": "再核对当前表单中的验证控件。",
+            "otherwise": "直接停止，未发出登录请求。",
+            "refs": [
+              "form",
+              "prelogin",
+              "postlogin"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "同一来源地址的登录缓存可用，300 秒内未失效的已有计数至少为 5",
+            "then": "增加计数、重设缓存期并返回 429，早于字段和验证码检查。",
+            "otherwise": "缓存未命中从 1 开始，其余未超限请求也加一并刷新期限。登录成功尝试清计数。登录计数缓存缺失或异常时这项检查放行。",
+            "refs": [
+              "limits",
+              "loginrate",
+              "ratemax",
+              "clear",
+              "loginok"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "公共限流开启且网页请求在当前来源地址的 120 秒窗口内累计超过 100 次",
+            "then": "入口可直接返回 429。",
+            "otherwise": "公共检查放行也仍需通过登录自身的次数限制。",
+            "refs": [
+              "base",
+              "rate",
+              "enabled"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "用户名和密码为非空字符串，用户名只用英文字母、数字、下划线、@、点和连字符且不超 255 字节，密码不超 100 字节",
+            "then": "通过相应参数检查才进入账户核对。",
+            "otherwise": "基本类型或空字符串先拒绝，其余格式和长度在验证码检查后拒绝，参数错误为 400。",
+            "refs": [
+              "loginrate",
+              "checktype",
+              "logincred",
+              "pwd",
+              "error"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "本地按用户名找到登录设置且密码核对通过",
+            "then": "使用关联用户与角色建立会话，跳过目录登录。",
+            "otherwise": "本地返回空才尝试目录登录。",
+            "refs": [
+              "logincred",
+              "local",
+              "identity",
+              "ldapuser",
+              "ldap"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "本地未通过，LDAP 扩展存在、目录启用且该本地用户名已关联 ldap_dn",
+            "then": "尝试绑定目录，成功沿用本地用户、角色和偏好。",
+            "otherwise": "缺少扩展、未启用、无关联或绑定返回失败时，若认证结果仍为空则显示登录失败，不生成身份。",
+            "refs": [
+              "ldapdefault",
+              "ldap",
+              "ldapuser",
+              "loginok",
+              "loginout"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "收到 success 为真",
+            "then": "按登录页原先取得的目的地址跳转，目标页权限另查。",
+            "otherwise": "普通凭据不匹配显示 login_failed 并尝试刷新图片。验证码专有失败标记会先走对应提示。",
+            "refs": [
+              "loginok",
+              "dest",
+              "loginout",
+              "account"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "进入可填写表单且 require_captcha 开启",
+            "then": "altcha_enabled 严格为字符串 1 时展示 ALTCHA，其余值展示图片和作答框。",
+            "otherwise": "表单不展示验证区。",
+            "refs": [
+              "dest",
+              "modes",
+              "imgdefault",
+              "altdefault"
+            ],
+            "behavior_id": "host.access.b.login_page"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "当前表单有验证控件且本次图形码或 ALTCHA 隐藏回复为空",
+            "then": "留在原表单，不发出业务请求。",
+            "otherwise": "没有该控件或已经填写时继续其他检查。",
+            "refs": [
+              "prelogin"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "接收时重新读取 require_captcha 为真",
+            "then": "严格按此时的 altcha_enabled 选用 ALTCHA 或图形码验证。",
+            "otherwise": "跳过人机验证，继续本次业务校验。",
+            "refs": [
+              "loginpic",
+              "altverify"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "处于图形模式，会话短语和答案都非空且忽略大小写相同",
+            "then": "先移除本次短语，再通过验证。",
+            "otherwise": "同样先移除短语，返回 captcha_verification 为假，页面标记错误并请求新图。",
+            "refs": [
+              "loginpic",
+              "loginreject"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "在 ALTCHA 模式下，提交的回复经组件服务校验为真",
+            "then": "继续本次业务校验。",
+            "otherwise": "校验返回假时响应 altcha_verification 为假，停止业务操作。页面有重置组件时重新加载。",
+            "refs": [
+              "loginpic",
+              "altverify",
+              "loginreject"
+            ],
+            "behavior_id": "host.access.b.login_submit"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "收到专用验证码失败标记，原表单仍可用",
+            "then": "图片按新图重填，ALTCHA 组件重置后重新完成验证。",
+            "otherwise": "仅在前端漏填时未提交，不需要等待服务返回新图。",
+            "refs": [
+              "loginreject",
+              "reset",
+              "widget",
+              "verify",
+              "prelogin"
+            ],
+            "behavior_id": "host.access.b.login_retry"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "收到含 message 的 HTTP 错误且消息组件可用",
+            "then": "公共提示框展示消息，可点击 Close。",
+            "otherwise": "普通登录失败的成功 HTTP 响应则走表单错误显示。",
+            "refs": [
+              "loginrate",
+              "accountLib",
+              "ajax",
+              "modalClose",
+              "modalOpen"
+            ],
+            "behavior_id": "host.access.b.login_fail"
+          }
+        ]
+      },
+      "refs": [
+        "dest",
+        "loginbtn",
+        "alias",
+        "booking",
+        "loginvisible",
+        "bookset",
+        "account",
+        "logincred",
+        "ldapdefault",
+        "ldap",
+        "imgdefault",
+        "altdefault",
+        "altoptions",
+        "modes",
+        "requestmodes",
+        "resetmodes",
+        "loginpic",
+        "requestpic",
+        "completepic"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.readonly",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.account",
+        "context_id": "host.access.c.account",
+        "object_id": "host.access.o.account",
+        "entry": "Account 顶部操作区",
+        "before": "有查看权，当前没有编辑权",
+        "input": "本人账户页",
+        "action": "查看已回填的信息和页首可用操作。",
+        "after": "未生成保存按钮，不能从本页发起保存。",
+        "observations": [
+          {
+            "outcome": "denied",
+            "when": "没有编辑权",
+            "where": "Account",
+            "what": "当前仅能核对已有资料。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.role",
+          "host.access.r.gate"
+        ]
+      },
+      "refs": [
+        "account",
+        "read",
+        "fill",
+        "btn",
+        "can",
+        "bits"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.access.c.account",
+      "fields": {
+        "actor": "当前后台人员",
+        "configuration": [
+          "姓名菜单按 system_settings 或 user_settings 任一可查看显示。账户页另判 user_settings.view，保存按钮及服务另判 edit",
+          "初始化管理员、服务人员、秘书可查看和编辑个人设置，客户无此权限，实际按角色资源值判定"
+        ],
+        "prerequisites": [
+          "访问本人的已存在账户。未登录访问时保存 account 目的地，转去登录。已登录但不允许查看则 403"
+        ],
+        "preparation": [
+          "修改后仍用原会话打开 Account，比对隐藏编号和本次输入。若改密码，需知道当前本地密码"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前角色有系统设置或个人设置任一查看权",
+            "then": "姓名下拉菜单可见。",
+            "otherwise": "隐藏整个菜单，直达地址按其接收条件处理。",
+            "refs": [
+              "menu",
+              "can",
+              "bits"
+            ],
+            "behavior_id": "host.access.b.account"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "会话含 user_id 且用户表存在，按该编号确认用户已不存在",
+            "then": "先销毁会话并返回 403，不进入账户处理。",
+            "otherwise": "无会话编号、表不存在或用户仍在时，本项不拦截。",
+            "refs": [
+              "base",
+              "exists"
+            ],
+            "behavior_id": "host.access.b.enter"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "账户入口先记目的地，随后发现无个人设置查看权且无用户编号",
+            "then": "转向 login，登录页将读到 account。",
+            "otherwise": "若有用户编号但没有查看权则直接 403。",
+            "refs": [
+              "account",
+              "dest",
+              "can"
+            ],
+            "behavior_id": "host.access.b.enter"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "当前角色允许查看 user_settings",
+            "then": "按会话编号读取本人资料及设置。",
+            "otherwise": "有用户身份但无查看权返回 403，无身份转去登录。",
+            "refs": [
+              "account",
+              "read",
+              "can",
+              "bits",
+              "roles"
+            ],
+            "behavior_id": "host.access.b.account"
+          },
+          {
+            "stage": "readback",
+            "kind": "role",
+            "when": "已通过查看检查且有 user_settings 编辑权",
+            "then": "显示 Save，可提交个人设置。",
+            "otherwise": "可看表单但不显示 Save。",
+            "refs": [
+              "btn",
+              "can",
+              "bits"
+            ],
+            "behavior_id": "host.access.b.account"
+          },
+          {
+            "stage": "readback",
+            "kind": "scope",
+            "when": "页面载入当前用户的资料和已过滤设置",
+            "then": "用账户 id 回填隐藏编号，按设置回填日历和通知，三个密码框均清空。",
+            "refs": [
+              "read",
+              "safe",
+              "find",
+              "fill"
+            ],
+            "behavior_id": "host.access.b.account"
+          },
+          {
+            "stage": "entry",
+            "kind": "role",
+            "when": "已有个人设置编辑权",
+            "then": "账户页显示 Save。",
+            "otherwise": "只读者不可通过按钮提交。",
+            "refs": [
+              "btn",
+              "can",
+              "bits"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "名、姓、邮箱、用户名、日历、语言、时区均已填写且邮箱通过页面格式检查",
+            "then": "继续保存流程。",
+            "otherwise": "标出无效字段，提示具体错误和设置无效，未发送。",
+            "refs": [
+              "required",
+              "credentials",
+              "preferences",
+              "valid",
+              "saveui"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "新密码框有值",
+            "then": "还要求两次输入一致且填写当前密码。仅新密码随 settings 提交，当前密码单列。",
+            "otherwise": "新密码留空时跳过重输和当前密码检查。",
+            "refs": [
+              "credentials",
+              "valid",
+              "serialize",
+              "postsave"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "role",
+            "when": "user_settings 有编辑权",
+            "then": "继续解析账户数组。",
+            "otherwise": "无权先抛运行时异常，返回 500 且不保存。",
+            "refs": [
+              "save",
+              "can",
+              "deny",
+              "bits",
+              "roles",
+              "error"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "scope",
+            "when": "已通过权限检查，收到 account 数组和相应设置",
+            "then": "以会话 user_id 覆盖传入编号，只保留个人资料和用户名、密码、通知、日历四项设置。",
+            "otherwise": "非数组参数先被拦截。",
+            "refs": [
+              "allow",
+              "save",
+              "checkarr",
+              "usercheck"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "接收端判定新密码非空",
+            "then": "按当前会话用户的本地设置核对旧密码，失败返回 400。新密码超过 100 字节也在写入前拒绝。",
+            "otherwise": "新密码为空时移除该项，保留原密码，不核对旧密码。",
+            "refs": [
+              "save",
+              "old",
+              "edit",
+              "max",
+              "pwd",
+              "error"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "用户编号存在且名、姓和邮箱非空",
+            "then": "先写用户及更新时间，再按项写个人设置。",
+            "otherwise": "用户检查失败时拒绝。设置阶段才失败则前面的用户写入可能已生效。",
+            "refs": [
+              "usercheck",
+              "edit",
+              "set",
+              "saved"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "用户资料和设置全部处理完成",
+            "then": "更新会话邮箱、用户名、时区和语言。成功回调清空密码并用本次输入更新页脚问候。",
+            "otherwise": "后续设置抛错时不进入这次会话同步和成功回调。",
+            "refs": [
+              "saved",
+              "saveui",
+              "read",
+              "fill"
+            ],
+            "behavior_id": "host.access.b.save"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "表单校验未通过且尚未发出保存",
+            "then": "可留在原页纠正字段，下次点 Save 重新清理标记并校验。",
+            "refs": [
+              "valid",
+              "saveui",
+              "btn"
+            ],
+            "behavior_id": "host.access.b.correct"
+          },
+          {
+            "stage": "readback",
+            "kind": "role",
+            "when": "允许查看但没有 user_settings.edit",
+            "then": "回填资料，页首不显示 Save。",
+            "refs": [
+              "account",
+              "read",
+              "fill",
+              "btn",
+              "can"
+            ],
+            "behavior_id": "host.access.b.readonly"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "服务返回异常并且公共消息组件已加载",
+            "then": "展示错误并提供 Close，成功分支没有清空密码或更新页脚。",
+            "refs": [
+              "error",
+              "saveui",
+              "ajax",
+              "modalClose",
+              "modalOpen"
+            ],
+            "behavior_id": "host.access.b.save_error"
+          }
+        ]
+      },
+      "refs": [
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "menu",
+        "account",
+        "read",
+        "save",
+        "old",
+        "btn",
+        "base",
+        "fill"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.save_error",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.save",
+        "context_id": "host.access.c.account",
+        "object_id": "host.access.o.account",
+        "entry": "Account → Save 后的公共错误提示",
+        "before": "接收端阻止或中止保存",
+        "input": "服务返回的错误消息",
+        "action": "核对公共消息，点击 Close 后查看原表单和页脚。",
+        "after": "本次没有执行成功回调，不能按页脚或表单值判断用户和设置有没有被写入。",
+        "observations": [
+          {
+            "outcome": "failure",
+            "when": "服务返回异常且含消息",
+            "where": "消息框与账户页",
+            "what": "可关闭提示。当前密码不符或无权保存时未写入。若用户行已经写入，设置项可能只处理了部分。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.gate",
+          "host.access.r.self",
+          "host.access.r.values",
+          "host.access.r.password",
+          "host.access.r.lookup"
+        ]
+      },
+      "refs": [
+        "save",
+        "old",
+        "saved",
+        "edit",
+        "set",
+        "saveui",
+        "error",
+        "ajax",
+        "modalClose",
+        "modalOpen"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.access.b.account",
+      "fields": {
+        "capability_id": "host.access.account",
+        "context_id": "host.access.c.account",
+        "object_id": "host.access.o.account",
+        "entry": "姓名菜单 → Account 或登录后返回 account",
+        "before": "当前会话通过后台入口检查",
+        "input": "当前登录人的编号",
+        "action": "打开 Account，核对名姓、邮箱、联系方式、Username、Calendar、Language、Timezone 和 Receive Notifications。",
+        "after": "按当前用户重新查询个人资料与设置并填表，三个密码框清空。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "允许查看",
+            "where": "Account",
+            "what": "当前用户资料和已保存偏好回填，密码不回显。"
+          },
+          {
+            "outcome": "partial",
+            "when": "只能查看",
+            "where": "表单顶端",
+            "what": "无 Save 按钮。"
+          },
+          {
+            "outcome": "denied",
+            "when": "有身份但无查看权限",
+            "where": "页面",
+            "what": "返回 403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.access.o.session",
+            "access": "read",
+            "detail": "页面使用会话编号，按角色判权限。页面初始化时用会话语言加载翻译，表单中的 Language 仍来自本人资料。",
+            "fields": [
+              "user_id",
+              "role_slug",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.access.o.account",
+            "access": "read",
+            "detail": "按编号取一条用户记录和用户设置，过滤敏感项，再填入表单。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "mobile_number",
+              "phone_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language",
+              "username",
+              "calendar_view",
+              "notifications"
+            ]
+          },
+          {
+            "object_id": "host.access.o.role",
+            "access": "read",
+            "detail": "按会话角色核对个人设置的查看和编辑权限。",
+            "fields": [
+              "slug",
+              "user_settings"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.settings",
+            "access": "read",
+            "detail": "按会话编号取同一行设置并过滤后回填偏好。",
+            "fields": [
+              "id_users",
+              "username",
+              "calendar_view",
+              "notifications"
+            ]
+          },
+          {
+            "object_id": "host.access.o.session",
+            "access": "update",
+            "detail": "正常打开账户处理也会先记住该地址。",
+            "fields": [
+              "dest_url"
+            ]
+          },
+          {
+            "object_id": "host.access.o.editor",
+            "access": "create",
+            "detail": "读取账户资料后填入表单。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "username",
+              "language",
+              "timezone",
+              "calendar_view",
+              "notifications"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.admin",
+            "access": "read",
+            "detail": "已登录的管理员按当前用户编号读取个人资料，编辑保存后重新进入这里可回查。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "mobile_number",
+              "phone_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.provider",
+            "access": "read",
+            "detail": "已登录的服务人员按当前用户编号读取个人资料，编辑保存后重新进入这里可回查。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "mobile_number",
+              "phone_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.staff.o.secretary",
+            "access": "read",
+            "detail": "已登录的秘书按当前用户编号读取个人资料，编辑保存后重新进入这里可回查。",
+            "fields": [
+              "id",
+              "first_name",
+              "last_name",
+              "email",
+              "mobile_number",
+              "phone_number",
+              "address",
+              "city",
+              "state",
+              "zip_code",
+              "notes",
+              "timezone",
+              "language"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.role",
+          "host.access.r.gate"
+        ],
+        "changes": [
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "有身份时只是写入本次账户地址",
+            "observation": 0,
+            "refs": [
+              "account",
+              "read"
+            ],
+            "outcome": "success"
+          },
+          {
+            "object_id": "host.access.o.session",
+            "from_state": "已登录",
+            "to_state": "已登录",
+            "when": "未获得查看权的已登录用户，拒绝之前也已设置目的地址",
+            "observation": 2,
+            "refs": [
+              "account"
+            ],
+            "outcome": "denied"
+          }
+        ]
+      },
+      "refs": [
+        "account",
+        "read",
+        "find",
+        "safe",
+        "btn",
+        "required",
+        "profile",
+        "credentials",
+        "preferences",
+        "mount",
+        "fill",
+        "menu",
+        "backend",
+        "uniqueui",
+        "roles",
+        "can",
+        "deny",
+        "bits",
+        "priv",
+        "langbase",
+        "basevars",
+        "footer"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.access.rel.language.account",
+      "fields": {
+        "from_id": "host.access.language",
+        "to_id": "host.access.account",
+        "kind": "data_consumer",
+        "reason": "翻译和页脚徽标按新的会话语言显示，本人偏好输入仍回填原用户记录。",
+        "impact": {
+          "write": {
+            "behavior_id": "host.access.b.language",
+            "object_id": "host.access.o.session",
+            "access": "update"
+          },
+          "read": {
+            "behavior_id": "host.access.b.account",
+            "object_id": "host.access.o.session",
+            "access": "read"
+          },
+          "scope": "已登录用户当前 Account 页的浏览器会话",
+          "when": "用户选择有效的页脚语言。",
+          "timing": "重载 Account 时",
+          "result": "翻译和页脚徽标按新的会话语言显示，本人偏好输入仍回填原用户记录。",
+          "except": "后续保存个人偏好或重新登录可覆盖此次会话选择。",
+          "refs": {
+            "write": [
+              "change",
+              "changeui"
+            ],
+            "read": [
+              "langbase",
+              "footer",
+              "read",
+              "fill"
+            ],
+            "link": [
+              "change",
+              "changeui",
+              "langbase",
+              "read",
+              "fill",
+              "footer"
+            ]
+          }
+        }
+      },
+      "refs": [
+        "change",
+        "changeui",
+        "langbase",
+        "read",
+        "fill",
+        "footer"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.sent",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.request",
+        "context_id": "host.access.c.request",
+        "object_id": "host.access.o.link",
+        "entry": "找回申请页提交后的提示",
+        "before": "已收到 success，尚未取得可用邮件",
+        "input": "表单提示和当前提交按钮",
+        "action": "查看申请页提示和已恢复的按钮，未收到本次有效邮件时结束本次操作。",
+        "after": "页面显示已发信，没有直接进入密码表单的跳转。",
+        "observations": [
+          {
+            "outcome": "partial",
+            "when": "用户名和邮箱未匹配，或发信阶段的运行时异常已被内部捕获",
+            "where": "申请页",
+            "what": "仍显示成功信息，无法据此取得可用重设链接。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.pair",
+          "host.access.r.cred",
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ]
+      },
+      "refs": [
+        "reqok",
+        "requestok",
+        "requestend",
+        "pair",
+        "requestbtn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.access.c.request",
+      "fields": {
+        "actor": "申请找回登录信息的用户",
+        "configuration": [
+          "require_captcha 初始关。打开后 altcha_enabled 严格等于字符串 1 时使用 ALTCHA，否则输入当前图形码。三种表单提交各自重新读取开关。"
+        ],
+        "prerequisites": [
+          "提交格式合规的用户名和邮箱。要取得邮件，二者须属于同一已有本地账户且能够收信"
+        ],
+        "preparation": [
+          "使用最近一次申请收到的邮件。成功通知本身不证明信息匹配或送达"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "进入可填写表单且 require_captcha 开启",
+            "then": "altcha_enabled 严格为字符串 1 时展示 ALTCHA，其余值展示图片和作答框。",
+            "otherwise": "表单不展示验证区。",
+            "refs": [
+              "requestform",
+              "requestmodes",
+              "imgdefault",
+              "altdefault"
+            ],
+            "behavior_id": "host.access.b.request_page"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "当前表单有验证控件且本次图形码或 ALTCHA 隐藏回复为空",
+            "then": "留在原表单，不发出业务请求。",
+            "otherwise": "没有该控件或已经填写时继续其他检查。",
+            "refs": [
+              "reqpre"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "接收时重新读取 require_captcha 为真",
+            "then": "严格按此时的 altcha_enabled 选用 ALTCHA 或图形码验证。",
+            "otherwise": "跳过人机验证，继续本次业务校验。",
+            "refs": [
+              "requestpic",
+              "altverify"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "处于图形模式，会话短语和答案都非空且忽略大小写相同",
+            "then": "先移除本次短语，再通过验证。",
+            "otherwise": "同样先移除短语，返回 captcha_verification 为假，页面标记错误并请求新图。",
+            "refs": [
+              "requestpic",
+              "reqcheck"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "在 ALTCHA 模式下，提交的回复经组件服务校验为真",
+            "then": "继续本次业务校验。",
+            "otherwise": "校验返回假时响应 altcha_verification 为假，停止业务操作。页面有重置组件时重新加载。",
+            "refs": [
+              "requestpic",
+              "altverify",
+              "reqcheck"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "收到专用验证码失败标记，原表单仍可用",
+            "then": "图片按新图重填，ALTCHA 组件重置后重新完成验证。",
+            "otherwise": "仅在前端漏填时未提交，不需要等待服务返回新图。",
+            "refs": [
+              "reqcheck",
+              "reset",
+              "widget",
+              "verify",
+              "reqpre"
+            ],
+            "behavior_id": "host.access.b.request_retry"
+          },
+          {
+            "stage": "entry",
+            "kind": "scope",
+            "when": "点击登录页找回入口或打开 recovery",
+            "then": "展示用户名、邮箱和申请按钮。旧的 forgot_password 入口也转到此页。",
+            "refs": [
+              "loginbtn",
+              "alias",
+              "requestform",
+              "requestui",
+              "requestbtn"
+            ],
+            "behavior_id": "host.access.b.request_page"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "验证码区域无缺项且发起请求",
+            "then": "暂时禁用按钮，请求结束后恢复。页面把用户名和邮箱原值送出。",
+            "otherwise": "当前验证控件缺值时停在表单。",
+            "refs": [
+              "requestui",
+              "reqpre",
+              "reqcheck",
+              "reqok"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "用户名用英文字母、数字、下划线、@、点或连字符，邮箱格式有效，两者非空且分别不超过 255 字节",
+            "then": "通过基本类型、人机验证和格式检查后查账户。",
+            "otherwise": "不合规返回参数错误，未进入申请生成流程。",
+            "refs": [
+              "requestpic",
+              "requestcred",
+              "checktype",
+              "error"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "receiver",
+            "kind": "data",
+            "when": "按同一用户编号联查，用户名和邮箱同时匹配",
+            "then": "更新该账户一组重设数据，链接一小时有效，发送到记录邮箱。",
+            "otherwise": "查无匹配时不写链接也不调用发送，但接收仍返回成功。",
+            "refs": [
+              "pair",
+              "newtoken",
+              "requestok",
+              "mail",
+              "requestend"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "请求正常返回 success 为真",
+            "then": "表单给出已发信提示，不能据此确认匹配或送达。",
+            "otherwise": "未被内部 RuntimeException 分支接住的错误走外层 JSON 异常。",
+            "refs": [
+              "requestok",
+              "requestend",
+              "reqok",
+              "mail"
+            ],
+            "behavior_id": "host.access.b.request"
+          },
+          {
+            "stage": "readback",
+            "kind": "data",
+            "when": "收到 success 但没有实际邮件",
+            "then": "停留在申请表，不能进入依赖邮件链接的后一步。",
+            "refs": [
+              "reqok",
+              "requestend",
+              "requestbtn"
+            ],
+            "behavior_id": "host.access.b.sent"
+          }
+        ]
+      },
+      "refs": [
+        "imgdefault",
+        "altdefault",
+        "altoptions",
+        "modes",
+        "requestmodes",
+        "resetmodes",
+        "loginpic",
+        "requestpic",
+        "completepic",
+        "requestform",
+        "requestcred",
+        "pair",
+        "requestok",
+        "requestend",
+        "mail",
+        "reqok"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "host.access.b.reset_input",
+      "dimension": "behaviors",
+      "fields": {
+        "capability_id": "host.access.reset",
+        "context_id": "host.access.c.reset",
+        "object_id": "host.access.o.account",
+        "entry": "重设页原表单",
+        "before": "密码内容不合要求，表单仍存在",
+        "input": "两处密码输入和当前验证控件",
+        "action": "按提示修改新密码并再次完整输入。请求失败后若图片已刷新，则重新作答。",
+        "after": "表单保留，按钮可再次提交，服务届时重新查有效期。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "两次输入已修正",
+            "where": "重设页",
+            "what": "可以再点 Reset Password。"
+          }
+        ],
+        "rule_ids": [
+          "host.access.r.reset",
+          "host.access.r.token",
+          "host.access.r.mode",
+          "host.access.r.retry"
+        ]
+      },
+      "refs": [
+        "pwdpre",
+        "pwdok",
+        "done",
+        "resetform",
+        "pwdRefresh"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.access.c.reset",
+      "fields": {
+        "actor": "持有重设链接的用户",
+        "configuration": [
+          "require_captcha 初始关。打开后 altcha_enabled 严格等于字符串 1 时使用 ALTCHA，否则输入当前图形码。三种表单提交各自重新读取开关。"
+        ],
+        "prerequisites": [
+          "要保存新密码，邮件链接在打开和最终提交时均须有效，且本次密码满足两端限制"
+        ],
+        "preparation": [
+          "若目标是核对新密码能否登录，先使用未登录会话以免 login 直接跳到 calendar"
+        ],
+        "conditions": [
+          {
+            "stage": "entry",
+            "kind": "configuration",
+            "when": "进入可填写表单且 require_captcha 开启",
+            "then": "altcha_enabled 严格为字符串 1 时展示 ALTCHA，其余值展示图片和作答框。",
+            "otherwise": "表单不展示验证区。",
+            "refs": [
+              "lookup",
+              "resetmodes",
+              "imgdefault",
+              "altdefault"
+            ],
+            "behavior_id": "host.access.b.open"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "当前表单有验证控件且本次图形码或 ALTCHA 隐藏回复为空",
+            "then": "留在原表单，不发出业务请求。",
+            "otherwise": "没有该控件或已经填写时继续其他检查。",
+            "refs": [
+              "pwdpre"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "receiver",
+            "kind": "configuration",
+            "when": "接收时重新读取 require_captcha 为真",
+            "then": "严格按此时的 altcha_enabled 选用 ALTCHA 或图形码验证。",
+            "otherwise": "跳过人机验证，继续本次业务校验。",
+            "refs": [
+              "completepic",
+              "altverify"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "处于图形模式，会话短语和答案都非空且忽略大小写相同",
+            "then": "先移除本次短语，再通过验证。",
+            "otherwise": "同样先移除短语，返回 captcha_verification 为假，页面标记错误并请求新图。",
+            "refs": [
+              "completepic",
+              "pwdcheck"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "在 ALTCHA 模式下，提交的回复经组件服务校验为真",
+            "then": "继续本次业务校验。",
+            "otherwise": "校验返回假时响应 altcha_verification 为假，停止业务操作。页面有重置组件时重新加载。",
+            "refs": [
+              "completepic",
+              "altverify",
+              "pwdcheck"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "收到专用验证码失败标记，原表单仍可用",
+            "then": "图片按新图重填，ALTCHA 组件重置后重新完成验证。",
+            "otherwise": "仅在前端漏填时未提交，不需要等待服务返回新图。",
+            "refs": [
+              "pwdcheck",
+              "reset",
+              "widget",
+              "verify",
+              "pwdpre"
+            ],
+            "behavior_id": "host.access.b.reset_retry"
+          },
+          {
+            "stage": "entry",
+            "kind": "input",
+            "when": "链接 token 存在且为 64 位小写十六进制",
+            "then": "进入链接匹配检查。",
+            "otherwise": "缺失或判空则转回申请页，非空格式错误则只显示无效链接。",
+            "refs": [
+              "link",
+              "empty",
+              "lookup"
+            ],
+            "behavior_id": "host.access.b.open"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "用户和设置关联仍存在、当前摘要匹配且截止时间严格晚于此刻",
+            "then": "显示密码表单，隐藏字段带回同一 token。打开时不清除重设数据。",
+            "otherwise": "到期时刻及以后、旧链接已被替换或已清除时均显示无效或过期，不能提交。",
+            "refs": [
+              "validtoken",
+              "lookup",
+              "resetform"
+            ],
+            "behavior_id": "host.access.b.open"
+          },
+          {
+            "stage": "entry",
+            "kind": "state",
+            "when": "重设页的 token_valid 未通过",
+            "then": "没有密码表单，显示错误和回登录页入口。",
+            "otherwise": "有效时显示密码表单。",
+            "refs": [
+              "empty",
+              "lookup",
+              "resetform",
+              "resetbtn",
+              "pwdinit"
+            ],
+            "behavior_id": "host.access.b.expired"
+          },
+          {
+            "stage": "submit",
+            "kind": "input",
+            "when": "新密码已填且与确认框完全一致",
+            "then": "继续检查适用的验证码，发出后禁用按钮，请求结束恢复。",
+            "otherwise": "密码没填或不一致时就地提示，未发送，不消耗链接。",
+            "refs": [
+              "pwdpre",
+              "pwdcheck",
+              "pwdok"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "receiver",
+            "kind": "input",
+            "when": "通过验证码后，token 格式正确、密码非空且不少于 7 字节，确认值完全相同",
+            "then": "再次查链接。链接有效后生成密码保存值还要求不超过 100 字节。",
+            "otherwise": "输入校验不合规走 400，密码未写入。",
+            "refs": [
+              "done",
+              "pwd",
+              "max",
+              "replace",
+              "error"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "receiver",
+            "kind": "time",
+            "when": "提交时摘要仍匹配且关联账户的截止时间严格晚于查询时刻",
+            "then": "同一次更新写入新密码并清空重设摘要与期限。",
+            "otherwise": "即使已打开表单，过期、已使用或被替换也会被拒绝，不覆盖密码。",
+            "refs": [
+              "validtoken",
+              "replace",
+              "done"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "readback",
+            "kind": "state",
+            "when": "服务返回成功",
+            "then": "隐藏表单并约两秒后转登录页，不自动建立会话。",
+            "otherwise": "请求错误时显示响应消息或通用失败提示，尝试刷新图片并恢复按钮。",
+            "refs": [
+              "done",
+              "pwdok",
+              "dest"
+            ],
+            "behavior_id": "host.access.b.reset"
+          },
+          {
+            "stage": "submit",
+            "kind": "state",
+            "when": "前端未提交或请求完成后按钮恢复",
+            "then": "可以修改原输入再提交。",
+            "refs": [
+              "pwdpre",
+              "pwdcheck",
+              "pwdok"
+            ],
+            "behavior_id": "host.access.b.reset_input"
+          }
+        ]
+      },
+      "refs": [
+        "imgdefault",
+        "altdefault",
+        "altoptions",
+        "modes",
+        "requestmodes",
+        "resetmodes",
+        "loginpic",
+        "requestpic",
+        "completepic",
+        "dest",
+        "empty",
+        "lookup",
+        "done",
+        "replace",
+        "validtoken",
+        "max"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.access.j_login",
+      "goal": "从受限页面登录后返回可用页面并退出",
+      "start": "未登录直达个人设置，已有可查看本人资料的后台账户。",
+      "end": "登录后回到本人账户页，再从姓名菜单注销。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "visit",
+          "behavior_id": "host.access.b.enter",
+          "needs": [],
+          "provides": [
+            "个人页目的地址"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "无会话而被引导登录",
+              "refs": [
+                "account",
+                "dest"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.access.b.login_page",
+          "needs": [
+            "个人页目的地址"
+          ],
+          "provides": [
+            "登录表单"
+          ],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "本次登录不需要验证，输入凭据并提交。",
+              "refs": [
+                "dest",
+                "loginbtn",
+                "prelogin"
+              ]
+            },
+            {
+              "to_step": "pic",
+              "when": "本页启用图形码，按页面请求取图。",
+              "refs": [
+                "modes",
+                "img"
+              ]
+            },
+            {
+              "to_step": "verify",
+              "when": "本页要求 ALTCHA 并已加载组件。",
+              "refs": [
+                "modes",
+                "libs",
+                "loginout",
+                "fetch"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "submit",
+          "behavior_id": "host.access.b.login_submit",
+          "needs": [
+            "登录表单",
+            "个人页目的地址"
+          ],
+          "provides": [
+            "已登录会话"
+          ],
+          "next": [
+            {
+              "to_step": "account",
+              "when": "认证成功且该身份允许查看个人设置",
+              "refs": [
+                "loginok",
+                "loginout",
+                "account"
+              ]
+            },
+            {
+              "to_step": "fix",
+              "when": "服务返回验证未通过，仍可填写",
+              "refs": [
+                "loginreject"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "收到普通登录失败标记，仍停留在当前表单。",
+              "refs": [
+                "loginok",
+                "loginout"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "limited",
+              "when": "到达登录次数限制，返回 429 并有消息，停在本次错误提示。",
+              "refs": [
+                "loginrate",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "limited",
+              "when": "请求参数不合规并收到 HTTP 错误，关闭公共提示。",
+              "refs": [
+                "logincred",
+                "error",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "fix",
+              "when": "图形校验提前移除旧短语，前端收到失败标记并重新请求图片。",
+              "refs": [
+                "loginpic",
+                "loginreject",
+                "picrefresh"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "verify",
+              "when": "已填凭据但本页 ALTCHA 还未完成，回到可用组件继续。",
+              "refs": [
+                "prelogin",
+                "modes",
+                "widget"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.access.b.login_retry",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "完成新的验证后再次点 Login",
+              "refs": [
+                "prelogin",
+                "loginreject",
+                "loginbtn"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "account",
+          "behavior_id": "host.access.b.account",
+          "needs": [
+            "已登录会话",
+            "个人页目的地址"
+          ],
+          "provides": [
+            "个人页姓名菜单"
+          ],
+          "next": [
+            {
+              "to_step": "leave",
+              "when": "打开姓名菜单点 Log Out",
+              "refs": [
+                "backend",
+                "menu",
+                "signout"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.access.b.logout",
+          "needs": [
+            "个人页姓名菜单",
+            "已登录会话"
+          ],
+          "provides": [
+            "注销结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "pic",
+          "behavior_id": "host.access.b.image",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "读取当前图片并输入回答、用户名和密码后提交。",
+              "refs": [
+                "img",
+                "modes",
+                "prelogin",
+                "postlogin"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.access.b.alt",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "验证完成、回复已写入，填写凭据并登录。",
+              "refs": [
+                "verify",
+                "prelogin",
+                "postlogin"
+              ]
+            },
+            {
+              "to_step": "verify",
+              "when": "本地处理失败但按钮已恢复，用户再次点击 Verify。",
+              "refs": [
+                "widget",
+                "verify"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "unavailable",
+              "when": "加载失败，验证控件被不可用提示替代。",
+              "refs": [
+                "fetch",
+                "modes",
+                "prelogin"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "unavailable",
+              "when": "表单展示后开关已关闭，请求挑战被拒，初始化失败。",
+              "refs": [
+                "challenge",
+                "fetch"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "unavailable",
+          "behavior_id": "host.access.b.unavailable",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.access.b.login_fail",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "普通凭据不符后修正输入，若使用图形码则按新图作答并主动再提交。",
+              "refs": [
+                "loginout",
+                "picrefresh",
+                "prelogin",
+                "loginbtn"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "limited",
+          "behavior_id": "host.access.b.login_fail",
+          "needs": [
+            "登录表单"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.access.j_profile",
+      "goal": "保存个人资料后按同一会话用户重新打开核对",
+      "start": "有本人设置查看与编辑权限，已登录。",
+      "end": "重开 Account 核对同一用户的名姓和偏好。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.access.b.account",
+          "needs": [],
+          "provides": [
+            "本人编号"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "保留原编号并修改联系资料及偏好，点 Save",
+              "refs": [
+                "fill",
+                "serialize",
+                "btn",
+                "saveui"
+              ]
+            },
+            {
+              "to_step": "name",
+              "when": "修改 Username 后移出输入框，先查看预检。",
+              "refs": [
+                "fill",
+                "uniqueui",
+                "postname"
+              ]
+            },
+            {
+              "to_step": "readonly",
+              "when": "页面只允许查看，没有保存入口。",
+              "refs": [
+                "account",
+                "btn"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.access.b.save",
+          "needs": [
+            "本人编号"
+          ],
+          "provides": [
+            "本次名姓",
+            "本次日历视图"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "保存成功后从姓名菜单重新进入 Account",
+              "refs": [
+                "saved",
+                "saveui",
+                "menu",
+                "account"
+              ]
+            },
+            {
+              "to_step": "fix",
+              "when": "客户端校验拦截，留在原表单",
+              "refs": [
+                "valid",
+                "saveui"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "当前密码未通过，返回参数错误并停止。",
+              "refs": [
+                "old",
+                "save",
+                "error",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "页面载入后失去编辑权，收到运行时异常。",
+              "refs": [
+                "save",
+                "error",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "用户行先更新，设置阶段中断，没有收到保存成功。",
+              "refs": [
+                "edit",
+                "set",
+                "saved",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "后端用户或密码校验失败，接收端未更新用户资料。",
+              "refs": [
+                "usercheck",
+                "max",
+                "error",
+                "ajax"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.access.b.correct",
+          "needs": [
+            "本人编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "纠正后再保存",
+              "refs": [
+                "valid",
+                "saveui"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.access.b.account",
+          "needs": [
+            "本人编号",
+            "本次名姓",
+            "本次日历视图"
+          ],
+          "provides": [
+            "新载入的资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "name",
+          "behavior_id": "host.access.b.name",
+          "needs": [
+            "本人编号"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "预检未报冲突，继续调整个人设置并保存。",
+              "refs": [
+                "uniqueui",
+                "valid",
+                "serialize",
+                "saveui"
+              ]
+            },
+            {
+              "to_step": "name",
+              "when": "提示已存在，改填另一名称并再次移出输入框。",
+              "refs": [
+                "uniqueui",
+                "postname"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "name",
+              "when": "输入为空触发参数错误，关闭提示后重新输入并触发 change。",
+              "refs": [
+                "name",
+                "error",
+                "ajax",
+                "modalClose",
+                "uniqueui"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "readonly",
+          "behavior_id": "host.access.b.readonly",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.access.b.save_error",
+          "needs": [
+            "本人编号"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本人编号"
+        ],
+        "compare": [
+          "本次名姓",
+          "本次日历视图"
+        ],
+        "link": "会话 user_id 强制决定写入编号。同一会话重新打开后按该编号取用户和设置，核对隐藏编号、名姓与 Calendar 选项。",
+        "ambiguity": "页脚问候直接来自表单，不能证明已保存。确认会话未换人，使用与原资料不同的值，密码始终不回显。",
+        "refs": {
+          "write": [
+            "save",
+            "edit",
+            "set"
+          ],
+          "read": [
+            "read",
+            "find"
+          ],
+          "observe": [
+            "fill"
+          ],
+          "link": [
+            "save",
+            "saved",
+            "account",
+            "read",
+            "find",
+            "fill"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.access.j_language",
+      "goal": "在后台临时切换界面语言并核对与本人偏好的区别",
+      "start": "已有个人设置查看权，后台页脚已启用语言选择。",
+      "end": "页面重新载入，核对页脚翻译及账户表单原语言偏好。",
+      "gaps": [
+        "仅操作页脚不会改用户资料。登录或保存个人设置会再次影响会话语言。"
+      ],
+      "steps": [
+        {
+          "step_id": "account",
+          "behavior_id": "host.access.b.account",
+          "needs": [],
+          "provides": [
+            "本人偏好"
+          ],
+          "next": [
+            {
+              "to_step": "lang",
+              "when": "查看 Account 中的 Language，再点击页脚语言徽标。",
+              "refs": [
+                "read",
+                "fill",
+                "footer",
+                "busy",
+                "langpop"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "lang",
+          "behavior_id": "host.access.b.language",
+          "needs": [
+            "本人偏好"
+          ],
+          "provides": [
+            "新会话语言"
+          ],
+          "next": [
+            {
+              "to_step": "reload",
+              "when": "点选有效语言，成功后自动重载当前账户页面。",
+              "refs": [
+                "change",
+                "changeui",
+                "langbase",
+                "account"
+              ]
+            },
+            {
+              "to_step": "lang",
+              "when": "点击弹层外收起，仍可再次点徽标选择。",
+              "refs": [
+                "changeui",
+                "langpop"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.access.b.account",
+          "needs": [
+            "本人偏好",
+            "新会话语言"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.access.j_recovery",
+      "goal": "通过找回入口重设并重新登录，识别失效链接",
+      "start": "从未登录状态打开登录页，掌握同一账户的用户名和收件邮箱。",
+      "end": "可用链接重设后回到登录并使用新密码。失效链接停在错误页。",
+      "gaps": [
+        "邮件投递由外部系统负责。页面仅显示成功时没有可用的后续链接。登录回查不读取原密码，已有登录会话会跳过登录表单。"
+      ],
+      "steps": [
+        {
+          "step_id": "login",
+          "behavior_id": "host.access.b.login_page",
+          "needs": [],
+          "provides": [
+            "登录页入口"
+          ],
+          "next": [
+            {
+              "to_step": "form",
+              "when": "点击 Forgot Your Password?",
+              "refs": [
+                "loginbtn",
+                "requestform"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "form",
+          "behavior_id": "host.access.b.request_page",
+          "needs": [
+            "登录页入口"
+          ],
+          "provides": [
+            "账户用户名",
+            "找回申请表"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "填好本账户邮箱及用户名后点 Send Reset Link",
+              "refs": [
+                "requestui",
+                "requestbtn",
+                "reqpre"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.access.b.request",
+          "needs": [
+            "账户用户名",
+            "找回申请表"
+          ],
+          "provides": [
+            "收到的本次重设邮件"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "仅在匹配且确实收到本次重设邮件时打开链接",
+              "refs": [
+                "pair",
+                "requestok",
+                "mail",
+                "link"
+              ]
+            },
+            {
+              "to_step": "redo",
+              "when": "验证被拒，原页可再提交",
+              "refs": [
+                "reqcheck",
+                "reqok"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "noMail",
+              "when": "信息未匹配，仅收到页面成功提示。",
+              "refs": [
+                "pair",
+                "requestend",
+                "reqok"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "noMail",
+              "when": "重设链接已写，发送抛出被内部捕获的运行时异常，未取得可用邮件。",
+              "refs": [
+                "newtoken",
+                "mail",
+                "requestend",
+                "reqok"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "redo",
+              "when": "图形码失败后旧短语已被移除，页面重新加载图片。",
+              "refs": [
+                "requestpic",
+                "reqcheck",
+                "reqRefresh"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "redo",
+          "behavior_id": "host.access.b.request_retry",
+          "needs": [
+            "找回申请表"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "重新完成验证并再次提交",
+              "refs": [
+                "reqpre",
+                "reqcheck",
+                "requestbtn"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.access.b.open",
+          "needs": [
+            "收到的本次重设邮件"
+          ],
+          "provides": [
+            "可用重设表单"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "显示有效表单并保有本次链接标识",
+              "refs": [
+                "lookup",
+                "resetform"
+              ]
+            },
+            {
+              "to_step": "end",
+              "when": "过期、已使用或已替换",
+              "refs": [
+                "lookup",
+                "resetbtn"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "end",
+              "when": "链接格式错误",
+              "refs": [
+                "empty",
+                "resetbtn"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "again",
+              "when": "地址缺少标识，接收端重定向回找回申请页。",
+              "refs": [
+                "empty",
+                "requestform"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "end",
+          "behavior_id": "host.access.b.expired",
+          "needs": [
+            "收到的本次重设邮件"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.access.b.reset",
+          "needs": [
+            "可用重设表单"
+          ],
+          "provides": [
+            "已保存的新密码"
+          ],
+          "next": [
+            {
+              "to_step": "back",
+              "when": "重设成功，表单隐藏并定时前往登录",
+              "refs": [
+                "replace",
+                "pwdok",
+                "dest"
+              ]
+            },
+            {
+              "to_step": "correct",
+              "when": "提交时验证失败，重新获取验证内容",
+              "refs": [
+                "pwdcheck"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "repair",
+              "when": "新密码未填或确认不符，留在表单修正。",
+              "refs": [
+                "pwdpre",
+                "resetform"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "repair",
+              "when": "密码长度不符，收到错误后可以修正并重提。",
+              "refs": [
+                "done",
+                "max",
+                "pwdok"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "correct",
+              "when": "旧图已消费，校验拒绝后使用新图。",
+              "refs": [
+                "completepic",
+                "pwdcheck",
+                "pwdRefresh"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "logback",
+              "when": "提交复查时链接已失效，原页仍有返回登录的链接，点击该链接结束。",
+              "refs": [
+                "replace",
+                "done",
+                "pwdok",
+                "resetbtn"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "correct",
+          "behavior_id": "host.access.b.reset_retry",
+          "needs": [
+            "可用重设表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "重填并提交，服务会再次检查有效期",
+              "refs": [
+                "pwdpre",
+                "pwdcheck",
+                "done"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "back",
+          "behavior_id": "host.access.b.login_page",
+          "needs": [
+            "已保存的新密码"
+          ],
+          "provides": [
+            "新的登录表单"
+          ],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "无既有登录会话，输入原账户名与新密码",
+              "refs": [
+                "dest",
+                "form",
+                "loginbtn"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "submit",
+          "behavior_id": "host.access.b.login_submit",
+          "needs": [
+            "新的登录表单",
+            "已保存的新密码",
+            "账户用户名"
+          ],
+          "provides": [
+            "已登录会话"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "repair",
+          "behavior_id": "host.access.b.reset_input",
+          "needs": [
+            "可用重设表单"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "修正输入并按当前验证区要求重新提交。",
+              "refs": [
+                "pwdpre",
+                "pwdcheck",
+                "done"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.access.b.request_page",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "noMail",
+          "behavior_id": "host.access.b.sent",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "logback",
+          "behavior_id": "host.access.b.login_page",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-a3a3482af7ca431c",
+        "Q-cf955412ce81d8c2",
+        "Q-d1800bb2349891c1",
+        "Q-a682413f245128d7",
+        "Q-e94f85c1f333572d",
+        "Q-bf70c6f12e14b671"
+      ],
+      "ids": [
+        "host.access.b.login_page",
+        "host.access.rel.account.login",
+        "host.access.rel.login.account",
+        "host.access.rel.logout.login",
+        "host.access.rel.save.language",
+        "host.access.rel.login.language",
+        "host.access.rel.language.login",
+        "host.access.rel.account.relogin"
+      ],
+      "reason": "核实账户地址跨页、有效身份返回、退出与过期会话销毁、语言优先级及页脚可见性。在同一浏览器会话内说明读取时点，避免把拒绝和重新访问合成一次跳转。"
+    },
+    {
+      "tickets": [
+        "Q-6a710702ffde98c5",
+        "Q-4d40a9cf0dc2d725",
+        "Q-0479b3ce7e464b6c",
+        "Q-f4d12f1304e24c4d"
+      ],
+      "ids": [
+        "host.access.b.save",
+        "host.access.b.name",
+        "host.access.rel.account.save",
+        "host.access.rel.account.username",
+        "host.access.rel.username.save",
+        "host.access.rel.save.account",
+        "host.access.rel.save.login",
+        "host.access.rel.save.request",
+        "host.access.rel.save.username"
+      ],
+      "reason": "核对账号表单从回填到用户名异步检查及保存，再追到同编号重读、跨人查重、下次登录和找回匹配。仅记录页面检查不能保证最终排重。"
+    },
+    {
+      "tickets": [
+        "Q-e39b5d47a137ba35",
+        "Q-12cb0ea7b43bcdd5",
+        "Q-6f16e3e75ae94340",
+        "Q-438972d2b14f4f9d",
+        "Q-af9784eb79d79b0d",
+        "Q-657ad6f90528998f"
+      ],
+      "ids": [
+        "host.access.o.mail",
+        "host.access.rel.request.reset",
+        "host.access.rel.request.token",
+        "host.access.rel.request.complete",
+        "host.access.rel.reset.login",
+        "host.access.rel.reset.save"
+      ],
+      "reason": "对照两份邮件模板和实际调用。分别沿邮件、当前重设凭据和本地密码追到打开、提交复核、再次登录与账户修改。未确认旧模板为在用入口，也不把发送视作外部到达。"
+    },
+    {
+      "tickets": [
+        "Q-7a55664cca9904dd",
+        "Q-40300b97a05acdea",
+        "Q-a4f9a1e80615c481"
+      ],
+      "ids": [
+        "host.access.b.login_submit",
+        "host.access.rel.challenge.login",
+        "host.access.rel.alt_login",
+        "host.access.x.image",
+        "host.access.b.request",
+        "host.access.rel.challenge.request",
+        "host.access.rel.alt_request",
+        "host.access.b.reset",
+        "host.access.rel.challenge.reset",
+        "host.access.rel.alt_reset",
+        "host.access.x.alt_reset"
+      ],
+      "reason": "分别追踪图片所用会话短语与 ALTCHA 所用页面隐藏值。三个表单各自有发送、接收与失败回调，补刷新图片和重置组件的交互。"
+    },
+    {
+      "tickets": [
+        "Q-92e789d019af58d9",
+        "Q-da20585a226505d2"
+      ],
+      "ids": [
+        "host.access.b.unavailable",
+        "host.access.c.challenge",
+        "host.access.b.login_fail",
+        "host.access.c.public",
+        "host.access.j_login"
+      ],
+      "reason": "为受限页面登录补条件分支。图形码、ALTCHA、本地失败重试、加载不可用、普通凭据错误与 HTTP 失败各有明确出口，不用验证失败的产物登录。"
+    },
+    {
+      "tickets": [
+        "Q-97750092b5ccbde8",
+        "Q-992e53e0ee6c463e",
+        "Q-b5020f2dfe2e001a",
+        "Q-f073f7e860a85295"
+      ],
+      "ids": [
+        "host.access.b.readonly",
+        "host.access.c.account",
+        "host.access.b.save_error",
+        "host.access.j_profile",
+        "host.access.j_language",
+        "host.access.b.account",
+        "host.access.rel.language.account"
+      ],
+      "reason": "补个人设置的只读、查重、异步失败和写入异常出口。把只改会话的语言切换连到实际重载页面，以同一用户未变的语言偏好作对照。"
+    },
+    {
+      "tickets": [
+        "Q-337033b88c89dd01",
+        "Q-9127cc83941c200f"
+      ],
+      "ids": [
+        "host.access.b.sent",
+        "host.access.c.request",
+        "host.access.b.reset_input",
+        "host.access.c.reset",
+        "host.access.j_recovery"
+      ],
+      "reason": "补回找回申请成功但没有邮件、空链接回申请页和提交时链接过期的不同去向。密码修正只使用原表单，不继承失败提交的密码结果。"
+    }
+  ]
+}

@@ -1,0 +1,2236 @@
+{
+  "format": "revision.v1",
+  "task": "members",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "9b5ff5c4a134bbe0b9fbb22aa3c2ceb7548e867bc03e057dea79d67fadf3283b",
+  "inspection_digest": "dc0269ca2def703eb4da34fa39af6e251f7b8302881b1950f2f303b71a62b547",
+  "sources": {
+    "signInDestination": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 24,
+      "end": 35,
+      "anchor": "func SignInPage() web.HandlerFunc {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.members.r.filter",
+      "fields": {
+        "subject": "成员筛选",
+        "layer": "角色选择与接口",
+        "when": "设置 roles",
+        "effect": "界面单选，All Roles 省略参数。接口取第一个 roles，按逗号分开，组内任一命中，再和搜索取交集。administrator、collaborator 只取对应活跃角色，member 和 trusted 是活跃 visitor 中按信任与否拆分，blocked 不限角色。visitor 或未知值落到全部未删除 visitor，可能包含封禁者。 参数按原样识别，不去除每项周围的空格，也不忽略大小写。地址里显式传 roles=all 也会走 visitor 分支。"
+      },
+      "refs": [
+        "filter",
+        "roleUI",
+        "reload",
+        "rolesQS",
+        "pageNum",
+        "scope",
+        "match",
+        "filt",
+        "members",
+        "restore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.filter",
+      "fields": {
+        "capability_id": "host.members.filter",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Members → Role 下拉菜单",
+        "before": "已载入当前页。",
+        "input": "All Roles、Administrators、Collaborators、Trusted members、Members、Blocked",
+        "action": "选择等级并在新列表中核对目标 ID 与标记，再用 All Roles 取消。",
+        "after": "保留关键词回到第一页，单项筛选时菜单带数字 1。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次查询成功",
+            "where": "成员表",
+            "what": "保留关键词回到第一页，单项筛选时菜单带数字 1。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前条件无记录或页码超范围",
+            "where": "成员表",
+            "what": "没有成员行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "接口返回非成功状态",
+            "where": "成员表",
+            "what": "不替换上次加载的成员行和页数，筛选框与行可能暂不一致。"
+          },
+          {
+            "where": "Role 菜单",
+            "when": "从多项 roles 的地址进入",
+            "what": "后台可合并多项，但界面只显示 1，单项菜单未必有任何一项加粗。选择 All Roles 会按当前关键词重新读取。",
+            "outcome": "partial"
+          },
+          {
+            "where": "从地址打开的成员表及 Role 菜单",
+            "when": "地址包含 roles=all",
+            "what": "首屏只查 visitor，菜单却将 All Roles 加粗且不显示计数。再点 All Roles 会去掉请求中的 roles，按原关键词从第一页重新取包括工作人员在内的全部匹配项。",
+            "outcome": "partial"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "更新页面查询状态及结果页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按本站、姓名或邮箱、角色与页码查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.filter",
+          "host.members.r.badge"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "roleUI",
+        "filter",
+        "members",
+        "restore",
+        "rolesQS"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.api",
+      "fields": {
+        "capability_id": "host.members.list",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "GET /api/v1/users",
+        "before": "具备本站成员读取权限。",
+        "input": "可选 query、roles、page、limit",
+        "action": "请求成员目录，按用户 ID 核对邮箱、角色、状态和 isTrusted。",
+        "after": "获得分页结构。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有匹配项",
+            "where": "成员接口",
+            "what": "每行带用户 id、姓名、邮箱、可用的头像地址、role、status 和 isTrusted。总数、总页数、页码和每页限制另列。"
+          },
+          {
+            "outcome": "empty",
+            "when": "无匹配项",
+            "where": "成员接口",
+            "what": "users 为空数组，totalCount 和 totalPages 为 0。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取异常",
+            "where": "错误响应",
+            "what": "未取得本次结果。"
+          },
+          {
+            "where": "成员接口",
+            "when": "符合条件的成员存在，但请求页超过最后一页",
+            "what": "users 为空，totalCount 和 totalPages 仍是全部命中的正值，page 保留请求页。",
+            "outcome": "empty"
+          },
+          {
+            "where": "目录查询结果",
+            "when": "显式传 roles=all、大小写不符合或某项前多一个空格",
+            "what": "未识别项会匹配所有 visitor，可能带入封禁者。需要全部角色时省略 roles。多项中的其他有效条件仍按并集保留。",
+            "outcome": "partial"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "read",
+            "detail": "按参数取总数及分页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "返回属于本站的未删除用户资料。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.badge",
+          "host.members.r.filter",
+          "host.members.r.paging"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "staff",
+        "auth",
+        "access",
+        "rolesQS",
+        "userMap",
+        "failure",
+        "user",
+        "statusUI",
+        "memberUI",
+        "roles",
+        "parseRole",
+        "textState"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.page",
+      "fields": {
+        "capability_id": "host.members.page",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Members → Members 底部页码",
+        "before": "已载入当前页。",
+        "input": "目标页码",
+        "action": "在有多页时点 Previous、Next 或页码；也可重新打开带查询参数的目录地址。",
+        "after": "保留搜索及角色条件，成功后替换列表、当前页与总页数。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次查询成功",
+            "where": "成员表",
+            "what": "保留搜索及角色条件，成功后替换列表、当前页与总页数。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前条件无记录或页码超范围",
+            "where": "成员表",
+            "what": "没有成员行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "接口返回非成功状态",
+            "where": "成员表",
+            "what": "不替换上次加载的成员行和页数，筛选框与行可能暂不一致。"
+          },
+          {
+            "where": "当前页控件",
+            "when": "地址中写入带非数字尾缀的页码，例如 2x",
+            "what": "首屏使用第 1 页数据，界面把 2 当成当前页。有多页时点 2 没有反应，点 1 可重取第一页，之后再选 2。",
+            "outcome": "partial"
+          },
+          {
+            "where": "多页目录的翻页按钮",
+            "when": "页码完全无法解析，例如 page=abc",
+            "what": "首屏为第一页。Previous 和 Next 均不禁用，点击时也不会发起翻页。可点数字 1 重取第一页。",
+            "outcome": "partial"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "更新页面查询状态及结果页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按本站、姓名或邮箱、角色与页码查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.navigation",
+          "host.members.r.address"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "restore",
+        "flip",
+        "pages",
+        "pageClick",
+        "buttons",
+        "members",
+        "pageNum"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.level",
+      "fields": {
+        "capability_id": "host.members.level",
+        "context_id": "host.members.c.other",
+        "object_id": "host.members.o.user",
+        "entry": "Members → 他人行的 …",
+        "before": "已核对目标姓名、邮箱及 ID。",
+        "input": "五个等级之一",
+        "action": "选 Administrator、Collaborator、Trusted member、Member 或 Blocked，观察等级与筛选结果。",
+        "after": "全成功时用选择时的成员资料加新等级替换本地行。失败时是否重加载取决于返回方式。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "所有必需步骤成功",
+            "where": "成员行",
+            "what": "等级标记切换为目标值。新等级不符合原筛选时该行也可能暂留。"
+          },
+          {
+            "outcome": "partial",
+            "when": "前一步已成功、后一步返回非成功结果",
+            "where": "成员列表",
+            "what": "中止后续请求并尝试重载。成功重载时可见中间等级，或目标已离开当前页。原步骤各自提交，不自动恢复。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "选择当前打勾项",
+            "where": "等级菜单",
+            "what": "未配置变更动作。"
+          },
+          {
+            "outcome": "denied",
+            "when": "本人行或非管理员查看",
+            "where": "成员行",
+            "what": "看不到等级菜单。"
+          },
+          {
+            "where": "成员列表",
+            "when": "第一步返回普通失败结果",
+            "what": "不再执行后续步骤，仍尝试按原条件加载。403 有权限提示，500 有通用错误提示。",
+            "outcome": "failure"
+          },
+          {
+            "where": "重新登录页",
+            "when": "已有登录状态的页面在某一步收到 JSON 401",
+            "what": "改往 /signin，回跳参数保留原路径和地址查询串。当前页面临时调整的筛选未必包含其中，已提交步骤仍生效。 已激活私密站显示登录页，公开站点则由该入口转回站点首页。",
+            "outcome": "denied"
+          },
+          {
+            "where": "操作中的原页面",
+            "when": "请求抛错或响应无法解析为 JSON",
+            "what": "后续步骤未执行，也没有进入失败结果触发的重载分支。页面旧行不足以判断实际保存结果。 若页面仍可用且有读取权限，可手动选 All Roles，再按原 ID 核对实际状态。",
+            "outcome": "failure"
+          },
+          {
+            "where": "原成员列表",
+            "when": "后续步骤失败，连重载也返回非成功",
+            "what": "当前行和总页数不会被重载结果替换。先前已成功的独立步骤可能未显示。",
+            "outcome": "partial"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "按目标等级只提交有变化的属性。",
+            "fields": [
+              "role",
+              "status",
+              "isTrusted"
+            ]
+          },
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "成功替换一行，部分失败后重读原页。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.level",
+          "host.members.r.order",
+          "host.members.r.badge",
+          "host.members.r.ownership",
+          "host.members.r.status",
+          "host.members.r.blocked",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "levels",
+        "controls",
+        "sequence",
+        "partial",
+        "reload",
+        "roleTx",
+        "blockTx",
+        "unblockTx",
+        "trustTx",
+        "untrustTx",
+        "newRole",
+        "block",
+        "unblock",
+        "trust",
+        "untrust",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "request",
+        "http",
+        "ajax",
+        "relogin",
+        "webTxn",
+        "commit",
+        "signInDestination",
+        "roleUI",
+        "filter"
+      ],
+      "gaps": [
+        "没有证据表明网络异常后会自动重新加载，或重新登录后自动继续未完成的等级操作。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.partial",
+      "fields": {
+        "behavior_id": "host.members.b.level",
+        "operation": "GET /api/v1/users",
+        "sender": "等级切换中断后的重载",
+        "receiver": "成员列表",
+        "mode": "sync",
+        "correlation": [
+          "原搜索、筛选与页码",
+          "比对原行 ID"
+        ],
+        "mapping": [
+          "沿用选择菜单时的 query、roles、page 和固定 limit=10。请求并未传入被改用户 ID，需在返回行中再次比对。",
+          "保存等级的请求声明使用 JSON，目录重载直接发起读取，没有给出同样的格式声明。遇到会话版本不一致时，两者的后续表现可能不同。"
+        ],
+        "result": "仅成功响应会替换当前页和页数。筛选或排序可能使目标离开原页，再次读取失败则保留旧行。 若目录读取被当作普通请求重定向并最终收到登录页或首页 HTML，解析会失败，旧行仍在，目录读取本身不会把浏览器窗口切到登录页。",
+        "rule_ids": [
+          "host.members.r.order",
+          "host.members.r.rows",
+          "host.members.r.paging"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "partial",
+        "sequence",
+        "controls",
+        "request",
+        "http",
+        "ajax",
+        "relogin",
+        "access",
+        "webTxn",
+        "commit",
+        "signInDestination",
+        "jsonPage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.complete",
+      "fields": {
+        "capability_id": "host.members.redeem",
+        "context_id": "host.members.c.reader",
+        "object_id": "host.members.o.user",
+        "entry": "Complete your profile → Submit",
+        "before": "原链接通过检查，本站尚无该邮箱。",
+        "input": "Name、当前凭据及类型",
+        "action": "输入姓名并点 Submit。",
+        "after": "以邀请邮箱登记本站普通成员，标记验证，建立会话并进入首页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "提交时仍可登记",
+            "where": "首页与成员目录",
+            "what": "登录并进入 /，目录重读可见对应姓名及邀请邮箱。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "姓名为空、过长，或验证字段不符合要求",
+            "where": "表单及接口",
+            "what": "空名按钮禁用。服务校验错误为 400，保留姓名及字段反馈。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "打开后其他流程已注册同一邮箱",
+            "where": "提交响应",
+            "what": "400 空对象，不再创建。页面保留姓名，没有可供显示的错误说明。"
+          },
+          {
+            "outcome": "expired",
+            "when": "提交时链接已过期",
+            "where": "提交响应",
+            "what": "服务返回 410 的页面数据。提交组件只提取 errors，没有专门的过期提示或跳转。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "提交时无匹配验证记录",
+            "where": "提交响应",
+            "what": "404 空对象，表单收不到字段错误。"
+          },
+          {
+            "where": "提交响应",
+            "when": "复查邮箱时遇到其他查询错误",
+            "what": "与邮箱已被登记一样返回 400 空对象，无法仅凭这一响应认定已有人注册。",
+            "outcome": "failure"
+          },
+          {
+            "where": "提交响应",
+            "when": "登记或标记验证出现内部错误",
+            "what": "通用 500 反馈，不执行成功后进入首页的动作。 若错误交回事务，请求回滚。收到可解析的错误响应后，姓名仍在，提交按钮可再次使用。重试仍需重新校验链接和邮箱归属。",
+            "outcome": "failure"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.verification",
+            "access": "read",
+            "detail": "复核凭据与邀请邮箱。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "create",
+            "detail": "按提交姓名及记录邮箱创建活跃 visitor。",
+            "fields": [
+              "name",
+              "email",
+              "role",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "update",
+            "detail": "账户创建后记录首次验证时间。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited",
+          "host.members.r.profile"
+        ]
+      },
+      "refs": [
+        "profileUI",
+        "submitProfile",
+        "completeTx",
+        "profileFields",
+        "recheck",
+        "register",
+        "validateKey",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "create",
+        "byMail",
+        "untrustedDefault",
+        "failure",
+        "errorPage",
+        "validation",
+        "request",
+        "http",
+        "jsonPage",
+        "postButton",
+        "formErrors",
+        "formBox",
+        "fieldErrors",
+        "webTxn"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.deliver",
+      "fields": {
+        "capability_id": "host.members.send",
+        "context_id": "host.members.c.invite",
+        "object_id": "host.members.o.verification",
+        "entry": "正式邀请后台投递",
+        "before": "请求已受理。",
+        "input": "所选新邮箱及对应邀请项",
+        "action": "等待正式邀请邮件，在每封邮件中核对站点、文案与加入链接。",
+        "after": "后台逐项生成链接并保存验证记录。能否收到对应链接还取决于通道按地址处理重复项、过滤地址以及本批任务是否成功。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "后台保存验证记录且通道成功投递",
+            "where": "受邀人邮箱",
+            "what": "收到含本站 /invite/verify?k=… 链接的邮件。"
+          },
+          {
+            "outcome": "failure",
+            "when": "任一邀请记录保存失败",
+            "where": "后台任务",
+            "what": "中止并回滚本批次的验证记录，不发布邮件。任务错误记入日志，不回写成员页面。"
+          },
+          {
+            "outcome": "partial",
+            "when": "收件地址受通道限制",
+            "where": "收件邮箱",
+            "what": "SMTP 或 SES 遇到首个被拒地址即停止，后续合格地址也可能收不到。Mailgun 继续筛选。正常返回仍可提交整批验证记录。"
+          },
+          {
+            "where": "后台任务和已收到的邀请",
+            "when": "通道抛出错误，后台回滚",
+            "what": "已经外发的邮件无法随数据库回滚撤回。此批次链接可能查不到记录而返回 404，队列处理处没有自动重排此任务。",
+            "outcome": "failure"
+          },
+          {
+            "where": "Mailgun 批量提交",
+            "when": "同一地址在入选名单出现多次",
+            "what": "地址逐项加入，个性化正文按地址保存，后写的同址正文覆盖前一个。不能按入选条目数推定收到多少不同链接。",
+            "outcome": "partial"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.invite",
+            "access": "consume",
+            "detail": "按每个条目替换所有占位，渲染文案。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "create",
+            "detail": "保存站点、邮箱、邀请类型和有效期。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "publish",
+            "detail": "将邮件中的加入链接发给对应收件人。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.delivery",
+          "host.members.r.eligible"
+        ]
+      },
+      "refs": [
+        "buildMail",
+        "publishMail",
+        "template",
+        "invitation",
+        "saveKey",
+        "commit",
+        "worker",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP",
+        "send",
+        "smtpListener",
+        "sesListener",
+        "gunListener",
+        "sesPolicy",
+        "sesSend",
+        "gunBatch",
+        "gunPolicy",
+        "gunSend",
+        "workerRoute",
+        "workerTxn",
+        "queueOnce",
+        "workerErr",
+        "requestHost",
+        "baseHost",
+        "mailLogo",
+        "mailFrame"
+      ],
+      "gaps": [
+        "本地证据不能确认外部邮箱的实际到达状态。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.open",
+      "fields": {
+        "capability_id": "host.members.redeem",
+        "context_id": "host.members.c.reader",
+        "object_id": "host.members.o.verification",
+        "entry": "正式邀请邮件加入链接",
+        "before": "准备打开指定站点的邀请地址。",
+        "input": "链接参数 k",
+        "action": "从邮件打开邀请链接。",
+        "after": "按邀请邮箱是否已有账号分流。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "邮箱尚未注册",
+            "where": "Complete your profile",
+            "what": "显示姓名输入及 Submit，保留邀请类型与凭据。"
+          },
+          {
+            "outcome": "success",
+            "when": "打开时邮箱已有账户",
+            "where": "站点首页",
+            "what": "标记验证并建立该账号的登录会话，后续访问仍受封禁限制。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "本站无匹配邀请",
+            "where": "错误页",
+            "what": "404。"
+          },
+          {
+            "outcome": "expired",
+            "when": "超出到期时间或首次验证已超过五分钟",
+            "where": "错误页",
+            "what": "410 Expired。"
+          },
+          {
+            "where": "原邀请地址",
+            "when": "站点尚待激活",
+            "what": "先出现 Pending Activation，状态为 200。没有验证邀请，也没有登记成员。",
+            "outcome": "pending"
+          },
+          {
+            "where": "原邀请地址",
+            "when": "登记后在首次验证五分钟内再次使用仍未到期的原链接",
+            "what": "按邮箱进入已有账户登录分支，首次验证时间不变。",
+            "outcome": "success"
+          },
+          {
+            "where": "同邮箱的另一封有效邀请",
+            "when": "用第一条链接登记后超过五分钟，另一个不同的邀请键尚未验证且没有过期",
+            "what": "同站点的第二条邀请独立校验，仍可按该邮箱登录已有账号。不会再要求输入姓名，也不会因为第一条已用而一并失效。",
+            "outcome": "success"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.verification",
+            "access": "read",
+            "detail": "以用户邀请类型核验本站链接。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "以凭据中的邮箱查询本站成员。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "update",
+            "detail": "已有账号登录时标记验证，普通补全页尚未标记。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "consume",
+            "detail": "链接只携带本站邀请键，打开补全页面尚未标记为用过。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited"
+        ]
+      },
+      "refs": [
+        "verifyRoutes",
+        "inviteKind",
+        "validateKey",
+        "key",
+        "direct",
+        "openForm",
+        "exists",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "signupPolicy",
+        "invitation",
+        "byMail",
+        "profileUI",
+        "blocked",
+        "errorPage",
+        "pendingSite",
+        "lifecycleGate",
+        "privacyGate",
+        "keyType",
+        "recheck",
+        "saveKey",
+        "unregistered",
+        "buildMail"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.members.directoryLink",
+      "goal": "重开成员目录地址后纠正筛选范围和页码",
+      "start": "工作人员直接重开带 query、roles、page 的本站 Members 地址，按原关键词核对成员。",
+      "end": "重选 All Roles 后核对不带 roles 的第一页及总数。",
+      "steps": [
+        {
+          "step_id": "restore",
+          "behavior_id": "host.members.b.page",
+          "needs": [],
+          "provides": [
+            "打开地址时的页码与结果"
+          ],
+          "next": [
+            {
+              "to_step": "pick",
+              "when": "成功打开后，展开 Role 核对地址里保留的条件。",
+              "refs": [
+                "restore",
+                "members",
+                "roleUI"
+              ]
+            },
+            {
+              "to_step": "pick",
+              "when": "页码 2x 使首屏和当前页判断不一致，选择 All Roles 重新从第一页查询。",
+              "refs": [
+                "restore",
+                "members",
+                "pageNum",
+                "pageClick",
+                "filter"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "restore",
+              "when": "页码无法解析且结果有多页，前后页按钮无效时直接点数字 1 重新取数。",
+              "refs": [
+                "restore",
+                "pages",
+                "buttons",
+                "pageClick",
+                "flip",
+                "reload"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "pick",
+          "behavior_id": "host.members.b.filter",
+          "needs": [],
+          "provides": [
+            "保留的关键词",
+            "重取的全部角色第一页"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "已点 All Roles 并完成重取，核对本次请求的筛选范围和返回结果。",
+              "refs": [
+                "filter",
+                "reload",
+                "roleUI",
+                "listResponse"
+              ]
+            },
+            {
+              "to_step": "pick",
+              "when": "地址包含多个角色，菜单只带 1，点 All Roles 去掉整组条件。",
+              "refs": [
+                "restore",
+                "roleUI",
+                "rolesQS",
+                "filter",
+                "reload"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "pick",
+              "when": "显式的 roles=all 让菜单看似已经选了全部，重新点该项以去掉实际限制。",
+              "refs": [
+                "members",
+                "filt",
+                "restore",
+                "roleUI",
+                "filter",
+                "reload"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "保留的关键词",
+            "重取的全部角色第一页"
+          ],
+          "provides": [
+            "实际命中的成员和总数"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "选择角色只重取列表，地址栏仍可能保留原参数。刷新后仍会按地址初始化。"
+      ]
+    },
+    {
+      "id": "host.members.multi",
+      "goal": "把协作者改为封禁等级并区分组合操作部分成功",
+      "start": "管理员在成员清单中定位一名可管理的活跃协作者。",
+      "end": "确认封禁与角色降级均已生效，若中途失败则回到真实成员数据。",
+      "gaps": [
+        "失败后再次查询不代表已恢复原角色。原筛选可能已不再包含该账号。"
+      ],
+      "steps": [
+        {
+          "step_id": "find",
+          "behavior_id": "host.members.b.api",
+          "needs": [],
+          "provides": [
+            "原站点成员ID"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "在该成员行选择 Blocked。",
+              "refs": [
+                "listResponse",
+                "controls",
+                "levels"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.members.b.level",
+          "needs": [
+            "原站点成员ID"
+          ],
+          "provides": [
+            "封禁并降为普通成员"
+          ],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "所有请求成功后，按 Blocked 重新检索。",
+              "refs": [
+                "sequence",
+                "partial",
+                "roleUI",
+                "filt"
+              ]
+            },
+            {
+              "to_step": "recover",
+              "when": "前序改角色成功但后续返回失败结果，按相同查询重取。",
+              "refs": [
+                "partial",
+                "reload"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "recover",
+              "when": "第一步返回明确失败，停止后续动作并重取原页。",
+              "refs": [
+                "partial",
+                "reload",
+                "http"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "点中当前等级没有触发更新，可重新选择 Blocked。",
+              "refs": [
+                "controls",
+                "levels"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "signin",
+              "when": "登录状态下保存等级收到 JSON 401，当前窗口改往登录入口。私密站可见登录页，公开站转回首页。",
+              "refs": [
+                "request",
+                "http",
+                "ajax",
+                "relogin",
+                "signInDestination"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "manual",
+              "when": "请求抛错，无法据旧行判断保存结果。若仍可操作且有读取权限，手动选 All Roles 后按原 ID 找回该行。",
+              "refs": [
+                "request",
+                "http",
+                "partial",
+                "roleUI",
+                "filter",
+                "reload"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "manual",
+              "when": "失败后的自动重载也未成功。恢复读取后选 All Roles 重新取数，避免只看旧协作者筛选下的行。",
+              "refs": [
+                "partial",
+                "reload",
+                "filter",
+                "roleUI"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.members.b.filter",
+          "needs": [
+            "原站点成员ID",
+            "封禁并降为普通成员"
+          ],
+          "provides": [
+            "实际封禁行"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "recover",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "原站点成员ID"
+          ],
+          "provides": [
+            "重载后的成员页"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "signin",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [
+            "实际登录入口去向"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "manual",
+          "behavior_id": "host.members.b.filter",
+          "needs": [
+            "原站点成员ID"
+          ],
+          "provides": [
+            "解除角色限制后重查的成员表"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.members.identity",
+      "goal": "用邮箱或外部标识登记成员后再次提交并核对复用身份",
+      "start": "管理员用邮箱和一个预期未绑定的引用登记成员，保留输入和首次返回的 ID。",
+      "end": "再次用外部引用取得相同用户 ID，并在成员目录核对本次原始姓名与邮箱。",
+      "gaps": [
+        "再次调用登记本身可能写入。若原引用未绑定，不能把新的登记结果当作只读查询。",
+        "若第一步实际复用了已有账号，原姓名和邮箱可能与输入不同。仅按新引用再次登记也可能另建账号。",
+        "目录不提供引用字段。用第二个引用和原邮箱取得同一个 ID，不能证明第二个引用也已绑定。"
+      ],
+      "steps": [
+        {
+          "step_id": "register",
+          "behavior_id": "host.members.b.create",
+          "needs": [],
+          "provides": [
+            "本站成员ID",
+            "本次姓名",
+            "本次邮箱",
+            "本次外部引用"
+          ],
+          "next": [
+            {
+              "to_step": "repeat",
+              "when": "保存返回 ID 后用同一引用和有效名称再次登记，可省略邮箱。",
+              "refs": [
+                "lookup",
+                "associate",
+                "link",
+                "byRef"
+              ]
+            },
+            {
+              "to_step": "register",
+              "when": "登记被字段校验拒绝，按错误补正姓名及邮箱或引用，再提交同一预定成员。",
+              "refs": [
+                "createFields",
+                "createValidation",
+                "validation",
+                "bindCreate"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "replace",
+              "when": "首次已用邮箱和引用建立新成员，另用同一邮箱、合格姓名和一个尚未占用的新引用尝试登记。",
+              "refs": [
+                "create",
+                "lookup",
+                "associate",
+                "byRef",
+                "byMail"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "repeat",
+          "behavior_id": "host.members.b.reference",
+          "needs": [
+            "本次外部引用",
+            "本站成员ID"
+          ],
+          "provides": [
+            "再次返回ID"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "再次响应 ID 与首次相同，按邮箱在同站目录查询。",
+              "refs": [
+                "byRef",
+                "byId",
+                "associate",
+                "match",
+                "listResponse"
+              ]
+            },
+            {
+              "to_step": "compare",
+              "when": "仅按引用复查时得到另一个新 ID，停止重复登记，回原邮箱核对第一个 ID。",
+              "refs": [
+                "lookup",
+                "associate",
+                "byRef",
+                "byMail",
+                "match",
+                "listResponse"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站成员ID",
+            "再次返回ID",
+            "本次姓名",
+            "本次邮箱"
+          ],
+          "provides": [
+            "同一账号的目录资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "compare",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站成员ID",
+            "本次邮箱"
+          ],
+          "provides": [
+            "目录中的原账号"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "replace",
+          "behavior_id": "host.members.b.reference",
+          "needs": [
+            "本站成员ID",
+            "本次姓名",
+            "本次邮箱",
+            "本次外部引用"
+          ],
+          "provides": [
+            "换用另一引用的响应"
+          ],
+          "next": [
+            {
+              "to_step": "compare",
+              "when": "同邮箱的原成员已有引用，仍返回原 ID。停止登记，在目录用原邮箱核对该 ID 对应的资料。",
+              "refs": [
+                "lookup",
+                "byMail",
+                "readUser",
+                "has",
+                "associate",
+                "match",
+                "listResponse"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "register",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "本站成员ID"
+        ],
+        "compare": [
+          "本次姓名",
+          "本次邮箱"
+        ],
+        "link": "先比较登记及仅按引用复用时的返回 ID，再以本站目录搜索原邮箱并按相同用户 ID 核对姓名与规范化邮箱。",
+        "ambiguity": "邮箱也会引起复用，第二次仅以引用和名称区分。目录不展示引用，原本已绑定其他 UID 时，仅凭邮箱查到原用户不能证明新关联。",
+        "refs": {
+          "write": [
+            "lookup",
+            "create"
+          ],
+          "read": [
+            "scope",
+            "match",
+            "listResponse"
+          ],
+          "observe": [
+            "withEmail",
+            "userMap"
+          ],
+          "link": [
+            "associate",
+            "byRef",
+            "byId"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.members.invite",
+      "goal": "发送邀请后用收件人链接补全资料并在成员列表核对新账户",
+      "start": "工作人员在本站邀请一位尚未注册的邮箱持有人。",
+      "end": "工作人员重读成员记录，核对实际受邀邮箱、姓名和新账号。",
+      "gaps": [
+        "收到邀请后已有同邮箱用户会进入既有账号登录分支，不能视为新注册。",
+        "存在账户的分支需要受邀人重新打开原链接。提交页收到空错误对象时没有自动跳转，仍需区分邮箱查询失败。",
+        "直接打开待激活站点的邀请地址会先收到待激活页面，尚未检查凭据。没有依据说明待激活站能正常发出本站邀请。"
+      ],
+      "steps": [
+        {
+          "step_id": "compose",
+          "behavior_id": "host.members.b.compose",
+          "needs": [],
+          "provides": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请文案"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "输入有效邮箱及合格文案，点发送。",
+              "refs": [
+                "split",
+                "sendClick",
+                "inviteButtons"
+              ]
+            },
+            {
+              "to_step": "compose",
+              "when": "数量为零时按钮不可用，在原输入区添加地址后再确认数量。",
+              "refs": [
+                "split",
+                "addressUI",
+                "inviteButtons"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.members.b.send",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请文案"
+          ],
+          "provides": [
+            "受理的邀请"
+          ],
+          "next": [
+            {
+              "to_step": "mail",
+              "when": "服务已为这一未注册邮箱生成邀请项并提交。",
+              "refs": [
+                "unregistered",
+                "send",
+                "commit"
+              ]
+            },
+            {
+              "to_step": "compose",
+              "when": "字段不通过，原输入保留，可编辑后再发。",
+              "refs": [
+                "sendClick",
+                "addressUI",
+                "copyUI",
+                "addresses"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "compose",
+              "when": "没有可邀地址，原文案和收件人保留，换为未注册邮箱再次提交。",
+              "refs": [
+                "unregistered",
+                "sendClick",
+                "addressUI"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "mail",
+          "behavior_id": "host.members.b.deliver",
+          "needs": [
+            "受理的邀请",
+            "受邀邮箱"
+          ],
+          "provides": [
+            "受邀人专属链接"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "受邀人实际收到带本人链接的邮件并打开。",
+              "refs": [
+                "buildMail",
+                "publishMail",
+                "template",
+                "verifyRoutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "目标站点",
+            "受邀人专属链接"
+          ],
+          "provides": [
+            "邀请类型与凭据"
+          ],
+          "next": [
+            {
+              "to_step": "register",
+              "when": "受邀邮箱未登记且邀请没有姓名，显示补全资料页面。",
+              "refs": [
+                "invitation",
+                "openForm",
+                "submitProfile"
+              ]
+            },
+            {
+              "to_step": "missing",
+              "when": "在原站点打开邀请时未找到对应记录，查看页面返回的 404。",
+              "refs": [
+                "key",
+                "getKey",
+                "validateKey",
+                "errorPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "register",
+          "behavior_id": "host.members.b.complete",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请类型与凭据"
+          ],
+          "provides": [
+            "本次填写姓名"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "收到创建成功响应，工作人员在原站点搜索受邀邮箱。",
+              "refs": [
+                "register",
+                "create",
+                "searchUI",
+                "match"
+              ]
+            },
+            {
+              "to_step": "register",
+              "when": "姓名过长，保留输入后修改并再次提交。",
+              "refs": [
+                "profileFields",
+                "submitProfile",
+                "profileUI"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "existing",
+              "when": "提交时同邮箱已经完成注册，若再次打开仍有效的原邀请，服务将按邮箱进入登录分支。",
+              "refs": [
+                "recheck",
+                "getKey",
+                "exists",
+                "key"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "expired",
+              "when": "打开资料页后链接才过期，提交没有专门提示。手动打开原信链接查看过期页。",
+              "refs": [
+                "submitProfile",
+                "http",
+                "validateKey",
+                "errorPage",
+                "key"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "missingAgain",
+              "when": "提交时凭据已找不到，表单没有字段说明。重开原信中的同一链接，记录仍缺失时查看 404。",
+              "refs": [
+                "submitProfile",
+                "http",
+                "validateKey",
+                "errorPage",
+                "key"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "register",
+              "when": "复查邮箱时遇到暂时性查询错误，原页面仍在。错误解除且尚未登记时可重新提交姓名。",
+              "refs": [
+                "recheck",
+                "submitProfile",
+                "profileUI",
+                "postButton",
+                "http"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "register",
+              "when": "登记或标记发生内部错误并回滚，收到 500 提示后仍在资料页。故障解除且邀请仍有效时重新提交。",
+              "refs": [
+                "register",
+                "failure",
+                "webTxn",
+                "http",
+                "submitProfile",
+                "profileUI",
+                "postButton"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.search",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "本次填写姓名"
+          ],
+          "provides": [
+            "重读的新成员"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "existing",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "目标站点",
+            "受邀人专属链接"
+          ],
+          "provides": [
+            "已有账号登录结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "missing",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [
+            "目标站点"
+          ],
+          "provides": [
+            "无匹配邀请的页面反馈"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "expired",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "目标站点",
+            "受邀人专属链接"
+          ],
+          "provides": [
+            "原邀请地址的过期反馈"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "missingAgain",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "目标站点",
+            "受邀人专属链接"
+          ],
+          "provides": [
+            "原邀请地址的查找结果"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "register",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "目标站点",
+          "受邀邮箱"
+        ],
+        "compare": [
+          "本次填写姓名"
+        ],
+        "link": "按同一站点和收信地址定位，验证项将邮箱带入登记。工作人员用受邀邮箱检索，逐行比对完整邮箱、本次姓名及角色。",
+        "ambiguity": "查询按包含匹配，必要时翻页。姓名或总数不足以证明登记；需排除邀请前已注册、并发登记或仅发送样信。",
+        "refs": {
+          "write": [
+            "register",
+            "create"
+          ],
+          "read": [
+            "match",
+            "reload",
+            "listResponse"
+          ],
+          "observe": [
+            "row",
+            "table"
+          ],
+          "link": [
+            "buildMail",
+            "getKey",
+            "register",
+            "byMail"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.members.sampleSend",
+      "goal": "先检查邀请样信，再决定是否提交当前收件名单",
+      "start": "工作人员已打开邀请页，准备给未注册者发送邀请，样信只发本人。",
+      "end": "确认当前文案及收件名单被受理。样信实收与正式发送的结果需分别判断。",
+      "steps": [
+        {
+          "step_id": "draft",
+          "behavior_id": "host.members.b.compose",
+          "needs": [],
+          "provides": [
+            "原收件名单",
+            "拟发送文案"
+          ],
+          "next": [
+            {
+              "to_step": "preview",
+              "when": "已填写拟邀邮箱，先检查样信按钮及文案。",
+              "refs": [
+                "inviteButtons",
+                "copyUI",
+                "sampleClick"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "preview",
+          "behavior_id": "host.members.b.sample",
+          "needs": [
+            "拟发送文案"
+          ],
+          "provides": [
+            "本人样信反馈"
+          ],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "样信成功，原名单保留，确认后发送。",
+              "refs": [
+                "sampleClick",
+                "sendClick"
+              ]
+            },
+            {
+              "to_step": "submit",
+              "when": "本人无邮箱，跳过不可用的样信按钮，有正式地址时仍可发送。",
+              "refs": [
+                "inviteButtons",
+                "sendClick"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "draft",
+              "when": "可编辑的主题或正文报错，改回合格文案后重试样信。",
+              "refs": [
+                "sampleClick",
+                "mailFields",
+                "copyUI"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "submit",
+              "when": "样信页面提示成功但本人地址被邮件通道跳过。名单仍有收件人，工作人员决定继续时可以直接提交正式邀请。",
+              "refs": [
+                "sampleClick",
+                "inviteButtons",
+                "sendClick",
+                "mailAllowed",
+                "allowSMTP",
+                "sesPolicy",
+                "gunPolicy"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "submit",
+          "behavior_id": "host.members.b.send",
+          "needs": [
+            "原收件名单",
+            "拟发送文案"
+          ],
+          "provides": [
+            "受理反馈"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "样信和正式信使用不同的收件人和链接。无邮箱时跳过样信并不保证正式发送通过校验。"
+      ]
+    },
+    {
+      "id": "host.members.batch",
+      "goal": "核对混合收件名单与实际收到的邀请链接",
+      "start": "同一批名单有已注册和未注册邮箱，目标是其中一名提交时未注册的收件人。",
+      "end": "只凭收件人实际拿到的链接核对本站邀请结果，区分页面成功、部分投递和失效链接。",
+      "steps": [
+        {
+          "step_id": "choose",
+          "behavior_id": "host.members.b.compose",
+          "needs": [],
+          "provides": [
+            "原站点",
+            "目标新邮箱",
+            "混合地址及文案"
+          ],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "确认完整名单并发送。",
+              "refs": [
+                "split",
+                "inviteButtons",
+                "sendClick"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "submit",
+          "behavior_id": "host.members.b.send",
+          "needs": [
+            "混合地址及文案"
+          ],
+          "provides": [
+            "受理回执"
+          ],
+          "next": [
+            {
+              "to_step": "delivery",
+              "when": "合格名单交给后台，等待目标邮箱收到邮件。",
+              "refs": [
+                "send",
+                "unregistered",
+                "commit"
+              ]
+            },
+            {
+              "to_step": "delivery",
+              "when": "已注册项被跳过，目标新邮箱仍在入选集合，等待其收件结果。",
+              "refs": [
+                "send",
+                "unregistered",
+                "commit"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "wait"
+              }
+            },
+            {
+              "to_step": "delivery",
+              "when": "页面已回执，后台仍在准备每个收件人的邀请。",
+              "refs": [
+                "send",
+                "commit",
+                "workerRoute"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "delivery",
+          "behavior_id": "host.members.b.deliver",
+          "needs": [
+            "原站点",
+            "目标新邮箱"
+          ],
+          "provides": [
+            "本次邀请邮件"
+          ],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "收到在本站生成的邮件，打开其中的链接。",
+              "refs": [
+                "publishMail",
+                "buildMail",
+                "verifyRoutes"
+              ]
+            },
+            {
+              "to_step": "verify",
+              "when": "部分地址遭过滤，若目标地址仍收到邀请，按该地址实际收到的链接核对。",
+              "refs": [
+                "allowSMTP",
+                "sesPolicy",
+                "gunPolicy",
+                "buildMail"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "missing",
+              "when": "前面的邮件已经外发，后续通道异常使整批记录回滚。打开此前收到的链接查看是否为 404。",
+              "refs": [
+                "sendSMTP",
+                "sesSend",
+                "workerTxn",
+                "getKey"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "verify",
+              "when": "若名单中目标地址重复且 Mailgun 实际投递了邮件，打开实收链接。按地址提供的正文会保留同址最后一条，不按输入次数推定链接数。",
+              "refs": [
+                "buildMail",
+                "gunBatch",
+                "gunPolicy",
+                "publishMail"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "原站点",
+            "目标新邮箱"
+          ],
+          "provides": [
+            "邀请验证结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "missing",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "原站点",
+            "目标新邮箱"
+          ],
+          "provides": [
+            "回滚后链接的实际响应"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "通道跳过某项时不会给发件页面逐项反馈。未收到邮件的人没有可供核验的链接，也没有证据证明邮件服务一定重试。"
+      ]
+    },
+    {
+      "id": "host.members.repeatInvite",
+      "goal": "核对同一邮箱两条不同邀请是否各自有效",
+      "start": "工作人员将同一未注册邮箱填入名单两次。收件人要区分另一条邀请和重复打开原信。",
+      "end": "第一条完成登记，第二条按已登记的同一邮箱登录，工作人员按完整邮箱和姓名核对成员。",
+      "steps": [
+        {
+          "step_id": "draft",
+          "behavior_id": "host.members.b.compose",
+          "needs": [],
+          "provides": [
+            "本站",
+            "重复填写的同一邮箱",
+            "邀请文案"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "两项均计入地址数，检查未超过上限后提交正式邀请。",
+              "refs": [
+                "split",
+                "inviteButtons",
+                "addresses",
+                "sendClick"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.members.b.send",
+          "needs": [
+            "本站",
+            "重复填写的同一邮箱",
+            "邀请文案"
+          ],
+          "provides": [
+            "入选的重复项"
+          ],
+          "next": [
+            {
+              "to_step": "mail",
+              "when": "两次查询邮箱都未找到原用户，后台按入选项准备邮件。",
+              "refs": [
+                "unregistered",
+                "send",
+                "commit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "mail",
+          "behavior_id": "host.members.b.deliver",
+          "needs": [
+            "本站",
+            "入选的重复项"
+          ],
+          "provides": [
+            "第一条邀请",
+            "另一条邀请"
+          ],
+          "next": [
+            {
+              "to_step": "first",
+              "when": "本批保存成功且收件人实际收到两条不同链接，先打开第一条。",
+              "refs": [
+                "buildMail",
+                "publishMail",
+                "allowSMTP",
+                "renderSMTP",
+                "sendSMTP",
+                "saveKey"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "first",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "本站",
+            "第一条邀请"
+          ],
+          "provides": [
+            "第一条待补资料的邀请"
+          ],
+          "next": [
+            {
+              "to_step": "register",
+              "when": "邮箱仍未登记，填写姓名并提交。",
+              "refs": [
+                "key",
+                "invitation",
+                "openForm",
+                "submitProfile"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "register",
+          "behavior_id": "host.members.b.complete",
+          "needs": [
+            "本站",
+            "第一条待补资料的邀请",
+            "重复填写的同一邮箱"
+          ],
+          "provides": [
+            "首次登记姓名"
+          ],
+          "next": [
+            {
+              "to_step": "second",
+              "when": "收到登记成功反馈。超过第一条的五分钟宽限期后，若第二条仍未使用且在有效期内，打开第二条。",
+              "refs": [
+                "register",
+                "verified",
+                "getKey",
+                "validateKey",
+                "byMail"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "second",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "本站",
+            "另一条邀请"
+          ],
+          "provides": [
+            "第二条邀请的已有账号登录结果"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "第二条校验通过，直接进入站点。工作人员在目录按该邮箱核对账号。",
+              "refs": [
+                "key",
+                "exists",
+                "byMail",
+                "verified",
+                "listResponse",
+                "match"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站",
+            "重复填写的同一邮箱",
+            "首次登记姓名",
+            "第二条邀请的已有账号登录结果"
+          ],
+          "provides": [
+            "原邮箱对应的成员资料"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "不要用同一链接的两份副本验证该路径。收到不同邀请的数量无保证，邮件预览也可能影响是否已用。目录不展示邀请键及验证时间。"
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "register",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "本站",
+          "重复填写的同一邮箱"
+        ],
+        "compare": [
+          "首次登记姓名"
+        ],
+        "link": "两条凭据使用同一站点及邮箱。第一条登记后，第二条按邮箱查找现有用户，工作人员搜索并逐行比对完整地址及首次输入的姓名。",
+        "ambiguity": "目录查询为包含匹配且可能分页。目录能核实成员信息，区分两条凭据还要比较实收链接和各自的打开结果。",
+        "refs": {
+          "write": [
+            "register",
+            "create"
+          ],
+          "read": [
+            "match",
+            "scope",
+            "listResponse"
+          ],
+          "observe": [
+            "withEmail",
+            "userMap"
+          ],
+          "link": [
+            "buildMail",
+            "getKey",
+            "verified",
+            "byMail",
+            "exists"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-e8123c8d40850aa9",
+        "Q-eaa137a9abf4ee2c"
+      ],
+      "ids": [
+        "host.members.r.filter",
+        "host.members.b.filter",
+        "host.members.b.api",
+        "host.members.b.page",
+        "host.members.directoryLink"
+      ],
+      "reason": "核对页面首次取数、菜单恢复、分页点击和目录服务。明确传 all 与省略 roles 的差异，补充地址误导及真实可用的重取动作。"
+    },
+    {
+      "tickets": [
+        "Q-0d066f213b560e6d"
+      ],
+      "ids": [
+        "host.members.b.level",
+        "host.members.x.partial",
+        "host.members.multi"
+      ],
+      "reason": "区分等级写入、自动重载与手工筛选。JSON 401 会触发窗口导航，普通列表读取跟随跳转得到网页时无法更新目录。补充手动重取的必要条件和账号核对范围。"
+    },
+    {
+      "tickets": [
+        "Q-aec0d803e3f7509d"
+      ],
+      "ids": [
+        "host.members.identity"
+      ],
+      "reason": "将换用另一引用但保留原邮箱与仅按引用复查分开。已有引用不会被替换，回读目录只证明成员资料。"
+    },
+    {
+      "tickets": [
+        "Q-1d9281c4af5bdb7d"
+      ],
+      "ids": [
+        "host.members.b.complete",
+        "host.members.invite"
+      ],
+      "reason": "核对首次验证、补资料提交和重新打开的反馈。提交 404 或 410 不会自动替换表单，需用户另行打开原信。重试只在表单仍可用且错误解除等前提下成立。"
+    },
+    {
+      "tickets": [
+        "Q-d0a168e875f42b6c"
+      ],
+      "ids": [
+        "host.members.sampleSend"
+      ],
+      "reason": "样信收件人过滤和名单是否可以正式发送分别判断。没有收到样信时不推断实际投递。"
+    },
+    {
+      "tickets": [
+        "Q-bebfff631c72c98c"
+      ],
+      "ids": [
+        "host.members.batch"
+      ],
+      "reason": "区分按条目保存的邀请与按邮箱汇合的正文，保留实际收到链接这一前提。"
+    },
+    {
+      "tickets": [
+        "Q-bebfff631c72c98c",
+        "Q-1d9281c4af5bdb7d"
+      ],
+      "ids": [
+        "host.members.b.deliver",
+        "host.members.b.open",
+        "host.members.repeatInvite"
+      ],
+      "reason": "同一地址可有多条保存在本站的邀请。区分同键宽限期和独立键，要求两条实收链接确实不同。"
+    },
+    {
+      "tickets": [
+        "Q-03f6f5a01bc0c7af"
+      ],
+      "ids": [],
+      "reason": "复核资料同步和角色升降任务。提升前会查当前角色，移除按原任务目标发送，资料任务未填写站点号。成员页无证据能核对外部最终状态或重新投递，保留原有结果边界。"
+    }
+  ]
+}

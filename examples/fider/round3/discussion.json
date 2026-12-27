@@ -1,0 +1,2565 @@
+{
+  "format": "revision.v1",
+  "task": "discussion",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "012f1b4f624f4076427c00e7848517fbe570e37824e37cbcd47ce498f66dfe0b",
+  "inspection_digest": "ca589049c767b34f0505e85f172419521dfc4da9b07ee46eeb9509a810158e14",
+  "sources": {
+    "dtSql": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 103,
+      "end": 123,
+      "anchor": "func storeBlob(ctx context.Context, c *cmd.StoreBlob) error {"
+    },
+    "dtSqlScope": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 138,
+      "end": 162,
+      "anchor": "func using(ctx context.Context, handler func(trx *dbx.Trx, tenantId sql.NullInt64) err"
+    },
+    "dtFs": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 102,
+      "end": 120,
+      "anchor": "func storeBlob(ctx context.Context, c *cmd.StoreBlob) error {"
+    },
+    "dtFsScope": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 131,
+      "end": 144,
+      "anchor": "func keyFullPath(ctx context.Context, key string) string {"
+    },
+    "dtFsRead": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 75,
+      "end": 100,
+      "anchor": "func getBlobByKey(ctx context.Context, q *query.GetBlobByKey) error {"
+    },
+    "dtS3": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 139,
+      "end": 156,
+      "anchor": "func storeBlob(ctx context.Context, c *cmd.StoreBlob) error {"
+    },
+    "dtS3Scope": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 169,
+      "end": 181,
+      "anchor": "func keyFullPathURL(ctx context.Context, key string) string {"
+    },
+    "dtS3Read": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 109,
+      "end": 137,
+      "anchor": "func getBlobByKey(ctx context.Context, q *query.GetBlobByKey) error {"
+    },
+    "dtHttp": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 121,
+      "end": 154,
+      "anchor": "trx, err := dbx.BeginTx(c)"
+    },
+    "dtWeb": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 66,
+      "end": 70,
+      "anchor": "r.Use(middlewares.Maintenance())"
+    },
+    "dtRollback": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 123,
+      "end": 145,
+      "anchor": "// Commit everything that is pending on current context"
+    },
+    "dtScope": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/postgres.go",
+      "start": 175,
+      "end": 180,
+      "anchor": "func using(ctx context.Context, handler SqlHandler) error {"
+    },
+    "dtUpload": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/attachment.go",
+      "start": 98,
+      "end": 140,
+      "anchor": "func uploadImage(ctx context.Context, c *cmd.UploadImage) error {"
+    },
+    "dtInit": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 642,
+      "end": 647,
+      "anchor": "// Initialize document images when editor is ready"
+    },
+    "dtQueue": {
+      "repo": "site",
+      "path": "public/hooks/useAttachments.ts",
+      "start": 39,
+      "end": 76,
+      "anchor": "const handleImageUploaded = useCallback("
+    },
+    "dtEditButtons": {
+      "repo": "site",
+      "path": "public/components/PostDetails/PostDetails.tsx",
+      "start": 489,
+      "end": 505,
+      "anchor": "{/* Edit Mode Actions */}"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.discussion.obj_image",
+      "fields": {
+        "name": "图片文件",
+        "identity": [
+          "站点和 bkey"
+        ],
+        "states": [
+          "本地预览",
+          "已保存",
+          "按尺寸读取",
+          "文件已写入但正文尚未关联"
+        ],
+        "attributes": [
+          "attachments/ 目录及随机段和整理后的文件名",
+          "服务按实际图像头取类型，原键缺失、目录不匹配或已占用时可重建",
+          "访问指定可选 size，0 表示原图",
+          "客户端当前预览按文件声明类型生成，恢复缓存时给 Base64 使用固定 JPEG 前缀。最终服务按实际文件头识别类型。",
+          "图片数据与正文关联分别保存。解除关联只删对应附件行，文件读取单独按站点和键查找。",
+          "保存交付文件键、内容与实际媒体类型，读取结果另含体积。按 size 缩放仅处理此次响应，没有给原文件写回新尺寸。",
+          "SQL 存储按站点内部编号与键取文件，保留文件内容、实际类型、字节数、创建及修改时间。文件系统与 S3 用站点编号划分路径。文件系统读取时按内容判定类型，S3 读取对象的类型和长度。",
+          "文件写入可能先于正文保存和附件绑定。后续写入失败时，是否随数据库回滚取决于选用的存储。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.discussion.obj_attachment",
+            "description": "正文引用需与最终文件键一致才能读取对应图片。"
+          }
+        ]
+      },
+      "refs": [
+        "B50-74",
+        "at98-126",
+        "bl29-41",
+        "bs77-92",
+        "bf75-85",
+        "bc109-120",
+        "hi170-194",
+        "hi204-220",
+        "r95-104",
+        "dAttachmentWrite",
+        "dFileView",
+        "dFileSql",
+        "E538-555",
+        "dNewFile",
+        "xStore",
+        "xBlob",
+        "xLookup",
+        "xBusy",
+        "dtSql",
+        "dtSqlScope",
+        "dtFs",
+        "dtFsScope",
+        "dtS3",
+        "dtS3Scope",
+        "dtFsRead",
+        "dtS3Read",
+        "dtWeb",
+        "dtHttp",
+        "dtRollback",
+        "dtScope",
+        "w274-293",
+        "dtUpload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.discussion.rule_file_commit",
+      "fields": {
+        "subject": "附件写入失败后的文件与正文归属",
+        "layer": "请求事务和文件存储",
+        "when": "帖子或评论已有文件写入成功，后续操作报错并触发请求回滚",
+        "effect": "SQL 图片写入在存在请求事务时复用该事务，与正文和附件关系一同回滚。文件系统和 S3 在上传步骤已直接写文件，数据库回滚路径未见同步删除。此时原键下可能存在文件却没有本次正文关联。核对时要区分同站键、具体归属和提交结果。"
+      },
+      "refs": [
+        "dtWeb",
+        "dtHttp",
+        "dtRollback",
+        "dtScope",
+        "w274-293",
+        "dtUpload",
+        "dAttachmentWrite",
+        "dtSql",
+        "dtSqlScope",
+        "dtFs",
+        "dtFsScope",
+        "dtS3",
+        "dtS3Scope",
+        "v98-122",
+        "dUpdatePost",
+        "v352-378",
+        "v380-393",
+        "xUpdateApi"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_publish",
+      "fields": {
+        "capability_id": "host.discussion.saveimages",
+        "context_id": "host.discussion.ctx_publish",
+        "object_id": "host.discussion.obj_post",
+        "entry": "Share your idea... → Submit your idea",
+        "before": "建议表单已有图片预览，准备填写或确认标题",
+        "input": "title、description、attachments 与可选 tags",
+        "action": "核对描述中的图片，填写 Give your idea a title，点击 Submit your idea。",
+        "rule_ids": [
+          "host.discussion.rule_auth",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_body",
+          "host.discussion.rule_persist",
+          "host.discussion.rule_append",
+          "host.discussion.rule_post",
+          "host.discussion.rule_errors",
+          "host.discussion.rule_standalone",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "提交响应",
+            "when": "保存成功",
+            "what": "返回内部 ID、站内编号、标题、短名及审批标记。清理草稿与附件队列，跳转到返回编号和短名的帖子页。"
+          },
+          {
+            "outcome": "pending",
+            "where": "详情提示",
+            "when": "帖子待审",
+            "what": "作者仍可重读，显示 Your idea is awaiting moderation。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "标题",
+            "when": "未达最小长度、超过上限或短名重复",
+            "what": "标题太短可阻止提交，服务校验失败留在表单。 服务校验失败不执行清缓存与跳转，修正标题后可沿用原有图片。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "denied",
+            "where": "写入接口",
+            "when": "公开站点未登录提交或站点锁定",
+            "what": "前者 401，已登录但站点锁定则 402。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          },
+          {
+            "outcome": "partial",
+            "where": "建议标题",
+            "when": "描述以 ![](fider-image:attachments 开头",
+            "what": "跳过这次自动生成标题，不会用图片文件名填标题。用户可自行输入或保留原有标题。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "随图提交的标签",
+            "when": "开启新帖标签功能且标题通过长度校验，提交的标签未全部解析",
+            "what": "返回 tags 字段错误，未进入上传图片步骤。"
+          }
+        ],
+        "after": "实际图片需要按同一编号重取正文和附件并访问图片 URL 核对。 邮箱验证后即使发布失败，表单也切换到已登录状态，无须重复提交原验证码。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "create",
+            "detail": "保存建议和补齐必要图片引用的描述",
+            "fields": [
+              "title",
+              "description",
+              "number",
+              "slug"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "create",
+            "detail": "保存非空上传，按文件头确定实际类型"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "create",
+            "detail": "绑定到新帖内部 ID，评论 ID 为空"
+          },
+          {
+            "object_id": "host.discussion.obj_editor",
+            "access": "consume",
+            "detail": "取得提交前的标题和图文内容"
+          }
+        ]
+      },
+      "refs": [
+        "H186-212",
+        "A133-135",
+        "v98-122",
+        "v133-142",
+        "po243-262",
+        "r245-257",
+        "ma9-16",
+        "mt151-161",
+        "v24-46",
+        "v105-122",
+        "v171-190",
+        "at98-126",
+        "at20-38",
+        "at40-54",
+        "at62-84",
+        "H229-231",
+        "H265-278",
+        "H315-321",
+        "D204-217",
+        "a65-98",
+        "X8-18",
+        "dPostCache",
+        "dAutoTitle",
+        "dTitleChange",
+        "dCreateUi",
+        "dTitleBox",
+        "dTags",
+        "dTagAuth",
+        "dPostChecks",
+        "dCreate",
+        "dSubmitPost",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_editpost",
+      "fields": {
+        "capability_id": "host.discussion.saveimages",
+        "context_id": "host.discussion.ctx_postedit",
+        "object_id": "host.discussion.obj_post",
+        "entry": "帖子 More actions → Edit",
+        "before": "允许编辑帖子，原描述可能带图片",
+        "input": "标题、描述及附件变更",
+        "action": "替换或删除正文图片，点击 Save 后重新打开帖子。",
+        "rule_ids": [
+          "host.discussion.rule_auth",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_body",
+          "host.discussion.rule_persist",
+          "host.discussion.rule_append",
+          "host.discussion.rule_post",
+          "host.discussion.rule_errors",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "帖子卡片",
+            "when": "成功保存",
+            "what": "提示 Post updated successfully 并用本地标题、描述替换卡片，重读后才显示服务补写的图片引用或新短名。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "帖子编辑",
+            "when": "Cancel",
+            "what": "退出编辑，清空错误，未见重置所有暂存字段。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "denied",
+            "where": "帖子编辑",
+            "when": "非团队成员且不是一小时内的作者",
+            "what": "无权编辑此帖。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          }
+        ],
+        "after": "原编号不变，标题对应短名和图片关联可变。 当前组件未主动清空已提交的附件队列。若同一组件再次携带相同文件内容提交，已占用键可能被重建，须重读确认最终引用。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "read",
+            "detail": "站点和编号定位可见帖子，内部 ID 用于校验评论归属"
+          },
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "update",
+            "detail": "写入新标题、短名与描述"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "按原帖和空评论 ID 增删关联"
+          },
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "create",
+            "detail": "上传新增文件"
+          }
+        ]
+      },
+      "refs": [
+        "D248-264",
+        "D457-471",
+        "D490-505",
+        "A137-139",
+        "v164-198",
+        "a124-171",
+        "po272-287",
+        "D275-282",
+        "D347-352",
+        "v24-46",
+        "v105-122",
+        "v171-190",
+        "at98-126",
+        "at20-38",
+        "at40-54",
+        "at62-84",
+        "dEditState",
+        "dEditSave",
+        "dUpdatePost",
+        "dAppend",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_savecomment",
+      "fields": {
+        "capability_id": "host.discussion.saveimages",
+        "context_id": "host.discussion.ctx_create",
+        "object_id": "host.discussion.obj_attachment",
+        "entry": "带图评论 Post 或编辑评论 Save",
+        "before": "已在评论正文插图，编辑旧评论还需作者或团队身份",
+        "input": "评论正文、附件以及可选父项或原评论 ID",
+        "action": "在写评论、回复或编辑评论时保留图片标记并提交。",
+        "rule_ids": [
+          "host.discussion.rule_auth",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_body",
+          "host.discussion.rule_persist",
+          "host.discussion.rule_append",
+          "host.discussion.rule_own",
+          "host.discussion.rule_content",
+          "host.discussion.rule_reply",
+          "host.discussion.rule_refresh",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论列表",
+            "when": "正文和最终图片键匹配",
+            "what": "重读评论含对应附件键，正文按图片标记显示图片。 新建响应只有 id，编辑响应为空对象。要确认最终文件键，按同帖集合中的评论 ID 读取 attachments。"
+          },
+          {
+            "outcome": "partial",
+            "where": "评论正文",
+            "when": "附件未引用或服务修改了原键",
+            "what": "评论没有帖子自动补图逻辑，保存了附件未必出现对应行内图片。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "表单",
+            "when": "正文空白或超出服务字节数",
+            "what": "返回 content 字段错误，原内容保留以便修正。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          },
+          {
+            "outcome": "partial",
+            "where": "重开带图评论",
+            "when": "上传时键重复或被重建，原正文仍引用旧键",
+            "what": "附件集合可含最终新键，正文继续读取旧键对应的图或显示失败。应同时核对附件键、标记和实际返回图片。"
+          }
+        ],
+        "after": "同条评论归属和附件键须从列表核对，单条查询缺少聚合。 有历史迁移补写的图片并不能说明新评论会自动嵌图。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "read",
+            "detail": "按帖子和可选评论 ID 取关联文件键"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "按帖子与评论 ID 关联或移除相应键"
+          },
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "create",
+            "detail": "保存新增文件"
+          },
+          {
+            "object_id": "host.discussion.obj_editor",
+            "access": "consume",
+            "detail": "评论保留提交的正文，不追加漏写的附件标记"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "create",
+            "detail": "新建时写入正文并取得新评论 ID，服务不自动替换原文中的图片键。",
+            "fields": [
+              "id",
+              "content"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "update",
+            "detail": "编辑时仅按原有评论 ID 保存修改后的正文及编辑人。",
+            "fields": [
+              "id",
+              "content",
+              "editedBy"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "H248-262",
+        "D457-471",
+        "I117-130",
+        "S225-237",
+        "I68-87",
+        "A90-92",
+        "v352-378",
+        "v380-393",
+        "co16-38",
+        "S62-75",
+        "A94-96",
+        "v398-415",
+        "v416-439",
+        "co75-83",
+        "at20-38",
+        "at40-54",
+        "at62-84",
+        "co174-187",
+        "M53-62",
+        "dEditedMsg",
+        "at98-126",
+        "dForm",
+        "v377-393",
+        "dAttachmentWrite",
+        "dCommentKeys",
+        "dImageShow",
+        "dAppend",
+        "dBackfill",
+        "xSet",
+        "xUpdateApi",
+        "ec7-25",
+        "v261-285",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_edit",
+      "fields": {
+        "capability_id": "host.discussion.edit",
+        "context_id": "host.discussion.ctx_owner",
+        "object_id": "host.discussion.obj_comment",
+        "entry": "评论菜单 Edit",
+        "before": "已选定可修改的评论",
+        "input": "修改后的 content 与附件变更",
+        "action": "从卡片点击 Edit，已在编辑状态时可直接修正正文。按 Save 保存，或按 Cancel 丢弃文字修改。",
+        "rule_ids": [
+          "host.discussion.rule_own",
+          "host.discussion.rule_auth",
+          "host.discussion.rule_content",
+          "host.discussion.rule_errors",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_refresh",
+          "host.discussion.rule_notify",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论卡片",
+            "when": "保存成功且重读成功",
+            "what": "保存成功后退出编辑并重新取集合。取回成功才显示返回的新正文。同时存在 editedAt 和 editedBy 才显示 edited，悬停可查看编辑人和本地化日期。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "评论卡片",
+            "when": "点击 Cancel",
+            "what": "退出编辑，重置输入为原正文并清空错误。未见同步重置图片变更数组。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "表单",
+            "when": "正文空白或超出服务字节数",
+            "what": "返回 content 字段错误，原内容保留以便修正。"
+          },
+          {
+            "outcome": "denied",
+            "where": "评论操作",
+            "when": "不是作者或团队，或按帖子和评论找不到授权目标",
+            "what": "服务拒绝并返回 403，标准请求提示未获授权。"
+          },
+          {
+            "outcome": "denied",
+            "where": "写入接口",
+            "when": "公开站点未登录提交或站点锁定",
+            "what": "前者 401，已登录但站点锁定则 402。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          },
+          {
+            "outcome": "partial",
+            "where": "重新编辑",
+            "when": "卡片最初取自已去掉方括号的评论接口，未重新插入提及",
+            "what": "编辑初值可能仅有普通 @姓名。原样保存后，这段文字不会作为结构化提及再次解析。"
+          },
+          {
+            "outcome": "partial",
+            "where": "评论卡片",
+            "when": "保存成功后退出编辑，但随后的列表重读非成功",
+            "what": "仍可能显示旧卡片。可另按原帖和原评论 ID 取单项，核对正文与 editedAt，不必先重复保存。"
+          },
+          {
+            "outcome": "partial",
+            "where": "重开原评论并保存后",
+            "when": "插图后取消，卡片未卸载，重新编辑时只改文字，但仍提交之前的有效上传",
+            "what": "评论正文没有此次图片标记。服务仍可保存该附件，按同一评论查看列表中的 attachments 能识别差异。"
+          }
+        ],
+        "after": "保存后正文、编辑者和编辑时间改变，原审批状态沿用。页面需重读取证。 同一卡片内编辑值仅在初始化与取消时取评论正文。保存成功不清理本次附件变更，下次编辑要核实实际提交项。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "read",
+            "detail": "站点和编号定位可见帖子，内部 ID 用于校验评论归属"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "read",
+            "detail": "只读取当前身份可见且未删除的评论",
+            "fields": [
+              "id",
+              "parentId",
+              "content",
+              "user",
+              "isApproved"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "update",
+            "detail": "更新正文、编辑者与时间，不改父项及审批。",
+            "fields": [
+              "content",
+              "editedBy",
+              "editedAt"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "按评论归属处理图片增删"
+          },
+          {
+            "object_id": "host.discussion.obj_notice",
+            "access": "publish",
+            "detail": "已批评论编辑进入提及通知判断"
+          },
+          {
+            "object_id": "host.discussion.obj_card_edit",
+            "access": "read",
+            "detail": "随当前文字提交同一卡片的附件变更队列。",
+            "fields": [
+              "newContent",
+              "attachments"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "create",
+            "detail": "若队列中包含有效上传且写入成功，文件可以先于评论附件关系保存。",
+            "fields": [
+              "bkey",
+              "contentType"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "S53-58",
+        "S203-220",
+        "a370-383",
+        "a436-448",
+        "eu35-38",
+        "r245-257",
+        "ma9-16",
+        "mt151-161",
+        "S62-75",
+        "A94-96",
+        "v398-415",
+        "v416-439",
+        "co75-83",
+        "S180-206",
+        "S224-249",
+        "D231-238",
+        "nc141-186",
+        "a222-240",
+        "a387-407",
+        "a410-424",
+        "wb84-97",
+        "wb109-117",
+        "w180-201",
+        "w296-309",
+        "wb33-51",
+        "G18-51",
+        "dEditUi",
+        "dMenu",
+        "dSaveUi",
+        "dWrite",
+        "dFlat",
+        "EM17-37",
+        "em7-29",
+        "dEditedMsg",
+        "xEdit",
+        "xEditSubmit",
+        "xUpdateApi",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3",
+        "Y19-37",
+        "dtQueue",
+        "dAttachmentWrite",
+        "dCommentKeys"
+      ],
+      "gaps": [
+        "取消编辑仅明确还原正文和错误，未证实会撤销未提交的所有图片操作。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_add",
+      "fields": {
+        "capability_id": "host.discussion.add",
+        "context_id": "host.discussion.ctx_create",
+        "object_id": "host.discussion.obj_comment",
+        "entry": "Leave a comment → Post",
+        "before": "已进入帖子 Discussion",
+        "input": "当前帖子编号、评论草稿和可选附件",
+        "action": "在顶部输入评论并点击 Post。可从登录弹窗完成身份验证后再提交。",
+        "rule_ids": [
+          "host.discussion.rule_auth",
+          "host.discussion.rule_content",
+          "host.discussion.rule_errors",
+          "host.discussion.rule_draft",
+          "host.discussion.rule_approve",
+          "host.discussion.rule_auto",
+          "host.discussion.rule_notify",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_refresh",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "输入框",
+            "when": "提交成功",
+            "what": "返回新评论 ID。清空正文、清理附件并重新加载该帖的评论。顶层输入区重新置空。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "表单",
+            "when": "正文空白或超出服务字节数",
+            "what": "返回 content 字段错误，原内容保留以便修正。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "pending",
+            "where": "审批提示",
+            "when": "当前身份需要审核",
+            "what": "符合前端判断时显示 Your comment is awaiting moderation。未批准项对其他普通成员不可见。"
+          },
+          {
+            "outcome": "denied",
+            "where": "写入接口",
+            "when": "公开站点未登录提交或站点锁定",
+            "what": "前者 401，已登录但站点锁定则 402。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          },
+          {
+            "outcome": "denied",
+            "where": "留言区",
+            "when": "未登录",
+            "what": "尝试聚焦触发登录弹窗，工具与 Post 禁用。"
+          },
+          {
+            "outcome": "empty",
+            "where": "留言提交",
+            "when": "已通过表单校验，但原帖已经不可见或删除",
+            "what": "加载帖子失败可返回 404，未进入清除草稿的成功分支。"
+          },
+          {
+            "outcome": "partial",
+            "where": "讨论列表",
+            "when": "创建已返回新 ID，但随后重读为非成功结果",
+            "what": "提交的草稿已清空，旧列表可能仍未显示新增项。应按原帖与新 ID 核对，重读失败不能说明创建失败。"
+          }
+        ],
+        "after": "以同一帖子下重新取回的评论和审批范围判断是否已对目标读者可见。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "read",
+            "detail": "站点和编号定位可见帖子，内部 ID 用于校验评论归属"
+          },
+          {
+            "object_id": "host.discussion.obj_member",
+            "access": "read",
+            "detail": "读取当前身份、作者及审核资格"
+          },
+          {
+            "object_id": "host.discussion.obj_draft",
+            "access": "read",
+            "detail": "提交前取缓存正文"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "create",
+            "detail": "以空父 ID 写入顶层评论。",
+            "fields": [
+              "content",
+              "parentId",
+              "isApproved",
+              "user"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_draft",
+            "access": "update",
+            "detail": "成功后才清空正文和附件"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "随评论关联附件键"
+          },
+          {
+            "object_id": "host.discussion.obj_follow",
+            "access": "create",
+            "detail": "没有旧记录才添加有效关注，保留已有退订。"
+          },
+          {
+            "object_id": "host.discussion.obj_notice",
+            "access": "publish",
+            "detail": "成功后排入新评论任务，实际提醒及外发受审核和接收人条件限制。"
+          }
+        ]
+      },
+      "refs": [
+        "I68-87",
+        "A90-92",
+        "v352-378",
+        "v380-393",
+        "co16-38",
+        "r245-257",
+        "ma9-16",
+        "mt151-161",
+        "a222-240",
+        "a387-407",
+        "a410-424",
+        "wb84-97",
+        "wb109-117",
+        "D231-238",
+        "D544-546",
+        "D587-598",
+        "w180-201",
+        "w296-309",
+        "wb33-51",
+        "G18-51",
+        "nc24-36",
+        "nc49-70",
+        "nc74-99",
+        "nc105-118",
+        "nr39-80",
+        "nt55-66",
+        "I89-105",
+        "I117-141",
+        "eu45-48",
+        "F44-46",
+        "no259-274",
+        "dForm",
+        "w274-293",
+        "dReplyBox",
+        "dThrow",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_reply",
+      "fields": {
+        "capability_id": "host.discussion.reply",
+        "context_id": "host.discussion.ctx_reply",
+        "object_id": "host.discussion.obj_comment",
+        "entry": "Write a reply → Post",
+        "before": "已选择会话并打开回复框",
+        "input": "当前草稿、附件、原帖编号与顶层 parentId",
+        "action": "确认回复框属于选定顶层会话，输入正文并点击 Post。",
+        "rule_ids": [
+          "host.discussion.rule_auth",
+          "host.discussion.rule_content",
+          "host.discussion.rule_errors",
+          "host.discussion.rule_draft",
+          "host.discussion.rule_approve",
+          "host.discussion.rule_auto",
+          "host.discussion.rule_notify",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image",
+          "host.discussion.rule_refresh",
+          "host.discussion.rule_reply",
+          "host.discussion.rule_nested",
+          "host.discussion.rule_file_commit"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "输入框",
+            "when": "提交成功",
+            "what": "返回新评论 ID。清空正文、清理附件并重新加载该帖的评论。回复框先关闭，重新按父 ID 展示。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "表单",
+            "when": "正文空白或超出服务字节数",
+            "what": "返回 content 字段错误，原内容保留以便修正。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "附件提交",
+            "when": "图片数量、类型、尺寸或体积不符合服务要求",
+            "what": "返回字段错误，attachments 错误不一定在正文控件显示。"
+          },
+          {
+            "outcome": "pending",
+            "where": "审批提示",
+            "when": "当前身份需要审核",
+            "what": "符合前端判断时显示 Your comment is awaiting moderation。未批准项对其他普通成员不可见。"
+          },
+          {
+            "outcome": "denied",
+            "where": "写入接口",
+            "when": "公开站点未登录提交或站点锁定",
+            "what": "前者 401，已登录但站点锁定则 402。"
+          },
+          {
+            "outcome": "failure",
+            "where": "写入",
+            "when": "上传、主记录或附件写入报错",
+            "what": "服务返回失败，不触发成功回调。 若文件已成功写入，后续正文或附件绑定失败触发回滚，文件系统或 S3 中仍可能留有该文件。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "回复框",
+            "when": "根项已删除、未批、来自其他帖子或传入回复 ID",
+            "what": "服务按 parentId 报错，回复框不关闭。该字段在输入框中未必有对应提示。 即使正文有效，原帖已不可见也可能发生。仍可用 Cancel 关闭。"
+          },
+          {
+            "outcome": "partial",
+            "where": "讨论列表",
+            "when": "创建已返回新 ID，但随后重读为非成功结果",
+            "what": "提交的草稿已清空，旧列表可能仍未显示新增项。应按原帖与新 ID 核对，重读失败不能说明创建失败。"
+          }
+        ],
+        "after": "以同一帖子下重新取回的评论和审批范围判断是否已对目标读者可见。 提交只带帖子编号、正文、附件和顶层 parentId，所点回复的 ID 不会变成新一层的父 ID。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_post",
+            "access": "read",
+            "detail": "站点和编号定位可见帖子，内部 ID 用于校验评论归属"
+          },
+          {
+            "object_id": "host.discussion.obj_member",
+            "access": "read",
+            "detail": "读取当前身份、作者及审核资格"
+          },
+          {
+            "object_id": "host.discussion.obj_draft",
+            "access": "read",
+            "detail": "提交前取缓存正文"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "create",
+            "detail": "带顶层评论 ID 写入一条回复。",
+            "fields": [
+              "content",
+              "parentId",
+              "isApproved",
+              "user"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_draft",
+            "access": "update",
+            "detail": "成功后才清空正文和附件"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "随评论关联附件键"
+          },
+          {
+            "object_id": "host.discussion.obj_follow",
+            "access": "create",
+            "detail": "没有旧记录才添加有效关注，保留已有退订。"
+          },
+          {
+            "object_id": "host.discussion.obj_notice",
+            "access": "publish",
+            "detail": "成功后排入新评论任务，实际提醒及外发受审核和接收人条件限制。"
+          }
+        ]
+      },
+      "refs": [
+        "I68-87",
+        "A90-92",
+        "v352-378",
+        "v380-393",
+        "co16-38",
+        "r245-257",
+        "ma9-16",
+        "mt151-161",
+        "a222-240",
+        "a387-407",
+        "a410-424",
+        "wb84-97",
+        "wb109-117",
+        "D231-238",
+        "D544-546",
+        "D587-598",
+        "w180-201",
+        "w296-309",
+        "wb33-51",
+        "G18-51",
+        "nc24-36",
+        "nc49-70",
+        "nc74-99",
+        "nc105-118",
+        "nr39-80",
+        "nt55-66",
+        "I89-105",
+        "I117-141",
+        "eu45-48",
+        "F44-46",
+        "no259-274",
+        "a242-252",
+        "a257-275",
+        "co130-144",
+        "D163-167",
+        "D561-598",
+        "S282-288",
+        "dRoot",
+        "dReplyBox",
+        "dInput",
+        "dThrow",
+        "xCommand",
+        "xCall",
+        "D575-598",
+        "dtHttp",
+        "dtRollback",
+        "dtUpload",
+        "dtSqlScope",
+        "dtFs",
+        "dtS3"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_image",
+      "fields": {
+        "capability_id": "host.discussion.viewimage",
+        "context_id": "host.discussion.ctx_asset",
+        "object_id": "host.discussion.obj_image",
+        "entry": "图片 URL 或直接查看行内图",
+        "before": "有当前站点的图片键",
+        "input": "bkey 及可选 size",
+        "action": "请求 /static/images/文件键，可附 size 指定尺寸。",
+        "rule_ids": [
+          "host.discussion.rule_asset",
+          "host.discussion.rule_resize"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "图片资源",
+            "when": "键有效且可读",
+            "what": "返回 200 图片。默认或 size=0 取原图，正值才尝试缩放，已经适合尺寸的不放大。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "图片请求",
+            "when": "size 不是可解析的整数",
+            "what": "400 空对象。"
+          },
+          {
+            "outcome": "empty",
+            "where": "图片请求",
+            "when": "无此文件或文件键格式无效",
+            "what": "返回 404。"
+          },
+          {
+            "outcome": "partial",
+            "where": "图片请求",
+            "when": "无法执行图像处理",
+            "what": "原文件回退，不保证结果实际达到请求尺寸。"
+          },
+          {
+            "outcome": "failure",
+            "where": "图片请求",
+            "when": "处理繁忙",
+            "what": "503，Retry-After 为 5 秒，不缓存错误。 仅对实际进入尺寸处理的请求可能出现，原图读取不经过缩放。Retry-After 表示客户端可稍后再请求，没有页面自动重试的证据。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "图片请求",
+            "when": "请求取消或超时",
+            "what": "不再写出处理结果。"
+          },
+          {
+            "outcome": "partial",
+            "where": "原图片地址",
+            "when": "关联已移除但对应站点仍保存该键的文件",
+            "what": "直接读取该键仍可能返回图片。能取到原图不足以证明正文仍有附件关联。"
+          },
+          {
+            "outcome": "failure",
+            "where": "图片请求",
+            "when": "读取文件时发生普通存储错误，未归为缺失、无效键或取消",
+            "what": "进入通用 500 错误处理，尚未开始缩放，不返回原图回退内容。"
+          }
+        ],
+        "after": "可把实际内容与原图特征及当前正文键核对。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "read",
+            "detail": "按站点内的键读文件，按需缩放后返回。"
+          }
+        ]
+      },
+      "refs": [
+        "hi170-194",
+        "hi204-220",
+        "r95-104",
+        "bl29-41",
+        "bs77-92",
+        "bf75-85",
+        "bc109-120",
+        "vi262-271",
+        "w413-424",
+        "w496-512",
+        "hc164-171",
+        "M53-62",
+        "w274-284",
+        "dFileView",
+        "dFileResize",
+        "dAttachmentWrite",
+        "dPublicImages",
+        "r137-143",
+        "dFileSql",
+        "xBusy",
+        "xLookup",
+        "xBlob",
+        "dtFsRead",
+        "dtS3Read",
+        "dtFsScope",
+        "dtS3Scope",
+        "dtSqlScope",
+        "w274-293"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.discussion.io_image",
+      "fields": {
+        "behavior_id": "host.discussion.act_image",
+        "sender": "浏览器行内图片或直接请求",
+        "receiver": "图片资源服务",
+        "operation": "GET /static/images/*bkey",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "文件键",
+          "可选 size"
+        ],
+        "mapping": [
+          "识别 fider-image 的键后生成图片路径，服务按键查文件并处理给定尺寸",
+          "该请求不携带评论 ID 或帖子编号。先解析 size，非整数先返回 400，解析成功后再查文件。",
+          "按本站与键读取文件内容及类型，常规存储错误可进入 500，未找到本站范围内文件或键格式错误时为 404。"
+        ],
+        "rule_ids": [
+          "host.discussion.rule_asset",
+          "host.discussion.rule_resize"
+        ],
+        "result": "返回图片、原图回退或错误状态，繁忙时携重试间隔。"
+      },
+      "refs": [
+        "M53-62",
+        "r95-104",
+        "hi170-194",
+        "hi204-220",
+        "bl29-41",
+        "bs77-92",
+        "bf75-85",
+        "bc109-120",
+        "vi262-271",
+        "w496-512",
+        "dFileView",
+        "dFileResize",
+        "dFileSql",
+        "dPublicImages",
+        "r137-143",
+        "dHandler",
+        "dRegister",
+        "dtFsRead",
+        "dtS3Read",
+        "dtFsScope",
+        "dtS3Scope",
+        "dtSqlScope",
+        "w274-293"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.discussion.obj_card_edit",
+      "fields": {
+        "name": "评论卡片内的待保存修改",
+        "identity": [
+          "当前详情持续显示的同一评论卡片，以原帖和评论 ID 区分"
+        ],
+        "states": [
+          "编辑中",
+          "取消后已还原文字",
+          "保存后退出编辑",
+          "仍保留附件变更"
+        ],
+        "attributes": [
+          "打开编辑时使用卡片保存的正文值。点击 Cancel 把该值改回当前卡片收到的评论正文，并清除错误。",
+          "附件变更队列在评论卡片内单独保存，未指定草稿缓存键。取消编辑和保存成功都没有主动清空队列，卡片重新挂载时重新初始化。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.discussion.obj_comment",
+            "description": "保存时使用原帖编号和原评论 ID。"
+          },
+          {
+            "target_id": "host.discussion.obj_attachment",
+            "description": "已恢复的文字里可以没有图片标记，但下一次提交仍可能带此前登记的上传或移除项。"
+          }
+        ]
+      },
+      "refs": [
+        "dEditUi",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "Y19-37",
+        "dtQueue",
+        "D561-598",
+        "xCall"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.discussion.obj_attachment",
+      "fields": {
+        "name": "正文附件及变更项",
+        "identity": [
+          "所属站点、帖子内部 ID、可选评论 ID 和附件键"
+        ],
+        "states": [
+          "本地待提交",
+          "已关联",
+          "待移除",
+          "已解关联",
+          "取消编辑后仍在本地队列"
+        ],
+        "attributes": [
+          "bkey、remove 及可选 upload",
+          "新文件带文件名、声明类型和 Base64 数据",
+          "帖子最多 3 个，评论最多 2 个，单个 5120 KB",
+          "同一归属与键不重复添加",
+          "关联行另有独立 ID 和操作人 user_id。按当前站点、内部帖子、可空评论及键查重或移除，没有把操作者作为读取过滤条件。",
+          "新帖的图片队列在本地存储，评论和回复使用会话存储。编辑现有帖子或评论只在当前组件持有变更，未预填服务已有的全部键。",
+          "提交上传项与保存归属是两个步骤。重读返回字符串键列表，不把 remove、原始文件内容或声明类型作为关联结果返回。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.discussion.obj_post",
+            "description": "归属帖子时 comment_id 为空。"
+          },
+          {
+            "target_id": "host.discussion.obj_comment",
+            "description": "评论附件需同时匹配该评论和所在帖子。"
+          },
+          {
+            "target_id": "host.discussion.obj_image",
+            "description": "关联指向文件键，解关联不证明图片文件被清除。"
+          },
+          {
+            "target_id": "host.discussion.obj_card_edit",
+            "description": "原评论编辑中的变更仅跟随当前评论卡片。与新评论和回复时使用的会话草稿分开。"
+          }
+        ]
+      },
+      "refs": [
+        "dt3-15",
+        "a90-98",
+        "a232-240",
+        "E417-432",
+        "at20-38",
+        "at40-54",
+        "at62-84",
+        "at98-126",
+        "dAttachmentRow",
+        "dAttachmentWrite",
+        "at62-94",
+        "dCommentKeys",
+        "dPostCache",
+        "Y19-37",
+        "dEditState",
+        "dEditUi",
+        "xSet",
+        "xAttachmentQuery",
+        "Y46-73",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "dtQueue",
+        "dEditSave",
+        "dtEditButtons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.discussion.rule_remove",
+      "fields": {
+        "subject": "图像移除",
+        "layer": "富文本及附件队列",
+        "when": "前后文档中同一图片键不再出现",
+        "effect": "同键项仍带非空上传内容时直接移出队列。没有上传内容或队列里没有该键时标记 remove。即便前一次保存已成功，只要同一卡片还保留原上传内容，也可能仅移出队列。队列上限检查按变更数组总长度，含移除项。源码文本框改动只更新文字，未见同步执行相同移除操作。 富文本对比前后不同键集合，重复使用同一键时只删除一个副本不会触发移除。直接改源码后切回不发更新事件，下一次富文本修改才有机会重新比较。"
+      },
+      "refs": [
+        "E308-319",
+        "E329-356",
+        "Y46-73",
+        "E360-371",
+        "E661-671",
+        "E288-305",
+        "dTracker",
+        "dChangedText",
+        "dEditUi",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "Y19-37",
+        "dtQueue",
+        "dEditState",
+        "dEditSave",
+        "D457-471",
+        "dtInit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_remove",
+      "fields": {
+        "capability_id": "host.discussion.remove",
+        "context_id": "host.discussion.ctx_picture",
+        "object_id": "host.discussion.obj_attachment",
+        "entry": "富文本正文中的图片",
+        "before": "当前文档有带键图片",
+        "input": "被删除的图片键",
+        "action": "在富文本中移除该图片的最后一次引用，再保存所在正文。",
+        "rule_ids": [
+          "host.discussion.rule_remove",
+          "host.discussion.rule_persist",
+          "host.discussion.rule_count",
+          "host.discussion.rule_standalone",
+          "host.discussion.rule_content"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "编辑器",
+            "when": "本次新增还未提交",
+            "what": "预览消失，同键的新上传从变更队列移除。"
+          },
+          {
+            "outcome": "success",
+            "where": "正文与附件",
+            "when": "删除已保存图片，队列无同键上传内容且随后保存成功",
+            "what": "向表单添加 remove 标记，服务按帖子和可选评论及键解除关联。"
+          },
+          {
+            "outcome": "partial",
+            "where": "源码或替换图片",
+            "when": "直接修改 Markdown，或变更队列已满",
+            "what": "源码改动未见同等移除跟踪。移除标记计入变更队列长度，可能出现正文已插图但新增变更没有入队。"
+          },
+          {
+            "outcome": "partial",
+            "where": "同键图片",
+            "when": "富文本中同一图片键出现多次，只删除其中一处",
+            "what": "另一个节点仍保留该键，不触发移除变更。 如果还在原编辑器，可以继续删去最后一个同键节点，再保存保留其他文字的正文。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "编辑已有评论",
+            "when": "删图后剩余正文为空且点击 Save",
+            "what": "返回 content 字段错误，未进入写入。编辑状态保留，可补上有效文字后再保存。"
+          },
+          {
+            "outcome": "partial",
+            "where": "连续编辑同一正文",
+            "when": "已保存过新图，当前帖子详情或评论卡片未重载，队列仍保留该图上传内容",
+            "what": "删去最后一个同键节点时可能只撤销本地上传，没有为已保存的关系生成 remove。保存后要分开核对正文与附件键。"
+          }
+        ],
+        "after": "是否解除关联以保存后同一作用域的附件键为准，文件本身可能继续可读。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_editor",
+            "access": "update",
+            "detail": "删除同键图片的最后引用"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "update",
+            "detail": "按是否新上传选择撤销本地记录或标记移除"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "update",
+            "detail": "在编辑已有评论并成功保存时，原评论 ID 下正文不再引用被移除的节点。",
+            "fields": [
+              "id",
+              "content"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "E308-319",
+        "E329-356",
+        "Y46-73",
+        "at20-38",
+        "at40-54",
+        "at62-84",
+        "E661-671",
+        "v171-190",
+        "v416-430",
+        "dTracker",
+        "dChangedText",
+        "E288-305",
+        "xSeen",
+        "dAttachmentWrite",
+        "xUpdateApi",
+        "xEditSubmit",
+        "xEdit",
+        "xSaved",
+        "xCall",
+        "dCommentKeys",
+        "D231-238",
+        "a387-407",
+        "S224-249",
+        "dSaveUi",
+        "dEditUi",
+        "dMenu",
+        "Y19-37",
+        "dtQueue",
+        "dEditSave",
+        "dEditState"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.discussion.rel_remove_read",
+      "fields": {
+        "from_id": "host.discussion.remove",
+        "to_id": "host.discussion.viewimage",
+        "kind": "后续影响",
+        "reason": "收到匹配的 remove 才按帖子及可选评论删除相应关系。图片读取另按文件键查找，原文件仍存在时该地址仍可返回内容。"
+      },
+      "refs": [
+        "dAttachmentWrite",
+        "dFileView",
+        "dFileSql",
+        "dtQueue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_edit_cancel",
+      "fields": {
+        "capability_id": "host.discussion.edit",
+        "context_id": "host.discussion.ctx_owner",
+        "object_id": "host.discussion.obj_comment",
+        "entry": "Save 旁的 Cancel",
+        "before": "仍处于评论编辑状态，尚未保存或最近一次保存未成功。",
+        "input": "当前评论卡片",
+        "action": "在编辑区点击 Cancel。",
+        "rule_ids": [
+          "host.discussion.rule_own",
+          "host.discussion.rule_errors"
+        ],
+        "observations": [
+          {
+            "outcome": "cancelled",
+            "where": "评论卡片",
+            "when": "退出编辑",
+            "what": "恢复原卡片正文并清除表单错误，不重新发送写请求。"
+          }
+        ],
+        "after": "附件变更队列不在该清理函数中。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "read",
+            "detail": "用当前属性中的原评论正文恢复输入初始值。",
+            "fields": [
+              "content"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_card_edit",
+            "access": "update",
+            "detail": "恢复卡片原文，清除表单错误并退出编辑，保留附件变更。",
+            "fields": [
+              "newContent",
+              "error",
+              "isEditing",
+              "attachments"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "dEditUi",
+        "xEdit",
+        "xEditSubmit",
+        "dMenu",
+        "Y19-37",
+        "dtQueue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.discussion.io_edit",
+      "fields": {
+        "behavior_id": "host.discussion.act_edit",
+        "sender": "评论编辑器",
+        "receiver": "评论修改",
+        "operation": "PUT /api/v1/posts/:number/comments/:id",
+        "mode": "sync",
+        "correlation": [
+          "帖子编号",
+          "评论 ID",
+          "当前编辑人"
+        ],
+        "mapping": [
+          "按所属帖子查评论及权限，上传图片并保存传入正文和附件变更，记录编辑时间及身份",
+          "按用户 ID 写 edited_by_id 和编辑时间，不写 parent_id、原作者或审批位。成功后组件仅退出编辑并调用刷新。",
+          "正文与附件变更单独提交。未嵌入图片标记的已上传文件仍可关联该评论。单条查询不返回列表的附件聚合。"
+        ],
+        "rule_ids": [
+          "host.discussion.rule_own",
+          "host.discussion.rule_auth",
+          "host.discussion.rule_content",
+          "host.discussion.rule_count",
+          "host.discussion.rule_image"
+        ],
+        "result": "200 返回空对象，UI 再按原帖编号更新集合。"
+      },
+      "refs": [
+        "S62-75",
+        "A94-96",
+        "v398-415",
+        "v416-439",
+        "co75-83",
+        "S53-58",
+        "S203-220",
+        "a370-383",
+        "a436-448",
+        "eu35-38",
+        "D231-238",
+        "A12-14",
+        "v261-285",
+        "dWrite",
+        "dEditUi",
+        "dSaveUi",
+        "dEditAuth",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "Y19-37",
+        "dtQueue",
+        "dAttachmentWrite",
+        "xUpdateApi",
+        "dCommentKeys"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.discussion.rel_edit_image_queue",
+      "fields": {
+        "from_id": "host.discussion.edit",
+        "to_id": "host.discussion.saveimages",
+        "kind": "后续影响",
+        "reason": "取消评论编辑还原文字，附件队列仍可能留在同一卡片。重新编辑并保存时，先前选的图片可写入评论附件，即使新正文不含该图。"
+      },
+      "refs": [
+        "dEditUi",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "Y19-37",
+        "dtQueue",
+        "xUpdateApi",
+        "dAttachmentWrite",
+        "dCommentKeys"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.discussion.act_open_edit_card",
+      "fields": {
+        "capability_id": "host.discussion.edit",
+        "context_id": "host.discussion.ctx_owner",
+        "object_id": "host.discussion.obj_card_edit",
+        "entry": "评论菜单 → Edit",
+        "before": "可见且允许编辑的评论卡片处于阅读状态。",
+        "input": "同一帖内的评论 ID。",
+        "action": "打开该评论的菜单，选择 Edit。",
+        "rule_ids": [
+          "host.discussion.rule_own",
+          "host.discussion.rule_auth"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "评论编辑框",
+            "when": "进入编辑",
+            "what": "出现可编辑的正文和 Save、Cancel。刚取消再打开时，正文初值取取消时恢复的内容。"
+          }
+        ],
+        "after": "图片增删变更继续由当前卡片保存。",
+        "effects": [
+          {
+            "object_id": "host.discussion.obj_card_edit",
+            "access": "update",
+            "detail": "切换编辑态，按卡片现有输入值初始化正文。",
+            "fields": [
+              "newContent",
+              "isEditing"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "dEditUi",
+        "dMenu",
+        "xEdit",
+        "xEditSubmit",
+        "Y19-37",
+        "dtQueue"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.discussion.comment_after_cancel",
+      "goal": "插图后取消评论编辑，再保存纯文字时核对原评论的附件",
+      "start": "评论作者或团队在可写站点选择一条没有附件的可见评论。准备一张键尚未被使用且符合上传要求的图片。",
+      "end": "在原评论所属的列表中核对新的纯文字和附件键。即使取消时恢复了正文，仍挂载的卡片也可能把之前的上传随下一次保存提交。",
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [],
+          "provides": [
+            "同站帖号",
+            "原评论ID",
+            "原评论正文"
+          ],
+          "next": [
+            {
+              "to_step": "edit",
+              "when": "核实评论的归属与初始附件情况，点击该卡片的 Edit。",
+              "refs": [
+                "v261-285",
+                "dCommentKeys",
+                "S203-220",
+                "dMenu"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "edit",
+          "behavior_id": "host.discussion.act_open_edit_card",
+          "needs": [
+            "同站帖号",
+            "原评论ID"
+          ],
+          "provides": [
+            "正在编辑的卡片"
+          ],
+          "next": [
+            {
+              "to_step": "pick",
+              "when": "编辑器已显示，从工具栏选择图片。",
+              "refs": [
+                "S225-237",
+                "E203-226",
+                "dSelectFile"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "pick",
+          "behavior_id": "host.discussion.act_attach",
+          "needs": [
+            "正在编辑的卡片"
+          ],
+          "provides": [
+            "第一次选择的图片键"
+          ],
+          "next": [
+            {
+              "to_step": "cancel",
+              "when": "插图并登记上传之后，不点 Save，直接点击 Cancel。",
+              "refs": [
+                "dInsert",
+                "dtQueue",
+                "xEdit",
+                "xEditSubmit"
+              ]
+            },
+            {
+              "to_step": "leave",
+              "when": "文件读取失败且编辑器仍可操作，点 Cancel 返回评论。",
+              "refs": [
+                "E439-477",
+                "dInsert",
+                "xEdit",
+                "xEditSubmit"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.discussion.act_edit_cancel",
+          "needs": [
+            "同站帖号",
+            "原评论ID",
+            "原评论正文"
+          ],
+          "provides": [
+            "已恢复的卡片正文"
+          ],
+          "next": [
+            {
+              "to_step": "return",
+              "when": "不离开详情，在同一卡片上再次打开 Edit。",
+              "refs": [
+                "dEditUi",
+                "dMenu",
+                "xEditSubmit",
+                "xEdit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "return",
+          "behavior_id": "host.discussion.act_open_edit_card",
+          "needs": [
+            "同站帖号",
+            "原评论ID",
+            "已恢复的卡片正文"
+          ],
+          "provides": [
+            "未重载的编辑卡片"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "确认原文中没有新图片标记，仅修改文字并保存。",
+              "refs": [
+                "xEdit",
+                "xEditSubmit",
+                "xCall",
+                "xUpdateApi"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.discussion.act_edit",
+          "needs": [
+            "同站帖号",
+            "原评论ID",
+            "未重载的编辑卡片",
+            "第一次选择的图片键"
+          ],
+          "provides": [
+            "本次提交的纯文字"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "接口接受修改，按所属帖号加载列表，按评论 ID 对照正文和 attachments。",
+              "refs": [
+                "xUpdateApi",
+                "D231-238",
+                "v261-285",
+                "dCommentKeys"
+              ]
+            },
+            {
+              "to_step": "unexpected",
+              "when": "之前的上传仍随纯文字提交，需重新查询同一评论实际关联的图片键。",
+              "refs": [
+                "dEditUi",
+                "xEditSubmit",
+                "xUpdateApi",
+                "dAttachmentWrite",
+                "dCommentKeys"
+              ],
+              "exception": {
+                "observation": 9,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "unexpected",
+              "when": "写入成功但随后刷新失败，单条查询没有完整附件聚合，按原帖号重新查评论集合。",
+              "refs": [
+                "xEditSubmit",
+                "D231-238",
+                "v261-285",
+                "dCommentKeys"
+              ],
+              "exception": {
+                "observation": 8,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "leave",
+              "when": "上传项未通过图片校验且仍停留在编辑态，选择 Cancel。",
+              "refs": [
+                "a410-424",
+                "S62-75",
+                "xEdit"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "同站帖号",
+            "原评论ID",
+            "本次提交的纯文字",
+            "第一次选择的图片键"
+          ],
+          "provides": [
+            "纯文字与实际附件的对应关系"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "unexpected",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "同站帖号",
+            "原评论ID",
+            "第一次选择的图片键"
+          ],
+          "provides": [
+            "查到的原评论及其实际附件键"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.discussion.act_edit_cancel",
+          "needs": [
+            "同站帖号",
+            "原评论ID"
+          ],
+          "provides": [
+            "返回原评论"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "同站帖号",
+          "原评论ID"
+        ],
+        "compare": [
+          "本次提交的纯文字"
+        ],
+        "link": "第二次保存沿用原帖编号和评论 ID。列表按二者定位，对照本次修改的文字，再从相同评论的附件键数组中查找初次选图的键。",
+        "ambiguity": "限定同一张卡片未卸载且附件队列仍保留有效上传。上传键被重建时需以实际返回的键为准。正文预览、单条评论接口和帖子级附件数组均不足以排除评论关联。",
+        "refs": {
+          "write": [
+            "xEditSubmit",
+            "xUpdateApi",
+            "co75-83",
+            "dAttachmentWrite"
+          ],
+          "read": [
+            "v261-285",
+            "dRowsRead"
+          ],
+          "observe": [
+            "dCommentKeys",
+            "dc25-46",
+            "ec7-25"
+          ],
+          "link": [
+            "dEditUi",
+            "xEditSubmit",
+            "dtQueue",
+            "D231-238",
+            "xUpdateApi",
+            "dCommentKeys"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.discussion.delete_root",
+      "goal": "删除有回复的顶层评论并重读现有会话",
+      "start": "同帖中有可删除且已有回复的根评论",
+      "end": "重读后可见原有回复和根删除提示",
+      "gaps": [
+        "没有预先可见的回复时不会保留该会话占位。"
+      ],
+      "steps": [
+        {
+          "step_id": "page",
+          "behavior_id": "host.discussion.act_page",
+          "needs": [],
+          "provides": [
+            "原帖编号",
+            "根评论ID",
+            "可见回复ID"
+          ],
+          "next": [
+            {
+              "to_step": "remove",
+              "when": "在该根评论中点 Delete 并确认",
+              "refs": [
+                "S147-174",
+                "S203-220"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "remove",
+          "behavior_id": "host.discussion.act_delete",
+          "needs": [
+            "原帖编号",
+            "根评论ID"
+          ],
+          "provides": [
+            "本次删除的根ID"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "成功后刷新原帖评论集合",
+              "refs": [
+                "S78-88",
+                "D231-238"
+              ]
+            },
+            {
+              "to_step": "dismiss",
+              "when": "已登录时目标已经不可操作，收到 403 后在保留的确认框按 Cancel",
+              "refs": [
+                "dDeleteAuth",
+                "dSaveUi",
+                "dCancel"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.discussion.act_list",
+          "needs": [
+            "原帖编号",
+            "根评论ID"
+          ],
+          "provides": [
+            "保留的回复集合"
+          ],
+          "next": [
+            {
+              "to_step": "show",
+              "when": "用剩余回复的父 ID 定位原会话",
+              "refs": [
+                "T14-30",
+                "D561-585"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "show",
+          "behavior_id": "host.discussion.act_thread",
+          "needs": [
+            "原帖编号",
+            "根评论ID",
+            "可见回复ID",
+            "本次删除的根ID",
+            "保留的回复集合"
+          ],
+          "provides": [
+            "原会话仅余回复"
+          ],
+          "next": [
+            {
+              "to_step": "preserved",
+              "when": "根项只剩删除提示而回复仍在，按原回复 ID 读取单条核对 parentId",
+              "refs": [
+                "D575-598",
+                "xRoot",
+                "v288-315",
+                "ec7-25"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "close_reply",
+              "when": "删除前已经打开的回复框仍在，且有内容并显示 Cancel 时，点击该按钮收起输入框。",
+              "refs": [
+                "D575-598",
+                "dReplyBox",
+                "dInput"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "dismiss",
+          "behavior_id": "host.discussion.act_dismiss_delete",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "preserved",
+          "behavior_id": "host.discussion.act_single",
+          "needs": [
+            "原帖编号",
+            "可见回复ID"
+          ],
+          "provides": [
+            "保留回复及原父项ID"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "close_reply",
+          "behavior_id": "host.discussion.act_close_reply",
+          "needs": [
+            "原帖编号",
+            "根评论ID"
+          ],
+          "provides": [
+            "关闭保留的回复框"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "remove",
+        "read": "read",
+        "observe": "show",
+        "scope": [
+          "原帖编号",
+          "根评论ID"
+        ],
+        "compare": [
+          "本次删除的根ID"
+        ],
+        "link": "确认本次删除的根 ID 不再出现在原帖的可见列表，同一回复 ID 仍以它为 parentId 显示在删除占位下。",
+        "ambiguity": "仅在同一可见身份下原回复仍在时核对。过滤导致的不可见或其他已删除会话也可能显示相同提示。",
+        "refs": {
+          "write": [
+            "v444-458",
+            "co87-95"
+          ],
+          "read": [
+            "v261-284",
+            "co245-258"
+          ],
+          "observe": [
+            "T14-30",
+            "D553-585"
+          ],
+          "link": [
+            "S78-88",
+            "D231-238",
+            "D561-585"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.discussion.illustrate",
+      "goal": "在建议中插入图片后提交并重新打开查看正文与附件",
+      "start": "在可写站点的 Share your idea... 中选择图片",
+      "end": "重新打开新建议并取得正文引用图片",
+      "gaps": [
+        "聚焦最终键与本次上传键一致的路径。若服务改键，应按重读后新增引用和文件内容另行区分。"
+      ],
+      "steps": [
+        {
+          "step_id": "attach",
+          "behavior_id": "host.discussion.act_attach",
+          "needs": [],
+          "provides": [
+            "图片键和待提交的正文引用"
+          ],
+          "next": [
+            {
+              "to_step": "post",
+              "when": "已看到本地图像且所属表单收到变更，填入标题并提交",
+              "refs": [
+                "E439-477",
+                "H248-262",
+                "H186-212"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "post",
+          "behavior_id": "host.discussion.act_publish",
+          "needs": [
+            "图片键和待提交的正文引用"
+          ],
+          "provides": [
+            "新建议编号",
+            "本次提交的标题",
+            "本次正文图片键"
+          ],
+          "next": [
+            {
+              "to_step": "reread",
+              "when": "从响应的 number 和 slug 打开对应帖子",
+              "refs": [
+                "H200-210",
+                "v133-142",
+                "h89-113"
+              ]
+            },
+            {
+              "to_step": "correct_title",
+              "when": "服务返回标题过长或短名重复，表单仍保留待提交图片，改写标题",
+              "refs": [
+                "dCreateUi",
+                "dTitleBox",
+                "dPostChecks"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "manual",
+              "when": "描述以图片标记开头，自动标题没有生成且现有标题过短，直接在原表单填写标题。",
+              "refs": [
+                "dAutoTitle",
+                "dTitleChange",
+                "dTitleBox",
+                "H229-231"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reread",
+          "behavior_id": "host.discussion.act_reread",
+          "needs": [
+            "新建议编号",
+            "本次提交的标题",
+            "本次正文图片键"
+          ],
+          "provides": [
+            "重读的标题、正文与帖子级附件键"
+          ],
+          "next": [
+            {
+              "to_step": "file",
+              "when": "正文转换得到同一图片的文件地址后查看",
+              "refs": [
+                "D445-452",
+                "M53-62",
+                "hi170-194"
+              ]
+            },
+            {
+              "to_step": "direct",
+              "when": "原键仍在帖子级附件数组中，但描述不含可展示的图片标记，按已核对的键单独读取文件。",
+              "refs": [
+                "dAppend",
+                "h105-125",
+                "at62-94",
+                "dFileView"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "file",
+          "behavior_id": "host.discussion.act_image",
+          "needs": [
+            "新建议编号",
+            "本次提交的标题",
+            "本次正文图片键",
+            "重读的标题、正文与帖子级附件键"
+          ],
+          "provides": [
+            "实际读取的图片内容"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "correct_title",
+          "behavior_id": "host.discussion.act_correct_title",
+          "needs": [
+            "图片键和待提交的正文引用"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "post",
+              "when": "在同一表单保留附件并改好标题，再提交",
+              "refs": [
+                "dTitleChange",
+                "dCreateUi",
+                "dPostChecks"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "manual",
+          "behavior_id": "host.posts.manualTitle",
+          "needs": [
+            "图片键和待提交的正文引用"
+          ],
+          "provides": [
+            "手工补齐的标题"
+          ],
+          "next": [
+            {
+              "to_step": "post",
+              "when": "保留已插入的图片，标题达到网页下限后再提交。",
+              "refs": [
+                "dTitleChange",
+                "dTitleBox",
+                "H229-231",
+                "H315-321"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "direct",
+          "behavior_id": "host.discussion.act_image",
+          "needs": [
+            "新建议编号",
+            "本次正文图片键"
+          ],
+          "provides": [
+            "原键对应的实际文件"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "post",
+        "read": "reread",
+        "observe": "file",
+        "scope": [
+          "新建议编号"
+        ],
+        "compare": [
+          "本次提交的标题",
+          "本次正文图片键"
+        ],
+        "link": "以提交响应的 number 重读本帖页面，核对标题、description 引用及帖子级附件键，按同一键打开 /static/images/ 下的实际图片。",
+        "ambiguity": "避免把预览、同名文件或其他帖的图片当成保存成功。内部 id 不可替代站内编号，已占用键可被重建。",
+        "refs": {
+          "write": [
+            "v105-122",
+            "v133-142",
+            "at98-126"
+          ],
+          "read": [
+            "h105-125",
+            "at62-94"
+          ],
+          "observe": [
+            "M53-62",
+            "hi170-194"
+          ],
+          "link": [
+            "H200-210",
+            "P20-29",
+            "D445-452",
+            "M53-62"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-6e64d4a050e06376",
+        "Q-74dfafe1e1ba52bc",
+        "Q-8c14966f6800cee7",
+        "Q-9904fca4e2d0d222",
+        "Q-b167a39b667f7ab8",
+        "Q-c60c35230cc06e6b",
+        "Q-4f9b13557910c2ac"
+      ],
+      "ids": [
+        "host.discussion.obj_image",
+        "host.discussion.rule_file_commit",
+        "host.discussion.act_publish",
+        "host.discussion.act_editpost",
+        "host.discussion.act_savecomment",
+        "host.discussion.act_edit",
+        "host.discussion.act_add",
+        "host.discussion.act_reply",
+        "host.discussion.act_image",
+        "host.discussion.io_image"
+      ],
+      "reason": "沿提交、上传及请求结束顺序区分存储。SQL 复用现有事务，文件系统和 S3 有独立写入，不能由正文操作失败推断文件也不存在。区分图片读取异常和已取得文件后的缩放失败。"
+    },
+    {
+      "tickets": [
+        "Q-4b204085e9b854d8",
+        "Q-6c2df04daf7a8b53",
+        "Q-8c14966f6800cee7",
+        "Q-9904fca4e2d0d222",
+        "Q-aabacb12c4dc7cc8",
+        "Q-abaa53ec96eb2d1d"
+      ],
+      "ids": [
+        "host.discussion.obj_card_edit",
+        "host.discussion.obj_attachment",
+        "host.discussion.rule_remove",
+        "host.discussion.act_remove",
+        "host.discussion.rel_remove_read",
+        "host.discussion.act_edit_cancel",
+        "host.discussion.act_edit",
+        "host.discussion.io_edit",
+        "host.discussion.rel_edit_image_queue"
+      ],
+      "reason": "区分评论卡片与新评论草稿，限定删图发出 remove 的依据是队列里是否还有同键上传内容。实际保存和取消均未清空本地队列，之后的保存可产生正文没有显示的附件。"
+    },
+    {
+      "tickets": [
+        "Q-6c2df04daf7a8b53",
+        "Q-8c14966f6800cee7",
+        "Q-9904fca4e2d0d222",
+        "Q-aabacb12c4dc7cc8"
+      ],
+      "ids": [
+        "host.discussion.act_open_edit_card",
+        "host.discussion.comment_after_cancel"
+      ],
+      "reason": "追踪取消后同一评论再次编辑的真实提交路径。先记原评论 ID 和图片键，连续操作沿用同一卡片，提交后只从含附件聚合的原帖评论集合核对。"
+    },
+    {
+      "tickets": [
+        "Q-f687c71a30fe8c35",
+        "Q-4f9b13557910c2ac"
+      ],
+      "ids": [
+        "host.discussion.delete_root"
+      ],
+      "reason": "缺根会话虽然不再提供新回复入口，既有输入框可能仍在。仅当已存在内容和取消按钮时可主动退出。"
+    },
+    {
+      "tickets": [
+        "Q-6c2df04daf7a8b53",
+        "Q-8c14966f6800cee7",
+        "Q-b167a39b667f7ab8"
+      ],
+      "ids": [
+        "host.discussion.illustrate"
+      ],
+      "reason": "图片开头导致标题未自动生成时，已有表单可手工补标题。仅在确认原键仍是已存关联的条件下，单独查看未在正文中展示的文件。"
+    }
+  ]
+}

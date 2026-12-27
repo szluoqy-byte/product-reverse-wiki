@@ -1,0 +1,2101 @@
+{
+  "format": "revision.v1",
+  "task": "browse",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "b35c75d9cab857935372a46224d9d632c0e6b1ed9ab8c3534b80224af195eaa4",
+  "inspection_digest": "75d5c0a06bb63e40e8a894d6ae94ec3756e17b162ca21b75bc43d00656793a28",
+  "sources": {
+    "btVote": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/VoteSection.tsx",
+      "start": 17,
+      "end": 44,
+      "anchor": "export const VoteSection = (props: VoteSectionProps) => {"
+    },
+    "btVoteButton": {
+      "repo": "site",
+      "path": "public/pages/ShowPost/components/VoteSection.tsx",
+      "start": 46,
+      "end": 65,
+      "anchor": "<SignInModal isOpen={isSignInModalOpen} onClose={hideModal} />"
+    },
+    "btRegion": {
+      "repo": "site",
+      "path": "public/components/PostDetails/PostDetails.tsx",
+      "start": 482,
+      "end": 486,
+      "anchor": "{/* Vote Section */}"
+    },
+    "btRemove": {
+      "repo": "site",
+      "path": "public/services/actions/post.ts",
+      "start": 66,
+      "end": 68,
+      "anchor": "export const removeVote = async (postNumber: number): Promise<Result> => {"
+    },
+    "btCommands": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/post.go",
+      "start": 463,
+      "end": 484,
+      "anchor": "func AddVote() web.HandlerFunc {"
+    },
+    "btAllowed": {
+      "repo": "site",
+      "path": "app/models/entity/post.go",
+      "start": 28,
+      "end": 31,
+      "anchor": "func (i *Post) CanBeVoted() bool {"
+    },
+    "btDelay": {
+      "repo": "site",
+      "path": "public/pages/Home/components/PostsContainer.tsx",
+      "start": 93,
+      "end": 124,
+      "anchor": "private timer?: number"
+    },
+    "btChange": {
+      "repo": "site",
+      "path": "public/pages/Home/components/PostsContainer.tsx",
+      "start": 139,
+      "end": 170,
+      "anchor": "private handleFilterChanged = (filterState: FilterState) => {"
+    },
+    "btView": {
+      "repo": "site",
+      "path": "public/pages/Home/components/ListPosts.tsx",
+      "start": 70,
+      "end": 86,
+      "anchor": "<HStack justify=\"between\" align=\"center\">"
+    },
+    "btHeader": {
+      "repo": "site",
+      "path": "public/pages/Home/components/PostsContainer.tsx",
+      "start": 172,
+      "end": 213,
+      "anchor": "public render() {"
+    },
+    "btCard": {
+      "repo": "site",
+      "path": "public/pages/Roadmap/Roadmap.page.tsx",
+      "start": 38,
+      "end": 79,
+      "anchor": "const RoadmapPost = (props: { post: Post; tags: Tag[]; status: string; onPostClick?: ("
+    },
+    "btBoard": {
+      "repo": "site",
+      "path": "public/pages/Roadmap/Roadmap.page.tsx",
+      "start": 85,
+      "end": 104,
+      "anchor": "const RoadmapColumn = (props: RoadmapColumnProps) => {"
+    },
+    "btColumns": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/common.go",
+      "start": 83,
+      "end": 100,
+      "anchor": "case \"planned\":"
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.browse.rule_delay",
+      "fields": {
+        "subject": "列表更新",
+        "layer": "首页交互",
+        "when": "关键词、排序、筛选或条数变化",
+        "effect": "用去首尾空白且转小写的关键词替换当前历史地址，保留其他筛选与上限。取消尚未发出的计时器，500 毫秒后查询。只有成功且页面仍在加载时替换列表，未按请求编号核对新旧。 改关键词、排序或菜单条件会先清空卡片。只有展开更多时沿用已有卡片。尚未返回数组时不显示无匹配文案，成功返回空数组之后才显示。"
+      },
+      "refs": [
+        "P63-90",
+        "P105-123",
+        "N37-41",
+        "Q44-63",
+        "A28-46",
+        "btDelay",
+        "btChange",
+        "btHeader",
+        "bShow"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.browse.obj_filter",
+      "fields": {
+        "name": "首页查询条件与结果",
+        "identity": [
+          "站点首页当前地址及列表实例"
+        ],
+        "states": [
+          "首次载入",
+          "请求中",
+          "有结果",
+          "无匹配",
+          "加载未结束且旧卡片仍可用",
+          "地址已更新但结果未跟上"
+        ],
+        "attributes": [
+          "query、view、limit",
+          "statuses 与 tags 为多选，网址以逗号分隔",
+          "myvotes、myposts、notags 默认关闭",
+          "pending 从状态中拆出并转换为 moderation",
+          "首次用服务返回的帖子，后续成功时替换数组",
+          "输入框的 query 保留原文，后续请求与地址使用去首尾空白并转小写的值。排序按钮仍按输入框原文是否为空决定显示。",
+          "未取得结果和返回空数组是两个状态。切换条件会清空结果集并进入加载中，展开保留已有卡片。筛选词、选中的数组和结果集分别管理。",
+          "选中数按筛选条目计，包含地址中重复或不可见的条目。选项是否出现另由身份、标签清单和首次状态计数决定。",
+          "展开更多时先改上限再查，旧卡片仍能点开。后续若改选筛选条件，会先清空卡片，再以上次提高的上限重查。不同查询共享同一加载标志。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.browse.obj_post",
+            "description": "每次返回当前条件下按指定规则排列的前若干条。"
+          },
+          {
+            "target_id": "host.browse.obj_tag",
+            "description": "选中的任一可见短名即可匹配。"
+          },
+          {
+            "target_id": "host.browse.obj_counts",
+            "description": "首次的全站计数用于构造选项，重查帖子不刷新计数。"
+          },
+          {
+            "target_id": "host.browse.obj_user",
+            "description": "同样的地址按当前成员重算本人投票、作者范围、可见标签和待审项。"
+          }
+        ]
+      },
+      "refs": [
+        "P41-60",
+        "P63-88",
+        "P105-123",
+        "Q31-38",
+        "Q51-61",
+        "h20-37",
+        "h40-61",
+        "k121-124",
+        "bLens",
+        "P63-90",
+        "bLater",
+        "bSort",
+        "bLoader",
+        "Q44-63",
+        "bQs",
+        "P161-169",
+        "bSet",
+        "bChecks",
+        "btDelay",
+        "btChange",
+        "btHeader",
+        "bShow",
+        "bEffects"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.browse.act_more",
+      "fields": {
+        "capability_id": "host.browse.more",
+        "context_id": "host.browse.ctx_board",
+        "object_id": "host.browse.obj_filter",
+        "entry": "列表底部 View more posts",
+        "before": "返回条数已达当前上限",
+        "input": "当前上限或 30，再加 10",
+        "action": "点击 View more posts，保留已有查询和筛选。",
+        "rule_ids": [
+          "host.browse.rule_more",
+          "host.browse.rule_limit",
+          "host.browse.rule_delay",
+          "host.browse.rule_http"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "列表",
+            "when": "成功读取更多项",
+            "what": "整组替换为新的前若干条。结果少于本次上限时链接消失。"
+          },
+          {
+            "outcome": "pending",
+            "where": "列表",
+            "when": "加载尚未完成",
+            "what": "旧列表保持可见并提示加载中。"
+          },
+          {
+            "outcome": "partial",
+            "where": "列表",
+            "when": "实际已没有更多或服务端达到 1000 上限",
+            "what": "列表可与之前相同，提高后的上限仍保留。"
+          },
+          {
+            "outcome": "failure",
+            "where": "列表",
+            "when": "查询失败且未离开页面",
+            "what": "加载标志及已增大的上限没有回滚，可能暂时失去展开入口。 若 Filter 仍可操作，改选某一条件能以当前上限发起新的查询。"
+          },
+          {
+            "outcome": "partial",
+            "where": "View more posts",
+            "when": "用 limit=all 打开首页且首屏已有超过 40 条",
+            "what": "首屏可能取到 1000 条，但客户端没有解析出数值。第一次展开会请求 40 条，整表替换后反而变短。"
+          },
+          {
+            "outcome": "partial",
+            "where": "先展开后改筛选的列表",
+            "when": "展开请求已经发出，随后在返回前修改筛选，早先的展开先成功",
+            "what": "更新筛选后虽然清空卡片，旧条件下的展开结果仍可先结束加载。新条件的响应随后若发现已不在加载中会被忽略。"
+          }
+        ],
+        "after": "当前 limit 与其他条件一起保留在地址中。",
+        "effects": [
+          {
+            "object_id": "host.browse.obj_post",
+            "access": "read",
+            "detail": "读取本站匹配当前用户、审批及筛选条件的建议",
+            "fields": [
+              "number",
+              "title",
+              "slug",
+              "status",
+              "isApproved"
+            ]
+          },
+          {
+            "object_id": "host.browse.obj_filter",
+            "access": "update",
+            "detail": "增加 limit，成功时替换数组，不按 offset 追加。"
+          }
+        ]
+      },
+      "refs": [
+        "P161-170",
+        "P207-213",
+        "P63-90",
+        "P105-123",
+        "A28-46",
+        "v52-76",
+        "q71-89",
+        "p436-440",
+        "p424-439",
+        "p491-518",
+        "P161-169",
+        "bCap",
+        "bSearch",
+        "bLens",
+        "bHead",
+        "bApi",
+        "bPlain",
+        "xList",
+        "xResult",
+        "xParams",
+        "btDelay",
+        "btChange",
+        "btHeader",
+        "bShow"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.browse.io_more",
+      "fields": {
+        "behavior_id": "host.browse.act_more",
+        "sender": "首页",
+        "receiver": "帖子查询",
+        "operation": "GET /api/v1/posts",
+        "mode": "sync",
+        "correlation": [
+          "当前筛选组合",
+          "新上限"
+        ],
+        "mapping": [
+          "传递增大 10 的 limit，其余查询条件沿用",
+          "扩大前若干条的范围，并非追加分页。请求发出后没有通过条件或序号比对结果，只看成功标志和当前加载状态。"
+        ],
+        "rule_ids": [
+          "host.browse.rule_more",
+          "host.browse.rule_limit",
+          "host.browse.rule_delay"
+        ],
+        "result": "从第一项重读，返回数组替换旧列表。"
+      },
+      "refs": [
+        "P161-169",
+        "P63-90",
+        "P105-123",
+        "A28-46",
+        "v52-76",
+        "p424-439",
+        "p491-518",
+        "btDelay",
+        "btChange",
+        "btHeader"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.browse.obj_vote",
+      "fields": {
+        "name": "建议投票记录",
+        "identity": [
+          "帖子内部 ID 与投票人 ID"
+        ],
+        "states": [
+          "当前用户没有支持记录",
+          "当前用户已有支持记录"
+        ],
+        "attributes": [
+          "投票时间、投票者姓名及头像",
+          "投票者邮箱依访问入口及角色决定",
+          "投票人按用户编号和同站匹配当前用户资料。VoteUser 与帖子作者的 user 字段不同，前者在工作人员取完整名单且有值时另给 email。",
+          "预取 24 条是独立页面的名单限制，头像上限 12，完整名单响应不受两者限制。",
+          "列表与单帖的 hasVoted 都按当时实际用户判断。撤票后即使缓存卡片仍在，按本人已投重新查询不会再命中已撤回的记录。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.browse.obj_post",
+            "description": "记录所属建议的当前投票，详情的头像预览只展示其中一部分。"
+          }
+        ]
+      },
+      "refs": [
+        "p548-551",
+        "vo50-79",
+        "V19-36",
+        "v563-569",
+        "bVotes",
+        "bVoteData",
+        "bEmail",
+        "bFrom",
+        "bVoteBadge",
+        "bScope",
+        "bApiUser",
+        "k68-82",
+        "bSingle",
+        "bVoteWrite",
+        "btAllowed",
+        "btView"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.browse.act_record",
+      "fields": {
+        "capability_id": "host.browse.record",
+        "context_id": "host.browse.ctx_client",
+        "object_id": "host.browse.obj_post",
+        "entry": "帖子单项查询接口",
+        "before": "已知本站帖子编号",
+        "input": "number",
+        "action": "按编号请求一篇帖子，核对编号、短名、标题、审批及回应。 需要判断本人是否仍投过票时，同时核对 hasVoted 和当前处理状态。",
+        "rule_ids": [
+          "host.browse.rule_gate",
+          "host.browse.rule_one",
+          "host.browse.rule_tag"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "API",
+            "when": "查到可见帖子",
+            "what": "返回单一帖子对象，含投票与评论数、可见标签短名、作者及可选回应，不带整组评论或完整标签目录。"
+          },
+          {
+            "outcome": "empty",
+            "where": "页面或接口",
+            "when": "当前站点无该编号的可见帖子",
+            "what": "返回 404。普通页面显示 Page Not Found，要求 JSON 的非页面请求返回空对象。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "接口",
+            "when": "编号无法转为整数",
+            "what": "返回 404。"
+          },
+          {
+            "outcome": "denied",
+            "where": "站点入口",
+            "when": "私密站点，当前未登录",
+            "what": "转到 Sign in，可携带原目标地址。"
+          },
+          {
+            "outcome": "partial",
+            "where": "单帖 JSON",
+            "when": "仅凭单帖接口判断人员或附件",
+            "what": "只有嵌套用户的公开表示和正文。没有可核对全体投票人、关注状态或完整附件归属的数组。"
+          }
+        ],
+        "after": "可把该编号用于后续评论或投票查询。 单项 API 不附整条讨论或页面所需全部人员信息。带当前编号和短名打开独立页面，服务另取评论、标签、投票与附件。",
+        "effects": [
+          {
+            "object_id": "host.browse.obj_post",
+            "access": "read",
+            "detail": "读取本站匹配当前用户、审批及筛选条件的建议",
+            "fields": [
+              "number",
+              "title",
+              "slug",
+              "status",
+              "isApproved"
+            ]
+          },
+          {
+            "object_id": "host.browse.obj_response",
+            "access": "read",
+            "detail": "有效回应才映射，附可用的原帖引用"
+          },
+          {
+            "object_id": "host.browse.obj_vote",
+            "access": "read",
+            "detail": "用当前用户和帖子编号查实际支持状态，同时带回聚合票数。",
+            "fields": [
+              "hasVoted",
+              "votesCount"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "r238",
+        "A8-10",
+        "v147-159",
+        "p335-343",
+        "p581-604",
+        "p117",
+        "p533-540",
+        "db149-159",
+        "w251-262",
+        "w274-293",
+        "d39-70",
+        "bRecord",
+        "bFrom",
+        "e10-26",
+        "bPick",
+        "bApiUser",
+        "bCols",
+        "bSingle",
+        "xShow",
+        "D113-157",
+        "d39-54"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.browse.io_record",
+      "fields": {
+        "behavior_id": "host.browse.act_record",
+        "sender": "调用方",
+        "receiver": "按编号读取帖子",
+        "operation": "GET /api/v1/posts/:number",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "number"
+        ],
+        "mapping": [
+          "请求使用路径编号，以站点和 number 取单帖，返回 id 与 number 两项",
+          "hasVoted 按本次读取时的实际登录用户和帖子内部 ID 判断，返回的 status 与 votesCount 可一并核对。"
+        ],
+        "rule_ids": [
+          "host.browse.rule_one",
+          "host.browse.rule_tag"
+        ],
+        "result": "返回一条可见的建议，或找不到。"
+      },
+      "refs": [
+        "A8-10",
+        "r238",
+        "v147-159",
+        "p335-343",
+        "p591-604",
+        "d39-54",
+        "bSingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.browse.act_back",
+      "fields": {
+        "capability_id": "host.browse.overlay",
+        "context_id": "host.browse.ctx_overlay",
+        "object_id": "host.browse.obj_overlay",
+        "entry": "Back to all suggestions 或浏览器后退",
+        "before": "详情从首页卡片打开",
+        "input": "保存的首页条件、滚动高度和原编号",
+        "action": "点击 Back to all suggestions，或后退到同页列表历史条目。",
+        "rule_ids": [
+          "host.browse.rule_position",
+          "host.browse.rule_requery"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "首页",
+            "when": "关闭页内详情",
+            "what": "恢复原列表地址、查询串和滚动高度。未发生改动就复用原卡片。"
+          },
+          {
+            "outcome": "success",
+            "where": "首页",
+            "when": "曾修改或发生移除",
+            "what": "普通改动按编号重新读取后原位替换。删除或审核拒绝时按编号移除并返回。"
+          },
+          {
+            "outcome": "partial",
+            "where": "首页",
+            "when": "重取失败或已不符合原条件",
+            "what": "重取失败保留原卡片。重取成功也不按筛选剔除或排序，不重算状态计数。 例如从 My Votes 进入详情并撤票，原位更新后卡片仍可能留在列表，票数和 Voted! 标记却已改变。"
+          },
+          {
+            "outcome": "partial",
+            "where": "浏览器历史",
+            "when": "点击页面返回按钮后又按浏览器后退",
+            "what": "按钮此前新建了列表历史项，后退可能重新进入刚查看的详情。浏览器直接后退与页面按钮生成的历史序列不同。"
+          }
+        ],
+        "after": "浏览器可根据同页面历史再次展开对应详情。",
+        "effects": [
+          {
+            "object_id": "host.browse.obj_overlay",
+            "access": "update",
+            "detail": "取消选中并恢复列表位置"
+          },
+          {
+            "object_id": "host.browse.obj_filter",
+            "access": "update",
+            "detail": "按编号替换一行或在移除回调中剔除一行"
+          },
+          {
+            "object_id": "host.browse.obj_post",
+            "access": "read",
+            "detail": "有改动时才重查对应建议"
+          },
+          {
+            "object_id": "host.browse.obj_vote",
+            "access": "read",
+            "detail": "首页返回后按编号取单帖，将当前投票标记与票数用于原卡片。",
+            "fields": [
+              "votesCount",
+              "hasVoted"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "O21-34",
+        "O40-54",
+        "O56-76",
+        "APP92-98",
+        "H55-58",
+        "H179-196",
+        "P126-137",
+        "D231-245",
+        "D248-260",
+        "D300-308",
+        "bPop",
+        "bDirty",
+        "O9-34",
+        "bHistory",
+        "bNav",
+        "bEffects",
+        "btVote",
+        "btRegion",
+        "btView",
+        "bSingle",
+        "k68-82"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.browse.io_back",
+      "fields": {
+        "behavior_id": "host.browse.act_back",
+        "sender": "首页返回处理",
+        "receiver": "单帖查询",
+        "operation": "GET /api/v1/posts/:number",
+        "mode": "sync",
+        "correlation": [
+          "刚关闭帖子的站内编号"
+        ],
+        "mapping": [
+          "仅数据变化后触发，返回数组中按 number 找原卡片，位置不变",
+          "回查只带原编号，不重送本人投票、关键词等列表条件，命中已有行即在原位置替换。"
+        ],
+        "rule_ids": [
+          "host.browse.rule_requery",
+          "host.browse.rule_one"
+        ],
+        "result": "成功替换现有行，失败不覆盖。"
+      },
+      "refs": [
+        "H55-58",
+        "O48-54",
+        "P126-133",
+        "A8-10",
+        "v147-159",
+        "p335-343",
+        "P126-137",
+        "btView",
+        "bSingle"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.browse.after_overlay_votes",
+      "fields": {
+        "from_id": "host.browse.overlay",
+        "to_id": "host.browse.voted",
+        "kind": "后续影响",
+        "reason": "从本人已投列表进入详情再撤票，返回时仅回查原编号。即使这行已不再显示 Voted!，也要重新按 My Votes 查询才会按支持条件排除它。"
+      },
+      "refs": [
+        "btVote",
+        "btRegion",
+        "H55-58",
+        "H179-196",
+        "bDirty",
+        "P126-137",
+        "btView",
+        "k68-82",
+        "p548-551"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.browse.obj_board",
+      "fields": {
+        "name": "路线图分列",
+        "identity": [
+          "站点及列状态"
+        ],
+        "states": [
+          "升级提示",
+          "空看板",
+          "有活动建议",
+          "各列更新进度不一致"
+        ],
+        "attributes": [
+          "Planned、Started、Completed 三列",
+          "初始每列 10 条，分别保存当前上限",
+          "标签取自本次页面返回",
+          "列上限与数组独立保存，查询覆盖该列全部可见行。初始标签目录供各列按短名筛选，展开和关闭后重查只替换帖子，不重载标签目录。",
+          "完成列展示的是已有回应的 respondedAt，其他卡片显示 votesCount。没有活动项时整个分栏被空态取代。",
+          "关闭已修改的详情后，如果原列重读失败、新列重读成功，同一编号可能暂时在两列同时出现。列与列之间没有额外的按编号去重。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.browse.obj_post",
+            "description": "每列只收同状态建议，按回应时间倒序取到该列上限。"
+          },
+          {
+            "target_id": "host.browse.obj_overlay",
+            "description": "详情修改后返回时按三个当前上限重新读取。"
+          }
+        ]
+      },
+      "refs": [
+        "m22-40",
+        "B30-36",
+        "B125-170",
+        "B176-201",
+        "B300-305",
+        "k83-94",
+        "bMap",
+        "bScope",
+        "bAll",
+        "bExpand",
+        "bMapExit",
+        "bViewMap",
+        "B85-116",
+        "B166-201",
+        "btColumns",
+        "btBoard",
+        "btCard"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.browse.act_mapback",
+      "fields": {
+        "capability_id": "host.browse.expand",
+        "context_id": "host.browse.ctx_overlay",
+        "object_id": "host.browse.obj_board",
+        "entry": "Back to roadmap",
+        "before": "从路线图进入了帖子详情",
+        "input": "原三列上限及是否发生修改",
+        "action": "点击 Back to roadmap，查看原列与其他列。",
+        "rule_ids": [
+          "host.browse.rule_position",
+          "host.browse.rule_requery",
+          "host.browse.rule_columns",
+          "host.browse.rule_blank"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "路线图",
+            "when": "未改动",
+            "what": "复用三列与当前展开数量并恢复滚动位置。"
+          },
+          {
+            "outcome": "success",
+            "where": "路线图",
+            "when": "详情标记变化或帖子被移除",
+            "what": "按各列当前上限重新获取数据，状态变化可使建议移入别列或离开路线图。"
+          },
+          {
+            "outcome": "partial",
+            "where": "路线图",
+            "when": "三次请求完成但有非成功结果",
+            "what": "仅替换成功的列，失败列保留旧内容。 如果状态变更使该建议进入新列的展示范围，而原列重读失败，两个列中可暂时保留指向同一编号的卡片。"
+          },
+          {
+            "outcome": "empty",
+            "where": "路线图",
+            "when": "重读后两活动列都为空",
+            "what": "切换至空路线图。"
+          },
+          {
+            "outcome": "failure",
+            "where": "返回路线图",
+            "when": "重查三列时有请求直接抛错",
+            "what": "Promise.all 未取得完整结果，后续分列赋值不会执行，原列仍可能保留。"
+          }
+        ],
+        "after": "返回原查询串和滚动位置，仍使用初始标签目录。",
+        "effects": [
+          {
+            "object_id": "host.browse.obj_overlay",
+            "access": "update",
+            "detail": "关闭详情并恢复原页"
+          },
+          {
+            "object_id": "host.browse.obj_board",
+            "access": "update",
+            "detail": "若有修改则并行刷新三列"
+          },
+          {
+            "object_id": "host.browse.obj_post",
+            "access": "read",
+            "detail": "读取本站匹配当前用户、审批及筛选条件的建议",
+            "fields": [
+              "number",
+              "title",
+              "slug",
+              "status",
+              "isApproved"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "O21-34",
+        "O40-54",
+        "O56-76",
+        "B125-142",
+        "B161-170",
+        "B204-221",
+        "D231-245",
+        "D288-306",
+        "bExpand",
+        "bMapPost",
+        "bDirty",
+        "bMapExit",
+        "bHttp",
+        "B166-201",
+        "btColumns",
+        "btBoard",
+        "btCard",
+        "bRecord",
+        "d39-54"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.browse.my_recent",
+      "goal": "从本人投稿中按最近排序展开更多建议并查看目标帖",
+      "start": "登录并打开可用的首页列表，清空正文搜索词，准备多于当前上限的本人投稿",
+      "end": "按所选卡片编号查看建议，展开后仍按本人和当前排序筛选",
+      "steps": [
+        {
+          "step_id": "mine",
+          "behavior_id": "host.browse.act_mine",
+          "needs": [],
+          "provides": [
+            "本人投稿条件"
+          ],
+          "next": [
+            {
+              "to_step": "sort",
+              "when": "保持 My Posts，主搜索为空，打开 Sort by 选择 Recent",
+              "refs": [
+                "xMine",
+                "xFilter",
+                "xParams",
+                "xSort"
+              ]
+            },
+            {
+              "to_step": "remove_mine",
+              "when": "当前范围没有本人投稿时，再次点击已选的 My Posts",
+              "refs": [
+                "xMine",
+                "xResult",
+                "F77-96"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "sort",
+          "behavior_id": "host.browse.act_sort",
+          "needs": [
+            "本人投稿条件"
+          ],
+          "provides": [
+            "本人最近投稿列表"
+          ],
+          "next": [
+            {
+              "to_step": "more",
+              "when": "命中数达到当前上限时点 View more posts，保留排序与本人条件",
+              "refs": [
+                "P161-170",
+                "xParams",
+                "xList",
+                "xResult"
+              ]
+            },
+            {
+              "to_step": "open",
+              "when": "不足上限时直接打开已有卡片",
+              "refs": [
+                "xResult",
+                "xCard",
+                "xHomepage"
+              ]
+            },
+            {
+              "to_step": "remove_mine",
+              "when": "改变视图后无可见本人投稿，回菜单取消本人筛选",
+              "refs": [
+                "xParams",
+                "xResult",
+                "xMine",
+                "F77-96"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "more",
+          "behavior_id": "host.browse.act_more",
+          "needs": [
+            "本人最近投稿列表"
+          ],
+          "provides": [
+            "提高上限后的本人列表"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "整组替换完成，按当前卡片编号进入页内详情",
+              "refs": [
+                "xList",
+                "xResult",
+                "xCard"
+              ]
+            },
+            {
+              "to_step": "open",
+              "when": "服务已无更多项或触及上限，仍可打开可见的原有卡片",
+              "refs": [
+                "P161-170",
+                "xList",
+                "xResult",
+                "xCard"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "open",
+              "when": "请求非成功且原卡片保留，在未离页的前提下仍可点开已有卡片",
+              "refs": [
+                "P105-123",
+                "xResult",
+                "xCard"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "refresh_sort",
+              "when": "展开返回前发生其他条件变化，旧结果先到且卡片与条件不一致。搜索框为空、仍保留 My Posts 时从排序菜单重新选定 Recent 发起查询。",
+              "refs": [
+                "P63-90",
+                "P105-123",
+                "btDelay",
+                "btChange",
+                "btHeader"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "adjust_filter",
+              "when": "展开失败且保留加载标志时，若 Filter 仍可用，点已选 My Posts 取消该条件并沿用提高后的上限发起新查询。",
+              "refs": [
+                "P161-170",
+                "P63-90",
+                "P105-123",
+                "btHeader",
+                "F77-96",
+                "F99-102"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "remove_mine",
+          "behavior_id": "host.browse.act_unmine",
+          "needs": [],
+          "provides": [
+            "保留其他条件的查询"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "本人最近投稿列表"
+          ],
+          "provides": [
+            "所选编号的页内详情"
+          ],
+          "next": [
+            {
+              "to_step": "close",
+              "when": "并行请求异常且仍不显示帖子时，使用上方返回列表入口",
+              "refs": [
+                "H179-196",
+                "D119-157",
+                "D337-345"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "close",
+          "behavior_id": "host.browse.act_back",
+          "needs": [],
+          "provides": [
+            "恢复的列表"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "refresh_sort",
+          "behavior_id": "host.browse.act_sort",
+          "needs": [
+            "本人最近投稿列表"
+          ],
+          "provides": [
+            "按当前本人条件重取的列表"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "adjust_filter",
+          "behavior_id": "host.browse.act_unmine",
+          "needs": [
+            "本人投稿条件"
+          ],
+          "provides": [
+            "撤销本人筛选后重新加载的列表"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "展开是重新读取前若干项。期间若有新增、删除或排序变化，应核对实际所点卡片编号，不能只比较列表位置。"
+      ]
+    },
+    {
+      "id": "host.browse.filter_view",
+      "goal": "从列表筛选建议后打开详情并返回原筛选与滚动位置",
+      "start": "打开 All Feedback",
+      "end": "关闭详情并回到保存的首页查询及滚动位置",
+      "gaps": [
+        "首页返回只重取发生变化的行，其他过滤项、顺序和计数可能与整页刷新后不同。"
+      ],
+      "steps": [
+        {
+          "step_id": "homepage",
+          "behavior_id": "host.browse.act_home",
+          "needs": [],
+          "provides": [
+            "首页查询控件"
+          ],
+          "next": [
+            {
+              "to_step": "filter",
+              "when": "有非删除计数，显示搜索列表",
+              "refs": [
+                "H165-174",
+                "P186-196"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "filter",
+          "behavior_id": "host.browse.act_search",
+          "needs": [
+            "首页查询控件"
+          ],
+          "provides": [
+            "原查询串",
+            "匹配的建议编号和短名"
+          ],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "从搜索结果选择建议卡片",
+              "refs": [
+                "P199-206",
+                "L33-42",
+                "O21-28"
+              ]
+            },
+            {
+              "to_step": "reset",
+              "when": "无匹配后使用搜索框右侧 ×",
+              "refs": [
+                "P186-196",
+                "P149-159"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "reset",
+              "when": "搜索框仍有值，服务成功但没有结果，可点 × 清空后重新输入。",
+              "refs": [
+                "bLater",
+                "bSort",
+                "bEffects",
+                "bLoader"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "reset",
+              "when": "搜索框仍有值，请求未成功，加载图标仍在，可点 × 清空后重新输入。",
+              "refs": [
+                "bLater",
+                "bSort",
+                "bEffects",
+                "bLoader"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "reset",
+              "when": "旧响应先结束加载，地址和卡片不一致且搜索框有文字，可点 × 后另查",
+              "refs": [
+                "P105-123",
+                "P186-196",
+                "P149-159"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reset",
+          "behavior_id": "host.browse.act_clear",
+          "needs": [
+            "首页查询控件"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "filter",
+              "when": "清空后仍可输入新的关键词",
+              "refs": [
+                "P149-159",
+                "P186-196"
+              ]
+            },
+            {
+              "to_step": "inspect",
+              "when": "清空搜索词后仍无匹配且保留其他条件，打开 Filter 核对个人、标签和状态项。",
+              "refs": [
+                "P149-159",
+                "P63-90",
+                "bSort",
+                "F33-50",
+                "F99-137"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "原查询串",
+            "匹配的建议编号和短名"
+          ],
+          "provides": [
+            "已打开的详情"
+          ],
+          "next": [
+            {
+              "to_step": "leave",
+              "when": "选择 Back to all suggestions 或后退",
+              "refs": [
+                "H179-196",
+                "O31-34",
+                "O56-72"
+              ]
+            },
+            {
+              "to_step": "fallback",
+              "when": "首次读取异常且仍显示加载时，页面上方返回按钮仍可退出",
+              "refs": [
+                "D153-157",
+                "D337-345",
+                "H179-196"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "standalone",
+              "when": "投票或关注加载不完整时，在已经打开的帖子地址重载独立页，按服务端预取值复核",
+              "refs": [
+                "D113-157",
+                "xShow",
+                "xRead",
+                "D113-117"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "standalone",
+              "when": "投票查询未成功或关注查询失败，重载同编号独立帖页查看实际数据",
+              "refs": [
+                "D113-157",
+                "xRead",
+                "D113-117"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fallback",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "原查询串",
+            "匹配的建议编号和短名"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "原查询串",
+            "已打开的详情"
+          ],
+          "provides": [
+            "恢复的列表位置"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "standalone",
+          "behavior_id": "host.browse.act_detail",
+          "needs": [
+            "匹配的建议编号和短名"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "inspect",
+          "behavior_id": "host.browse.act_option",
+          "needs": [
+            "首页查询控件"
+          ],
+          "provides": [
+            "保留的筛选条件"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.browse.after_unvote",
+      "goal": "在 My Votes 撤票后，分别核对返回的旧列表、单帖和重新查询的结果",
+      "start": "登录成员在可写站点打开本人已支持的可投建议。固定原站点和登录身份，记录首页的视图、筛选及上限。",
+      "end": "确认同一编号的 hasVoted 已变为假。重新按原条件查询 My Votes 后，已实际撤票的建议不再入选。",
+      "steps": [
+        {
+          "step_id": "filter",
+          "behavior_id": "host.browse.act_voted",
+          "needs": [],
+          "provides": [
+            "本站帖号与短名",
+            "本人身份",
+            "原列表条件"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "勾选 My Votes，选择仍有 Voted! 的目标卡片，记录编号后打开。",
+              "refs": [
+                "F99-102",
+                "k68-82",
+                "p548-551",
+                "L76-81",
+                "L33-42",
+                "O21-28"
+              ]
+            },
+            {
+              "to_step": "select",
+              "when": "通过 myvotes=1 进入且菜单未勾选时，先打开 Filter 核对本人选项，明确选中后再查。",
+              "refs": [
+                "bHead",
+                "bLens",
+                "w426-445",
+                "F99-102"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "select",
+          "behavior_id": "host.browse.act_option",
+          "needs": [],
+          "provides": [
+            "已核实的本人筛选入口"
+          ],
+          "next": [
+            {
+              "to_step": "filter",
+              "when": "My activity 中存在未勾选的 My Votes，点选它更新实际请求。",
+              "refs": [
+                "F99-102",
+                "F77-96",
+                "P63-90",
+                "A28-46"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "本站帖号与短名",
+            "本人身份"
+          ],
+          "provides": [
+            "当前已投的页内详情"
+          ],
+          "next": [
+            {
+              "to_step": "undo",
+              "when": "核对同一条建议，仍显示可操作的 Voted!，点击撤回。",
+              "refs": [
+                "D119-157",
+                "btRegion",
+                "btVote",
+                "btVoteButton",
+                "btRemove"
+              ]
+            },
+            {
+              "to_step": "leave",
+              "when": "若加载发生异常而未显示帖子，可用 Back to all suggestions 返回。",
+              "refs": [
+                "D119-157",
+                "D337-345",
+                "H179-196"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "leave",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "本站帖号与短名",
+            "原列表条件"
+          ],
+          "provides": [
+            "未改动的原列表"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "undo",
+          "behavior_id": "host.posts.takeBack",
+          "needs": [
+            "本站帖号与短名",
+            "本人身份",
+            "当前已投的页内详情"
+          ],
+          "provides": [
+            "本次预期未投票"
+          ],
+          "next": [
+            {
+              "to_step": "return",
+              "when": "撤销返回成功，详情已标记有变动，点击 Back to all suggestions。",
+              "refs": [
+                "btVote",
+                "btRegion",
+                "H179-196",
+                "bDirty",
+                "H55-58"
+              ]
+            },
+            {
+              "to_step": "ambiguous",
+              "when": "重复撤票或提交时帖子已关闭，按原编号查询实际支持状态，不能用成功回执判断。",
+              "refs": [
+                "bVoteWrite",
+                "btAllowed",
+                "bRecord",
+                "bSingle"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "ambiguous",
+          "behavior_id": "host.browse.act_record",
+          "needs": [
+            "本站帖号与短名",
+            "本人身份"
+          ],
+          "provides": [
+            "提交时已有变化的实际投票状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "return",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "本站帖号与短名",
+            "原列表条件",
+            "本次预期未投票"
+          ],
+          "provides": [
+            "返回时的卡片"
+          ],
+          "next": [
+            {
+              "to_step": "record",
+              "when": "返回后对照原帖编号和当前用户，独立读取该帖的 hasVoted。",
+              "refs": [
+                "H55-58",
+                "P126-137",
+                "bRecord",
+                "bSingle"
+              ]
+            },
+            {
+              "to_step": "record",
+              "when": "卡片没有移出 My Votes，或单行更新失败仍显示旧标记。按相同编号独立重查。",
+              "refs": [
+                "H55-58",
+                "P126-137",
+                "bRecord",
+                "bSingle"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "record",
+          "behavior_id": "host.browse.act_record",
+          "needs": [
+            "本站帖号与短名",
+            "本人身份",
+            "本次预期未投票"
+          ],
+          "provides": [
+            "实际查询到的本人投票状态"
+          ],
+          "next": [
+            {
+              "to_step": "query",
+              "when": "确认同一条未被删除的建议已撤票，再用原身份、视图及上限请求 myvotes=true 的列表。",
+              "refs": [
+                "bSingle",
+                "d39-54",
+                "A28-46",
+                "xApi",
+                "k68-82",
+                "p548-551"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "query",
+          "behavior_id": "host.browse.act_list",
+          "needs": [
+            "本站帖号与短名",
+            "本人身份",
+            "原列表条件",
+            "实际查询到的本人投票状态"
+          ],
+          "provides": [
+            "实际符合本人已投条件的建议"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "check": {
+        "method": "indirect",
+        "write": "undo",
+        "read": "record",
+        "observe": "record",
+        "scope": [
+          "本站帖号与短名",
+          "本人身份"
+        ],
+        "compare": [
+          "本次预期未投票"
+        ],
+        "link": "撤销和单帖回读都使用同站编号及同一登录用户。先确认按钮原为 Voted!，再按编号核实 hasVoted，最后按原条件查询已投集合。短名只用于初次打开。",
+        "ambiguity": "返回时仍可看到刚撤票的卡片。仅凭列表缺行也可能是上限、筛选或可见范围影响，须核对同一帖仍可见且本人投票状态已变。",
+        "refs": {
+          "write": [
+            "btCommands",
+            "bVoteWrite"
+          ],
+          "read": [
+            "v147-159",
+            "p335-343"
+          ],
+          "observe": [
+            "bSingle",
+            "d39-54"
+          ],
+          "link": [
+            "btVote",
+            "H55-58",
+            "P126-137",
+            "bSingle",
+            "p548-551",
+            "k68-82"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.browse.roadmap_detail",
+      "goal": "在路线图按列展开并打开目标建议",
+      "start": "从页头进入 Roadmap",
+      "end": "查看选定建议并按各列上限保留或重取路线图",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "board",
+          "behavior_id": "host.browse.act_map",
+          "needs": [],
+          "provides": [
+            "当前路线图与各列上限"
+          ],
+          "next": [
+            {
+              "to_step": "more",
+              "when": "活动看板某列已满",
+              "refs": [
+                "B85-116",
+                "B166-201"
+              ]
+            },
+            {
+              "to_step": "billing",
+              "when": "托管站点不具备权益，若启用计费且当前是管理员，选择 Upgrade to PRO 查看方案。",
+              "refs": [
+                "bEntitled",
+                "bEmptyMap",
+                "bBill",
+                "bMap"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "pending",
+              "when": "团队需要核对他人的未批建议时，回到已有列表的首页，在 Filter 选择 Pending 并按原处理状态核对。",
+              "refs": [
+                "m15-43",
+                "bScope",
+                "bMap",
+                "F114-121",
+                "P105-123"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "more",
+          "behavior_id": "host.browse.act_expand",
+          "needs": [
+            "当前路线图与各列上限"
+          ],
+          "provides": [
+            "展开后的帖子编号和短名"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "展开后点击所需建议",
+              "refs": [
+                "B45-54",
+                "B95-103",
+                "B144-159"
+              ]
+            },
+            {
+              "to_step": "old",
+              "when": "未成功时原列表仍可选择已有卡片",
+              "refs": [
+                "B144-159",
+                "B95-103",
+                "B45-54"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "old",
+              "when": "已达到普通查询上限，Show more 消失后仍能打开当前列中可见的帖子",
+              "refs": [
+                "B85-117",
+                "B125-159",
+                "q71-89"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "old",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "当前路线图与各列上限"
+          ],
+          "provides": [
+            "原列已选详情"
+          ],
+          "next": [
+            {
+              "to_step": "oldback",
+              "when": "从原列打开详情后返回",
+              "refs": [
+                "B204-221",
+                "O31-34"
+              ]
+            },
+            {
+              "to_step": "closeFailed",
+              "when": "从卡片打开后初次并行加载异常且仍在 Loading...，可用 Back to roadmap 退出。",
+              "refs": [
+                "bFetch",
+                "D337-345",
+                "bMapPost",
+                "O9-34"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "oldback",
+          "behavior_id": "host.browse.act_mapback",
+          "needs": [
+            "原列已选详情"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "展开后的帖子编号和短名"
+          ],
+          "provides": [
+            "已打开的路线图建议"
+          ],
+          "next": [
+            {
+              "to_step": "return",
+              "when": "阅读完毕或发生修改后关闭",
+              "refs": [
+                "B204-221",
+                "O31-34",
+                "O48-54"
+              ]
+            },
+            {
+              "to_step": "closeFailed",
+              "when": "从卡片打开后初次并行加载异常且仍在 Loading...，可用 Back to roadmap 退出。",
+              "refs": [
+                "bFetch",
+                "D337-345",
+                "bMapPost",
+                "O9-34"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "return",
+          "behavior_id": "host.browse.act_mapback",
+          "needs": [
+            "已打开的路线图建议",
+            "当前路线图与各列上限"
+          ],
+          "provides": [
+            "关闭后的看板"
+          ],
+          "next": [
+            {
+              "to_step": "verify_column",
+              "when": "原列重查未成功但其他列已更新，按卡片链接中的同一编号核对实际状态，避免把两处卡片当成两条建议。",
+              "refs": [
+                "B125-142",
+                "btBoard",
+                "btCard",
+                "bRecord",
+                "d39-54"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "verify_column",
+              "when": "并行重读抛出异常而各列保留旧资料，按先前打开的编号单独核对该帖。",
+              "refs": [
+                "bExpand",
+                "bHttp",
+                "btCard",
+                "bRecord",
+                "d39-54"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "billing",
+          "behavior_id": "host.billing.b.plan",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "closeFailed",
+          "behavior_id": "host.browse.act_mapback",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "verify_column",
+          "behavior_id": "host.browse.act_record",
+          "needs": [
+            "展开后的帖子编号和短名"
+          ],
+          "provides": [
+            "单帖当前状态"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "pending",
+          "behavior_id": "host.browse.act_pending",
+          "needs": [],
+          "provides": [
+            "首页待审的建议范围"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.browse.share_link",
+      "goal": "从列表页内详情复制帖子地址，核对旧短名的实际去向",
+      "start": "列表中已有一张可见的建议卡片",
+      "end": "按同一站点和编号访问独立页，短名过期时跟随服务返回的规范地址",
+      "steps": [
+        {
+          "step_id": "card",
+          "behavior_id": "host.browse.act_home",
+          "needs": [],
+          "provides": [
+            "目标编号和列表短名"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "选择该帖卡片并保留目标编号",
+              "refs": [
+                "xHomepage",
+                "xCard",
+                "O21-34"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.browse.act_open",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "非编辑态帖子卡片"
+          ],
+          "next": [
+            {
+              "to_step": "copy",
+              "when": "核对加载结果后使用底部 Copy link",
+              "refs": [
+                "D113-157",
+                "xActions",
+                "D311-324"
+              ]
+            },
+            {
+              "to_step": "copy",
+              "when": "列表短名已过期，但按编号仍能显示同一帖，检查 Copy link 的实际地址",
+              "refs": [
+                "D113-157",
+                "O21-34",
+                "xActions",
+                "D311-324"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "abort",
+              "when": "未取到帖子且仍显示 Loading...，返回原列表",
+              "refs": [
+                "xHomepage",
+                "D113-157",
+                "D337-345"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "copy",
+          "behavior_id": "host.browse.act_link",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "已核对的剪贴板地址"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "确认实际剪贴板地址属于该站点和编号，再打开",
+              "refs": [
+                "D311-324",
+                "xShow"
+              ]
+            },
+            {
+              "to_step": "old",
+              "when": "确认实际粘贴的链接仍带旧短名，打开后按编号核验",
+              "refs": [
+                "D311-324",
+                "O21-34",
+                "xShow"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "address",
+              "when": "异步复制未成功且仍在目标详情，使用地址栏中同站同编号的实际地址重新打开，不依赖剪贴板。",
+              "refs": [
+                "D311-315",
+                "O21-28",
+                "h89-103"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.browse.act_detail",
+          "needs": [
+            "已核对的剪贴板地址"
+          ],
+          "provides": [
+            "同帖当前页面"
+          ],
+          "next": [
+            {
+              "to_step": "canonical",
+              "when": "复制后帖子短名发生变化，跟随 307 到当前短名",
+              "refs": [
+                "xShow",
+                "w551-556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "old",
+          "behavior_id": "host.browse.act_detail",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "旧链接当前读取结果"
+          ],
+          "next": [
+            {
+              "to_step": "canonical",
+              "when": "已找到同编号的可读建议，旧短名与当前不符，跟随临时重定向",
+              "refs": [
+                "xShow",
+                "w551-556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "canonical",
+          "behavior_id": "host.browse.act_detail",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "匹配编号的规范页面"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "abort",
+          "behavior_id": "host.browse.act_back",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "列表当前位置"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "address",
+          "behavior_id": "host.browse.act_detail",
+          "needs": [
+            "目标编号和列表短名"
+          ],
+          "provides": [
+            "独立打开的详情"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "Copy link 没有等待异步写入结果，也没有订阅弹窗的后备复制逻辑。未实际取得对应地址时不能继续按复制成功核对。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-21581abd51934fb8",
+        "Q-356788afdb8bbeea",
+        "Q-905f352e4d77b9d3",
+        "Q-da0557c416c56cfb"
+      ],
+      "ids": [
+        "host.browse.rule_delay",
+        "host.browse.obj_filter",
+        "host.browse.act_more",
+        "host.browse.io_more",
+        "host.browse.my_recent",
+        "host.browse.filter_view"
+      ],
+      "reason": "展开和改条件共用加载标志，清空卡片与保留旧卡片是两种不同请求。补充跨操作的迟到响应、展开失败后主动改筛选、清除关键词后查看仍保留的条件。"
+    },
+    {
+      "tickets": [
+        "Q-071b8264151a0a44",
+        "Q-0aa8fe665f0b6437",
+        "Q-32fd8bbc2b7ca7c8",
+        "Q-4ec52aa75ce05393",
+        "Q-60028b6f87c7c074",
+        "Q-c98e68511af452da"
+      ],
+      "ids": [
+        "host.browse.obj_vote",
+        "host.browse.act_record",
+        "host.browse.io_record",
+        "host.browse.act_back",
+        "host.browse.io_back",
+        "host.browse.after_overlay_votes",
+        "host.browse.after_unvote"
+      ],
+      "reason": "撤票回到本人已投列表可能出现卡片仍存在而投票标记已消失的组合。先用单项回查核实实际支持状态，随后让原查询重新判定入选资格。"
+    },
+    {
+      "tickets": [
+        "Q-2259d87a63efb434",
+        "Q-726ae3566868b3cf",
+        "Q-91e7e3f6ed545a88",
+        "Q-93131f7d4fb42ed3",
+        "Q-9c948386a3b52642"
+      ],
+      "ids": [
+        "host.browse.obj_board",
+        "host.browse.act_mapback",
+        "host.browse.roadmap_detail",
+        "host.browse.share_link"
+      ],
+      "reason": "三列独立替换可使跨列移动的同一编号暂时出现在两处。单项按编号核对当前状态。另区分待审范围和剪贴板失败后的手动查阅。"
+    }
+  ]
+}

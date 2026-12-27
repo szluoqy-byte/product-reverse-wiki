@@ -1,0 +1,732 @@
+{
+  "format": "revision.v1",
+  "task": "lifecycle",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "a8374d0f37ba933ac15de44f501bab7ef637da6354f49b8eedd0de900ca32688",
+  "inspection_digest": "e165c7bae27ddf29b3572ad702f98317ccb365ae50172487d708c4a716f53777",
+  "sources": {
+    "oneRun": {
+      "repo": "site",
+      "path": "app/jobs/job.go",
+      "start": 75,
+      "end": 93,
+      "anchor": "locked, unlock = dbx.TryLock(ctx, trx, j.Name)"
+    },
+    "usingJob": {
+      "repo": "site",
+      "path": "app/jobs/job.go",
+      "start": 96,
+      "end": 111,
+      "anchor": "func newJobContext() (Context, *dbx.Trx, error) {"
+    },
+    "dbRemove": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 125,
+      "end": 149,
+      "anchor": "func deleteBlob(ctx context.Context, c *cmd.DeleteBlob) error {"
+    },
+    "fileRemove": {
+      "repo": "site",
+      "path": "app/services/blob/fs/fs.go",
+      "start": 122,
+      "end": 127,
+      "anchor": "func deleteBlob(ctx context.Context, c *cmd.DeleteBlob) error {"
+    },
+    "s3Remove": {
+      "repo": "site",
+      "path": "app/services/blob/s3/s3.go",
+      "start": 158,
+      "end": 179,
+      "anchor": "func deleteBlob(ctx context.Context, c *cmd.DeleteBlob) error {"
+    },
+    "newValue": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 103,
+      "end": 119,
+      "anchor": "func storeBlob(ctx context.Context, c *cmd.StoreBlob) error {"
+    },
+    "cancelled": {
+      "repo": "site",
+      "path": "app/jobs/delete_scheduled_tenants_job.go",
+      "start": 83,
+      "end": 101,
+      "anchor": "func cancelStripeSubscription(tenantCtx context.Context) error {"
+    },
+    "completeSent": {
+      "repo": "site",
+      "path": "app/jobs/delete_scheduled_tenants_job.go",
+      "start": 119,
+      "end": 135,
+      "anchor": "func sendCompletionEmail(ctx Context, tenant *entity.Tenant, owner *entity.User) {"
+    },
+    "deletionLetter": {
+      "repo": "site",
+      "path": "views/email/delete_account_completed.html",
+      "start": 1,
+      "end": 9,
+      "anchor": "{{define \"subject\"}}{{ translate \"email.delete_account_completed.subject\" (dict \"tenan"
+    },
+    "after3_discussion_co189-207": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/comment.go",
+      "start": 189,
+      "end": 207,
+      "anchor": "agg_reactions AS ("
+    },
+    "after3_discussion_co229-248": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/comment.go",
+      "start": 229,
+      "end": 248,
+      "anchor": "at.attachment_bkeys,"
+    },
+    "after3_discussion_R64-78": {
+      "repo": "site",
+      "path": "public/components/Reactions.tsx",
+      "start": 64,
+      "end": 78,
+      "anchor": "{reactions !== undefined && ("
+    },
+    "after3_oauth_P41_67": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/oauth.go",
+      "start": 41,
+      "end": 67,
+      "anchor": "func listCustomOAuthConfig(ctx context.Context, "
+    },
+    "after3_oauth_PS30_57": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant_provider.go",
+      "start": 30,
+      "end": 57,
+      "anchor": "func getTenantProviderStatus(ctx context.Context"
+    },
+    "after3_oauth_M113_151": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+      "start": 113,
+      "end": 151,
+      "anchor": "<h2 className=\"text-display\">General Authenticat"
+    },
+    "after3_oauth_S470_504": {
+      "repo": "site",
+      "path": "app/services/oauth/oauth.go",
+      "start": 470,
+      "end": 504,
+      "anchor": "func listAllOAuthProviders(ctx context.Context, "
+    },
+    "after3_members_scope": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 407,
+      "end": 421,
+      "anchor": "func searchUsers(ctx context.Context, q *query.SearchUsers) error {"
+    },
+    "after3_members_match": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 422,
+      "end": 426,
+      "anchor": "// Add search filter"
+    },
+    "after3_members_listResponse": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 40,
+      "end": 62,
+      "anchor": "if err := bus.Dispatch(c, searchUsers); err != nil {"
+    },
+    "after3_members_table": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 224,
+      "end": 242,
+      "anchor": "<VStack className=\"rounded-md border border-gray-200 relative\">"
+    },
+    "after3_discussion_dFileView": {
+      "repo": "site",
+      "path": "app/handlers/images.go",
+      "start": 169,
+      "end": 195,
+      "anchor": "// ViewUploadedImage returns any uploaded image by given ID and size"
+    },
+    "after3_discussion_dPublicImages": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 90,
+      "end": 106,
+      "anchor": "// Starting from this step, a Tenant is required"
+    },
+    "after3_discussion_dFileSql": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 77,
+      "end": 99,
+      "anchor": "func getBlobByKey(ctx context.Context, q *query.GetBlobByKey) error {"
+    },
+    "after3_signin_U87_119": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 87,
+      "end": 119,
+      "anchor": "func deleteCurrentUser(ctx context.Context, c *c"
+    },
+    "after3_signin_Reactions": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/comment.go",
+      "start": 189,
+      "end": 207,
+      "anchor": "agg_reactions AS ("
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.entry",
+      "fields": {
+        "capability_id": "host.lifecycle.entry",
+        "context_id": "host.lifecycle.c.first",
+        "object_id": "host.lifecycle.o.application",
+        "entry": "站点首页或 /signup",
+        "before": "申请人尚未完成本站注册。",
+        "input": "当前访问地址",
+        "action": "进入 /signup，先选身份方式。",
+        "after": "显示建站表单或依部署重定向。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "允许建站且处于指定地址",
+            "where": "表单",
+            "what": "可见身份与站点信息两部分。"
+          },
+          {
+            "outcome": "denied",
+            "when": "禁用建站",
+            "where": "响应",
+            "what": "找不到页面。"
+          },
+          {
+            "outcome": "empty",
+            "when": "单站点已有站点",
+            "where": "浏览器",
+            "what": "重定向首页。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "单站点检查是否已有站点。"
+          },
+          {
+            "object_id": "host.lifecycle.o.application",
+            "access": "create",
+            "detail": "允许进入并打开新建表单时初始化申请草稿，只保存本次页面输入，未建站。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.mode",
+          "host.lifecycle.r.host"
+        ]
+      },
+      "refs": [
+        "signup",
+        "page",
+        "m_tenant_76_89",
+        "start",
+        "form"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.file",
+      "fields": {
+        "name": "站点文件清单项",
+        "identity": [
+          "站点编号及文件键"
+        ],
+        "attributes": [
+          "SQL 按站点与前缀取键，文件系统从站点目录递归列出，S3 按站点前缀请求。",
+          "备份中的 blobs/路径按键生成，附件关联、站点及提供方标志只保存引用。",
+          "已指定站点的 SQL 存储以站点和键判断是否覆盖，覆盖替换内容、大小、类型和修改时间。任务内删除可复用同一数据库事务。",
+          "文件系统和对象存储按站点路径移除。若后续清理中止，先前已移除的外部文件不随数据库回滚自动恢复。"
+        ],
+        "states": [
+          "可列出",
+          "可读取",
+          "已删除",
+          "清单不完整"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.archive",
+            "description": "仅实际列出并读取的文件才作为独立文件写入。"
+          },
+          {
+            "target_id": "host.oauth.obj.logo",
+            "description": "提供方标志按键与实际文件对应。"
+          },
+          {
+            "target_id": "host.discussion.obj_attachment",
+            "description": "有附件关联时可由 attachment_bkey 关联到文件。"
+          }
+        ]
+      },
+      "refs": [
+        "attach",
+        "provider",
+        "persist",
+        "inside",
+        "binary",
+        "files",
+        "blobSQL",
+        "blobFS",
+        "tenantFS",
+        "blobS3",
+        "s3scope",
+        "dbRemove",
+        "s3Remove",
+        "fileRemove",
+        "newValue",
+        "usingJob",
+        "oneRun"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.remove",
+      "fields": {
+        "subject": "清理顺序",
+        "layer": "任务",
+        "when": "停订环节可继续",
+        "effect": "逐个删除文件，清理评论表情、从属数据，再删站点。步骤出错中止，不保证外部状态可回滚。 任务内复用数据库事务的删除会随处理错误回滚，已完成的外部停订或文件删除不能据此推断已恢复。"
+      },
+      "refs": [
+        "remove",
+        "files",
+        "tables",
+        "purge",
+        "oneRun",
+        "usingJob",
+        "dbRemove",
+        "fileRemove",
+        "s3Remove",
+        "cancelled"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.completion",
+      "fields": {
+        "subject": "完成提醒",
+        "layer": "任务",
+        "when": "清理处理器已完成删除调用",
+        "effect": "需原预约含撤销键，且能解析所有者及其非空邮箱。找不到所有者不会阻止清理。 发送请求发生在外围任务提交之前。仅收到完成信不能独立证实站点与外部文件均已清理。"
+      },
+      "refs": [
+        "remove",
+        "complete",
+        "oneRun",
+        "completeSent",
+        "notice",
+        "deletionLetter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.completion",
+      "fields": {
+        "capability_id": "host.lifecycle.completion",
+        "context_id": "host.lifecycle.c.worker",
+        "object_id": "host.lifecycle.o.mail",
+        "entry": "站点删除完成邮件",
+        "before": "预约时间已到。",
+        "input": "删除完成时保存的站点名称和子域名",
+        "action": "在所有者邮箱核对站点删除完成通知。",
+        "after": "满足发送条件时产生完成通知。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "具备撤销键、所有者及邮箱",
+            "where": "发送任务",
+            "what": "发布完成邮件，带站点名称及子域名。"
+          },
+          {
+            "outcome": "empty",
+            "when": "所有者、邮箱或撤销键缺失",
+            "where": "发送任务",
+            "what": "不发布，清理结果不因此回退。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "由完成通知使用站点及收件人资料构建消息。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "使用本轮清理前取得的所有者。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.completion"
+        ]
+      },
+      "refs": [
+        "complete",
+        "remove",
+        "E_delete_account_completed_1",
+        "oneRun",
+        "completeSent",
+        "notice",
+        "deletionLetter"
+      ],
+      "gaps": [
+        "只能静态确认发布，不保证最终送达。",
+        "外部是否投递与删除事务是否最终提交需单独确认。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.purge",
+      "fields": {
+        "capability_id": "host.lifecycle.purge",
+        "context_id": "host.lifecycle.c.worker",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "到期清理任务",
+        "before": "预约时间已到。",
+        "input": "按时间排序的到期站点",
+        "action": "等待定时清理选中当前预约，依次处理订阅、文件和站点数据。",
+        "after": "清理成功后站点记录移除。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "全部清理步骤完成",
+            "where": "站点数据",
+            "what": "移除站点及关联记录，按条件触发完成邮件。"
+          },
+          {
+            "outcome": "pending",
+            "when": "前面仍有更早预约",
+            "where": "清理队列",
+            "what": "本轮只处理第一条，当前预约仍等待。"
+          },
+          {
+            "outcome": "failure",
+            "when": "停订失败且不是资源缺失",
+            "where": "任务",
+            "what": "本轮在删除文件前终止。"
+          },
+          {
+            "outcome": "partial",
+            "when": "部分文件已清或停订后后续步骤失败",
+            "where": "任务",
+            "what": "本轮中断，完成邮件未进入发布环节。 使用同一事务的数据库更改随任务返回错误回滚。若原域仍能打开，也不能据此确认外部停订或文件清理从未发生。"
+          },
+          {
+            "outcome": "partial",
+            "when": "S3 列表截断且返回空错误",
+            "where": "站点访问与存储",
+            "what": "可能继续删除站点却没有逐个清除对应外部文件，原站打不开不足以证明文件清理完成。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "read",
+            "detail": "每次只选最早到期项。"
+          },
+          {
+            "object_id": "host.lifecycle.o.subscription",
+            "access": "delete",
+            "detail": "有 Stripe 编号时尝试取消。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "清理前查届时所有者。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "delete",
+            "detail": "按租户删表情、附件、通知、投票、评论、帖子、标签、认证、回调、用户、计费等，最后删站点。"
+          },
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "read",
+            "detail": "查询本站当前绑定的外部订阅编号。"
+          },
+          {
+            "object_id": "host.lifecycle.o.file",
+            "access": "delete",
+            "detail": "按实际列出的键逐项清除。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "delete",
+            "detail": "删除站点行时一并移除预约信息。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清除本站成员。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除本站的邮箱验证记录。"
+          },
+          {
+            "object_id": "host.oauth.obj.binding",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清除本站的外部身份绑定。"
+          },
+          {
+            "object_id": "host.oauth.obj.config",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除本站的自定义认证配置。"
+          },
+          {
+            "object_id": "host.oauth.obj.system",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清理本站覆盖的系统方式状态，不代表删除实例配置。"
+          },
+          {
+            "object_id": "host.webhooks.o.hook",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除站点外发配置。"
+          },
+          {
+            "object_id": "host.billing.o.bill",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除本站账单绑定，外部订阅单独处理。"
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，按站点清理帖子。"
+          },
+          {
+            "object_id": "host.posts.ballot",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除该站点的投票。"
+          },
+          {
+            "object_id": "host.curation.o.link",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除本站帖子与标签关联。"
+          },
+          {
+            "object_id": "host.curation.o.tag",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，移除站点标签。"
+          },
+          {
+            "object_id": "host.discussion.obj_attachment",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清除本站附件关联行，实际文件单独跟踪。"
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清理本站评论和回复。"
+          },
+          {
+            "object_id": "host.discussion.obj_reaction",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，先经本站评论编号移除对应表情。"
+          },
+          {
+            "object_id": "host.notifications.obj_notice",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清理本站通知。"
+          },
+          {
+            "object_id": "host.notifications.obj_log",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清理本站提及通知记录。"
+          },
+          {
+            "object_id": "host.notifications.obj_sub",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，删除该站点帖子关注。"
+          },
+          {
+            "object_id": "host.notifications.obj_pref",
+            "access": "delete",
+            "detail": "任务清理并提交成功时，清理该站点的用户设置记录。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.expired",
+          "host.lifecycle.r.cancel",
+          "host.lifecycle.r.remove",
+          "host.lifecycle.r.completion",
+          "host.lifecycle.r.truncated"
+        ]
+      },
+      "refs": [
+        "scheduler",
+        "task",
+        "expired",
+        "remove",
+        "stripe",
+        "files",
+        "tables",
+        "purge",
+        "complete",
+        "bill",
+        "blobS3",
+        "s3scope",
+        "s3pass",
+        "wrap",
+        "notice",
+        "oneRun",
+        "usingJob",
+        "dbRemove",
+        "fileRemove",
+        "s3Remove",
+        "cancelled"
+      ],
+      "gaps": [
+        "未看到对 Paddle 的外部停订步骤，不能将 Stripe 行为泛化。站点移除不保证域名不能被重新注册。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.purge_reactions",
+      "fields": {
+        "from_id": "host.lifecycle.purge",
+        "to_id": "host.discussion.react",
+        "kind": "清除范围",
+        "reason": "整站删除先按评论号清除表情，再删该站评论。与保留评论及原有表情的个人注销路径不同。"
+      },
+      "refs": [
+        "tables",
+        "purge",
+        "after3_discussion_co189-207",
+        "after3_discussion_co229-248",
+        "after3_discussion_R64-78",
+        "after3_signin_U87_119",
+        "after3_signin_Reactions"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.purge_access",
+      "fields": {
+        "from_id": "host.lifecycle.purge",
+        "to_id": "host.oauth.providers",
+        "kind": "清除范围",
+        "reason": "整站删除清除本站认证配置和内置方式的本站覆盖。其他站点及实例级提供方配置不在该删除集。"
+      },
+      "refs": [
+        "tables",
+        "purge",
+        "after3_oauth_P41_67",
+        "after3_oauth_PS30_57",
+        "after3_oauth_M113_151",
+        "after3_oauth_S470_504"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.purge_members",
+      "fields": {
+        "from_id": "host.lifecycle.purge",
+        "to_id": "host.members.list",
+        "kind": "清除范围",
+        "reason": "站点清理移除本站成员数据。即使后续复用同一子域名，新站的成员表也按另一个站点编号查询。"
+      },
+      "refs": [
+        "tables",
+        "purge",
+        "persist",
+        "after3_members_scope",
+        "after3_members_match",
+        "after3_members_listResponse",
+        "after3_members_table"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.purge_asset",
+      "fields": {
+        "from_id": "host.lifecycle.purge",
+        "to_id": "host.discussion.viewimage",
+        "kind": "部分完成",
+        "reason": "使用文件系统或外部对象存储时，任务中途失败后清理已经完成的图片可能无法凭原键取得，即使站点仍存在。"
+      },
+      "refs": [
+        "oneRun",
+        "remove",
+        "files",
+        "fileRemove",
+        "s3Remove",
+        "after3_discussion_dFileView",
+        "after3_discussion_dPublicImages",
+        "after3_discussion_dFileSql"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [],
+  "notes": [
+    {
+      "tickets": [
+        "Q-0ea2e7e0cbf1bac4"
+      ],
+      "ids": [
+        "host.lifecycle.b.entry"
+      ],
+      "reason": "从建站输入重查浏览器初始申请；允许打开申请表时才产生本地值。"
+    },
+    {
+      "tickets": [
+        "Q-06458c08c3d3b814",
+        "Q-41af486eeccfb1d7",
+        "Q-491519f2e3e92c0c",
+        "Q-7515243cf5681dbd",
+        "Q-c1546dad7f53f41f",
+        "Q-c5d9708ac041b2a5",
+        "Q-c6c68f04568ea8ce",
+        "Q-0ba63b4246890952",
+        "Q-173b5fbc13c512da",
+        "Q-4cba6b3c6cf554ed",
+        "Q-5f047f0fd09b71f6",
+        "Q-76bed392616af7bc",
+        "Q-78108fa943ec8f4d",
+        "Q-7b0fac55b4c764ee",
+        "Q-bdcc981d1572e896",
+        "Q-d74378048ded82d2",
+        "Q-dd2f83729f4dcaf1",
+        "Q-ddfe581c6376a3fa",
+        "Q-e20cce319d8bd73c",
+        "Q-f35cb9d49d608e23"
+      ],
+      "ids": [
+        "host.lifecycle.o.file",
+        "host.lifecycle.r.remove",
+        "host.lifecycle.r.completion",
+        "host.lifecycle.b.completion",
+        "host.lifecycle.b.purge",
+        "host.lifecycle.after.purge_reactions",
+        "host.lifecycle.after.purge_access",
+        "host.lifecycle.after.purge_members",
+        "host.lifecycle.after.purge_asset"
+      ],
+      "reason": "按清理清单分别落实跨功能的删除对象，另从未引用的文件移除分支反查 SQL 事务、外部存储与发信的先后。同步使用的外部配置与已发出邮件不在清理结论内。"
+    }
+  ]
+}

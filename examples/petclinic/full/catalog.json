@@ -1,0 +1,7065 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-8efe2bab424ae0e62653",
+  "sources": {
+    "vetmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 66,
+      "end": 80,
+      "anchor": "<a class=\"dropdown-item\" routerLink=\"/vets\">"
+    },
+    "dvlistui": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 39,
+      "end": 45,
+      "anchor": "stream: () => this.vetService.getVets(),"
+    },
+    "dvrows": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.html",
+      "start": 37,
+      "end": 51,
+      "anchor": "@for (spec of vet.specialties; track spec) {"
+    },
+    "apidlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1595,
+      "end": 1601,
+      "anchor": "operationId: listVets"
+    },
+    "dvlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 55,
+      "end": 63,
+      "anchor": "public ResponseEntity<List<VetDto>> listVets() {"
+    },
+    "dvroutes": {
+      "repo": "client",
+      "path": "src/app/vets/vets.routes.ts",
+      "start": 30,
+      "end": 34,
+      "anchor": "{path: 'vets/:id/edit', component: VetEditComponent, resolve: {vet: VetResolver, specs: SpecResolver}}"
+    },
+    "dvget": {
+      "repo": "client",
+      "path": "src/app/vets/vet-resolver.ts",
+      "start": 34,
+      "end": 36,
+      "anchor": "return this.vetService.getVetById(Number(route.paramMap.get('id')));"
+    },
+    "dvgetopts": {
+      "repo": "client",
+      "path": "src/app/specialties/spec-resolver.ts",
+      "start": 34,
+      "end": 36,
+      "anchor": "return this.specialtyService.getSpecialties();"
+    },
+    "apidget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1680,
+      "end": 1686,
+      "anchor": "operationId: getVet"
+    },
+    "dvread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 65,
+      "end": 73,
+      "anchor": "public ResponseEntity<VetDto> getVet(Integer vetId)  {"
+    },
+    "dvrel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Vet.java",
+      "start": 36,
+      "end": 39,
+      "anchor": "@JoinTable(name = \"vet_specialties\", joinColumns = @JoinColumn(name = \"vet_id\"),"
+    },
+    "dvoptions": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 65,
+      "end": 71,
+      "anchor": "<option [value]=\"spec.id\">{{ spec.name }}</option>"
+    },
+    "dvaddopts": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 46,
+      "end": 52,
+      "anchor": "stream: () => this.specialtyService.getSpecialties(),"
+    },
+    "dvadd": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 61,
+      "end": 68,
+      "anchor": "await firstValueFrom(this.vetService.addVet(vet));"
+    },
+    "apidadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1629,
+      "end": 1635,
+      "anchor": "operationId: addVet"
+    },
+    "dvcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 75,
+      "end": 87,
+      "anchor": "public ResponseEntity<VetDto> addVet(VetDto vetDto) {"
+    },
+    "dvmulti": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.html",
+      "start": 65,
+      "end": 73,
+      "anchor": "<mat-select [compareWith]=\"compareSpecFn\" id=\"spec\" [formField]=\"vetForm.specialties\" multiple>"
+    },
+    "dvedit": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "start": 55,
+      "end": 64,
+      "anchor": "await firstValueFrom(this.vetService.updateVet(vet.id, vet));"
+    },
+    "apidedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1733,
+      "end": 1739,
+      "anchor": "operationId: updateVet"
+    },
+    "dvupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 89,
+      "end": 108,
+      "anchor": "public ResponseEntity<VetDto> updateVet(Integer vetId,VetDto vetDto)  {"
+    },
+    "dvremove": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 50,
+      "end": 54,
+      "anchor": "next: () => this.vets.update(vets => vets.filter(currentItem => currentItem.id !== vet.id)),"
+    },
+    "apiddel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1793,
+      "end": 1799,
+      "anchor": "operationId: deleteVet"
+    },
+    "dvdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 110,
+      "end": 120,
+      "anchor": "public ResponseEntity<VetDto> deleteVet(Integer vetId) {"
+    },
+    "dictmenu": {
+      "repo": "client",
+      "path": "src/app/app.component.html",
+      "start": 84,
+      "end": 94,
+      "anchor": "<a class=\"nav-link\" routerLink=\"/pettypes\" routerLinkActive=\"active\" title=\"pettypes\">"
+    },
+    "dsload": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 41,
+      "end": 47,
+      "anchor": "stream: () => this.specService.getSpecialties(),"
+    },
+    "dsrow": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "start": 35,
+      "end": 43,
+      "anchor": "<input [id]=element_id [readonly]=\"true\" type=\"text\" class=\"form-control\" [value]=\"specialty.name\" />"
+    },
+    "apislist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1344,
+      "end": 1350,
+      "anchor": "operationId: listSpecialties"
+    },
+    "dslist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 52,
+      "end": 61,
+      "anchor": "public ResponseEntity<List<SpecialtyDto>> listSpecialties() {"
+    },
+    "dsroutes": {
+      "repo": "client",
+      "path": "src/app/specialties/specialties.routes.ts",
+      "start": 27,
+      "end": 32,
+      "anchor": "{path: 'specialties/:id/edit', component: SpecialtyEditComponent}"
+    },
+    "dsget": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 44,
+      "end": 54,
+      "anchor": "stream: ({ params }) => this.specialtyService.getSpecialtyById(params),"
+    },
+    "apisget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1428,
+      "end": 1434,
+      "anchor": "operationId: getSpecialty"
+    },
+    "dsread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 63,
+      "end": 71,
+      "anchor": "public ResponseEntity<SpecialtyDto> getSpecialty(Integer specialtyId) {"
+    },
+    "dsform": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "start": 48,
+      "end": 58,
+      "anchor": "<app-specialty-add (newSpeciality)=\"onNewSpecialty($event)\">...</app-specialty-add>"
+    },
+    "dsadd": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-add/specialty-add.component.ts",
+      "start": 45,
+      "end": 53,
+      "anchor": "this.specialtyService.addSpecialty({ name: this.speciality().name } as Specialty)"
+    },
+    "dsappend": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 60,
+      "end": 66,
+      "anchor": "this.specialties.update(specialties => [...specialties, newSpecialty]);"
+    },
+    "apisadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1377,
+      "end": 1383,
+      "anchor": "operationId: addSpecialty"
+    },
+    "dscreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 73,
+      "end": 81,
+      "anchor": "public ResponseEntity<SpecialtyDto> addSpecialty(SpecialtyDto specialtyDto) {"
+    },
+    "dsedit": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 66,
+      "end": 73,
+      "anchor": "await firstValueFrom(this.specialtyService.updateSpecialty(specialty.id, specialty));"
+    },
+    "apisedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1481,
+      "end": 1487,
+      "anchor": "operationId: updateSpecialty"
+    },
+    "dsupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 83,
+      "end": 93,
+      "anchor": "public ResponseEntity<SpecialtyDto> updateSpecialty(Integer specialtyId, SpecialtyDto specialtyDto) {"
+    },
+    "dsremove": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 53,
+      "end": 57,
+      "anchor": "next: () => this.specialties.update(specialties => specialties.filter(currentItem => currentItem.id !== specialty.id)),"
+    },
+    "apisdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1541,
+      "end": 1547,
+      "anchor": "operationId: deleteSpecialty"
+    },
+    "dsdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 95,
+      "end": 105,
+      "anchor": "public ResponseEntity<SpecialtyDto> deleteSpecialty(Integer specialtyId) {"
+    },
+    "dsdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataSpecialtyRepositoryImpl.java",
+      "start": 36,
+      "end": 42,
+      "anchor": "this.em.createNativeQuery(\"DELETE FROM vet_specialties WHERE specialty_id=\" + specId).executeUpdate();"
+    },
+    "dtload": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 19,
+      "end": 25,
+      "anchor": "stream: () => this.pettypeService.getPetTypes(),"
+    },
+    "dtrow": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "start": 35,
+      "end": 43,
+      "anchor": "<input [id]=element_id [readonly]=\"true\" type=\"text\" class=\"form-control\" [value]=\"pettype.name\" />"
+    },
+    "apitlist": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 586,
+      "end": 592,
+      "anchor": "operationId: listPetTypes"
+    },
+    "dtlist": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 50,
+      "end": 58,
+      "anchor": "public ResponseEntity<List<PetTypeDto>> listPetTypes() {"
+    },
+    "ptypeopt": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 70,
+      "end": 76,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "dtroutes": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettypes.routes.ts",
+      "start": 28,
+      "end": 32,
+      "anchor": "{path: 'pettypes/add', component: PettypeAddComponent},"
+    },
+    "dtget": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 44,
+      "end": 54,
+      "anchor": "stream: ({ params }) => this.pettypeService.getPetTypeById(params),"
+    },
+    "apitget": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 670,
+      "end": 676,
+      "anchor": "operationId: getPetType"
+    },
+    "dtread": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 60,
+      "end": 68,
+      "anchor": "public ResponseEntity<PetTypeDto> getPetType(Integer petTypeId) {"
+    },
+    "dtform": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "start": 48,
+      "end": 58,
+      "anchor": "<app-pettype-add (newPetType)=\"onNewPettype($event)\">...</app-pettype-add>"
+    },
+    "dtadd": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-add/pettype-add.component.ts",
+      "start": 26,
+      "end": 33,
+      "anchor": "this.pettypeService.addPetType({ id: null, name: this.pettype().name })"
+    },
+    "dtappend": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 38,
+      "end": 44,
+      "anchor": "this.pettypes.update(pettypes => [...pettypes, newPetType]);"
+    },
+    "apitadd": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 619,
+      "end": 625,
+      "anchor": "operationId: addPetType"
+    },
+    "dtcreate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 70,
+      "end": 78,
+      "anchor": "public ResponseEntity<PetTypeDto> addPetType(PetTypeFieldsDto petTypeFieldsDto) {"
+    },
+    "dtedit": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 63,
+      "end": 70,
+      "anchor": "await firstValueFrom(this.pettypeService.updatePetType(pettype.id, pettype));"
+    },
+    "apitedit": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 723,
+      "end": 729,
+      "anchor": "operationId: updatePetType"
+    },
+    "dtupdate": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 80,
+      "end": 90,
+      "anchor": "public ResponseEntity<PetTypeDto> updatePetType(Integer petTypeId, PetTypeDto petTypeDto) {"
+    },
+    "dtremove": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 31,
+      "end": 35,
+      "anchor": "next: () => this.pettypes.update(pettypes => pettypes.filter(currentItem => currentItem.id !== pettype.id)),"
+    },
+    "apitdel": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 783,
+      "end": 789,
+      "anchor": "operationId: deletePetType"
+    },
+    "dtdelete": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 92,
+      "end": 102,
+      "anchor": "public ResponseEntity<PetTypeDto> deletePetType(Integer petTypeId) {"
+    },
+    "dtdep": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetTypeRepositoryImpl.java",
+      "start": 40,
+      "end": 53,
+      "anchor": "List<Pet> pets = this.em.createQuery(\"SELECT pet FROM Pet pet WHERE type.id=\" + petTypeId).getResultList();"
+    },
+    "dvhome": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 75,
+      "end": 77,
+      "anchor": "this.router.navigate(['/vets']);"
+    },
+    "dvnext": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 61,
+      "end": 67,
+      "anchor": "this.router.navigate(['/vets', vet.id, 'edit']);"
+    },
+    "dvback": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "start": 70,
+      "end": 76,
+      "anchor": "this.router.navigate(['/vets']);"
+    },
+    "dsback": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 80,
+      "end": 82,
+      "anchor": "this.router.navigate(['/specialties']);"
+    },
+    "oactions": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "start": 49,
+      "end": 55,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addPet(owner())\">Add New Pet</button>"
+    },
+    "onext": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 59,
+      "end": 65,
+      "anchor": "this.router.navigate(['/owners', owner.id, 'pets', 'add']);"
+    },
+    "oroutes": {
+      "repo": "client",
+      "path": "src/app/owners/owners.routes.ts",
+      "start": 30,
+      "end": 36,
+      "anchor": "{path: 'owners/:id', component: OwnerDetailComponent},"
+    },
+    "ptypes": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 54,
+      "end": 62,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "dtback": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 80,
+      "end": 82,
+      "anchor": "this.router.navigate(['/pettypes']);"
+    },
+    "binding": {
+      "repo": "client",
+      "path": "src/app/app.config.ts",
+      "start": 37,
+      "end": 43,
+      "anchor": "provideRouter(routes, withComponentInputBinding()),"
+    },
+    "routes": {
+      "repo": "client",
+      "path": "src/app/app.routes.ts",
+      "start": 33,
+      "end": 42,
+      "anchor": "...pettypesRoutes,"
+    },
+    "error": {
+      "repo": "client",
+      "path": "src/app/error.service.ts",
+      "start": 48,
+      "end": 65,
+      "anchor": "const errorsHeader = error.headers.get('errors');"
+    },
+    "resource": {
+      "repo": "client",
+      "path": "src/app/utils/resource-utils.ts",
+      "start": 7,
+      "end": 20,
+      "anchor": "return resource.hasValue() ? (resource.value() as T) : fallback;"
+    },
+    "prod": {
+      "repo": "client",
+      "path": "src/environments/environment.prod.ts",
+      "start": 23,
+      "end": 25,
+      "anchor": "REST_API_URL: 'http://localhost:9966/petclinic/api/'"
+    },
+    "dev": {
+      "repo": "client",
+      "path": "src/environments/environment.ts",
+      "start": 24,
+      "end": 26,
+      "anchor": "REST_API_URL: 'http://localhost:9966/petclinic/api/'"
+    },
+    "config": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 15,
+      "end": 32,
+      "anchor": "spring.profiles.active=h2,spring-data-jpa"
+    },
+    "security": {
+      "repo": "service",
+      "path": "src/main/resources/application.properties",
+      "start": 50,
+      "end": 52,
+      "anchor": "petclinic.security.enable=false"
+    },
+    "secOn": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 18,
+      "end": 21,
+      "anchor": "@EnableMethodSecurity(prePostEnabled = true) // Enable @PreAuthorize method-level security"
+    },
+    "basic": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java",
+      "start": 34,
+      "end": 42,
+      "anchor": ".anyRequest().authenticated())"
+    },
+    "secOff": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java",
+      "start": 15,
+      "end": 26,
+      "anchor": ".anyRequest().permitAll()"
+    },
+    "roles": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/security/Roles.java",
+      "start": 5,
+      "end": 10,
+      "anchor": "public final String VET_ADMIN = \"ROLE_VET_ADMIN\";"
+    },
+    "viol": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 97,
+      "end": 107,
+      "anchor": "HttpStatus status = HttpStatus.NOT_FOUND;"
+    },
+    "invalid": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 117,
+      "end": 126,
+      "anchor": "HttpStatus status = HttpStatus.BAD_REQUEST;"
+    },
+    "fields": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 130,
+      "end": 147,
+      "anchor": "detail.setProperty(\"schemaValidationErrors\", schemaValidationErrors);"
+    },
+    "exception": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 80,
+      "end": 86,
+      "anchor": "HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;"
+    },
+    "detail": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java",
+      "start": 63,
+      "end": 70,
+      "anchor": "problemDetail.setProperty(\"schemaValidationErrors\", List.<ValidationMessageDto>of());"
+    },
+    "loc": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java",
+      "start": 12,
+      "end": 15,
+      "anchor": ".path(\"/api/{collection}/{id}\").buildAndExpand(collection, id).getPath();"
+    },
+    "vetService": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 101,
+      "end": 122,
+      "anchor": "return findEntityById(() -> vetRepository.findById(id));"
+    },
+    "specService": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 170,
+      "end": 191,
+      "anchor": "return findEntityById(() -> specialtyRepository.findById(specialtyId));"
+    },
+    "typeService": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 146,
+      "end": 167,
+      "anchor": "return findEntityById(() -> petTypeRepository.findById(petTypeId));"
+    },
+    "specLookup": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 251,
+      "end": 254,
+      "anchor": "return findEntityById(() -> specialtyRepository.findSpecialtiesByNameIn(names));"
+    },
+    "lookup": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 257,
+      "end": 263,
+      "anchor": "} catch (ObjectRetrievalFailureException | EmptyResultDataAccessException e) {"
+    },
+    "savePet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java",
+      "start": 212,
+      "end": 216,
+      "anchor": "pet.setType(findPetTypeById(pet.getType().getId()));"
+    },
+    "svcVet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicService.java",
+      "start": 51,
+      "end": 55,
+      "anchor": "Vet findVetById(int id) throws DataAccessException;"
+    },
+    "svcDict": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/service/ClinicService.java",
+      "start": 63,
+      "end": 73,
+      "anchor": "PetType findPetTypeById(int petTypeId);"
+    },
+    "vetSeed": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/data.sql",
+      "start": 2,
+      "end": 8,
+      "anchor": "INSERT INTO vets (first_name, last_name) VALUES"
+    },
+    "specSeed": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/data.sql",
+      "start": 11,
+      "end": 22,
+      "anchor": "INSERT INTO vet_specialties (vet_id, specialty_id) VALUES"
+    },
+    "typeSeed": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/data.sql",
+      "start": 25,
+      "end": 31,
+      "anchor": "INSERT INTO types (name) VALUES"
+    },
+    "hVet": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 1,
+      "end": 7,
+      "anchor": "CREATE TABLE IF NOT EXISTS vets ("
+    },
+    "hSpec": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 9,
+      "end": 14,
+      "anchor": "CREATE TABLE IF NOT EXISTS specialties ("
+    },
+    "hJoin": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 16,
+      "end": 22,
+      "anchor": "CREATE TABLE IF NOT EXISTS vet_specialties ("
+    },
+    "hType": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 24,
+      "end": 29,
+      "anchor": "CREATE TABLE IF NOT EXISTS types ("
+    },
+    "hPet": {
+      "repo": "service",
+      "path": "src/main/resources/db/h2/schema.sql",
+      "start": 42,
+      "end": 59,
+      "anchor": "FOREIGN KEY (type_id) REFERENCES types(id) ON DELETE CASCADE"
+    },
+    "hsqlJoin": {
+      "repo": "service",
+      "path": "src/main/resources/db/hsqldb/schema.sql",
+      "start": 25,
+      "end": 30,
+      "anchor": "ALTER TABLE vet_specialties ADD CONSTRAINT fk_vet_specialties_vets FOREIGN KEY (vet_id) REFERENCES vets (id);"
+    },
+    "hsqlPet": {
+      "repo": "service",
+      "path": "src/main/resources/db/hsqldb/schema.sql",
+      "start": 48,
+      "end": 65,
+      "anchor": "ALTER TABLE pets ADD CONSTRAINT fk_pets_types FOREIGN KEY (type_id) REFERENCES types (id);"
+    },
+    "myJoin": {
+      "repo": "service",
+      "path": "src/main/resources/db/mysql/schema.sql",
+      "start": 14,
+      "end": 19,
+      "anchor": "FOREIGN KEY (vet_id) REFERENCES vets(id),"
+    },
+    "myPet": {
+      "repo": "service",
+      "path": "src/main/resources/db/mysql/schema.sql",
+      "start": 38,
+      "end": 54,
+      "anchor": "FOREIGN KEY (type_id) REFERENCES types(id)"
+    },
+    "pgJoin": {
+      "repo": "service",
+      "path": "src/main/resources/db/postgres/schema.sql",
+      "start": 14,
+      "end": 17,
+      "anchor": "specialty_id INT NOT NULL REFERENCES specialties (id),"
+    },
+    "pgPet": {
+      "repo": "service",
+      "path": "src/main/resources/db/postgres/schema.sql",
+      "start": 36,
+      "end": 50,
+      "anchor": "type_id    INT NOT NULL REFERENCES types (id),"
+    },
+    "id": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+      "start": 32,
+      "end": 46,
+      "anchor": "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+    },
+    "named": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+      "start": 31,
+      "end": 36,
+      "anchor": "@NotBlank"
+    },
+    "person": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Person.java",
+      "start": 28,
+      "end": 37,
+      "anchor": "@NotBlank"
+    },
+    "sorted": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Vet.java",
+      "start": 53,
+      "end": 61,
+      "anchor": "sortedSpecs.sort(Comparator.comparing(Specialty::getName, String.CASE_INSENSITIVE_ORDER));"
+    },
+    "vetSet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Vet.java",
+      "start": 64,
+      "end": 74,
+      "anchor": "getSpecialtiesInternal().clear();"
+    },
+    "typeModel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/PetType.java",
+      "start": 25,
+      "end": 27,
+      "anchor": "@Table(name = \"types\")"
+    },
+    "specModel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Specialty.java",
+      "start": 26,
+      "end": 28,
+      "anchor": "@Table(name = \"specialties\")"
+    },
+    "vetMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/VetMapper.java",
+      "start": 14,
+      "end": 23,
+      "anchor": "Vet toVet(VetDto vetDto);"
+    },
+    "specMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/SpecialtyMapper.java",
+      "start": 12,
+      "end": 20,
+      "anchor": "Specialty toSpecialty(SpecialtyDto specialtyDto);"
+    },
+    "typeMap": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/mapper/PetTypeMapper.java",
+      "start": 15,
+      "end": 26,
+      "anchor": "PetType toPetType(PetTypeFieldsDto petTypeFieldsDto);"
+    },
+    "vetRepo": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/VetRepository.java",
+      "start": 40,
+      "end": 46,
+      "anchor": "Collection<Vet> findAll() throws DataAccessException;"
+    },
+    "specRepo": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/SpecialtyRepository.java",
+      "start": 31,
+      "end": 41,
+      "anchor": "List<Specialty> findSpecialtiesByNameIn(Set<String> names);"
+    },
+    "typeRepo": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/PetTypeRepository.java",
+      "start": 29,
+      "end": 39,
+      "anchor": "PetType findById(int id) throws DataAccessException;"
+    },
+    "vetSpring": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataVetRepository.java",
+      "start": 30,
+      "end": 31,
+      "anchor": "public interface SpringDataVetRepository extends VetRepository, Repository<Vet, Integer> {"
+    },
+    "specSpring": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataSpecialtyRepository.java",
+      "start": 30,
+      "end": 31,
+      "anchor": "public interface SpringDataSpecialtyRepository extends SpecialtyRepository, Repository<Specialty, Integer>, SpecialtyRepositoryOverride {"
+    },
+    "typeSpring": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetTypeRepository.java",
+      "start": 29,
+      "end": 30,
+      "anchor": "public interface SpringDataPetTypeRepository extends PetTypeRepository, Repository<PetType, Integer>, PetTypeRepositoryOverride {"
+    },
+    "specOverride": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpecialtyRepositoryOverride.java",
+      "start": 27,
+      "end": 30,
+      "anchor": "void delete(Specialty specialty);"
+    },
+    "typeOverride": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/PetTypeRepositoryOverride.java",
+      "start": 27,
+      "end": 30,
+      "anchor": "void delete(PetType petType);"
+    },
+    "vetJpa": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVetRepositoryImpl.java",
+      "start": 45,
+      "end": 61,
+      "anchor": "return this.em.createQuery(\"SELECT vet FROM Vet vet\").getResultList();"
+    },
+    "vetJpaDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaVetRepositoryImpl.java",
+      "start": 65,
+      "end": 67,
+      "anchor": "this.em.remove(this.em.contains(vet) ? vet : this.em.merge(vet));"
+    },
+    "specJpa": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaSpecialtyRepositoryImpl.java",
+      "start": 45,
+      "end": 60,
+      "anchor": "final String jpql = \"SELECT s FROM Specialty s WHERE s.name IN :names\";"
+    },
+    "specJpaDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaSpecialtyRepositoryImpl.java",
+      "start": 64,
+      "end": 77,
+      "anchor": "this.em.createNativeQuery(\"DELETE FROM vet_specialties WHERE specialty_id=\" + specId).executeUpdate();"
+    },
+    "typeJpa": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetTypeRepositoryImpl.java",
+      "start": 45,
+      "end": 61,
+      "anchor": "return this.em.createQuery(\"SELECT ptype FROM PetType ptype\").getResultList();"
+    },
+    "typeJpaDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetTypeRepositoryImpl.java",
+      "start": 75,
+      "end": 88,
+      "anchor": "List<Pet> pets = this.em.createQuery(\"SELECT pet FROM Pet pet WHERE type.id=\" + petTypeId).getResultList();"
+    },
+    "vetJdbc": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java",
+      "start": 75,
+      "end": 90,
+      "anchor": "\"SELECT id, first_name, last_name FROM vets ORDER BY last_name,first_name\","
+    },
+    "vetJdbcGet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java",
+      "start": 129,
+      "end": 137,
+      "anchor": "vet.addSpecialty(specialty);"
+    },
+    "vetJdbcSave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java",
+      "start": 140,
+      "end": 150,
+      "anchor": "Number newKey = this.insertVet.executeAndReturnKey(parameterSource);"
+    },
+    "vetJdbcDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java",
+      "start": 154,
+      "end": 169,
+      "anchor": "this.namedParameterJdbcTemplate.update(\"DELETE FROM vet_specialties WHERE vet_id=:id\", params);"
+    },
+    "specJdbc": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java",
+      "start": 58,
+      "end": 70,
+      "anchor": "\"SELECT id, name FROM specialties WHERE id= :id\","
+    },
+    "specJdbcNames": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java",
+      "start": 73,
+      "end": 88,
+      "anchor": "String sql = \"SELECT id, name FROM specialties WHERE specialties.name IN (:names)\";"
+    },
+    "specJdbcSave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java",
+      "start": 92,
+      "end": 108,
+      "anchor": "Number newKey = this.insertSpecialty.executeAndReturnKey(parameterSource);"
+    },
+    "specJdbcDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java",
+      "start": 113,
+      "end": 118,
+      "anchor": "this.namedParameterJdbcTemplate.update(\"DELETE FROM vet_specialties WHERE specialty_id=:id\", params);"
+    },
+    "typeJdbc": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java",
+      "start": 63,
+      "end": 75,
+      "anchor": "\"SELECT id, name FROM types WHERE id= :id\","
+    },
+    "typeJdbcSave": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java",
+      "start": 95,
+      "end": 111,
+      "anchor": "Number newKey = this.insertPetType.executeAndReturnKey(parameterSource);"
+    },
+    "typeJdbcDel": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java",
+      "start": 115,
+      "end": 130,
+      "anchor": "query(\"SELECT pets.id, name, birth_date, type_id, owner_id FROM pets WHERE type_id=:id\","
+    },
+    "typeJdbcEnd": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java",
+      "start": 134,
+      "end": 141,
+      "anchor": "this.namedParameterJdbcTemplate.update(\"DELETE FROM pets WHERE id=:id\", petParams);"
+    },
+    "vetShape": {
+      "repo": "client",
+      "path": "src/app/vets/vet.ts",
+      "start": 25,
+      "end": 29,
+      "anchor": "export interface Vet {"
+    },
+    "specShape": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.ts",
+      "start": 23,
+      "end": 25,
+      "anchor": "export interface Specialty {"
+    },
+    "typeShape": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.ts",
+      "start": 23,
+      "end": 25,
+      "anchor": "export interface PetType {"
+    },
+    "vetSchema": {
+      "repo": "client",
+      "path": "src/app/vets/vet-form.ts",
+      "start": 4,
+      "end": 11,
+      "anchor": "pattern(path.firstName, /^[\\p{L}]+([ '-][\\p{L}]+){0,2}$/u);"
+    },
+    "typeSchema": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-form.ts",
+      "start": 4,
+      "end": 8,
+      "anchor": "pattern(path.name, /^[\\p{L}][\\p{L}\\s\\-']{0,79}$/u);"
+    },
+    "specSchema": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-form.ts",
+      "start": 4,
+      "end": 8,
+      "anchor": "pattern(path.name, /^[\\p{L}][\\p{L}\\s\\-&/]{0,79}$/u);"
+    },
+    "vetNew": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 21,
+      "end": 30,
+      "anchor": "<form id=\"vet\" [formRoot]=\"vetForm\">"
+    },
+    "vetFirst": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 30,
+      "end": 37,
+      "anchor": "@case ('pattern') { First name may only contain letters, optionally separated by spaces, hyphens or apostrophes }"
+    },
+    "vetLast": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 46,
+      "end": 56,
+      "anchor": "@case ('pattern') { Last name may only contain letters, optionally separated by spaces, hyphens or apostrophes }"
+    },
+    "vetSend": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.html",
+      "start": 75,
+      "end": 78,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"vetForm().invalid()\">Save Vet</button>"
+    },
+    "vetErr": {
+      "repo": "client",
+      "path": "src/app/vets/vet-add/vet-add.component.ts",
+      "start": 51,
+      "end": 56,
+      "anchor": "() => this.submitError() ?? resourceErrorMessage(this.specialtiesResource)"
+    },
+    "vetForm": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.html",
+      "start": 21,
+      "end": 37,
+      "anchor": "<input type=\"text\" class=\"form-control\" id=\"firstName\" [formField]=\"vetForm.firstName\" [class.is-valid]=\"vetForm.firstName().dirty() && vetForm.firstName().valid()\" [class.is-invalid]=\"vetForm.firstName().dirty() && vetForm.firstName().invalid()\" />"
+    },
+    "vetSurname": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.html",
+      "start": 46,
+      "end": 56,
+      "anchor": "@case ('pattern') { Last name may only contain letters, optionally separated by spaces, hyphens or apostrophes }"
+    },
+    "vetChange": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.html",
+      "start": 77,
+      "end": 80,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"vetForm().invalid()\">Save Vet</button>"
+    },
+    "vetFill": {
+      "repo": "client",
+      "path": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "start": 44,
+      "end": 52,
+      "anchor": "return { firstName, lastName, specialties: [...specialties] };"
+    },
+    "vetTitle": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.html",
+      "start": 22,
+      "end": 31,
+      "anchor": "@if (errorMessage()) {"
+    },
+    "vetBtns": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.html",
+      "start": 57,
+      "end": 62,
+      "anchor": "<button class=\"btn btn-secondary\" (click)=\"addVet()\">Add Vet</button>"
+    },
+    "vetAlert": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 44,
+      "end": 48,
+      "anchor": "readonly errorMessage = computed(() => this.deleteError() ?? resourceErrorMessage(this.vetsResource));"
+    },
+    "vetHome": {
+      "repo": "client",
+      "path": "src/app/vets/vet-list/vet-list.component.ts",
+      "start": 57,
+      "end": 58,
+      "anchor": "this.router.navigate(['/welcome']);"
+    },
+    "typeNew": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-add/pettype-add.component.html",
+      "start": 21,
+      "end": 37,
+      "anchor": "<input id=\"name\" class=\"form-control\" type=\"text\" [formField]=\"pettypeForm.name\" [class.is-valid]=\"pettypeForm.name().dirty() && pettypeForm.name().valid()\" [class.is-invalid]=\"pettypeForm.name().dirty() && pettypeForm.name().invalid()\" />"
+    },
+    "typeSend": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-add/pettype-add.component.html",
+      "start": 43,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"pettypeForm().invalid()\">Save</button>"
+    },
+    "typeInit": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-add/pettype-add.component.ts",
+      "start": 17,
+      "end": 23,
+      "anchor": "private readonly pettype = signal({ name: '' });"
+    },
+    "typeForm": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.html",
+      "start": 21,
+      "end": 37,
+      "anchor": "<input id=\"name\" class=\"form-control\" type=\"text\" [formField]=\"pettypeForm.name\" [class.is-valid]=\"pettypeForm.name().dirty() && pettypeForm.name().valid()\" [class.is-invalid]=\"pettypeForm.name().dirty() && pettypeForm.name().invalid()\" />"
+    },
+    "typeChange": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.html",
+      "start": 43,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"pettypeForm().invalid()\">Update</button>"
+    },
+    "typeErr": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "start": 76,
+      "end": 78,
+      "anchor": "() => this.submitError() ?? resourceErrorMessage(this.pettypeResource)"
+    },
+    "typeTitle": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "start": 22,
+      "end": 29,
+      "anchor": "@if (errorMessage()) {"
+    },
+    "typeAlert": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 25,
+      "end": 29,
+      "anchor": "readonly errorMessage = computed(() => this.deleteError() ?? resourceErrorMessage(this.pettypesResource));"
+    },
+    "typeNext": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "start": 47,
+      "end": 52,
+      "anchor": "this.router.navigate(['/pettypes', updatedPetType.id, 'edit']);"
+    },
+    "specNew": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-add/specialty-add.component.html",
+      "start": 3,
+      "end": 19,
+      "anchor": "<input id=\"name\" class=\"form-control\" type=\"text\" [formField]=\"specialityForm.name\" [class.is-valid]=\"specialityForm.name().dirty() && specialityForm.name().valid()\" [class.is-invalid]=\"specialityForm.name().dirty() && specialityForm.name().invalid()\" />"
+    },
+    "specSend": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-add/specialty-add.component.html",
+      "start": 25,
+      "end": 27,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"specialityForm().invalid()\">Save</button>"
+    },
+    "specInit": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-add/specialty-add.component.ts",
+      "start": 35,
+      "end": 42,
+      "anchor": "private readonly speciality = signal({ name: '' });"
+    },
+    "specForm": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.html",
+      "start": 21,
+      "end": 37,
+      "anchor": "<input id=\"name\" class=\"form-control\" type=\"text\" [formField]=\"specialtyForm.name\" [class.is-valid]=\"specialtyForm.name().dirty() && specialtyForm.name().valid()\" [class.is-invalid]=\"specialtyForm.name().dirty() && specialtyForm.name().invalid()\" />"
+    },
+    "specChange": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.html",
+      "start": 43,
+      "end": 45,
+      "anchor": "<button class=\"btn btn-secondary\" type=\"submit\" [disabled]=\"specialtyForm().invalid()\">Update</button>"
+    },
+    "specErr": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "start": 56,
+      "end": 59,
+      "anchor": "() => this.submitError() ?? resourceErrorMessage(this.specialtyResource)"
+    },
+    "specTitle": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "start": 22,
+      "end": 29,
+      "anchor": "@if (errorMessage()) {"
+    },
+    "specAlert": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 47,
+      "end": 51,
+      "anchor": "readonly errorMessage = computed(() => this.deleteError() ?? resourceErrorMessage(this.specialtiesResource));"
+    },
+    "specNext": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "start": 69,
+      "end": 74,
+      "anchor": "this.router.navigate(['/specialties', updatedSpecialty.id, 'edit']);"
+    },
+    "ownerFetch": {
+      "repo": "client",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "start": 43,
+      "end": 53,
+      "anchor": "stream: ({params}) => this.ownerService.getOwnerById(params)"
+    },
+    "ownerRole": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 88,
+      "end": 95,
+      "anchor": "Owner owner = this.clinicService.findOwnerById(ownerId);"
+    },
+    "petTypeBind": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "start": 137,
+      "end": 152,
+      "anchor": "pet.getType().setName(null);"
+    },
+    "updatePet": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetRestControllerV1.java",
+      "start": 73,
+      "end": 84,
+      "anchor": "currentPet.setType(petMapper.toPetType(petDto.getType()));"
+    },
+    "petResource": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 69,
+      "end": 76,
+      "anchor": "readonly petTypes = computed(() => valueOrDefault(this.petTypesResource, [] as PetType[]));"
+    },
+    "petSubmit": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.ts",
+      "start": 80,
+      "end": 93,
+      "anchor": "type: this.petTypes().find(petType => String(petType.id) === typeId)"
+    },
+    "petReq": {
+      "repo": "client",
+      "path": "src/app/pets/pet-add/pet-add.component.html",
+      "start": 77,
+      "end": 92,
+      "anchor": "@case ('required') { Pet type is required }"
+    },
+    "petEditLoad": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 56,
+      "end": 66,
+      "anchor": "stream: () => this.petTypeService.getPetTypes(),"
+    },
+    "petEditFill": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 77,
+      "end": 86,
+      "anchor": "return { name, birthDate, typeId: type ? String(type.id) : '' };"
+    },
+    "petEditSave": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "start": 92,
+      "end": 103,
+      "anchor": "type: this.petTypes().find(petType => String(petType.id) === typeId)"
+    },
+    "petEditUI": {
+      "repo": "client",
+      "path": "src/app/pets/pet-edit/pet-edit.component.html",
+      "start": 70,
+      "end": 86,
+      "anchor": "<option [value]=\"petType.id\">{{ petType.name }}</option>"
+    },
+    "petLink": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+      "start": 41,
+      "end": 50,
+      "anchor": "@JoinColumn(name = \"type_id\")"
+    },
+    "vetFirstApi": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2222,
+      "end": 2229,
+      "anchor": "pattern: \"^[\\\\p{L}]+([ '-][\\\\p{L}]+){0,2}$\""
+    },
+    "vetLastApi": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2230,
+      "end": 2237,
+      "anchor": "pattern: \"^[\\\\p{L}]+([ '-][\\\\p{L}]+){0,2}\\\\.?$\""
+    },
+    "vetRequired": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2238,
+      "end": 2247,
+      "anchor": "required:"
+    },
+    "vetId": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2248,
+      "end": 2267,
+      "anchor": "readOnly: true"
+    },
+    "specId": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1968,
+      "end": 1980,
+      "anchor": "readOnly: true"
+    },
+    "specName": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1981,
+      "end": 1991,
+      "anchor": "pattern: \"^[\\\\p{L}][\\\\p{L}\\\\s\\\\-&/]{0,79}$\""
+    },
+    "typeId": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2330,
+      "end": 2345,
+      "anchor": "minimum: 0"
+    },
+    "typeName": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 2315,
+      "end": 2329,
+      "anchor": "pattern: \"^[\\\\p{L}][\\\\p{L}\\\\s\\\\-']{0,79}$\""
+    },
+    "vetUrl": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 38,
+      "end": 45,
+      "anchor": "entityUrl = environment.REST_API_URL + 'vets';"
+    },
+    "vetlistHttp": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 48,
+      "end": 52,
+      "anchor": "return this.http.get<Vet[]>(this.entityUrl)"
+    },
+    "vetgetHttp": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 55,
+      "end": 59,
+      "anchor": "return this.http.get<Vet>((this.entityUrl + '/' + vetId))"
+    },
+    "vetaddHttp": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 69,
+      "end": 73,
+      "anchor": "return this.http.post<Vet>(this.entityUrl, vet)"
+    },
+    "veteditHttp": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 62,
+      "end": 66,
+      "anchor": "return this.http.put<Vet>(this.entityUrl + '/' + vetId, vet)"
+    },
+    "vetdeleteHttp": {
+      "repo": "client",
+      "path": "src/app/vets/vet.service.ts",
+      "start": 76,
+      "end": 80,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + vetId)"
+    },
+    "specUrl": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 37,
+      "end": 44,
+      "anchor": "private entityUrl = environment.REST_API_URL + 'specialties';"
+    },
+    "speclistHttp": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 47,
+      "end": 51,
+      "anchor": "return this.http.get<Specialty[]>(this.entityUrl)"
+    },
+    "specgetHttp": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 54,
+      "end": 58,
+      "anchor": "return this.http.get<Specialty>((this.entityUrl + '/' + specId))"
+    },
+    "specaddHttp": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 61,
+      "end": 65,
+      "anchor": "return this.http.post<Specialty>(this.entityUrl, specialty)"
+    },
+    "speceditHttp": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 68,
+      "end": 72,
+      "anchor": "return this.http.put<Specialty>((this.entityUrl + '/' + specId), specialty)"
+    },
+    "specdeleteHttp": {
+      "repo": "client",
+      "path": "src/app/specialties/specialty.service.ts",
+      "start": 75,
+      "end": 79,
+      "anchor": "return this.http.delete<number>((this.entityUrl + '/' + specId))"
+    },
+    "typeUrl": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 37,
+      "end": 44,
+      "anchor": "entityUrl = environment.REST_API_URL + 'pettypes';"
+    },
+    "typelistHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 47,
+      "end": 51,
+      "anchor": "return this.http.get<PetType[]>(this.entityUrl)"
+    },
+    "typegetHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 54,
+      "end": 58,
+      "anchor": "return this.http.get<PetType>((this.entityUrl + '/' + typeId))"
+    },
+    "typeaddHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 68,
+      "end": 72,
+      "anchor": "return this.http.post<PetType>(this.entityUrl, petType)"
+    },
+    "typeeditHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 61,
+      "end": 65,
+      "anchor": "return this.http.put<PetType>(this.entityUrl + '/' + typeId, petType)"
+    },
+    "typedeleteHttp": {
+      "repo": "client",
+      "path": "src/app/pettypes/pettype.service.ts",
+      "start": 75,
+      "end": 79,
+      "anchor": "return this.http.delete<number>(this.entityUrl + '/' + typeId)"
+    },
+    "vetApi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java",
+      "start": 40,
+      "end": 43,
+      "anchor": "@RequestMapping(\"api\")"
+    },
+    "specApi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java",
+      "start": 38,
+      "end": 41,
+      "anchor": "@RequestMapping(\"api\")"
+    },
+    "typeApi": {
+      "repo": "service",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java",
+      "start": 36,
+      "end": 39,
+      "anchor": "@RequestMapping(\"api\")"
+    },
+    "vetlistBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1603,
+      "end": 1615,
+      "anchor": "$ref: '#/components/schemas/Vet'"
+    },
+    "vetlistCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1616,
+      "end": 1624,
+      "anchor": "304:"
+    },
+    "vetgetBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1688,
+      "end": 1708,
+      "anchor": "$ref: '#/components/schemas/Vet'"
+    },
+    "vetgetCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1709,
+      "end": 1717,
+      "anchor": "304:"
+    },
+    "vetaddBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1636,
+      "end": 1654,
+      "anchor": "$ref: '#/components/schemas/Vet'"
+    },
+    "vetaddCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1655,
+      "end": 1663,
+      "anchor": "304:"
+    },
+    "veteditPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1741,
+      "end": 1749,
+      "anchor": "- name: vetId"
+    },
+    "veteditBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1750,
+      "end": 1768,
+      "anchor": "$ref: '#/components/schemas/Vet'"
+    },
+    "veteditCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1769,
+      "end": 1777,
+      "anchor": "304:"
+    },
+    "vetdeleteBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1801,
+      "end": 1821,
+      "anchor": "$ref: '#/components/schemas/Vet'"
+    },
+    "vetdeleteCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1822,
+      "end": 1830,
+      "anchor": "304:"
+    },
+    "speclistBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1352,
+      "end": 1364,
+      "anchor": "$ref: '#/components/schemas/Specialty'"
+    },
+    "speclistCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1365,
+      "end": 1373,
+      "anchor": "304:"
+    },
+    "specgetBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1436,
+      "end": 1456,
+      "anchor": "$ref: '#/components/schemas/Specialty'"
+    },
+    "specgetCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1457,
+      "end": 1465,
+      "anchor": "304:"
+    },
+    "specaddBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1384,
+      "end": 1402,
+      "anchor": "$ref: '#/components/schemas/Specialty'"
+    },
+    "specaddCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1403,
+      "end": 1411,
+      "anchor": "304:"
+    },
+    "speceditPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1489,
+      "end": 1497,
+      "anchor": "- name: specialtyId"
+    },
+    "speceditBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1498,
+      "end": 1516,
+      "anchor": "$ref: '#/components/schemas/Specialty'"
+    },
+    "speceditCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1517,
+      "end": 1525,
+      "anchor": "304:"
+    },
+    "specdeleteBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1549,
+      "end": 1569,
+      "anchor": "$ref: '#/components/schemas/Specialty'"
+    },
+    "specdeleteCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 1570,
+      "end": 1578,
+      "anchor": "304:"
+    },
+    "typelistBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 594,
+      "end": 606,
+      "anchor": "$ref: '#/components/schemas/PetType'"
+    },
+    "typelistCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 607,
+      "end": 615,
+      "anchor": "304:"
+    },
+    "typegetBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 678,
+      "end": 698,
+      "anchor": "$ref: '#/components/schemas/PetType'"
+    },
+    "typegetCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 699,
+      "end": 707,
+      "anchor": "304:"
+    },
+    "typeaddBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 626,
+      "end": 644,
+      "anchor": "$ref: '#/components/schemas/PetType'"
+    },
+    "typeaddCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 645,
+      "end": 653,
+      "anchor": "304:"
+    },
+    "typeeditPath": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 731,
+      "end": 739,
+      "anchor": "- name: petTypeId"
+    },
+    "typeeditBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 740,
+      "end": 758,
+      "anchor": "$ref: '#/components/schemas/PetType'"
+    },
+    "typeeditCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 759,
+      "end": 767,
+      "anchor": "304:"
+    },
+    "typedeleteBody": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 791,
+      "end": 811,
+      "anchor": "$ref: '#/components/schemas/PetType'"
+    },
+    "typedeleteCache": {
+      "repo": "service",
+      "path": "src/main/resources/openapi.yml",
+      "start": 812,
+      "end": 820,
+      "anchor": "304:"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.catalog.object.vet",
+      "refs": [
+        "vetShape",
+        "id",
+        "person",
+        "dvrel",
+        "sorted",
+        "hVet",
+        "hJoin",
+        "vetId"
+      ],
+      "gaps": [],
+      "fields": {
+        "name": "兽医档案",
+        "identity": [
+          "vetId 对应 Vet.id，姓名可重复",
+          "专科关联由兽医编号、专科编号共同标识"
+        ],
+        "states": [
+          "待登记",
+          "已登记",
+          "已移除"
+        ]
+      }
+    },
+    {
+      "dimension": "objects",
+      "id": "host.catalog.object.spec",
+      "refs": [
+        "specShape",
+        "id",
+        "named",
+        "specModel",
+        "specId",
+        "hSpec",
+        "dvrel",
+        "hJoin"
+      ],
+      "gaps": [],
+      "fields": {
+        "name": "兽医专科",
+        "identity": [
+          "specialtyId 对应 Specialty.id，名称只有普通索引",
+          "兽医与专科是多对多关系"
+        ],
+        "states": [
+          "待新增",
+          "在目录中",
+          "已删除"
+        ]
+      }
+    },
+    {
+      "dimension": "objects",
+      "id": "host.catalog.object.type",
+      "refs": [
+        "typeShape",
+        "id",
+        "named",
+        "typeModel",
+        "typeId",
+        "hType",
+        "petLink",
+        "hPet"
+      ],
+      "gaps": [],
+      "fields": {
+        "name": "宠物类型",
+        "identity": [
+          "petTypeId 对应 PetType.id，名称只有普通索引",
+          "宠物通过 type_id 引用类型"
+        ],
+        "states": [
+          "待新增",
+          "在目录中",
+          "已删除"
+        ]
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.access",
+      "refs": [
+        "vetmenu",
+        "dictmenu",
+        "basic",
+        "roles",
+        "secOn",
+        "secOff",
+        "security",
+        "dvlist",
+        "dvread",
+        "dvcreate",
+        "dvupdate",
+        "dvdelete",
+        "dslist",
+        "dsread",
+        "dscreate",
+        "dsupdate",
+        "dsdelete",
+        "dtcreate",
+        "dtupdate",
+        "dtdelete"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "兽医、专科与类型维护",
+        "layer": "服务授权",
+        "when": "开启安全配置后访问兽医或专科任一操作，或写入宠物类型",
+        "effect": "需认证并具有 ROLE_VET_ADMIN。菜单和操作按钮没有该角色判断，单有 ROLE_ADMIN 不满足此处声明。默认配置允许所有请求。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.readtype",
+      "refs": [
+        "dtlist",
+        "dtread",
+        "ownerRole",
+        "petTypeBind",
+        "basic",
+        "roles",
+        "secOn"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "读取类型目录或单项",
+        "layer": "服务授权",
+        "when": "启用认证",
+        "effect": "ROLE_OWNER_ADMIN 和 ROLE_VET_ADMIN 任一即可。主人详情与登记宠物另需 ROLE_OWNER_ADMIN。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.empty",
+      "refs": [
+        "dvlist",
+        "dslist",
+        "dtlist",
+        "resource",
+        "vetAlert",
+        "specAlert",
+        "typeAlert",
+        "dvlistui",
+        "dsload",
+        "dtload",
+        "vetBtns",
+        "dsform",
+        "dtform",
+        "error"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "三个目录的集合",
+        "layer": "控制器与页面",
+        "when": "请求全部记录",
+        "effect": "非空返回 200 数组，空集合返回 404。无资源值时页面回退到空数组并显示请求错误。加载结束即显示 Home 和新增按钮，无需有数据。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.errors",
+      "refs": [
+        "viol",
+        "invalid",
+        "fields",
+        "exception",
+        "detail",
+        "error",
+        "vetUrl",
+        "specUrl",
+        "typeUrl"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "目录请求失败",
+        "layer": "服务异常处理与客户端",
+        "when": "参数校验异常、数据完整性冲突或一般异常进入统一处理",
+        "effect": "分别返回 400、404、500。校验响应的 schemaValidationErrors 含字段、拒绝值和信息。页面公共处理器优先读 errors 响应头首项的 errorMessage，否则取网络消息或状态和响应体拼成的文字，记录并重新抛出，未逐项绑定校验响应体。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.result",
+      "refs": [
+        "loc",
+        "dtcreate",
+        "dscreate",
+        "dvcreate",
+        "dtupdate",
+        "dsupdate",
+        "dvupdate",
+        "dtdelete",
+        "dsdelete",
+        "dvdelete",
+        "typeaddBody",
+        "specaddBody",
+        "vetaddBody",
+        "typeeditBody",
+        "speceditBody",
+        "veteditBody",
+        "typedeleteBody",
+        "specdeleteBody",
+        "vetdeleteBody"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "字典与兽医写入响应",
+        "layer": "契约与控制器",
+        "when": "客户端等待保存或删除成功",
+        "effect": "契约列 200 与模型。实际新增为 201、对象和 Location，路径包含上下文、api、资源集合及生成编号。更新控制器虽构造对象却设置 204，删除也为 204，客户端不依赖两者的响应体。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.namefirst",
+      "refs": [
+        "vetSchema",
+        "vetNew",
+        "vetFirst",
+        "vetSend",
+        "vetForm",
+        "vetChange",
+        "vetFirstApi",
+        "vetRequired",
+        "person"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "First Name",
+        "layer": "新增和编辑表单、OpenAPI 与模型",
+        "when": "填写兽医名",
+        "effect": "必填 1–30 个字符，1–3 组 Unicode 字母，组间仅单个空格、英文单引号或连字符。脏字段显示对应提示，无效时 Save Vet 禁用。",
+        "field": {
+          "field_id": "firstName",
+          "required": true,
+          "allow_blank": false,
+          "initial_value": "",
+          "min_length": 1,
+          "max_length": 30,
+          "value_type": "string",
+          "format": "^[\\p{L}]+([ '-][\\p{L}]+){0,2}$"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.namelast",
+      "refs": [
+        "vetSchema",
+        "vetLast",
+        "vetSurname",
+        "vetLastApi",
+        "vetRequired",
+        "person",
+        "vetSend",
+        "vetChange"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "Last Name",
+        "layer": "新增和编辑表单、OpenAPI 与模型",
+        "when": "填写兽医姓",
+        "effect": "必填 1–30 个字符，1–3 组 Unicode 字母，组间仅单个空格、英文单引号或连字符。末尾另允许一个句点，错误提示未写出这一例外。",
+        "field": {
+          "field_id": "lastName",
+          "required": true,
+          "allow_blank": false,
+          "initial_value": "",
+          "min_length": 1,
+          "max_length": 30,
+          "value_type": "string",
+          "format": "^[\\p{L}]+([ '-][\\p{L}]+){0,2}\\.?$"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.single",
+      "refs": [
+        "dvoptions",
+        "dvaddopts",
+        "dvadd",
+        "vetSchema",
+        "vetSend"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "Specialty",
+        "layer": "登记兽医表单",
+        "when": "打开 New Veterinarian",
+        "effect": "按名称显示，单选值是编号字符串，模型初值为空。不要求选中，提交时按字符串编号查找完整对象，匹配不到发空数组。",
+        "field": {
+          "field_id": "specialtyId",
+          "value_type": "string",
+          "initial_value": "",
+          "required": false,
+          "options_source": "GET /specialties"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.multi",
+      "refs": [
+        "vetFill",
+        "dvmulti",
+        "dvback",
+        "dvedit",
+        "vetSchema"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "Specialties",
+        "layer": "编辑兽医表单",
+        "when": "编辑现有兽医",
+        "effect": "复制已分配的专科数组，按编号比较对象，多选提交完整结果，可清空。",
+        "field": {
+          "field_id": "specialties",
+          "value_type": "array",
+          "required": false,
+          "options_source": "GET /specialties"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.match",
+      "refs": [
+        "vetRequired",
+        "dvcreate",
+        "dvupdate",
+        "specLookup",
+        "specRepo",
+        "specSpring",
+        "specJpa",
+        "specJdbcNames",
+        "hSpec",
+        "hJoin",
+        "sorted",
+        "vetSet"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "兽医与专科关联",
+        "layer": "服务与数据层",
+        "when": "登记或修改兽医",
+        "effect": "契约要求 specialties 数组但未指定最少元素。非空时把提交对象的名称去重后查询所有匹配专科并替换关联，编号不能消除同名歧义。名称失效时可能少关联，重名可能多关联。更新先清空原关系，空数组会解除全部关联。",
+        "field": {
+          "field_id": "specialties",
+          "value_type": "array",
+          "required": true,
+          "options_source": "按已存在的 Specialty.name 取集合"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.sort",
+      "refs": [
+        "dvrows",
+        "sorted",
+        "vetJdbc",
+        "vetJpa",
+        "vetSpring",
+        "vetRepo"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "名录内专科显示顺序",
+        "layer": "兽医模型与页面",
+        "when": "列出兽医",
+        "effect": "每名兽医的专科按名称忽略大小写排序，逐个显示。无专科则该列留空。JDBC 名录按姓、名排序，JPA 查询无相同排序承诺。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.depvet",
+      "refs": [
+        "hJoin",
+        "dvrel",
+        "dvdelete",
+        "vetJdbcDel",
+        "vetJpaDel",
+        "vetSpring"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "兽医关联",
+        "layer": "数据层",
+        "when": "成功删除兽医",
+        "effect": "默认 H2 级联移除该兽医的专科关联。JDBC 先清关联再删兽医。共享的专科定义不随之删除。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.depspec",
+      "refs": [
+        "dsdep",
+        "dsdelete",
+        "specJpaDel",
+        "specJdbcDel",
+        "specOverride",
+        "hJoin",
+        "dvrel",
+        "dvlist",
+        "dvrows",
+        "myJoin",
+        "pgJoin",
+        "hsqlJoin"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "专科关联",
+        "layer": "数据层",
+        "when": "成功删除专科",
+        "effect": "按专科编号移除 vet_specialties 关系及专科自身，保留兽医。默认 H2 也配置关联级联删除。已有兽医的最新结果需重新读取。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.deptype",
+      "refs": [
+        "dtdelete",
+        "dtdep",
+        "typeOverride",
+        "typeJpaDel",
+        "typeJdbcDel",
+        "typeJdbcEnd",
+        "petLink",
+        "hPet",
+        "hsqlPet",
+        "myPet",
+        "pgPet",
+        "viol"
+      ],
+      "gaps": [
+        "未在各数据库和仓储组合中运行删除。"
+      ],
+      "fields": {
+        "subject": "类型、宠物及就诊",
+        "layer": "事务与数据层",
+        "when": "删除有宠物引用的类型",
+        "effect": "影响同一类型的全部宠物，跨主人。默认 H2 从类型级联到宠物再到就诊。Spring Data JPA、JPA 和 JDBC 均含按类型查宠物再清除就诊和宠物的逻辑，主人未随之删除。其他库的外键未声明相同级联，不能保证相同执行顺序与成功结果。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.consume",
+      "refs": [
+        "ptypes",
+        "ptypeopt",
+        "petReq",
+        "petResource",
+        "petSubmit",
+        "petEditLoad",
+        "petEditFill",
+        "petEditUI",
+        "petEditSave",
+        "updatePet",
+        "petTypeBind",
+        "savePet",
+        "typeService"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "宠物的 Type",
+        "layer": "宠物新增、编辑与保存",
+        "when": "从类型目录选择宠物类型",
+        "effect": "Type 必填，新增初值为空，编辑从现有类型编号预选。选项显示名称，以字符串编号找回类型对象。服务保存宠物时按类型编号重新查询，主人下新增还先清除随请求传入的类型名。",
+        "field": {
+          "field_id": "typeId",
+          "value_type": "string",
+          "required": true,
+          "options_source": "GET /pettypes"
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.vetid",
+      "refs": [
+        "vetId",
+        "dvadd",
+        "dvcreate",
+        "vetMap",
+        "id",
+        "vetJdbcSave"
+      ],
+      "gaps": [
+        "未见生成的反序列化配置，无法确认外部提交非空编号时是否会被接收。"
+      ],
+      "fields": {
+        "subject": "兽医编号",
+        "layer": "OpenAPI 与映射",
+        "when": "新建时指定编号",
+        "effect": "Vet.id 声明为只读。页面传 null，实际新增映射采用 VetDto，忽略编号的声明只出现在另一个 VetFieldsDto 重载。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.specid",
+      "refs": [
+        "specId",
+        "dsadd",
+        "dscreate",
+        "specMap",
+        "id"
+      ],
+      "gaps": [
+        "外部传入非空编号时是否被忽略缺少生成代码证据。"
+      ],
+      "fields": {
+        "subject": "专科编号",
+        "layer": "OpenAPI 与映射",
+        "when": "新增专科",
+        "effect": "Specialty.id 声明为只读，页面只发名称，控制器接收 SpecialtyDto。"
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.typeid",
+      "refs": [
+        "typeName",
+        "typeId",
+        "typeMap",
+        "dtadd",
+        "dtcreate",
+        "dtupdate",
+        "typeaddBody",
+        "typeeditBody"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "类型编号",
+        "layer": "OpenAPI 与映射",
+        "when": "新增或编辑宠物类型",
+        "effect": "新增契约为 PetTypeFields，页面另带 id=null，映射明确忽略编号。更新契约为 PetType，含必填编号，控制器按路径编号取对象，仅改名。"
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.vetRead",
+      "refs": [
+        "vetmenu",
+        "dvlist",
+        "vetSeed",
+        "dvroutes",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "兽医目录使用者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "目录服务可访问。"
+        ],
+        "preparation": [
+          "可选用目录内未出现的姓名组合并区分专科名称，保存后按返回编号确认。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.vetAdd",
+      "refs": [
+        "dvcreate",
+        "vetBtns",
+        "dvoptions",
+        "dvaddopts",
+        "dslist",
+        "specSeed",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "兽医维护者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "如需选择专科，需有可用的专科记录。"
+        ],
+        "preparation": [
+          "可选用目录内未出现的姓名组合并区分专科名称，保存后按返回编号确认。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.vetItem",
+      "refs": [
+        "dvrows",
+        "dvread",
+        "dvupdate",
+        "dvdelete",
+        "dvrel",
+        "dvroutes",
+        "dvgetopts",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "兽医目录使用者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "准备目标兽医的编号，成功操作需该对象仍存在。",
+          "编辑页还需成功读取专科集合。"
+        ],
+        "preparation": [
+          "记录原始姓名及已选专科，比较全部专科名称。",
+          "核对删除影响时记录原有专科关联。"
+        ]
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.vetpath",
+      "refs": [
+        "vetgetBody",
+        "veteditPath",
+        "vetdeleteBody",
+        "dvread",
+        "dvupdate",
+        "dvdelete",
+        "vetService",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "兽医路径编号",
+        "layer": "OpenAPI 和服务",
+        "when": "按编号查询、修改、删除",
+        "effect": "路径参数 vetId 必须为不小于 0 的 int32。按路径编号取现有对象，查无时返回 404。仓储抛出的对象读取失败和空结果异常也会转为空值。",
+        "field": {
+          "field_id": "vetId",
+          "value_type": "int32",
+          "minimum": 0,
+          "required": true
+        }
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.listvets",
+      "refs": [
+        "vetmenu",
+        "dvlistui",
+        "dvrows",
+        "apidlist",
+        "dvlist",
+        "dvroutes",
+        "routes",
+        "vetlistHttp",
+        "vetBtns"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "兽医名录"
+        ],
+        "name": "浏览兽医姓名和专科",
+        "aliases": [
+          "Vet list",
+          "listVets"
+        ],
+        "entries": [
+          "Veterinarians → All",
+          "/vets",
+          "GET /vets"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.getvet",
+      "refs": [
+        "dvroutes",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetmenu",
+        "routes",
+        "vetgetHttp",
+        "vetBtns",
+        "dvrows"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "兽医名录"
+        ],
+        "name": "按编号读取兽医档案和已选专科",
+        "aliases": [
+          "Vet get",
+          "getVet"
+        ],
+        "entries": [
+          "Veterinarians → All → Edit Vet",
+          "/vets/:id/edit",
+          "GET /vets/{vetId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.addvet",
+      "refs": [
+        "dvoptions",
+        "dvaddopts",
+        "dvadd",
+        "apidadd",
+        "dvcreate",
+        "vetmenu",
+        "dvroutes",
+        "routes",
+        "vetaddHttp",
+        "vetBtns",
+        "dvrows"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "兽医名录"
+        ],
+        "name": "登记兽医并选配专科",
+        "aliases": [
+          "Vet add",
+          "addVet"
+        ],
+        "entries": [
+          "Veterinarians → Add New 或名录 Add Vet",
+          "/vets/add",
+          "POST /vets"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.editvet",
+      "refs": [
+        "dvmulti",
+        "dvedit",
+        "apidedit",
+        "dvupdate",
+        "vetmenu",
+        "dvroutes",
+        "routes",
+        "veteditHttp",
+        "vetBtns",
+        "dvrows",
+        "vetChange"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "兽医名录"
+        ],
+        "name": "修改兽医姓名与所选专科组合",
+        "aliases": [
+          "Vet edit",
+          "updateVet"
+        ],
+        "entries": [
+          "/vets/:id/edit → Save Vet",
+          "PUT /vets/{vetId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.deletevet",
+      "refs": [
+        "dvrows",
+        "dvremove",
+        "apiddel",
+        "dvdelete",
+        "vetmenu",
+        "dvroutes",
+        "routes",
+        "vetdeleteHttp",
+        "vetBtns"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "兽医名录"
+        ],
+        "name": "移除兽医档案",
+        "aliases": [
+          "Vet delete",
+          "deleteVet"
+        ],
+        "entries": [
+          "Veterinarians → All → Delete Vet",
+          "DELETE /vets/{vetId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.listvets",
+      "refs": [
+        "vetmenu",
+        "routes",
+        "dvroutes",
+        "dvlistui",
+        "vetBtns",
+        "dvrows",
+        "vetTitle",
+        "vetAlert",
+        "dvnext",
+        "resource",
+        "error",
+        "vetHome",
+        "sorted",
+        "apidlist",
+        "dvlist",
+        "vetlistHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetlistBody",
+        "vetlistCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "vetJpa",
+        "vetJdbc"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listvets",
+        "context_id": "host.catalog.context.vetRead",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → All",
+        "before": "尚未获取目录",
+        "input": "无需搜索条件",
+        "action": "打开 Veterinarians → All，等待目录加载。Home 返回欢迎页。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.sort"
+        ],
+        "observations": [
+          {
+            "where": "Veterinarians → All",
+            "when": "加载完成且有记录",
+            "what": "逐行显示姓名和每个专科名称，提供 Edit Vet 和 Delete Vet。"
+          },
+          {
+            "where": "Veterinarians → All",
+            "when": "目录为空或请求失败",
+            "what": "显示错误。无资源值时没有数据行，加载结束后仍有 Home 和 Add Vet。"
+          }
+        ],
+        "after": "列表保留每行的业务编号供后续操作。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.listvets",
+      "refs": [
+        "vetmenu",
+        "dvlistui",
+        "dvrows",
+        "apidlist",
+        "dvlist",
+        "vetlistHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetlistBody",
+        "vetlistCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "vetJpa",
+        "vetJdbc",
+        "routes",
+        "dvroutes",
+        "vetBtns",
+        "vetTitle",
+        "vetAlert",
+        "dvnext",
+        "resource",
+        "error",
+        "vetHome",
+        "sorted"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.listvets",
+        "sender": "Veterinarians → All 列表",
+        "receiver": "Petclinic REST 兽医服务",
+        "operation": "GET /vets · listVets",
+        "mode": "sync",
+        "correlation": [
+          "完整兽医集合",
+          "返回项 id"
+        ],
+        "mapping": [
+          "无筛选或分页参数，服务读取全部记录并映射为 Vet 数组。",
+          "页面逐项显示姓名和每个专科名称。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.sort"
+        ],
+        "result": "200 返回集合，空集合返回 404，契约列表响应未列该空结果分支。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.getvet",
+      "refs": [
+        "dvrows",
+        "dvnext",
+        "dvroutes",
+        "dvget",
+        "binding",
+        "vetForm",
+        "vetChange",
+        "dvback",
+        "dvgetopts",
+        "dvmulti",
+        "vetFill",
+        "vetSurname",
+        "dslist",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetgetHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetgetBody",
+        "vetgetCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.getvet",
+        "context_id": "host.catalog.context.vetItem",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → All → Edit Vet",
+        "before": "已有对应行或编辑链接",
+        "input": "vetId",
+        "action": "点击 Edit Vet，等待 /vets/:id/edit 加载。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.multi"
+        ],
+        "observations": [
+          {
+            "where": "/vets/:id/edit",
+            "when": "加载成功",
+            "what": "显示原姓名和专科集合，按编号标出匹配选项。"
+          },
+          {
+            "where": "/vets/:id/edit",
+            "when": "记录不存在或读取失败",
+            "what": "兽医或专科解析请求失败时，无法确认编辑页成功激活，未见该页兜底提示。"
+          },
+          {
+            "where": "/vets/:id/edit",
+            "when": "点击 Back",
+            "what": "返回目录，无保存调用。"
+          }
+        ],
+        "after": "成功后可用读取到的对象编号提交修改。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.getvet",
+      "refs": [
+        "dvroutes",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetgetHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetgetBody",
+        "vetgetCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dvrows",
+        "dvnext",
+        "binding",
+        "vetForm",
+        "vetChange",
+        "dvback",
+        "dvmulti",
+        "vetFill",
+        "vetSurname",
+        "dslist",
+        "vetJdbcGet",
+        "svcVet"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.getvet",
+        "sender": "兽医编辑页的路由解析器",
+        "receiver": "Petclinic REST 兽医服务",
+        "operation": "GET /vets/{vetId} · getVet",
+        "mode": "sync",
+        "correlation": [
+          "选中行 id → 路由 id → vetId"
+        ],
+        "mapping": [
+          "将路由编号转为数值。服务按编号查询，响应映射到编辑表单。",
+          "专科选项由独立的专科列表请求提供。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.multi"
+        ],
+        "result": "200 返回 Vet，找不到返回 404。兽医或专科解析请求失败时，无法确认编辑页成功激活，未见该页兜底提示。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.addvet",
+      "refs": [
+        "vetmenu",
+        "dvroutes",
+        "dvadd",
+        "vetNew",
+        "vetSend",
+        "vetBtns",
+        "dvlistui",
+        "dvoptions",
+        "dvaddopts",
+        "dvnext",
+        "dvhome",
+        "vetFirst",
+        "vetLast",
+        "vetSchema",
+        "vetErr",
+        "vetFill",
+        "apidadd",
+        "dvcreate",
+        "vetaddHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetaddBody",
+        "vetaddCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "vetRequired",
+        "vetFirstApi",
+        "vetLastApi",
+        "specLookup",
+        "specRepo"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.addvet",
+        "context_id": "host.catalog.context.vetAdd",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → Add New 或名录 Add Vet",
+        "before": "新表单名称为空，专科模型未选。",
+        "input": "First Name、Last Name，可选 Specialty",
+        "action": "从 Veterinarians → Add New 或名录 Add Vet 打开表单，填写First Name、Last Name，可选 Specialty，点击 Save Vet。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetid",
+          "host.catalog.rule.namefirst",
+          "host.catalog.rule.namelast",
+          "host.catalog.rule.single",
+          "host.catalog.rule.match"
+        ],
+        "observations": [
+          {
+            "where": "Veterinarians → Add New 或名录 Add Vet",
+            "when": "字段无效",
+            "what": "禁用 Save Vet，已修改的字段显示校验信息。"
+          },
+          {
+            "where": "Veterinarians → Add New 或名录 Add Vet",
+            "when": "保存成功",
+            "what": "转到 /vets 重新加载名录，未使用新增响应中的编号定位。"
+          },
+          {
+            "where": "Veterinarians → Add New 或名录 Add Vet",
+            "when": "保存失败",
+            "what": "表单显示错误，无成功跳转或追加。"
+          },
+          {
+            "where": "Veterinarians → Add New 或名录 Add Vet",
+            "when": "点击 Back",
+            "what": "直接返回兽医名录，无保存调用。"
+          }
+        ],
+        "after": "成功后服务端可按生成编号读取。",
+        "transition": {
+          "from_state": "待登记",
+          "to_state": "已登记"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.addvet",
+      "refs": [
+        "dvoptions",
+        "dvaddopts",
+        "dvadd",
+        "apidadd",
+        "dvcreate",
+        "vetaddHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetaddBody",
+        "vetaddCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "vetRequired",
+        "vetFirstApi",
+        "vetLastApi",
+        "specLookup",
+        "specRepo",
+        "vetmenu",
+        "dvroutes",
+        "vetNew",
+        "vetSend",
+        "vetBtns",
+        "dvlistui",
+        "dvnext",
+        "dvhome",
+        "vetFirst",
+        "vetLast",
+        "vetSchema",
+        "vetErr",
+        "vetFill",
+        "invalid"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.addvet",
+        "sender": "兽医新增表单",
+        "receiver": "Petclinic REST 兽医服务",
+        "operation": "POST /vets · addVet",
+        "mode": "sync",
+        "correlation": [
+          "当前表单的First Name、Last Name，可选 Specialty",
+          "新增响应 id 与 Location 路径末段"
+        ],
+        "mapping": [
+          "id=null、姓名及由单选匹配出的一个专科对象或空数组，服务按专科名称集合重新查询关联。",
+          "服务保存后返回新对象。转到 /vets 重新加载名录，未使用新增响应中的编号定位。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetid",
+          "host.catalog.rule.namefirst",
+          "host.catalog.rule.namelast",
+          "host.catalog.rule.single",
+          "host.catalog.rule.match"
+        ],
+        "result": "控制器 201 和 Location，契约写 200。校验异常由公共处理返回 400。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.editvet",
+      "refs": [
+        "dvedit",
+        "vetForm",
+        "vetChange",
+        "dvback",
+        "dvlistui",
+        "dvrows",
+        "dvroutes",
+        "vetFill",
+        "vetSurname",
+        "dvmulti",
+        "vetSchema",
+        "apidedit",
+        "dvupdate",
+        "veteditHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "veteditBody",
+        "veteditCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "veteditPath",
+        "lookup",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetRequired",
+        "vetFirstApi",
+        "vetLastApi",
+        "specLookup",
+        "specRepo"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.editvet",
+        "context_id": "host.catalog.context.vetItem",
+        "object_id": "host.catalog.object.vet",
+        "entry": "/vets/:id/edit",
+        "before": "已取得兽医编号及当前值",
+        "input": "First Name、Last Name 及 Specialties 多选结果",
+        "action": "修改First Name、Last Name 及 Specialties 多选结果，点击 Save Vet。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.namefirst",
+          "host.catalog.rule.namelast",
+          "host.catalog.rule.multi",
+          "host.catalog.rule.match"
+        ],
+        "observations": [
+          {
+            "where": "/vets/:id/edit",
+            "when": "输入不合法",
+            "what": "禁用 Save Vet 并在已修改字段旁显示提示。"
+          },
+          {
+            "where": "Veterinarians → All",
+            "when": "保存成功",
+            "what": "导航回目录并重新请求列表。"
+          },
+          {
+            "where": "/vets/:id/edit",
+            "when": "目标已不存在或提交失败",
+            "what": "记录不存在返回 404，表单显示提交错误且不走成功导航。"
+          }
+        ],
+        "after": "保存成功后沿用同一编号，目录重读成功才可核对新值。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.editvet",
+      "refs": [
+        "dvmulti",
+        "dvedit",
+        "apidedit",
+        "dvupdate",
+        "veteditHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "veteditBody",
+        "veteditCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "veteditPath",
+        "lookup",
+        "dvroutes",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetRequired",
+        "vetFirstApi",
+        "vetLastApi",
+        "specLookup",
+        "specRepo",
+        "vetForm",
+        "vetChange",
+        "dvback",
+        "dvlistui",
+        "dvrows",
+        "vetFill",
+        "vetSurname",
+        "vetSchema"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.editvet",
+        "sender": "兽医编辑表单",
+        "receiver": "Petclinic REST 兽医服务",
+        "operation": "PUT /vets/{vetId} · updateVet",
+        "mode": "sync",
+        "correlation": [
+          "载入对象 id → vetId",
+          "提交体携带同一 id"
+        ],
+        "mapping": [
+          "从路径编号获取现有对象。更新姓名，清空旧专科，用提交对象的名称集合重新匹配专科。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.namefirst",
+          "host.catalog.rule.namelast",
+          "host.catalog.rule.multi",
+          "host.catalog.rule.match"
+        ],
+        "result": "成功为 204，契约声明 200 对象。目标不存在为 404，客户端只等待成功后导航。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.deletevet",
+      "refs": [
+        "dvrows",
+        "dvremove",
+        "vetAlert",
+        "vetTitle",
+        "dvlistui",
+        "error",
+        "apiddel",
+        "dvdelete",
+        "vetdeleteHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetdeleteBody",
+        "vetdeleteCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dvroutes",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetJpaDel",
+        "vetJdbcDel",
+        "hJoin"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.deletevet",
+        "context_id": "host.catalog.context.vetItem",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → All → Delete Vet",
+        "before": "目标行仍可见",
+        "input": "目标行对象的 id",
+        "action": "点击该行 Delete Vet，直接发起删除。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.depvet"
+        ],
+        "observations": [
+          {
+            "where": "Veterinarians → All",
+            "when": "服务成功",
+            "what": "按编号过滤本地行，不重新查询。清理该兽医的专科关系，保留专科目录。"
+          },
+          {
+            "where": "Veterinarians → All",
+            "when": "目标不存在或删除失败",
+            "what": "服务返回错误，保留页面已有行，删除错误优先于加载错误显示。"
+          }
+        ],
+        "after": "成功后移除对应记录。关联影响需独立重读。",
+        "transition": {
+          "from_state": "已登记",
+          "to_state": "已移除"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.deletevet",
+      "refs": [
+        "dvrows",
+        "dvremove",
+        "apiddel",
+        "dvdelete",
+        "vetdeleteHttp",
+        "vetUrl",
+        "vetApi",
+        "vetService",
+        "vetRepo",
+        "vetSpring",
+        "vetMap",
+        "vetdeleteBody",
+        "vetdeleteCache",
+        "vetShape",
+        "vetId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dvroutes",
+        "dvget",
+        "dvgetopts",
+        "apidget",
+        "dvread",
+        "dvrel",
+        "vetJpaDel",
+        "vetJdbcDel",
+        "hJoin",
+        "vetAlert",
+        "vetTitle",
+        "dvlistui",
+        "error",
+        "viol"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.deletevet",
+        "sender": "Veterinarians → All 列表",
+        "receiver": "Petclinic REST 兽医服务",
+        "operation": "DELETE /vets/{vetId} · deleteVet",
+        "mode": "sync",
+        "correlation": [
+          "行 id → vetId"
+        ],
+        "mapping": [
+          "按路径编号查找并在事务内删除。清理该兽医的专科关系，保留专科目录。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.vetpath",
+          "host.catalog.rule.depvet"
+        ],
+        "result": "成功 204，契约列 200 对象。对象不存在返回 404，完整性异常也可能映射为 404。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listvets.getvet",
+      "refs": [
+        "dvrows",
+        "dvnext",
+        "dvroutes",
+        "dvget"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listvets",
+        "to_id": "host.catalog.getvet",
+        "kind": "选择记录",
+        "reason": "行内 Edit Vet 用行编号打开编辑页。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.getvet.editvet",
+      "refs": [
+        "dvrows",
+        "dvnext",
+        "dvroutes",
+        "dvget",
+        "binding",
+        "vetForm",
+        "vetChange",
+        "dvback",
+        "dvgetopts",
+        "dvmulti",
+        "vetFill",
+        "vetSurname",
+        "dslist",
+        "dvedit"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.getvet",
+        "to_id": "host.catalog.editvet",
+        "kind": "回填",
+        "reason": "沿用读取到的对象编号和已有值。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.editvet.listvets",
+      "refs": [
+        "dvedit",
+        "dvback",
+        "dvroutes",
+        "dvlistui"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.editvet",
+        "to_id": "host.catalog.listvets",
+        "kind": "重新加载",
+        "reason": "保存成功后路由返回触发列表查询。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listvets.deletevet",
+      "refs": [
+        "dvrows",
+        "dvremove"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listvets",
+        "to_id": "host.catalog.deletevet",
+        "kind": "删除目标",
+        "reason": "点击行按钮传原对象，成功后按 id 过滤。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.addvet.listvets",
+      "refs": [
+        "vetmenu",
+        "dvroutes",
+        "dvadd",
+        "vetNew",
+        "vetSend",
+        "vetBtns",
+        "dvlistui",
+        "dvoptions",
+        "dvaddopts",
+        "dvnext",
+        "dvhome",
+        "vetFirst",
+        "vetLast",
+        "vetSchema",
+        "vetErr",
+        "vetFill"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.addvet",
+        "to_id": "host.catalog.listvets",
+        "kind": "结果展示",
+        "reason": "转到 /vets 重新加载名录，未使用新增响应中的编号定位。"
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.specRead",
+      "refs": [
+        "dictmenu",
+        "dslist",
+        "specSeed",
+        "dsroutes",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "专科目录使用者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "目录服务可访问。"
+        ],
+        "preparation": [
+          "可先选用目录内尚未出现的名称，记录返回编号以区分同名项。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.specAdd",
+      "refs": [
+        "dscreate",
+        "dsform",
+        "dsroutes",
+        "dsload",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "专科维护者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "从列表新增时需等待加载结束。"
+        ],
+        "preparation": [
+          "可先选用目录内尚未出现的名称，记录返回编号以区分同名项。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.specItem",
+      "refs": [
+        "dsrow",
+        "dsread",
+        "dsupdate",
+        "dsdelete",
+        "dsdep",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "专科目录使用者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "准备目标专科的编号，成功操作需该对象仍存在。"
+        ],
+        "preparation": [
+          "记录原始名称及编号，区分重名项。",
+          "核对删除影响时记录原有关联兽医编号。"
+        ]
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.specpath",
+      "refs": [
+        "specgetBody",
+        "speceditPath",
+        "specdeleteBody",
+        "dsread",
+        "dsupdate",
+        "dsdelete",
+        "specService",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "专科路径编号",
+        "layer": "OpenAPI 和服务",
+        "when": "按编号查询、修改、删除",
+        "effect": "路径参数 specialtyId 必须为不小于 0 的 int32。按路径编号取现有对象，查无时返回 404。仓储抛出的对象读取失败和空结果异常也会转为空值。",
+        "field": {
+          "field_id": "specialtyId",
+          "value_type": "int32",
+          "minimum": 0,
+          "required": true
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.specname",
+      "refs": [
+        "specSchema",
+        "specNew",
+        "specForm",
+        "specSend",
+        "specChange",
+        "specInit",
+        "specName",
+        "named"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "专科 Name",
+        "layer": "新增与编辑表单、OpenAPI 和模型",
+        "when": "输入名称",
+        "effect": "必填 1–80 个字符。首字符必须为 Unicode 字母，后续允许字母、空白、连字符、& 和 /。仅已修改字段显示校验错误。无效时 Save 或 Update 禁用。",
+        "field": {
+          "field_id": "name",
+          "initial_value": "",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 80,
+          "format": "^[\\p{L}][\\p{L}\\s\\-&/]{0,79}$"
+        }
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.listspec",
+      "refs": [
+        "dictmenu",
+        "dsload",
+        "dsrow",
+        "apislist",
+        "dslist",
+        "dvoptions",
+        "dsroutes",
+        "routes",
+        "speclistHttp",
+        "dsform"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "专科目录"
+        ],
+        "name": "查看专科目录与可选专科",
+        "aliases": [
+          "Specialty list",
+          "listSpecialties"
+        ],
+        "entries": [
+          "Specialties",
+          "/specialties",
+          "New Veterinarian → Specialty",
+          "Edit Veterinarian → Specialties",
+          "GET /specialties"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.getspec",
+      "refs": [
+        "dsroutes",
+        "dsget",
+        "apisget",
+        "dsread",
+        "dictmenu",
+        "routes",
+        "specgetHttp",
+        "dsform",
+        "dsrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "专科目录"
+        ],
+        "name": "按编号读取专科名称",
+        "aliases": [
+          "Specialty get",
+          "getSpecialty"
+        ],
+        "entries": [
+          "Specialties → Edit",
+          "/specialties/:id/edit",
+          "GET /specialties/{specialtyId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.addspec",
+      "refs": [
+        "dsform",
+        "dsadd",
+        "dsappend",
+        "apisadd",
+        "dscreate",
+        "dictmenu",
+        "dsroutes",
+        "routes",
+        "specaddHttp",
+        "dsrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "专科目录"
+        ],
+        "name": "新增专科",
+        "aliases": [
+          "Specialty add",
+          "addSpecialty"
+        ],
+        "entries": [
+          "Specialties → Add",
+          "POST /specialties"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.editspec",
+      "refs": [
+        "dsrow",
+        "dsedit",
+        "apisedit",
+        "dsupdate",
+        "dictmenu",
+        "dsroutes",
+        "routes",
+        "speceditHttp",
+        "dsform",
+        "specChange"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "专科目录"
+        ],
+        "name": "更改专科名称",
+        "aliases": [
+          "Specialty edit",
+          "updateSpecialty"
+        ],
+        "entries": [
+          "/specialties/:id/edit → Update",
+          "PUT /specialties/{specialtyId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.deletespec",
+      "refs": [
+        "dsremove",
+        "apisdel",
+        "dsdelete",
+        "dsdep",
+        "dictmenu",
+        "dsroutes",
+        "routes",
+        "specdeleteHttp",
+        "dsform",
+        "dsrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "兽医管理",
+        "feature_path": [
+          "专科目录"
+        ],
+        "name": "删除专科并核查兽医关联",
+        "aliases": [
+          "Specialty delete",
+          "deleteSpecialty"
+        ],
+        "entries": [
+          "Specialties → Delete",
+          "DELETE /specialties/{specialtyId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.listspec",
+      "refs": [
+        "dictmenu",
+        "routes",
+        "dsroutes",
+        "dsload",
+        "dsform",
+        "dsrow",
+        "specTitle",
+        "specAlert",
+        "specNext",
+        "resource",
+        "error",
+        "apislist",
+        "dslist",
+        "dvoptions",
+        "speclistHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "speclistBody",
+        "speclistCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "specJpa",
+        "specJdbcSave",
+        "dvaddopts",
+        "dvgetopts",
+        "dvroutes",
+        "vetErr",
+        "dvmulti",
+        "dvadd"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listspec",
+        "context_id": "host.catalog.context.specRead",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Specialties 或 兽医登记页、兽医编辑页",
+        "before": "当前页面需要最新的专科目录",
+        "input": "无需搜索条件",
+        "action": "从 Specialties 打开目录，或进入兽医登记页、兽医编辑页之一，等待页面请求全部专科。 目录页加载结束后可点击 Home 返回欢迎页。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors"
+        ],
+        "observations": [
+          {
+            "where": "Specialties",
+            "when": "加载完成且有记录",
+            "what": "逐行显示只读名称。输入框的 DOM 编号取行下标，业务编号来自行对象，提供 Edit 和 Delete。"
+          },
+          {
+            "where": "Specialties",
+            "when": "目录页集合为空或请求失败",
+            "what": "显示错误。无资源值时没有数据行，加载结束后仍有 Home 和 Add。"
+          },
+          {
+            "where": "兽医登记页、兽医编辑页",
+            "when": "登记页加载成功",
+            "what": "按返回的 id 和 name 生成 Specialty 选项。"
+          },
+          {
+            "where": "兽医登记页、兽医编辑页",
+            "when": "登记页加载失败",
+            "what": "无可选项并显示错误。姓名仍可填写，提交时允许空专科数组。编辑页则依赖专科路由解析成功。"
+          }
+        ],
+        "after": "成功时当前页面获得含 id 和 name 的全部记录。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.listspec",
+      "refs": [
+        "dictmenu",
+        "dsload",
+        "dsrow",
+        "apislist",
+        "dslist",
+        "dvoptions",
+        "speclistHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "speclistBody",
+        "speclistCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "specJpa",
+        "specJdbcSave",
+        "routes",
+        "dsroutes",
+        "dsform",
+        "specTitle",
+        "specAlert",
+        "specNext",
+        "resource",
+        "error",
+        "dvaddopts",
+        "dvgetopts",
+        "dvroutes",
+        "vetErr",
+        "dvmulti",
+        "dvadd"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.listspec",
+        "sender": "Specialties 列表及兽医登记页、兽医编辑页",
+        "receiver": "Petclinic REST 专科服务",
+        "operation": "GET /specialties · listSpecialties",
+        "mode": "sync",
+        "correlation": [
+          "完整专科集合",
+          "返回项 id"
+        ],
+        "mapping": [
+          "无筛选或分页参数，服务读取全部记录并映射为 Specialty 数组。",
+          "页面逐项显示只读名称。输入框的 DOM 编号取行下标，业务编号来自行对象。",
+          "同一请求还由兽医登记页、兽医编辑页发起，返回数组按 id 和 name 提供候选项。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors"
+        ],
+        "result": "200 返回数组，空集合返回 404。契约未列这一空集合分支。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.getspec",
+      "refs": [
+        "dsrow",
+        "specNext",
+        "dsroutes",
+        "dsget",
+        "binding",
+        "specForm",
+        "specChange",
+        "dsback",
+        "specErr",
+        "resource",
+        "apisget",
+        "dsread",
+        "specgetHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specgetBody",
+        "specgetCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.getspec",
+        "context_id": "host.catalog.context.specItem",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Specialties → Edit",
+        "before": "已有对应行或编辑链接",
+        "input": "specialtyId",
+        "action": "点击 Edit，等待 /specialties/:id/edit 加载。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.specpath"
+        ],
+        "observations": [
+          {
+            "where": "/specialties/:id/edit",
+            "when": "加载成功",
+            "what": "显示服务返回的 Name。"
+          },
+          {
+            "where": "/specialties/:id/edit",
+            "when": "记录不存在或读取失败",
+            "what": "显示读取错误，模型无值时用空名称占位，没有已加载的编号。"
+          },
+          {
+            "where": "/specialties/:id/edit",
+            "when": "点击 Cancel",
+            "what": "返回目录，无保存调用。"
+          }
+        ],
+        "after": "成功后可用读取到的对象编号提交修改。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.getspec",
+      "refs": [
+        "dsroutes",
+        "dsget",
+        "apisget",
+        "dsread",
+        "specgetHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specgetBody",
+        "specgetCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dsrow",
+        "specNext",
+        "binding",
+        "specForm",
+        "specChange",
+        "dsback",
+        "specErr",
+        "resource",
+        "specJdbc",
+        "svcDict"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.getspec",
+        "sender": "专科编辑页",
+        "receiver": "Petclinic REST 专科服务",
+        "operation": "GET /specialties/{specialtyId} · getSpecialty",
+        "mode": "sync",
+        "correlation": [
+          "选中行 id → 路由 id → specialtyId"
+        ],
+        "mapping": [
+          "将路由编号转为数值。服务按编号查询，响应映射到编辑表单。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.specpath"
+        ],
+        "result": "200 返回 Specialty，找不到返回 404。显示读取错误，模型无值时用空名称占位，没有已加载的编号。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.addspec",
+      "refs": [
+        "dictmenu",
+        "dsroutes",
+        "dsadd",
+        "specNew",
+        "specSend",
+        "dsform",
+        "dsload",
+        "dsappend",
+        "specInit",
+        "specSchema",
+        "dsrow",
+        "specAlert",
+        "apisadd",
+        "dscreate",
+        "specaddHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specaddBody",
+        "specaddCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "specName"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.addspec",
+        "context_id": "host.catalog.context.specAdd",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Specialties → Add",
+        "before": "新表单名称为空，再次点击 Add 可收起。",
+        "input": "Name",
+        "action": "从 Specialties → Add 打开表单，填写Name，点击 Save。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specid",
+          "host.catalog.rule.specname"
+        ],
+        "observations": [
+          {
+            "where": "Specialties → Add",
+            "when": "字段无效",
+            "what": "禁用 Save，已修改的字段显示校验信息。"
+          },
+          {
+            "where": "Specialties → Add",
+            "when": "保存成功",
+            "what": "子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+          },
+          {
+            "where": "Specialties → Add",
+            "when": "保存失败",
+            "what": "表单显示错误，无成功跳转或追加。"
+          }
+        ],
+        "after": "成功后服务端可按生成编号读取。",
+        "transition": {
+          "from_state": "待新增",
+          "to_state": "在目录中"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.addspec",
+      "refs": [
+        "dsform",
+        "dsadd",
+        "dsappend",
+        "apisadd",
+        "dscreate",
+        "specaddHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specaddBody",
+        "specaddCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "specName",
+        "dictmenu",
+        "dsroutes",
+        "specNew",
+        "specSend",
+        "dsload",
+        "specInit",
+        "specSchema",
+        "dsrow",
+        "specAlert",
+        "invalid"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.addspec",
+        "sender": "专科新增表单",
+        "receiver": "Petclinic REST 专科服务",
+        "operation": "POST /specialties · addSpecialty",
+        "mode": "sync",
+        "correlation": [
+          "当前表单的Name",
+          "新增响应 id 与 Location 路径末段"
+        ],
+        "mapping": [
+          "仅发送 name，服务从 SpecialtyDto 映射专科。",
+          "服务保存后返回新对象。子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specid",
+          "host.catalog.rule.specname"
+        ],
+        "result": "控制器 201 和 Location，契约写 200。校验异常由公共处理返回 400。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.editspec",
+      "refs": [
+        "dsedit",
+        "specForm",
+        "specChange",
+        "dsback",
+        "dsload",
+        "dsrow",
+        "dsroutes",
+        "specErr",
+        "specSchema",
+        "apisedit",
+        "dsupdate",
+        "speceditHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "speceditBody",
+        "speceditCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "speceditPath",
+        "lookup",
+        "dsget",
+        "apisget",
+        "dsread",
+        "specName"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.editspec",
+        "context_id": "host.catalog.context.specItem",
+        "object_id": "host.catalog.object.spec",
+        "entry": "/specialties/:id/edit",
+        "before": "已取得专科编号及当前值",
+        "input": "新 Name",
+        "action": "修改新 Name，点击 Update。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specpath",
+          "host.catalog.rule.specname"
+        ],
+        "observations": [
+          {
+            "where": "/specialties/:id/edit",
+            "when": "输入不合法",
+            "what": "禁用 Update 并在已修改字段旁显示提示。"
+          },
+          {
+            "where": "Specialties",
+            "when": "保存成功",
+            "what": "导航回目录并重新请求列表。"
+          },
+          {
+            "where": "/specialties/:id/edit",
+            "when": "目标已不存在或提交失败",
+            "what": "记录不存在返回 404，表单显示提交错误且不走成功导航。"
+          }
+        ],
+        "after": "保存成功后沿用同一编号，目录重读成功才可核对新值。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.editspec",
+      "refs": [
+        "dsrow",
+        "dsedit",
+        "apisedit",
+        "dsupdate",
+        "speceditHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "speceditBody",
+        "speceditCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "speceditPath",
+        "lookup",
+        "dsroutes",
+        "dsget",
+        "apisget",
+        "dsread",
+        "specName",
+        "specForm",
+        "specChange",
+        "dsback",
+        "dsload",
+        "specErr",
+        "specSchema"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.editspec",
+        "sender": "专科编辑表单",
+        "receiver": "Petclinic REST 专科服务",
+        "operation": "PUT /specialties/{specialtyId} · updateSpecialty",
+        "mode": "sync",
+        "correlation": [
+          "载入对象 id → specialtyId",
+          "提交体携带同一 id"
+        ],
+        "mapping": [
+          "从路径编号获取现有对象。只覆盖 name，保留原编号。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specpath",
+          "host.catalog.rule.specname"
+        ],
+        "result": "成功为 204，契约声明 200 对象。目标不存在为 404，客户端只等待成功后导航。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.deletespec",
+      "refs": [
+        "dsrow",
+        "dsremove",
+        "specAlert",
+        "specTitle",
+        "dsload",
+        "error",
+        "apisdel",
+        "dsdelete",
+        "dsdep",
+        "specdeleteHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specdeleteBody",
+        "specdeleteCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dsroutes",
+        "dsget",
+        "apisget",
+        "dsread",
+        "specOverride",
+        "specJpaDel",
+        "specJdbcDel",
+        "hJoin"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.deletespec",
+        "context_id": "host.catalog.context.specItem",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Specialties → Delete",
+        "before": "目标行仍可见",
+        "input": "目标行对象的 id",
+        "action": "点击该行 Delete，直接发起删除。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specpath",
+          "host.catalog.rule.depspec"
+        ],
+        "observations": [
+          {
+            "where": "Specialties",
+            "when": "服务成功",
+            "what": "按编号过滤本地行，不重新查询。清理各兽医与该专科的关系。"
+          },
+          {
+            "where": "Specialties",
+            "when": "目标不存在或删除失败",
+            "what": "服务返回错误，保留页面已有行，删除错误优先于加载错误显示。"
+          }
+        ],
+        "after": "成功后移除对应记录。关联影响需独立重读。",
+        "transition": {
+          "from_state": "在目录中",
+          "to_state": "已删除"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.deletespec",
+      "refs": [
+        "dsremove",
+        "apisdel",
+        "dsdelete",
+        "dsdep",
+        "specdeleteHttp",
+        "specUrl",
+        "specApi",
+        "specService",
+        "specRepo",
+        "specSpring",
+        "specMap",
+        "specdeleteBody",
+        "specdeleteCache",
+        "specShape",
+        "specId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dsroutes",
+        "dsget",
+        "apisget",
+        "dsread",
+        "specOverride",
+        "specJpaDel",
+        "specJdbcDel",
+        "hJoin",
+        "dsrow",
+        "specAlert",
+        "specTitle",
+        "dsload",
+        "error",
+        "viol"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.deletespec",
+        "sender": "Specialties 列表",
+        "receiver": "Petclinic REST 专科服务",
+        "operation": "DELETE /specialties/{specialtyId} · deleteSpecialty",
+        "mode": "sync",
+        "correlation": [
+          "行 id → specialtyId"
+        ],
+        "mapping": [
+          "按路径编号查找并在事务内删除。清理各兽医与该专科的关系。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.specpath",
+          "host.catalog.rule.depspec"
+        ],
+        "result": "成功 204，契约列 200 对象。对象不存在返回 404，完整性异常也可能映射为 404。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listspec.getspec",
+      "refs": [
+        "dsrow",
+        "specNext",
+        "dsroutes",
+        "dsget"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listspec",
+        "to_id": "host.catalog.getspec",
+        "kind": "选择记录",
+        "reason": "行内 Edit 用行编号打开编辑页。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.getspec.editspec",
+      "refs": [
+        "dsrow",
+        "specNext",
+        "dsroutes",
+        "dsget",
+        "binding",
+        "specForm",
+        "specChange",
+        "dsback",
+        "specErr",
+        "resource",
+        "dsedit"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.getspec",
+        "to_id": "host.catalog.editspec",
+        "kind": "回填",
+        "reason": "沿用读取到的对象编号和已有值。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.editspec.listspec",
+      "refs": [
+        "dsedit",
+        "dsback",
+        "dsroutes",
+        "dsload"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.editspec",
+        "to_id": "host.catalog.listspec",
+        "kind": "重新加载",
+        "reason": "保存成功后路由返回触发列表查询。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listspec.deletespec",
+      "refs": [
+        "dsrow",
+        "dsremove"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listspec",
+        "to_id": "host.catalog.deletespec",
+        "kind": "删除目标",
+        "reason": "点击行按钮传原对象，成功后按 id 过滤。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.addspec.listspec",
+      "refs": [
+        "dictmenu",
+        "dsroutes",
+        "dsadd",
+        "specNew",
+        "specSend",
+        "dsform",
+        "dsload",
+        "dsappend",
+        "specInit",
+        "specSchema",
+        "dsrow",
+        "specAlert"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.addspec",
+        "to_id": "host.catalog.listspec",
+        "kind": "结果展示",
+        "reason": "子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.typeRead",
+      "refs": [
+        "dictmenu",
+        "dtlist",
+        "typeSeed",
+        "dtroutes",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "宠物类型目录使用者，开启认证时需 ROLE_OWNER_ADMIN 或 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "目录服务可访问。"
+        ],
+        "preparation": [
+          "可先选用目录内尚未出现的名称，记录返回编号以区分同名项。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.typeAdd",
+      "refs": [
+        "dtcreate",
+        "dtform",
+        "dtroutes",
+        "dtload",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "宠物类型维护者，开启认证时需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "从列表新增时需等待加载结束。"
+        ],
+        "preparation": [
+          "可先选用目录内尚未出现的名称，记录返回编号以区分同名项。"
+        ]
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.typeItem",
+      "refs": [
+        "dtrow",
+        "dtread",
+        "dtupdate",
+        "dtdelete",
+        "dtdep",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "宠物类型目录使用者，启用认证时读单项需 ROLE_OWNER_ADMIN 或 ROLE_VET_ADMIN，保存修改或删除需 ROLE_VET_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "准备目标宠物类型的编号，成功操作需该对象仍存在。"
+        ],
+        "preparation": [
+          "记录原始名称及编号，区分重名项。",
+          "核对删除影响时记录原有关联宠物与就诊编号。"
+        ]
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.typepath",
+      "refs": [
+        "typegetBody",
+        "typeeditPath",
+        "typedeleteBody",
+        "dtread",
+        "dtupdate",
+        "dtdelete",
+        "typeService",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "宠物类型路径编号",
+        "layer": "OpenAPI 和服务",
+        "when": "按编号查询、修改、删除",
+        "effect": "路径参数 petTypeId 必须为不小于 0 的 int32。按路径编号取现有对象，查无时返回 404。仓储抛出的对象读取失败和空结果异常也会转为空值。",
+        "field": {
+          "field_id": "petTypeId",
+          "value_type": "int32",
+          "minimum": 0,
+          "required": true
+        }
+      }
+    },
+    {
+      "dimension": "rules",
+      "id": "host.catalog.rule.typename",
+      "refs": [
+        "typeSchema",
+        "typeNew",
+        "typeForm",
+        "typeSend",
+        "typeChange",
+        "typeInit",
+        "typeName",
+        "named"
+      ],
+      "gaps": [],
+      "fields": {
+        "subject": "宠物类型 Name",
+        "layer": "新增与编辑表单、OpenAPI 和模型",
+        "when": "输入名称",
+        "effect": "必填 1–80 个字符。首字符必须为 Unicode 字母，后续允许字母、空白、连字符和英文单引号。仅已修改字段显示校验错误。无效时 Save 或 Update 禁用。",
+        "field": {
+          "field_id": "name",
+          "initial_value": "",
+          "value_type": "string",
+          "required": true,
+          "allow_blank": false,
+          "min_length": 1,
+          "max_length": 80,
+          "format": "^[\\p{L}][\\p{L}\\s\\-']{0,79}$"
+        }
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.listtypes",
+      "refs": [
+        "dictmenu",
+        "dtload",
+        "dtrow",
+        "apitlist",
+        "dtlist",
+        "ptypeopt",
+        "dtroutes",
+        "routes",
+        "typelistHttp",
+        "dtform"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物类型目录"
+        ],
+        "name": "浏览宠物类型与可选类型",
+        "aliases": [
+          "PetType list",
+          "listPetTypes"
+        ],
+        "entries": [
+          "Pet Types",
+          "/pettypes",
+          "Add New Pet → Type",
+          "Edit Pet → Type",
+          "GET /pettypes"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.gettype",
+      "refs": [
+        "dtroutes",
+        "dtget",
+        "apitget",
+        "dtread",
+        "dictmenu",
+        "routes",
+        "typegetHttp",
+        "dtform",
+        "dtrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物类型目录"
+        ],
+        "name": "按编号读取宠物类型",
+        "aliases": [
+          "PetType get",
+          "getPetType"
+        ],
+        "entries": [
+          "Pet Types → Edit",
+          "/pettypes/:id/edit",
+          "GET /pettypes/{petTypeId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.addtype",
+      "refs": [
+        "dtform",
+        "dtadd",
+        "dtappend",
+        "apitadd",
+        "dtcreate",
+        "dtroutes",
+        "dictmenu",
+        "routes",
+        "typeaddHttp",
+        "dtrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物类型目录"
+        ],
+        "name": "新增宠物类型",
+        "aliases": [
+          "PetType add",
+          "addPetType"
+        ],
+        "entries": [
+          "Pet Types → Add",
+          "/pettypes/add",
+          "POST /pettypes"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.edittype",
+      "refs": [
+        "dtrow",
+        "dtedit",
+        "apitedit",
+        "dtupdate",
+        "dictmenu",
+        "dtroutes",
+        "routes",
+        "typeeditHttp",
+        "dtform",
+        "typeChange"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物类型目录"
+        ],
+        "name": "更改宠物类型名称",
+        "aliases": [
+          "PetType edit",
+          "updatePetType"
+        ],
+        "entries": [
+          "/pettypes/:id/edit → Update",
+          "PUT /pettypes/{petTypeId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.catalog.deletetype",
+      "refs": [
+        "dtremove",
+        "apitdel",
+        "dtdelete",
+        "dtdep",
+        "dictmenu",
+        "dtroutes",
+        "routes",
+        "typedeleteHttp",
+        "dtform",
+        "dtrow"
+      ],
+      "gaps": [],
+      "fields": {
+        "domain": "宠物档案",
+        "feature_path": [
+          "宠物类型目录"
+        ],
+        "name": "删除宠物类型并核查宠物和就诊关联",
+        "aliases": [
+          "PetType delete",
+          "deletePetType"
+        ],
+        "entries": [
+          "Pet Types → Delete",
+          "DELETE /pettypes/{petTypeId}"
+        ],
+        "depth": "detailed"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.listtypes",
+      "refs": [
+        "dictmenu",
+        "routes",
+        "dtroutes",
+        "dtload",
+        "dtform",
+        "dtrow",
+        "typeTitle",
+        "typeAlert",
+        "typeNext",
+        "resource",
+        "error",
+        "apitlist",
+        "dtlist",
+        "ptypeopt",
+        "typelistHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typelistBody",
+        "typelistCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "typeJpa",
+        "typeJdbcSave",
+        "ptypes",
+        "petResource",
+        "petSubmit",
+        "petEditLoad",
+        "petEditFill",
+        "petEditUI",
+        "petEditSave"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listtypes",
+        "context_id": "host.catalog.context.typeRead",
+        "object_id": "host.catalog.object.type",
+        "entry": "Pet Types 或 宠物登记页、宠物编辑页",
+        "before": "当前页面需要最新的宠物类型目录",
+        "input": "无需搜索条件",
+        "action": "从 Pet Types 打开目录，或进入宠物登记页、宠物编辑页之一，等待页面请求全部宠物类型。 目录页加载结束后可点击 Home 返回欢迎页。",
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors"
+        ],
+        "observations": [
+          {
+            "where": "Pet Types",
+            "when": "加载完成且有记录",
+            "what": "逐行显示只读名称。输入框的 DOM 编号取行下标，业务编号来自行对象，提供 Edit 和 Delete。"
+          },
+          {
+            "where": "Pet Types",
+            "when": "目录页集合为空或请求失败",
+            "what": "显示错误。无资源值时没有数据行，加载结束后仍有 Home 和 Add。"
+          },
+          {
+            "where": "宠物登记页、宠物编辑页",
+            "when": "登记页加载成功",
+            "what": "按返回的 id 和 name 生成 Type 选项。"
+          },
+          {
+            "where": "宠物登记页、宠物编辑页",
+            "when": "登记页加载失败",
+            "what": "无可选项并显示错误。登记页初始类型为空，必填校验阻止保存。"
+          }
+        ],
+        "after": "成功时当前页面获得含 id 和 name 的全部记录。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.listtypes",
+      "refs": [
+        "dictmenu",
+        "dtload",
+        "dtrow",
+        "apitlist",
+        "dtlist",
+        "ptypeopt",
+        "typelistHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typelistBody",
+        "typelistCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "typeJpa",
+        "typeJdbcSave",
+        "routes",
+        "dtroutes",
+        "dtform",
+        "typeTitle",
+        "typeAlert",
+        "typeNext",
+        "resource",
+        "error",
+        "ptypes",
+        "petResource",
+        "petSubmit",
+        "petEditLoad",
+        "petEditFill",
+        "petEditUI",
+        "petEditSave"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.listtypes",
+        "sender": "Pet Types 列表及宠物登记页、宠物编辑页",
+        "receiver": "Petclinic REST 宠物类型服务",
+        "operation": "GET /pettypes · listPetTypes",
+        "mode": "sync",
+        "correlation": [
+          "完整宠物类型集合",
+          "返回项 id"
+        ],
+        "mapping": [
+          "无筛选或分页参数，服务读取全部记录并映射为 PetType 数组。",
+          "页面逐项显示只读名称。输入框的 DOM 编号取行下标，业务编号来自行对象。",
+          "同一请求还由宠物登记页、宠物编辑页发起，返回数组按 id 和 name 提供候选项。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.errors"
+        ],
+        "result": "200 返回数组，空集合返回 404。契约未列这一空集合分支。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.gettype",
+      "refs": [
+        "dtrow",
+        "typeNext",
+        "dtroutes",
+        "dtget",
+        "binding",
+        "typeForm",
+        "typeChange",
+        "dtback",
+        "typeErr",
+        "resource",
+        "apitget",
+        "dtread",
+        "typegetHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typegetBody",
+        "typegetCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "lookup"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.gettype",
+        "context_id": "host.catalog.context.typeItem",
+        "object_id": "host.catalog.object.type",
+        "entry": "Pet Types → Edit",
+        "before": "已有对应行或编辑链接",
+        "input": "petTypeId",
+        "action": "点击 Edit，等待 /pettypes/:id/edit 加载。",
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.typepath"
+        ],
+        "observations": [
+          {
+            "where": "/pettypes/:id/edit",
+            "when": "加载成功",
+            "what": "显示服务返回的 Name。"
+          },
+          {
+            "where": "/pettypes/:id/edit",
+            "when": "记录不存在或读取失败",
+            "what": "显示读取错误，模型无值时用空名称占位，没有已加载的编号。"
+          },
+          {
+            "where": "/pettypes/:id/edit",
+            "when": "点击 Cancel",
+            "what": "返回目录，无保存调用。"
+          }
+        ],
+        "after": "成功后可用读取到的对象编号提交修改。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.gettype",
+      "refs": [
+        "dtroutes",
+        "dtget",
+        "apitget",
+        "dtread",
+        "typegetHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typegetBody",
+        "typegetCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dtrow",
+        "typeNext",
+        "binding",
+        "typeForm",
+        "typeChange",
+        "dtback",
+        "typeErr",
+        "resource",
+        "typeJdbc",
+        "svcDict"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.gettype",
+        "sender": "宠物类型编辑页",
+        "receiver": "Petclinic REST 宠物类型服务",
+        "operation": "GET /pettypes/{petTypeId} · getPetType",
+        "mode": "sync",
+        "correlation": [
+          "选中行 id → 路由 id → petTypeId"
+        ],
+        "mapping": [
+          "将路由编号转为数值。服务按编号查询，响应映射到编辑表单。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.typepath"
+        ],
+        "result": "200 返回 PetType，找不到返回 404。显示读取错误，模型无值时用空名称占位，没有已加载的编号。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.addtype",
+      "refs": [
+        "dictmenu",
+        "dtroutes",
+        "dtadd",
+        "typeNew",
+        "typeSend",
+        "dtform",
+        "dtload",
+        "dtappend",
+        "typeInit",
+        "typeSchema",
+        "dtrow",
+        "typeAlert",
+        "apitadd",
+        "dtcreate",
+        "typeaddHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typeaddBody",
+        "typeaddCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "typeName"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.addtype",
+        "context_id": "host.catalog.context.typeAdd",
+        "object_id": "host.catalog.object.type",
+        "entry": "Pet Types → Add",
+        "before": "新表单名称为空，再次点击 Add 可收起。",
+        "input": "Name",
+        "action": "从 Pet Types → Add 打开表单，填写Name，点击 Save。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typeid",
+          "host.catalog.rule.typename"
+        ],
+        "observations": [
+          {
+            "where": "Pet Types → Add",
+            "when": "字段无效",
+            "what": "禁用 Save，已修改的字段显示校验信息。"
+          },
+          {
+            "where": "Pet Types → Add",
+            "when": "保存成功",
+            "what": "子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+          },
+          {
+            "where": "Pet Types → Add",
+            "when": "保存失败",
+            "what": "表单显示错误，无成功跳转或追加。"
+          },
+          {
+            "where": "/pettypes/add",
+            "when": "直接访问独立新增页",
+            "what": "表单同样发出成功事件，此处缺少列表父组件接收事件，未见自动返回或追加。"
+          }
+        ],
+        "after": "成功后服务端可按生成编号读取。",
+        "transition": {
+          "from_state": "待新增",
+          "to_state": "在目录中"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.addtype",
+      "refs": [
+        "dtform",
+        "dtadd",
+        "dtappend",
+        "apitadd",
+        "dtcreate",
+        "dtroutes",
+        "typeaddHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typeaddBody",
+        "typeaddCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "loc",
+        "id",
+        "typeName",
+        "dictmenu",
+        "typeNew",
+        "typeSend",
+        "dtload",
+        "typeInit",
+        "typeSchema",
+        "dtrow",
+        "typeAlert",
+        "invalid"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.addtype",
+        "sender": "宠物类型新增表单",
+        "receiver": "Petclinic REST 宠物类型服务",
+        "operation": "POST /pettypes · addPetType",
+        "mode": "sync",
+        "correlation": [
+          "当前表单的Name",
+          "新增响应 id 与 Location 路径末段"
+        ],
+        "mapping": [
+          "页面发送 id=null 和 name，契约要求 PetTypeFields，服务映射忽略编号。",
+          "服务保存后返回新对象。子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typeid",
+          "host.catalog.rule.typename"
+        ],
+        "result": "控制器 201 和 Location，契约写 200。校验异常由公共处理返回 400。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.edittype",
+      "refs": [
+        "dtedit",
+        "typeForm",
+        "typeChange",
+        "dtback",
+        "dtload",
+        "dtrow",
+        "dtroutes",
+        "typeErr",
+        "typeSchema",
+        "apitedit",
+        "dtupdate",
+        "typeeditHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typeeditBody",
+        "typeeditCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "typeeditPath",
+        "lookup",
+        "dtget",
+        "apitget",
+        "dtread",
+        "typeName"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.edittype",
+        "context_id": "host.catalog.context.typeItem",
+        "object_id": "host.catalog.object.type",
+        "entry": "/pettypes/:id/edit",
+        "before": "已取得宠物类型编号及当前值",
+        "input": "新 Name",
+        "action": "修改新 Name，点击 Update。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typepath",
+          "host.catalog.rule.typename"
+        ],
+        "observations": [
+          {
+            "where": "/pettypes/:id/edit",
+            "when": "输入不合法",
+            "what": "禁用 Update 并在已修改字段旁显示提示。"
+          },
+          {
+            "where": "Pet Types",
+            "when": "保存成功",
+            "what": "导航回目录并重新请求列表。"
+          },
+          {
+            "where": "/pettypes/:id/edit",
+            "when": "目标已不存在或提交失败",
+            "what": "记录不存在返回 404，表单显示提交错误且不走成功导航。"
+          }
+        ],
+        "after": "保存成功后沿用同一编号，目录重读成功才可核对新值。"
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.edittype",
+      "refs": [
+        "dtrow",
+        "dtedit",
+        "apitedit",
+        "dtupdate",
+        "typeeditHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typeeditBody",
+        "typeeditCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "typeeditPath",
+        "lookup",
+        "dtroutes",
+        "dtget",
+        "apitget",
+        "dtread",
+        "typeName",
+        "typeForm",
+        "typeChange",
+        "dtback",
+        "dtload",
+        "typeErr",
+        "typeSchema"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.edittype",
+        "sender": "宠物类型编辑表单",
+        "receiver": "Petclinic REST 宠物类型服务",
+        "operation": "PUT /pettypes/{petTypeId} · updatePetType",
+        "mode": "sync",
+        "correlation": [
+          "载入对象 id → petTypeId",
+          "提交体携带同一 id"
+        ],
+        "mapping": [
+          "从路径编号获取现有对象。只覆盖 name，保留原编号。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typepath",
+          "host.catalog.rule.typename"
+        ],
+        "result": "成功为 204，契约声明 200 对象。目标不存在为 404，客户端只等待成功后导航。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.deletetype",
+      "refs": [
+        "dtrow",
+        "dtremove",
+        "typeAlert",
+        "typeTitle",
+        "dtload",
+        "error",
+        "apitdel",
+        "dtdelete",
+        "dtdep",
+        "typedeleteHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typedeleteBody",
+        "typedeleteCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dtroutes",
+        "dtget",
+        "apitget",
+        "dtread",
+        "typeOverride",
+        "typeJpaDel",
+        "typeJdbcDel",
+        "typeJdbcEnd",
+        "hPet"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.deletetype",
+        "context_id": "host.catalog.context.typeItem",
+        "object_id": "host.catalog.object.type",
+        "entry": "Pet Types → Delete",
+        "before": "目标行仍可见",
+        "input": "目标行对象的 id",
+        "action": "点击该行 Delete，直接发起删除。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typepath",
+          "host.catalog.rule.deptype"
+        ],
+        "observations": [
+          {
+            "where": "Pet Types",
+            "when": "服务成功",
+            "what": "按编号过滤本地行，不重新查询。同时可能删除使用该类型的宠物及其全部就诊。"
+          },
+          {
+            "where": "Pet Types",
+            "when": "目标不存在或删除失败",
+            "what": "服务返回错误，保留页面已有行，删除错误优先于加载错误显示。"
+          }
+        ],
+        "after": "成功后移除对应记录。关联影响需独立重读。",
+        "transition": {
+          "from_state": "在目录中",
+          "to_state": "已删除"
+        }
+      }
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.catalog.http.deletetype",
+      "refs": [
+        "dtremove",
+        "apitdel",
+        "dtdelete",
+        "dtdep",
+        "typedeleteHttp",
+        "typeUrl",
+        "typeApi",
+        "typeService",
+        "typeRepo",
+        "typeSpring",
+        "typeMap",
+        "typedeleteBody",
+        "typedeleteCache",
+        "typeShape",
+        "typeId",
+        "prod",
+        "dev",
+        "config",
+        "lookup",
+        "dtroutes",
+        "dtget",
+        "apitget",
+        "dtread",
+        "typeOverride",
+        "typeJpaDel",
+        "typeJdbcDel",
+        "typeJdbcEnd",
+        "hPet",
+        "dtrow",
+        "typeAlert",
+        "typeTitle",
+        "dtload",
+        "error",
+        "viol"
+      ],
+      "gaps": [],
+      "fields": {
+        "behavior_id": "host.catalog.do.deletetype",
+        "sender": "Pet Types 列表",
+        "receiver": "Petclinic REST 宠物类型服务",
+        "operation": "DELETE /pettypes/{petTypeId} · deletePetType",
+        "mode": "sync",
+        "correlation": [
+          "行 id → petTypeId"
+        ],
+        "mapping": [
+          "按路径编号查找并在事务内删除。同时可能删除使用该类型的宠物及其全部就诊。"
+        ],
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.errors",
+          "host.catalog.rule.result",
+          "host.catalog.rule.typepath",
+          "host.catalog.rule.deptype"
+        ],
+        "result": "成功 204，契约列 200 对象。对象不存在返回 404，完整性异常也可能映射为 404。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listtypes.gettype",
+      "refs": [
+        "dtrow",
+        "typeNext",
+        "dtroutes",
+        "dtget"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listtypes",
+        "to_id": "host.catalog.gettype",
+        "kind": "选择记录",
+        "reason": "行内 Edit 用行编号打开编辑页。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.gettype.edittype",
+      "refs": [
+        "dtrow",
+        "typeNext",
+        "dtroutes",
+        "dtget",
+        "binding",
+        "typeForm",
+        "typeChange",
+        "dtback",
+        "typeErr",
+        "resource",
+        "dtedit"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.gettype",
+        "to_id": "host.catalog.edittype",
+        "kind": "回填",
+        "reason": "沿用读取到的对象编号和已有值。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.edittype.listtypes",
+      "refs": [
+        "dtedit",
+        "dtback",
+        "dtroutes",
+        "dtload"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.edittype",
+        "to_id": "host.catalog.listtypes",
+        "kind": "重新加载",
+        "reason": "保存成功后路由返回触发列表查询。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listtypes.deletetype",
+      "refs": [
+        "dtrow",
+        "dtremove"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listtypes",
+        "to_id": "host.catalog.deletetype",
+        "kind": "删除目标",
+        "reason": "点击行按钮传原对象，成功后按 id 过滤。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.addtype.listtypes",
+      "refs": [
+        "dictmenu",
+        "dtroutes",
+        "dtadd",
+        "typeNew",
+        "typeSend",
+        "dtform",
+        "dtload",
+        "dtappend",
+        "typeInit",
+        "typeSchema",
+        "dtrow",
+        "typeAlert"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.addtype",
+        "to_id": "host.catalog.listtypes",
+        "kind": "结果展示",
+        "reason": "子表单发出响应对象，父列表追加到末尾并收起新增区，没有重读。"
+      }
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.catalog.context.pet",
+      "refs": [
+        "ownerRole",
+        "ownerFetch",
+        "petTypeBind",
+        "dtlist",
+        "dtcreate",
+        "ptypes",
+        "oactions",
+        "security",
+        "secOff",
+        "secOn",
+        "basic",
+        "roles",
+        "config",
+        "prod",
+        "dev"
+      ],
+      "gaps": [],
+      "fields": {
+        "actor": "主人档案维护者，启用认证时读取主人和登记宠物需 ROLE_OWNER_ADMIN",
+        "configuration": [
+          "Angular 的开发和生产配置均指向 localhost:9966/petclinic/api/，服务默认使用 H2 与 Spring Data JPA。",
+          "petclinic.security.enable 默认 false，开启后要求 HTTP Basic 身份认证和相应方法角色。"
+        ],
+        "prerequisites": [
+          "登记宠物时需已知可访问的主人编号。",
+          "跨页核对新增类型时先由有权限的使用者完成类型新增。"
+        ],
+        "preparation": [
+          "保留新增类型编号和名称，可用它区分同名选项。"
+        ]
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.newpet",
+      "refs": [
+        "ownerFetch",
+        "ownerRole",
+        "oactions",
+        "onext",
+        "oroutes",
+        "ptypes",
+        "petResource",
+        "ptypeopt"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listtypes",
+        "context_id": "host.catalog.context.pet",
+        "object_id": "host.catalog.object.type",
+        "entry": "主人详情 → Add New Pet",
+        "before": "已取得目标主人详情",
+        "input": "主人编号",
+        "action": "打开目标主人详情，点击 Add New Pet。",
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.consume"
+        ],
+        "observations": [
+          {
+            "where": "宠物登记页",
+            "when": "打开成功",
+            "what": "在 /owners/:id/pets/add 加载主人资料及类型选项。两次读取分别发起。"
+          },
+          {
+            "where": "宠物登记页",
+            "when": "主人读取异常",
+            "what": "页面可显示主人读取错误，类型加载成功本身不能证明主人可用。"
+          }
+        ],
+        "after": "等待 Type 候选项。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.newvet",
+      "refs": [
+        "vetmenu",
+        "vetBtns",
+        "dvnext",
+        "dvroutes",
+        "dvaddopts",
+        "vetNew",
+        "vetLast",
+        "vetSend",
+        "vetSchema",
+        "dvoptions",
+        "vetErr",
+        "dvadd",
+        "resource"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.addvet",
+        "context_id": "host.catalog.context.vetAdd",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → Add New 或名录 Add Vet",
+        "before": "菜单可用，或名录已结束加载",
+        "input": "无需预先选定专科",
+        "action": "打开 New Veterinarian。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.single"
+        ],
+        "observations": [
+          {
+            "where": "New Veterinarian",
+            "when": "初始",
+            "what": "First Name 和 Last Name 为空，Specialty 模型为空字符串，开始加载选项。"
+          },
+          {
+            "where": "New Veterinarian",
+            "when": "专科加载失败",
+            "what": "无可选专科并显示错误，姓名合法时仍可发送空数组。"
+          }
+        ],
+        "after": "可在选项载入后选择一个专科。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.picktype",
+      "refs": [
+        "ptypeopt",
+        "petResource",
+        "petSubmit",
+        "petReq",
+        "dtcreate",
+        "dtlist"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listtypes",
+        "context_id": "host.catalog.context.pet",
+        "object_id": "host.catalog.object.type",
+        "entry": "Add New Pet → Type",
+        "before": "类型集合已返回",
+        "input": "待核对的类型编号和名称",
+        "action": "展开 Type，核对选项显示的名称和对应编号。",
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.consume"
+        ],
+        "observations": [
+          {
+            "where": "Type",
+            "when": "找到相同编号",
+            "what": "选项值是类型编号，显示该编号当前名称。"
+          },
+          {
+            "where": "Type",
+            "when": "同名但编号不同",
+            "what": "属于其他类型，不能确认本次新增。"
+          }
+        ],
+        "after": "新类型可供选择，本步不提交宠物。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.pickspec",
+      "refs": [
+        "dvoptions",
+        "dvaddopts",
+        "dvadd",
+        "dscreate",
+        "dslist",
+        "dvcreate"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listspec",
+        "context_id": "host.catalog.context.specRead",
+        "object_id": "host.catalog.object.spec",
+        "entry": "New Veterinarian → Specialty",
+        "before": "专科集合已返回",
+        "input": "待核对的专科编号和名称",
+        "action": "展开 Specialty，按选项值和显示名核对。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.single",
+          "host.catalog.rule.match"
+        ],
+        "observations": [
+          {
+            "where": "Specialty",
+            "when": "选项包含目标编号",
+            "what": "该值对应当前专科名称，可单选。"
+          },
+          {
+            "where": "Specialty",
+            "when": "重名项",
+            "what": "各选项编号不同，保存兽医时服务按名称再匹配。"
+          }
+        ],
+        "after": "已确定可选专科，尚未保存兽医。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.multi",
+      "refs": [
+        "dvgetopts",
+        "dvroutes",
+        "vetFill",
+        "dvback",
+        "dvmulti",
+        "dvedit"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listspec",
+        "context_id": "host.catalog.context.specRead",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Edit Veterinarian → Specialties",
+        "before": "路由解析得到档案和专科集合",
+        "input": "原专科与候选专科的编号",
+        "action": "展开 Specialties，比对预选项并选择新组合。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.multi",
+          "host.catalog.rule.match"
+        ],
+        "observations": [
+          {
+            "where": "Specialties",
+            "when": "数据已载入",
+            "what": "按 id 比较对象并显示名称，支持多选和取消选择。"
+          }
+        ],
+        "after": "待提交的专科集合可为空。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.confirmvet",
+      "refs": [
+        "dvrows",
+        "dvlistui",
+        "dvlist",
+        "vetShape",
+        "sorted"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listvets",
+        "context_id": "host.catalog.context.vetRead",
+        "object_id": "host.catalog.object.vet",
+        "entry": "Veterinarians → All",
+        "before": "一次新的目录请求已完成",
+        "input": "原目标编号、提交值和新取得的记录集",
+        "action": "在这次响应中找同一编号，再比对该行的姓名及逐项显示的专科。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty",
+          "host.catalog.rule.sort"
+        ],
+        "observations": [
+          {
+            "where": "Veterinarians → All",
+            "when": "编号匹配",
+            "what": "核对姓名及逐项显示的专科与本次输入。"
+          },
+          {
+            "where": "Veterinarians → All",
+            "when": "同名、无匹配编号或重读失败",
+            "what": "无法仅凭名称或页面跳转确认。页面不直接展示业务编号，可用对应响应对象辨别。"
+          }
+        ],
+        "after": "仅在重读结果与提交值一致时确认。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.confirmspec",
+      "refs": [
+        "dsrow",
+        "dsload",
+        "dslist",
+        "specShape"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listspec",
+        "context_id": "host.catalog.context.specRead",
+        "object_id": "host.catalog.object.spec",
+        "entry": "Specialties",
+        "before": "一次新的目录请求已完成",
+        "input": "原目标编号、提交值和新取得的记录集",
+        "action": "在这次响应中找同一编号，再比对该行的只读 Name。",
+        "rule_ids": [
+          "host.catalog.rule.access",
+          "host.catalog.rule.empty"
+        ],
+        "observations": [
+          {
+            "where": "Specialties",
+            "when": "编号匹配",
+            "what": "核对只读 Name与本次输入。"
+          },
+          {
+            "where": "Specialties",
+            "when": "同名、无匹配编号或重读失败",
+            "what": "无法仅凭名称或页面跳转确认。页面不直接展示业务编号，可用对应响应对象辨别。"
+          }
+        ],
+        "after": "仅在重读结果与提交值一致时确认。"
+      }
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.catalog.do.confirmtype",
+      "refs": [
+        "dtrow",
+        "dtload",
+        "dtlist",
+        "typeShape"
+      ],
+      "gaps": [],
+      "fields": {
+        "capability_id": "host.catalog.listtypes",
+        "context_id": "host.catalog.context.typeRead",
+        "object_id": "host.catalog.object.type",
+        "entry": "Pet Types",
+        "before": "一次新的目录请求已完成",
+        "input": "原目标编号、提交值和新取得的记录集",
+        "action": "在这次响应中找同一编号，再比对该行的只读 Name。",
+        "rule_ids": [
+          "host.catalog.rule.readtype",
+          "host.catalog.rule.empty"
+        ],
+        "observations": [
+          {
+            "where": "Pet Types",
+            "when": "编号匹配",
+            "what": "核对只读 Name与本次输入。"
+          },
+          {
+            "where": "Pet Types",
+            "when": "同名、无匹配编号或重读失败",
+            "what": "无法仅凭名称或页面跳转确认。页面不直接展示业务编号，可用对应响应对象辨别。"
+          }
+        ],
+        "after": "仅在重读结果与提交值一致时确认。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listspec.addvet",
+      "refs": [
+        "dvaddopts",
+        "dvoptions",
+        "dvadd",
+        "dslist"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listspec",
+        "to_id": "host.catalog.addvet",
+        "kind": "候选专科",
+        "reason": "登记兽医加载目录，选择编号后提交对应专科对象。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.listspec.editvet",
+      "refs": [
+        "dvroutes",
+        "dvgetopts",
+        "dvmulti",
+        "dvback",
+        "vetFill"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.listspec",
+        "to_id": "host.catalog.editvet",
+        "kind": "候选专科",
+        "reason": "编辑路由同时读取档案与专科列表，支持按编号回显多选。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.editspec.listvets",
+      "refs": [
+        "dsupdate",
+        "dvrel",
+        "dvlist",
+        "dvrows",
+        "sorted"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.editspec",
+        "to_id": "host.catalog.listvets",
+        "kind": "显示影响",
+        "reason": "专科名称变更后，重读名录从关联对象显示最新名称。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.deletespec.listvets",
+      "refs": [
+        "dsdelete",
+        "dsdep",
+        "hJoin",
+        "dvrel",
+        "dvlist",
+        "dvrows"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.deletespec",
+        "to_id": "host.catalog.listvets",
+        "kind": "解除关联",
+        "reason": "被删除的专科不再关联原兽医，重新读取名录可核对其他专科。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.deletetype.listtypes",
+      "refs": [
+        "dtdelete",
+        "dtdep",
+        "dtlist",
+        "ptypes",
+        "ptypeopt",
+        "petEditLoad",
+        "petEditUI"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.deletetype",
+        "to_id": "host.catalog.listtypes",
+        "kind": "候选项变化",
+        "reason": "删除成功后新加载的 Type 候选项不再包含该编号，同时影响已有宠物。"
+      }
+    },
+    {
+      "dimension": "relations",
+      "id": "host.catalog.rel.deletevet.listspec",
+      "refs": [
+        "dvdelete",
+        "vetJdbcDel",
+        "hJoin",
+        "dslist"
+      ],
+      "gaps": [],
+      "fields": {
+        "from_id": "host.catalog.deletevet",
+        "to_id": "host.catalog.listspec",
+        "kind": "保留共享专科",
+        "reason": "删除兽医清除关联，专科记录仍可用于其他兽医。"
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.catalog.usespec",
+      "goal": "新增专科后在登记兽医时查找新选项",
+      "start": "在 Specialties 等待目录加载结束。",
+      "end": "在 New Veterinarian 的 Specialty 中按返回编号找到新名称。",
+      "gaps": [
+        "界面只显示名称，需同时查看返回对象或选项值。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [],
+          "provides": [
+            "新增入口可用"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "点击 Add 展开新增表单。",
+              "refs": [
+                "dsform",
+                "dsload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.addspec",
+          "needs": [
+            "新增入口可用"
+          ],
+          "provides": [
+            "本次新增专科编号",
+            "本次填写的专科名称"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "Save 成功，父列表接收新对象后打开兽医登记页。",
+              "refs": [
+                "dsadd",
+                "dscreate",
+                "dsappend",
+                "vetmenu",
+                "dvroutes",
+                "dvaddopts"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.catalog.do.newvet",
+          "needs": [],
+          "provides": [
+            "兽医登记页"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "进入表单触发独立的目录请求。",
+              "refs": [
+                "vetmenu",
+                "dvroutes",
+                "dvaddopts"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [
+            "本次新增专科编号",
+            "兽医登记页"
+          ],
+          "provides": [
+            "新载入的专科候选集合"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "成功返回候选集合，按编号定位对应选项。",
+              "refs": [
+                "dvaddopts",
+                "dslist",
+                "dvoptions"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.pickspec",
+          "needs": [
+            "本次新增专科编号",
+            "本次填写的专科名称",
+            "新载入的专科候选集合"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "本次新增专科编号"
+        ],
+        "compare": [
+          "本次填写的专科名称"
+        ],
+        "link": "保留新增响应 id。New Veterinarian 重新请求完整目录，Specialty 选项用每一项的 id 作值，name 作文字。按同一编号比对写入名称。",
+        "ambiguity": "本地追加行不证明跨页可用。重名时检查选项值和响应编号，加载错误或只有同名异号项不能确认。",
+        "refs": {
+          "write": [
+            "dscreate",
+            "dsadd"
+          ],
+          "read": [
+            "dvaddopts",
+            "dslist"
+          ],
+          "observe": [
+            "dvoptions"
+          ],
+          "link": [
+            "dsappend",
+            "dscreate",
+            "dvaddopts",
+            "dvoptions",
+            "vetmenu",
+            "dvroutes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.catalog.usetype",
+      "goal": "新增宠物类型后在主人名下登记宠物时查找新选项",
+      "start": "在 Pet Types 等待目录加载结束。",
+      "end": "在 Add New Pet 的 Type 中按返回编号找到新名称。",
+      "gaps": [
+        "界面只显示名称，需同时查看返回对象或选项值。",
+        "开启认证后维护类型与访问主人需不同角色，可由分别获权的使用者完成。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listtypes",
+          "needs": [],
+          "provides": [
+            "新增入口可用"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "点击 Add 展开新增表单。",
+              "refs": [
+                "dtform",
+                "dtload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.addtype",
+          "needs": [
+            "新增入口可用"
+          ],
+          "provides": [
+            "本次新增宠物类型编号",
+            "本次填写的宠物类型名称"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "Save 成功，父列表接收新对象后打开目标主人下的宠物登记页。",
+              "refs": [
+                "dtadd",
+                "dtcreate",
+                "dtappend",
+                "oactions",
+                "onext",
+                "oroutes",
+                "ptypes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.catalog.do.newpet",
+          "needs": [],
+          "provides": [
+            "目标主人下的宠物登记页"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "进入表单触发独立的目录请求。",
+              "refs": [
+                "oactions",
+                "onext",
+                "oroutes",
+                "ptypes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listtypes",
+          "needs": [
+            "本次新增宠物类型编号",
+            "目标主人下的宠物登记页"
+          ],
+          "provides": [
+            "新载入的宠物类型候选集合"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "成功返回候选集合，按编号定位对应选项。",
+              "refs": [
+                "ptypes",
+                "dtlist",
+                "ptypeopt"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.picktype",
+          "needs": [
+            "本次新增宠物类型编号",
+            "本次填写的宠物类型名称",
+            "新载入的宠物类型候选集合"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "本次新增宠物类型编号"
+        ],
+        "compare": [
+          "本次填写的宠物类型名称"
+        ],
+        "link": "保留新增响应 id。Add New Pet 重新请求完整目录，Type 选项用每一项的 id 作值，name 作文字。按同一编号比对写入名称。",
+        "ambiguity": "本地追加行不证明跨页可用。重名时检查选项值和响应编号，加载错误或只有同名异号项不能确认。",
+        "refs": {
+          "write": [
+            "dtcreate",
+            "dtadd"
+          ],
+          "read": [
+            "ptypes",
+            "dtlist"
+          ],
+          "observe": [
+            "ptypeopt"
+          ],
+          "link": [
+            "dtappend",
+            "dtcreate",
+            "ptypes",
+            "ptypeopt",
+            "oactions",
+            "onext",
+            "oroutes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.catalog.revisevet",
+      "goal": "更改兽医的专科组合并在名录核对",
+      "start": "从 Veterinarians → All 选定要修改的记录。",
+      "end": "在重新载入的列表中核对原编号的姓名和专科组合。",
+      "gaps": [
+        "两个路由解析请求在此按数据依赖列出，未确认到达次序。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listvets",
+          "needs": [],
+          "provides": [
+            "目标兽医编号"
+          ],
+          "next": [
+            {
+              "to_step": "get",
+              "when": "选择目标行进入编辑页。",
+              "refs": [
+                "dvrows",
+                "dvnext",
+                "dvroutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "get",
+          "behavior_id": "host.catalog.do.getvet",
+          "needs": [
+            "目标兽医编号"
+          ],
+          "provides": [
+            "已载入的兽医当前值"
+          ],
+          "next": [
+            {
+              "to_step": "options",
+              "when": "同一路由还需取得专科目录。",
+              "refs": [
+                "dvroutes",
+                "dvgetopts",
+                "vetFill"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "options",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [],
+          "provides": [
+            "可选专科目录"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "两个解析请求均成功后显示多选控件。",
+              "refs": [
+                "dvroutes",
+                "dvgetopts",
+                "dvmulti"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.catalog.do.multi",
+          "needs": [
+            "已载入的兽医当前值",
+            "可选专科目录"
+          ],
+          "provides": [
+            "待保存组合"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "按编号勾选目标组合后点击 Save Vet。",
+              "refs": [
+                "dvmulti",
+                "dvback",
+                "dvedit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.editvet",
+          "needs": [
+            "目标兽医编号",
+            "已载入的兽医当前值",
+            "待保存组合"
+          ],
+          "provides": [
+            "本次兽医姓名",
+            "本次所选专科名称集合"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，返回目录并再次请求。",
+              "refs": [
+                "dvedit",
+                "dvback",
+                "dvroutes",
+                "dvlistui"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listvets",
+          "needs": [
+            "目标兽医编号"
+          ],
+          "provides": [
+            "重读的兽医目录"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "成功加载后定位原编号的行。",
+              "refs": [
+                "dvlist",
+                "dvlistui",
+                "dvrows"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.confirmvet",
+          "needs": [
+            "目标兽医编号",
+            "重读的兽医目录",
+            "本次兽医姓名",
+            "本次所选专科名称集合"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "目标兽医编号"
+        ],
+        "compare": [
+          "本次兽医姓名",
+          "本次所选专科名称集合"
+        ],
+        "link": "目标行 id 经编辑路由、单项读取、保存路径沿用。返回后读取全量列表，按同一编号核对修改值。",
+        "ambiguity": "不要按显示位置或同名行判断。页面未展示编号，需对照响应。按名称匹配可能扩展同名专科，需核对完整集合及关联编号，显示顺序可能变化。",
+        "refs": {
+          "write": [
+            "dvedit",
+            "dvupdate"
+          ],
+          "read": [
+            "dvlistui",
+            "dvlist"
+          ],
+          "observe": [
+            "dvrows"
+          ],
+          "link": [
+            "dvget",
+            "dvread",
+            "dvupdate",
+            "dvback",
+            "dvroutes",
+            "dvlistui",
+            "dvrows"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.catalog.renamespec",
+      "goal": "修改专科名称后在重新加载的目录核对",
+      "start": "从 Specialties 选定要修改的记录。",
+      "end": "在重新载入的列表中核对原编号的新名称。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [],
+          "provides": [
+            "目标专科编号"
+          ],
+          "next": [
+            {
+              "to_step": "get",
+              "when": "选择目标行进入编辑页。",
+              "refs": [
+                "dsrow",
+                "specNext",
+                "dsroutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "get",
+          "behavior_id": "host.catalog.do.getspec",
+          "needs": [
+            "目标专科编号"
+          ],
+          "provides": [
+            "已载入的专科当前值"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "回填成功后修改名称。",
+              "refs": [
+                "dsget",
+                "specForm",
+                "dsedit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.editspec",
+          "needs": [
+            "目标专科编号",
+            "已载入的专科当前值"
+          ],
+          "provides": [
+            "本次填写的专科新名称"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，返回目录并再次请求。",
+              "refs": [
+                "dsedit",
+                "dsback",
+                "dsroutes",
+                "dsload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [
+            "目标专科编号"
+          ],
+          "provides": [
+            "重读的专科目录"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "成功加载后定位原编号的行。",
+              "refs": [
+                "dslist",
+                "dsload",
+                "dsrow"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.confirmspec",
+          "needs": [
+            "目标专科编号",
+            "重读的专科目录",
+            "本次填写的专科新名称"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "目标专科编号"
+        ],
+        "compare": [
+          "本次填写的专科新名称"
+        ],
+        "link": "目标行 id 经编辑路由、单项读取、保存路径沿用。返回后读取全量列表，按同一编号核对修改值。",
+        "ambiguity": "不要按显示位置或同名行判断。页面未展示编号，需对照响应。输入框 id 只是行号。",
+        "refs": {
+          "write": [
+            "dsedit",
+            "dsupdate"
+          ],
+          "read": [
+            "dsload",
+            "dslist"
+          ],
+          "observe": [
+            "dsrow"
+          ],
+          "link": [
+            "dsget",
+            "dsread",
+            "dsupdate",
+            "dsback",
+            "dsroutes",
+            "dsload",
+            "dsrow"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.catalog.renametype",
+      "goal": "修改宠物类型后在重新加载的目录核对",
+      "start": "从 Pet Types 选定要修改的记录。",
+      "end": "在重新载入的列表中核对原编号的新名称。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listtypes",
+          "needs": [],
+          "provides": [
+            "目标宠物类型编号"
+          ],
+          "next": [
+            {
+              "to_step": "get",
+              "when": "选择目标行进入编辑页。",
+              "refs": [
+                "dtrow",
+                "typeNext",
+                "dtroutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "get",
+          "behavior_id": "host.catalog.do.gettype",
+          "needs": [
+            "目标宠物类型编号"
+          ],
+          "provides": [
+            "已载入的宠物类型当前值"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "回填成功后修改名称。",
+              "refs": [
+                "dtget",
+                "typeForm",
+                "dtedit"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.edittype",
+          "needs": [
+            "目标宠物类型编号",
+            "已载入的宠物类型当前值"
+          ],
+          "provides": [
+            "本次填写的宠物类型新名称"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "提交成功，返回目录并再次请求。",
+              "refs": [
+                "dtedit",
+                "dtback",
+                "dtroutes",
+                "dtload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listtypes",
+          "needs": [
+            "目标宠物类型编号"
+          ],
+          "provides": [
+            "重读的宠物类型目录"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "成功加载后定位原编号的行。",
+              "refs": [
+                "dtlist",
+                "dtload",
+                "dtrow"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.confirmtype",
+          "needs": [
+            "目标宠物类型编号",
+            "重读的宠物类型目录",
+            "本次填写的宠物类型新名称"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "目标宠物类型编号"
+        ],
+        "compare": [
+          "本次填写的宠物类型新名称"
+        ],
+        "link": "目标行 id 经编辑路由、单项读取、保存路径沿用。返回后读取全量列表，按同一编号核对修改值。",
+        "ambiguity": "不要按显示位置或同名行判断。页面未展示编号，需对照响应。输入框 id 只是行号。",
+        "refs": {
+          "write": [
+            "dtedit",
+            "dtupdate"
+          ],
+          "read": [
+            "dtload",
+            "dtlist"
+          ],
+          "observe": [
+            "dtrow"
+          ],
+          "link": [
+            "dtget",
+            "dtread",
+            "dtupdate",
+            "dtback",
+            "dtroutes",
+            "dtload",
+            "dtrow"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.catalog.registervet",
+      "goal": "选择专科登记兽医，返回名录核对姓名与专科",
+      "start": "从 Veterinarians → All 查看当前名录。",
+      "end": "返回名录后核对新增兽医姓名及所选专科。",
+      "gaps": [
+        "表单忽略返回对象，不会自动突出新行，编号需对照服务响应。"
+      ],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.catalog.do.listvets",
+          "needs": [],
+          "provides": [
+            "登记前名录范围"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "等待加载结束，点击 Add Vet。",
+              "refs": [
+                "vetBtns",
+                "dvnext",
+                "dvlistui",
+                "dvroutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.catalog.do.newvet",
+          "needs": [],
+          "provides": [
+            "兽医登记页"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "打开表单，等待 Specialty 选项。",
+              "refs": [
+                "dvaddopts",
+                "dvoptions"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.catalog.do.listspec",
+          "needs": [
+            "兽医登记页"
+          ],
+          "provides": [
+            "可选专科"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "取得候选列表，按编号选择一个名称明确的专科。",
+              "refs": [
+                "dslist",
+                "dvaddopts",
+                "dvoptions",
+                "dvadd"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.catalog.do.addvet",
+          "needs": [
+            "登记前名录范围",
+            "可选专科"
+          ],
+          "provides": [
+            "本次兽医姓名",
+            "本次专科名称",
+            "返回的兽医编号"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "Save Vet 成功后返回名录并重新读取。",
+              "refs": [
+                "dvadd",
+                "dvcreate",
+                "dvhome",
+                "dvroutes",
+                "dvlistui"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.catalog.do.listvets",
+          "needs": [
+            "登记前名录范围",
+            "返回的兽医编号"
+          ],
+          "provides": [
+            "登记后名录"
+          ],
+          "next": [
+            {
+              "to_step": "observe",
+              "when": "重读成功，查找返回编号的行。",
+              "refs": [
+                "dvlist",
+                "dvlistui",
+                "dvrows"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "observe",
+          "behavior_id": "host.catalog.do.confirmvet",
+          "needs": [
+            "登记前名录范围",
+            "本次兽医姓名",
+            "本次专科名称",
+            "返回的兽医编号",
+            "登记后名录"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "read",
+        "observe": "observe",
+        "scope": [
+          "登记前名录范围"
+        ],
+        "compare": [
+          "本次兽医姓名",
+          "本次专科名称"
+        ],
+        "link": "登记前查看同一名录，记录已有编号。保存后从 201 正文获取兽医编号。页面返回并重取完整名录，按该编号和原记录区分新行，核对姓名和专科。",
+        "ambiguity": "页面未展示编号，姓名与专科都可能重复。可事先选取可区分的组合，并以响应编号判断。有同名专科时还要核对实际关联数量与编号。",
+        "refs": {
+          "write": [
+            "dvadd",
+            "dvcreate"
+          ],
+          "read": [
+            "dvlistui",
+            "dvlist"
+          ],
+          "observe": [
+            "dvrows"
+          ],
+          "link": [
+            "dvcreate",
+            "dvhome",
+            "dvroutes",
+            "dvlistui",
+            "dvlist",
+            "dvrows"
+          ]
+        }
+      }
+    }
+  ]
+}

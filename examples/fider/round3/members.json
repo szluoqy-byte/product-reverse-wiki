@@ -1,0 +1,941 @@
+{
+  "format": "revision.v1",
+  "task": "members",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "10a58e62555f274edd730125d1052f6e3d650b61c283da15415bb839c298f12b",
+  "inspection_digest": "f9981f9f4ba094882708758686a4c87ebf81c09f53966e6d71197407f1bafd79",
+  "sources": {
+    "last_apiVerifyPost": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/moderation.go",
+      "start": 132,
+      "end": 154,
+      "anchor": "func ApprovePostAndVerify() web.HandlerFunc {"
+    },
+    "last_uiVerifyPost": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ContentModeration.page.tsx",
+      "start": 108,
+      "end": 119,
+      "anchor": "const handleApprovePostAndVerify = async (postId: number) => {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "rules",
+      "id": "host.members.r.order",
+      "fields": {
+        "subject": "等级变更顺序",
+        "layer": "界面编排",
+        "when": "目标与当前属性不同",
+        "effect": "仅请求不同的字段，依次为角色、封禁状态、信任。若返回非成功立即停止，用原搜索、筛选和页码重读；先前成功步骤可能保留。全部成功只改本地同 ID 行，没有重新排序或按条件移除，也不刷新计数。 每步走独立请求，各自提交。只有拿到明确的失败结果才进入重载。已登录用户收到 401 会先转到登录页，原页剩余处理不再执行。网络或解析异常会抛出，未进入这个重载分支。 选择时只与该行上次加载的资料比较。若审核页已改写信任或状态，另一页可能漏掉实际需要的步骤。重读后才按最新资料判断。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "reload",
+        "roleTx",
+        "blockTx",
+        "unblockTx",
+        "trustTx",
+        "untrustTx",
+        "controls",
+        "request",
+        "http",
+        "ajax",
+        "relogin",
+        "access",
+        "webTxn",
+        "commit",
+        "levels",
+        "trust",
+        "unblock",
+        "untrust",
+        "last_apiVerifyPost"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.level",
+      "fields": {
+        "capability_id": "host.members.level",
+        "context_id": "host.members.c.other",
+        "object_id": "host.members.o.user",
+        "entry": "Members → 他人行的 …",
+        "before": "已核对目标姓名、邮箱及 ID。",
+        "input": "五个等级之一",
+        "action": "选 Administrator、Collaborator、Trusted member、Member 或 Blocked，观察等级与筛选结果。",
+        "after": "全成功时用选择时的成员资料加新等级替换本地行。失败时是否重加载取决于返回方式。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "所有必需步骤成功",
+            "where": "成员行",
+            "what": "等级标记切换为目标值。新等级不符合原筛选时该行也可能暂留。"
+          },
+          {
+            "outcome": "partial",
+            "when": "前一步已成功、后一步返回非成功结果",
+            "where": "成员列表",
+            "what": "中止后续请求并尝试重载。成功重载时可见中间等级，或目标已离开当前页。原步骤各自提交，不自动恢复。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "选择当前打勾项",
+            "where": "等级菜单",
+            "what": "未配置变更动作。"
+          },
+          {
+            "outcome": "denied",
+            "when": "本人行或非管理员查看",
+            "where": "成员行",
+            "what": "看不到等级菜单。"
+          },
+          {
+            "where": "成员列表",
+            "when": "第一步返回普通失败结果",
+            "what": "不再执行后续步骤，仍尝试按原条件加载。403 有权限提示，500 有通用错误提示。",
+            "outcome": "failure"
+          },
+          {
+            "where": "重新登录页",
+            "when": "已有登录状态的页面在某一步收到 JSON 401",
+            "what": "改往 /signin，回跳参数保留原路径和地址查询串。当前页面临时调整的筛选未必包含其中，已提交步骤仍生效。 已激活私密站显示登录页，公开站点则由该入口转回站点首页。",
+            "outcome": "denied"
+          },
+          {
+            "where": "操作中的原页面",
+            "when": "请求抛错或响应无法解析为 JSON",
+            "what": "后续步骤未执行，也没有进入失败结果触发的重载分支。页面旧行不足以判断实际保存结果。 若页面仍可用且有读取权限，可手动选 All Roles，再按原 ID 核对实际状态。",
+            "outcome": "failure"
+          },
+          {
+            "where": "原成员列表",
+            "when": "后续步骤失败，连重载也返回非成功",
+            "what": "当前行和总页数不会被重载结果替换。先前已成功的独立步骤可能未显示。",
+            "outcome": "partial"
+          },
+          {
+            "outcome": "partial",
+            "when": "目录仍保留封禁且不受信任的 visitor，另一页已发布其待审帖并信任该作者，此时旧页选 Member",
+            "where": "原成员行与重新读取的目录",
+            "what": "旧行只触发解封，不发送撤销信任。解封成功后本地可显示 member，实际信任标记仍为真。重读可见 trusted member，若仍想改成普通成员，在最新行再选 Member。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "按目标等级只提交有变化的属性。",
+            "fields": [
+              "role",
+              "status",
+              "isTrusted"
+            ]
+          },
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "成功替换一行，部分失败后重读原页。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.level",
+          "host.members.r.order",
+          "host.members.r.badge",
+          "host.members.r.ownership",
+          "host.members.r.status",
+          "host.members.r.blocked",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "levels",
+        "controls",
+        "sequence",
+        "partial",
+        "reload",
+        "roleTx",
+        "blockTx",
+        "unblockTx",
+        "trustTx",
+        "untrustTx",
+        "newRole",
+        "block",
+        "unblock",
+        "trust",
+        "untrust",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "request",
+        "http",
+        "ajax",
+        "relogin",
+        "webTxn",
+        "commit",
+        "signInDestination",
+        "roleUI",
+        "filter",
+        "row",
+        "userMap",
+        "filt",
+        "listResponse",
+        "last_apiVerifyPost"
+      ],
+      "gaps": [
+        "没有证据表明网络异常后会自动重新加载，或重新登录后自动继续未完成的等级操作。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.unblock",
+      "fields": {
+        "capability_id": "host.members.unblock",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "DELETE /_api/admin/users/:userID/block",
+        "before": "目标处于封禁状态。",
+        "input": "本站用户 ID",
+        "action": "选择非封禁等级或单独解除封禁。",
+        "after": "状态恢复 active，可重新认证。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标匹配",
+            "where": "成员资料及后续操作",
+            "what": "单独恢复不会重建之前被界面降掉的角色，信任标记保持原值。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径不能转为整数",
+            "where": "接口",
+            "what": "404。"
+          },
+          {
+            "outcome": "empty",
+            "when": "数字 ID 未命中本站用户",
+            "where": "接口",
+            "what": "可返回 200 空对象，无法用响应区分已修改或未命中。菜单可能先更新本地行，要重新读取目录后再核对。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者直接调用",
+            "where": "接口",
+            "what": "403。"
+          },
+          {
+            "where": "由等级菜单发起的操作",
+            "when": "写入出错并返回 500",
+            "what": "出现通用错误提示，停止剩余步骤，按原筛选条件尝试重新取得实际状态。",
+            "outcome": "failure"
+          },
+          {
+            "outcome": "success",
+            "when": "审核页已恢复并信任作者，原目录仍按旧状态单独发出解封请求",
+            "where": "再次查询该成员",
+            "what": "即使成员已是活跃状态，单独解封仍刷新会话版本。不会清除刚获得的信任。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "状态恢复 active，可重新认证。",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.order",
+          "host.members.r.blocked"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "unblockTx",
+        "unblockAPI",
+        "unblock",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "blocked",
+        "relogin",
+        "blockedAPI",
+        "reload",
+        "request",
+        "http",
+        "ajax",
+        "webTxn",
+        "commit",
+        "baseAuth",
+        "csrfWrite",
+        "apiWrite",
+        "apiPath",
+        "postBody",
+        "bind",
+        "last_apiVerifyPost",
+        "trust",
+        "levels",
+        "row"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.company",
+      "fields": {
+        "behavior_id": "host.members.b.company",
+        "operation": "POST /companies",
+        "sender": "公司创建或更新任务",
+        "receiver": "Userlist Push",
+        "mode": "async",
+        "correlation": [
+          "公司标识",
+          "创建时的首个管理员 ID"
+        ],
+        "mapping": [
+          "按站点 ID 字符串映射 identifier。创建含计划、子域名与管理员，更新含非空名称及可选计划。",
+          "创建公司与首位用户共用任务执行时间。仅改标题时未提供方案，升级和当前订阅终止分别尝试提供 pro、free。",
+          "方案更新先用站点号字符串作域名查询，成功才取返回的名称。外发公司编号仍用原站点号。"
+        ],
+        "result": "传输失败或状态不小于 300 视为任务失败。推送成功的处理没有读取返回的公司编号，也没有据此改写站点资料。后续更新沿用站点号。",
+        "rule_ids": [
+          "host.members.r.sync"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "createCompanyTask",
+        "createCompany",
+        "updateCompanyTask",
+        "company",
+        "companyChange",
+        "plan",
+        "updateCompany",
+        "signupSocial",
+        "signupMail",
+        "external",
+        "planName",
+        "stripeUpgrade",
+        "stripeEnd",
+        "tenantRead",
+        "pushAuth",
+        "workerRoute",
+        "workerTxn",
+        "webTxn",
+        "queueOnce",
+        "workerErr"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.list",
+      "fields": {
+        "capability_id": "host.members.list",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Site Settings → Users",
+        "before": "通过后台菜单或已有的本站 Members 地址访问。",
+        "input": "可选 query、roles、page",
+        "action": "打开 Members，查看头像、Name、Email、Role 及可用操作。",
+        "after": "使用首屏数据和地址条件展示结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在匹配成员",
+            "where": "Members",
+            "what": "显示头像、姓名、邮箱或 No email 及小写等级。只有管理员查看他人行时有操作菜单。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有结果或页面超出范围",
+            "where": "成员表",
+            "what": "表头保留，无成员行，没有专门的空结果文本。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取异常",
+            "where": "错误响应",
+            "what": "载入成员首屏时，查询发生普通内部错误可显示 500 页面，尚未取得本次列表。"
+          },
+          {
+            "where": "站点访问入口",
+            "when": "未登录访问成员页",
+            "what": "私有站点先引导登录，公开站点在认证检查处返回 401。",
+            "outcome": "denied"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "read",
+            "detail": "按当前站点与条件加载前端首屏。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按 ID 显示符合范围的成员及邮箱。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.badge",
+          "host.members.r.paging",
+          "host.members.r.address"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "members",
+        "pageData",
+        "searchFields",
+        "scope",
+        "filt",
+        "match",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "userMap",
+        "levels",
+        "row",
+        "table",
+        "restore",
+        "controls",
+        "failure",
+        "staffRoutes",
+        "tagRoute",
+        "mention",
+        "activeNames",
+        "apiTaggable",
+        "private"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.members.refreshAfterReview",
+      "goal": "审核已信任作者时，核对旧成员页所选的 Member 是否真正生效",
+      "start": "Pro 站点管理员已在 Members 中找到一名被封禁、未受信任的 visitor，作者仍有可处置的待审帖子。另开审核页，保留原成员页。",
+      "end": "重新读取同一成员号的角色、状态与信任标记。若需要普通成员，按最新资料撤销信任后再核对。",
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.members.b.api",
+          "needs": [],
+          "provides": [
+            "本站作者编号",
+            "原目录状态"
+          ],
+          "next": [
+            {
+              "to_step": "publish",
+              "when": "从原成员页确认该账号的 role、status 和 isTrusted，另在 New ideas 核对同一作者的待审帖并执行 Publish & Trust。",
+              "refs": [
+                "listResponse",
+                "userMap",
+                "other_connections_curation_postQueue",
+                "moderateAdmin",
+                "last_uiVerifyPost",
+                "last_apiVerifyPost"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "publish",
+          "behavior_id": "host.curation.b.verify_post",
+          "needs": [
+            "本站作者编号"
+          ],
+          "provides": [
+            "审核成功后的信任状态"
+          ],
+          "next": [
+            {
+              "to_step": "choose",
+              "when": "发布并信任成功后回到原成员页，在该作者行选择 Member，留意是否已经重载过目录。",
+              "refs": [
+                "last_uiVerifyPost",
+                "last_apiVerifyPost",
+                "trust",
+                "levels",
+                "controls"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "choose",
+          "behavior_id": "host.members.b.level",
+          "needs": [
+            "本站作者编号",
+            "原目录状态",
+            "审核成功后的信任状态"
+          ],
+          "provides": [
+            "所选成员等级"
+          ],
+          "next": [
+            {
+              "to_step": "verified",
+              "when": "若已重新载入受信任的最新行，选 Member 会执行撤销信任。成功后重新查该编号。",
+              "refs": [
+                "levels",
+                "sequence",
+                "untrust",
+                "partial",
+                "listResponse"
+              ]
+            },
+            {
+              "to_step": "reload",
+              "when": "若原页尚未重载，按旧行只发解封，即使显示 member 也要选 All Roles 核实同一编号的实际等级。",
+              "refs": [
+                "sequence",
+                "partial",
+                "unblock",
+                "trust",
+                "filter",
+                "roleUI",
+                "reload"
+              ],
+              "exception": {
+                "observation": 8,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "reload",
+          "behavior_id": "host.members.b.filter",
+          "needs": [
+            "本站作者编号"
+          ],
+          "provides": [
+            "重读的受信任成员行"
+          ],
+          "next": [
+            {
+              "to_step": "clear",
+              "when": "保留可定位作者的关键词，找到同一编号的 trusted member。若确定需要普通成员，在该行点 Member。",
+              "refs": [
+                "filter",
+                "reload",
+                "listResponse",
+                "row",
+                "levels",
+                "sequence",
+                "untrustTx"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "clear",
+          "behavior_id": "host.members.b.untrust",
+          "needs": [
+            "本站作者编号",
+            "重读的受信任成员行"
+          ],
+          "provides": [
+            "撤销信任结果"
+          ],
+          "next": [
+            {
+              "to_step": "verified",
+              "when": "本次撤销成功后重新查同一成员，核对其角色仍为 visitor、状态为 active 且 isTrusted 为假。",
+              "refs": [
+                "untrust",
+                "untrustAPI",
+                "listResponse",
+                "userMap"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verified",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站作者编号"
+          ],
+          "provides": [
+            "同一成员的实际等级与信任标记"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "审核卡片没有完整的信任资料。用成员目录的编号、状态和信任标记核实，不能以卡片消失、旧页等级或解封成功代替回查。"
+      ]
+    },
+    {
+      "id": "host.members.findAgain",
+      "goal": "更换查询条件找回空页或过时列表中的成员",
+      "start": "工作人员从可能有旧查询或无效页码的 Members 地址进入，知道目标的姓名或邮箱。",
+      "end": "回到第一页，按有效查询和实际等级重新定位成员。",
+      "steps": [
+        {
+          "step_id": "initial",
+          "behavior_id": "host.members.b.list",
+          "needs": [],
+          "provides": [
+            "成员页"
+          ],
+          "next": [
+            {
+              "to_step": "query",
+              "when": "首屏有行，按需要缩小范围。",
+              "refs": [
+                "table",
+                "searchUI"
+              ]
+            },
+            {
+              "to_step": "query",
+              "when": "空页没有专门提示，使用仍可见的搜索框重新从第一页查询。",
+              "refs": [
+                "table",
+                "searchUI",
+                "debounce"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "denied",
+              "when": "使用已登录的普通成员身份重新打开原后台地址，角色检查返回 403。",
+              "refs": [
+                "menuRoutes",
+                "auth",
+                "access"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "打开 Members 时查询发生内部错误，首屏返回 500，不会显示可用于重查的列表。",
+              "refs": [
+                "members",
+                "failure"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "signIn",
+              "when": "私有站点，当前没有登录身份，先进入本站登录页。",
+              "refs": [
+                "private",
+                "sessionRoutes"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "denied",
+              "when": "公开站点，当前没有登录身份，后台认证检查返回 401。",
+              "refs": [
+                "sessionRoutes",
+                "auth",
+                "access"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "query",
+          "behavior_id": "host.members.b.search",
+          "needs": [],
+          "provides": [
+            "最近成功的搜索页"
+          ],
+          "next": [
+            {
+              "to_step": "role",
+              "when": "已获取搜索结果，保留关键词选角色。",
+              "refs": [
+                "reload",
+                "filter"
+              ]
+            },
+            {
+              "to_step": "query",
+              "when": "有关键词而结果为空，清除或改写后再查。",
+              "refs": [
+                "searchUI",
+                "reset",
+                "debounce"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "query",
+              "when": "上次重载失败仍保留旧行，重新输入后再次触发搜索。",
+              "refs": [
+                "reload",
+                "debounce"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "role",
+              "when": "输入后立即换角色，怀疑列表与菜单不符，重新选择所需角色。",
+              "refs": [
+                "filter",
+                "debounce",
+                "reload"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "role",
+          "behavior_id": "host.members.b.filter",
+          "needs": [],
+          "provides": [
+            "按角色返回的结果"
+          ],
+          "next": [
+            {
+              "to_step": "count",
+              "when": "筛选成功，需要翻页时点可用页码。",
+              "refs": [
+                "roleUI",
+                "flip",
+                "table"
+              ]
+            },
+            {
+              "to_step": "role",
+              "when": "当前级别无结果，选 All Roles 解除筛选。",
+              "refs": [
+                "filter",
+                "roleUI"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "role",
+              "when": "筛选请求失败，重选菜单项再次读取第一页。",
+              "refs": [
+                "filter",
+                "reload",
+                "roleUI"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "single",
+              "when": "目标已在当前页，直接核对接口中的账号资料。",
+              "refs": [
+                "reload",
+                "listResponse",
+                "row"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "count",
+          "behavior_id": "host.members.b.page",
+          "needs": [
+            "按角色返回的结果"
+          ],
+          "provides": [
+            "目标页"
+          ],
+          "next": [
+            {
+              "to_step": "match",
+              "when": "页面有行，按 id 和邮箱核对本次结果。",
+              "refs": [
+                "row",
+                "table",
+                "listResponse"
+              ]
+            },
+            {
+              "to_step": "role",
+              "when": "页码越界或成员变化致空页，可重新选择角色回到第 1 页。",
+              "refs": [
+                "flip",
+                "filter",
+                "roleUI"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "count",
+              "when": "翻页请求失败未改当前页，仍可选择可用页码重试。",
+              "refs": [
+                "reload",
+                "flip",
+                "pageClick",
+                "buttons"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "match",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "按角色返回的结果",
+            "目标页"
+          ],
+          "provides": [
+            "定位到的用户编号"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "single",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "按角色返回的结果"
+          ],
+          "provides": [
+            "当前页定位的用户编号"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "denied",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [
+            "登录或访问资格错误页"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [
+            "首屏读取错误页"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "signIn",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [
+            "私密站点登录入口"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "只有多页结果才显示页码。相同角色及同名者没有 ID 排序保障。菜单上的角色计数不表示筛选匹配人数。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-0d066f213b560e6d",
+        "Q-07f01dc96d099c3d",
+        "Q-c7790547cbbf1bd4",
+        "Q-d154292241bfc266"
+      ],
+      "ids": [
+        "host.members.r.order",
+        "host.members.b.level",
+        "host.members.b.unblock",
+        "host.members.refreshAfterReview"
+      ],
+      "reason": "对照审核动作按作者写入信任、成员页按旧行计算步骤以及单独解封保留信任的实现。补充两个页面交错操作时重新核实及纠正等级的具体流程。"
+    },
+    {
+      "tickets": [
+        "Q-03f6f5a01bc0c7af"
+      ],
+      "ids": [
+        "host.members.x.company"
+      ],
+      "reason": "核对公司创建与更新映射。虽有公司响应编号的定义，推送处理只判断错误与响应状态，没有根据响应编号另建业务记录。"
+    },
+    {
+      "tickets": [
+        "Q-5e0393116b95637d"
+      ],
+      "ids": [
+        "host.members.b.list",
+        "host.members.findAgain"
+      ],
+      "reason": "重开成员地址时先判断当前会话、站点隐私和角色。首屏读取失败停在错误页，不能套用已加载页面重取失败时的旧行保留结果。"
+    }
+  ]
+}

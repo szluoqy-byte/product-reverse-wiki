@@ -1,0 +1,2103 @@
+{
+  "format": "revision.v1",
+  "task": "signin",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "cfff38838642f263711edd36a993231a68a2843213c93e33c441111260da7f9d",
+  "inspection_digest": "504450eaf6153a49836ac950cf1e8f954521ed19fc575177b0f8b30b2b39bfcc",
+  "sources": {
+    "last500": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 18,
+      "end": 30,
+      "anchor": "async function toResult<T>(response: Response): Promise<Result<T>> {"
+    },
+    "last403": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 238,
+      "end": 249,
+      "anchor": "// Forbidden returns a 403 error response"
+    },
+    "lastPanic": {
+      "repo": "site",
+      "path": "app/middlewares/setup.go",
+      "start": 128,
+      "end": 144,
+      "anchor": "c.Set(app.TransactionCtxKey, trx)"
+    },
+    "lastIssue": {
+      "repo": "site",
+      "path": "app/pkg/web/util/webutil.go",
+      "start": 14,
+      "end": 36,
+      "anchor": "func encode(user *entity.User) string {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.logout",
+      "fields": {
+        "capability_id": "host.signin.logout",
+        "context_id": "host.signin.ctx.visit",
+        "object_id": "host.signin.obj.session",
+        "entry": "头像菜单 Sign out",
+        "before": "已有登录会话或直接访问退出地址",
+        "input": "当前浏览器会话",
+        "action": "点击 Sign out 后访问本站，或从另一已有会话再次加载。",
+        "rule_ids": [
+          "host.signin.rule.host",
+          "host.signin.rule.stamp"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "当前已认证且版本更新成功",
+            "what": "更换本站成员的会话版本，清除当前 auth，307 转 /。其它带旧版本的会话在下次请求时要求重新登录。"
+          },
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "以匿名到达退出处理",
+            "what": "直接清除 auth 并转 /，不更改成员版本。"
+          },
+          {
+            "outcome": "failure",
+            "where": "退出响应",
+            "when": "版本更新出错",
+            "what": "版本更新出现内部错误时，普通页面请求可停在 500 错误页，未到正常清除和首页跳转步骤。错误交回事务时回滚，不能据此认定其他会话已经退出。"
+          }
+        ],
+        "after": "本操作不重建 API 密钥，无版本令牌不受版本不匹配分支约束。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "update",
+            "detail": "仅已认证时更新当前成员身份版本。"
+          },
+          {
+            "object_id": "host.signin.obj.session",
+            "access": "delete",
+            "detail": "删除本机 auth，后续旧版会话按版本比较失效。"
+          }
+        ]
+      },
+      "refs": [
+        "Menu32_34",
+        "Nav12_16",
+        "R110_114",
+        "H459_470",
+        "U51_60",
+        "MI71_89",
+        "C390_401",
+        "C551_556",
+        "Cfail",
+        "Setup139_151"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.confirm",
+      "fields": {
+        "capability_id": "host.signin.confirm",
+        "context_id": "host.signin.ctx.confirm",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "确认邮件中的链接",
+        "before": "地址尚未更新",
+        "input": "改绑键及当前浏览器身份",
+        "action": "保持使用申请账号，点击新邮箱中的确认链接，随后查看 Settings。",
+        "rule_ids": [
+          "host.signin.rule.ownership",
+          "host.signin.rule.links",
+          "host.signin.rule.personal",
+          "host.signin.rule.push"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "有效链接且当前账号是申请人",
+            "what": "更新地址，清除邮件抑制标志，标记验证记录，307 回本站 /settings。"
+          },
+          {
+            "outcome": "denied",
+            "where": "浏览器",
+            "when": "链接有效但已登录另一成员",
+            "what": "307 回本站首页，未改邮箱。"
+          },
+          {
+            "outcome": "denied",
+            "where": "访问页",
+            "when": "未登录",
+            "what": "公开站点 401，私密站点先转登录页。 私密站点在进入确认处理前即跳转，链接本身尚未被这次访问标记。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "错误页",
+            "when": "键、站点或用途不符",
+            "what": "404。"
+          },
+          {
+            "outcome": "expired",
+            "where": "错误页",
+            "when": "超过时限或使用宽限",
+            "what": "410 Expired。"
+          },
+          {
+            "outcome": "failure",
+            "where": "确认响应",
+            "when": "更新或标记失败",
+            "what": "普通内部错误时显示 500 页，不跳回 Settings。若更新已执行但标记失败并向请求事务返回错误，本次更新回滚，也没有安排个人邮箱同步。"
+          },
+          {
+            "where": "确认链接",
+            "when": "申请后同站其他账号已取得目标邮箱",
+            "what": "更新触发唯一约束，按处理失败返回 500，不进入标记与回到 Settings 的分支。",
+            "outcome": "conflict"
+          },
+          {
+            "where": "再次载入 Settings",
+            "when": "另一份独立申请仍有效，当前账号相同且目标未被占用",
+            "what": "以后确认的申请为准，即使它是较早寄出的那封。",
+            "outcome": "success"
+          }
+        ],
+        "after": "用原成员编号重新读取当前邮箱可确认是否生效。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "read",
+            "detail": "按改绑用途和键提取申请人及邮箱。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "update",
+            "detail": "仅本人写入记录内的小写目标邮箱并解除邮件抑制。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "update",
+            "detail": "标记已使用。"
+          },
+          {
+            "object_id": "host.signin.obj.sync",
+            "access": "publish",
+            "detail": "启用 Userlist 时安排邮箱更新。"
+          }
+        ]
+      },
+      "refs": [
+        "R137_155",
+        "MA8_17",
+        "TC21_31",
+        "X44_74",
+        "K131_161",
+        "U196_204",
+        "P180_187",
+        "C551_556",
+        "Uemail",
+        "Cfail",
+        "Setup139_151",
+        "Err410",
+        "Err404",
+        "ViewErr",
+        "MT109_135"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.change",
+      "fields": {
+        "capability_id": "host.signin.change",
+        "context_id": "host.signin.ctx.self",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "Settings → Email → change",
+        "before": "Email 只读，首次待填值为空",
+        "input": "拟绑定的新邮箱",
+        "action": "点击 change，输入新地址并单独点击 Confirm，或用 Cancel 退出。",
+        "rule_ids": [
+          "host.signin.rule.personal",
+          "host.signin.rule.change",
+          "host.signin.rule.address",
+          "host.signin.rule.deliver"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "Confirm your new email",
+            "when": "申请成功",
+            "what": "收起编辑，弹窗显示本次输入地址和点击链接的提示。点 OK 关闭，Email 仍取当前账号地址。"
+          },
+          {
+            "outcome": "cancelled",
+            "where": "Settings",
+            "when": "点 Cancel",
+            "what": "退出编辑，清空待填邮箱和错误，不提交申请。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "Email",
+            "when": "空、与原邮箱相同、格式或长度错误",
+            "what": "400，显示字段错误并保留编辑。"
+          },
+          {
+            "outcome": "conflict",
+            "where": "Email",
+            "when": "本站其他账号占用",
+            "what": "400，显示已被占用的字段消息。"
+          },
+          {
+            "outcome": "failure",
+            "where": "申请响应",
+            "when": "读取账号或保存凭据失败",
+            "what": "若接口返回可解析的 500，显示通用错误，邮箱编辑框仍保留输入，未进入确认弹窗。可修改或取消。"
+          },
+          {
+            "where": "Email 编辑框",
+            "when": "确认申请后关闭提示，再次点 change 且页面未重载",
+            "what": "重新出现上次输入的值。Cancel 才显式清空待填地址。弹窗显示原始输入，写入使用规范化地址。",
+            "outcome": "success"
+          },
+          {
+            "where": "Settings",
+            "when": "编辑新邮箱期间直接按主表 Save 并保存成功",
+            "what": "主表不带新地址。页面重载后重新显示当前邮箱，未触发发信。",
+            "outcome": "partial"
+          }
+        ],
+        "after": "已建立 24 小时确认申请，尚未改动账号地址。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "read",
+            "detail": "按本站和目标邮箱查占用并保存当前申请人。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "create",
+            "detail": "建立改邮箱记录，带本人编号和目标地址。"
+          },
+          {
+            "object_id": "host.signin.obj.mail",
+            "access": "publish",
+            "detail": "安排向目标地址发送链接。"
+          }
+        ]
+      },
+      "refs": [
+        "S55_78",
+        "S94_100",
+        "S107_134",
+        "S141_169",
+        "YY15_19",
+        "AU114_143",
+        "AU146_164",
+        "X21_40",
+        "P159_176",
+        "EmailView",
+        "S41_53",
+        "AU95_100",
+        "last500",
+        "Cfail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.verify",
+      "fields": {
+        "capability_id": "host.signin.verify",
+        "context_id": "host.signin.ctx.code",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "验证码框 → Submit",
+        "before": "已取得数字码",
+        "input": "申请邮箱和六位数字码",
+        "action": "输入邮件中数字码，点 Submit。",
+        "rule_ids": [
+          "host.signin.rule.code",
+          "host.signin.rule.tries",
+          "host.signin.rule.address",
+          "host.signin.rule.signup",
+          "host.signin.rule.newUser",
+          "host.signin.rule.legacy",
+          "host.signin.rule.dest",
+          "host.signin.rule.blocked"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "验证接口",
+            "when": "数字码匹配且本站已有成员",
+            "what": "标记记录，按已有账号签发 auth，返回 200 空对象；界面执行入口回调。"
+          },
+          {
+            "outcome": "success",
+            "where": "验证接口",
+            "when": "数字码匹配，地址无账号、允许注册且记录带姓名",
+            "what": "用记录里的姓名和邮箱新建活跃访客并签发 auth，返回 200。"
+          },
+          {
+            "outcome": "partial",
+            "where": "验证接口与当前页",
+            "when": "新邮箱可注册但记录缺姓名",
+            "what": "200 返回 showProfileCompletion=true，未发登录 Cookie；界面仍执行成功回调，不自动打开补资料页。 这一步已经消耗一次数字码尝试，但未标记链接已验证。若同一封邮件的链接仍然有效，可以手动打开该链接进入补资料页面。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "验证码响应",
+            "when": "长度或字符不符",
+            "what": "400 返回 errors 数组。此控件按顶层键转为字段错误，实际键是 errors，未绑定到 code 输入框。可修改后重提。"
+          },
+          {
+            "outcome": "expired",
+            "where": "验证码框",
+            "when": "查不到有效记录，包括已使用或到期",
+            "what": "400，提示 Invalid or expired verification code。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "验证码框",
+            "when": "数字码错误且未用尽次数",
+            "what": "400，错误后带 attempt n of 5，可修正。"
+          },
+          {
+            "outcome": "denied",
+            "where": "登录控件",
+            "when": "最后一次错误或无法再增加次数",
+            "what": "400 返回 Too many attempts，改为锁定视图。"
+          },
+          {
+            "outcome": "denied",
+            "where": "验证接口",
+            "when": "地址无账号且已不允许自行注册",
+            "what": "正确码已先计次。正常提交该次请求事务时，403 不撤回这一次，也没有标记为已用或签发身份。界面提示无权操作，保留输入。未出现锁定提示时可点 Edit。"
+          },
+          {
+            "outcome": "failure",
+            "where": "验证接口",
+            "when": "查询、计次、注册或标记失败",
+            "what": "普通内部错误交回请求事务时，本次计次和可能已经执行的账户登记或验证标记会一起回滚。表单收到正常的 500 JSON 响应时提示通用错误，不执行验证成功回调。"
+          },
+          {
+            "outcome": "failure",
+            "when": "完成登记和验证标记后，登录身份签发本身出错",
+            "where": "登录请求",
+            "what": "签发失败中断成功响应。若由请求事务捕获并回滚，本次登记和标记不会提交，不能仅凭提交过正确数字码就认定已建号。"
+          }
+        ],
+        "after": "只有真正签发的本站身份可在下一次请求中被核实。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "read",
+            "detail": "查本人邮箱最近有效的登录记录。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "update",
+            "detail": "比较前增加次数，成功登录或末次错误标记已使用。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "read",
+            "detail": "匹配后根据记录邮箱重新查人。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "create",
+            "detail": "仅允许且缺少账号且记录有姓名时建立访客。"
+          },
+          {
+            "object_id": "host.signin.obj.session",
+            "access": "create",
+            "detail": "已有或新建成员成功后签发浏览器登录 Cookie。"
+          },
+          {
+            "object_id": "host.signin.obj.form",
+            "access": "update",
+            "detail": "提交先清重发提示。校验失败保留输入，只有顶层 code 含 Too many attempts 才切换锁定画面。"
+          }
+        ]
+      },
+      "refs": [
+        "G103_132",
+        "G178_185",
+        "G314_324",
+        "Y72_74",
+        "H187_210",
+        "H213_237",
+        "H239_258",
+        "H262_290",
+        "A91_115",
+        "P191_206",
+        "P229_246",
+        "U253_265",
+        "WC33_42",
+        "MI133_138",
+        "Err31_49",
+        "Gcontrol",
+        "G114_131",
+        "G279_312",
+        "Form33_60",
+        "HTTP46_51",
+        "AgainCheck",
+        "AgainCall",
+        "AgainControls",
+        "G325_336",
+        "H349_366",
+        "H388_410",
+        "TS12_27",
+        "TM13_25",
+        "K131_161",
+        "Cfail",
+        "Cajax",
+        "Setup139_151",
+        "last500",
+        "last403",
+        "HTTP42_51",
+        "G51_57",
+        "lastPanic",
+        "lastIssue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.register",
+      "fields": {
+        "capability_id": "host.signin.register",
+        "context_id": "host.signin.ctx.new",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "Your name → Sign up",
+        "before": "已认定为新邮箱，界面不能编辑该邮箱",
+        "input": "上一步的地址和姓名",
+        "action": "填写 Your name 后点击 Sign up。",
+        "rule_ids": [
+          "host.signin.rule.address",
+          "host.signin.rule.regname",
+          "host.signin.rule.auth",
+          "host.signin.rule.signup",
+          "host.signin.rule.rate",
+          "host.signin.rule.replace",
+          "host.signin.rule.deliver"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "登录表单",
+            "when": "允许注册，字段通过且地址仍可用",
+            "what": "200，切换到验证码输入，等待邮件，账号尚未建立。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "字段或表单",
+            "when": "姓名为空、超长，邮箱不合规或发信超限",
+            "what": "400，保留步骤并给出相应校验错误。"
+          },
+          {
+            "outcome": "conflict",
+            "where": "申请响应",
+            "when": "地址已对应账号",
+            "what": "400 直接返回 email 消息，当前提交只读取 errors 数组，无法借此显示该消息。邮箱仍禁用，姓名步骤没有验证码步骤的 Edit。 从页头弹窗进入时可关闭再打开，重新输入该邮箱后服务会按当前成员状态判断。"
+          },
+          {
+            "outcome": "denied",
+            "where": "申请响应",
+            "when": "此时不允许自行建号",
+            "what": "授权检查在查账号前返回 403，提示无权操作，仍停留在姓名步骤。没有在这一步发信，也没有验证码页的 Edit。"
+          },
+          {
+            "outcome": "failure",
+            "where": "申请响应",
+            "when": "统计或保存失败",
+            "what": "收到可解析的 500 会提示通用错误，不切换到验证码输入。姓名步骤仍在。"
+          },
+          {
+            "outcome": "partial",
+            "when": "检查重名邮箱时查人报错",
+            "where": "姓名申请服务",
+            "what": "只有明确查到账号才返回已有账号冲突。查询出错时仍会继续尝试额度检查，后续能否保存和发信取决于这些操作是否成功。"
+          }
+        ],
+        "after": "新记录带姓名，等待持有人验证。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "read",
+            "detail": "查重，不在此处写入成员。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "update",
+            "detail": "尝试失效先前同用途记录。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "create",
+            "detail": "新记录保存姓名、邮箱、数字码与链接键。"
+          },
+          {
+            "object_id": "host.signin.obj.mail",
+            "access": "publish",
+            "detail": "提交成功后安排登录邮件。"
+          },
+          {
+            "object_id": "host.signin.obj.form",
+            "access": "update",
+            "detail": "成功才进入验证码步骤。失败时保留姓名和禁用的邮箱。"
+          }
+        ]
+      },
+      "refs": [
+        "G92_101",
+        "G171_177",
+        "G241_265",
+        "Y68_70",
+        "A134_155",
+        "A160_178",
+        "H140_164",
+        "H165_183",
+        "HTTP46_51",
+        "P159_176",
+        "Gcontrol",
+        "H147_155",
+        "Err26_49",
+        "AgainClose",
+        "AgainDetach",
+        "AgainHeader",
+        "AgainInitial",
+        "M20_36",
+        "C196_201",
+        "C296_309",
+        "last403",
+        "HTTP42_51",
+        "Cfail",
+        "last500"
+      ],
+      "gaps": [
+        "只有查人明确成功才进入已存在分支，未区分查不到与其它查人错误。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.magic",
+      "fields": {
+        "capability_id": "host.signin.magic",
+        "context_id": "host.signin.ctx.link",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "邮件底部的备用链接",
+        "before": "拥有登录邮件",
+        "input": "链接键 k",
+        "action": "在需要登录的浏览器打开本站邮件链接。",
+        "rule_ids": [
+          "host.signin.rule.links",
+          "host.signin.rule.signup",
+          "host.signin.rule.newUser",
+          "host.signin.rule.blocked"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "有效键对应本站现有账号",
+            "what": "标记已用，发放该账号登录 Cookie，307 转本站首页。"
+          },
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "地址未注册、允许注册且记录有姓名",
+            "what": "创建活跃访客并登录，307 转本站首页。"
+          },
+          {
+            "outcome": "pending",
+            "where": "Complete your profile",
+            "when": "地址未注册且允许创建，但记录无姓名",
+            "what": "200 呈现补资料页面，带真实键和用途，尚未创建或消费记录。"
+          },
+          {
+            "outcome": "denied",
+            "where": "Not Invited",
+            "when": "未找到成员且不可注册",
+            "what": "403 Not Invited，提示找不到对应账号。带站点资料时提供返回本站首页的链接。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "错误页",
+            "when": "站点、用途或键不匹配",
+            "what": "404 Page Not Found。"
+          },
+          {
+            "outcome": "expired",
+            "where": "错误页",
+            "when": "超过期限或已标记超过五分钟",
+            "what": "410 Expired。带站点资料时提供返回本站首页的链接，未自动重发。"
+          },
+          {
+            "outcome": "failure",
+            "where": "错误页",
+            "when": "读取、创建或标记出现处理错误",
+            "what": "遇到普通内部错误可显示 500 页面，不完成首页登录。若登记或验证标记后的身份签发出错，事务捕获后回滚，不能认定新账号已经建立。"
+          }
+        ],
+        "after": "邮件链接不使用数字码尝试计数；进入首页仍须核实当前成员。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "read",
+            "detail": "按当前站点、登录用途和 k 校验。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "update",
+            "detail": "登录成功或过期时标记，已有标记不刷新。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "read",
+            "detail": "按记录中的邮箱找人。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "create",
+            "detail": "可新建且有姓名时创建访客。"
+          },
+          {
+            "object_id": "host.signin.obj.session",
+            "access": "create",
+            "detail": "成员已确定才签发 auth。"
+          }
+        ]
+      },
+      "refs": [
+        "R119_125",
+        "TS12_24",
+        "TM22_25",
+        "H349_366",
+        "H367_386",
+        "H388_410",
+        "H52_61",
+        "K131_161",
+        "P129_140",
+        "P180_187",
+        "C251_270",
+        "C551_556",
+        "Err410",
+        "Err404",
+        "ViewErr",
+        "ErrInvite",
+        "Cfail",
+        "Setup139_151",
+        "lastPanic",
+        "lastIssue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.signin.act.complete",
+      "fields": {
+        "capability_id": "host.signin.complete",
+        "context_id": "host.signin.ctx.link",
+        "object_id": "host.signin.obj.ticket",
+        "entry": "Complete your profile",
+        "before": "链接待补姓名，或能提供有效键和用途",
+        "input": "姓名、页面中的用途和链接键",
+        "action": "输入 Name 并点 Submit。",
+        "rule_ids": [
+          "host.signin.rule.auth",
+          "host.signin.rule.fullname",
+          "host.signin.rule.purpose",
+          "host.signin.rule.links",
+          "host.signin.rule.signup",
+          "host.signin.rule.newUser"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "浏览器",
+            "when": "键有效、地址未注册且允许建号",
+            "what": "创建本站访客，标记链接并登录，页面转 /；若页面另有 c 参数才转 /?c=…。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "提交响应",
+            "when": "姓名为空或过长、缺 key 或用途错误",
+            "what": "400 校验错误；可见输入框绑定的是 name。"
+          },
+          {
+            "outcome": "conflict",
+            "where": "提交响应",
+            "when": "已存在该邮箱账号或查询结果并非明确未找到",
+            "what": "400 空对象，未返回专门的重复账号提示。"
+          },
+          {
+            "outcome": "denied",
+            "where": "提交响应",
+            "when": "普通注册资格已改变",
+            "what": "403，提示无权操作，未跳往首页。若仍无账号且普通注册资格没有恢复，手动打开原信中的有效链接会显示 Not Invited。受邀用途仍可创建。"
+          },
+          {
+            "outcome": "expired",
+            "where": "提交响应",
+            "when": "超过链接期限或已用宽限",
+            "what": "410。请求以 JSON 获取错误页数据，当前表单只保存 result.error，不自动跳到过期页，也没有因该结果签发登录身份。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "提交响应",
+            "when": "键在本站和此用途下不存在",
+            "what": "404 空响应对象。若用户从邮件重新打开同一无效键，浏览器访问会显示错误页，与表单提交的反馈不同。"
+          }
+        ],
+        "after": "成功再次请求站点后使用新身份。",
+        "effects": [
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "read",
+            "detail": "按 kind、key 查邮箱。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "read",
+            "detail": "重新确认邮箱未被占用。"
+          },
+          {
+            "object_id": "host.signin.obj.user",
+            "access": "create",
+            "detail": "用填写姓名与记录邮箱建访客。"
+          },
+          {
+            "object_id": "host.signin.obj.ticket",
+            "access": "update",
+            "detail": "标记链接已用。"
+          },
+          {
+            "object_id": "host.signin.obj.session",
+            "access": "create",
+            "detail": "为新成员签发 auth。"
+          }
+        ]
+      },
+      "refs": [
+        "Z18_32",
+        "Z45_64",
+        "Y80_86",
+        "A180_211",
+        "H415_435",
+        "H437_455",
+        "K131_161",
+        "U253_265",
+        "HTTP42_51",
+        "C251_270",
+        "Cajax",
+        "HTTP46_51",
+        "Click",
+        "Err26_49",
+        "H349_366",
+        "Err410",
+        "Err404",
+        "ViewErr",
+        "last403"
+      ],
+      "gaps": [
+        "本次登录链接和直接地址只交付 kind 及 k，未见 c 的来源。"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.signin.signout",
+      "goal": "退出后检查另一个已有会话的去向",
+      "start": "同站、同一成员在两个浏览器持有带当前身份版本的会话。",
+      "end": "退出前签发的另一份有版本登录凭据在下次请求时失效。私密页重新显示登录方式。",
+      "steps": [
+        {
+          "step_id": "check",
+          "behavior_id": "host.signin.act.recheck",
+          "needs": [],
+          "provides": [
+            "已有的另一份登录身份"
+          ],
+          "next": [
+            {
+              "to_step": "out",
+              "when": "以同一成员在第一个浏览器选择 Sign out",
+              "refs": [
+                "Menu32_34",
+                "H459_470"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "out",
+          "behavior_id": "host.signin.act.logout",
+          "needs": [
+            "已有的另一份登录身份"
+          ],
+          "provides": [
+            "已轮换的身份版本"
+          ],
+          "next": [
+            {
+              "to_step": "visit",
+              "when": "退出成功，另一个浏览器携带旧身份访问私密站内页",
+              "refs": [
+                "U51_60",
+                "MI71_89"
+              ]
+            },
+            {
+              "to_step": "failed",
+              "when": "更新会话版本出现内部错误，浏览器收到 500 页面，没有正常跳往首页。",
+              "refs": [
+                "U51_60",
+                "H459_470",
+                "Cfail",
+                "Setup139_151"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "visit",
+          "behavior_id": "host.signin.act.recheck",
+          "needs": [
+            "已有的另一份登录身份",
+            "已轮换的身份版本"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "signin",
+              "when": "旧身份不匹配，移除登录 Cookie 并带符合条件的目标转登录",
+              "refs": [
+                "MI71_89",
+                "H24_35",
+                "L37_55"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "signin",
+          "behavior_id": "host.signin.act.private",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [
+            "未正常退出的错误提示"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "此处限定私密站点，公开站点的 /signin 会转到首页。"
+      ]
+    },
+    {
+      "id": "host.signin.email",
+      "goal": "申请变更邮箱并用当前身份确认后回查账户资料",
+      "start": "申请人已登录，在个人设置确认原地址和当前站点身份。",
+      "end": "原成员的只读 Email 重读为目标地址。",
+      "steps": [
+        {
+          "step_id": "before",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [],
+          "provides": [
+            "本站本人",
+            "原邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "点 change 输入新邮箱",
+              "refs": [
+                "S107_114",
+                "S141_169"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.signin.act.change",
+          "needs": [
+            "本站本人",
+            "原邮箱"
+          ],
+          "provides": [
+            "申请地址",
+            "改绑任务"
+          ],
+          "next": [
+            {
+              "to_step": "letter",
+              "when": "保存申请后向目标地址发信",
+              "refs": [
+                "X28_39",
+                "TC16_26"
+              ]
+            },
+            {
+              "to_step": "apply",
+              "when": "字段校验未过，保留编辑并改后重提",
+              "refs": [
+                "S55_78",
+                "S141_169",
+                "AU114_131"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "目标邮箱已被其他账号使用，申请未提交，换地址后再点 Confirm",
+              "refs": [
+                "S55_78",
+                "S141_169",
+                "AU114_143"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "取消后输入和错误已清空，再点 change 可重新申请。",
+              "refs": [
+                "S55_78",
+                "S141_169"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "unchanged",
+              "when": "编辑中按主表 Save，重载后按原账号核对仍为旧地址。",
+              "refs": [
+                "S41_53",
+                "S141_169"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "申请保存出现内部错误，表单仍在编辑。处理恢复后可检查地址并再次点 Confirm。",
+              "refs": [
+                "X21_40",
+                "Cfail",
+                "last500",
+                "S55_78",
+                "S141_169"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "letter",
+          "behavior_id": "host.signin.act.changeMail",
+          "needs": [
+            "申请地址",
+            "改绑任务"
+          ],
+          "provides": [
+            "改绑确认链接"
+          ],
+          "next": [
+            {
+              "to_step": "write",
+              "when": "申请人仍以相同本站身份点击该信中的链接",
+              "refs": [
+                "CM6_9",
+                "TC21_26",
+                "X44_59"
+              ]
+            },
+            {
+              "to_step": "apply",
+              "when": "新地址未收到确认信，关闭提示后可以再次点 change，检查或改正地址后重新 Confirm。",
+              "refs": [
+                "S55_78",
+                "S107_134",
+                "S141_169",
+                "X21_40"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "apply",
+              "when": "本人未收到确认信，若目标地址被通道跳过，关闭提示，点 change 换为另一个可用的本人地址并重新确认。",
+              "refs": [
+                "Mail30_45",
+                "SMTP63_93",
+                "S55_78",
+                "S107_134",
+                "S141_169"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "write",
+          "behavior_id": "host.signin.act.confirm",
+          "needs": [
+            "本站本人",
+            "申请地址",
+            "改绑确认链接"
+          ],
+          "provides": [
+            "实际写入的新邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "after",
+              "when": "确认本人并更新成功后转设置页",
+              "refs": [
+                "X52_74",
+                "R148_155"
+              ]
+            },
+            {
+              "to_step": "home",
+              "when": "有效键属于其他成员时直接回本站基址，按浏览器原有身份显示页面。",
+              "refs": [
+                "X44_74",
+                "C551_556"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "private",
+              "when": "私密站点未登录打开确认链接，被引导至登录页。",
+              "refs": [
+                "R137_155",
+                "MA8_17"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "申请对应的验证项找不到，进入 Page not found。",
+              "refs": [
+                "K131_161",
+                "Err404",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "链接超时，进入 Expired 页面，可从页面返回本站。",
+              "refs": [
+                "K131_161",
+                "Err410",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "更新或标记出现内部错误时停在 500 页面，没有正常回到个人设置。",
+              "refs": [
+                "X44_74",
+                "Cfail",
+                "Setup139_151"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "申请后另一账号已取得新邮箱，确认写入触发同站唯一限制，在浏览器查看 500 错误页。",
+              "refs": [
+                "Uemail",
+                "U196_204",
+                "X44_74",
+                "Cfail"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "after",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "本站本人",
+            "实际写入的新邮箱"
+          ],
+          "provides": [
+            "重读邮箱"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "unchanged",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "本站本人",
+            "原邮箱"
+          ],
+          "provides": [
+            "未变更的当前邮箱"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "home",
+          "behavior_id": "host.signin.act.recheck",
+          "needs": [
+            "改绑确认链接"
+          ],
+          "provides": [
+            "浏览器中的实际账号"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "private",
+          "behavior_id": "host.signin.act.private",
+          "needs": [
+            "改绑确认链接"
+          ],
+          "provides": [
+            "登录入口"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.signin.act.linkError",
+          "needs": [
+            "改绑确认链接"
+          ],
+          "provides": [
+            "未成功改绑的提示页"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [
+            "改绑确认链接"
+          ],
+          "provides": [
+            "改绑未完成的错误页"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "write",
+        "read": "after",
+        "observe": "after",
+        "scope": [
+          "本站本人"
+        ],
+        "compare": [
+          "实际写入的新邮箱"
+        ],
+        "link": "用同一站点及成员编号贯穿申请、验证和重读。链接键对应的记录须属于当前登录成员，用记录中的目标邮箱更新该成员，重新加载后比较只读 Email 与本次规范化的新地址。",
+        "ambiguity": "同时申请多次时核对邮件新旧地址和本次链接，不能仅据弹窗、跳转或其它登录账号的 Email 判定。",
+        "refs": {
+          "write": [
+            "X44_74",
+            "U196_204"
+          ],
+          "read": [
+            "MI53_68",
+            "U302_311",
+            "U391_404"
+          ],
+          "observe": [
+            "Render191_205",
+            "S142_155"
+          ],
+          "link": [
+            "TC21_26",
+            "P129_140",
+            "X52_74",
+            "U196_204",
+            "MI53_68"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.signin.join",
+      "goal": "用新邮箱和姓名收取验证码后首次进入站点",
+      "start": "公开站点开放注册，使用本站未注册邮箱。",
+      "end": "新成员已在本站进入 My Settings，姓名和邮箱与本次注册对应。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.signin.act.open",
+          "needs": [],
+          "provides": [
+            "当前站点"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "打开弹窗并选择邮箱",
+              "refs": [
+                "M32_34",
+                "G59_66"
+              ]
+            },
+            {
+              "to_step": "open",
+              "when": "关闭了页头弹窗，需要继续时可重新点击 Sign in。",
+              "refs": [
+                "AgainHeader",
+                "M20_36",
+                "AgainDetach"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.signin.act.request",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "申请邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "signup",
+              "when": "无此成员且 signUpAllowed 为真",
+              "refs": [
+                "H132_135",
+                "G64_85"
+              ]
+            },
+            {
+              "to_step": "send",
+              "when": "邮箱格式错误，仍在邮箱步骤，改正后再点 Continue with Email",
+              "refs": [
+                "G59_90",
+                "G256_275",
+                "A30_55",
+                "Form33_60"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "signup",
+          "behavior_id": "host.signin.act.register",
+          "needs": [
+            "申请邮箱"
+          ],
+          "provides": [
+            "登记姓名",
+            "本次发信任务"
+          ],
+          "next": [
+            {
+              "to_step": "mail",
+              "when": "保存含姓名的凭据并发信",
+              "refs": [
+                "H169_180",
+                "TS12_24"
+              ]
+            },
+            {
+              "to_step": "signup",
+              "when": "姓名为空或字节数超限，修改姓名后仍可点 Sign up",
+              "refs": [
+                "G92_101",
+                "G241_265",
+                "A134_155",
+                "G171_177"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "reopen",
+              "when": "姓名步骤提交时发现地址已注册，不能就地编辑邮箱。关闭页头登录弹窗后重新打开。",
+              "refs": [
+                "H147_155",
+                "G241_265",
+                "AgainHeader",
+                "AgainDetach",
+                "AgainInitial"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "mail",
+          "behavior_id": "host.signin.act.delivery",
+          "needs": [
+            "申请邮箱",
+            "本次发信任务"
+          ],
+          "provides": [
+            "当次数字码",
+            "当次链接"
+          ],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "从同一封信取数字码填写",
+              "refs": [
+                "TM13_24",
+                "G299_324",
+                "Y72_74"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.signin.act.verify",
+          "needs": [
+            "当前站点",
+            "申请邮箱",
+            "当次数字码",
+            "登记姓名"
+          ],
+          "provides": [
+            "新成员登录凭据",
+            "注册邮箱与姓名"
+          ],
+          "next": [
+            {
+              "to_step": "return",
+              "when": "按记录姓名及邮箱建号并签发 auth",
+              "refs": [
+                "H249_270",
+                "U253_265",
+                "G103_113"
+              ]
+            },
+            {
+              "to_step": "verify",
+              "when": "输入已达六位但含非数字，服务拒绝，修改后重提",
+              "refs": [
+                "G103_132",
+                "G314_324",
+                "A91_115"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "verify",
+              "when": "尝试未耗尽且记录仍有效，改成邮件中正确的六位数字再提交",
+              "refs": [
+                "G103_132",
+                "G314_324",
+                "H213_237"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "edit",
+              "when": "发信后注册入口已关闭，正确码提交收到 403 且未锁定。可用收件地址旁的 Edit 返回邮箱步骤。",
+              "refs": [
+                "H239_258",
+                "last403",
+                "G103_132",
+                "G279_312",
+                "G51_57"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "return",
+          "behavior_id": "host.signin.act.return",
+          "needs": [
+            "新成员登录凭据"
+          ],
+          "provides": [
+            "原页请求"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "弹窗关闭后刷新页面",
+              "refs": [
+                "M13_17",
+                "MI34_66"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.signin.act.recheck",
+          "needs": [
+            "新成员登录凭据",
+            "原页请求"
+          ],
+          "provides": [
+            "已核实的本站成员"
+          ],
+          "next": [
+            {
+              "to_step": "profile",
+              "when": "本站成员身份有效并打开 My Settings",
+              "refs": [
+                "B60_70",
+                "Menu13_21",
+                "R145_150"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "profile",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "当前站点",
+            "新成员登录凭据",
+            "已核实的本站成员",
+            "注册邮箱与姓名"
+          ],
+          "provides": [
+            "重新载入的资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "reopen",
+          "behavior_id": "host.signin.act.open",
+          "needs": [
+            "当前站点"
+          ],
+          "provides": [
+            "重新打开的空表单"
+          ],
+          "next": [
+            {
+              "to_step": "existing",
+              "when": "重新输入已注册的同一邮箱，按已有用户重新查询。",
+              "refs": [
+                "AgainInitial",
+                "G59_90",
+                "AgainHeader"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "existing",
+          "behavior_id": "host.signin.act.request",
+          "needs": [
+            "申请邮箱",
+            "重新打开的空表单"
+          ],
+          "provides": [
+            "已有账号的申请反馈"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "edit",
+          "behavior_id": "host.signin.act.edit",
+          "needs": [
+            "申请邮箱"
+          ],
+          "provides": [
+            "可重新编辑的原邮箱"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "verify",
+        "read": "profile",
+        "observe": "profile",
+        "scope": [
+          "新成员登录凭据"
+        ],
+        "compare": [
+          "注册邮箱与姓名"
+        ],
+        "link": "验证时用本次凭据内的姓名与邮箱创建访客，把返回的成员编号放入登录 Cookie。重读设置按同站和此编号查账号，核对 Name 与 Email。",
+        "ambiguity": "需确认原地址没有账号、验证前未被他人注册且未换会话。重发后姓名可能为空；仅返回补资料标志不满足条件。",
+        "refs": {
+          "write": [
+            "H262_290",
+            "U253_265"
+          ],
+          "read": [
+            "U302_311",
+            "MI53_68"
+          ],
+          "observe": [
+            "S142_155",
+            "S173",
+            "S28_38"
+          ],
+          "link": [
+            "P159_176",
+            "H249_270",
+            "WC14_23",
+            "MI53_68",
+            "Render191_205"
+          ]
+        }
+      },
+      "gaps": []
+    },
+    {
+      "id": "host.signin.linkjoin",
+      "goal": "用缺姓名的登录邮件链接补齐本人资料并核对身份",
+      "start": "公开站点允许邮箱注册，新地址在首次申请后的验证码步骤选择重发。",
+      "end": "从链接补资料建号，并在个人设置中核实新账号。",
+      "steps": [
+        {
+          "step_id": "again",
+          "behavior_id": "host.signin.act.resend",
+          "needs": [],
+          "provides": [
+            "申请邮箱",
+            "本次发信任务"
+          ],
+          "next": [
+            {
+              "to_step": "mail",
+              "when": "该地址获准申请新凭据且确实发出",
+              "refs": [
+                "H308_316",
+                "H330_342",
+                "A64_67"
+              ]
+            },
+            {
+              "to_step": "change",
+              "when": "站点注册策略已变且查无该地址，返回空成功而实际未发。恢复输入视图后可以点 Edit。",
+              "refs": [
+                "G135_146",
+                "G279_312",
+                "H294_316"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "mail",
+          "behavior_id": "host.signin.act.delivery",
+          "needs": [
+            "申请邮箱",
+            "本次发信任务"
+          ],
+          "provides": [
+            "当次链接",
+            "同封邮件数字码"
+          ],
+          "next": [
+            {
+              "to_step": "link",
+              "when": "在收件箱点击备用链接",
+              "refs": [
+                "TM22_25",
+                "H349_355"
+              ]
+            },
+            {
+              "to_step": "code",
+              "when": "在公开站点弹窗先试本次重发邮件的六位码，保留同封信的登录链接。",
+              "refs": [
+                "TS12_27",
+                "TM13_25",
+                "H330_342"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "link",
+          "behavior_id": "host.signin.act.magic",
+          "needs": [
+            "当次链接"
+          ],
+          "provides": [
+            "待补资料的键与用途"
+          ],
+          "next": [
+            {
+              "to_step": "submit",
+              "when": "账号不存在、可注册且无姓名，进入补资料页",
+              "refs": [
+                "H357_366",
+                "H388_396",
+                "Z18_24"
+              ]
+            },
+            {
+              "to_step": "refused",
+              "when": "无法创建新账号，停在 Not Invited",
+              "refs": [
+                "H357_366",
+                "ErrInvite",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "链接键无匹配，停在 Page not found",
+              "refs": [
+                "K131_161",
+                "Err404",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "已超期，停在 Expired",
+              "refs": [
+                "K131_161",
+                "Err410",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "failed",
+              "when": "浏览器打开邮件链接时读取、登记或验证遇到内部错误，收到 500 错误页。",
+              "refs": [
+                "H349_366",
+                "H367_386",
+                "H388_410",
+                "Cfail"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "submit",
+          "behavior_id": "host.signin.act.complete",
+          "needs": [
+            "申请邮箱",
+            "待补资料的键与用途"
+          ],
+          "provides": [
+            "新成员登录凭据",
+            "补填姓名与邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "提交并建立新访客后回到首页",
+              "refs": [
+                "Z22_32",
+                "H437_455"
+              ]
+            },
+            {
+              "to_step": "submit",
+              "when": "姓名仅空白或超过 50 字节，仍在有效期内时更正后再次提交",
+              "refs": [
+                "A180_211",
+                "Z18_32",
+                "Z45_64",
+                "Click"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "registered",
+              "when": "若另一个流程已完成了该地址的注册，补资料请求报冲突。手动重开原信中仍有效的链接，转已有账户的登录分支。",
+              "refs": [
+                "H415_435",
+                "H388_410",
+                "K131_161"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "提交时过期，表单没有自动跳转。手动重新打开同一封邮件的链接时会进入 Expired 错误页。",
+              "refs": [
+                "K131_161",
+                "H349_366",
+                "Err410",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "原记录已查不到，再次从邮件打开同一链接才会看到浏览器的 Page not found 页面。",
+              "refs": [
+                "K131_161",
+                "H349_366",
+                "Err404",
+                "ViewErr"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "refused",
+              "when": "普通注册资格已改变，提交表单收到 403。仍无账号、注册关闭且原链接有效时，手动重开链接查看 Not Invited。",
+              "refs": [
+                "H415_435",
+                "last403",
+                "HTTP42_51",
+                "Z18_32",
+                "H349_366"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.signin.act.recheck",
+          "needs": [
+            "新成员登录凭据"
+          ],
+          "provides": [
+            "当前成员"
+          ],
+          "next": [
+            {
+              "to_step": "profile",
+              "when": "打开头像菜单的 My Settings",
+              "refs": [
+                "Menu13_21",
+                "R145_150"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "profile",
+          "behavior_id": "host.signin.act.profile",
+          "needs": [
+            "新成员登录凭据",
+            "当前成员",
+            "补填姓名与邮箱"
+          ],
+          "provides": [
+            "个人资料"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "refused",
+          "behavior_id": "host.signin.act.linkError",
+          "needs": [
+            "当次链接"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "code",
+          "behavior_id": "host.signin.act.verify",
+          "needs": [
+            "申请邮箱",
+            "同封邮件数字码"
+          ],
+          "provides": [
+            "数字码响应"
+          ],
+          "next": [
+            {
+              "to_step": "refresh",
+              "when": "新邮箱仍未注册，重发记录无姓名。后端返回补资料标志，控件仍调用完成回调。",
+              "refs": [
+                "AgainCall",
+                "AgainCheck",
+                "G103_132"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "again",
+              "when": "当前验证码查不到有效记录，点击 Get a new code 后重新等待邮件。",
+              "refs": [
+                "H187_210",
+                "AgainControls"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "refresh",
+          "behavior_id": "host.signin.act.return",
+          "needs": [
+            "当次链接"
+          ],
+          "provides": [
+            "原页刷新结果"
+          ],
+          "next": [
+            {
+              "to_step": "link",
+              "when": "弹窗关闭并刷新，未取得登录身份。用户手动打开这封信仍有效的链接。",
+              "refs": [
+                "M13_17",
+                "G103_113",
+                "H273_276",
+                "H388_410"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "change",
+          "behavior_id": "host.signin.act.edit",
+          "needs": [],
+          "provides": [
+            "可重新填写的地址"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "registered",
+          "behavior_id": "host.signin.act.magic",
+          "needs": [
+            "当次链接"
+          ],
+          "provides": [
+            "已存在账户的登录结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "failed",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [
+            "当次链接"
+          ],
+          "provides": [
+            "验证未完成的错误页"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "submit",
+        "read": "profile",
+        "observe": "profile",
+        "scope": [
+          "新成员登录凭据"
+        ],
+        "compare": [
+          "补填姓名与邮箱"
+        ],
+        "link": "提交时按真实链接键取邮箱，结合补填的姓名建立访客，发放内含新成员编号的 Cookie；按本站该身份重查姓名、邮箱。",
+        "ambiguity": "需从与此申请相同的站点和邮件链接进入，数字码响应没有真实链接键。切换账号或此前已建号都不能按这条路径确认。",
+        "refs": {
+          "write": [
+            "H437_455",
+            "U253_265"
+          ],
+          "read": [
+            "U302_311",
+            "MI53_68"
+          ],
+          "observe": [
+            "S142_155",
+            "S173"
+          ],
+          "link": [
+            "H388_396",
+            "Z18_32",
+            "H437_455",
+            "WC14_23",
+            "MI53_68"
+          ]
+        }
+      },
+      "gaps": [
+        "弹窗成功回调不会自动打开邮件链接。只有同站同用途链接未过期且注册条件允许，才可能继续补资料。提交时的空 400 也可能是邮箱查询异常。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-b8a23840277c8434"
+      ],
+      "ids": [
+        "host.signin.act.logout",
+        "host.signin.signout"
+      ],
+      "reason": "核对失败发生在更新身份版本与移除登录身份之间。内部错误的页面反馈和事务结果与成功退出不同。"
+    },
+    {
+      "tickets": [
+        "Q-294df18d802ed327",
+        "Q-aaf74c9fcdd21a2d"
+      ],
+      "ids": [
+        "host.signin.act.change",
+        "host.signin.act.confirm",
+        "host.signin.email"
+      ],
+      "reason": "分别核对申请处理失败、收件地址被通道略过和链接确认时更新出错。后两种情形均不能把申请成功当作邮箱已改变。"
+    },
+    {
+      "tickets": [
+        "Q-0dccba9b2a3badd8",
+        "Q-4457b8092f0da689"
+      ],
+      "ids": [
+        "host.signin.act.verify",
+        "host.signin.act.register",
+        "host.signin.join"
+      ],
+      "reason": "比对姓名和验证两个阶段的授权失败。正常返回的 403 与内部失败回滚对计次的影响不同。仅验证码输入区有 Edit，未推断系统会重发。"
+    },
+    {
+      "tickets": [
+        "Q-6f37c25034a6d22d",
+        "Q-ea7ce4e844a2bab4"
+      ],
+      "ids": [
+        "host.signin.act.magic",
+        "host.signin.act.complete",
+        "host.signin.linkjoin"
+      ],
+      "reason": "区分直接打开链接的服务故障与姓名页提交时注册资格变化。后者仍在表单，手动重开原信且条件不变时才显示未获邀请。"
+    },
+    {
+      "tickets": [
+        "Q-183435d7daed504f",
+        "Q-4ed35c16fff159af"
+      ],
+      "ids": [],
+      "reason": "复核头像切换和文件预览。上传控件重建后预览与待提交数据可能不同，已有头像对象说明。头像组回退只在设计系统示例找到使用，不扩展为成员头像规则。"
+    }
+  ]
+}

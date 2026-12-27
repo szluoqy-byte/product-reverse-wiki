@@ -1,0 +1,1308 @@
+{
+  "format": "revision.v1",
+  "task": "posts",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "581056c605b19a906df7131c0d4d72bb77d52d0778398d08ae78eba467a23d63",
+  "inspection_digest": "941fc308db06f8c205d8dc51fb74abbed8f2dd4526ba258f2b0cd80ca007a46d",
+  "sources": {
+    "ptNode": {
+      "repo": "site",
+      "path": "public/components/common/form/CustomImage.ts",
+      "start": 97,
+      "end": 124,
+      "anchor": "// Handle the standard marked \"image\" token, detecting Fider's ![](fider-image:<bkey>)"
+    },
+    "ptKey": {
+      "repo": "site",
+      "path": "public/services/bkey.ts",
+      "start": 68,
+      "end": 74,
+      "anchor": "export const generateBkey = (fileName: string): string => {"
+    },
+    "ptAdd": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 417,
+      "end": 433,
+      "anchor": "try {"
+    },
+    "ptRegister": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 448,
+      "end": 477,
+      "anchor": "const dataUrl = `data:${file.type};base64,${base64}`"
+    },
+    "ptInitial": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 642,
+      "end": 647,
+      "anchor": "// Initialize document images when editor is ready"
+    },
+    "ptFind": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 321,
+      "end": 347,
+      "anchor": "// Track all images in the document using the ref"
+    },
+    "ptRemove": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 307,
+      "end": 319,
+      "anchor": "// Handle image deletion"
+    },
+    "ptDiff": {
+      "repo": "site",
+      "path": "public/components/common/form/CommentEditor.tsx",
+      "start": 349,
+      "end": 372,
+      "anchor": "// Check for removed images by comparing previous and current document images"
+    },
+    "ptQueue": {
+      "repo": "site",
+      "path": "public/hooks/useAttachments.ts",
+      "start": 39,
+      "end": 75,
+      "anchor": "const handleImageUploaded = useCallback("
+    },
+    "ptSize": {
+      "repo": "site",
+      "path": "app/pkg/validate/upload.go",
+      "start": 33,
+      "end": 71,
+      "anchor": "// MultiImageUpload validates multiple image uploads"
+    },
+    "ptLabel": {
+      "repo": "site",
+      "path": "public/components/ShowPostResponse.tsx",
+      "start": 63,
+      "end": 79,
+      "anchor": "const getLozengeProps = (status: PostStatus): { icon: SpriteSymbol; bg: string; color:"
+    },
+    "ptSmall": {
+      "repo": "site",
+      "path": "public/components/ShowPostResponse.tsx",
+      "start": 103,
+      "end": 121,
+      "anchor": "export const ResponseLozenge = (props: PostResponseProps): JSX.Element | null => {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.readResponse",
+      "fields": {
+        "capability_id": "host.posts.respond",
+        "context_id": "host.posts.visitor",
+        "object_id": "host.posts.post",
+        "entry": "帖子详情 → Discussion 中的团队回应",
+        "before": "状态变更已返回成功，或重新打开目标帖。",
+        "input": "被处理帖的公开编号和本次状态、文字或原帖编号。",
+        "action": "查看详情标题旁的状态及 Discussion 中团队回应的处理人、时间、文字或原帖链接。",
+        "rule_ids": [
+          "host.posts.postLink",
+          "host.posts.reach",
+          "host.posts.stateInput",
+          "host.posts.responseTime",
+          "host.posts.copyVotes"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "详情标题及讨论区",
+            "when": "读取到普通状态回复",
+            "what": "状态徽标显示处理结果，回应包含当前人员和时间，有非空文字时显示格式化正文。"
+          },
+          {
+            "outcome": "success",
+            "where": "讨论区",
+            "when": "重复帖具有原帖摘要",
+            "what": "显示 Duplicate 及以原帖标题为文字、编号和短名为目标的链接。"
+          },
+          {
+            "outcome": "empty",
+            "where": "讨论区",
+            "when": "帖子还没有团队回应",
+            "what": "不会显示回应卡片。非编辑态的标题区仍按帖子状态显示徽标。"
+          },
+          {
+            "outcome": "partial",
+            "where": "状态操作后的详情",
+            "when": "写入成功但重读帖子未成功",
+            "what": "弹窗已关闭。刷新逻辑只在单帖请求成功时替换帖子，仍可能显示旧状态。"
+          },
+          {
+            "outcome": "partial",
+            "where": "Discussion",
+            "when": "评论请求正常返回失败而单帖重读成功",
+            "what": "状态与团队回应已刷新，讨论列表和标题旁的评论数可能仍沿用旧数组。任一请求直接抛错还可能中断两项赋值。"
+          }
+        ],
+        "after": "重读结果可与刚提交的处理内容核对。 标题区和回应卡片都取当前帖的状态。Duplicate 用黄色重复图标，Completed 用绿色对勾，Declined 用红色反对图标。原帖摘要自己的状态不替代重复帖的徽标。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "按同站帖子编号重读已保存状态。",
+            "fields": [
+              "id",
+              "number",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.posts.response",
+            "access": "read",
+            "detail": "读取当前回应、回应人、时间和原帖摘要。",
+            "fields": [
+              "text",
+              "user",
+              "respondedAt",
+              "original"
+            ]
+          },
+          {
+            "object_id": "host.discussion.obj_comment",
+            "access": "read",
+            "detail": "并发读取同帖可见评论，仅正常取得成功结果才替换讨论区数组，回应卡片单列。",
+            "fields": [
+              "id",
+              "content"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "R_231-238",
+        "Post_8-10",
+        "Api_146-159",
+        "S_335-342",
+        "S_581-605",
+        "S_108-117",
+        "Md_39-54",
+        "P_219-229",
+        "P_242-246",
+        "P_547-550",
+        "Resp_22-55",
+        "Resp_82-98",
+        "Md_56-71",
+        "S_85-111",
+        "P_74-86",
+        "En_37-51",
+        "pfRefresh",
+        "pfDiscussion",
+        "pfThread",
+        "pfCommentCount",
+        "pfMapPost",
+        "pfOriginal",
+        "pfTransport",
+        "P_385-411",
+        "ptLabel",
+        "ptSmall"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.posts.editBuffer",
+      "fields": {
+        "name": "帖子详情中的未保存修改",
+        "identity": [
+          "当前挂载的帖子详情与原帖编号"
+        ],
+        "states": [
+          "编辑中",
+          "取消后保留",
+          "已在本地展示",
+          "已保存但仍保留上传内容"
+        ],
+        "attributes": [
+          "newTitle 和 newDescription 来自初次载入的帖子；状态操作后的成功重读也会刷新这两个值。",
+          "附件是另外的变更数组，初始为空，无发帖草稿缓存键。退出编辑和保存成功时都未清空这个数组。",
+          "同一详情再次编辑时，父页面保存的图片内容可能还在。收到删图通知后，若该键在队列中仍带非空文件内容，会直接移出队列，不再为该键生成移除标记。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.posts.post",
+            "description": "保留原编号，编辑值先存本地，只有保存成功才替换展示内容。"
+          },
+          {
+            "target_id": "host.posts.attachment",
+            "description": "附件队列保存的是变更项。保留已提交的上传内容或删掉本地变更项，都不能据此判断当前帖子还有哪些持久化关联。"
+          }
+        ]
+      },
+      "refs": [
+        "pfInitAttach",
+        "pfPostUI",
+        "P_248-263",
+        "P_275-286",
+        "pfRefresh",
+        "pfImgEdit",
+        "pfEditButtons",
+        "ptAdd",
+        "ptRegister",
+        "ptQueue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.posts.savedQueue",
+      "fields": {
+        "subject": "连续两次编辑同帖时如何判定移除",
+        "layer": "详情编辑器、附件变更与服务保存",
+        "when": "第一次已成功上传新图，详情未卸载，使用同一图片键再次编辑",
+        "effect": "富文本编辑器按图片键对比前后节点。删去最后一处引用时通知父页面移除。若上次的上传内容仍在同键队列，父页面只撤掉这条本地记录。再次保存没有相应 remove 时，服务仍可更新正文，原关联却没有被删除。若整页重开后再删已存图片，空队列接到通知时才会新增一条移除项。"
+      },
+      "refs": [
+        "pfInitAttach",
+        "P_248-263",
+        "P_275-286",
+        "pfImgEdit",
+        "ptInitial",
+        "ptNode",
+        "ptFind",
+        "ptRemove",
+        "ptDiff",
+        "ptQueue",
+        "Post_137-139",
+        "pfEdit",
+        "pfUpdate",
+        "pfSetImages",
+        "Images_19-37"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.posts.attachment",
+      "fields": {
+        "name": "帖子正文与图片的关联",
+        "identity": [
+          "站点、帖子内部 id、空评论编号、最终图片键 bkey",
+          "关联行另有自增主键 id。站点、帖子、评论和图片键是查找关联的条件"
+        ],
+        "states": [
+          "待上传",
+          "关联中",
+          "已解除关联",
+          "正文已不引用但关联仍在"
+        ],
+        "attributes": [
+          "输入含 bkey、remove 与可选 upload，后者含文件名、内容类型和图片数据",
+          "附件记录保存操作者、所属站点、帖子和最终键",
+          "正文使用 ![](fider-image:图片键)，原文与附件记录分开保存",
+          "编辑读取当前归属的键列表来算数量，单帖接口只给正文，不带附件清单。历史图片迁移也会把空评论编号的关联按帖子汇入正文。",
+          "解除关联只删除指定行。静态图片读取另按图片键取文件，不由帖子附件行保证实际可读。",
+          "独立详情页面在 post 之外另取 attachments 键数组。编辑用的变更数组没有用这些键预填，单帖 API 与页面初始载荷不能混为一谈。",
+          "更新正文不按当前图片引用自动清理旧关联。仍存在于帖子下的附件键会参与之后有图片变更时的数量校验。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.posts.post",
+            "description": "同帖可以关联多张图片，删除对应绑定需指明 remove 和图片键。"
+          },
+          {
+            "target_id": "host.posts.postDraft",
+            "description": "新增图片在本地草稿中暂存，到发帖时随正文提交。"
+          },
+          {
+            "target_id": "host.discussion.obj_image",
+            "description": "帖子与评论复用图片上传和读取。有效 Markdown 图片键生成 /static/images/ 地址。解除帖子关联不等于删除底层文件。"
+          },
+          {
+            "target_id": "host.signin.obj.user",
+            "description": "新增附件关系的 user_id 是本次操作人，团队代编辑时可与作者不同。"
+          }
+        ]
+      },
+      "refs": [
+        "Img_3-15",
+        "Images_30-37",
+        "Images_46-74",
+        "Sa_20-51",
+        "Sa_80-92",
+        "Sa_98-125",
+        "Api_20-46",
+        "Mark_53-61",
+        "pfStorage",
+        "pfLegacy",
+        "pfSaveImage",
+        "pfImageRead",
+        "pfSetImages",
+        "pfImageSet",
+        "pfAppend",
+        "pfSSR",
+        "pfSSRPage",
+        "En_10-26",
+        "pfInitAttach",
+        "Images_19-37",
+        "pfEdit",
+        "pfUpdate",
+        "A_155-173",
+        "ptSize"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.posts.putEdit",
+      "fields": {
+        "behavior_id": "host.posts.saveEdit",
+        "sender": "详情编辑器或已认证客户端",
+        "receiver": "本站帖子服务",
+        "operation": "PUT /api/v1/posts/:number",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "原帖 number",
+          "已预取的帖子 id"
+        ],
+        "mapping": [
+          "路径带原帖公开编号，正文只带 title、description、attachments。",
+          "按修改后的标题生成新 slug。图片上传后补入正文并更新关联，服务按 id 重新取帖交给提及任务。",
+          "更新输入没有标签、作者或审核标志，不会一并覆盖这些字段。未传 description 时零值为空，按新正文写入并可能补图，不会自动保留旧描述。",
+          "attachments 是本次变更。提交空数组时不会清空该帖原有关系，删除一项要求明确的键与 remove 标记。"
+        ],
+        "rule_ids": [
+          "host.posts.writable",
+          "host.posts.payload",
+          "host.posts.feedback",
+          "host.posts.editWindow",
+          "host.posts.titleEdit",
+          "host.posts.slugUnique",
+          "host.posts.countImages",
+          "host.posts.imageFormat",
+          "host.posts.imageKeys",
+          "host.posts.editResult",
+          "host.posts.afterCommit",
+          "host.posts.editNotify",
+          "host.posts.savedQueue"
+        ],
+        "result": "200 返回空对象，网页只替换本地标题和正文，失败保留编辑态。"
+      },
+      "refs": [
+        "P_248-263",
+        "Post_137-139",
+        "R_249-253",
+        "Api_163-188",
+        "Api_194-197",
+        "DB_60-64",
+        "S_272-288",
+        "A_103-132",
+        "A_134-155",
+        "A_155-173",
+        "Api_20-46",
+        "pfAct",
+        "pfEdit",
+        "pfUpdate",
+        "pfAppend",
+        "pfSetImages",
+        "ptQueue"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.saveEdit",
+      "fields": {
+        "capability_id": "host.posts.edit",
+        "context_id": "host.posts.editor",
+        "object_id": "host.posts.post",
+        "entry": "Edit → Save 或 PUT /api/v1/posts/:number",
+        "before": "已打开编辑器，服务器仍须复查权限。",
+        "input": "原帖 number、修改后的 title、description 和 attachments。",
+        "action": "点击 Save，等待更新结果。",
+        "rule_ids": [
+          "host.posts.writable",
+          "host.posts.payload",
+          "host.posts.feedback",
+          "host.posts.editWindow",
+          "host.posts.titleEdit",
+          "host.posts.slugUnique",
+          "host.posts.countImages",
+          "host.posts.imageFormat",
+          "host.posts.imageKeys",
+          "host.posts.editResult",
+          "host.posts.afterCommit",
+          "host.posts.editNotify",
+          "host.posts.savedQueue"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "帖子卡片",
+            "when": "服务成功返回空对象",
+            "what": "退出编辑并提示 Post updated successfully。标题与正文立即改为本地输入，浏览器地址和本地 slug 未随成功分支改写。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "标题框",
+            "when": "标题为空或不在规定字节范围",
+            "what": "显示 title 字段错误，保留编辑态。"
+          },
+          {
+            "outcome": "conflict",
+            "where": "标题框",
+            "when": "新标题与其他可见帖产生相同 slug",
+            "what": "提示 This has already been posted before.，保留编辑态。"
+          },
+          {
+            "outcome": "denied",
+            "where": "详情与接口",
+            "when": "原作者超时或非授权人提交",
+            "what": "403，页面提示无权执行。锁站写操作为 402。"
+          },
+          {
+            "outcome": "empty",
+            "where": "更新接口",
+            "when": "预取当前编号时找不到可见帖子",
+            "what": "404，未进入成功分支。"
+          },
+          {
+            "outcome": "invalid",
+            "where": "更新接口",
+            "when": "图片超量或无效",
+            "what": "400，errors 里标记 attachments。"
+          },
+          {
+            "outcome": "partial",
+            "where": "详情与再次读取",
+            "when": "服务换了图片键，或输入经服务修剪、补图",
+            "what": "本地仍显示输入稿，重读后可能出现补写的图片行。已引用的旧键不会自动替换。"
+          },
+          {
+            "outcome": "denied",
+            "where": "详情编辑区",
+            "when": "原作者进入编辑后超过一小时再提交，服务拒绝",
+            "what": "收到 403 且保留编辑态，可 Cancel 退出。本地输入可能仍在，但不表示已保存。"
+          }
+        ],
+        "after": "服务保存绑定后的标题、重新计算的短名、描述和语言。页面本地回显尚不足以核对短名或图片补写。 在同一详情继续编辑时，需区分保留的上传内容和服务已存的关联，正文删图不一定会随请求发出 remove。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "预取同站可见目标，查验作者和时间，再按新标题查占用。",
+            "fields": [
+              "number",
+              "user",
+              "createdAt",
+              "slug"
+            ]
+          },
+          {
+            "object_id": "host.posts.post",
+            "access": "update",
+            "detail": "按帖子内部 id 和站点更新标题、slug、描述和语言，不改公开编号或审核标志。",
+            "fields": [
+              "title",
+              "slug",
+              "description",
+              "language"
+            ]
+          },
+          {
+            "object_id": "host.posts.attachment",
+            "access": "read",
+            "detail": "有附件变更时查询原帖附件计算保留数量。"
+          },
+          {
+            "object_id": "host.posts.attachment",
+            "access": "update",
+            "detail": "上传后补缺少的正文图片引用，按最终键增删关联。"
+          },
+          {
+            "object_id": "host.posts.dispatch",
+            "access": "publish",
+            "detail": "提交后将更新帖子交给提及提醒处理，未通过审核或没有提及时跳过。"
+          },
+          {
+            "object_id": "host.discussion.obj_image",
+            "access": "create",
+            "detail": "附件带非空图片内容且上传成功时，用最终键保存文件。",
+            "fields": [
+              "bkey",
+              "contentType"
+            ]
+          },
+          {
+            "object_id": "host.posts.attachment",
+            "access": "delete",
+            "detail": "明确给出 remove 且键匹配时，只移除当前帖中评论编号为空的对应关系。",
+            "fields": [
+              "attachment_bkey"
+            ]
+          },
+          {
+            "object_id": "host.posts.editBuffer",
+            "access": "read",
+            "detail": "提交当前输入和待处理的附件数组。成功后正文使用本地输入。"
+          }
+        ]
+      },
+      "refs": [
+        "P_248-263",
+        "Post_137-139",
+        "R_249-253",
+        "Api_163-188",
+        "Api_194-197",
+        "DB_60-64",
+        "S_272-288",
+        "A_113-132",
+        "A_134-154",
+        "A_155-173",
+        "P_385-390",
+        "P_455-474",
+        "P_489-504",
+        "Api_20-46",
+        "Sa_31-54",
+        "Nt_122-148",
+        "cmd/post_go_15-21",
+        "In_95-109",
+        "Err_19-20",
+        "Http_28-45",
+        "Mw_151-160",
+        "C_297-308",
+        "Sa_62-85",
+        "pfInitAttach",
+        "pfEdit",
+        "pfAct",
+        "pfUpdate",
+        "pfSetImages",
+        "pfSaveImage",
+        "pfAppend",
+        "Mark_53-61",
+        "pfImageRead",
+        "P_275-286",
+        "pfEditButtons",
+        "pfTitleEdit",
+        "pfImgEdit",
+        "pfBody",
+        "pfHttp",
+        "ptInitial",
+        "ptNode",
+        "ptFind",
+        "ptRemove",
+        "ptDiff",
+        "ptQueue",
+        "ptSize"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.readEdit",
+      "fields": {
+        "capability_id": "host.posts.edit",
+        "context_id": "host.posts.visitor",
+        "object_id": "host.posts.post",
+        "entry": "保存前的原帖子链接",
+        "before": "编辑成功，旧 URL 仍含原编号和旧短名。",
+        "input": "当前站点、旧链接及刚提交的标题和描述。",
+        "action": "在浏览器重新打开保存前的链接，查看最终地址、标题、作者和正文。 核对图片时，分别检查详情初始数据的 post.description 与顶层 attachments。",
+        "rule_ids": [
+          "host.posts.postLink",
+          "host.posts.reach",
+          "host.posts.editResult",
+          "host.posts.savedQueue"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "地址栏与详情",
+            "when": "同编号存在且短名变化",
+            "what": "旧链接先 307 转新短名，最终地址中编号不变。详情展示服务重读的标题和处理过的正文。"
+          },
+          {
+            "outcome": "success",
+            "where": "详情页",
+            "when": "新旧标题生成相同短名",
+            "what": "可直接看到该编号的最新内容，无需改址。"
+          },
+          {
+            "outcome": "empty",
+            "where": "详情页",
+            "when": "目标已删除或已无查看权限",
+            "what": "404，不能由本地成功提示推定重读成功。"
+          },
+          {
+            "outcome": "partial",
+            "where": "独立详情的初始数据",
+            "when": "正文不再引用图片，但该次更新没有发出匹配的移除项，原关联仍在",
+            "what": "正文不再展示该图片，顶层 attachments 仍可列出原图片键。评论里的同键附件不在这份清单中。"
+          }
+        ],
+        "after": "可以依同站编号和本次标题核对持久化结果。",
+        "effects": [
+          {
+            "object_id": "host.posts.post",
+            "access": "read",
+            "detail": "从原编号查得当前标题、短名和正文再展示。",
+            "fields": [
+              "number",
+              "slug",
+              "title",
+              "description"
+            ]
+          },
+          {
+            "object_id": "host.posts.attachment",
+            "access": "read",
+            "detail": "重读正文关联的图片键和描述中的内联引用。"
+          }
+        ]
+      },
+      "refs": [
+        "R_137-143",
+        "H_88-103",
+        "H_105-126",
+        "Show_17-29",
+        "P_89-98",
+        "S_335-342",
+        "S_581-605",
+        "S_108-117",
+        "Md_39-54",
+        "P_74-86",
+        "P_385-411",
+        "P_445-454",
+        "P_476-486",
+        "P_517-521",
+        "Tag_17-29",
+        "Vote_17-21",
+        "Vote_40-65",
+        "Panel_34-49",
+        "C_551-556",
+        "C_251-260",
+        "C_274-284",
+        "P_248-263",
+        "S_272-288",
+        "Sa_62-85",
+        "pfSSR",
+        "pfImageSet",
+        "pfSetImages",
+        "pfUpdate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.posts.reopenEdit",
+      "fields": {
+        "behavior_id": "host.posts.readEdit",
+        "sender": "持有原链接的浏览器",
+        "receiver": "本站帖子详情",
+        "operation": "GET /posts/:number/:slug",
+        "mode": "sync",
+        "correlation": [
+          "当前站点",
+          "编辑前后的同一 number",
+          "旧 slug"
+        ],
+        "mapping": [
+          "请求旧链接，先按原编号定位，用已保存资源的 slug 比对路径。不同则响应 307 和同编号的新 Location，再读取该页。",
+          "顶层 attachments 按同站内部帖子编号和空评论编号查询。需按图片键与 post.description 对照，不能从正文单独判断关联是否解除。"
+        ],
+        "rule_ids": [
+          "host.posts.postLink",
+          "host.posts.reach",
+          "host.posts.editResult"
+        ],
+        "result": "最终返回当前标题和描述，若已不可读则返回 404。"
+      },
+      "refs": [
+        "R_137-143",
+        "H_88-103",
+        "H_105-126",
+        "Show_17-29",
+        "P_89-98",
+        "S_335-342",
+        "S_581-605",
+        "S_108-117",
+        "Md_39-54",
+        "C_551-556",
+        "S_272-288",
+        "pfSSR",
+        "pfImageSet",
+        "pfSSRPage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.posts.dropJustSaved",
+      "fields": {
+        "capability_id": "host.posts.edit",
+        "context_id": "host.posts.editor",
+        "object_id": "host.posts.editBuffer",
+        "entry": "在刚保存过图片的详情中再次点 More actions → Edit",
+        "before": "仍有编辑资格，详情未重载，先前上传内容留在本地，同一键仍在富文本中。",
+        "input": "先前插入的图片和保留的正文文字。",
+        "action": "在富文本中删除最后一个使用该键的图片节点，保留其余正文。",
+        "rule_ids": [
+          "host.posts.editWindow",
+          "host.posts.savedQueue",
+          "host.posts.countImages"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "第二次编辑的正文和待提交数组",
+            "when": "同键变更项仍有上传内容",
+            "what": "图片节点消失，原上传从本地队列删除。这次没有为该键留下 remove 项。"
+          }
+        ],
+        "after": "下一次保存会提交当前描述及剩余变更，先前持久化的帖子附件仍需另查。",
+        "effects": [
+          {
+            "object_id": "host.posts.editBuffer",
+            "access": "update",
+            "detail": "按最后消失的图片键撤销本地上传并更新描述。",
+            "fields": [
+              "newDescription",
+              "attachments"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "pfInitAttach",
+        "P_248-263",
+        "P_275-286",
+        "pfImgEdit",
+        "ptInitial",
+        "ptNode",
+        "ptFind",
+        "ptRemove",
+        "ptDiff",
+        "ptQueue",
+        "P_347-351",
+        "P_311-321"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.posts.againRemove",
+      "fields": {
+        "from_id": "host.posts.edit",
+        "to_id": "host.discussion.remove",
+        "kind": "后续影响",
+        "reason": "同页保存新图后再次编辑，上一笔上传内容可能仍在附件队列。此时移除最后一个同键节点，只会撤掉本地上传项，重读需核对该帖的实际附件键。"
+      },
+      "refs": [
+        "pfInitAttach",
+        "P_248-263",
+        "P_275-286",
+        "pfImgEdit",
+        "ptInitial",
+        "ptNode",
+        "ptFind",
+        "ptRemove",
+        "ptDiff",
+        "ptQueue",
+        "pfEdit",
+        "pfSetImages",
+        "pfSSR",
+        "pfImageSet"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.posts.edit_image_twice",
+      "goal": "在同一详情连续保存两次，核对删掉的正文图片是否仍有关联",
+      "start": "可编辑者在可写站点打开一篇可再加图的建议，保留正文文字。使用可识别且尚未占用的图片键。",
+      "end": "第二次保存后按原编号重开，核对删除图片后的描述及该帖的附件键。无对应移除项时，正文中消失的图片仍可能有关联。",
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.posts.openEdit",
+          "needs": [],
+          "provides": [
+            "本站帖号",
+            "原链接",
+            "新图片键"
+          ],
+          "next": [
+            {
+              "to_step": "first",
+              "when": "成功插入一张新图并登记上传，记录其键后点击 Save。",
+              "refs": [
+                "pfImgEdit",
+                "ptKey",
+                "ptAdd",
+                "ptRegister",
+                "P_248-263"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "first",
+          "behavior_id": "host.posts.saveEdit",
+          "needs": [
+            "本站帖号",
+            "新图片键"
+          ],
+          "provides": [
+            "首次成功提交的图片键"
+          ],
+          "next": [
+            {
+              "to_step": "drop",
+              "when": "保存成功且图片键未改，当前详情仍在，再次进入 Edit，移除刚插入的图片。",
+              "refs": [
+                "P_248-263",
+                "pfInitAttach",
+                "P_275-286",
+                "pfImgEdit",
+                "ptInitial",
+                "ptNode",
+                "ptQueue"
+              ]
+            },
+            {
+              "to_step": "cancel",
+              "when": "图片校验失败而保留编辑态，站点可写时点击 Cancel 结束。",
+              "refs": [
+                "A_155-173",
+                "ptSize",
+                "P_248-263",
+                "pfEditButtons",
+                "P_275-286"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "drop",
+          "behavior_id": "host.posts.dropJustSaved",
+          "needs": [
+            "本站帖号",
+            "首次成功提交的图片键"
+          ],
+          "provides": [
+            "去图后的描述",
+            "本次剩余附件变更"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "该键从本地上传队列消失，未留下移除标记。点击 Save 提交剩余正文和变更。",
+              "refs": [
+                "ptDiff",
+                "ptQueue",
+                "P_248-263",
+                "Post_137-139"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.posts.saveEdit",
+          "needs": [
+            "本站帖号",
+            "去图后的描述",
+            "本次剩余附件变更"
+          ],
+          "provides": [
+            "第二次提交的正文"
+          ],
+          "next": [
+            {
+              "to_step": "read",
+              "when": "第二次更新被接受，按原链接重新打开，分别读取正文和只归属此帖的附件键。",
+              "refs": [
+                "pfEdit",
+                "pfUpdate",
+                "pfSetImages",
+                "H_88-103",
+                "pfSSR",
+                "pfImageSet"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "read",
+          "behavior_id": "host.posts.readEdit",
+          "needs": [
+            "本站帖号",
+            "原链接",
+            "第二次提交的正文",
+            "首次成功提交的图片键"
+          ],
+          "provides": [
+            "去图后的描述和附件键对照结果"
+          ],
+          "next": [
+            {
+              "to_step": "file",
+              "when": "正文已去图但原关联仍在，按同站此前记录的图片键另取原图，独立核实文件是否可读。",
+              "refs": [
+                "pfSSR",
+                "pfImageSet",
+                "pfImageRead"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "file",
+          "behavior_id": "host.discussion.act_image",
+          "needs": [
+            "本站帖号",
+            "首次成功提交的图片键"
+          ],
+          "provides": [
+            "原图片的实际读取结果"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.posts.abandonEdit",
+          "needs": [
+            "本站帖号"
+          ],
+          "provides": [
+            "退出编辑"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "read",
+        "observe": "read",
+        "scope": [
+          "本站帖号"
+        ],
+        "compare": [
+          "第二次提交的正文"
+        ],
+        "link": "以第二次 PUT 的帖子编号查询原链接。对照本次去图后的描述，再在页面顶层的附件键列表中查找第一次上传的键。",
+        "ambiguity": "限定两次编辑之间详情没有卸载且初次键未变。重新进页、同键多处引用、改写源码或明确发出 remove 都会改变判定。原图能否直接读取要单独核实。",
+        "refs": {
+          "write": [
+            "pfEdit",
+            "pfSetImages",
+            "pfUpdate"
+          ],
+          "read": [
+            "H_88-103",
+            "pfSSR",
+            "pfImageSet"
+          ],
+          "observe": [
+            "pfSSR",
+            "Md_39-54",
+            "P_445-454"
+          ],
+          "link": [
+            "P_248-263",
+            "Post_137-139",
+            "ptQueue",
+            "pfEdit",
+            "pfSetImages",
+            "pfImageSet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.posts.revisit_edit",
+      "goal": "更新帖子标题后用原地址核对新短名和详情",
+      "start": "原作者在一小时内或团队成员从可编辑帖的旧链接进入详情。",
+      "end": "在同站同编号最终页面核对新标题、正文与当前短名。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "open",
+          "behavior_id": "host.posts.openEdit",
+          "needs": [],
+          "provides": [
+            "本站原帖编号",
+            "保存前地址",
+            "可编辑的原稿"
+          ],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "确认编辑内容并点 Save。",
+              "refs": [
+                "P_385-390",
+                "P_489-504",
+                "P_248-263"
+              ]
+            },
+            {
+              "to_step": "cancel",
+              "when": "选择取消本次编辑。",
+              "refs": [
+                "P_489-504",
+                "P_275-278"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "save",
+          "behavior_id": "host.posts.saveEdit",
+          "needs": [
+            "本站原帖编号",
+            "可编辑的原稿"
+          ],
+          "provides": [
+            "本次更新标题",
+            "本次更新描述"
+          ],
+          "next": [
+            {
+              "to_step": "reopen",
+              "when": "服务已成功回应，重新打开保存前的帖子链接。",
+              "refs": [
+                "P_248-263",
+                "S_272-288",
+                "H_96-103"
+              ]
+            },
+            {
+              "to_step": "fix",
+              "when": "标题长度校验未通过，继续在编辑器修订。",
+              "refs": [
+                "A_134-154",
+                "P_248-263",
+                "In_95-109"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "fix",
+              "when": "新短名与其他可见帖子冲突，继续修改标题。",
+              "refs": [
+                "A_134-154",
+                "P_248-263",
+                "In_95-109"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "作者提交时已超过时限，收到 403 后仍在编辑区，站点可写时选择 Cancel。",
+              "refs": [
+                "pfAct",
+                "P_248-263",
+                "pfEditButtons",
+                "P_275-286"
+              ],
+              "exception": {
+                "observation": 7,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "remote",
+              "when": "保存成功但本地内容仍是输入稿。服务修剪文字、补图或分配新键时，通过原地址重开，逐项核对正文及图片引用。",
+              "refs": [
+                "P_248-263",
+                "pfAppend",
+                "pfSaveImage",
+                "S_272-288",
+                "H_88-103",
+                "Sa_62-85"
+              ],
+              "exception": {
+                "observation": 6,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "cancel",
+              "when": "图片超量或无效导致保存被拒，仍处在可操作的编辑区时可点击 Cancel 退出。",
+              "refs": [
+                "A_155-173",
+                "ptSize",
+                "P_248-263",
+                "P_275-286",
+                "pfEditButtons"
+              ],
+              "exception": {
+                "observation": 5,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "fix",
+          "behavior_id": "host.posts.correctEdit",
+          "needs": [
+            "本站原帖编号",
+            "可编辑的原稿"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "save",
+              "when": "仍有编辑权限，修改后再次点击 Save。",
+              "refs": [
+                "P_385-390",
+                "P_489-504",
+                "P_248-263"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "reopen",
+          "behavior_id": "host.posts.readEdit",
+          "needs": [
+            "本站原帖编号",
+            "保存前地址",
+            "本次更新标题",
+            "本次更新描述"
+          ],
+          "provides": [
+            "更新后的详情和最终链接"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "cancel",
+          "behavior_id": "host.posts.abandonEdit",
+          "needs": [
+            "本站原帖编号"
+          ],
+          "provides": [
+            "保留原帖"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "remote",
+          "behavior_id": "host.posts.readEdit",
+          "needs": [
+            "本站原帖编号",
+            "保存前地址",
+            "可编辑的原稿"
+          ],
+          "provides": [
+            "重读的正文和图片引用"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "save",
+        "read": "reopen",
+        "observe": "reopen",
+        "scope": [
+          "本站原帖编号"
+        ],
+        "compare": [
+          "本次更新标题",
+          "本次更新描述"
+        ],
+        "link": "保存路径携带原帖 number。原链接访问时服务按本站同一编号读取，短名变化则转向当前 slug，再核对标题和描述。",
+        "ambiguity": "本地保存提示只证明浏览器进入成功分支。不同标题有时生成相同短名，需同时核对编号和服务重读内容，图片补写以实际描述为准。",
+        "refs": {
+          "write": [
+            "Api_163-188",
+            "S_272-288"
+          ],
+          "read": [
+            "H_88-103",
+            "S_335-342"
+          ],
+          "observe": [
+            "P_385-411",
+            "P_445-454"
+          ],
+          "link": [
+            "P_248-263",
+            "Post_137-139",
+            "H_96-103",
+            "Show_17-29"
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-74a4aa33a28ad6f0",
+        "Q-13c19ef6c8e90996"
+      ],
+      "ids": [
+        "host.posts.readResponse"
+      ],
+      "reason": "核对详情和回应的状态标识来源。即使还没有团队回应，标题下仍可显示当前帖的状态，存在原帖引用时也不会改用原帖状态。"
+    },
+    {
+      "tickets": [
+        "Q-4b204085e9b854d8",
+        "Q-6e64d4a050e06376",
+        "Q-aabacb12c4dc7cc8",
+        "Q-cfa227f11b0d876a",
+        "Q-e9f1ca22030cbc88",
+        "Q-ea859c7520814520"
+      ],
+      "ids": [
+        "host.posts.editBuffer",
+        "host.posts.savedQueue",
+        "host.posts.attachment",
+        "host.posts.putEdit",
+        "host.posts.saveEdit",
+        "host.posts.readEdit",
+        "host.posts.reopenEdit",
+        "host.posts.dropJustSaved",
+        "host.posts.againRemove"
+      ],
+      "reason": "从上传内容、父页面的变更队列追到正文更新和按评论归属增删的附件关系。区分刚成功保存后留在同页编辑，与重新载入后编辑的移除差异。"
+    },
+    {
+      "tickets": [
+        "Q-4b204085e9b854d8",
+        "Q-e9f1ca22030cbc88"
+      ],
+      "ids": [
+        "host.posts.edit_image_twice",
+        "host.posts.revisit_edit"
+      ],
+      "reason": "沿同一帖号连续操作。按第二次提交的正文和第一次上传的键对照独立详情数据，另行核实文件。图片校验失败时只在取消按钮可用的情况下退出。"
+    },
+    {
+      "tickets": [
+        "Q-c3efe4d43c3484bf"
+      ],
+      "ids": [],
+      "reason": "关闭帖的切换操作已经以相同用户重读 hasVoted 结束。后续没有自动恢复或再次切换依据，不再追加转移。"
+    }
+  ]
+}

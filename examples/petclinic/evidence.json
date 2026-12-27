@@ -1,0 +1,770 @@
+{
+  "format": "product-wiki.evidence.v0.2",
+  "build_id": "petclinic-manual-02",
+  "origin": "manual_static_walkthrough",
+  "snapshot": {
+    "snapshot_id": "petclinic-analysis-01",
+    "kind": "analysis_bundle",
+    "repos": {
+      "web": {
+        "repository": "spring-petclinic/spring-petclinic-angular",
+        "commit": "ca185ae6221dbe365f683bf5f339e8e949eb7000"
+      },
+      "api": {
+        "repository": "spring-petclinic/spring-petclinic-rest",
+        "commit": "226abcdc12baa65f2f1cf4f49f2733d4319b7324"
+      }
+    },
+    "release_verified": false,
+    "runtime_observed": false,
+    "configuration": "仓内示例配置，未核验部署覆盖项"
+  },
+  "scope": {
+    "feature": "visit.create",
+    "purpose": "为产品知识提供位置索引，保留日期规则的底层追溯示例",
+    "partial": true,
+    "limits": [
+      "仅覆盖所列文件的局部片段",
+      "关联基于仓内配置假设，未实测运行",
+      "实现细节仅用于追溯，不作为黑盒测试判据"
+    ]
+  },
+  "entities": {
+    "visit.create": "新增就诊",
+    "visit.edit": "编辑就诊",
+    "visit.form": "共享就诊表单规则",
+    "visit.form.date": "共享表单的日期字段",
+    "visit.create.date": "新增页的日期字段",
+    "VisitFields": "就诊可编辑字段契约",
+    "VisitFields.date": "就诊契约的日期字段",
+    "addVisitToOwner": "为指定主人名下的宠物新增就诊的 API 操作",
+    "OwnerRestControllerV1.addVisitToOwner": "主人控制器的新增就诊处理方法",
+    "Visit.date": "就诊实体的日期属性",
+    "visits.visit_date": "就诊表的日期列"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "subject": "visit.form.date",
+      "predicate": "required",
+      "value": true,
+      "layer": "ui",
+      "conditions": [
+        "使用共享 visitSchema 的表单"
+      ],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E1"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C2",
+      "subject": "visit.create.date",
+      "predicate": "initial_value",
+      "value": null,
+      "layer": "ui",
+      "conditions": [],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E2"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C3",
+      "subject": "visit.create",
+      "predicate": "submit_disabled",
+      "value": true,
+      "layer": "ui",
+      "conditions": [
+        "visitForm().invalid() 为真"
+      ],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E3"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C4",
+      "subject": "visit.create",
+      "predicate": "uses_schema",
+      "value": "visit.form",
+      "layer": "ui",
+      "conditions": [],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E2",
+        "E12"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C5",
+      "subject": "visit.edit",
+      "predicate": "uses_schema",
+      "value": "visit.form",
+      "layer": "ui",
+      "conditions": [],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E10",
+        "E11"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C6",
+      "subject": "visit.create",
+      "predicate": "http_request",
+      "value": "POST owners/{ownerId}/pets/{petId}/visits",
+      "layer": "client",
+      "conditions": [
+        "请求基址取自所选环境配置"
+      ],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E4",
+        "E17"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C7",
+      "subject": "VisitFields.date",
+      "predicate": "required",
+      "value": true,
+      "layer": "api",
+      "conditions": [],
+      "source_type": "contract",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E6"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C8",
+      "subject": "addVisitToOwner",
+      "predicate": "request_schema",
+      "value": "VisitFields",
+      "layer": "api",
+      "conditions": [],
+      "source_type": "contract",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E5"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C9",
+      "subject": "visit.create",
+      "predicate": "candidate_handler",
+      "value": "OwnerRestControllerV1.addVisitToOwner",
+      "layer": "cross_repo",
+      "conditions": [
+        "采用示例基址，路径未被额外重写",
+        "按所示配置生成并装配接口"
+      ],
+      "source_type": "derived",
+      "basis": "inferred",
+      "status": "active",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E7",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": [
+        "C6",
+        "C8"
+      ]
+    },
+    {
+      "id": "C10",
+      "subject": "Visit.date",
+      "predicate": "not_null",
+      "value": true,
+      "layer": "entity",
+      "conditions": [],
+      "source_type": "implementation",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E8"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C11",
+      "subject": "visits.visit_date",
+      "predicate": "not_null",
+      "value": true,
+      "layer": "mysql_ddl",
+      "conditions": [
+        "使用该建表定义"
+      ],
+      "source_type": "schema",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E9"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C12",
+      "subject": "addVisitToOwner",
+      "predicate": "declared_response",
+      "value": 404,
+      "layer": "api",
+      "conditions": [
+        "契约描述为未找到该主人名下的宠物"
+      ],
+      "source_type": "contract",
+      "basis": "direct",
+      "status": "active",
+      "evidence_ids": [
+        "E18"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": []
+    },
+    {
+      "id": "C13",
+      "subject": "visit.create",
+      "predicate": "requires_date_in_form",
+      "value": true,
+      "layer": "ui",
+      "conditions": [
+        "按当前表单绑定执行校验"
+      ],
+      "source_type": "derived",
+      "basis": "inferred",
+      "status": "active",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E12"
+      ],
+      "counter_evidence_ids": [],
+      "depends_on": [
+        "C1",
+        "C4"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "subject": "addVisitToOwner",
+      "kind": "unresolved_path",
+      "question": "契约声明的 404 通过什么路径产生？",
+      "evidence_ids": [
+        "E7",
+        "E18"
+      ],
+      "related_claims": [
+        "C9",
+        "C12"
+      ],
+      "needed": "参数解析、服务和全局异常映射，或经授权的执行记录"
+    },
+    {
+      "id": "I2",
+      "subject": "visit.create",
+      "kind": "unverified_runtime",
+      "question": "目标部署的日期必填行为是否与这些声明一致？",
+      "evidence_ids": [
+        "E1",
+        "E6",
+        "E8",
+        "E9"
+      ],
+      "related_claims": [
+        "C7",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "needed": "部署清单、实际迁移状态与该版本的观测记录"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "repo": "web",
+      "path": "src/app/visits/visit-form.ts",
+      "lines": [
+        14,
+        21
+      ],
+      "anchor": "visitSchema",
+      "blob": "33741d77c5004a8f8aa9c1d450f7642c4e925bfd",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-form.ts#L14-L21"
+    },
+    {
+      "id": "E2",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "lines": [
+        69,
+        80
+      ],
+      "anchor": "VisitAddComponent.visitForm",
+      "blob": "4bf4e52ecf6a983ea0d1f43d31db96ff92dd714d",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.ts#L69-L80"
+    },
+    {
+      "id": "E3",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "lines": [
+        71,
+        76
+      ],
+      "anchor": "visitForm().invalid()",
+      "blob": "8df9c7083ad8372ade8c711d40faa202bc04bff3",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.html#L71-L76"
+    },
+    {
+      "id": "E4",
+      "repo": "web",
+      "path": "src/app/visits/visit.service.ts",
+      "lines": [
+        61,
+        68
+      ],
+      "anchor": "VisitService.addVisit",
+      "blob": "7938eb524f7c333cba7d6399b3be350d693ef9e4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit.service.ts#L61-L68"
+    },
+    {
+      "id": "E5",
+      "repo": "api",
+      "path": "src/main/resources/openapi.yml",
+      "lines": [
+        528,
+        567
+      ],
+      "anchor": "addVisitToOwner",
+      "blob": "8adf582ac82192f057402953ea1ccec09db8f5f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/openapi.yml#L528-L567"
+    },
+    {
+      "id": "E6",
+      "repo": "api",
+      "path": "src/main/resources/openapi.yml",
+      "lines": [
+        2268,
+        2289
+      ],
+      "anchor": "VisitFields",
+      "blob": "8adf582ac82192f057402953ea1ccec09db8f5f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/openapi.yml#L2268-L2289"
+    },
+    {
+      "id": "E7",
+      "repo": "api",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "lines": [
+        172,
+        184
+      ],
+      "anchor": "addVisitToOwner",
+      "blob": "66ac9c6538a5af9a3b142e79ee713a64f1944e58",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java#L172-L184"
+    },
+    {
+      "id": "E8",
+      "repo": "api",
+      "path": "src/main/java/org/springframework/samples/petclinic/model/Visit.java",
+      "lines": [
+        31,
+        37
+      ],
+      "anchor": "Visit.date",
+      "blob": "e1d763f5ad1b30c4082fe371b46d4a6b2ccd0393",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/java/org/springframework/samples/petclinic/model/Visit.java#L31-L37"
+    },
+    {
+      "id": "E9",
+      "repo": "api",
+      "path": "src/main/resources/db/mysql/schema.sql",
+      "lines": [
+        49,
+        55
+      ],
+      "anchor": "visits.visit_date",
+      "blob": "7189f72d325eb9e478400b16b9cce35d64335eb4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/db/mysql/schema.sql#L49-L55"
+    },
+    {
+      "id": "E10",
+      "repo": "web",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "lines": [
+        84,
+        90
+      ],
+      "anchor": "VisitEditComponent.visitForm",
+      "blob": "4ea3121c77670d7951e61c0f07e20ab55db6e3e6",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-edit/visit-edit.component.ts#L84-L90"
+    },
+    {
+      "id": "E11",
+      "repo": "web",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "lines": [
+        30,
+        34
+      ],
+      "anchor": "visitSchema import",
+      "blob": "4ea3121c77670d7951e61c0f07e20ab55db6e3e6",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-edit/visit-edit.component.ts#L30-L34"
+    },
+    {
+      "id": "E12",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "lines": [
+        28,
+        31
+      ],
+      "anchor": "visitSchema import",
+      "blob": "4bf4e52ecf6a983ea0d1f43d31db96ff92dd714d",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.ts#L28-L31"
+    },
+    {
+      "id": "E13",
+      "repo": "web",
+      "path": "src/environments/environment.ts",
+      "lines": [
+        23,
+        27
+      ],
+      "anchor": "REST_API_URL",
+      "blob": "695f6fe35a73c966b2b5bbd3da6cd54792ab84d0",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/environments/environment.ts#L23-L27"
+    },
+    {
+      "id": "E14",
+      "repo": "api",
+      "path": "src/main/resources/openapi.yml",
+      "lines": [
+        9,
+        10
+      ],
+      "anchor": "servers",
+      "blob": "8adf582ac82192f057402953ea1ccec09db8f5f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/openapi.yml#L9-L10"
+    },
+    {
+      "id": "E15",
+      "repo": "api",
+      "path": "pom.xml",
+      "lines": [
+        359,
+        390
+      ],
+      "anchor": "openapi-generator-maven-plugin",
+      "blob": "7df90f19ad157c496ace5165c6e194109c1df4f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/pom.xml#L359-L390"
+    },
+    {
+      "id": "E16",
+      "repo": "api",
+      "path": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java",
+      "lines": [
+        49,
+        53
+      ],
+      "anchor": "OwnerRestControllerV1",
+      "blob": "66ac9c6538a5af9a3b142e79ee713a64f1944e58",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java#L49-L53"
+    },
+    {
+      "id": "E17",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "lines": [
+        80,
+        99
+      ],
+      "anchor": "visitForm.submission",
+      "blob": "4bf4e52ecf6a983ea0d1f43d31db96ff92dd714d",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.ts#L80-L99"
+    },
+    {
+      "id": "E18",
+      "repo": "api",
+      "path": "src/main/resources/openapi.yml",
+      "lines": [
+        574,
+        579
+      ],
+      "anchor": "addVisitToOwner.responses.404",
+      "blob": "8adf582ac82192f057402953ea1ccec09db8f5f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/openapi.yml#L574-L579"
+    },
+    {
+      "id": "E19",
+      "repo": "web",
+      "path": "src/app/app.component.html",
+      "lines": [
+        32,
+        48
+      ],
+      "anchor": "Owners / Search",
+      "blob": "5dcdcfb5d3c597d8b53a7b92b9af775b1705d77b",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/app.component.html#L32-L48"
+    },
+    {
+      "id": "E20",
+      "repo": "web",
+      "path": "src/app/owners/owner-list/owner-list.component.html",
+      "lines": [
+        21,
+        63
+      ],
+      "anchor": "Find Owner 与主人链接",
+      "blob": "2e60c04f2fead159190f80a79615f4571d0e9454",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/owners/owner-list/owner-list.component.html#L21-L63"
+    },
+    {
+      "id": "E21",
+      "repo": "web",
+      "path": "src/app/owners/owner-list/owner-list.component.ts",
+      "lines": [
+        41,
+        66
+      ],
+      "anchor": "searchForm 与 onSelect",
+      "blob": "f72d2e06f3d8eb5c5c232a02ff8526e2207e69e0",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/owners/owner-list/owner-list.component.ts#L41-L66"
+    },
+    {
+      "id": "E22",
+      "repo": "web",
+      "path": "src/app/owners/owner-detail/owner-detail.component.html",
+      "lines": [
+        28,
+        61
+      ],
+      "anchor": "主人信息和宠物列表",
+      "blob": "437dd66e1d266c88de7123f13d675c7ccf5aef95",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/owners/owner-detail/owner-detail.component.html#L28-L61"
+    },
+    {
+      "id": "E23",
+      "repo": "web",
+      "path": "src/app/pets/pet-list/pet-list.component.html",
+      "lines": [
+        23,
+        49
+      ],
+      "anchor": "宠物信息、Add Visit 与就诊列表",
+      "blob": "b2c15036f43c8275a32fac34f00a3c75e9abbc90",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/pets/pet-list/pet-list.component.html#L23-L49"
+    },
+    {
+      "id": "E24",
+      "repo": "web",
+      "path": "src/app/pets/pet-list/pet-list.component.ts",
+      "lines": [
+        55,
+        57
+      ],
+      "anchor": "addVisit",
+      "blob": "e0029a6fe8f6d1cc82c7d665f67d33b6b6021539",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/pets/pet-list/pet-list.component.ts#L55-L57"
+    },
+    {
+      "id": "E25",
+      "repo": "web",
+      "path": "src/app/pets/pets.routes.ts",
+      "lines": [
+        29,
+        44
+      ],
+      "anchor": "petRoutes",
+      "blob": "fdd1c0a821d8e9794ebc7406ac5a1ebb98d6aaa1",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/pets/pets.routes.ts#L29-L44"
+    },
+    {
+      "id": "E26",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "lines": [
+        53,
+        71
+      ],
+      "anchor": "宠物及主人信息",
+      "blob": "4bf4e52ecf6a983ea0d1f43d31db96ff92dd714d",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.ts#L53-L71"
+    },
+    {
+      "id": "E27",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.html",
+      "lines": [
+        19,
+        80
+      ],
+      "anchor": "New Visit 表单、提示与既往记录",
+      "blob": "8df9c7083ad8372ade8c711d40faa202bc04bff3",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.html#L19-L80"
+    },
+    {
+      "id": "E28",
+      "repo": "web",
+      "path": "src/app/utils/form-utils.ts",
+      "lines": [
+        3,
+        9
+      ],
+      "anchor": "notBlank",
+      "blob": "e7682fd2bad9a266c19c0a37dee44086b05d48d2",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/utils/form-utils.ts#L3-L9"
+    },
+    {
+      "id": "E29",
+      "repo": "web",
+      "path": "src/app/visits/visit-add/visit-add.component.ts",
+      "lines": [
+        73,
+        103
+      ],
+      "anchor": "提交与返回",
+      "blob": "4bf4e52ecf6a983ea0d1f43d31db96ff92dd714d",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-add/visit-add.component.ts#L73-L103"
+    },
+    {
+      "id": "E30",
+      "repo": "web",
+      "path": "src/app/visits/visit-list/visit-list.component.html",
+      "lines": [
+        23,
+        46
+      ],
+      "anchor": "就诊列表行的日期和描述",
+      "blob": "7d204c494d08ba9106c75b052858b1f91dabe6ff",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-list/visit-list.component.html#L23-L46"
+    },
+    {
+      "id": "E31",
+      "repo": "web",
+      "path": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "lines": [
+        41,
+        53
+      ],
+      "anchor": "ownerResource",
+      "blob": "b6be67defc9e3d82bf87ae73a060db9375c159b8",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/owners/owner-detail/owner-detail.component.ts#L41-L53"
+    },
+    {
+      "id": "E32",
+      "repo": "web",
+      "path": "src/app/error.service.ts",
+      "lines": [
+        46,
+        66
+      ],
+      "anchor": "handleError",
+      "blob": "c9be6bad32a27efbf2288fffc63838f4171bbf41",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/error.service.ts#L46-L66"
+    },
+    {
+      "id": "E33",
+      "repo": "web",
+      "path": "src/app/owners/owners.routes.ts",
+      "lines": [
+        29,
+        35
+      ],
+      "anchor": "ownerRoutes",
+      "blob": "9955739c166cb8004e2f8675609018333f2aba2e",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/owners/owners.routes.ts#L29-L35"
+    },
+    {
+      "id": "E34",
+      "repo": "web",
+      "path": "src/app/app.routes.ts",
+      "lines": [
+        33,
+        37
+      ],
+      "anchor": "挂载所有者和宠物路由",
+      "blob": "a3bb3f6c7ba46286c2e88cc4aba1979c1840ddfe",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/app.routes.ts#L33-L37"
+    },
+    {
+      "id": "E35",
+      "repo": "web",
+      "path": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "lines": [
+        75,
+        94
+      ],
+      "anchor": "编辑就诊表单引用共享规则",
+      "blob": "4ea3121c77670d7951e61c0f07e20ab55db6e3e6",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit-edit/visit-edit.component.ts#L75-L94"
+    },
+    {
+      "id": "E36",
+      "repo": "api",
+      "path": "src/main/resources/openapi.yml",
+      "lines": [
+        1231,
+        1252
+      ],
+      "anchor": "updateVisit",
+      "blob": "8adf582ac82192f057402953ea1ccec09db8f5f4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-rest/blob/226abcdc12baa65f2f1cf4f49f2733d4319b7324/src/main/resources/openapi.yml#L1231-L1252"
+    },
+    {
+      "id": "E37",
+      "repo": "web",
+      "path": "src/app/visits/visit.service.ts",
+      "lines": [
+        71,
+        76
+      ],
+      "anchor": "updateVisit",
+      "blob": "7938eb524f7c333cba7d6399b3be350d693ef9e4",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-angular/blob/ca185ae6221dbe365f683bf5f339e8e949eb7000/src/app/visits/visit.service.ts#L71-L76"
+    }
+  ]
+}

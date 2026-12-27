@@ -1,0 +1,1396 @@
+{
+  "format": "host.v1",
+  "snapshot_id": "S-702e4f8bba58e65bf285",
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.wishlist.browse",
+      "fields": {
+        "domain": "消费者账户",
+        "feature_path": [
+          "心愿单",
+          "查看心愿单及商品行数"
+        ],
+        "name": "查看心愿单及商品行数",
+        "aliases": [
+          "愿望清单",
+          "Number of products"
+        ],
+        "entries": [
+          "账户 → Wish Lists"
+        ],
+        "depth": "detailed"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 80,
+          "end": 85,
+          "anchor": "WishListDetailView"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 253,
+          "end": 257,
+          "anchor": "login_required(self.wishlists_list_view.as_view())"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.wishlist.quantity",
+      "fields": {
+        "domain": "消费者账户",
+        "feature_path": [
+          "心愿单",
+          "更新心愿单商品数量"
+        ],
+        "name": "更新心愿单商品数量",
+        "aliases": [
+          "修改数量",
+          "清零移除"
+        ],
+        "entries": [
+          "心愿单详情 → Update quantities"
+        ],
+        "depth": "detailed"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.wishlist.owner",
+      "fields": {
+        "actor": "已登录的心愿单所有者",
+        "configuration": ["按英文界面定位控件，其他语言以实际翻译为准。"],
+        "prerequisites": [
+          "本人有一张可辨认的心愿单，内含一件仍公开展示的商品，只有一行，数量为 1。"
+        ],
+        "preparation": [
+          "记下清单名、详情链接和商品名。两条分支分别从这一初始状态执行。"
+        ]
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 253,
+          "end": 257,
+          "anchor": "login_required(self.wishlists_list_view.as_view())"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 132,
+          "end": 148,
+          "anchor": "quantity = models.PositiveIntegerField"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/baseaccountpage.html",
+          "blob": "0dcfd7984c2944c1b35f9d9f5417876e68e98a9b",
+          "start": 28,
+          "end": 33,
+          "anchor": "standard_tabs.html"
+        }
+      ],
+      "gaps": [
+        "清单未包含账户侧栏的实际菜单，操作从已打开的 Wish Lists 页面开始。"
+      ]
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.wishlist.other",
+      "fields": {
+        "actor": "已登录的另一名消费者",
+        "configuration": [],
+        "prerequisites": [
+          "另一名消费者持有该心愿单的账户详情链接，清单仍存在。"
+        ],
+        "preparation": [
+          "保留同一链接，改用非所有者账户访问。"
+        ]
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.wishlist.list",
+      "fields": {
+        "name": "消费者心愿单",
+        "identity": [
+          "清单所有者",
+          "详情链接中的清单标识 key"
+        ],
+        "states": [
+          "有商品",
+          "空清单"
+        ]
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 17,
+          "end": 32,
+          "anchor": "unique=True"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 114,
+          "end": 116,
+          "anchor": "Your wish list is empty."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.wishlist.item",
+      "fields": {
+        "name": "心愿单商品行",
+        "identity": [
+          "清单标识 key",
+          "该清单中的商品"
+        ],
+        "states": [
+          "数量为 1",
+          "数量为 2",
+          "已移除"
+        ]
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 17,
+          "end": 32,
+          "anchor": "unique=True"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 132,
+          "end": 148,
+          "anchor": "quantity = models.PositiveIntegerField"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 159,
+          "end": 165,
+          "anchor": "unique_together"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.wishlist.access",
+      "fields": {
+        "subject": "账户内的心愿单详情",
+        "layer": "访问条件",
+        "when": "按清单标识打开或提交账户详情时",
+        "effect": "只有所有者可操作。清单不存在或访问者无编辑权均返回 404，此入口不按公开或共享可见性放行。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 82,
+          "end": 89,
+          "anchor": "def is_allowed_to_see"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 119,
+          "end": 120,
+          "anchor": "wishlists:detail"
+        }
+      ],
+      "gaps": [
+        "分享链接指向另一入口，其实际访问结果不在本次源码范围内。"
+      ]
+    },
+    {
+      "dimension": "rules",
+      "id": "host.wishlist.count",
+      "fields": {
+        "subject": "列表中的 Number of products",
+        "layer": "页面展示",
+        "when": "查看本人清单列表时",
+        "effect": "每张清单显示所含商品行数，同一行的数量从 1 改为 2 不增加行数。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 132,
+          "end": 148,
+          "anchor": "quantity = models.PositiveIntegerField"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 159,
+          "end": 165,
+          "anchor": "unique_together"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.wishlist.save",
+      "fields": {
+        "subject": "商品数量",
+        "layer": "更新处理",
+        "when": "整组表单通过校验，当前行数量大于 0",
+        "effect": "保存该行的新数量，处理完所有行后重定向到同一心愿单详情。",
+        "field": {
+          "field_id": "quantity",
+          "value_type": "整数"
+        }
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 20,
+          "end": 26,
+          "anchor": "LineFormset, WishListSharedEmailFormset"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 132,
+          "end": 148,
+          "anchor": "quantity = models.PositiveIntegerField"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.wishlist.drop",
+      "fields": {
+        "subject": "商品数量归零",
+        "layer": "更新处理",
+        "when": "整组表单通过校验，当前行数量小于或等于 0",
+        "effect": "移除这条商品行。若它是唯一一行，清单仍保留，详情显示为空。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.instance.delete()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 114,
+          "end": 116,
+          "anchor": "Your wish list is empty."
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        }
+      ],
+      "gaps": [
+        "处理逻辑位于校验通过之后。浏览器和表单对 0、负数的实际放行条件未包含在片段中。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.wishlist.open",
+      "fields": {
+        "capability_id": "host.wishlist.browse",
+        "context_id": "host.wishlist.owner",
+        "object_id": "host.wishlist.list",
+        "entry": "账户 → Wish Lists",
+        "before": "目标清单只有一行商品。",
+        "input": "选中目标清单名或 View。",
+        "action": "核对行数并打开目标清单",
+        "rule_ids": [
+          "host.wishlist.count",
+          "host.wishlist.access"
+        ],
+        "observations": [
+          {
+            "where": "列表",
+            "when": "打开前",
+            "what": "目标清单的 Number of products 为 1。"
+          },
+          {
+            "where": "详情",
+            "when": "打开后",
+            "what": "面包屑显示同一清单名，商品名和数量 1 对应，表格最后一行有 Update quantities。"
+          }
+        ],
+        "after": "确认目标商品行，可以更新数量。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 80,
+          "end": 85,
+          "anchor": "WishListDetailView"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 253,
+          "end": 257,
+          "anchor": "login_required(self.wishlists_list_view.as_view())"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 15,
+          "end": 20,
+          "anchor": "customer:wishlists-list"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.wishlist.double",
+      "fields": {
+        "capability_id": "host.wishlist.quantity",
+        "context_id": "host.wishlist.owner",
+        "object_id": "host.wishlist.item",
+        "entry": "心愿单详情 → Quantity",
+        "before": "已定位唯一商品行，数量为 1。",
+        "input": "将数量从 1 改为 2。",
+        "action": "填入 2，点击 Update quantities",
+        "rule_ids": [
+          "host.wishlist.access",
+          "host.wishlist.save"
+        ],
+        "observations": [
+          {
+            "where": "详情",
+            "when": "整组表单校验通过并完成跳转后",
+            "what": "仍是原清单，原商品只有一行，数量为 2。"
+          }
+        ],
+        "after": "原商品行保留，数量变为 2。",
+        "transition": {
+          "from_state": "数量为 1",
+          "to_state": "数量为 2"
+        }
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 15,
+          "end": 20,
+          "anchor": "customer:wishlists-list"
+        }
+      ],
+      "gaps": [
+        "更新处理会登记“Quantities updated.”，消息展示模板未纳入清单，须通过回查确认。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.wishlist.zero",
+      "fields": {
+        "capability_id": "host.wishlist.quantity",
+        "context_id": "host.wishlist.owner",
+        "object_id": "host.wishlist.item",
+        "entry": "心愿单详情 → Quantity",
+        "before": "已定位唯一商品行，数量为 1。",
+        "input": "将数量从 1 改为 0。",
+        "action": "填入 0，点击 Update quantities",
+        "rule_ids": [
+          "host.wishlist.access",
+          "host.wishlist.drop"
+        ],
+        "observations": [
+          {
+            "where": "详情",
+            "when": "允许提交且整组表单校验通过，跳转完成后",
+            "what": "原清单仍在，商品行消失，页面显示“Your wish list is empty.”。"
+          }
+        ],
+        "after": "唯一商品行已移除，清单为空。",
+        "transition": {
+          "from_state": "数量为 1",
+          "to_state": "已移除"
+        }
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.instance.delete()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 15,
+          "end": 20,
+          "anchor": "customer:wishlists-list"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 114,
+          "end": 116,
+          "anchor": "Your wish list is empty."
+        }
+      ],
+      "gaps": [
+        "若 0 无法提交或未通过校验，请记录实际拦截位置，删行预期不适用。",
+        "更新处理会登记“Quantities updated.”，消息展示模板未纳入清单，须通过回查确认。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.wishlist.recheck",
+      "fields": {
+        "capability_id": "host.wishlist.browse",
+        "context_id": "host.wishlist.owner",
+        "object_id": "host.wishlist.list",
+        "entry": "详情页的 Wish Lists 面包屑",
+        "before": "完成更新并返回原清单详情。",
+        "input": "沿用原清单标识和刚提交的数量。",
+        "action": "返回 Wish Lists，按原清单链接复核行数",
+        "rule_ids": [
+          "host.wishlist.count"
+        ],
+        "observations": [
+          {
+            "where": "列表",
+            "when": "数量更新为 2 后",
+            "what": "原清单的 Number of products 仍为 1。"
+          },
+          {
+            "where": "列表",
+            "when": "唯一一行因清零移除后",
+            "what": "原清单仍在，Number of products 为 0。"
+          }
+        ],
+        "after": "按同一清单链接核对商品行数及清单是否保留。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 15,
+          "end": 20,
+          "anchor": "customer:wishlists-list"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 253,
+          "end": 257,
+          "anchor": "login_required(self.wishlists_list_view.as_view())"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.wishlist.nonowner",
+      "fields": {
+        "capability_id": "host.wishlist.browse",
+        "context_id": "host.wishlist.other",
+        "object_id": "host.wishlist.list",
+        "entry": "账户心愿单详情链接",
+        "before": "清单存在，当前账户不是所有者。",
+        "input": "原清单的账户详情链接。",
+        "action": "以其他账户打开同一详情链接",
+        "rule_ids": [
+          "host.wishlist.access"
+        ],
+        "observations": [
+          {
+            "where": "详情请求",
+            "when": "访问者无编辑权时",
+            "what": "返回 404，无法进入该清单的数量编辑页。"
+          }
+        ],
+        "after": "未进入更新流程。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 82,
+          "end": 89,
+          "anchor": "def is_allowed_to_see"
+        }
+      ],
+      "gaps": [
+        "具体错误页文案未知。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.wishlist.count-effect",
+      "fields": {
+        "from_id": "host.wishlist.quantity",
+        "to_id": "host.wishlist.browse",
+        "kind": "writes_read_by",
+        "reason": "列表统计这张清单的商品行数。修改正数量只改变详情，移除一行还会改变列表计数。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 30,
+          "end": 40,
+          "anchor": "self.request.user.wishlists.all()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.wishlist.post-double",
+      "fields": {
+        "behavior_id": "host.wishlist.double",
+        "sender": "消费者浏览器",
+        "receiver": "账户心愿单详情",
+        "operation": "向当前清单详情提交数量表单（POST）",
+        "mode": "sync",
+        "correlation": [
+          "当前账户",
+          "清单标识 key",
+          "原商品行"
+        ],
+        "mapping": [
+          "详情链接中的 key 确定清单，表格中每行的 Quantity 对应该行 quantity。"
+        ],
+        "rule_ids": [
+          "host.wishlist.access",
+          "host.wishlist.save"
+        ],
+        "result": "整组校验通过后保存数量 2，返回指向原清单详情的重定向响应。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 20,
+          "end": 26,
+          "anchor": "LineFormset, WishListSharedEmailFormset"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.wishlist.post-zero",
+      "fields": {
+        "behavior_id": "host.wishlist.zero",
+        "sender": "消费者浏览器",
+        "receiver": "账户心愿单详情",
+        "operation": "向当前清单详情提交数量表单（POST）",
+        "mode": "sync",
+        "correlation": [
+          "当前账户",
+          "清单标识 key",
+          "原商品行"
+        ],
+        "mapping": [
+          "详情链接中的 key 确定清单，表格中每行的 Quantity 对应该行 quantity。"
+        ],
+        "rule_ids": [
+          "host.wishlist.access",
+          "host.wishlist.drop"
+        ],
+        "result": "若整组校验通过，删除唯一商品行，返回指向原清单详情的重定向响应。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 56,
+          "end": 70,
+          "anchor": "line.get_title"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/apps.py",
+          "blob": "bd40f2879ee93fcb4e8764a24205ba3f74e38098",
+          "start": 279,
+          "end": 283,
+          "anchor": "self.wishlists_detail_view.as_view()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 71,
+          "end": 79,
+          "anchor": "kwargs[\"instance\"] = self.object"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 20,
+          "end": 26,
+          "anchor": "LineFormset, WishListSharedEmailFormset"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/formsets.py",
+          "blob": "0a9fd4e1ddc06e56b320b74c1c5aba5eb0689948",
+          "start": 15,
+          "end": 22,
+          "anchor": "fields=(\"quantity\",)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "journeys",
+      "id": "host.wishlist.edit-count",
+      "fields": {
+        "goal": "修改心愿单商品数量并核对列表行数",
+        "start": "已登录的消费者打开 Wish Lists，选择一张仅有一行且数量为 1 的清单。",
+        "steps": [
+          {
+            "step_id": "open",
+            "behavior_id": "host.wishlist.open",
+            "carry": [
+              "原清单详情链接",
+              "商品名",
+              "原数量 1"
+            ],
+            "next": [
+              {
+                "when": "保留商品，增加数量",
+                "to_step": "double"
+              },
+              {
+                "when": "尝试清零移除",
+                "to_step": "zero"
+              }
+            ]
+          },
+          {
+            "step_id": "double",
+            "behavior_id": "host.wishlist.double",
+            "carry": [
+              "原清单详情链接",
+              "新数量 2"
+            ],
+            "next": [
+              {
+                "when": "详情中原商品数量为 2",
+                "to_step": "recheck"
+              }
+            ]
+          },
+          {
+            "step_id": "zero",
+            "behavior_id": "host.wishlist.zero",
+            "carry": [
+              "原清单详情链接",
+              "唯一一行已移除"
+            ],
+            "next": [
+              {
+                "when": "通过校验且详情显示空清单",
+                "to_step": "recheck"
+              }
+            ]
+          },
+          {
+            "step_id": "recheck",
+            "behavior_id": "host.wishlist.recheck",
+            "carry": [],
+            "next": []
+          }
+        ],
+        "end": "更新为 2 时原清单计数仍为 1。清零删行成功时原清单计数为 0。"
+      },
+      "sources": [
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_list.html",
+          "blob": "a0f5d01a63b518cb507ae0714f8043ce31457e39",
+          "start": 5,
+          "end": 20,
+          "anchor": "wishlist.lines.count"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 52,
+          "end": 66,
+          "anchor": "wishlist.is_allowed_to_edit(user)"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/wishlists/abstract_models.py",
+          "blob": "67df2776ff7851cce8620bd7cdd20e8d548a5575",
+          "start": 91,
+          "end": 93,
+          "anchor": "return user == self.owner"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 25,
+          "end": 39,
+          "anchor": "form.management_form"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 103,
+          "end": 112,
+          "anchor": "Update quantities"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/apps/customer/wishlists/views.py",
+          "blob": "e4e7e84980768c1e5c84d2aa9e0c6d12f6bf3cab",
+          "start": 83,
+          "end": 90,
+          "anchor": "subform.save()"
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 114,
+          "end": 116,
+          "anchor": "Your wish list is empty."
+        },
+        {
+          "repo": "store",
+          "path": "src/oscar/templates/oscar/customer/wishlists/wishlists_detail.html",
+          "blob": "8d9642f39f24fcbe8cd51dc05e2f3eb4b7bd2935",
+          "start": 15,
+          "end": 20,
+          "anchor": "customer:wishlists-list"
+        }
+      ],
+      "gaps": [
+        "仅连接校验通过的更新路径。对 0 的输入限制、校验失败后页面表现和消息实际展示仍需确认。"
+      ]
+    }
+  ]
+}

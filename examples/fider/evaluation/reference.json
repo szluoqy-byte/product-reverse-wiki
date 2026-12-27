@@ -1,0 +1,5986 @@
+{
+  "format": "audit.v1",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "items": [
+    {
+      "id": "op.001",
+      "dimension": "interactions",
+      "label": "GET /feed/global.atom",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 57,
+        "end": 57,
+        "anchor": "feed.Get(\"/feed/global.atom\", handlers.GlobalFeed())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.002",
+      "dimension": "interactions",
+      "label": "GET /feed/posts/:path",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 58,
+        "end": 58,
+        "anchor": "feed.Get(\"/feed/posts/:path\", handlers.CommentFeed())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.003",
+      "dimension": "interactions",
+      "label": "GET /robots.txt",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 63,
+        "end": 63,
+        "anchor": "r.Get(\"/robots.txt\", handlers.RobotsTXT())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.004",
+      "dimension": "interactions",
+      "label": "GET /privacy",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 72,
+        "end": 72,
+        "anchor": "r.Get(\"/privacy\", handlers.LegalPage(\"Privacy Policy\", \"privacy.md\"))"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.005",
+      "dimension": "interactions",
+      "label": "POST /webhooks/stripe",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 77,
+        "end": 77,
+        "anchor": "stripeWh.Post(\"/webhooks/stripe\", webhooks.IncomingStripeWebhook())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.006",
+      "dimension": "interactions",
+      "label": "GET /terms",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 82,
+        "end": 82,
+        "anchor": "r.Get(\"/terms\", handlers.LegalPage(\"Terms of Service\", \"terms.md\"))"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.007",
+      "dimension": "interactions",
+      "label": "POST /_api/tenants",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 84,
+        "end": 84,
+        "anchor": "r.Post(\"/_api/tenants\", handlers.CreateTenant())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.008",
+      "dimension": "interactions",
+      "label": "GET /_api/tenants/:subdomain/availability",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 85,
+        "end": 85,
+        "anchor": "r.Get(\"/_api/tenants/:subdomain/availability\", handlers.CheckAvailability())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.009",
+      "dimension": "interactions",
+      "label": "GET /signup",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 86,
+        "end": 86,
+        "anchor": "r.Get(\"/signup\", handlers.SignUp())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.010",
+      "dimension": "interactions",
+      "label": "GET /oauth/:provider",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 87,
+        "end": 87,
+        "anchor": "r.Get(\"/oauth/:provider\", handlers.SignInByOAuth())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.011",
+      "dimension": "interactions",
+      "label": "GET /oauth/:provider/callback",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 88,
+        "end": 88,
+        "anchor": "r.Get(\"/oauth/:provider/callback\", handlers.OAuthCallback())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.012",
+      "dimension": "interactions",
+      "label": "GET /sitemap.xml",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 93,
+        "end": 93,
+        "anchor": "r.Get(\"/sitemap.xml\", handlers.Sitemap())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.013",
+      "dimension": "interactions",
+      "label": "GET /static/avatars/letter/:id/:name",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 98,
+        "end": 98,
+        "anchor": "tenantAssets.Get(\"/static/avatars/letter/:id/:name\", handlers.LetterAvatar())"
+      },
+      "group": "media"
+    },
+    {
+      "id": "op.014",
+      "dimension": "interactions",
+      "label": "GET /static/avatars/gravatar/:id/*name",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 99,
+        "end": 99,
+        "anchor": "tenantAssets.Get(\"/static/avatars/gravatar/:id/*name\", handlers.Gravatar())"
+      },
+      "group": "media"
+    },
+    {
+      "id": "op.015",
+      "dimension": "interactions",
+      "label": "GET /static/favicon/*bkey",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 102,
+        "end": 102,
+        "anchor": "tenantAssets.Get(\"/static/favicon/*bkey\", handlers.Favicon())"
+      },
+      "group": "media"
+    },
+    {
+      "id": "op.016",
+      "dimension": "interactions",
+      "label": "GET /static/images/*bkey",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 103,
+        "end": 103,
+        "anchor": "tenantAssets.Get(\"/static/images/*bkey\", handlers.ViewUploadedImage())"
+      },
+      "group": "media"
+    },
+    {
+      "id": "op.017",
+      "dimension": "interactions",
+      "label": "GET /static/custom/:md5.css",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 104,
+        "end": 104,
+        "anchor": "tenantAssets.Get(\"/static/custom/:md5.css\", func(c *web.Context) error {"
+      },
+      "group": "media"
+    },
+    {
+      "id": "op.018",
+      "dimension": "interactions",
+      "label": "GET /signup/verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 110,
+        "end": 110,
+        "anchor": "r.Get(\"/signup/verify\", handlers.VerifySignUpKey())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.019",
+      "dimension": "interactions",
+      "label": "POST /_api/signup/resend",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 111,
+        "end": 111,
+        "anchor": "r.Post(\"/_api/signup/resend\", handlers.ResendSignUpEmail())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.020",
+      "dimension": "interactions",
+      "label": "GET /signout",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 112,
+        "end": 112,
+        "anchor": "r.Get(\"/signout\", handlers.SignOut())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.021",
+      "dimension": "interactions",
+      "label": "GET /oauth/:provider/token",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 113,
+        "end": 113,
+        "anchor": "r.Get(\"/oauth/:provider/token\", handlers.OAuthToken())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.022",
+      "dimension": "interactions",
+      "label": "GET /oauth/:provider/echo",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 114,
+        "end": 114,
+        "anchor": "r.Get(\"/oauth/:provider/echo\", handlers.OAuthEcho())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.023",
+      "dimension": "interactions",
+      "label": "GET /signin",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 119,
+        "end": 119,
+        "anchor": "r.Get(\"/signin\", handlers.SignInPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.024",
+      "dimension": "interactions",
+      "label": "GET /signin/complete",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 120,
+        "end": 120,
+        "anchor": "r.Get(\"/signin/complete\", handlers.CompleteSignInProfilePage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.025",
+      "dimension": "interactions",
+      "label": "GET /not-invited",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 121,
+        "end": 121,
+        "anchor": "r.Get(\"/not-invited\", handlers.NotInvitedPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.026",
+      "dimension": "interactions",
+      "label": "GET /access-denied",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 122,
+        "end": 122,
+        "anchor": "r.Get(\"/access-denied\", handlers.AccessDeniedPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.027",
+      "dimension": "interactions",
+      "label": "GET /signin/verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 123,
+        "end": 123,
+        "anchor": "r.Get(\"/signin/verify\", handlers.VerifySignInKey(enum.EmailVerificationKindSignIn))"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.028",
+      "dimension": "interactions",
+      "label": "GET /invite/verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 124,
+        "end": 124,
+        "anchor": "r.Get(\"/invite/verify\", handlers.VerifySignInKey(enum.EmailVerificationKindUserInvitation))"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.029",
+      "dimension": "interactions",
+      "label": "POST /_api/signin/complete",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 125,
+        "end": 125,
+        "anchor": "r.Post(\"/_api/signin/complete\", handlers.CompleteSignInProfile())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.030",
+      "dimension": "interactions",
+      "label": "POST /_api/signin",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 126,
+        "end": 126,
+        "anchor": "r.Post(\"/_api/signin\", handlers.SignInByEmail())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.031",
+      "dimension": "interactions",
+      "label": "POST /_api/signin/newuser",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 127,
+        "end": 127,
+        "anchor": "r.Post(\"/_api/signin/newuser\", handlers.SignInByEmailWithName())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.032",
+      "dimension": "interactions",
+      "label": "POST /_api/signin/verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 128,
+        "end": 128,
+        "anchor": "r.Post(\"/_api/signin/verify\", handlers.VerifySignInCode())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.033",
+      "dimension": "interactions",
+      "label": "POST /_api/signin/resend",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 129,
+        "end": 129,
+        "anchor": "r.Post(\"/_api/signin/resend\", handlers.ResendSignInCode())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.034",
+      "dimension": "interactions",
+      "label": "GET /admin/danger-zone/cancel",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 134,
+        "end": 134,
+        "anchor": "r.Get(\"/admin/danger-zone/cancel\", handlers.CancelTenantDeletion())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.035",
+      "dimension": "interactions",
+      "label": "GET /",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 140,
+        "end": 140,
+        "anchor": "r.Get(\"/\", handlers.Index())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.036",
+      "dimension": "interactions",
+      "label": "GET /roadmap",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 141,
+        "end": 141,
+        "anchor": "r.Get(\"/roadmap\", handlers.RoadmapPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.037",
+      "dimension": "interactions",
+      "label": "GET /posts/:number",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 142,
+        "end": 142,
+        "anchor": "r.Get(\"/posts/:number\", handlers.PostDetails())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.038",
+      "dimension": "interactions",
+      "label": "GET /posts/:number/:slug",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 143,
+        "end": 143,
+        "anchor": "r.Get(\"/posts/:number/:slug\", handlers.PostDetails())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.039",
+      "dimension": "interactions",
+      "label": "GET /settings",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 150,
+        "end": 150,
+        "anchor": "ui.Get(\"/settings\", handlers.UserSettings())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.040",
+      "dimension": "interactions",
+      "label": "GET /notifications",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 151,
+        "end": 151,
+        "anchor": "ui.Get(\"/notifications\", handlers.Notifications())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.041",
+      "dimension": "interactions",
+      "label": "GET /notifications/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 152,
+        "end": 152,
+        "anchor": "ui.Get(\"/notifications/:id\", handlers.ReadNotification())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.042",
+      "dimension": "interactions",
+      "label": "GET /_api/notifications/unread",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 153,
+        "end": 153,
+        "anchor": "ui.Get(\"/_api/notifications/unread\", handlers.GetAllNotifications())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.043",
+      "dimension": "interactions",
+      "label": "GET /change-email/verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 154,
+        "end": 154,
+        "anchor": "ui.Get(\"/change-email/verify\", handlers.VerifyChangeEmailKey())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.044",
+      "dimension": "interactions",
+      "label": "DELETE /_api/user",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 156,
+        "end": 156,
+        "anchor": "ui.Delete(\"/_api/user\", handlers.DeleteUser())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.045",
+      "dimension": "interactions",
+      "label": "POST /_api/user/regenerate-apikey",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 157,
+        "end": 157,
+        "anchor": "ui.Post(\"/_api/user/regenerate-apikey\", handlers.RegenerateAPIKey())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.046",
+      "dimension": "interactions",
+      "label": "POST /_api/user/settings",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 158,
+        "end": 158,
+        "anchor": "ui.Post(\"/_api/user/settings\", handlers.UpdateUserSettings())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.047",
+      "dimension": "interactions",
+      "label": "POST /_api/user/change-email",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 159,
+        "end": 159,
+        "anchor": "ui.Post(\"/_api/user/change-email\", handlers.ChangeUserEmail())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.048",
+      "dimension": "interactions",
+      "label": "POST /_api/notifications/read-all",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 160,
+        "end": 160,
+        "anchor": "ui.Post(\"/_api/notifications/read-all\", handlers.ReadAllNotifications())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.049",
+      "dimension": "interactions",
+      "label": "GET /_api/notifications/unread/total",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 161,
+        "end": 161,
+        "anchor": "ui.Get(\"/_api/notifications/unread/total\", handlers.TotalUnreadNotifications())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.050",
+      "dimension": "interactions",
+      "label": "GET /admin",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 170,
+        "end": 170,
+        "anchor": "ui.Get(\"/admin\", handlers.GeneralSettingsPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.051",
+      "dimension": "interactions",
+      "label": "GET /admin/advanced",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 171,
+        "end": 171,
+        "anchor": "ui.Get(\"/admin/advanced\", handlers.AdvancedSettingsPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.052",
+      "dimension": "interactions",
+      "label": "GET /admin/privacy",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 172,
+        "end": 172,
+        "anchor": "ui.Get(\"/admin/privacy\", handlers.Page(\"Privacy · Site Settings\", \"\", \"Administration/pages/PrivacySettings.pa"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.053",
+      "dimension": "interactions",
+      "label": "GET /admin/invitations",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 173,
+        "end": 173,
+        "anchor": "ui.Get(\"/admin/invitations\", handlers.Page(\"Invitations · Site Settings\", \"\", \"Administration/pages/Invitation"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.054",
+      "dimension": "interactions",
+      "label": "GET /admin/users",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 174,
+        "end": 174,
+        "anchor": "ui.Get(\"/admin/users\", handlers.ManageMembers())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.055",
+      "dimension": "interactions",
+      "label": "GET /admin/tags",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 175,
+        "end": 175,
+        "anchor": "ui.Get(\"/admin/tags\", handlers.ManageTags())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.056",
+      "dimension": "interactions",
+      "label": "GET /admin/authentication",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 176,
+        "end": 176,
+        "anchor": "ui.Get(\"/admin/authentication\", handlers.ManageAuthentication())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.057",
+      "dimension": "interactions",
+      "label": "GET /_api/admin/oauth/:provider",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 177,
+        "end": 177,
+        "anchor": "ui.Get(\"/_api/admin/oauth/:provider\", handlers.GetOAuthConfig())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.058",
+      "dimension": "interactions",
+      "label": "GET /admin/moderation",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 183,
+        "end": 183,
+        "anchor": "proUi.Get(\"/admin/moderation\", handlers.ModerationPage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.059",
+      "dimension": "interactions",
+      "label": "GET /_api/admin/moderation/items",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 184,
+        "end": 184,
+        "anchor": "proUi.Get(\"/_api/admin/moderation/items\", handlers.GetModerationItems())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.060",
+      "dimension": "interactions",
+      "label": "GET /_api/admin/moderation/count",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 185,
+        "end": 185,
+        "anchor": "proUi.Get(\"/_api/admin/moderation/count\", handlers.GetModerationCount())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.061",
+      "dimension": "interactions",
+      "label": "GET /admin/danger-zone",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 194,
+        "end": 194,
+        "anchor": "ui.Get(\"/admin/danger-zone\", handlers.DangerZonePage())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.062",
+      "dimension": "interactions",
+      "label": "DELETE /_api/admin/tenant",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 195,
+        "end": 195,
+        "anchor": "ui.Delete(\"/_api/admin/tenant\", handlers.RequestTenantDeletion())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.063",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/tenant/cancel-deletion",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 196,
+        "end": 196,
+        "anchor": "ui.Post(\"/_api/admin/tenant/cancel-deletion\", handlers.CancelTenantDeletionByOwner())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.064",
+      "dimension": "interactions",
+      "label": "GET /admin/export",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 199,
+        "end": 199,
+        "anchor": "ui.Get(\"/admin/export\", handlers.Page(\"Export · Site Settings\", \"\", \"Administration/pages/Export.page\"))"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.065",
+      "dimension": "interactions",
+      "label": "GET /admin/export/posts.csv",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 200,
+        "end": 200,
+        "anchor": "ui.Get(\"/admin/export/posts.csv\", handlers.ExportPostsToCSV())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.066",
+      "dimension": "interactions",
+      "label": "GET /admin/export/backup.zip",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 201,
+        "end": 201,
+        "anchor": "ui.Get(\"/admin/export/backup.zip\", handlers.ExportBackupZip())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.067",
+      "dimension": "interactions",
+      "label": "GET /admin/export/tags.json",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 202,
+        "end": 202,
+        "anchor": "ui.Get(\"/admin/export/tags.json\", handlers.ExportTagsJSON())"
+      },
+      "group": "integration"
+    },
+    {
+      "id": "op.068",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/import/tags",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 203,
+        "end": 203,
+        "anchor": "ui.Post(\"/_api/admin/import/tags\", handlers.ImportTagsJSON())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.069",
+      "dimension": "interactions",
+      "label": "GET /admin/webhooks",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 204,
+        "end": 204,
+        "anchor": "ui.Get(\"/admin/webhooks\", handlers.ManageWebhooks())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.070",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 205,
+        "end": 205,
+        "anchor": "ui.Post(\"/_api/admin/webhook\", handlers.CreateWebhook())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.071",
+      "dimension": "interactions",
+      "label": "PUT /_api/admin/webhook/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 206,
+        "end": 206,
+        "anchor": "ui.Put(\"/_api/admin/webhook/:id\", handlers.UpdateWebhook())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.072",
+      "dimension": "interactions",
+      "label": "DELETE /_api/admin/webhook/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 207,
+        "end": 207,
+        "anchor": "ui.Delete(\"/_api/admin/webhook/:id\", handlers.DeleteWebhook())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.073",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/webhook/test/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 208,
+        "end": 208,
+        "anchor": "ui.Post(\"/_api/admin/webhook/test/:id\", handlers.TestWebhook())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.074",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/webhook/preview",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 209,
+        "end": 209,
+        "anchor": "ui.Post(\"/_api/admin/webhook/preview\", handlers.PreviewWebhook())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.075",
+      "dimension": "interactions",
+      "label": "GET /_api/admin/webhook/props/:type",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 210,
+        "end": 210,
+        "anchor": "ui.Get(\"/_api/admin/webhook/props/:type\", handlers.GetWebhookProps())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.076",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/settings/general",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 211,
+        "end": 211,
+        "anchor": "ui.Post(\"/_api/admin/settings/general\", handlers.UpdateSettings())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.077",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/settings/advanced",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 212,
+        "end": 212,
+        "anchor": "ui.Post(\"/_api/admin/settings/advanced\", handlers.UpdateAdvancedSettings())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.078",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/settings/privacy",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 213,
+        "end": 213,
+        "anchor": "ui.Post(\"/_api/admin/settings/privacy\", handlers.UpdatePrivacySettings())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.079",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/settings/emailauth",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 214,
+        "end": 214,
+        "anchor": "ui.Post(\"/_api/admin/settings/emailauth\", handlers.UpdateEmailAuthAllowed())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.080",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/oauth",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 215,
+        "end": 215,
+        "anchor": "ui.Post(\"/_api/admin/oauth\", handlers.SaveOAuthConfig())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.081",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/oauth/:provider/status",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 216,
+        "end": 216,
+        "anchor": "ui.Post(\"/_api/admin/oauth/:provider/status\", handlers.SetSystemProviderStatus())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.082",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/roles/:role/users",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 217,
+        "end": 217,
+        "anchor": "ui.Post(\"/_api/admin/roles/:role/users\", handlers.ChangeUserRole())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.083",
+      "dimension": "interactions",
+      "label": "PUT /_api/admin/users/:userID/block",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 218,
+        "end": 218,
+        "anchor": "ui.Put(\"/_api/admin/users/:userID/block\", handlers.BlockUser())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.084",
+      "dimension": "interactions",
+      "label": "DELETE /_api/admin/users/:userID/block",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 219,
+        "end": 219,
+        "anchor": "ui.Delete(\"/_api/admin/users/:userID/block\", handlers.UnblockUser())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.085",
+      "dimension": "interactions",
+      "label": "PUT /_api/admin/users/:userID/trust",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 220,
+        "end": 220,
+        "anchor": "ui.Put(\"/_api/admin/users/:userID/trust\", handlers.TrustUser())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.086",
+      "dimension": "interactions",
+      "label": "DELETE /_api/admin/users/:userID/trust",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 221,
+        "end": 221,
+        "anchor": "ui.Delete(\"/_api/admin/users/:userID/trust\", handlers.UntrustUser())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.087",
+      "dimension": "interactions",
+      "label": "GET /admin/billing",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 224,
+        "end": 224,
+        "anchor": "ui.Get(\"/admin/billing\", handlers.ManageBilling())"
+      },
+      "group": "web"
+    },
+    {
+      "id": "op.088",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/billing/portal",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 225,
+        "end": 225,
+        "anchor": "ui.Post(\"/_api/admin/billing/portal\", handlers.CreateStripePortalSession())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.089",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/billing/checkout",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 226,
+        "end": 226,
+        "anchor": "ui.Post(\"/_api/admin/billing/checkout\", handlers.CreateStripeCheckoutSession())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.090",
+      "dimension": "interactions",
+      "label": "POST /_api/admin/billing/checkout/annual",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 227,
+        "end": 227,
+        "anchor": "ui.Post(\"/_api/admin/billing/checkout/annual\", handlers.CreateStripeAnnualCheckoutSession())"
+      },
+      "group": "internal"
+    },
+    {
+      "id": "op.091",
+      "dimension": "interactions",
+      "label": "GET /api/v1/similarposts",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 235,
+        "end": 235,
+        "anchor": "publicApi.Get(\"/api/v1/similarposts\", apiv1.FindSimilarPosts())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.092",
+      "dimension": "interactions",
+      "label": "GET /api/v1/posts",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 236,
+        "end": 236,
+        "anchor": "publicApi.Get(\"/api/v1/posts\", apiv1.SearchPosts())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.093",
+      "dimension": "interactions",
+      "label": "GET /api/v1/tags",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 237,
+        "end": 237,
+        "anchor": "publicApi.Get(\"/api/v1/tags\", apiv1.ListTags())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.094",
+      "dimension": "interactions",
+      "label": "GET /api/v1/posts/:number",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 238,
+        "end": 238,
+        "anchor": "publicApi.Get(\"/api/v1/posts/:number\", apiv1.GetPost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.095",
+      "dimension": "interactions",
+      "label": "GET /api/v1/posts/:number/comments",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 239,
+        "end": 239,
+        "anchor": "publicApi.Get(\"/api/v1/posts/:number/comments\", apiv1.ListComments())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.096",
+      "dimension": "interactions",
+      "label": "GET /api/v1/posts/:number/comments/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 240,
+        "end": 240,
+        "anchor": "publicApi.Get(\"/api/v1/posts/:number/comments/:id\", apiv1.GetComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.097",
+      "dimension": "interactions",
+      "label": "GET /api/v1/taggable-users",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 241,
+        "end": 241,
+        "anchor": "publicApi.Get(\"/api/v1/taggable-users\", apiv1.ListTaggableUsers())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.098",
+      "dimension": "interactions",
+      "label": "GET /api/v1/posts/:number/votes",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 242,
+        "end": 242,
+        "anchor": "publicApi.Get(\"/api/v1/posts/:number/votes\", apiv1.ListVotes())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.099",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 252,
+        "end": 252,
+        "anchor": "membersApi.Post(\"/api/v1/posts\", apiv1.CreatePost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.100",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/posts/:number",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 253,
+        "end": 253,
+        "anchor": "membersApi.Put(\"/api/v1/posts/:number\", apiv1.UpdatePost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.101",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/comments/:id/reactions/:reaction",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 254,
+        "end": 254,
+        "anchor": "membersApi.Post(\"/api/v1/posts/:number/comments/:id/reactions/:reaction\", apiv1.ToggleReaction())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.102",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/comments",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 255,
+        "end": 255,
+        "anchor": "membersApi.Post(\"/api/v1/posts/:number/comments\", apiv1.PostComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.103",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/posts/:number/comments/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 256,
+        "end": 256,
+        "anchor": "membersApi.Put(\"/api/v1/posts/:number/comments/:id\", apiv1.UpdateComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.104",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/posts/:number/comments/:id",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 257,
+        "end": 257,
+        "anchor": "membersApi.Delete(\"/api/v1/posts/:number/comments/:id\", apiv1.DeleteComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.105",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/votes",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 258,
+        "end": 258,
+        "anchor": "membersApi.Post(\"/api/v1/posts/:number/votes\", apiv1.AddVote())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.106",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/posts/:number/votes",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 259,
+        "end": 259,
+        "anchor": "membersApi.Delete(\"/api/v1/posts/:number/votes\", apiv1.RemoveVote())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.107",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/votes/toggle",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 260,
+        "end": 260,
+        "anchor": "membersApi.Post(\"/api/v1/posts/:number/votes/toggle\", apiv1.ToggleVote())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.108",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/subscription",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 261,
+        "end": 261,
+        "anchor": "membersApi.Post(\"/api/v1/posts/:number/subscription\", apiv1.Subscribe())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.109",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/posts/:number/subscription",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 262,
+        "end": 262,
+        "anchor": "membersApi.Delete(\"/api/v1/posts/:number/subscription\", apiv1.Unsubscribe())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.110",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/posts/:number/status",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 265,
+        "end": 265,
+        "anchor": "membersApi.Put(\"/api/v1/posts/:number/status\", apiv1.SetResponse())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.111",
+      "dimension": "interactions",
+      "label": "GET /api/v1/users",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 276,
+        "end": 276,
+        "anchor": "staffApi.Get(\"/api/v1/users\", apiv1.ListUsers())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.112",
+      "dimension": "interactions",
+      "label": "POST /api/v1/invitations/send",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 277,
+        "end": 277,
+        "anchor": "staffApi.Post(\"/api/v1/invitations/send\", apiv1.SendInvites())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.113",
+      "dimension": "interactions",
+      "label": "POST /api/v1/invitations/sample",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 278,
+        "end": 278,
+        "anchor": "staffApi.Post(\"/api/v1/invitations/sample\", apiv1.SendSampleInvite())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.114",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/posts/:id/approve",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 284,
+        "end": 284,
+        "anchor": "proStaffApi.Post(\"/api/v1/admin/moderation/posts/:id/approve\", apiv1.ApprovePost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.115",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/posts/:id/decline",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 285,
+        "end": 285,
+        "anchor": "proStaffApi.Post(\"/api/v1/admin/moderation/posts/:id/decline\", apiv1.DeclinePost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.116",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/comments/:id/approve",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 286,
+        "end": 286,
+        "anchor": "proStaffApi.Post(\"/api/v1/admin/moderation/comments/:id/approve\", apiv1.ApproveComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.117",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/comments/:id/decline",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 287,
+        "end": 287,
+        "anchor": "proStaffApi.Post(\"/api/v1/admin/moderation/comments/:id/decline\", apiv1.DeclineComment())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.118",
+      "dimension": "interactions",
+      "label": "POST /api/v1/posts/:number/tags/:slug",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 291,
+        "end": 291,
+        "anchor": "staffApi.Post(\"/api/v1/posts/:number/tags/:slug\", apiv1.AssignTag())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.119",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/posts/:number/tags/:slug",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 292,
+        "end": 292,
+        "anchor": "staffApi.Delete(\"/api/v1/posts/:number/tags/:slug\", apiv1.UnassignTag())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.120",
+      "dimension": "interactions",
+      "label": "POST /api/v1/users",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 303,
+        "end": 303,
+        "anchor": "adminApi.Post(\"/api/v1/users\", apiv1.CreateUser())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.121",
+      "dimension": "interactions",
+      "label": "POST /api/v1/tags",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 304,
+        "end": 304,
+        "anchor": "adminApi.Post(\"/api/v1/tags\", apiv1.CreateEditTag())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.122",
+      "dimension": "interactions",
+      "label": "PUT /api/v1/tags/:slug",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 305,
+        "end": 305,
+        "anchor": "adminApi.Put(\"/api/v1/tags/:slug\", apiv1.CreateEditTag())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.123",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/tags/:slug",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 306,
+        "end": 306,
+        "anchor": "adminApi.Delete(\"/api/v1/tags/:slug\", apiv1.DeleteTag())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.124",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/posts/:id/approve-and-verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 313,
+        "end": 313,
+        "anchor": "proAdminApi.Post(\"/api/v1/admin/moderation/posts/:id/approve-and-verify\", apiv1.ApprovePostAndVerify())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.125",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/posts/:id/decline-and-block",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 314,
+        "end": 314,
+        "anchor": "proAdminApi.Post(\"/api/v1/admin/moderation/posts/:id/decline-and-block\", apiv1.DeclinePostAndBlock())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.126",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/comments/:id/approve-and-verify",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 315,
+        "end": 315,
+        "anchor": "proAdminApi.Post(\"/api/v1/admin/moderation/comments/:id/approve-and-verify\", apiv1.ApproveCommentAndVerify())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.127",
+      "dimension": "interactions",
+      "label": "POST /api/v1/admin/moderation/comments/:id/decline-and-block",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 316,
+        "end": 316,
+        "anchor": "proAdminApi.Post(\"/api/v1/admin/moderation/comments/:id/decline-and-block\", apiv1.DeclineCommentAndBlock())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "op.128",
+      "dimension": "interactions",
+      "label": "DELETE /api/v1/posts/:number",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 320,
+        "end": 320,
+        "anchor": "adminApi.Delete(\"/api/v1/posts/:number\", apiv1.DeletePost())"
+      },
+      "group": "v1"
+    },
+    {
+      "id": "cap.001",
+      "dimension": "capabilities",
+      "label": "查询建站子域名是否可用",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 29,
+        "end": 41,
+        "anchor": "messages, _ := validate.Subdomain(c, subdomain)"
+      },
+      "group": "onboarding"
+    },
+    {
+      "id": "cap.002",
+      "dimension": "capabilities",
+      "label": "以姓名和邮箱申请新站点并发送激活邮件",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 109,
+        "end": 122,
+        "anchor": "c.Enqueue(tasks.SendSignUpEmail(action, siteURL))"
+      },
+      "group": "onboarding"
+    },
+    {
+      "id": "cap.003",
+      "dimension": "capabilities",
+      "label": "通过第三方账号直接创建活跃站点",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 57,
+        "end": 68,
+        "anchor": "socialSignUp := action.Token != \"\""
+      },
+      "group": "onboarding"
+    },
+    {
+      "id": "cap.004",
+      "dimension": "capabilities",
+      "label": "为待激活站点重新发送激活邮件",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 205,
+        "end": 229,
+        "anchor": "pendingVerification := &query.GetPendingSignUpVerification{}"
+      },
+      "group": "onboarding"
+    },
+    {
+      "id": "cap.005",
+      "dimension": "capabilities",
+      "label": "验证建站链接并以管理员身份登录",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 174,
+        "end": 194,
+        "anchor": "if err = bus.Dispatch(c, &cmd.ActivateTenant{TenantID: c.Tenant().ID}); err != nil {"
+      },
+      "group": "onboarding"
+    },
+    {
+      "id": "cap.006",
+      "dimension": "capabilities",
+      "label": "用已有账号的邮箱请求登录码",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 105,
+        "end": 129,
+        "anchor": "if userExists {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.007",
+      "dimension": "capabilities",
+      "label": "新访客提交姓名和邮箱注册",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 92,
+        "end": 99,
+        "anchor": "const result = await actions.signInNewUser(email, userName)"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.008",
+      "dimension": "capabilities",
+      "label": "用收到的验证码登录",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 186,
+        "end": 201,
+        "anchor": "action := &actions.VerifySignInCode{}"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.009",
+      "dimension": "capabilities",
+      "label": "重发登录验证码",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 135,
+        "end": 145,
+        "anchor": "const result = await actions.resendSignInCode(email)"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.010",
+      "dimension": "capabilities",
+      "label": "使用邮件中的登录链接验证身份",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 348,
+        "end": 362,
+        "anchor": "result, err := validateKey(kind, key, c)"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.011",
+      "dimension": "capabilities",
+      "label": "补全首次登录资料",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 414,
+        "end": 427,
+        "anchor": "result, err := validateKey(action.Kind, action.Key, c)"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.012",
+      "dimension": "capabilities",
+      "label": "接受邮件邀请并验证身份",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 123,
+        "end": 125,
+        "anchor": "r.Get(\"/invite/verify\", handlers.VerifySignInKey(enum.EmailVerificationKindUserInvitation))"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.013",
+      "dimension": "capabilities",
+      "label": "通过 OAuth 提供方授权登录",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/oauth.go",
+        "start": 536,
+        "end": 548,
+        "anchor": "authURL := &query.GetOAuthAuthorizationURL{"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.014",
+      "dimension": "capabilities",
+      "label": "主动退出登录",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 461,
+        "end": 469,
+        "anchor": "c.RemoveCookie(web.CookieAuthName)"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.015",
+      "dimension": "capabilities",
+      "label": "使用 API 密钥访问业务接口",
+      "source": {
+        "repo": "site",
+        "path": "app/middlewares/user.go",
+        "start": 90,
+        "end": 110,
+        "anchor": "if apiKey, ok := web.ParseBearerToken(c.Request.GetHeader(\"Authorization\")); ok {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.016",
+      "dimension": "capabilities",
+      "label": "管理员用 API 指定同站用户代为操作",
+      "source": {
+        "repo": "site",
+        "path": "app/middlewares/user.go",
+        "start": 112,
+        "end": 122,
+        "anchor": "if impersonateUserIDStr := c.Request.GetHeader(\"X-Fider-UserID\"); impersonateUserIDStr != \"\" {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "cap.017",
+      "dimension": "capabilities",
+      "label": "在反馈列表搜索帖子",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 188,
+        "end": 205,
+        "anchor": "placeholder={i18n._({ id: \"home.postscontainer.query.placeholder\", message: \"Search\" })}"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.018",
+      "dimension": "capabilities",
+      "label": "按标签、状态或本人发帖和投票情况筛选反馈",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 63,
+        "end": 76,
+        "anchor": "statuses: this.state.filterState.statuses,"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.019",
+      "dimension": "capabilities",
+      "label": "切换反馈列表排序",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 180,
+        "end": 186,
+        "anchor": "{!this.state.query && <PostsSort onChange={this.handleSortChanged} value={this.state.view} />}"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.020",
+      "dimension": "capabilities",
+      "label": "在当前条件下加载更多帖子",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 207,
+        "end": 212,
+        "anchor": "<Trans id=\"home.postscontainer.label.viewmore\">View more posts</Trans>"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.021",
+      "dimension": "capabilities",
+      "label": "在撰写反馈时查找可能重复的帖子",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/SimilarPosts.tsx",
+        "start": 61,
+        "end": 78,
+        "anchor": "actions.findSimilarPosts(query).then((x) => {"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.022",
+      "dimension": "capabilities",
+      "label": "按站内编号查看帖子详情",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/post.go",
+        "start": 89,
+        "end": 102,
+        "anchor": "getPost := &query.GetPostByNumber{Number: number}"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.023",
+      "dimension": "capabilities",
+      "label": "在浮层内加载帖子和讨论",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 119,
+        "end": 139,
+        "anchor": "fetch(`/api/v1/posts/${props.postNumber}`).then((r) => r.json()),"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.024",
+      "dimension": "capabilities",
+      "label": "按计划中、进行中、已完成查看路线图",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/roadmap.go",
+        "start": 22,
+        "end": 39,
+        "anchor": "startedPosts := &query.SearchPosts{View: \"started\", Limit: \"10\"}"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.025",
+      "dimension": "capabilities",
+      "label": "分列展开更多路线图项目",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Roadmap/Roadmap.page.tsx",
+        "start": 144,
+        "end": 158,
+        "anchor": "const result = await actions.searchPosts({ view, limit: nextLimit })"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.026",
+      "dimension": "capabilities",
+      "label": "通过全站 Atom 源订阅反馈",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/feed.go",
+        "start": 142,
+        "end": 153,
+        "anchor": "searchPosts := &query.SearchPosts{"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.027",
+      "dimension": "capabilities",
+      "label": "通过单帖 Atom 源订阅讨论",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/feed.go",
+        "start": 219,
+        "end": 235,
+        "anchor": "path, found := strings.CutSuffix(path, \".atom\")"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.028",
+      "dimension": "capabilities",
+      "label": "复制订阅地址",
+      "source": {
+        "repo": "site",
+        "path": "public/components/RSSModal.tsx",
+        "start": 14,
+        "end": 22,
+        "anchor": "await navigator.clipboard.writeText(props.url)"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.029",
+      "dimension": "capabilities",
+      "label": "切换浅色或深色主题",
+      "source": {
+        "repo": "site",
+        "path": "public/components/ThemeSwitcher.tsx",
+        "start": 12,
+        "end": 22,
+        "anchor": "const newTheme = currentTheme === \"light\" ? \"dark\" : \"light\""
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.030",
+      "dimension": "capabilities",
+      "label": "阅读隐私政策",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 72,
+        "end": 72,
+        "anchor": "r.Get(\"/privacy\", handlers.LegalPage(\"Privacy Policy\", \"privacy.md\"))"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.031",
+      "dimension": "capabilities",
+      "label": "阅读服务条款",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 82,
+        "end": 82,
+        "anchor": "r.Get(\"/terms\", handlers.LegalPage(\"Terms of Service\", \"terms.md\"))"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.032",
+      "dimension": "capabilities",
+      "label": "获取包含站内帖子地址的站点地图",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/common.go",
+        "start": 60,
+        "end": 82,
+        "anchor": "fmt.Fprintf(&text, \"<url> <loc>%s/posts/%d/%s</loc> </url>\", baseURL, post.Number, post.Slug)"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.033",
+      "dimension": "capabilities",
+      "label": "读取附站点地图地址的爬虫指引",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/common.go",
+        "start": 87,
+        "end": 95,
+        "anchor": "sitemapURL := c.BaseURL() + \"/sitemap.xml\""
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "cap.034",
+      "dimension": "capabilities",
+      "label": "提交新反馈",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 186,
+        "end": 197,
+        "anchor": "actions.createPost("
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.035",
+      "dimension": "capabilities",
+      "label": "恢复未提交的草稿",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 58,
+        "end": 71,
+        "anchor": "const [description, setDescription] = useState(prefillTemplate ? descriptionTemplate : getCachedDescription())"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.036",
+      "dimension": "capabilities",
+      "label": "创建反馈时附加标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 118,
+        "end": 131,
+        "anchor": "assignTag := &cmd.AssignTag{Tag: tag, Post: newPost.Result}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.037",
+      "dimension": "capabilities",
+      "label": "编辑已发布帖子的标题和描述",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 248,
+        "end": 262,
+        "anchor": "const result = await actions.updatePost(post.number, newTitle, newDescription, attachments)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.038",
+      "dimension": "capabilities",
+      "label": "删除帖子并可附带说明",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 237,
+        "end": 256,
+        "anchor": "Status: enum.PostDeleted,"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.039",
+      "dimension": "capabilities",
+      "label": "由工作人员回复并调整帖子状态",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 214,
+        "end": 231,
+        "anchor": "command = &cmd.SetPostResponse{"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.040",
+      "dimension": "capabilities",
+      "label": "将帖子标记为另一帖的重复项",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 214,
+        "end": 225,
+        "anchor": "command = &cmd.MarkPostAsDuplicate{Post: getPost.Result, Original: action.Original}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.041",
+      "dimension": "capabilities",
+      "label": "复制帖子链接",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 311,
+        "end": 314,
+        "anchor": "window.navigator.clipboard.writeText(window.location.href)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.042",
+      "dimension": "capabilities",
+      "label": "获取帖下评论列表",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 261,
+        "end": 283,
+        "anchor": "getComments := &query.GetCommentsByPost{Post: getPost.Result}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.043",
+      "dimension": "capabilities",
+      "label": "获取指定帖下的单条评论",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 287,
+        "end": 307,
+        "anchor": "commentByID := &query.GetCommentByID{CommentID: id, PostID: getPost.Result.ID}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.044",
+      "dimension": "capabilities",
+      "label": "发表评论",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/CommentInput.tsx",
+        "start": 68,
+        "end": 80,
+        "anchor": "const result = await actions.createComment(props.post.number, content || \"\", attachments, props.parentId)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.045",
+      "dimension": "capabilities",
+      "label": "在评论线程中回复他人",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 163,
+        "end": 167,
+        "anchor": "setReplyingTo({ threadId, mention: mentionsSomeoneElse ? `@[${replyTo.user.name}] ` : undefined, key: Date.now"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.046",
+      "dimension": "capabilities",
+      "label": "编辑评论",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/ShowComment.tsx",
+        "start": 65,
+        "end": 75,
+        "anchor": "const response = await actions.updateComment(props.post.number, props.comment.id, newContent, attachments)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.047",
+      "dimension": "capabilities",
+      "label": "删除评论",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/ShowComment.tsx",
+        "start": 81,
+        "end": 89,
+        "anchor": "const response = await actions.deleteComment(props.post.number, props.comment.id)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.048",
+      "dimension": "capabilities",
+      "label": "复制评论定位链接",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/ShowComment.tsx",
+        "start": 135,
+        "end": 144,
+        "anchor": "copyToClipboard(window.location.href).then("
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.049",
+      "dimension": "capabilities",
+      "label": "查询可提及的用户名",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 64,
+        "end": 70,
+        "anchor": "allUsers := &query.GetAllUsersNames{}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.050",
+      "dimension": "capabilities",
+      "label": "在编辑器中提及成员",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/form/CommentEditor.tsx",
+        "start": 183,
+        "end": 191,
+        "anchor": "title=\"Mention\""
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.051",
+      "dimension": "capabilities",
+      "label": "为正文应用富文本格式",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/form/CommentEditor.tsx",
+        "start": 120,
+        "end": 128,
+        "anchor": "onClick={() => editor.chain().focus().toggleBold().run()}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.052",
+      "dimension": "capabilities",
+      "label": "在正文插入链接",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/form/CommentEditor.tsx",
+        "start": 212,
+        "end": 224,
+        "anchor": "title=\"Insert Link\""
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.053",
+      "dimension": "capabilities",
+      "label": "在评论中添加图片附件",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 364,
+        "end": 383,
+        "anchor": "if err := bus.Dispatch(c, &cmd.SetAttachments{"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.054",
+      "dimension": "capabilities",
+      "label": "在帖子中添加图片附件",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 105,
+        "end": 119,
+        "anchor": "setAttachments := &cmd.SetAttachments{Post: newPost.Result, Attachments: action.Attachments}"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.055",
+      "dimension": "capabilities",
+      "label": "按指定尺寸查看已上传图片",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/images.go",
+        "start": 169,
+        "end": 193,
+        "anchor": "result, err := validate.SafeResize(c, q.Result.Content, size)"
+      },
+      "group": "publishing"
+    },
+    {
+      "id": "cap.056",
+      "dimension": "capabilities",
+      "label": "给帖子投票",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 462,
+        "end": 473,
+        "anchor": "return &cmd.AddVote{Post: post, User: user}"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.057",
+      "dimension": "capabilities",
+      "label": "撤销投票",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 477,
+        "end": 483,
+        "anchor": "return &cmd.RemoveVote{Post: post, User: user}"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.058",
+      "dimension": "capabilities",
+      "label": "通过单个接口切换投票",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 507,
+        "end": 528,
+        "anchor": "return c.Ok(web.Map{\"voted\": false})"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.059",
+      "dimension": "capabilities",
+      "label": "查看帖子投票人",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/VotesModal.tsx",
+        "start": 27,
+        "end": 35,
+        "anchor": "actions.listVotes(props.post.number).then((response) => {"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.060",
+      "dimension": "capabilities",
+      "label": "为评论添加或撤回表情反应",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/ShowComment.tsx",
+        "start": 108,
+        "end": 117,
+        "anchor": "const response = await actions.toggleCommentReaction(props.post.number, comment.id, emoji)"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.061",
+      "dimension": "capabilities",
+      "label": "订阅单帖通知",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 532,
+        "end": 538,
+        "anchor": "return &cmd.AddSubscriber{Post: post, User: user}"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.062",
+      "dimension": "capabilities",
+      "label": "取消订阅单帖通知",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 541,
+        "end": 547,
+        "anchor": "return &cmd.RemoveSubscriber{Post: post, User: user}"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.063",
+      "dimension": "capabilities",
+      "label": "查看个人设置",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 77,
+        "end": 90,
+        "anchor": "settings := &query.GetCurrentUserSettings{}"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.064",
+      "dimension": "capabilities",
+      "label": "修改个人显示名称和头像",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 103,
+        "end": 116,
+        "anchor": "Name:       action.Name,"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.065",
+      "dimension": "capabilities",
+      "label": "生成基于姓名的字母头像",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/images.go",
+        "start": 30,
+        "end": 46,
+        "anchor": "img, err := letteravatar.Draw(size, strings.ToUpper(letteravatar.Extract(name)), &letteravatar.Options{"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.066",
+      "dimension": "capabilities",
+      "label": "按用户读取 Gravatar 头像",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/images.go",
+        "start": 62,
+        "end": 81,
+        "anchor": "url := fmt.Sprintf(\"https://www.gravatar.com/avatar/%s?s=%d&d=404\", crypto.MD5(strings.ToLower(userByID.Result"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.067",
+      "dimension": "capabilities",
+      "label": "申请更换个人邮箱",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 21,
+        "end": 39,
+        "anchor": "c.Enqueue(tasks.SendChangeEmailConfirmation(action))"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.068",
+      "dimension": "capabilities",
+      "label": "通过验证链接确认新邮箱",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 44,
+        "end": 62,
+        "anchor": "changeEmail := &cmd.ChangeUserEmail{"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.069",
+      "dimension": "capabilities",
+      "label": "按事件选择站内或邮件通知",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/MySettings/components/NotificationSettings.tsx",
+        "start": 83,
+        "end": 98,
+        "anchor": "{icon(\"event_notification_mention\", WebChannel)}"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.070",
+      "dimension": "capabilities",
+      "label": "重新生成个人 API 密钥",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 172,
+        "end": 182,
+        "anchor": "regenerateAPIKey := &cmd.RegenerateAPIKey{}"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.071",
+      "dimension": "capabilities",
+      "label": "删除个人账号",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 154,
+        "end": 161,
+        "anchor": "if err := bus.Dispatch(c, &cmd.DeleteCurrentUser{}); err != nil {"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.072",
+      "dimension": "capabilities",
+      "label": "浏览站内通知列表",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/notification.go",
+        "start": 39,
+        "end": 52,
+        "anchor": "Page:  \"MyNotifications/MyNotifications.page\","
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.073",
+      "dimension": "capabilities",
+      "label": "查询未读通知总数",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/notification.go",
+        "start": 24,
+        "end": 34,
+        "anchor": "q := &query.CountUnreadNotifications{}"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.074",
+      "dimension": "capabilities",
+      "label": "打开单条通知并标记已读",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/notification.go",
+        "start": 57,
+        "end": 73,
+        "anchor": "if err = bus.Dispatch(c, &cmd.MarkNotificationAsRead{ID: q.Result.ID}); err != nil {"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.075",
+      "dimension": "capabilities",
+      "label": "一键将通知全部标为已读",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/notification.go",
+        "start": 78,
+        "end": 84,
+        "anchor": "if err := bus.Dispatch(c, &cmd.MarkAllNotificationsAsRead{}); err != nil {"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "cap.076",
+      "dimension": "capabilities",
+      "label": "设置看板名称、欢迎内容和邀请文案",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 49,
+        "end": 63,
+        "anchor": "Title:               action.Title,"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.077",
+      "dimension": "capabilities",
+      "label": "设置新帖默认描述模板",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 80,
+        "end": 87,
+        "anchor": "label=\"Default for New Ideas\""
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.078",
+      "dimension": "capabilities",
+      "label": "设置站点标志",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 102,
+        "end": 104,
+        "anchor": "<ImageUploader label=\"Your Logo\" field=\"logo\" bkey={fider.session.tenant.logoBlobKey} disabled={!fider.session"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.079",
+      "dimension": "capabilities",
+      "label": "配置站点自定义域名并查看 DNS 指引",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 106,
+        "end": 121,
+        "anchor": "label=\"Custom Domain\""
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.080",
+      "dimension": "capabilities",
+      "label": "选择站点语言",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 132,
+        "end": 140,
+        "anchor": "label=\"Locale\""
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.081",
+      "dimension": "capabilities",
+      "label": "自定义站点 CSS",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/AdvancedSettings.page.tsx",
+        "start": 54,
+        "end": 62,
+        "anchor": "label=\"Custom CSS\""
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.082",
+      "dimension": "capabilities",
+      "label": "配置链接允许的 URL 模式",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/AdvancedSettings.page.tsx",
+        "start": 80,
+        "end": 96,
+        "anchor": "label=\"Allowed URL Schemes\""
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.083",
+      "dimension": "capabilities",
+      "label": "设置私有看板",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/PrivacySettings.page.tsx",
+        "start": 65,
+        "end": 70,
+        "anchor": "<Field label=\"Private Board\">"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.084",
+      "dimension": "capabilities",
+      "label": "在公开看板禁用自行注册",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/PrivacySettings.page.tsx",
+        "start": 72,
+        "end": 80,
+        "anchor": "<Field label=\"Disable Sign-ups\">"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.085",
+      "dimension": "capabilities",
+      "label": "启用或关闭 Atom 订阅",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/PrivacySettings.page.tsx",
+        "start": 83,
+        "end": 88,
+        "anchor": "<Field label=\"ATOM Feed\">"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.086",
+      "dimension": "capabilities",
+      "label": "启用或关闭内容审核",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/PrivacySettings.page.tsx",
+        "start": 90,
+        "end": 97,
+        "anchor": "<Field label=\"Content Moderation\">"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.087",
+      "dimension": "capabilities",
+      "label": "允许或禁用邮箱认证",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 127,
+        "end": 139,
+        "anchor": "updateSettings := &cmd.UpdateTenantEmailAuthAllowedSettings{"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.088",
+      "dimension": "capabilities",
+      "label": "查看站点的 OAuth 登录提供方",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 185,
+        "end": 198,
+        "anchor": "listProviders := &query.ListAllOAuthProviders{}"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.089",
+      "dimension": "capabilities",
+      "label": "启用或禁用系统内置登录提供方",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 257,
+        "end": 268,
+        "anchor": "if err := bus.Dispatch(c, &cmd.SetTenantProviderStatus{"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.090",
+      "dimension": "capabilities",
+      "label": "查看自定义 OAuth 配置详情",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 203,
+        "end": 213,
+        "anchor": "getConfig := &query.GetCustomOAuthConfigByProvider{"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.091",
+      "dimension": "capabilities",
+      "label": "新增或编辑自定义 OAuth 登录提供方",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 217,
+        "end": 240,
+        "anchor": "&cmd.SaveCustomOAuthConfig{"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.092",
+      "dimension": "capabilities",
+      "label": "测试 OAuth 并查看返回资料和角色映射",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/oauth.go",
+        "start": 207,
+        "end": 215,
+        "anchor": "\"body\":                   handoff.RawProfile,"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.093",
+      "dimension": "capabilities",
+      "label": "导出帖子 CSV",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/post.go",
+        "start": 131,
+        "end": 144,
+        "anchor": "return c.Attachment(\"posts.csv\", \"text/csv\", bytes)"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.094",
+      "dimension": "capabilities",
+      "label": "下载全站内容备份 ZIP",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/backup.go",
+        "start": 11,
+        "end": 20,
+        "anchor": "return c.Attachment(\"backup.zip\", \"application/zip\", file.Bytes())"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "cap.095",
+      "dimension": "capabilities",
+      "label": "搜索、按角色筛选和分页浏览用户",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 19,
+        "end": 38,
+        "anchor": "searchUsers := &query.SearchUsers{"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.096",
+      "dimension": "capabilities",
+      "label": "由 API 创建或复用用户",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 74,
+        "end": 97,
+        "anchor": "getByReference := &query.GetUserByProvider{Provider: \"reference\", UID: action.Reference}"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.097",
+      "dimension": "capabilities",
+      "label": "更改站内用户角色",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 128,
+        "end": 141,
+        "anchor": "changeRole := &cmd.ChangeUserRole{"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.098",
+      "dimension": "capabilities",
+      "label": "封禁用户",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/user.go",
+        "start": 10,
+        "end": 22,
+        "anchor": "err = bus.Dispatch(c, &cmd.BlockUser{UserID: userID})"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.099",
+      "dimension": "capabilities",
+      "label": "解除用户封禁",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/user.go",
+        "start": 27,
+        "end": 39,
+        "anchor": "err = bus.Dispatch(c, &cmd.UnblockUser{UserID: userID})"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.100",
+      "dimension": "capabilities",
+      "label": "将用户设为可信",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/user.go",
+        "start": 44,
+        "end": 56,
+        "anchor": "err = bus.Dispatch(c, &cmd.TrustUser{UserID: userID})"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.101",
+      "dimension": "capabilities",
+      "label": "撤销用户信任",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/user.go",
+        "start": 61,
+        "end": 73,
+        "anchor": "err = bus.Dispatch(c, &cmd.UntrustUser{UserID: userID})"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.102",
+      "dimension": "capabilities",
+      "label": "向自己发送邀请邮件样本",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/invite.go",
+        "start": 18,
+        "end": 33,
+        "anchor": "action := &actions.InviteUsers{IsSampleInvite: true}"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.103",
+      "dimension": "capabilities",
+      "label": "批量发送成员邀请",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/invite.go",
+        "start": 47,
+        "end": 60,
+        "anchor": "c.Enqueue(tasks.SendInvites(action.Subject, action.Message, action.Invitations))"
+      },
+      "group": "people"
+    },
+    {
+      "id": "cap.104",
+      "dimension": "capabilities",
+      "label": "列出可见标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 12,
+        "end": 19,
+        "anchor": "q := &query.GetAllTags{}"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.105",
+      "dimension": "capabilities",
+      "label": "创建标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 78,
+        "end": 86,
+        "anchor": "addNewTag := &cmd.AddNewTag{"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.106",
+      "dimension": "capabilities",
+      "label": "修改标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 65,
+        "end": 75,
+        "anchor": "updateTag := &cmd.UpdateTag{"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.107",
+      "dimension": "capabilities",
+      "label": "删除标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 90,
+        "end": 103,
+        "anchor": "err := bus.Dispatch(c, &cmd.DeleteTag{Tag: action.Tag})"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.108",
+      "dimension": "capabilities",
+      "label": "给已发布帖子分配标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 23,
+        "end": 36,
+        "anchor": "err := bus.Dispatch(c, &cmd.AssignTag{Tag: action.Tag, Post: action.Post})"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.109",
+      "dimension": "capabilities",
+      "label": "移除帖子上的标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/tag.go",
+        "start": 40,
+        "end": 53,
+        "anchor": "err := bus.Dispatch(c, &cmd.UnassignTag{Tag: action.Tag, Post: action.Post})"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.110",
+      "dimension": "capabilities",
+      "label": "导出标签 JSON",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+        "start": 184,
+        "end": 195,
+        "anchor": "<Button variant=\"secondary\" href=\"/admin/export/tags.json\">"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.111",
+      "dimension": "capabilities",
+      "label": "导入标签 JSON",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+        "start": 197,
+        "end": 207,
+        "anchor": "onChange={this.handleImportFile}"
+      },
+      "group": "classification"
+    },
+    {
+      "id": "cap.112",
+      "dimension": "capabilities",
+      "label": "查看待审核帖子和评论队列",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/moderation.go",
+        "start": 22,
+        "end": 31,
+        "anchor": "q := &query.GetModerationItems{}"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.113",
+      "dimension": "capabilities",
+      "label": "查询待审核数量",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/moderation.go",
+        "start": 36,
+        "end": 45,
+        "anchor": "q := &query.GetModerationCount{}"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.114",
+      "dimension": "capabilities",
+      "label": "批准待审帖子",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 14,
+        "end": 25,
+        "anchor": "func ApprovePost() web.HandlerFunc {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.115",
+      "dimension": "capabilities",
+      "label": "拒绝待审帖子",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 30,
+        "end": 41,
+        "anchor": "if err := bus.Dispatch(c, &cmd.DeclinePost{PostID: postID}); err != nil {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.116",
+      "dimension": "capabilities",
+      "label": "批准待审评论",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 46,
+        "end": 57,
+        "anchor": "func ApproveComment() web.HandlerFunc {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.117",
+      "dimension": "capabilities",
+      "label": "拒绝待审评论",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 62,
+        "end": 73,
+        "anchor": "if err := bus.Dispatch(c, &cmd.DeclineComment{CommentID: commentID}); err != nil {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.118",
+      "dimension": "capabilities",
+      "label": "批准帖子并信任作者",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 132,
+        "end": 150,
+        "anchor": "if err := bus.Dispatch(c, &cmd.TrustUser{UserID: getPost.Result.User.ID}); err != nil {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.119",
+      "dimension": "capabilities",
+      "label": "批准评论并信任作者",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 157,
+        "end": 175,
+        "anchor": "if err := bus.Dispatch(c, &cmd.TrustUser{UserID: getComment.Result.User.ID}); err != nil {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.120",
+      "dimension": "capabilities",
+      "label": "拒绝帖子并封禁作者",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 78,
+        "end": 97,
+        "anchor": "err = bus.Dispatch(c, &cmd.BlockUser{UserID: getPost.Result.User.ID})"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.121",
+      "dimension": "capabilities",
+      "label": "拒绝评论并封禁作者",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 105,
+        "end": 124,
+        "anchor": "err = bus.Dispatch(c, &cmd.BlockUser{UserID: getComment.Result.User.ID})"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "cap.122",
+      "dimension": "capabilities",
+      "label": "查看已配置的 Webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 16,
+        "end": 28,
+        "anchor": "allWebhooks := &query.ListAllWebhooks{}"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.123",
+      "dimension": "capabilities",
+      "label": "创建 Webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 33,
+        "end": 54,
+        "anchor": "createWebhook := &query.CreateEditWebhook{"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.124",
+      "dimension": "capabilities",
+      "label": "修改 Webhook 配置与启停状态",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 71,
+        "end": 88,
+        "anchor": "updateWebhook := &query.CreateEditWebhook{"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.125",
+      "dimension": "capabilities",
+      "label": "删除 Webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 92,
+        "end": 105,
+        "anchor": "deleteWebhook := &query.DeleteWebhook{ID: id}"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.126",
+      "dimension": "capabilities",
+      "label": "对已保存的 Webhook 发起测试",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 109,
+        "end": 122,
+        "anchor": "triggerWebhook := &cmd.TestWebhook{ID: id}"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.127",
+      "dimension": "capabilities",
+      "label": "预览事件模板渲染结果",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 126,
+        "end": 142,
+        "anchor": "previewWebhook := &cmd.PreviewWebhook{"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.128",
+      "dimension": "capabilities",
+      "label": "查询事件模板可用属性",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 146,
+        "end": 160,
+        "anchor": "webhookProps := &cmd.GetWebhookProps{Type: webhookType}"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.129",
+      "dimension": "capabilities",
+      "label": "业务事件触发出站 Webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/services/webhook/webhook.go",
+        "start": 61,
+        "end": 75,
+        "anchor": "func triggerWebhooks(ctx context.Context, c *cmd.TriggerWebhooks) error {"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.130",
+      "dimension": "capabilities",
+      "label": "查看当前站点计费和订阅状态",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/billing.go",
+        "start": 17,
+        "end": 32,
+        "anchor": "\"isPro\":                c.Tenant().IsPro,"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.131",
+      "dimension": "capabilities",
+      "label": "发起月付 Pro 结账",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+        "start": 209,
+        "end": 220,
+        "anchor": "onButtonClick={displayAsPro ? openPortal : startCheckout}"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.132",
+      "dimension": "capabilities",
+      "label": "发起年度 Pro 结账",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+        "start": 150,
+        "end": 157,
+        "anchor": "const result = await http.post<{ url: string }>(\"/_api/admin/billing/checkout/annual\")"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.133",
+      "dimension": "capabilities",
+      "label": "打开 Stripe 客户门户管理订阅",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+        "start": 128,
+        "end": 135,
+        "anchor": "const result = await http.post<{ url: string }>(\"/_api/admin/billing/portal\")"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.134",
+      "dimension": "capabilities",
+      "label": "接收结账完成及后续订阅变更事件",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhooks/stripe.go",
+        "start": 37,
+        "end": 44,
+        "anchor": "case \"checkout.session.completed\":"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.135",
+      "dimension": "capabilities",
+      "label": "查看站点删除计划和所有者身份",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 31,
+        "end": 44,
+        "anchor": "\"scheduledDeletionAt\": c.Tenant().ScheduledDeletionAt,"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.136",
+      "dimension": "capabilities",
+      "label": "预约删除整个站点",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 71,
+        "end": 89,
+        "anchor": "if err := bus.Dispatch(c, &cmd.ScheduleTenantDeletion{"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.137",
+      "dimension": "capabilities",
+      "label": "由登录的站点所有者撤销删除",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 95,
+        "end": 112,
+        "anchor": "if err := bus.Dispatch(c, &cmd.CancelTenantDeletion{TenantID: c.Tenant().ID}); err != nil {"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.138",
+      "dimension": "capabilities",
+      "label": "使用邮件链接撤销站点删除",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 119,
+        "end": 130,
+        "anchor": "byKey := &query.GetTenantByCancelKey{Key: key}"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "cap.139",
+      "dimension": "capabilities",
+      "label": "宽限期届满后执行站点永久删除",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/delete_scheduled_tenants_job.go",
+        "start": 59,
+        "end": 79,
+        "anchor": "if err := bus.Dispatch(ctx, &cmd.DeleteTenant{TenantID: tenant.ID}); err != nil {"
+      },
+      "group": "lifecycle"
+    },
+    {
+      "id": "ctx.001",
+      "dimension": "contexts",
+      "label": "单站部署已有站点时再访问建站页会回首页",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 130,
+        "end": 150,
+        "anchor": "if firstTenant.Result != nil {"
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.002",
+      "dimension": "contexts",
+      "label": "多站模式按请求主机名选取非禁用站点",
+      "source": {
+        "repo": "site",
+        "path": "app/middlewares/tenant.go",
+        "start": 47,
+        "end": 60,
+        "anchor": "byDomain := &query.GetTenantByDomain{Domain: hostname}"
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.003",
+      "dimension": "contexts",
+      "label": "站点待激活时，受拦截入口呈现待激活页",
+      "source": {
+        "repo": "site",
+        "path": "app/middlewares/tenant.go",
+        "start": 93,
+        "end": 104,
+        "anchor": "Page:        \"SignUp/PendingActivation.page\","
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.004",
+      "dimension": "contexts",
+      "label": "直接访问登录页仅私有站点显示登录页面，公开站点返回首页",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 24,
+        "end": 34,
+        "anchor": "if c.Tenant().IsPrivate {"
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.005",
+      "dimension": "contexts",
+      "label": "启用计费要求多站模式且配置 Stripe 密钥",
+      "source": {
+        "repo": "site",
+        "path": "app/pkg/env/env.go",
+        "start": 274,
+        "end": 278,
+        "anchor": "return IsMultiHostMode() && Config.Stripe.SecretKey != \"\""
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.006",
+      "dimension": "contexts",
+      "label": "单站默认享有 Pro，多站按 Pro 标记或 Paddle 订阅判定",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/dbEntities/tenant.go",
+        "start": 43,
+        "end": 48,
+        "anchor": "isPro = t.IsPro || t.HasPaddleSubscription"
+      },
+      "group": "deployment"
+    },
+    {
+      "id": "ctx.007",
+      "dimension": "contexts",
+      "label": "浏览器禁用 Cookie 时登录控件只显示启用提示",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 188,
+        "end": 195,
+        "anchor": "<h3 className=\"text-display\">Cookies Required</h3>"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.008",
+      "dimension": "contexts",
+      "label": "未登录者可在顶栏打开登录弹窗",
+      "source": {
+        "repo": "site",
+        "path": "public/components/Header.tsx",
+        "start": 72,
+        "end": 85,
+        "anchor": "<Button variant=\"primary\" size=\"default\" onClick={handleSignInClick}>"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.009",
+      "dimension": "contexts",
+      "label": "有待继续发布的草稿标志时，首页发帖窗口初始打开",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/Home.page.tsx",
+        "start": 53,
+        "end": 58,
+        "anchor": "const [isShareFeedbackOpen, setIsShareFeedbackOpen] = useState(isPostPending())"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.010",
+      "dimension": "contexts",
+      "label": "发帖无非空描述草稿时，优先填入站点默认模板",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 58,
+        "end": 65,
+        "anchor": "const prefillTemplate = !hasCachedDraft && descriptionTemplate !== \"\""
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.011",
+      "dimension": "contexts",
+      "label": "可选标签时，初选来自缓存与地址栏标签的并集，再匹配现有 slug",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 40,
+        "end": 50,
+        "anchor": "const combined = [...cacheValue, ...urlValue.split(\",\")]"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.012",
+      "dimension": "contexts",
+      "label": "直达帖子页预取订阅、讨论、标签、附件和最多 24 份无邮箱投票记录",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/post.go",
+        "start": 105,
+        "end": 110,
+        "anchor": "listVotes := &query.ListPostVotes{PostID: getPost.Result.ID, Limit: 24, IncludeEmail: false}"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.013",
+      "dimension": "contexts",
+      "label": "单站或 Pro 的路线图初始为三个状态各取 10 条并载入标签",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/roadmap.go",
+        "start": 22,
+        "end": 40,
+        "anchor": "plannedPosts := &query.SearchPosts{View: \"planned\", Limit: \"10\"}"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.014",
+      "dimension": "contexts",
+      "label": "个人设置页仅向具有协作者权限的人展示密钥表单",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/MySettings/MySettings.page.tsx",
+        "start": 213,
+        "end": 223,
+        "anchor": "<div className=\"mt-8\">{Fider.session.user.isCollaborator && <APIKeyForm />}</div>"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.015",
+      "dimension": "contexts",
+      "label": "已开启审核的站点中，工作人员须有待办数量才会看到顶栏审核入口",
+      "source": {
+        "repo": "site",
+        "path": "public/components/ModerationIndicator.tsx",
+        "start": 29,
+        "end": 52,
+        "anchor": "if (count > 0) {"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.016",
+      "dimension": "contexts",
+      "label": "开启计费的免费站点，非已删除帖合计至少 250 时向已登录管理员提示升级",
+      "source": {
+        "repo": "site",
+        "path": "public/components/FreePlanLimitNotice.tsx",
+        "start": 7,
+        "end": 23,
+        "anchor": "const total = Object.entries(props.countPerStatus).reduce((sum, [status, count]) => (status === PostStatus.Del"
+      },
+      "group": "entry"
+    },
+    {
+      "id": "ctx.017",
+      "dimension": "contexts",
+      "label": "个人设置和通知要求已登录",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 147,
+        "end": 154,
+        "anchor": "ui.Use(middlewares.IsAuthenticated())"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.018",
+      "dimension": "contexts",
+      "label": "协作者及管理员可访问站点设置、成员及认证管理页",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 163,
+        "end": 177,
+        "anchor": "ui.Use(middlewares.IsAuthorized(enum.RoleCollaborator, enum.RoleAdministrator))"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.019",
+      "dimension": "contexts",
+      "label": "审核队列及数量读取额外要求 Pro",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 180,
+        "end": 185,
+        "anchor": "proUi.Use(middlewares.RequirePro())"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.020",
+      "dimension": "contexts",
+      "label": "危险区管理路由仅在非单站模式下提供给管理员",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 188,
+        "end": 197,
+        "anchor": "ui.Get(\"/admin/danger-zone\", handlers.DangerZonePage())"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.021",
+      "dimension": "contexts",
+      "label": "发帖、评论、投票和订阅写操作要求登录且站点未锁定",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 249,
+        "end": 262,
+        "anchor": "membersApi.Use(middlewares.BlockLockedTenants())"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.022",
+      "dimension": "contexts",
+      "label": "更新帖子状态还要求协作者或管理员权限",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 264,
+        "end": 265,
+        "anchor": "membersApi.Use(middlewares.IsAuthorized(enum.RoleCollaborator, enum.RoleAdministrator))"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.023",
+      "dimension": "contexts",
+      "label": "协作者及管理员可查询用户、发送样本与正式邀请",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 272,
+        "end": 278,
+        "anchor": "staffApi.Use(middlewares.IsAuthorized(enum.RoleCollaborator, enum.RoleAdministrator))"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.024",
+      "dimension": "contexts",
+      "label": "审核时联动信任或封禁作者需要管理员及 Pro 权限",
+      "source": {
+        "repo": "site",
+        "path": "app/cmd/routes.go",
+        "start": 299,
+        "end": 316,
+        "anchor": "proAdminApi.Use(middlewares.RequirePro())"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.025",
+      "dimension": "contexts",
+      "label": "自定义域名字段仅在非单站模式出现，非管理员不可编辑",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 106,
+        "end": 114,
+        "anchor": "{!Fider.isSingleHostMode() && ("
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.026",
+      "dimension": "contexts",
+      "label": "允许链接模式的编辑框受功能开关及管理员身份限制",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/AdvancedSettings.page.tsx",
+        "start": 80,
+        "end": 87,
+        "anchor": "{Fider.settings.allowAllowedSchemes && ("
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.027",
+      "dimension": "contexts",
+      "label": "只有旧 Paddle 订阅且没有 Stripe 订阅时，计费页采用迁移客户展示方式",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageBilling.page.tsx",
+        "start": 122,
+        "end": 126,
+        "anchor": "const isPaddleCustomer = Boolean(props.paddleSubscriptionID && !props.stripeSubscriptionID)"
+      },
+      "group": "access"
+    },
+    {
+      "id": "ctx.028",
+      "dimension": "contexts",
+      "label": "进入计费门户需要站点已有 Stripe 客户标识",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/billing.go",
+        "start": 38,
+        "end": 47,
+        "anchor": "if billingState.Result.CustomerID == \"\" {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "obj.001",
+      "dimension": "objects",
+      "label": "站点有子域名和自定义域名，保存语言、私有性、注册及审核开关",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/tenant.go",
+        "start": 10,
+        "end": 30,
+        "anchor": "Subdomain           string            `json:\"subdomain\"`"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.002",
+      "dimension": "objects",
+      "label": "站点状态区分 active、pending、locked、disabled",
+      "source": {
+        "repo": "site",
+        "path": "app/models/enum/tenant_status.go",
+        "start": 17,
+        "end": 22,
+        "anchor": "TenantLocked:   \"locked\","
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.003",
+      "dimension": "objects",
+      "label": "站点删除计划按站点保存预约时间、申请者和取消凭据",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/tenant_deletion.go",
+        "start": 16,
+        "end": 22,
+        "anchor": "SET scheduled_deletion_at = $2, deletion_requested_by = $3, deletion_cancel_key = $4"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.004",
+      "dimension": "objects",
+      "label": "用户归属站点，有角色、状态、可信标记，可绑定多个登录提供方",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/user.go",
+        "start": 10,
+        "end": 22,
+        "anchor": "Providers     []*UserProvider `json:\"-\"`"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.005",
+      "dimension": "objects",
+      "label": "用户状态区分活跃、已删除及被封禁",
+      "source": {
+        "repo": "site",
+        "path": "app/models/enum/user_status.go",
+        "start": 15,
+        "end": 19,
+        "anchor": "UserBlocked: \"blocked\","
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.006",
+      "dimension": "objects",
+      "label": "邮件验证记录区分种类，保存邮箱、密钥、验证码、尝试次数及过期和核验时间",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/email_verification.go",
+        "start": 11,
+        "end": 22,
+        "anchor": "ExpiresAt  time.Time"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.007",
+      "dimension": "objects",
+      "label": "自定义登录方保存状态、授权端点、信任标记、用户资料映射及允许角色",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/oauth.go",
+        "start": 14,
+        "end": 32,
+        "anchor": "JSONUserRolesPath string"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.008",
+      "dimension": "objects",
+      "label": "邀请请求包含主题、正文和多个收件地址，另有样本标记和生成的邀请",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/invite.go",
+        "start": 20,
+        "end": 26,
+        "anchor": "Recipients     []string `json:\"recipients\" format:\"lower\"`"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.009",
+      "dimension": "objects",
+      "label": "管理用户列表的分页结果含带邮箱的用户集合、总数、总页数、页码和页大小",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 44,
+        "end": 60,
+        "anchor": "\"users\":      allUsersWithEmail,"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "obj.010",
+      "dimension": "objects",
+      "label": "帖子的内部 ID 与按站点内最大值递增的编号分开，帖子属于站点与作者",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 245,
+        "end": 253,
+        "anchor": "VALUES ($1, $2, (SELECT COALESCE(MAX(number), 0) + 1 FROM posts p WHERE p.tenant_id = $4), $3, $4, $5, $6, 0,"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.011",
+      "dimension": "objects",
+      "label": "帖子详情有标题、slug、描述、个人投票标记及票数和评论数",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/post.go",
+        "start": 11,
+        "end": 26,
+        "anchor": "HasVoted      bool            `json:\"hasVoted\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.012",
+      "dimension": "objects",
+      "label": "帖子业务状态与审核通过标志独立，并可有一条回复与多个标签",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/post.go",
+        "start": 19,
+        "end": 25,
+        "anchor": "IsApproved    bool            `json:\"isApproved\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.013",
+      "dimension": "objects",
+      "label": "帖子状态有 open、started、completed、declined、planned、duplicate 和 deleted",
+      "source": {
+        "repo": "site",
+        "path": "app/models/enum/post_status.go",
+        "start": 22,
+        "end": 30,
+        "anchor": "PostDuplicate: \"duplicate\","
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.014",
+      "dimension": "objects",
+      "label": "回复有正文、回复人、时间，重复帖关联的原帖摘要含编号、标题、slug 和状态",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/post.go",
+        "start": 38,
+        "end": 51,
+        "anchor": "Original    *OriginalPost `json:\"original\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.015",
+      "dimension": "objects",
+      "label": "新增帖子回执限于 ID、编号、标题、slug 和审核标志",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 135,
+        "end": 142,
+        "anchor": "\"number\": newPost.Result.Number,"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.016",
+      "dimension": "objects",
+      "label": "评论属于站点、帖子及作者，可另有父评论编号",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/comment.go",
+        "start": 16,
+        "end": 24,
+        "anchor": "INSERT INTO comments (tenant_id, post_id, parent_id, content, user_id, created_at, is_approved)"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.017",
+      "dimension": "objects",
+      "label": "评论读模型带正文、编辑人和编辑时间、附件、表情统计及审核标志",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/comment.go",
+        "start": 14,
+        "end": 25,
+        "anchor": "ReactionCounts []ReactionCounts `json:\"reactionCounts,omitempty\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.018",
+      "dimension": "objects",
+      "label": "按表情返回反应数量和本人是否参与",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/comment.go",
+        "start": 7,
+        "end": 11,
+        "anchor": "IncludesMe bool   `json:\"includesMe\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.019",
+      "dimension": "objects",
+      "label": "附件按站点、帖子和可空评论定位，保存上传者和文件键",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/attachment.go",
+        "start": 32,
+        "end": 49,
+        "anchor": "INSERT INTO attachments (tenant_id, post_id, comment_id, user_id, attachment_bkey)"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.020",
+      "dimension": "objects",
+      "label": "图片变更输入可以带已有键、文件名和类型及内容，另设移除标志",
+      "source": {
+        "repo": "site",
+        "path": "app/models/dto/upload.go",
+        "start": 4,
+        "end": 15,
+        "anchor": "Remove  bool             `json:\"remove\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.021",
+      "dimension": "objects",
+      "label": "站点标签同时有 ID、名称、slug、颜色与公开性",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/tag.go",
+        "start": 4,
+        "end": 10,
+        "anchor": "Slug     string `json:\"slug\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.022",
+      "dimension": "objects",
+      "label": "标签导入行仅接收名称、颜色和公开性，结果单列创建、跳过和错误",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/tag_import_export.go",
+        "start": 33,
+        "end": 45,
+        "anchor": "IsPublic bool   `json:\"isPublic\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.023",
+      "dimension": "objects",
+      "label": "审核项以类型和 ID 区分，关联帖子信息、内容、含邮箱的用户及创建时间",
+      "source": {
+        "repo": "site",
+        "path": "app/models/query/moderation.go",
+        "start": 9,
+        "end": 20,
+        "anchor": "PostNumber int                   `json:\"postNumber,omitempty\"`"
+      },
+      "group": "content"
+    },
+    {
+      "id": "obj.024",
+      "dimension": "objects",
+      "label": "投票读模型包含投票时间和投票人，邮箱与头像地址可省略",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/vote.go",
+        "start": 8,
+        "end": 19,
+        "anchor": "User      *VoteUser `json:\"user\"`"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "obj.025",
+      "dimension": "objects",
+      "label": "订阅按用户与帖子组合区分，取消时仍保留含停用状态的站点订阅记录",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/notification.go",
+        "start": 161,
+        "end": 168,
+        "anchor": "VALUES ($1, $2, $3, $4, $4, $5) ON CONFLICT (user_id, post_id)"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "obj.026",
+      "dimension": "objects",
+      "label": "通知归属站点和接收者，携带关联帖子、作者、标题、跳转链接和已读状态",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/notification.go",
+        "start": 127,
+        "end": 144,
+        "anchor": "INSERT INTO notifications (tenant_id, user_id, title, link, read, post_id, author_id, created_at, updated_at)"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "obj.027",
+      "dimension": "objects",
+      "label": "提及通知日志按站点、接收人及帖子或评论记录发送时间",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/mention_notification.go",
+        "start": 8,
+        "end": 15,
+        "anchor": "CommentID int       `json:\"commentId,omitempty\" db:\"comment_id\"`"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "obj.028",
+      "dimension": "objects",
+      "label": "Webhook 有名称、事件、状态、目标、正文、HTTP 方法和一组请求头",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/webhook.go",
+        "start": 12,
+        "end": 23,
+        "anchor": "HttpHeaders HttpHeaders        `json:\"http_headers\" db:\"http_headers\"`"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "obj.029",
+      "dimension": "objects",
+      "label": "Webhook 状态区分启用、停用和失败",
+      "source": {
+        "repo": "site",
+        "path": "app/models/enum/webhook_status.go",
+        "start": 15,
+        "end": 19,
+        "anchor": "WebhookFailed:   \"failed\","
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "obj.030",
+      "dimension": "objects",
+      "label": "站点计费记录关联 Stripe 客户及订阅，与旧 Paddle 订阅分别保存",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/billing.go",
+        "start": 49,
+        "end": 60,
+        "anchor": "`SELECT stripe_customer_id, stripe_subscription_id, paddle_subscription_id"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "obj.031",
+      "dimension": "objects",
+      "label": "帖子 CSV 包含投票数、评论数、状态、回复、原帖编号与标题及标签列",
+      "source": {
+        "repo": "site",
+        "path": "app/pkg/csv/csv.go",
+        "start": 18,
+        "end": 33,
+        "anchor": "\"original_number\","
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.140",
+      "dimension": "capabilities",
+      "label": "查看 Webhook 测试失败详情",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+        "start": 115,
+        "end": 127,
+        "anchor": "<WebhookFailInfo result={triggerResult} isModalOpen={isFailInfoModalOpen} onModalOpen={showFailInfoModal} onMo"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.141",
+      "dimension": "capabilities",
+      "label": "定时同步近期受抑制的邮件地址",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/email_supression_job.go",
+        "start": 21,
+        "end": 40,
+        "anchor": "q := &query.FetchRecentSupressions{"
+      },
+      "group": "integrations"
+    },
+    {
+      "id": "cap.142",
+      "dimension": "capabilities",
+      "label": "后台清理到期的历史通知",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/notification.go",
+        "start": 19,
+        "end": 34,
+        "anchor": "count, err := trx.Execute(\"DELETE FROM notifications WHERE CREATED_AT <= NOW() - INTERVAL '365 days'\")"
+      },
+      "group": "personal"
+    },
+    {
+      "id": "rule.001",
+      "dimension": "rules",
+      "label": "子域名限 3 至 40 位字母、数字或连字符，首尾必须为字母或数字",
+      "source": {
+        "repo": "site",
+        "path": "app/pkg/validate/subdomain.go",
+        "start": 14,
+        "end": 29,
+        "anchor": "if len(subdomain) <= 2 {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.002",
+      "dimension": "rules",
+      "label": "启用法律条款时建站须勾选同意",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/tenant.go",
+        "start": 82,
+        "end": 95,
+        "anchor": "if env.HasLegal() && !action.LegalAgreement {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.003",
+      "dimension": "rules",
+      "label": "距最近一次待激活邮件创建不足一分钟，拒绝重发并报告剩余秒数",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/tenant.go",
+        "start": 160,
+        "end": 175,
+        "anchor": "if timeSinceLastSend < 1*time.Minute {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.004",
+      "dimension": "rules",
+      "label": "同一邮箱最近一小时内达到十条登录验证记录时限制继续发码",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 74,
+        "end": 89,
+        "anchor": "const maxSignInCodesPerHour = 10"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.005",
+      "dimension": "rules",
+      "label": "登录验证码匹配同站同邮箱同种类的最新一条未使用且未过期的验证",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/tenant.go",
+        "start": 191,
+        "end": 201,
+        "anchor": "err := trx.Get(&verification, query, tenant.ID, q.Email, q.Kind, time.Now())"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.006",
+      "dimension": "rules",
+      "label": "链接核验对于已用超过五分钟的凭据以及已过期凭据返回 Gone",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/common.go",
+        "start": 145,
+        "end": 158,
+        "anchor": "if res.VerifiedAt != nil && now.Sub(*res.VerifiedAt) > 5*time.Minute {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.007",
+      "dimension": "rules",
+      "label": "邮箱认证关闭时，现有管理员仍可用自己的邮箱发起登录",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/signin.go",
+        "start": 30,
+        "end": 41,
+        "anchor": "return getUser.Result != nil && getUser.Result.IsAdministrator()"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.008",
+      "dimension": "rules",
+      "label": "邀请验证可创建账号，普通邮箱注册还依赖允许邮箱登录与自行注册",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/tenant.go",
+        "start": 45,
+        "end": 52,
+        "anchor": "if kind == enum.EmailVerificationKindUserInvitation {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.009",
+      "dimension": "rules",
+      "label": "受信任的自定义 OAuth 提供方允许在私有或禁止自行注册的站点开户",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/tenant.go",
+        "start": 55,
+        "end": 68,
+        "anchor": "if config != nil && config.IsTrusted {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.010",
+      "dimension": "rules",
+      "label": "邮箱认证已关且仅一个活跃提供方时，拒绝关闭系统登录提供方",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/oauth.go",
+        "start": 66,
+        "end": 75,
+        "anchor": "result.AddFieldFailure(\"isEnabled\", \"You cannot disable this provider with neither email auth nor any other pr"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.011",
+      "dimension": "rules",
+      "label": "管理员不得变更本人的角色",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/user.go",
+        "start": 63,
+        "end": 67,
+        "anchor": "return user.IsAdministrator() && user.ID != action.UserID"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.012",
+      "dimension": "rules",
+      "label": "正式邀请的收件地址列表限 1 至 30 项，样本跳过此检查",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/invite.go",
+        "start": 73,
+        "end": 86,
+        "anchor": "} else if len(action.Recipients) > 30 {"
+      },
+      "group": "identity"
+    },
+    {
+      "id": "rule.013",
+      "dimension": "rules",
+      "label": "发帖标题合并空白并去首尾空白后按字节计长，范围为 10 至 100",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 68,
+        "end": 78,
+        "anchor": "normalizedTitle := strings.TrimSpace(re.ReplaceAllString(action.Title, \" \"))"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.014",
+      "dimension": "rules",
+      "label": "允许发帖带标签时，普通成员不得附非公开标签",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 51,
+        "end": 62,
+        "anchor": "if !tag.IsPublic {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.015",
+      "dimension": "rules",
+      "label": "工作人员可编辑帖子，其他用户仅可在创建后一小时内编辑自己的帖子",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 125,
+        "end": 131,
+        "anchor": "return input.Post.User.ID == user.ID && timeAgo <= 1*time.Hour"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.016",
+      "dimension": "rules",
+      "label": "改标题时，生成的 slug 只能与同一帖子重合",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 147,
+        "end": 153,
+        "anchor": "} else if err == nil && postBySlug.Result.ID != action.Post.ID {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.017",
+      "dimension": "rules",
+      "label": "新评论正文必填且不超过 4000 字节，最多两张图",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 222,
+        "end": 235,
+        "anchor": "func (action *AddNewComment) Validate(ctx context.Context, user *entity.User) *validate.Result {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.018",
+      "dimension": "rules",
+      "label": "回复的父评论必须是同帖可见且已批准的顶层评论",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 257,
+        "end": 275,
+        "anchor": "return parent.ParentID == nil && parent.IsApproved, nil"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.019",
+      "dimension": "rules",
+      "label": "评论反应仅接受指定的八个表情",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 192,
+        "end": 203,
+        "anchor": "allowedEmojis := []string{\"👍\", \"👎\", \"😄\", \"🎉\", \"😕\", \"❤️\", \"🚀\", \"👀\"}"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.020",
+      "dimension": "rules",
+      "label": "判重时原帖必须存在且不能为自身",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 301,
+        "end": 318,
+        "anchor": "if action.OriginalNumber == action.Number {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.021",
+      "dimension": "rules",
+      "label": "已被重复帖引用的原帖禁止删除",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/post.go",
+        "start": 344,
+        "end": 353,
+        "anchor": "if isReferencedQuery.Result {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.022",
+      "dimension": "rules",
+      "label": "已完成、已拒绝和重复状态下不能更改投票",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/post.go",
+        "start": 28,
+        "end": 31,
+        "anchor": "return i.Status != enum.PostCompleted && i.Status != enum.PostDeclined && i.Status != enum.PostDuplicate"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.023",
+      "dimension": "rules",
+      "label": "读取单帖时，待审帖子仅作者与工作人员可见",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 581,
+        "end": 602,
+        "anchor": "func buildSinglePostQuery(user *entity.User, filter string) string {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.024",
+      "dimension": "rules",
+      "label": "帖子列表不带审核筛选时，已登录工作人员同样只见已批准或自己发布的内容",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 553,
+        "end": 573,
+        "anchor": "if user != nil && user.IsCollaborator() && moderationFilter != \"\" {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.025",
+      "dimension": "rules",
+      "label": "投票列表接口仅对有协作者权限的用户包含邮箱",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 558,
+        "end": 569,
+        "anchor": "includeEmail := c.User() != nil && c.User().IsCollaborator()"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.026",
+      "dimension": "rules",
+      "label": "同一请求不可同时启用私有看板与 Atom",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/tenant.go",
+        "start": 302,
+        "end": 306,
+        "anchor": "if action.IsPrivate && action.IsFeedEnabled {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.027",
+      "dimension": "rules",
+      "label": "标签名称必填，最多 30 字节，按生成的 slug 排除自身后查重",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/tag.go",
+        "start": 47,
+        "end": 57,
+        "anchor": "} else if err == nil && (action.Tag == nil || action.Tag.ID != getDuplicateSlug.Result.ID) {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.028",
+      "dimension": "rules",
+      "label": "批量导入标签仅按去空白和转大写后的颜色长度是否为六校验颜色",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/tag_import_export.go",
+        "start": 76,
+        "end": 94,
+        "anchor": "if len(color) != 6 {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.029",
+      "dimension": "rules",
+      "label": "用户分页参数非正值时取第一页和每页十条，页大小上限一百",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 15,
+        "end": 31,
+        "anchor": "const maxListUsersLimit = 100"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.030",
+      "dimension": "rules",
+      "label": "站点所有者取站内活跃管理员中 ID 最小的一位",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/tenant_deletion.go",
+        "start": 92,
+        "end": 98,
+        "anchor": "ORDER BY id ASC"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.031",
+      "dimension": "rules",
+      "label": "Webhook 正文长度超过 10000 字节会触发额外校验失败",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/webhook.go",
+        "start": 85,
+        "end": 93,
+        "anchor": "if len(action.Content) > 10_000 {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rule.032",
+      "dimension": "rules",
+      "label": "删除站点请求中的子域名须与当前站点完全相同",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 65,
+        "end": 73,
+        "anchor": "if input.Subdomain != c.Tenant().Subdomain {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.001",
+      "dimension": "behaviors",
+      "label": "输入非空子域名后延迟约半秒检查，以响应是否含消息决定可用性",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/SignUp/SignUp.page.tsx",
+        "start": 84,
+        "end": 97,
+        "anchor": "isAvailable: !result.data.message,"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.002",
+      "dimension": "behaviors",
+      "label": "激活重发先令旧激活链接失效，再按原姓名和邮箱保存 48 小时的新验证",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 228,
+        "end": 244,
+        "anchor": "if err := bus.Dispatch(c, &cmd.InvalidatePreviousSignUpKeys{}); err != nil {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.003",
+      "dimension": "behaviors",
+      "label": "首次查询未找到已有账号时不发送登录码，已有账号才进入发码处理",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 100,
+        "end": 117,
+        "anchor": "if userExists {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.004",
+      "dimension": "behaviors",
+      "label": "登录码返回尝试过多时切换到锁定状态并清掉常规错误",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 114,
+        "end": 127,
+        "anchor": "if (data.code && data.code.includes(\"Too many attempts\")) {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.005",
+      "dimension": "behaviors",
+      "label": "OAuth 登录先按提供方与外部编号找人，未命中且有邮箱再以邮箱查询",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/oauth.go",
+        "start": 252,
+        "end": 265,
+        "anchor": "userByProvider := &query.GetUserByProvider{Provider: provider, UID: oauthUser.ID}"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.006",
+      "dimension": "behaviors",
+      "label": "已登录用户退出时轮换会话校验标记并清除身份 Cookie",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 461,
+        "end": 469,
+        "anchor": "if err := bus.Dispatch(c, &cmd.RotateUserSecurityStamp{UserID: c.User().ID}); err != nil {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.007",
+      "dimension": "behaviors",
+      "label": "锁定站点被拦截的写请求返回 402 和空 JSON 对象",
+      "source": {
+        "repo": "site",
+        "path": "app/middlewares/tenant.go",
+        "start": 152,
+        "end": 160,
+        "anchor": "return c.JSON(http.StatusPaymentRequired, web.Map{})"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.008",
+      "dimension": "behaviors",
+      "label": "法律页优先重定向到指定 URL，无配置时读取本地内容，读取失败显示未找到",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/common.go",
+        "start": 38,
+        "end": 53,
+        "anchor": "if url := env.LegalURL(file); url != \"\" {"
+      },
+      "group": "access"
+    },
+    {
+      "id": "beh.009",
+      "dimension": "behaviors",
+      "label": "首页筛选待审核时从状态数组剥离 pending，另传审核筛选条件",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 105,
+        "end": 123,
+        "anchor": "const actualStatuses = statuses.filter((s) => s !== \"pending\")"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.010",
+      "dimension": "behaviors",
+      "label": "当前列表达到显示上限时提供更多入口，默认从 30 开始每次增加 10",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/PostsContainer.tsx",
+        "start": 161,
+        "end": 169,
+        "anchor": "this.changeFilterCriteria({ limit: (this.state.limit || 30) + 10 }, false)"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.011",
+      "dimension": "behaviors",
+      "label": "相似帖按相关性降序最多返回五条，候选状态不含重复与已删除",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 398,
+        "end": 410,
+        "anchor": "err = trx.Select(&posts, sql, tenant.ID, pq.Array([]enum.PostStatus{"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.012",
+      "dimension": "behaviors",
+      "label": "仅给编号或提供过时 slug 时，跳转到该帖当前规范地址",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/post.go",
+        "start": 96,
+        "end": 103,
+        "anchor": "return c.Redirect(fmt.Sprintf(\"/posts/%d/%s\", getPost.Result.Number, getPost.Result.Slug))"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.013",
+      "dimension": "behaviors",
+      "label": "发帖描述未引用的有效附件被去重后作为图片 Markdown 追加到末尾",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 24,
+        "end": 46,
+        "anchor": "if strings.Contains(description, \"fider-image:\"+a.BlobKey) {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.014",
+      "dimension": "behaviors",
+      "label": "发帖成功清草稿，根据审核结果记不同提示，再用响应编号与 slug 跳转",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 200,
+        "end": 212,
+        "anchor": "if (!result.data.isApproved) {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.015",
+      "dimension": "behaviors",
+      "label": "帖子编辑成功后直接以本次输入更新组件内标题和描述并关闭编辑",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 248,
+        "end": 262,
+        "anchor": "title: newTitle,"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.016",
+      "dimension": "behaviors",
+      "label": "楼中楼回复归到顶层评论，回复别人的回复时预填对方姓名提及",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 163,
+        "end": 167,
+        "anchor": "const mentionsSomeoneElse = replyTo && !(Fider.session.isAuthenticated && replyTo.user.id === Fider.session.us"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.017",
+      "dimension": "behaviors",
+      "label": "表情切换按 added 调整本地数量和个人标记，减至零移除这一项",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/ShowComment.tsx",
+        "start": 110,
+        "end": 133,
+        "anchor": "const newCount = added ? newCounts[reactionIndex].count + 1 : newCounts[reactionIndex].count - 1"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.018",
+      "dimension": "behaviors",
+      "label": "标签面板并发提交增删差异，所有请求返回后直接采用本次所选集合",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/TagsPanel.tsx",
+        "start": 17,
+        "end": 26,
+        "anchor": "await Promise.all(["
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.019",
+      "dimension": "behaviors",
+      "label": "审核拒绝帖子时写入删除状态及审核拒绝说明",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/moderation.go",
+        "start": 32,
+        "end": 45,
+        "anchor": "Text:   \"Post declined during moderation\","
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.020",
+      "dimension": "behaviors",
+      "label": "图片解码繁忙时返回 503 并要求五秒后重试，普通处理错误回退原图",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/images.go",
+        "start": 204,
+        "end": 220,
+        "anchor": "return c.Blob(http.StatusServiceUnavailable, \"text/plain; charset=utf-8\", []byte(http.StatusText(http.StatusSe"
+      },
+      "group": "content"
+    },
+    {
+      "id": "beh.021",
+      "dimension": "behaviors",
+      "label": "API 建用户优先按外部引用复用，再尝试邮箱，均未找到时创建访客",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/user.go",
+        "start": 84,
+        "end": 102,
+        "anchor": "getByEmail := &query.GetUserByEmail{Email: action.Email}"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.022",
+      "dimension": "behaviors",
+      "label": "切换成员级别依次提交角色、封禁、信任差异，成功后本地替换对应用户",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+        "start": 164,
+        "end": 185,
+        "anchor": "if (user.role !== role) steps.push(() => actions.changeUserRole(user.id, role))"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.023",
+      "dimension": "behaviors",
+      "label": "导入成功只更新导入结果状态，本次处理没有重新加载标签列表",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+        "start": 119,
+        "end": 131,
+        "anchor": "this.setState({ importStatus: \"success\", importResult: result.data })"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.024",
+      "dimension": "behaviors",
+      "label": "创建 Webhook 后在本地以响应 ID 和本次表单拼成新行并排序",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageWebhooks.page.tsx",
+        "start": 54,
+        "end": 61,
+        "anchor": "setAllWebhooks(allWebhooks.concat({ id: result.data.id, ...data }).sort(webhookSorter))"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.025",
+      "dimension": "behaviors",
+      "label": "编辑 Webhook 时提交 failed 状态会改存为 disabled",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhook.go",
+        "start": 71,
+        "end": 88,
+        "anchor": "updateWebhook.Status = enum.WebhookDisabled"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.026",
+      "dimension": "behaviors",
+      "label": "编辑自定义认证配置时留空密钥会沿用原值",
+      "source": {
+        "repo": "site",
+        "path": "app/actions/oauth.go",
+        "start": 105,
+        "end": 119,
+        "anchor": "action.ClientSecret = getConfig.Result.ClientSecret"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.027",
+      "dimension": "behaviors",
+      "label": "读取个人通知偏好时先按角色填入默认值，再由个人保存的设置覆盖",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/user.go",
+        "start": 237,
+        "end": 247,
+        "anchor": "q.Result[s.Key] = s.Value"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.028",
+      "dimension": "behaviors",
+      "label": "下拉通知中全部已读成功后把未读项并入最近列表并在本地清零",
+      "source": {
+        "repo": "site",
+        "path": "public/components/NotificationIndicator.tsx",
+        "start": 77,
+        "end": 85,
+        "anchor": "setRecent([...(unread || []), ...(recent || [])])"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.029",
+      "dimension": "behaviors",
+      "label": "通知列表选取本人未读及最近 30 天更新的记录，按最近更新倒序",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/notification.go",
+        "start": 104,
+        "end": 113,
+        "anchor": "AND (n.read = false OR n.updated_at > CURRENT_DATE - INTERVAL '30 days')"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.030",
+      "dimension": "behaviors",
+      "label": "邮件撤销地址遇到空键或未命中仍重定向至危险区，只有命中才取消",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 121,
+        "end": 130,
+        "anchor": "if err := bus.Dispatch(c, byKey); err == nil && byKey.Result != nil {"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "beh.031",
+      "dimension": "behaviors",
+      "label": "每五分钟执行的删除任务每轮只取一个到期站点",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/delete_scheduled_tenants_job.go",
+        "start": 28,
+        "end": 43,
+        "anchor": "tenant := pending.Result[0]"
+      },
+      "group": "administration"
+    },
+    {
+      "id": "rel.001",
+      "dimension": "relations",
+      "label": "创建帖子同时为发帖人新增一票",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/post.go",
+        "start": 109,
+        "end": 122,
+        "anchor": "addVote := &cmd.AddVote{Post: newPost.Result, User: c.User()}"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.002",
+      "dimension": "relations",
+      "label": "新帖登记后自动将发帖人加入该帖订阅",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 258,
+        "end": 266,
+        "anchor": "if err := internalAddSubscriber(trx, q.Result, tenant, user, false); err != nil {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.003",
+      "dimension": "relations",
+      "label": "评论会尝试自动订阅帖子，但不会强制恢复此前明确取消的订阅",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/comment.go",
+        "start": 21,
+        "end": 33,
+        "anchor": "if err := internalAddSubscriber(trx, c.Post, tenant, user, false); err != nil {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.004",
+      "dimension": "relations",
+      "label": "标记重复帖会逐一尝试给原帖补上重复帖投票人的票",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 184,
+        "end": 201,
+        "anchor": "err := bus.Dispatch(ctx, &cmd.AddVote{Post: c.Original, User: u.ToModel(ctx)})"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.005",
+      "dimension": "relations",
+      "label": "重复帖的原帖关联参与原帖可否删除的判断",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/post.go",
+        "start": 120,
+        "end": 135,
+        "anchor": "AND o.id = p.original_id"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.006",
+      "dimension": "relations",
+      "label": "删除标签先清本站该标签的帖子关联",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/tag.go",
+        "start": 109,
+        "end": 117,
+        "anchor": "_, err := trx.Execute(`DELETE FROM post_tags WHERE tag_id = $1 AND tenant_id = $2`, c.Tag.ID, tenant.ID)"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.007",
+      "dimension": "relations",
+      "label": "帖子标签影响订阅分类，只有公开标签会写入分类",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/feed.go",
+        "start": 125,
+        "end": 136,
+        "anchor": "if tag.IsPublic {"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.008",
+      "dimension": "relations",
+      "label": "详情页消费并清除发帖时保存的会话提示，区分已发布和待审",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 204,
+        "end": 216,
+        "anchor": "const showModeration = cache.session.get(\"POST_CREATED_MODERATION\")"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.009",
+      "dimension": "relations",
+      "label": "首页关闭有变更的帖子浮层时按帖子编号更新原列表项",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/Home.page.tsx",
+        "start": 55,
+        "end": 58,
+        "anchor": "onPostClosed: (postNumber) => postsContainerRef.current?.updateSinglePost(postNumber),"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.010",
+      "dimension": "relations",
+      "label": "路线图重新加载时按各列现有上限分别查询对应状态的帖子",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Roadmap/Roadmap.page.tsx",
+        "start": 133,
+        "end": 142,
+        "anchor": "actions.searchPosts({ view: \"planned\", limit: plannedLimit }),"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.011",
+      "dimension": "relations",
+      "label": "信任用户会使访客不再属于需审核人群",
+      "source": {
+        "repo": "site",
+        "path": "app/models/entity/user.go",
+        "start": 45,
+        "end": 48,
+        "anchor": "return u.Role == enum.RoleVisitor && !u.IsTrusted"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.012",
+      "dimension": "relations",
+      "label": "将用户设为可信也将用户状态写为活跃",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/moderation.go",
+        "start": 268,
+        "end": 273,
+        "anchor": "UPDATE users SET is_trusted = true, status = $1"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.013",
+      "dimension": "relations",
+      "label": "待审新帖启动待审核通知，已批准新帖走常规通知",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/new_post.go",
+        "start": 22,
+        "end": 32,
+        "anchor": "return notifyAwaitingApproval(\"Notify about post awaiting approval\", func() awaitingApproval { return postAwai"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.014",
+      "dimension": "relations",
+      "label": "审核批准发生实际变更时才重新取帖并派发通过后的通知",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 182,
+        "end": 194,
+        "anchor": "c.Enqueue(tasks.NotifyAboutApprovedPost(getPost.Result, c.User().ID))"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.015",
+      "dimension": "relations",
+      "label": "评论审核通过后仍受父帖批准状态约束，父帖待审则不派发通过通知",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/apiv1/moderation.go",
+        "start": 198,
+        "end": 213,
+        "anchor": "if getPost.Result.IsApproved {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.016",
+      "dimension": "relations",
+      "label": "新评论和所属帖子都获批才允许新评论 Webhook",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/new_comment.go",
+        "start": 97,
+        "end": 116,
+        "anchor": "if !comment.IsApproved || !post.IsApproved {"
+      },
+      "group": "moderation"
+    },
+    {
+      "id": "rel.017",
+      "dimension": "relations",
+      "label": "仅更新回复且状态不变会跳过状态变化通知任务的后续处理",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/status_change.go",
+        "start": 18,
+        "end": 28,
+        "anchor": "if prevStatus == post.Status {"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.018",
+      "dimension": "relations",
+      "label": "删帖先派发 Webhook，没有删除说明则不再通知订阅者",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/delete_post.go",
+        "start": 28,
+        "end": 48,
+        "anchor": "if !deleteCommentAdded {"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.019",
+      "dimension": "relations",
+      "label": "被回复人使用提及通知设置并优先于同渠道提及通知",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/recipients.go",
+        "start": 38,
+        "end": 62,
+        "anchor": "if r.replyTo != nil && !done[r.replyTo.ID] {"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.020",
+      "dimension": "relations",
+      "label": "收件人选择排除作者、指定跳过用户和此前已收到此内容提及通知的用户",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/recipients.go",
+        "start": 39,
+        "end": 49,
+        "anchor": "done[n.UserID] = true"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.021",
+      "dimension": "relations",
+      "label": "邮件地址的抑制标记只影响邮件渠道的通知收件人筛选",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/notification.go",
+        "start": 185,
+        "end": 204,
+        "anchor": "supressionCondition = \"AND u.email_supressed_at IS NULL\""
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.022",
+      "dimension": "relations",
+      "label": "用户改邮箱时清除原邮件抑制标记",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/user.go",
+        "start": 196,
+        "end": 201,
+        "anchor": "cmd := \"UPDATE users SET email = $3, email_supressed_at = NULL WHERE id = $1 AND tenant_id = $2\""
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.023",
+      "dimension": "relations",
+      "label": "调整成员角色会在启用 Userlist 时异步同步外部成员归属",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 136,
+        "end": 148,
+        "anchor": "c.Enqueue(tasks.UserListAddOrRemoveUser(action.UserID, action.Role))"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.024",
+      "dimension": "relations",
+      "label": "Webhook 触发错误是否持久化为失败状态取决于失败禁用开关",
+      "source": {
+        "repo": "site",
+        "path": "app/services/webhook/webhook.go",
+        "start": 159,
+        "end": 178,
+        "anchor": "webhooks := &query.MarkWebhookAsFailed{ID: result.Webhook.ID}"
+      },
+      "group": "asynchronous"
+    },
+    {
+      "id": "rel.025",
+      "dimension": "relations",
+      "label": "修改 OAuth 角色限制且两项限制配置均非空时，轮换站内其他用户的会话校验标记",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/oauth.go",
+        "start": 123,
+        "end": 140,
+        "anchor": "\"UPDATE users SET security_stamp = md5(random()::text || id::text) WHERE tenant_id = $1 AND id != $2\","
+      },
+      "group": "account"
+    },
+    {
+      "id": "rel.026",
+      "dimension": "relations",
+      "label": "删除个人账号会清理该站内其投票、订阅和通知记录",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/user.go",
+        "start": 96,
+        "end": 114,
+        "anchor": "{\"post_votes\", \"user_id\"},"
+      },
+      "group": "account"
+    },
+    {
+      "id": "rel.027",
+      "dimension": "relations",
+      "label": "Stripe 订阅激活会清除旧 Paddle 订阅标识，恢复站点活跃和 Pro 并解除禁止索引",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/billing.go",
+        "start": 93,
+        "end": 108,
+        "anchor": "SET stripe_customer_id = $2, stripe_subscription_id = $3, paddle_subscription_id = NULL"
+      },
+      "group": "account"
+    },
+    {
+      "id": "rel.028",
+      "dimension": "relations",
+      "label": "仅取消该站当前 Stripe 订阅才会移除 Pro 并开启禁止索引",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/billing.go",
+        "start": 119,
+        "end": 135,
+        "anchor": "WHERE tenant_id = $1 AND stripe_subscription_id = $2"
+      },
+      "group": "account"
+    },
+    {
+      "id": "rel.029",
+      "dimension": "relations",
+      "label": "站点到期删除先取消 Stripe 订阅并清理文件，再删除站点数据",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/delete_scheduled_tenants_job.go",
+        "start": 59,
+        "end": 79,
+        "anchor": "if err := wipeTenantBlobs(tenantCtx); err != nil {"
+      },
+      "group": "account"
+    },
+    {
+      "id": "rel.030",
+      "dimension": "relations",
+      "label": "删除站点后仅有所有者取消凭据的申请才进入完成邮件发送流程",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/delete_scheduled_tenants_job.go",
+        "start": 71,
+        "end": 79,
+        "anchor": "if tenant.DeletionCancelKey != \"\" {"
+      },
+      "group": "account"
+    },
+    {
+      "id": "cap.143",
+      "dimension": "capabilities",
+      "label": "在投票人列表中按姓名搜索",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/VotesModal.tsx",
+        "start": 46,
+        "end": 54,
+        "anchor": "const votes = allVotes.filter((x) => x.user.name.toLowerCase().indexOf(query.toLowerCase()) >= 0)"
+      },
+      "group": "participation"
+    },
+    {
+      "id": "cap.144",
+      "dimension": "capabilities",
+      "label": "用自定义图片作为站点图标",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/images.go",
+        "start": 124,
+        "end": 146,
+        "anchor": "if bkey != \"\" {"
+      },
+      "group": "discovery"
+    },
+    {
+      "id": "jr.001",
+      "dimension": "journeys",
+      "label": "用邮箱申请站点，经激活邮件链接确认，在同一站点取得首位管理员登录身份",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signup.go",
+        "start": 168,
+        "end": 191,
+        "anchor": "if err = bus.Dispatch(c, &cmd.ActivateTenant{TenantID: c.Tenant().ID}); err != nil {"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.002",
+      "dimension": "journeys",
+      "label": "未登录访问私有站点具体帖子，已有用户完成邮箱验证码后返回原帖",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/SignIn/SignIn.page.tsx",
+        "start": 37,
+        "end": 45,
+        "anchor": "location.href = fider.settings.baseURL + redirect"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.003",
+      "dimension": "journeys",
+      "label": "允许注册的访客输入邮箱和姓名，验证新账号登录码后取得新访客身份",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/signin.go",
+        "start": 245,
+        "end": 269,
+        "anchor": "if !c.Tenant().CanCreateAccountByEmail(result.Kind) {"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.004",
+      "dimension": "journeys",
+      "label": "工作人员邀请未注册邮箱，收件人打开专属验证链接并补全姓名，成为站点用户",
+      "source": {
+        "repo": "site",
+        "path": "app/tasks/invites.go",
+        "start": 19,
+        "end": 35,
+        "anchor": "url := fmt.Sprintf(\"%s/invite/verify?k=%s\", web.BaseURL(c), invite.VerificationKey)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.005",
+      "dimension": "journeys",
+      "label": "登录用户提交新邮箱，以本人身份打开确认链接，回到设置页看到新地址",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 52,
+        "end": 73,
+        "anchor": "changeEmail := &cmd.ChangeUserEmail{"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.006",
+      "dimension": "journeys",
+      "label": "提交无需审核的反馈，按返回编号及 slug 打开详情核对本次标题和描述",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 190,
+        "end": 209,
+        "anchor": "navigator.goTo(`/posts/${result.data.number}/${result.data.slug}`)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.007",
+      "dimension": "journeys",
+      "label": "在已有线程回复他人的回复，提交后重读评论，看到新回复留在原顶层评论下",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 576,
+        "end": 597,
+        "anchor": "parentId={thread.id}"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.008",
+      "dimension": "journeys",
+      "label": "工作人员在详情提交状态与回复，重读同一帖子后看到新状态及回复",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 220,
+        "end": 244,
+        "anchor": "const handleResponded = async () => {"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.009",
+      "dimension": "journeys",
+      "label": "从筛选后的首页进入帖子浮层，投票后关闭，恢复原筛选并查看该帖刷新后的票数",
+      "source": {
+        "repo": "site",
+        "path": "public/hooks/use-post-overlay.ts",
+        "start": 31,
+        "end": 53,
+        "anchor": "onPostClosedRef.current?.(previousPostId)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.010",
+      "dimension": "journeys",
+      "label": "在已满的路线图列选择 Show more，按增加后的上限重新取数并展示对应列",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Roadmap/Roadmap.page.tsx",
+        "start": 144,
+        "end": 158,
+        "anchor": "const result = await actions.searchPosts({ view, limit: nextLimit })"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.011",
+      "dimension": "journeys",
+      "label": "普通访客在开启审核的站点发出待审帖子，工作人员批准后，其他访客能读取该帖",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/moderation.go",
+        "start": 19,
+        "end": 28,
+        "anchor": "WHERE id = $1 AND tenant_id = $2 AND is_approved = false`, c.PostID, tenant.ID)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.012",
+      "dimension": "journeys",
+      "label": "用户打开一条带目标链接的未读通知，系统按本人范围标记已读并转至对应内容",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/notification.go",
+        "start": 64,
+        "end": 73,
+        "anchor": "if err = bus.Dispatch(c, &cmd.MarkNotificationAsRead{ID: q.Result.ID}); err != nil {"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.013",
+      "dimension": "journeys",
+      "label": "管理员保存新的欢迎内容，返回首页核对该站刚设置的欢迎标题及正文",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/GeneralSettings.page.tsx",
+        "start": 22,
+        "end": 29,
+        "anchor": "location.href = `/`"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.014",
+      "dimension": "journeys",
+      "label": "管理员改标签名称，按原标签定位更新，服务端按新 slug 取回结果，列表显示新名称与颜色",
+      "source": {
+        "repo": "site",
+        "path": "app/services/sqlstore/postgres/tag.go",
+        "start": 92,
+        "end": 105,
+        "anchor": "_, err := trx.Execute(`UPDATE tags SET name = $1, slug = $2, color = $3, is_public = $4"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.015",
+      "dimension": "journeys",
+      "label": "管理员导入包含已有和新增名称的标签数组，在导入结果中区分新增和跳过数量",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+        "start": 212,
+        "end": 221,
+        "anchor": "✓ Import complete — <strong>{importResult.created}</strong> tag(s) created, <strong>{importResult.skipped}</st"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.016",
+      "dimension": "journeys",
+      "label": "保存 Webhook 后以该条配置的 ID 发送测试，成功时在管理列表获得触发成功提示",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+        "start": 79,
+        "end": 87,
+        "anchor": "const result = await actions.testWebhook(props.webhook.id)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.017",
+      "dimension": "journeys",
+      "label": "管理员发起结账，经支付方完成回调创建有效订阅，再查该站已获得 Pro 权益",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhooks/stripe.go",
+        "start": 176,
+        "end": 195,
+        "anchor": "return activateTenant(c, tenantID, session.Customer.ID, newSub.ID)"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.018",
+      "dimension": "journeys",
+      "label": "站点所有者预约整站删除，看到预约时间，在危险区取消后不再显示待删除计划",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/DangerZone.page.tsx",
+        "start": 38,
+        "end": 54,
+        "anchor": "const response = await actions.cancelTenantDeletion()"
+      },
+      "group": "normal"
+    },
+    {
+      "id": "jr.019",
+      "dimension": "journeys",
+      "label": "待激活期间过早重发被拒后显示等待提示，冷却后再次重发出现成功提示",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/SignUp/PendingActivation.page.tsx",
+        "start": 11,
+        "end": 24,
+        "anchor": "const result = await actions.resendSignUpEmail()"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.020",
+      "dimension": "journeys",
+      "label": "未注册邮箱在关闭自行注册的公开站尝试登录，界面提示不可注册并停止进入姓名步骤",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 65,
+        "end": 82,
+        "anchor": "message: \"We couldn't find an account for this email address. New sign-ups are currently disabled.\","
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.021",
+      "dimension": "journeys",
+      "label": "登录码错误次数用尽进入锁定，经 Get a new code 重发成功后清空旧值并恢复输入",
+      "source": {
+        "repo": "site",
+        "path": "public/components/common/SignInControl.tsx",
+        "start": 135,
+        "end": 145,
+        "anchor": "setLockedOut(false)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.022",
+      "dimension": "journeys",
+      "label": "非特权用户完成 OAuth 回调，配置的角色限制不满足时转至 Access Denied",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/oauth.go",
+        "start": 271,
+        "end": 285,
+        "anchor": "return c.Redirect(\"/access-denied\")"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.023",
+      "dimension": "journeys",
+      "label": "切换为另一登录用户后打开有效换邮链接，被送回首页且不更新邮箱",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/settings.go",
+        "start": 46,
+        "end": 59,
+        "anchor": "if result.UserID != c.User().ID {"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.024",
+      "dimension": "journeys",
+      "label": "在发帖窗口完成验证码后创建失败，保留已登录视图和错误，可修改后重试发帖",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Home/components/ShareFeedback.tsx",
+        "start": 200,
+        "end": 220,
+        "anchor": "setJustVerified(true)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.025",
+      "dimension": "journeys",
+      "label": "管理员尝试删除仍有重复帖引用的原帖，服务拒绝，删除框保留并展示错误",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/ShowPost/components/DeletePostModal.tsx",
+        "start": 21,
+        "end": 39,
+        "anchor": "setError(response.error)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.026",
+      "dimension": "journeys",
+      "label": "有回复的顶层评论被删除，重读线程后显示删除占位，保留已有回复且不再提供线程回复入口",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 561,
+        "end": 584,
+        "anchor": "<Trans id=\"showpost.comment.deleted\">This comment was deleted</Trans>"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.027",
+      "dimension": "journeys",
+      "label": "更改成员级别时前一项变更成功、后一项失败，停止后续提交并按当前查询与页码重载实际状态",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+        "start": 171,
+        "end": 185,
+        "anchor": "await reloadUsers(query, roleFilter, currentPage)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.028",
+      "dimension": "journeys",
+      "label": "邮箱认证开关提交失败，页面回滚开关并给出保存失败提示",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageAuthentication.page.tsx",
+        "start": 62,
+        "end": 76,
+        "anchor": "isEmailAuthAllowed: !active,"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.029",
+      "dimension": "journeys",
+      "label": "上传可解析但非数组的标签 JSON，在发送导入请求前被页面拦下并显示错误",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/pages/ManageTags.page.tsx",
+        "start": 103,
+        "end": 119,
+        "anchor": "this.setState({ importStatus: \"error\", importError: \"JSON must be an array of tags.\" })"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.030",
+      "dimension": "journeys",
+      "label": "已保存的 Webhook 测试返回业务失败，列表标为失败并能打开失败详情",
+      "source": {
+        "repo": "site",
+        "path": "public/pages/Administration/components/webhook/WebhookListItem.tsx",
+        "start": 79,
+        "end": 87,
+        "anchor": "props.onWebhookFailed(props.webhook)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.031",
+      "dimension": "journeys",
+      "label": "首次付款未完成时暂不升级，后续订阅更新事件重新查到有效状态后才激活站点",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/webhooks/stripe.go",
+        "start": 200,
+        "end": 222,
+        "anchor": "sub, err := stripesub.Get(event.GetObjectValue(\"id\"), nil)"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.032",
+      "dimension": "journeys",
+      "label": "站点所有者未登录时用有效邮件链接撤销已预约删除，恢复登录后可核对计划已清除",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/danger_zone.go",
+        "start": 119,
+        "end": 130,
+        "anchor": "if err := bus.Dispatch(c, &cmd.CancelTenantDeletion{TenantID: byKey.Result.ID}); err != nil {"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "jr.033",
+      "dimension": "journeys",
+      "label": "到期删除遇到真实订阅取消错误时中止，保留站点供后续轮次重试",
+      "source": {
+        "repo": "site",
+        "path": "app/jobs/delete_scheduled_tenants_job.go",
+        "start": 59,
+        "end": 73,
+        "anchor": "if err := cancelStripeSubscription(tenantCtx); err != nil {"
+      },
+      "group": "exception"
+    },
+    {
+      "id": "beh.032",
+      "dimension": "behaviors",
+      "label": "已登录用户在浮层另发 GET 读取订阅状态，仅在响应正常时填写，失败被忽略",
+      "source": {
+        "repo": "site",
+        "path": "public/components/PostDetails/PostDetails.tsx",
+        "start": 141,
+        "end": 151,
+        "anchor": "const subResponse = await fetch(`/api/v1/posts/${props.postNumber}/subscription`)"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rule.033",
+      "dimension": "rules",
+      "label": "帖子列表不允许无限条时，all 和超过上限的值都折为 1000 条",
+      "source": {
+        "repo": "site",
+        "path": "app/models/query/post.go",
+        "start": 65,
+        "end": 88,
+        "anchor": "const MaxSearchPostsLimit = 1000"
+      },
+      "group": "content"
+    },
+    {
+      "id": "rel.031",
+      "dimension": "relations",
+      "label": "旧版隐私设置请求缺少禁用注册字段时沿用站点原值，保留既有注册策略",
+      "source": {
+        "repo": "site",
+        "path": "app/handlers/admin.go",
+        "start": 107,
+        "end": 119,
+        "anchor": "if action.IsSignUpDisabled != nil {"
+      },
+      "group": "account"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+import type {Model,Settings,State} from '../shared/domain.ts';
+import type {Body} from '../shared/http.ts';
+import { randomUUID } from 'node:crypto';
+import { ensure, field, number, UserError } from './util.ts';
+
+export interface Message {
+  role:string; content?:string|null; tool_call_id?:string
+  tool_calls?: {id:string;function:{name:string;arguments:string}}[]
+}
+
+function parseURL(raw:string) {
+  let url;
+  try { url=new URL(raw); } catch { throw new UserError('请输入完整的模型服务地址，包含协议和接口前缀'); }
+  const local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
+  ensure(url.protocol==='https:' || (local && url.protocol==='http:'),'远端模型须使用 HTTPS，本机模型可使用 HTTP');
+  ensure(!url.username && !url.password && !url.search && !url.hash, '请勿在模型服务地址中携带密码、参数或片段');
+  return {local,endpoint:url.href.replace(/\/+$/,'').replace(/\/chat\/completions$/,'')};
+}
+
+export function modelConfig(data:Body<"saveModel">, old:Model|null) {
+  const {endpoint,local}=parseURL(field(data.endpoint,'模型服务地址',1024));
+  const name=field(data.name,'连接名称');
+  const model=field(data.model,'模型名称',200);
+  const apiKey=field(data.apiKey,'API Key',4096,true);
+  ensure(!apiKey || /^[\x21-\x7e]+$/.test(apiKey),'请检查 API Key，不能含空格或换行');
+  const hasKey=!!apiKey || (!!old?.hasKey && !data.clearKey);
+  if(old && old.endpoint!==endpoint && hasKey) {
+    ensure(apiKey,'服务地址已变更，请重新输入 API Key 或选择清除凭据');
+  }
+  const config:Model={id:old?.id??randomUUID(),name,endpoint,local,model,hasKey,
+    revision:(old?.revision??0)+1,enabled:data.enabled!==false,
+    timeout:number(data.timeout??120,5,600,'请求超时'),
+    parallel:number(data.parallel??2,1,8,'连接并发上限')};
+  if(old && !apiKey && old.hasKey===hasKey && old.model===model && old.endpoint===endpoint) {
+    config.testedAt=old.testedAt;
+  }
+  return {config,apiKey};
+}
+
+export function selectModel(state:State, settings:Settings) {
+  if(settings.mode!=='agent') return null;
+  const id=settings.modelId||state.defaultModel;
+  const model=state.models.find(m=>m.id===id);
+  ensure(model,'请先选择模型连接，或在解析设置中添加连接');
+  ensure(model.enabled,'模型连接已停用，请切换连接');
+  ensure(!settings.localOnly||model.local,'此库仅允许本机模型，请重新选择连接');
+  ensure(model.testedAt,'请先测试模型连接，确认工具调用可用');
+  return model;
+}
+
+export function tool(name:string,description:string,properties:Record<string,unknown>,required=Object.keys(properties)) {
+  return {type:'function',function:{name,description,parameters:{
+    type:'object',properties,required,additionalProperties:false
+  }}};
+}
+
+// Do not return the upstream response body on error. Proxies sometimes include
+// authorization headers or a copy of the submitted source in their error pages.
+export async function complete(connection:Model,key:string,messages:Message[],tools:ReturnType<typeof tool>[]) {
+  const url=connection.endpoint+'/chat/completions';
+  const headers:Record<string,string>={'content-type':'application/json'};
+  if(key) headers.authorization='Bearer '+key;
+  const signal=AbortSignal.timeout(connection.timeout*1000);
+  try {
+    const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
+      body:JSON.stringify({model:connection.model,messages,tools,stream:false})});
+    if(!response.ok) {
+      await response.body?.cancel();
+      const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',
+        404:'请检查地址前缀与模型名称',429:'请求过多或额度不足，请降低并行度或检查额度'};
+      throw new UserError('模型请求失败（HTTP '+response.status+'）'+(explanation[response.status]??'，请稍后重试'));
+    }
+    const chunks=[];
+    let bytes=0;
+    ensure(response.body,'接口未返回 Chat Completions 消息，请检查服务地址');
+    for await (const chunk of response.body) {
+      bytes+=chunk.length;
+      ensure(bytes<=8*1024*1024,'模型单次响应过大，请缩小任务范围');
+      chunks.push(chunk);
+    }
+    let result:{choices?:{message?:Message;finish_reason?:string}[];usage?:{total_tokens?:number}};
+    try { result=JSON.parse(Buffer.concat(chunks).toString()); }
+    catch { throw new UserError('模型响应不是有效的 JSON，请检查接口协议'); }
+    const item=result?.choices?.[0];
+    ensure(item?.message,'接口未返回 Chat Completions 消息，请检查服务地址');
+    ensure(item.finish_reason!=='length','模型输出达到长度限制，请减小读取范围或增加服务端输出上限');
+    const total=result?.usage?.total_tokens;
+    return {message:item.message, tokens:typeof total==="number"&&Number.isSafeInteger(total)&&total>=0?total:null};
+  } catch(error) {
+    if(error instanceof UserError) throw error;
+    if(signal.aborted) throw new UserError('模型响应超时，请检查服务或调大超时时间');
+    throw new UserError('无法连接模型服务，请检查地址、协议和网络。服务不跟随重定向');
+  }
+}
+
+export async function probe(connection:Model,key:string) {
+  const tools=[tool('check_connection','请将 status 填为 ok',{status:{type:'string',enum:['ok']}})];
+  const messages:Message[]=[{role:'user',content:'Call check_connection once with status "ok". After receiving its reply, output only the JSON object {"ok":true}.'}];
+  const first=await complete(connection,key,messages,tools);
+  const calls=first.message.tool_calls??[];
+  let valid=false;
+  try { valid=calls.length===1 && !!calls[0].id && calls[0].function.name==='check_connection' &&
+    JSON.parse(calls[0].function.arguments).status==='ok'; } catch {}
+  ensure(valid,'模型可达，但工具调用未通过。请选用支持 Chat Completions 工具调用的模型');
+  messages.push(first.message,{role:'tool',tool_call_id:calls[0].id,content:'{"status":"ok"}'});
+  const second=await complete(connection,key,messages,tools);
+  try { valid=parseJSON<{ok:boolean}>(second.message.content).ok===true; } catch { valid=false; }
+  ensure(valid,'工具调用成功，但模型未按要求返回 JSON');
+  return {tokens:first.tokens==null||second.tokens==null?null:first.tokens+second.tokens};
+}
+
+export function parseJSON<T=unknown>(text:string|null|undefined):T {
+  ensure(typeof text==="string","请返回 JSON 对象");
+  return JSON.parse(text.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
+}

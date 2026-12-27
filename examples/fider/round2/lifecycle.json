@@ -1,0 +1,1393 @@
+{
+  "format": "revision.v1",
+  "task": "lifecycle",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "84475a49ab2603deffc50d046d2b58b465e427b3423911e0e5f5e9bbb0c03469",
+  "inspection_digest": "c2c91aeaf738c1d8ece59108e67d120eed4a7f1dccc92f9a1b57badc0af13916",
+  "sources": {
+    "state": {
+      "repo": "site",
+      "path": "app/models/enum/tenant_status.go",
+      "start": 7,
+      "end": 26,
+      "anchor": "//TenantActive is the default status for most tenants"
+    },
+    "statefield": {
+      "repo": "site",
+      "path": "app/models/entity/tenant.go",
+      "start": 18,
+      "end": 42,
+      "anchor": "CNAME               string            `json:\"cname\"`"
+    },
+    "choose": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 34,
+      "end": 60,
+      "anchor": "if err != nil && errors.Cause(err) != app.ErrNotFound {"
+    },
+    "lock": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 152,
+      "end": 160,
+      "anchor": "func BlockLockedTenants() web.MiddlewareFunc {"
+    },
+    "newSite": {
+      "repo": "site",
+      "path": "app/models/cmd/tenant.go",
+      "start": 11,
+      "end": 17,
+      "anchor": "type CreateTenant struct {"
+    },
+    "cancelCmd": {
+      "repo": "site",
+      "path": "app/models/cmd/tenant.go",
+      "start": 89,
+      "end": 104,
+      "anchor": "type ScheduleTenantDeletion struct {"
+    },
+    "lookup": {
+      "repo": "site",
+      "path": "app/models/query/tenant.go",
+      "start": 74,
+      "end": 100,
+      "anchor": "type GetPendingSignUpVerification struct {"
+    },
+    "letter": {
+      "repo": "site",
+      "path": "views/email/signup_email.html",
+      "start": 1,
+      "end": 10,
+      "anchor": "{{define \"subject\"}}{{ \"email.signup_email.subject\" | translate }}{{end}}"
+    },
+    "dangerLetter": {
+      "repo": "site",
+      "path": "views/email/delete_account_requested.html",
+      "start": 1,
+      "end": 10,
+      "anchor": "{{define \"subject\"}}{{ translate \"email.delete_account_requested.subject\" (dict \"tenan"
+    },
+    "enLetter": {
+      "repo": "site",
+      "path": "locale/en/server.json",
+      "start": 73,
+      "end": 76,
+      "anchor": "\"email.delete_account_requested.subject\": \"Your Fider site {tenantName} is scheduled f"
+    },
+    "dFileView": {
+      "repo": "site",
+      "path": "app/handlers/images.go",
+      "start": 169,
+      "end": 195,
+      "anchor": "// ViewUploadedImage returns any uploaded image by given ID and size"
+    },
+    "dPublicImages": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 90,
+      "end": 106,
+      "anchor": "// Starting from this step, a Tenant is required"
+    },
+    "dFileSql": {
+      "repo": "site",
+      "path": "app/services/blob/sql/sql.go",
+      "start": 77,
+      "end": 99,
+      "anchor": "func getBlobByKey(ctx context.Context, q *query.GetBlobByKey) error {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.site",
+      "fields": {
+        "name": "反馈站点",
+        "identity": [
+          "站点 id；通过子域名或自定义域名进入"
+        ],
+        "attributes": [
+          "name、subdomain、status、locale、created_at。",
+          "新建时公开、邮件登录及订阅源启用，禁止索引，内容审核未开启，自定义域名、邀请文案及自定义样式等为空。",
+          "可带 scheduled_deletion_at。是否预约与能否使用是不同字段。",
+          "语言初值来自实例配置。创建时使用站名和子域名，站点编号由保存结果分配。",
+          "受写入限制的入口会对 Locked 返回 402。Disabled 在站点选择阶段就被跳过。这里不能推导出任意状态间都有可操作的切换。",
+          "删除时间和撤销键不随普通站点资料对外序列化。"
+        ],
+        "states": [
+          "待激活 Pending (2)",
+          "可用 Active (1)",
+          "锁定 Locked (3)",
+          "停用 Disabled (4)",
+          "已删除（记录清除）"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.verification",
+            "description": "邮件新站按站点、用途和验证键定位。"
+          },
+          {
+            "target_id": "host.lifecycle.o.owner",
+            "description": "管理员集合决定当前所有者。"
+          },
+          {
+            "target_id": "host.lifecycle.o.schedule",
+            "description": "每个站点最多一组当前删除时间、申请人和撤销键。"
+          }
+        ]
+      },
+      "refs": [
+        "persist",
+        "read",
+        "create",
+        "activate",
+        "purge",
+        "state",
+        "statefield",
+        "choose",
+        "lock",
+        "newSite",
+        "m_tenant_94_106",
+        "expired"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.mail",
+      "fields": {
+        "name": "建站和删除通知",
+        "identity": [
+          "收件人、站点与邮件用途"
+        ],
+        "attributes": [
+          "激活邮件包含专属站点链接，预约邮件含站点名、UTC 预约时间及撤销链接。",
+          "完成邮件携带站点名和子域名。",
+          "英语预约信的标题带站名，正文提示用户、帖子、评论和投票将被移除。确认建站邮件与预约邮件使用用途不同的链接。"
+        ],
+        "states": [
+          "待发送",
+          "向邮件服务发布"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.verification",
+            "description": "激活链接由当次验证键生成。"
+          },
+          {
+            "target_id": "host.lifecycle.o.schedule",
+            "description": "预约邮件指向当次撤销键。"
+          }
+        ]
+      },
+      "refs": [
+        "mail",
+        "request",
+        "complete",
+        "letter",
+        "dangerLetter",
+        "enLetter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.email",
+      "fields": {
+        "capability_id": "host.lifecycle.email",
+        "context_id": "host.lifecycle.c.first",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "Sign up → Name、Email → Confirm",
+        "before": "申请人尚未完成本站注册。",
+        "input": "姓名、邮箱、站名、必要时子域名和条款同意",
+        "action": "填写资料，点击 Confirm，单站刷新或多站跳至新站。",
+        "after": "创建待激活站点并排队发送激活邮件。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "接受申请",
+            "where": "浏览器",
+            "what": "单站点重新加载，多站点前往新站域名，保留原端口。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "姓名或邮箱缺失、条款或地址不满足",
+            "where": "建站表单",
+            "what": "收集服务错误，留在当前页。"
+          },
+          {
+            "outcome": "denied",
+            "when": "全局禁止创建",
+            "where": "创建请求",
+            "what": "找不到。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "create",
+            "detail": "写入初始设置和待激活状态。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "create",
+            "detail": "按本站创建注册验证信息。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "排队发送本站激活地址。"
+          },
+          {
+            "object_id": "host.lifecycle.o.application",
+            "access": "read",
+            "detail": "使用包含法律条款勾选在内的本次建站申请，提交时再次检查子域名。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.mode",
+          "host.lifecycle.r.who",
+          "host.lifecycle.r.name",
+          "host.lifecycle.r.address",
+          "host.lifecycle.r.legal",
+          "host.lifecycle.r.length",
+          "host.lifecycle.r.reserved",
+          "host.lifecycle.r.kind"
+        ]
+      },
+      "refs": [
+        "signup",
+        "send",
+        "form",
+        "action",
+        "inputs",
+        "identity",
+        "more",
+        "create",
+        "persist",
+        "email",
+        "mail",
+        "status",
+        "signupfields",
+        "letter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.resend",
+      "fields": {
+        "capability_id": "host.lifecycle.resend",
+        "context_id": "host.lifecycle.c.pending",
+        "object_id": "host.lifecycle.o.verification",
+        "entry": "待激活页的重发按钮",
+        "before": "本站处于待激活状态。",
+        "input": "当前站点最新未验证申请",
+        "action": "在待激活提示下点重发，等待按钮恢复。",
+        "after": "重发成功后以最新激活链接为准。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "请求成功",
+            "where": "页面",
+            "what": "提示 Verification email sent successfully! Please check your inbox."
+          },
+          {
+            "outcome": "denied",
+            "when": "距离创建时间不到 1 分钟",
+            "where": "页面",
+            "what": "显示剩余秒数。"
+          },
+          {
+            "outcome": "empty",
+            "when": "站点已激活，或取不到未验证注册记录",
+            "where": "重发响应",
+            "what": "404。页面只逐条显示有 errors 列表的错误，不保证显示详细原因。"
+          },
+          {
+            "outcome": "pending",
+            "when": "请求未完成",
+            "where": "重发按钮",
+            "what": "清掉上次提示，按钮禁用并显示 Resending...。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "read",
+            "detail": "查询本站最新未验证记录。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "update",
+            "detail": "把未过期的旧记录设为到期。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "create",
+            "detail": "使用原申请人信息另存 48 小时的新键。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "提交含新链接的通知。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.wait",
+          "host.lifecycle.r.replace",
+          "host.lifecycle.r.hold",
+          "host.lifecycle.r.spent"
+        ]
+      },
+      "refs": [
+        "pending",
+        "hint",
+        "btn",
+        "gate",
+        "actions",
+        "resend",
+        "throttle",
+        "again",
+        "newest",
+        "invalidate",
+        "mail",
+        "old",
+        "stored",
+        "query",
+        "expiredPage",
+        "trying",
+        "answered",
+        "letter",
+        "lookup"
+      ],
+      "gaps": [
+        "查库失败另走错误分支。重发提示只证明请求被接收。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.activate",
+      "fields": {
+        "capability_id": "host.lifecycle.activate",
+        "context_id": "host.lifecycle.c.pending",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "建站邮件的 /signup/verify 链接",
+        "before": "本站处于待激活状态。",
+        "input": "邮件中带键的本站链接",
+        "action": "打开激活链接，按本站验证记录激活并进入首页。",
+        "after": "管理员身份生效，站点变成 Active。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "注册链接有效",
+            "where": "浏览器",
+            "what": "设置用户登录身份，重定向本站。"
+          },
+          {
+            "outcome": "expired",
+            "when": "键已到期且站点仍待激活",
+            "where": "验证响应",
+            "what": "410。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "无匹配记录或已激活",
+            "where": "验证响应",
+            "what": "404。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "read",
+            "detail": "按站点及用途查找。"
+          },
+          {
+            "object_id": "host.lifecycle.o.verification",
+            "access": "update",
+            "detail": "成功或过期分支标记已验证。"
+          },
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "update",
+            "detail": "当前站点改为 Active。"
+          },
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "create",
+            "detail": "用验证资料注册管理员。"
+          },
+          {
+            "object_id": "host.lifecycle.o.company",
+            "access": "publish",
+            "detail": "启用同步时排队创建公司。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "consume",
+            "detail": "使用本次站点激活邮件中的链接和键。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.verify",
+          "host.lifecycle.r.public",
+          "host.lifecycle.r.spent"
+        ]
+      },
+      "refs": [
+        "gate",
+        "verify",
+        "valid",
+        "activate",
+        "h_common_131_161",
+        "mail",
+        "expiredPage",
+        "commit",
+        "stored",
+        "letter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.lifecycle.o.schedule",
+      "fields": {
+        "name": "删除预约",
+        "identity": [
+          "站点 id；邮件撤销使用当前撤销键"
+        ],
+        "attributes": [
+          "预约时间、申请人用户编号、撤销键。重新调度直接覆盖，撤销时三者一起清空。",
+          "页面按本地时间显示，预约邮件用 UTC。",
+          "清理前仍可能调整预约。邮件按键定位目标站点，返回页却使用当前请求基址，核对时应重开预约原站。"
+        ],
+        "states": [
+          "未预约",
+          "等待生效",
+          "到期待处理",
+          "已撤销"
+        ],
+        "associations": [
+          {
+            "target_id": "host.lifecycle.o.site",
+            "description": "从当前站点记录读取预约时间。"
+          },
+          {
+            "target_id": "host.lifecycle.o.owner",
+            "description": "保存申请人，完成通知重新查询届时所有者。"
+          }
+        ]
+      },
+      "refs": [
+        "write",
+        "clear",
+        "expired",
+        "undo",
+        "request",
+        "key",
+        "endPage",
+        "notice",
+        "cancelCmd",
+        "lookup",
+        "dangerLetter",
+        "enLetter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.schedule",
+      "fields": {
+        "capability_id": "host.lifecycle.schedule",
+        "context_id": "host.lifecycle.c.owner",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "Danger Zone → I understand, delete this fider board",
+        "before": "本人为当前所有者。",
+        "input": "与当前子域名完全相同的确认文本",
+        "action": "打开删除弹窗，核对范围与确认词，输入子域名并点 Yes, delete this fider board.",
+        "after": "服务返回预约时间，尚未清理。 预约信列出 UTC 日期（精确到分钟）以及 Cancel the scheduled deletion 链接。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "申请成功",
+            "where": "页面",
+            "what": "弹窗关闭，显示计时提示及预约时间。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "子域名不一致",
+            "where": "弹窗或接口",
+            "what": "按钮禁用；直接传错返回 400。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "点击 Cancel",
+            "where": "弹窗",
+            "what": "关闭并清空输入。"
+          },
+          {
+            "outcome": "failure",
+            "when": "服务返回非成功",
+            "where": "提示",
+            "what": "Failed to schedule deletion. Please try again later."
+          },
+          {
+            "outcome": "denied",
+            "when": "不是当前所有者",
+            "where": "服务",
+            "what": "重新核对本人后返回 403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.owner",
+            "access": "read",
+            "detail": "再次核对所有者。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "update",
+            "detail": "设置或替换站点的当前预约。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "publish",
+            "detail": "提交带 UTC 时间和撤销链接的邮件。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.owner",
+          "host.lifecycle.r.confirm",
+          "host.lifecycle.r.time"
+        ]
+      },
+      "refs": [
+        "admin",
+        "popup",
+        "confirm",
+        "block",
+        "actions",
+        "danger",
+        "permission",
+        "plan",
+        "write",
+        "request",
+        "cancelCmd",
+        "dangerLetter",
+        "enLetter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.lifecycle.r.link",
+      "fields": {
+        "subject": "邮件撤销",
+        "layer": "路由与服务",
+        "when": "持有可解析的撤销链接",
+        "effect": "找到对应键则取消该站点预约。空键、无效键或查询未成功也会跳转，不能靠跳转判成败。 邮件提示定时删除前撤销。服务按当前键查询，无独立的到期比较。清理任务另查时间已到的预约。"
+      },
+      "refs": [
+        "root",
+        "resolve",
+        "key",
+        "clear",
+        "expired",
+        "lookup",
+        "dangerLetter",
+        "enLetter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.restore",
+      "fields": {
+        "capability_id": "host.lifecycle.restore",
+        "context_id": "host.lifecycle.c.link",
+        "object_id": "host.lifecycle.o.schedule",
+        "entry": "删除预约邮件 → Cancel the scheduled deletion",
+        "before": "已获得预约邮件。",
+        "input": "邮件中的 k 参数",
+        "action": "预约处理前打开撤销链接。之后以管理员身份回到本站重查。",
+        "after": "匹配则清空预约，跳转管理页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "匹配当前预约且清除成功",
+            "where": "浏览器",
+            "what": "跳到 /admin/danger-zone。"
+          },
+          {
+            "outcome": "empty",
+            "when": "键为空、已换或未查到",
+            "where": "浏览器",
+            "what": "也跳到管理页，不能据此确认已撤销。"
+          },
+          {
+            "outcome": "failure",
+            "when": "找到记录但撤销处理出错",
+            "where": "响应",
+            "what": "处理失败。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "read",
+            "detail": "按撤销键找目标站点。"
+          },
+          {
+            "object_id": "host.lifecycle.o.schedule",
+            "access": "update",
+            "detail": "仅在匹配且执行成功时清空预约。"
+          },
+          {
+            "object_id": "host.lifecycle.o.mail",
+            "access": "consume",
+            "detail": "使用预约邮件内本站撤销地址及键，不使用激活键。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.scope",
+          "host.lifecycle.r.link"
+        ]
+      },
+      "refs": [
+        "root",
+        "request",
+        "resolve",
+        "key",
+        "clear",
+        "admin",
+        "expired",
+        "lookup",
+        "cancelCmd",
+        "dangerLetter",
+        "enLetter"
+      ],
+      "gaps": [
+        "页面回查需要管理员身份，不能保证已开始清理后还能撤销。",
+        "若删除任务已取走到期的站点，无法保证此时的撤销能阻止正在进行的清理。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.lifecycle.b.absent",
+      "fields": {
+        "capability_id": "host.lifecycle.purge",
+        "context_id": "host.lifecycle.c.worker",
+        "object_id": "host.lifecycle.o.site",
+        "entry": "到期清理任务",
+        "before": "预约时间已到。",
+        "input": "原站点域名",
+        "action": "清理后访问未被重新占用的多站点地址。",
+        "after": "核对原站点无法按域名找到。",
+        "observations": [
+          {
+            "outcome": "empty",
+            "when": "无新绑定且服务按多站点处理",
+            "where": "地址",
+            "what": "找不到站点。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.lifecycle.o.site",
+            "access": "read",
+            "detail": "按多站点域名重新查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.lifecycle.r.remove"
+        ]
+      },
+      "refs": [
+        "purge",
+        "read",
+        "m_tenant_76_89",
+        "choose",
+        "statefield"
+      ],
+      "gaps": [
+        "只有页面不可访问，无法证实每个外部文件都已清理。",
+        "停用站点也可能未被选择，404 不能单独证明记录已物理清除。"
+      ]
+    },
+    {
+      "dimension": "relations",
+      "id": "host.lifecycle.after.missing_blob",
+      "fields": {
+        "from_id": "host.lifecycle.backup",
+        "to_id": "host.discussion.viewimage",
+        "kind": "回查",
+        "reason": "若 ZIP 中存在图片附件记录但没有同键文件，可在同一站点按该键查图片，分辨归档缺件与当前也无法读取。"
+      },
+      "refs": [
+        "inside",
+        "attach",
+        "binary",
+        "dPublicImages",
+        "dFileView",
+        "dFileSql"
+      ],
+      "gaps": [
+        "需要持有归档内真实图片的文件键，取原图不带尺寸。不能由当前状态反推下载时刻。"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.lifecycle.activate_site",
+      "goal": "从检查子域名到用激活邮件首次进入新站",
+      "start": "多站点允许建站，申请人打开注册页。",
+      "end": "在新站用激活链接建立管理员身份，再打开同域首页。",
+      "gaps": [
+        "需实际收到外部邮件。未把首页可访问本身当作管理员身份的充分证明。"
+      ],
+      "steps": [
+        {
+          "step_id": "enter",
+          "behavior_id": "host.lifecycle.b.entry",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "candidate",
+              "when": "选择邮件方式并输入拟用子域名。",
+              "refs": [
+                "form",
+                "checkui"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "candidate",
+          "behavior_id": "host.lifecycle.b.availability",
+          "needs": [],
+          "provides": [
+            "候选子域名"
+          ],
+          "next": [
+            {
+              "to_step": "create",
+              "when": "提示可用后补齐其他资料。",
+              "refs": [
+                "form",
+                "send",
+                "checkui"
+              ]
+            },
+            {
+              "to_step": "candidate",
+              "when": "格式不合规则，改名后再查。",
+              "refs": [
+                "sub",
+                "checkui",
+                "form"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "candidate",
+              "when": "已占用时另填名称。",
+              "refs": [
+                "reserved",
+                "checkui",
+                "form"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "create",
+          "behavior_id": "host.lifecycle.b.email",
+          "needs": [
+            "候选子域名"
+          ],
+          "provides": [
+            "新站地址",
+            "申请邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "pending",
+              "when": "创建成功并跳转至新站。",
+              "refs": [
+                "send",
+                "create",
+                "email",
+                "gate"
+              ]
+            },
+            {
+              "to_step": "candidate",
+              "when": "申请错误时保留在表单，修正名称或资料。",
+              "refs": [
+                "send",
+                "form",
+                "more"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "lost",
+              "when": "提交时已禁止建站。",
+              "refs": [
+                "create",
+                "status",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "pending",
+          "behavior_id": "host.lifecycle.b.pending",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "verify",
+              "when": "从申请邮箱打开对应站点的验证链接。",
+              "refs": [
+                "hint",
+                "mail",
+                "verify"
+              ]
+            },
+            {
+              "to_step": "wait",
+              "when": "信件仍未收到，页面提示待激活，先核对收件箱和重发入口。",
+              "refs": [
+                "m_tenant_94_106",
+                "hint",
+                "btn"
+              ],
+              "exception": {
+                "observation": 0,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "verify",
+          "behavior_id": "host.lifecycle.b.activate",
+          "needs": [
+            "新站地址",
+            "申请邮箱"
+          ],
+          "provides": [
+            "已激活管理员"
+          ],
+          "next": [
+            {
+              "to_step": "enterSite",
+              "when": "激活后自带登录身份跳转。",
+              "refs": [
+                "verify",
+                "root",
+                "read",
+                "auth"
+              ]
+            },
+            {
+              "to_step": "lost",
+              "when": "无匹配记录或重复访问已激活站点，停止按原链接激活。",
+              "refs": [
+                "verify",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "enterSite",
+          "behavior_id": "host.lifecycle.b.revisit",
+          "needs": [
+            "新站地址",
+            "已激活管理员"
+          ],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "wait",
+              "when": "仍显示待激活提示，回到收信环节。",
+              "refs": [
+                "gate",
+                "hint",
+                "m_tenant_94_106"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lost",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "wait",
+          "behavior_id": "host.lifecycle.b.pending",
+          "needs": [
+            "新站地址"
+          ],
+          "provides": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "host.lifecycle.via_panel",
+      "goal": "通过管理页撤销本站预约并核对清空结果",
+      "start": "所有者打开尚未预约的托管站点。",
+      "end": "管理页直接撤销并重新读取。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "start",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [],
+          "provides": [
+            "本站地址",
+            "子域名"
+          ],
+          "next": [
+            {
+              "to_step": "request",
+              "when": "本人是所有者，当前没有预约。",
+              "refs": [
+                "owner",
+                "danger",
+                "block",
+                "confirm"
+              ]
+            },
+            {
+              "to_step": "end",
+              "when": "其他管理员只能看提示，退出删除操作并核实当前站点。",
+              "refs": [
+                "danger",
+                "owner",
+                "warning",
+                "block"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "查询所有者时未找到有效管理员，核对未找到响应，不能继续申请。",
+              "refs": [
+                "owner",
+                "danger",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "request",
+          "behavior_id": "host.lifecycle.b.schedule",
+          "needs": [
+            "本站地址",
+            "子域名"
+          ],
+          "provides": [
+            "预约时间"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "看到预约时间后选择 Cancel deletion。",
+              "refs": [
+                "popup",
+                "undo",
+                "actions",
+                "cancel"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.lifecycle.b.cancel",
+          "needs": [
+            "本站地址",
+            "预约时间"
+          ],
+          "provides": [
+            "撤销后时间为空"
+          ],
+          "next": [
+            {
+              "to_step": "load",
+              "when": "操作返回成功后重开管理页。",
+              "refs": [
+                "undo",
+                "cancel",
+                "clear",
+                "danger"
+              ]
+            },
+            {
+              "to_step": "apply",
+              "when": "撤销失败，按页面提示稍后重试。",
+              "refs": [
+                "undo",
+                "actions"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "提交撤销时已不再是所有者，核实服务拒绝反馈。",
+              "refs": [
+                "cancel",
+                "expiredPage"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "load",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址"
+          ],
+          "provides": [
+            "管理页预约状态"
+          ],
+          "next": [
+            {
+              "to_step": "view",
+              "when": "核对该站点重新加载时的预约状态。",
+              "refs": [
+                "danger",
+                "undo",
+                "block"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "view",
+          "behavior_id": "host.lifecycle.b.owner",
+          "needs": [
+            "本站地址",
+            "管理页预约状态",
+            "撤销后时间为空"
+          ],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "end",
+          "behavior_id": "host.operations.b.tenant",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "apply",
+        "read": "load",
+        "observe": "view",
+        "scope": [
+          "本站地址"
+        ],
+        "compare": [
+          "撤销后时间为空"
+        ],
+        "link": "预约按当前站点写入或清除。邮件链接按当前撤销键找到该站，随后以管理员身份重读同一站点的预约时间。",
+        "ambiguity": "重定向或页面本地状态不足以确认。先确认原预约存在，排除其他人撤销、重新调度和旧邮件影响。",
+        "refs": {
+          "write": [
+            "cancel",
+            "clear"
+          ],
+          "read": [
+            "read",
+            "danger"
+          ],
+          "observe": [
+            "undo",
+            "block"
+          ],
+          "link": [
+            "request",
+            "key",
+            "danger",
+            "read"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.lifecycle.exports",
+      "goal": "核对同站点的帖子表与附件下载范围",
+      "start": "管理员从 Site Settings 打开 Export，保留待查帖号。",
+      "end": "区分 CSV 无行、归档中数据存在但缺文件、完全下载失败。",
+      "steps": [
+        {
+          "step_id": "csv",
+          "behavior_id": "host.lifecycle.b.csv",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "row",
+              "when": "成功下载到有记录的表格。",
+              "refs": [
+                "csv",
+                "values",
+                "header"
+              ]
+            },
+            {
+              "to_step": "row",
+              "when": "实际只有表头，先核实列和状态条件。",
+              "refs": [
+                "header",
+                "values",
+                "allView"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "取帖子或转换数据失败，查看本次下载请求。",
+              "refs": [
+                "csv",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "row",
+          "behavior_id": "host.lifecycle.b.columns",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "zip",
+              "when": "需核对附件或更多表数据，返回 Export 选择另一下载。",
+              "refs": [
+                "values",
+                "export",
+                "inside"
+              ]
+            },
+            {
+              "to_step": "zip",
+              "when": "无行时若仍需核对，换用同一站点的表数据查找。",
+              "refs": [
+                "header",
+                "allView",
+                "raw",
+                "export"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "zip",
+          "behavior_id": "host.lifecycle.b.backup",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "files",
+              "when": "取得归档，检查归档内容。",
+              "refs": [
+                "zip",
+                "binary",
+                "json"
+              ]
+            },
+            {
+              "to_step": "files",
+              "when": "虽有归档，文件清单却可能被截断，转而核对关联。",
+              "refs": [
+                "inside",
+                "blobS3",
+                "wrap"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "recover"
+              }
+            },
+            {
+              "to_step": "error",
+              "when": "打包失败，查看错误而不沿用上一次的文件。",
+              "refs": [
+                "zip",
+                "genericError"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "files",
+          "behavior_id": "host.lifecycle.b.contents",
+          "needs": [],
+          "provides": [],
+          "next": [
+            {
+              "to_step": "image",
+              "when": "已找到具体的图片附件行但归档缺少对应独立文件，从记录取 attachment_bkey，留在本站单独请求原图。",
+              "refs": [
+                "attach",
+                "inside",
+                "binary",
+                "dPublicImages",
+                "dFileView"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "recover"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "error",
+          "behavior_id": "host.operations.b.errors",
+          "needs": [],
+          "provides": [],
+          "next": []
+        },
+        {
+          "step_id": "image",
+          "behavior_id": "host.discussion.act_image",
+          "needs": [],
+          "provides": [],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "下载作用域和时刻不同。静态行为无法证明当前实际数据及外部文件是否一致。",
+        "归档内若连图片键都没有则停止。该查询只能核对文件当下能否取得，不能修复历史备份。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-06458c08c3d3b814",
+        "Q-6dc703316baf6559",
+        "Q-7515243cf5681dbd",
+        "Q-16509f5a690b994e",
+        "Q-2c44221f39fb9516",
+        "Q-301cec59847c110f",
+        "Q-320c7d66934c1de3",
+        "Q-e79dfcd366f4dae6",
+        "Q-f35cb9d49d608e23"
+      ],
+      "ids": [
+        "host.lifecycle.o.site",
+        "host.lifecycle.o.mail",
+        "host.lifecycle.b.email",
+        "host.lifecycle.b.resend",
+        "host.lifecycle.b.activate",
+        "host.lifecycle.o.schedule",
+        "host.lifecycle.b.schedule",
+        "host.lifecycle.r.link",
+        "host.lifecycle.b.restore",
+        "host.lifecycle.b.absent"
+      ],
+      "reason": "沿站点状态、预约字段和两种邮件模板，明确停用、删除、待激活与凭键撤销的边界。"
+    },
+    {
+      "tickets": [
+        "Q-2f6fd09512bfb44f",
+        "Q-7bd81e6d6ad7c22a"
+      ],
+      "ids": [
+        "host.lifecycle.via_panel",
+        "host.lifecycle.activate_site"
+      ],
+      "reason": "核对待激活仍未收信和管理员未找到分支，不使用尚未取得的验证凭据或预约。"
+    },
+    {
+      "tickets": [
+        "Q-c1546dad7f53f41f",
+        "Q-f51e0836350e81a1",
+        "Q-35a6f774453d6b93"
+      ],
+      "ids": [
+        "host.lifecycle.after.missing_blob",
+        "host.lifecycle.exports"
+      ],
+      "reason": "用同站点已取得的附件行反查原图入口，保留下载后文件被更改、移除或当前不可读的限制。"
+    }
+  ]
+}

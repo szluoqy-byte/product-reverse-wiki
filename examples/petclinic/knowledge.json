@@ -1,0 +1,785 @@
+{
+  "format": "product-wiki.v0.2",
+  "snapshot_id": "petclinic-analysis-01",
+  "build_id": "petclinic-manual-02",
+  "evidence_file": "evidence.json",
+  "scope": "手工静态样例，覆盖已有宠物的新增就诊主流程和部分分支。编辑仅盘点。按仓内示例配置推断。",
+  "gaps": [
+    "未核实共同发布版本、实际账号和运行情况",
+    "未接入正式需求或历史用例，不能推定预期或历史覆盖"
+  ],
+  "capabilities": [
+    {
+      "id": "owner.find",
+      "domain": "主人管理",
+      "feature_path": [
+        "主人查询"
+      ],
+      "name": "查找主人",
+      "aliases": [
+        "搜索宠物主人"
+      ],
+      "entries": [
+        "Owners → Search"
+      ],
+      "depth": "detailed",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "owner.view",
+      "domain": "主人管理",
+      "feature_path": [
+        "主人查询"
+      ],
+      "name": "查看主人详情",
+      "aliases": [
+        "查看名下宠物"
+      ],
+      "entries": [
+        "Owners 搜索结果中的姓名"
+      ],
+      "depth": "detailed",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E33"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "visit.create",
+      "domain": "就诊管理",
+      "feature_path": [
+        "就诊记录"
+      ],
+      "name": "新增就诊",
+      "aliases": [
+        "新增就诊记录",
+        "登记就诊"
+      ],
+      "entries": [
+        "主人详情 → Pets and Visits → 目标宠物 → Add Visit"
+      ],
+      "depth": "detailed",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E27"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "visit.view",
+      "domain": "就诊管理",
+      "feature_path": [
+        "就诊记录"
+      ],
+      "name": "查看就诊列表",
+      "aliases": [
+        "回查就诊"
+      ],
+      "entries": [
+        "主人详情 → 目标宠物的就诊列表"
+      ],
+      "depth": "detailed",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E30"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "visit.edit",
+      "domain": "就诊管理",
+      "feature_path": [
+        "就诊记录"
+      ],
+      "name": "编辑就诊",
+      "aliases": [
+        "修改就诊"
+      ],
+      "entries": [
+        "就诊记录行 → Edit Visit"
+      ],
+      "depth": "inventory",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E30",
+        "E35"
+      ],
+      "gaps": []
+    }
+  ],
+  "contexts": [
+    {
+      "id": "CTX.pet",
+      "actor": "可使用主人详情和新增就诊入口的操作人员",
+      "configuration": [
+        "可访问本例的 Web 端和对应服务"
+      ],
+      "prerequisites": [
+        "已有一名可按姓氏找到的主人，且名下有可区分的宠物"
+      ],
+      "preparation": [
+        "准备该主人姓氏、完整姓名及目标宠物名称",
+        "为本次描述选择易核对的非空文本，核对原有列表，避免与旧记录混淆"
+      ],
+      "basis": "inferred",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23",
+        "E26",
+        "E27",
+        "E30"
+      ],
+      "gaps": [
+        "实际角色名与账号待确认",
+        "样例未还原前置数据的创建流程"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj.owner",
+      "name": "主人",
+      "identity": [
+        "ownerId",
+        "姓名辅助定位"
+      ],
+      "states": [],
+      "basis": "inferred",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E31",
+        "E33"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "obj.pet",
+      "name": "宠物",
+      "identity": [
+        "ownerId",
+        "petId",
+        "名称辅助定位"
+      ],
+      "states": [],
+      "basis": "inferred",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24",
+        "E26"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "obj.visit",
+      "name": "就诊记录",
+      "identity": [
+        "宠物关联",
+        "visit.id",
+        "日期与描述辅助核对"
+      ],
+      "states": [],
+      "basis": "inferred",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E23",
+        "E30"
+      ],
+      "gaps": [
+        "未提取到独立的业务状态枚举，描述不保证唯一"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.date.ui",
+      "subject": "Date",
+      "layer": "UI",
+      "when": "新增或编辑表单校验",
+      "effect": "日期必填。",
+      "basis": "direct",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "gaps": [],
+      "field": {
+        "field_id": "visit.date",
+        "value_type": "date",
+        "required": true
+      }
+    },
+    {
+      "id": "rule.desc.ui",
+      "subject": "Description",
+      "layer": "UI",
+      "when": "新增表单校验",
+      "effect": "描述必填，长度 1–255，纯空白不合格。",
+      "basis": "direct",
+      "evidence_ids": [
+        "E1",
+        "E27",
+        "E28"
+      ],
+      "gaps": [],
+      "field": {
+        "field_id": "visit.description",
+        "value_type": "string",
+        "required": true,
+        "allow_blank": false,
+        "min_length": 1,
+        "max_length": 255
+      }
+    },
+    {
+      "id": "rule.submit",
+      "subject": "Add Visit",
+      "layer": "UI",
+      "when": "新增表单无效",
+      "effect": "提交按钮禁用。",
+      "basis": "direct",
+      "evidence_ids": [
+        "E3",
+        "E27"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rule.date.api",
+      "subject": "VisitFields.date",
+      "layer": "API contract",
+      "when": "嵌套新增或编辑请求使用 VisitFields",
+      "effect": "契约要求包含 date，格式为 date。",
+      "basis": "direct",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E36"
+      ],
+      "gaps": [
+        "缺失或显式为空时的实际处理未观测"
+      ],
+      "field": {
+        "field_id": "visit.date",
+        "value_type": "string",
+        "format": "date",
+        "required": true
+      }
+    },
+    {
+      "id": "rule.date.new",
+      "subject": "Date",
+      "layer": "UI",
+      "when": "打开新增表单",
+      "effect": "日期初值为空。",
+      "field": {
+        "field_id": "visit.date",
+        "initial_value": null
+      },
+      "basis": "direct",
+      "evidence_ids": [
+        "E2"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rule.desc.new",
+      "subject": "Description",
+      "layer": "UI",
+      "when": "打开新增表单",
+      "effect": "描述初值为空字符串。",
+      "field": {
+        "field_id": "visit.description",
+        "initial_value": ""
+      },
+      "basis": "direct",
+      "evidence_ids": [
+        "E2"
+      ],
+      "gaps": []
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "B.search",
+      "capability_id": "owner.find",
+      "context_id": "CTX.pet",
+      "object_id": "obj.owner",
+      "entry": "Owners → Search",
+      "before": "已有主人姓氏",
+      "input": "Last name 填入姓氏",
+      "action": "点击 Find Owner",
+      "rule_ids": [],
+      "observations": [
+        {
+          "where": "Owners",
+          "when": "有匹配数据时",
+          "what": "结果列表显示主人姓名链接和名下宠物"
+        }
+      ],
+      "after": "可选择目标主人",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E19",
+        "E20",
+        "E21",
+        "E33",
+        "E34"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "B.owner",
+      "capability_id": "owner.view",
+      "context_id": "CTX.pet",
+      "object_id": "obj.owner",
+      "entry": "主人搜索结果",
+      "before": "已找到目标主人",
+      "input": "按姓名和宠物信息核对目标行",
+      "action": "点击主人姓名",
+      "rule_ids": [],
+      "observations": [
+        {
+          "where": "主人详情",
+          "when": "对应主人加载成功且有宠物",
+          "what": "Pets and Visits 展示名下宠物"
+        }
+      ],
+      "after": "可选择目标宠物",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E31",
+        "E33"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "B.open",
+      "capability_id": "visit.create",
+      "context_id": "CTX.pet",
+      "object_id": "obj.pet",
+      "entry": "Pets and Visits",
+      "before": "目标宠物可见",
+      "input": "选择目标宠物所在行",
+      "action": "点击该行 Add Visit",
+      "rule_ids": [
+        "rule.date.new",
+        "rule.desc.new"
+      ],
+      "observations": [
+        {
+          "where": "New Visit",
+          "when": "宠物与主人加载成功",
+          "what": "可核对宠物与主人。初始日期为空，描述为空字符串"
+        }
+      ],
+      "after": "待录入就诊",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E2",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E34"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "B.empty",
+      "capability_id": "visit.create",
+      "context_id": "CTX.pet",
+      "object_id": "obj.visit",
+      "entry": "New Visit",
+      "before": "已打开新增页",
+      "input": "Description 为有效非空文本，Date 为空",
+      "action": "查看 Add Visit 是否可用",
+      "rule_ids": [
+        "rule.date.ui",
+        "rule.desc.ui",
+        "rule.submit"
+      ],
+      "observations": [
+        {
+          "where": "New Visit",
+          "when": "缺少日期导致表单无效",
+          "what": "提交按钮禁用"
+        },
+        {
+          "where": "Date 字段",
+          "when": "已修改且存在必填错误",
+          "what": "有必填提示分支"
+        }
+      ],
+      "after": "仍在录入，无法通过该按钮提交",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E12",
+        "E27"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "B.submit",
+      "capability_id": "visit.create",
+      "context_id": "CTX.pet",
+      "object_id": "obj.visit",
+      "entry": "New Visit",
+      "before": "目标宠物已选定，表单有效",
+      "input": "Date 选择有效日期，Description 填入易核对的有效文本",
+      "action": "点击表单下方的 Add Visit",
+      "rule_ids": [
+        "rule.date.ui",
+        "rule.desc.ui",
+        "rule.submit"
+      ],
+      "observations": [
+        {
+          "where": "页面导航",
+          "when": "请求正常返回",
+          "what": "前端触发返回对应主人详情"
+        }
+      ],
+      "after": "待核对该宠物的就诊列表",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E4",
+        "E17",
+        "E27",
+        "E29"
+      ],
+      "gaps": [
+        "返回详情本身不能证明记录已可查"
+      ]
+    },
+    {
+      "id": "B.error",
+      "capability_id": "visit.create",
+      "context_id": "CTX.pet",
+      "object_id": "obj.visit",
+      "entry": "New Visit",
+      "before": "目标宠物已选定，新增表单有效",
+      "input": "合规日期和描述。此分支对应提交进入请求异常处理",
+      "action": "点击表单下方的 Add Visit，查看新增页反馈",
+      "rule_ids": [
+        "rule.date.ui",
+        "rule.desc.ui",
+        "rule.submit"
+      ],
+      "observations": [
+        {
+          "where": "New Visit 警告区域",
+          "when": "存在可展示的错误消息",
+          "what": "显示提交错误信息"
+        }
+      ],
+      "after": "提交异常，记录最终状态未核实",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E4",
+        "E27",
+        "E29",
+        "E32",
+        "E17"
+      ],
+      "gaps": [
+        "消息依赖响应，不指定固定文案或记录是否写入"
+      ]
+    },
+    {
+      "id": "B.read",
+      "capability_id": "visit.view",
+      "context_id": "CTX.pet",
+      "object_id": "obj.visit",
+      "entry": "主人详情 → 对应宠物",
+      "before": "主人详情已加载",
+      "input": "沿原主人与宠物，按本次日期、描述或可用的业务标识定位",
+      "action": "核对目标宠物下的就诊记录",
+      "rule_ids": [],
+      "observations": [
+        {
+          "where": "目标宠物的就诊列表",
+          "when": "查询结果包含记录",
+          "what": "列表逐行展示 Visit Date 和 Description"
+        },
+        {
+          "where": "就诊列表",
+          "when": "列表为空",
+          "what": "显示空态"
+        }
+      ],
+      "after": "可按查得的内容核对记录",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E30",
+        "E31"
+      ],
+      "gaps": [
+        "仅确认已有就诊列表能展示日期和描述，未核实本次记录是否出现、刷新时机或重复描述的识别方式"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "L.ui",
+      "from_id": "visit.create",
+      "to_id": "visit.edit",
+      "kind": "shared_rule",
+      "reason": "两种表单共用日期必填规则，改变新增校验时需核对编辑是否仍按原条件办理。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "L.api",
+      "from_id": "X.add",
+      "to_id": "visit.edit",
+      "kind": "shared_contract",
+      "reason": "嵌套新增与编辑请求均使用 VisitFields，需确认各自的日期约定。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E36",
+        "E37"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "L.read",
+      "from_id": "visit.create",
+      "to_id": "visit.view",
+      "kind": "data_consumer",
+      "reason": "就诊列表展示日期和描述，可用于回查新增记录。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E4",
+        "E22",
+        "E23",
+        "E27",
+        "E30"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "L.pre",
+      "from_id": "owner.view",
+      "to_id": "visit.create",
+      "kind": "prerequisite",
+      "reason": "此入口依赖主人详情中有可选择的宠物。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "gaps": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "X.add",
+      "behavior_id": "B.submit",
+      "sender": "新增就诊页面",
+      "receiver": "就诊服务",
+      "operation": "POST /owners/{ownerId}/pets/{petId}/visits",
+      "mode": "sync",
+      "correlation": [
+        "ownerId",
+        "petId"
+      ],
+      "mapping": [
+        "宠物归属 → ownerId",
+        "所选宠物 → petId",
+        "Date → date，按 YYYY-MM-DD 提交",
+        "Description → description"
+      ],
+      "rule_ids": [
+        "rule.date.api"
+      ],
+      "result": "契约成功响应为 201，另有 404 声明。页面单独核对就诊结果。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E13",
+        "E14",
+        "E17",
+        "E18"
+      ],
+      "gaps": [
+        "假设使用样例 API 基址且无其他路径改写",
+        "404 的具体产生路径未完整定位"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "J.create",
+      "goal": "为已有宠物录入并回查就诊",
+      "start": "可访问主人搜索，已知主人和宠物",
+      "steps": [
+        {
+          "step_id": "S1",
+          "behavior_id": "B.search",
+          "carry": [
+            "主人姓氏"
+          ],
+          "next": [
+            {
+              "when": "找到目标主人",
+              "to_step": "S2"
+            }
+          ]
+        },
+        {
+          "step_id": "S2",
+          "behavior_id": "B.owner",
+          "carry": [
+            "目标主人"
+          ],
+          "next": [
+            {
+              "when": "名下有可选宠物",
+              "to_step": "S3"
+            }
+          ]
+        },
+        {
+          "step_id": "S3",
+          "behavior_id": "B.open",
+          "carry": [
+            "目标主人",
+            "目标宠物"
+          ],
+          "next": [
+            {
+              "when": "日期为空且描述有效",
+              "to_step": "S4"
+            },
+            {
+              "when": "输入有效，提交走正常返回分支",
+              "to_step": "S5"
+            },
+            {
+              "when": "输入有效，提交进入错误分支",
+              "to_step": "S6"
+            }
+          ]
+        },
+        {
+          "step_id": "S4",
+          "behavior_id": "B.empty",
+          "carry": [
+            "目标宠物"
+          ],
+          "next": [
+            {
+              "when": "补齐有效数据且请求正常返回",
+              "to_step": "S5"
+            },
+            {
+              "when": "补齐有效数据后提交进入错误分支",
+              "to_step": "S6"
+            }
+          ]
+        },
+        {
+          "step_id": "S5",
+          "behavior_id": "B.submit",
+          "carry": [
+            "目标宠物",
+            "日期",
+            "描述"
+          ],
+          "next": [
+            {
+              "when": "返回对应主人详情且数据已加载",
+              "to_step": "S7"
+            }
+          ]
+        },
+        {
+          "step_id": "S6",
+          "behavior_id": "B.error",
+          "carry": [
+            "目标宠物",
+            "提交错误信息"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "S7",
+          "behavior_id": "B.read",
+          "carry": [
+            "原主人",
+            "目标宠物",
+            "本次日期和描述"
+          ],
+          "next": []
+        }
+      ],
+      "end": "回查同一宠物的就诊列表并核对记录，或在提交异常时保留未确认状态。",
+      "basis": "inferred",
+      "evidence_ids": [
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E29",
+        "E30",
+        "E31"
+      ],
+      "gaps": [
+        "这是条件路径，尚未执行验证。"
+      ]
+    }
+  ]
+}

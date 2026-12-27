@@ -1,0 +1,7165 @@
+{
+  "format": "semantic.v1",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "sources": {
+    "verifyRoutes": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 119,
+      "end": 125,
+      "anchor": "r.Get(\"/signin\", handlers.SignInPage())"
+    },
+    "privateSite": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 137,
+      "end": 138,
+      "anchor": "// Block if it's private tenant with unauthenticated user"
+    },
+    "sessionRoutes": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 145,
+      "end": 160,
+      "anchor": "ui := r.Group()"
+    },
+    "menuRoutes": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 163,
+      "end": 175,
+      "anchor": "// From this step, only Collaborators and Administrators are allowed"
+    },
+    "onlyAdmin": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 188,
+      "end": 189,
+      "anchor": "// From this step, only Administrators are allowed"
+    },
+    "writeRoutes": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 217,
+      "end": 221,
+      "anchor": "ui.Post(\"/_api/admin/roles/:role/users\", handlers.ChangeUserRole())"
+    },
+    "tagRoute": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 237,
+      "end": 241,
+      "anchor": "publicApi.Get(\"/api/v1/tags\", apiv1.ListTags())"
+    },
+    "staffRoutes": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 268,
+      "end": 278,
+      "anchor": "// Operations used to manage a site"
+    },
+    "accountRoute": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 295,
+      "end": 303,
+      "anchor": "// Operations used to manage a site"
+    },
+    "auth": {
+      "repo": "site",
+      "path": "app/middlewares/auth.go",
+      "start": 8,
+      "end": 33,
+      "anchor": "// IsAuthenticated blocks non-authenticated requests"
+    },
+    "private": {
+      "repo": "site",
+      "path": "app/middlewares/tenant.go",
+      "start": 109,
+      "end": 134,
+      "anchor": "// CheckTenantPrivacy blocks requests of unauthenticated users for private tenants"
+    },
+    "commit": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 123,
+      "end": 151,
+      "anchor": "// Commit everything that is pending on current context"
+    },
+    "bind": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 181,
+      "end": 200,
+      "anchor": "func (c *Context) BindTo(i actions.Actionable) *validate.Result {"
+    },
+    "access": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 225,
+      "end": 249,
+      "anchor": "// Unauthorized returns a 401 error response"
+    },
+    "errorPage": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 251,
+      "end": 271,
+      "anchor": "// NotFound returns a 404 error page"
+    },
+    "failure": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 273,
+      "end": 294,
+      "anchor": "// Failure returns a 500 page"
+    },
+    "validation": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 296,
+      "end": 309,
+      "anchor": "// HandleValidation handles given validation result property to return 400 or 500"
+    },
+    "codes": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 318,
+      "end": 325,
+      "anchor": "// Ok returns 200 OK with JSON result"
+    },
+    "pageNum": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 409,
+      "end": 424,
+      "anchor": "func (c *Context) QueryParam(key string) string {"
+    },
+    "rolesQS": {
+      "repo": "site",
+      "path": "app/pkg/web/context.go",
+      "start": 438,
+      "end": 445,
+      "anchor": "// QueryParamAsArray returns querystring parameter for given key as an array"
+    },
+    "roleBinder": {
+      "repo": "site",
+      "path": "app/pkg/web/binder.go",
+      "start": 55,
+      "end": 79,
+      "anchor": "func (b *DefaultBinder) bindRoute(idx int, target reflect.Value, targetType reflect.Ty"
+    },
+    "format": {
+      "repo": "site",
+      "path": "app/pkg/web/binder.go",
+      "start": 84,
+      "end": 99,
+      "anchor": "func (b *DefaultBinder) format(idx int, target reflect.Value, targetType reflect.Type)"
+    },
+    "trim": {
+      "repo": "site",
+      "path": "app/pkg/web/binder.go",
+      "start": 109,
+      "end": 117,
+      "anchor": "func applyFormat(format string, value string) string {"
+    },
+    "http": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 18,
+      "end": 52,
+      "anchor": "async function toResult<T>(response: Response): Promise<Result<T>> {"
+    },
+    "request": {
+      "repo": "site",
+      "path": "public/services/http.ts",
+      "start": 54,
+      "end": 69,
+      "anchor": "async function request<T>(url: string, method: \"GET\" | \"POST\" | \"PUT\" | \"DELETE\", body"
+    },
+    "worker": {
+      "repo": "site",
+      "path": "app/pkg/worker/context.go",
+      "start": 21,
+      "end": 30,
+      "anchor": "//NewContext creates a new context"
+    },
+    "menu": {
+      "repo": "site",
+      "path": "public/pages/Administration/components/SideMenu.tsx",
+      "start": 40,
+      "end": 49,
+      "anchor": "return ("
+    },
+    "billing": {
+      "repo": "site",
+      "path": "app/pkg/env/env.go",
+      "start": 274,
+      "end": 278,
+      "anchor": "// IsBillingEnabled returns true if Stripe is configured and running in multi-tenant m"
+    },
+    "userlistFlag": {
+      "repo": "site",
+      "path": "app/pkg/env/env.go",
+      "start": 87,
+      "end": 88,
+      "anchor": "UserList struct {"
+    },
+    "billingUI": {
+      "repo": "site",
+      "path": "app/pkg/web/renderer.go",
+      "start": 183,
+      "end": 183,
+      "anchor": "\"isBillingEnabled\":    env.IsBillingEnabled(),"
+    },
+    "current": {
+      "repo": "site",
+      "path": "app/pkg/web/renderer.go",
+      "start": 193,
+      "end": 205,
+      "anchor": "public[\"user\"] = &Map{"
+    },
+    "emailCheck": {
+      "repo": "site",
+      "path": "app/pkg/validate/general.go",
+      "start": 21,
+      "end": 39,
+      "anchor": "// Email validates given email address"
+    },
+    "placeholder": {
+      "repo": "site",
+      "path": "app/const.go",
+      "start": 8,
+      "end": 9,
+      "anchor": "// InvitePlaceholder represents the placeholder used by members to invite other users"
+    },
+    "inviteKind": {
+      "repo": "site",
+      "path": "app/models/enum/email_kind.go",
+      "start": 13,
+      "end": 14,
+      "anchor": "//EmailVerificationKindUserInvitation is the sign in invitation sent to an user"
+    },
+    "profileFields": {
+      "repo": "site",
+      "path": "app/actions/signin.go",
+      "start": 180,
+      "end": 212,
+      "anchor": "// CompleteProfile happens when users completes their profile during first time sign i"
+    },
+    "validateKey": {
+      "repo": "site",
+      "path": "app/handlers/common.go",
+      "start": 131,
+      "end": 162,
+      "anchor": "func validateKey(kind enum.EmailVerificationKind, key string, c *web.Context) (*entity"
+    },
+    "submitProfile": {
+      "repo": "site",
+      "path": "public/pages/SignIn/CompleteSignInProfile.page.tsx",
+      "start": 12,
+      "end": 33,
+      "anchor": "interface CompleteSignInProfilePageProps {"
+    },
+    "profileUI": {
+      "repo": "site",
+      "path": "public/pages/SignIn/CompleteSignInProfile.page.tsx",
+      "start": 45,
+      "end": 66,
+      "anchor": "<div className=\"box shadow-sm text-center w-full\">"
+    },
+    "emit": {
+      "repo": "site",
+      "path": "app/pkg/bus/bus.go",
+      "start": 144,
+      "end": 162,
+      "anchor": "for _, msg := range msgs {"
+    },
+    "mailAllowed": {
+      "repo": "site",
+      "path": "app/services/email/email.go",
+      "start": 30,
+      "end": 45,
+      "anchor": "// CanSendTo returns true if Fider is allowed to send email to given address"
+    },
+    "allowSMTP": {
+      "repo": "site",
+      "path": "app/services/email/smtp/smtp.go",
+      "start": 63,
+      "end": 80,
+      "anchor": "for _, to := range c.To {"
+    },
+    "renderSMTP": {
+      "repo": "site",
+      "path": "app/services/email/smtp/smtp.go",
+      "start": 88,
+      "end": 98,
+      "anchor": "message := email.RenderMessage(ctx, c.TemplateName, c.From.Address, c.Props.Merge(to.P"
+    },
+    "sendSMTP": {
+      "repo": "site",
+      "path": "app/services/email/smtp/smtp.go",
+      "start": 103,
+      "end": 107,
+      "anchor": "err = Send(localname, servername, smtpConfig.EnableStartTLS, smtpConfig.EnableImplicit"
+    },
+    "inviteInput": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 19,
+      "end": 26,
+      "anchor": "// InviteUsers is used to invite new users into Fider"
+    },
+    "defaults": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 28,
+      "end": 39,
+      "anchor": "// DefaultInviteSubject returns the default invite subject for the given tenant."
+    },
+    "sender": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 41,
+      "end": 44,
+      "anchor": "// IsAuthorized returns true if current user is authorized to perform this action"
+    },
+    "overwrite": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 47,
+      "end": 58,
+      "anchor": "func (action *InviteUsers) Validate(ctx context.Context, user *entity.User) *validate."
+    },
+    "mailFields": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 60,
+      "end": 71,
+      "anchor": "if action.Subject == \"\" {"
+    },
+    "addresses": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 73,
+      "end": 87,
+      "anchor": "//When it's a sample invite, we skip recipients validation"
+    },
+    "unregistered": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 89,
+      "end": 106,
+      "anchor": "if result.Ok {"
+    },
+    "invitation": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 113,
+      "end": 137,
+      "anchor": "//UserInvitation is the model used to register an invite sent to an user"
+    },
+    "sample": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/invite.go",
+      "start": 17,
+      "end": 44,
+      "anchor": "// SendSampleInvite to current user's email"
+    },
+    "send": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/invite.go",
+      "start": 46,
+      "end": 62,
+      "anchor": "// SendInvites sends an email to each recipient"
+    },
+    "buildMail": {
+      "repo": "site",
+      "path": "app/tasks/invites.go",
+      "start": 18,
+      "end": 37,
+      "anchor": "// SendInvites sends one email to each invited recipient"
+    },
+    "publishMail": {
+      "repo": "site",
+      "path": "app/tasks/invites.go",
+      "start": 39,
+      "end": 52,
+      "anchor": "bus.Publish(c, &cmd.SendMail{"
+    },
+    "defaultUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 16,
+      "end": 30,
+      "anchor": "const defaultSubject = () => `[${Fider.session.tenant.name}] We would like to hear fro"
+    },
+    "blank": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 32,
+      "end": 48,
+      "anchor": "export default class InvitationsPage extends AdminBasePage<any, InvitationsPageState> "
+    },
+    "split": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 50,
+      "end": 53,
+      "anchor": "private setRecipients = (rawRecipients: string) => {"
+    },
+    "sampleClick": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 55,
+      "end": 65,
+      "anchor": "private sendSample = async () => {"
+    },
+    "sendClick": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 67,
+      "end": 75,
+      "anchor": "private sendInvites = async () => {"
+    },
+    "edit": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 77,
+      "end": 83,
+      "anchor": "private setSubject = (subject: string): void => {"
+    },
+    "addressUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 85,
+      "end": 103,
+      "anchor": "public content() {"
+    },
+    "copyUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 105,
+      "end": 123,
+      "anchor": "{canCustomizeCopy() && ("
+    },
+    "inviteButtons": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 125,
+      "end": 138,
+      "anchor": "<Field label=\"Sample Invite\">"
+    },
+    "sendTx": {
+      "repo": "site",
+      "path": "public/services/actions/invite.ts",
+      "start": 3,
+      "end": 5,
+      "anchor": "export const sendInvites = async (subject: string, message: string, recipients: string"
+    },
+    "sampleTx": {
+      "repo": "site",
+      "path": "public/services/actions/invite.ts",
+      "start": 7,
+      "end": 9,
+      "anchor": "export const sendSampleInvite = async (subject: string, message: string): Promise<Resu"
+    },
+    "template": {
+      "repo": "site",
+      "path": "views/email/invite_email.html",
+      "start": 1,
+      "end": 8,
+      "anchor": "{{define \"subject\"}}{{ .subject }}{{end}}"
+    },
+    "key": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 348,
+      "end": 364,
+      "anchor": "// VerifySignInKey checks if verify key is correct and sign in user"
+    },
+    "direct": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 365,
+      "end": 387,
+      "anchor": "// If name is provided in verification, create user account immediately"
+    },
+    "openForm": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 388,
+      "end": 399,
+      "anchor": "// Otherwise, show profile completion page"
+    },
+    "exists": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 402,
+      "end": 411,
+      "anchor": "err = bus.Dispatch(c, &cmd.SetKeyAsVerified{Key: key})"
+    },
+    "recheck": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 414,
+      "end": 435,
+      "anchor": "// CompleteSignInProfile handles the action to update user profile"
+    },
+    "register": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 437,
+      "end": 456,
+      "anchor": "user := &entity.User{"
+    },
+    "createAllowed": {
+      "repo": "site",
+      "path": "app/models/entity/tenant.go",
+      "start": 45,
+      "end": 53,
+      "anchor": "// CanCreateAccountByEmail returns true if completing an email verification of the giv"
+    },
+    "signupPolicy": {
+      "repo": "site",
+      "path": "app/models/entity/tenant.go",
+      "start": 65,
+      "end": 69,
+      "anchor": "// isSignUpAllowed returns true if visitors can create a new account on their own,"
+    },
+    "getKey": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 129,
+      "end": 142,
+      "anchor": "func getVerificationByKey(ctx context.Context, q *query.GetVerificationByKey) error {"
+    },
+    "saveKey": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 159,
+      "end": 178,
+      "anchor": "func saveVerificationKey(ctx context.Context, c *cmd.SaveVerificationKey) error {"
+    },
+    "verified": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 180,
+      "end": 189,
+      "anchor": "func setKeyAsVerified(ctx context.Context, c *cmd.SetKeyAsVerified) error {"
+    },
+    "tenantRead": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/tenant.go",
+      "start": 307,
+      "end": 319,
+      "anchor": "err := trx.Get(&tenant, `"
+    },
+    "companyChange": {
+      "repo": "site",
+      "path": "app/handlers/admin.go",
+      "start": 49,
+      "end": 77,
+      "anchor": "if err := bus.Dispatch(c,"
+    },
+    "members": {
+      "repo": "site",
+      "path": "app/handlers/admin.go",
+      "start": 147,
+      "end": 164,
+      "anchor": "func ManageMembers() web.HandlerFunc {"
+    },
+    "pageData": {
+      "repo": "site",
+      "path": "app/handlers/admin.go",
+      "start": 166,
+      "end": 181,
+      "anchor": "// Create an array of UserWithEmail structs from the searchUsers.Result"
+    },
+    "levels": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 18,
+      "end": 33,
+      "anchor": "type Level = \"administrator\" | \"collaborator\" | \"trusted\" | \"member\" | \"blocked\""
+    },
+    "row": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 41,
+      "end": 59,
+      "anchor": "const UserListItem = (props: UserListItemProps) => {"
+    },
+    "controls": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 61,
+      "end": 75,
+      "anchor": "<div className=\"flex justify-end relative\">"
+    },
+    "restore": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 79,
+      "end": 98,
+      "anchor": "export default function ManageMembersPage(props: ManageMembersPageProps) {"
+    },
+    "reload": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 100,
+      "end": 121,
+      "anchor": "const reloadUsers = useCallback("
+    },
+    "debounce": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 123,
+      "end": 139,
+      "anchor": "const handleSearchFilterChanged = useCallback("
+    },
+    "filter": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 141,
+      "end": 147,
+      "anchor": "const handleRoleFilterChanged = useCallback("
+    },
+    "reset": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 149,
+      "end": 155,
+      "anchor": "const clearSearch = useCallback(() => {"
+    },
+    "flip": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 157,
+      "end": 162,
+      "anchor": "const handlePageChange = useCallback("
+    },
+    "sequence": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 164,
+      "end": 175,
+      "anchor": "const handleChangeLevel = useCallback("
+    },
+    "partial": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 176,
+      "end": 188,
+      "anchor": "for (const step of steps) {"
+    },
+    "searchUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 190,
+      "end": 202,
+      "anchor": "return ("
+    },
+    "roleUI": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 203,
+      "end": 221,
+      "anchor": "<Dropdown"
+    },
+    "table": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 224,
+      "end": 242,
+      "anchor": "<VStack className=\"rounded-md border border-gray-200 relative\">"
+    },
+    "explain": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 244,
+      "end": 257,
+      "anchor": "<ul className=\"text-muted\">"
+    },
+    "pages": {
+      "repo": "site",
+      "path": "public/components/common/Pagination.tsx",
+      "start": 12,
+      "end": 40,
+      "anchor": "export const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps)"
+    },
+    "ellipses": {
+      "repo": "site",
+      "path": "public/components/common/Pagination.tsx",
+      "start": 41,
+      "end": 54,
+      "anchor": "} else {"
+    },
+    "pageClick": {
+      "repo": "site",
+      "path": "public/components/common/Pagination.tsx",
+      "start": 56,
+      "end": 72,
+      "anchor": "const handlePageClick = (page: number | string) => {"
+    },
+    "buttons": {
+      "repo": "site",
+      "path": "public/components/common/Pagination.tsx",
+      "start": 76,
+      "end": 101,
+      "anchor": "return ("
+    },
+    "memberUI": {
+      "repo": "site",
+      "path": "public/models/identity.ts",
+      "start": 29,
+      "end": 42,
+      "anchor": "export interface User {"
+    },
+    "statusUI": {
+      "repo": "site",
+      "path": "public/models/identity.ts",
+      "start": 50,
+      "end": 68,
+      "anchor": "export enum UserStatus {"
+    },
+    "completeTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 80,
+      "end": 86,
+      "anchor": "export const completeProfile = async (kind: EmailVerificationKind, key: string, name: "
+    },
+    "roleTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 88,
+      "end": 92,
+      "anchor": "export const changeUserRole = async (userID: number, role: UserRole): Promise<Result> "
+    },
+    "blockTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 94,
+      "end": 96,
+      "anchor": "export const blockUser = async (userID: number): Promise<Result> => {"
+    },
+    "unblockTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 98,
+      "end": 100,
+      "anchor": "export const unblockUser = async (userID: number): Promise<Result> => {"
+    },
+    "trustTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 102,
+      "end": 104,
+      "anchor": "export const trustUser = async (userID: number): Promise<Result> => {"
+    },
+    "untrustTx": {
+      "repo": "site",
+      "path": "public/services/actions/tenant.ts",
+      "start": 106,
+      "end": 108,
+      "anchor": "export const untrustUser = async (userID: number): Promise<Result> => {"
+    },
+    "pageArgs": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 15,
+      "end": 38,
+      "anchor": "// maxListUsersLimit is the largest page size accepted by ListUsers"
+    },
+    "listResponse": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 40,
+      "end": 62,
+      "anchor": "if err := bus.Dispatch(c, searchUsers); err != nil {"
+    },
+    "mention": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 64,
+      "end": 72,
+      "anchor": "func ListTaggableUsers() web.HandlerFunc {"
+    },
+    "bindCreate": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 74,
+      "end": 81,
+      "anchor": "// CreateUser is used to create new users"
+    },
+    "lookup": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 82,
+      "end": 107,
+      "anchor": "var user *entity.User"
+    },
+    "associate": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 109,
+      "end": 122,
+      "anchor": "if action.Reference != \"\" && !user.HasProvider(\"reference\") {"
+    },
+    "createFields": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 16,
+      "end": 37,
+      "anchor": "//CreateUser is the action to create a new user"
+    },
+    "createValidation": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 38,
+      "end": 54,
+      "anchor": "if action.Email == \"\" && action.Reference == \"\" {"
+    },
+    "roleInput": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 56,
+      "end": 68,
+      "anchor": "//ChangeUserRole is the input model change role of an user"
+    },
+    "roleValidation": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 70,
+      "end": 93,
+      "anchor": "// Validate if current model is valid"
+    },
+    "newEmail": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 43,
+      "end": 75,
+      "anchor": "// VerifyChangeEmailKey checks if key is correct and update user's email"
+    },
+    "newName": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 95,
+      "end": 126,
+      "anchor": "// UpdateUserSettings updates current user settings"
+    },
+    "changeRole": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 128,
+      "end": 152,
+      "anchor": "// ChangeUserRole changes given user role"
+    },
+    "deleteAccount": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 154,
+      "end": 170,
+      "anchor": "// DeleteUser erases current user personal data and sign them out"
+    },
+    "blockAPI": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 9,
+      "end": 24,
+      "anchor": "// BlockUser is used to block an existing user from using Fider"
+    },
+    "unblockAPI": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 26,
+      "end": 41,
+      "anchor": "// UnblockUser is used to unblock an existing user so they can use Fider again"
+    },
+    "trustAPI": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 43,
+      "end": 58,
+      "anchor": "// TrustUser is used to trust an existing user"
+    },
+    "untrustAPI": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 60,
+      "end": 75,
+      "anchor": "// UntrustUser is used to untrust an existing user"
+    },
+    "sessionUser": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 57,
+      "end": 69,
+      "anchor": "if c.Tenant() != nil {"
+    },
+    "relogin": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 71,
+      "end": 89,
+      "anchor": "// Security stamp check: if the JWT contains a stamp (new tokens only),"
+    },
+    "blockedAPI": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 100,
+      "end": 110,
+      "anchor": "user = getUserByAPIKey.Result"
+    },
+    "blocked": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 133,
+      "end": 138,
+      "anchor": "if user != nil && c.Tenant() != nil && user.Tenant.ID == c.Tenant().ID {"
+    },
+    "cmdStatus": {
+      "repo": "site",
+      "path": "app/models/cmd/user.go",
+      "start": 9,
+      "end": 24,
+      "anchor": "type BlockUser struct {"
+    },
+    "cmdRole": {
+      "repo": "site",
+      "path": "app/models/cmd/user.go",
+      "start": 33,
+      "end": 36,
+      "anchor": "type ChangeUserRole struct {"
+    },
+    "cmdNew": {
+      "repo": "site",
+      "path": "app/models/cmd/user.go",
+      "start": 47,
+      "end": 55,
+      "anchor": "type RegisterUser struct {"
+    },
+    "user": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 9,
+      "end": 22,
+      "anchor": "// User represents an user inside our application"
+    },
+    "has": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 25,
+      "end": 33,
+      "anchor": "// HasProvider returns true if current user has registered with given provider"
+    },
+    "staff": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 35,
+      "end": 48,
+      "anchor": "// IsCollaborator returns true if user has special permissions"
+    },
+    "provider": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 50,
+      "end": 54,
+      "anchor": "// UserProvider represents the relationship between an User and an Authentication prov"
+    },
+    "withEmail": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 56,
+      "end": 70,
+      "anchor": "// UserWithEmail is a wrapper around User that includes the email field when marshalin"
+    },
+    "roles": {
+      "repo": "site",
+      "path": "app/models/enum/user_role.go",
+      "start": 6,
+      "end": 25,
+      "anchor": "const ("
+    },
+    "parseRole": {
+      "repo": "site",
+      "path": "app/models/enum/user_role.go",
+      "start": 32,
+      "end": 41,
+      "anchor": "// MarshalText returns the Text version of the user role"
+    },
+    "statuses": {
+      "repo": "site",
+      "path": "app/models/enum/user_status.go",
+      "start": 6,
+      "end": 19,
+      "anchor": "var ("
+    },
+    "lookups": {
+      "repo": "site",
+      "path": "app/models/query/user.go",
+      "start": 28,
+      "end": 46,
+      "anchor": "type GetUserByID struct {"
+    },
+    "namesQuery": {
+      "repo": "site",
+      "path": "app/models/query/user.go",
+      "start": 52,
+      "end": 54,
+      "anchor": "type GetAllUsersNames struct {"
+    },
+    "searchFields": {
+      "repo": "site",
+      "path": "app/models/query/user.go",
+      "start": 56,
+      "end": 64,
+      "anchor": "type SearchUsers struct {"
+    },
+    "trust": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/moderation.go",
+      "start": 268,
+      "end": 279,
+      "anchor": "func trustUser(ctx context.Context, c *cmd.TrustUser) error {"
+    },
+    "block": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 39,
+      "end": 49,
+      "anchor": "func blockUser(ctx context.Context, c *cmd.BlockUser) error {"
+    },
+    "unblock": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 63,
+      "end": 73,
+      "anchor": "func unblockUser(ctx context.Context, c *cmd.UnblockUser) error {"
+    },
+    "untrust": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 75,
+      "end": 85,
+      "anchor": "func untrustUser(ctx context.Context, c *cmd.UntrustUser) error {"
+    },
+    "newRole": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 185,
+      "end": 194,
+      "anchor": "func changeUserRole(ctx context.Context, c *cmd.ChangeUserRole) error {"
+    },
+    "updateMail": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 196,
+      "end": 203,
+      "anchor": "func changeUserEmail(ctx context.Context, c *cmd.ChangeUserEmail) error {"
+    },
+    "prefs": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 237,
+      "end": 246,
+      "anchor": "for _, e := range enum.AllNotificationEvents {"
+    },
+    "create": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 253,
+      "end": 274,
+      "anchor": "func registerUser(ctx context.Context, c *cmd.RegisterUser) error {"
+    },
+    "link": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 277,
+      "end": 286,
+      "anchor": "func registerUserProvider(ctx context.Context, c *cmd.RegisterUserProvider) error {"
+    },
+    "editName": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 288,
+      "end": 300,
+      "anchor": "func updateCurrentUser(ctx context.Context, c *cmd.UpdateCurrentUser) error {"
+    },
+    "byId": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 302,
+      "end": 311,
+      "anchor": "func getUserByID(ctx context.Context, q *query.GetUserByID) error {"
+    },
+    "byMail": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 313,
+      "end": 323,
+      "anchor": "func getUserByEmail(ctx context.Context, q *query.GetUserByEmail) error {"
+    },
+    "byRef": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 325,
+      "end": 344,
+      "anchor": "func getUserByProvider(ctx context.Context, q *query.GetUserByProvider) error {"
+    },
+    "activeNames": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 368,
+      "end": 389,
+      "anchor": "func getAllUsersNames(ctx context.Context, q *query.GetAllUsersNames) error {"
+    },
+    "readUser": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 391,
+      "end": 405,
+      "anchor": "func queryUser(ctx context.Context, trx *dbx.Trx, filter string, args ...any) (*entity"
+    },
+    "scope": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 407,
+      "end": 421,
+      "anchor": "func searchUsers(ctx context.Context, q *query.SearchUsers) error {"
+    },
+    "match": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 422,
+      "end": 426,
+      "anchor": "// Add search filter"
+    },
+    "filt": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 428,
+      "end": 448,
+      "anchor": "// Add role filter; \"visitor\" matches all visitors, the other values match the levels "
+    },
+    "ordering": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 450,
+      "end": 464,
+      "anchor": "// First, get the total count for pagination"
+    },
+    "mapping": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 466,
+      "end": 478,
+      "anchor": "var users []*dbEntities.User"
+    },
+    "nameOnly": {
+      "repo": "site",
+      "path": "app/models/dto/user.go",
+      "start": 3,
+      "end": 5,
+      "anchor": "type UserNames struct {"
+    },
+    "userMap": {
+      "repo": "site",
+      "path": "app/services/sqlstore/dbEntities/user.go",
+      "start": 71,
+      "end": 95,
+      "anchor": "user := &entity.User{"
+    },
+    "unique": {
+      "repo": "site",
+      "path": "migrations/201712061924_unique_email.up.sql",
+      "start": 1,
+      "end": 2,
+      "anchor": "CREATE UNIQUE INDEX user_email_unique_idx ON users (tenant_id, email) WHERE email != '"
+    },
+    "untrustedDefault": {
+      "repo": "site",
+      "path": "migrations/202511041300_content_moderation.sql",
+      "start": 54,
+      "end": 54,
+      "anchor": "ALTER TABLE users ADD COLUMN IF NOT EXISTS is_trusted boolean NOT NULL DEFAULT false;"
+    },
+    "postApproval": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/post.go",
+      "start": 243,
+      "end": 254,
+      "anchor": "func addNewPost(ctx context.Context, c *cmd.AddNewPost) error {"
+    },
+    "commentApproval": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/comment.go",
+      "start": 16,
+      "end": 25,
+      "anchor": "func addNewComment(ctx context.Context, c *cmd.AddNewComment) error {"
+    },
+    "commands": {
+      "repo": "site",
+      "path": "app/models/cmd/userlist.go",
+      "start": 5,
+      "end": 32,
+      "anchor": "type UserListCreateCompany struct {"
+    },
+    "updateCompany": {
+      "repo": "site",
+      "path": "app/models/dto/userlist.go",
+      "start": 5,
+      "end": 9,
+      "anchor": "type UserListUpdateCompany struct {"
+    },
+    "createCompanyTask": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 15,
+      "end": 41,
+      "anchor": "func UserListCreateCompany(tenant entity.Tenant, user entity.User) worker.Task {"
+    },
+    "updateCompanyTask": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 43,
+      "end": 57,
+      "anchor": "func UserListUpdateCompany(action *dto.UserListUpdateCompany) worker.Task {"
+    },
+    "profileTask": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 59,
+      "end": 73,
+      "anchor": "func UserListUpdateUser(id int, name string, email string) worker.Task {"
+    },
+    "roleTask": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 75,
+      "end": 88,
+      "anchor": "func UserListAddOrRemoveUser(userID int, role enum.Role) worker.Task {"
+    },
+    "external": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 23,
+      "end": 44,
+      "anchor": "// including its identifier, name, sign-up date, custom properties, and associated use"
+    },
+    "syncBase": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 51,
+      "end": 51,
+      "anchor": "UserListBaseUrl = \"https://push.userlist.com\""
+    },
+    "syncOn": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 68,
+      "end": 77,
+      "anchor": "func (s Service) Enabled() bool {"
+    },
+    "promote": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 79,
+      "end": 107,
+      "anchor": "func addOrRemoveUserListUser(ctx context.Context, u *cmd.UserListHandleRoleChange) err"
+    },
+    "remove": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 109,
+      "end": 120,
+      "anchor": "// If the user is not an administrator, we remove it from userlist."
+    },
+    "syncRead": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 122,
+      "end": 135,
+      "anchor": "func updateUserListUser(ctx context.Context, u *cmd.UserListUpdateUser) error {"
+    },
+    "syncUser": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 137,
+      "end": 157,
+      "anchor": "user := &UserListUser{"
+    },
+    "company": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 160,
+      "end": 178,
+      "anchor": "func updateUserListCompany(ctx context.Context, c *cmd.UserListUpdateCompany) error {"
+    },
+    "createCompany": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 180,
+      "end": 208,
+      "anchor": "func createUserListCompany(ctx context.Context, c *cmd.UserListCreateCompany) error {"
+    },
+    "method": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 210,
+      "end": 227,
+      "anchor": "func pushUserListUpdate(obj interface{}, ctx context.Context) error {"
+    },
+    "delivery": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 240,
+      "end": 248,
+      "anchor": "if err := bus.Dispatch(ctx, req); err != nil {"
+    },
+    "signupTenant": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 75,
+      "end": 84,
+      "anchor": "c.SetTenant(createTenant.Result)"
+    },
+    "signupSocial": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 94,
+      "end": 107,
+      "anchor": "if err := bus.Dispatch(c, &cmd.RegisterUser{User: user}); err != nil {"
+    },
+    "signupMail": {
+      "repo": "site",
+      "path": "app/handlers/signup.go",
+      "start": 179,
+      "end": 201,
+      "anchor": "Name:   result.Name,"
+    },
+    "plan": {
+      "repo": "site",
+      "path": "app/handlers/webhooks/stripe.go",
+      "start": 297,
+      "end": 309,
+      "anchor": "func updateUserListPlan(c *web.Context, tenantID int, plan enum.Plan) {"
+    },
+    "A_Invitations_30": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 30,
+      "end": 34,
+      "anchor": "const canCustomizeCopy = () => !Fider.settings.isBillingEnabled || Fider.session.tenant.isPro"
+    },
+    "A_Invitations_50_57": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 50,
+      "end": 57,
+      "anchor": "private setRecipients = (rawRecipients: string) => {"
+    },
+    "a_invite_47_79": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 47,
+      "end": 79,
+      "anchor": "func (action *InviteUsers) Validate(ctx context.Context, user *entity.User) *validate.Result {"
+    },
+    "A_Invitations_125_129": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 125,
+      "end": 129,
+      "anchor": "<Field label=\"Sample Invite\">"
+    },
+    "v_invite_18_43": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/invite.go",
+      "start": 18,
+      "end": 43,
+      "anchor": "func SendSampleInvite() web.HandlerFunc {"
+    },
+    "A_Invitations_67": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/Invitations.page.tsx",
+      "start": 67,
+      "end": 71,
+      "anchor": "private sendInvites = async () => {"
+    },
+    "a_invite_89_106": {
+      "repo": "site",
+      "path": "app/actions/invite.go",
+      "start": 89,
+      "end": 106,
+      "anchor": "if result.Ok {"
+    },
+    "v_invite_47_58": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/invite.go",
+      "start": 47,
+      "end": 58,
+      "anchor": "func SendInvites() web.HandlerFunc {"
+    },
+    "t_invites_19": {
+      "repo": "site",
+      "path": "app/tasks/invites.go",
+      "start": 19,
+      "end": 23,
+      "anchor": "func SendInvites(subject, message string, invitations []*actions.UserInvitation) worker.Task {"
+    },
+    "r_124": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 124,
+      "end": 128,
+      "anchor": "r.Get(\"/invite/verify\", handlers.VerifySignInKey(enum.EmailVerificationKindUserInvitation))"
+    },
+    "h_signin_349_392": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 349,
+      "end": 392,
+      "anchor": "func VerifySignInKey(kind enum.EmailVerificationKind) web.HandlerFunc {"
+    },
+    "h_signin_415_455": {
+      "repo": "site",
+      "path": "app/handlers/signin.go",
+      "start": 415,
+      "end": 455,
+      "anchor": "func CompleteSignInProfile() web.HandlerFunc {"
+    },
+    "e_tenant_48_53": {
+      "repo": "site",
+      "path": "app/models/entity/tenant.go",
+      "start": 48,
+      "end": 53,
+      "anchor": "func (t *Tenant) CanCreateAccountByEmail(kind enum.EmailVerificationKind) bool {"
+    },
+    "h_admin_147_179": {
+      "repo": "site",
+      "path": "app/handlers/admin.go",
+      "start": 147,
+      "end": 179,
+      "anchor": "func ManageMembers() web.HandlerFunc {"
+    },
+    "A_ManageMembers_20_33": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 20,
+      "end": 33,
+      "anchor": "const levels: { level: Level; label: string; plural: string; badgeClass: string }[] = ["
+    },
+    "v_user_19_47": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 19,
+      "end": 47,
+      "anchor": "func ListUsers() web.HandlerFunc {"
+    },
+    "A_ManageMembers_123_140": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 123,
+      "end": 139,
+      "anchor": "const handleSearchFilterChanged = useCallback("
+    },
+    "d_user_422_427": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 422,
+      "end": 426,
+      "anchor": "// Add search filter"
+    },
+    "A_ManageMembers_141": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 141,
+      "end": 145,
+      "anchor": "const handleRoleFilterChanged = useCallback("
+    },
+    "d_user_428_450": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 428,
+      "end": 450,
+      "anchor": "// Add role filter; \"visitor\" matches all visitors, the other values match the levels shown in the admin UI (blocked users only match \"blocked\")"
+    },
+    "A_ManageMembers_90_117": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 90,
+      "end": 117,
+      "anchor": "const urlParams = new URLSearchParams(window.location.search)"
+    },
+    "v_user_21_36": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 21,
+      "end": 36,
+      "anchor": "page, _ := c.QueryParamAsInt(\"page\")"
+    },
+    "d_user_462": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 462,
+      "end": 466,
+      "anchor": "// Add pagination to main query"
+    },
+    "v_user_75_105": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 75,
+      "end": 105,
+      "anchor": "func CreateUser() web.HandlerFunc {"
+    },
+    "a_user_29_50": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 29,
+      "end": 50,
+      "anchor": "func (action *CreateUser) Validate(ctx context.Context, user *entity.User) *validate.Result {"
+    },
+    "r_303": {
+      "repo": "site",
+      "path": "app/cmd/routes.go",
+      "start": 303,
+      "end": 306,
+      "anchor": "adminApi.Post(\"/api/v1/users\", apiv1.CreateUser())"
+    },
+    "v_user_84_100": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 84,
+      "end": 100,
+      "anchor": "getByReference := &query.GetUserByProvider{Provider: \"reference\", UID: action.Reference}"
+    },
+    "v_user_109_121": {
+      "repo": "site",
+      "path": "app/handlers/apiv1/user.go",
+      "start": 109,
+      "end": 121,
+      "anchor": "if action.Reference != \"\" && !user.HasProvider(\"reference\") {"
+    },
+    "d_user_277": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 277,
+      "end": 281,
+      "anchor": "func registerUserProvider(ctx context.Context, c *cmd.RegisterUserProvider) error {"
+    },
+    "A_ManageMembers_164_191": {
+      "repo": "site",
+      "path": "public/pages/Administration/pages/ManageMembers.page.tsx",
+      "start": 164,
+      "end": 191,
+      "anchor": "const handleChangeLevel = useCallback("
+    },
+    "h_settings_129_150": {
+      "repo": "site",
+      "path": "app/handlers/settings.go",
+      "start": 129,
+      "end": 150,
+      "anchor": "func ChangeUserRole() web.HandlerFunc {"
+    },
+    "a_user_71_91": {
+      "repo": "site",
+      "path": "app/actions/user.go",
+      "start": 71,
+      "end": 91,
+      "anchor": "func (action *ChangeUserRole) Validate(ctx context.Context, user *entity.User) *validate.Result {"
+    },
+    "d_user_185": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 185,
+      "end": 189,
+      "anchor": "func changeUserRole(ctx context.Context, c *cmd.ChangeUserRole) error {"
+    },
+    "h_user_10": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 10,
+      "end": 14,
+      "anchor": "func BlockUser() web.HandlerFunc {"
+    },
+    "d_user_39_48": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 39,
+      "end": 48,
+      "anchor": "func blockUser(ctx context.Context, c *cmd.BlockUser) error {"
+    },
+    "m_user_133_138": {
+      "repo": "site",
+      "path": "app/middlewares/user.go",
+      "start": 133,
+      "end": 138,
+      "anchor": "if user != nil && c.Tenant() != nil && user.Tenant.ID == c.Tenant().ID {"
+    },
+    "h_user_27": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 27,
+      "end": 31,
+      "anchor": "func UnblockUser() web.HandlerFunc {"
+    },
+    "d_user_63": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 63,
+      "end": 67,
+      "anchor": "func unblockUser(ctx context.Context, c *cmd.UnblockUser) error {"
+    },
+    "h_user_44": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 44,
+      "end": 48,
+      "anchor": "func TrustUser() web.HandlerFunc {"
+    },
+    "d_moderation_268": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/moderation.go",
+      "start": 268,
+      "end": 272,
+      "anchor": "func trustUser(ctx context.Context, c *cmd.TrustUser) error {"
+    },
+    "e_user_46": {
+      "repo": "site",
+      "path": "app/models/entity/user.go",
+      "start": 46,
+      "end": 50,
+      "anchor": "func (u *User) RequiresModeration() bool {"
+    },
+    "h_user_61": {
+      "repo": "site",
+      "path": "app/handlers/user.go",
+      "start": 61,
+      "end": 65,
+      "anchor": "func UntrustUser() web.HandlerFunc {"
+    },
+    "d_user_75": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/user.go",
+      "start": 75,
+      "end": 79,
+      "anchor": "func untrustUser(ctx context.Context, c *cmd.UntrustUser) error {"
+    },
+    "t_userlist_59_85": {
+      "repo": "site",
+      "path": "app/tasks/userlist.go",
+      "start": 59,
+      "end": 85,
+      "anchor": "func UserListUpdateUser(id int, name string, email string) worker.Task {"
+    },
+    "userlist_79": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 79,
+      "end": 83,
+      "anchor": "func addOrRemoveUserListUser(ctx context.Context, u *cmd.UserListHandleRoleChange) error {"
+    },
+    "userlist_122": {
+      "repo": "site",
+      "path": "app/services/userlist/userlist.go",
+      "start": 122,
+      "end": 126,
+      "anchor": "func updateUserListUser(ctx context.Context, u *cmd.UserListUpdateUser) error {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "capabilities",
+      "id": "host.members.compose",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "邮件邀请"
+        ],
+        "name": "录入收件人并编辑邀请邮件或使用方案默认文案",
+        "entries": [
+          "Site Settings → Invitations → Send invitations to、Subject、Message"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_Invitations_30",
+        "A_Invitations_50_57",
+        "a_invite_47_79",
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "split",
+        "addressUI",
+        "inviteButtons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.sample",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "邮件邀请"
+        ],
+        "name": "向自己发送邀请样信",
+        "entries": [
+          "Invitations → Sample Invite → Send a sample email to …",
+          "POST /api/v1/invitations/sample"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_Invitations_125_129",
+        "v_invite_18_43",
+        "sampleClick",
+        "sampleTx",
+        "sample",
+        "template",
+        "staffRoutes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.send",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "邮件邀请"
+        ],
+        "name": "向有效且未注册的收件人批量发出邀请",
+        "entries": [
+          "Invitations → Confirmation → Send N invites",
+          "POST /api/v1/invitations/send"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_Invitations_67",
+        "a_invite_89_106",
+        "v_invite_47_58",
+        "t_invites_19",
+        "sendClick",
+        "sendTx",
+        "send",
+        "staffRoutes",
+        "addresses",
+        "unregistered",
+        "buildMail",
+        "publishMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.redeem",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "邮件邀请"
+        ],
+        "name": "从邀请链接登录或补全资料加入站点",
+        "entries": [
+          "邀请邮件中的 /invite/verify?k=…",
+          "Complete your profile → Submit"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "r_124",
+        "h_signin_349_392",
+        "h_signin_415_455",
+        "e_tenant_48_53",
+        "verifyRoutes",
+        "key",
+        "openForm",
+        "exists",
+        "completeTx",
+        "profileUI",
+        "register",
+        "createAllowed"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.list",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "查看成员目录及各成员等级",
+        "entries": [
+          "Site Settings → Users → Members",
+          "GET /admin/users",
+          "GET /api/v1/users"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_admin_147_179",
+        "A_ManageMembers_20_33",
+        "v_user_19_47",
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.search",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "按成员信息搜索并清除搜索条件",
+        "entries": [
+          "Members → Search by name / email ...、清除图标",
+          "成员列表的 query 参数"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageMembers_123_140",
+        "d_user_422_427",
+        "debounce",
+        "searchUI",
+        "reset",
+        "reload",
+        "pageArgs",
+        "match"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.filter",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "按角色、封禁或信任等级筛选成员",
+        "entries": [
+          "Members → Role",
+          "成员列表的 roles 参数"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageMembers_141",
+        "d_user_428_450",
+        "filter",
+        "roleUI",
+        "reload",
+        "pageArgs",
+        "filt"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.page",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "翻页读取成员列表并从地址还原查询",
+        "entries": [
+          "地址中的 query、roles、page",
+          "Members → Previous、页码、Next",
+          "列表 API 的 page、limit"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageMembers_90_117",
+        "v_user_21_36",
+        "d_user_462",
+        "restore",
+        "pageArgs",
+        "members",
+        "flip",
+        "pages",
+        "buttons",
+        "ordering"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.create",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "通过管理接口创建或复用站内成员",
+        "entries": [
+          "管理员接口 POST /api/v1/users"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "v_user_75_105",
+        "a_user_29_50",
+        "r_303",
+        "createFields",
+        "createValidation",
+        "emailCheck",
+        "bindCreate",
+        "lookup",
+        "associate",
+        "accountRoute",
+        "create",
+        "untrustedDefault",
+        "byRef",
+        "byMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.reference",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "成员目录与身份关联"
+        ],
+        "name": "为已有账户关联外部引用标识",
+        "entries": [
+          "POST /api/v1/users 的 reference 字段"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "v_user_84_100",
+        "v_user_109_121",
+        "d_user_277",
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "associate",
+        "link",
+        "unique",
+        "lookup",
+        "accountRoute"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.level",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "从成员列表切换综合等级并检查各步骤结果",
+        "entries": [
+          "Members → 他人行末 … → 选择等级"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "A_ManageMembers_164_191",
+        "controls",
+        "levels",
+        "sequence",
+        "partial",
+        "roleTx",
+        "blockTx",
+        "trustTx"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.role",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "更改访客、协作者或管理员角色",
+        "entries": [
+          "成员等级切换中的角色步骤",
+          "POST /_api/admin/roles/:role/users"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_settings_129_150",
+        "a_user_71_91",
+        "d_user_185",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "roleTx",
+        "changeRole",
+        "roleInput",
+        "roleValidation",
+        "newRole"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.block",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "封禁账户并限制后续访问",
+        "entries": [
+          "Members → 等级选择",
+          "PUT /_api/admin/users/:userID/block"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_user_10",
+        "d_user_39_48",
+        "m_user_133_138",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "block",
+        "blockTx",
+        "blockAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.unblock",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "恢复被封禁成员访问",
+        "entries": [
+          "Members → 等级选择",
+          "DELETE /_api/admin/users/:userID/block"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_user_27",
+        "d_user_63",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "unblock",
+        "unblockTx",
+        "unblockAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.trust",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "授予成员可信身份",
+        "entries": [
+          "Members → 等级选择",
+          "PUT /_api/admin/users/:userID/trust"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_user_44",
+        "d_moderation_268",
+        "e_user_46",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "trust",
+        "trustTx",
+        "trustAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.untrust",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "撤销可信身份",
+        "entries": [
+          "Members → 等级选择",
+          "DELETE /_api/admin/users/:userID/trust"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "h_user_61",
+        "d_user_75",
+        "e_user_46",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "untrust",
+        "untrustTx",
+        "untrustAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "capabilities",
+      "id": "host.members.sync",
+      "fields": {
+        "domain": "成员管理",
+        "feature_path": [
+          "访问等级与状态"
+        ],
+        "name": "按管理员资格及资料变化同步Userlist账户",
+        "entries": [
+          "用户角色变更、个人设置、邮箱验证或删除账号后的 Userlist 同步",
+          "新站注册和公司资料更新"
+        ],
+        "aliases": [],
+        "depth": "detailed"
+      },
+      "refs": [
+        "t_userlist_59_85",
+        "userlist_79",
+        "userlist_122",
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "roleTask",
+        "profileTask",
+        "syncRead",
+        "syncUser",
+        "remove",
+        "createCompanyTask",
+        "updateCompanyTask"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.staff",
+      "fields": {
+        "actor": "登录的协作者或管理员",
+        "configuration": [
+          "管理页面使用英文，私有站点未登录先转到登录页。"
+        ],
+        "prerequisites": [
+          "访问的是所属站点。"
+        ],
+        "preparation": [
+          "区分当前成员与其他用户，确认资料来自同一站点。"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "private",
+        "privateSite",
+        "staff"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.invite",
+      "fields": {
+        "actor": "协作者或管理员",
+        "configuration": [
+          "开启计费且非 Pro 时使用站点默认文案。"
+        ],
+        "prerequisites": [
+          "实际投递依赖配置的邮件通道和收件限制。"
+        ],
+        "preparation": [
+          "可区分发件账号、已注册邮箱与本站未注册邮箱，留意自己的资料是否有邮箱。"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "staffRoutes",
+        "staff",
+        "sender",
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "inviteButtons",
+        "mailAllowed"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.reader",
+      "fields": {
+        "actor": "收到正式邀请的邮箱持有人",
+        "configuration": [
+          "使用发出邀请的站点。邀请不依赖允许自主注册或邮箱登录。"
+        ],
+        "prerequisites": [
+          "取得链接并在有效期内打开。"
+        ],
+        "preparation": [
+          "保留邀请对应的邮箱和自己提交的名称，以便与同站目录核对。"
+        ]
+      },
+      "refs": [
+        "inviteKind",
+        "buildMail",
+        "verifyRoutes",
+        "validateKey",
+        "createAllowed",
+        "getKey"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.admin",
+      "fields": {
+        "actor": "本站已登录管理员",
+        "configuration": [],
+        "prerequisites": [
+          "具备成员登记或权限修改资格。"
+        ],
+        "preparation": [
+          "可用本站邮箱与外部 reference 分别核对目标成员 ID。"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "accountRoute",
+        "createFields",
+        "controls"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.other",
+      "fields": {
+        "actor": "本站已登录管理员",
+        "configuration": [],
+        "prerequisites": [
+          "在成员界面操作他人的记录。"
+        ],
+        "preparation": [
+          "记录用户 ID、原角色、封禁与信任状态以及当前页和筛选。"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "controls",
+        "levels",
+        "sequence",
+        "partial"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "contexts",
+      "id": "host.members.c.sync",
+      "fields": {
+        "actor": "启用 Userlist 的站点及后台同步服务",
+        "configuration": [
+          "USER_LIST_ENABLED 默认 false。"
+        ],
+        "prerequisites": [
+          "有已提交的触发操作。"
+        ],
+        "preparation": [
+          "区分本站用户 ID、站点 ID、公司标识和外部响应。"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "roleTask",
+        "external"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.invite",
+      "fields": {
+        "name": "邀请邮件草稿",
+        "identity": [
+          "当前站点和邀请人",
+          "当前编辑会话"
+        ],
+        "attributes": [
+          "初始按站点名称、邀请人及 %invite% 生成主题和正文",
+          "收件人原文、拆分数组及数量，初始均为空或零",
+          "样信沿用当前文案，正式发送另提交收件人"
+        ],
+        "states": [
+          "编辑中",
+          "校验未通过",
+          "请求已受理"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.verification",
+            "description": "每个合格的收件人条目生成自己的邀请凭据，样信不生成凭据。"
+          }
+        ]
+      },
+      "refs": [
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "inviteInput",
+        "split",
+        "sendClick",
+        "sampleClick",
+        "buildMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.verification",
+      "fields": {
+        "name": "用户邀请凭据",
+        "identity": [
+          "站点",
+          "邀请类型 4",
+          "邮件链接对应的验证项"
+        ],
+        "attributes": [
+          "邮箱、创建时间、到期时间、首次验证时间",
+          "邀请不附姓名、现有用户 ID 或数字验证码",
+          "有效期从保存时算 15 天"
+        ],
+        "states": [
+          "未使用",
+          "仍在首次验证后的宽限期",
+          "已使用超时",
+          "已过期"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.user",
+            "description": "用邀请邮箱在本站查找或创建成员。"
+          }
+        ]
+      },
+      "refs": [
+        "invitation",
+        "buildMail",
+        "inviteKind",
+        "saveKey",
+        "getKey",
+        "verified",
+        "validateKey",
+        "register"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.user",
+      "fields": {
+        "name": "站点成员",
+        "identity": [
+          "所属站点",
+          "用户 ID"
+        ],
+        "attributes": [
+          "姓名、可空邮箱、头像、角色、状态、信任标记",
+          "登记用户默认活跃、visitor、未受信任，头像类型为 Gravatar",
+          "等级由角色、状态和信任组合，成员目录另带邮箱"
+        ],
+        "states": [
+          "active",
+          "blocked",
+          "deleted"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.reference",
+            "description": "身份提供方可有多种，每个用户至多一个名为 reference 的关联。"
+          },
+          {
+            "target_id": "host.members.o.directory",
+            "description": "本站未删除成员可在分页目录中查找。"
+          }
+        ]
+      },
+      "refs": [
+        "user",
+        "userMap",
+        "roles",
+        "statuses",
+        "memberUI",
+        "statusUI",
+        "create",
+        "untrustedDefault",
+        "lookup",
+        "withEmail",
+        "levels"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.reference",
+      "fields": {
+        "name": "外部引用关联",
+        "identity": [
+          "所属站点",
+          "提供方名称 reference",
+          "提供方 UID"
+        ],
+        "attributes": [
+          "外部标识与本站用户 ID 关联",
+          "引用为输入字段，成员列表不返回此关联"
+        ],
+        "states": [
+          "未关联",
+          "已关联"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.user",
+            "description": "本次引用对应一个本站成员，已有关联不再追加或替换。"
+          }
+        ]
+      },
+      "refs": [
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "associate",
+        "link",
+        "unique",
+        "provider",
+        "user",
+        "withEmail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.directory",
+      "fields": {
+        "name": "成员目录与分页结果",
+        "identity": [
+          "当前站点",
+          "query、roles、page、limit"
+        ],
+        "attributes": [
+          "接口输出 users、totalCount、totalPages、page、limit",
+          "首屏仅带 users 与 totalPages，前端单选筛选，默认空查询、All Roles、第 1 页、每页 10 人"
+        ],
+        "states": [
+          "已有结果",
+          "空页",
+          "等待重载"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.user",
+            "description": "结果为符合查询的本站用户子集，按角色降序、姓名升序排列。"
+          }
+        ]
+      },
+      "refs": [
+        "members",
+        "pageData",
+        "searchFields",
+        "scope",
+        "filt",
+        "match",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "userMap",
+        "levels",
+        "row",
+        "table",
+        "pageArgs",
+        "listResponse",
+        "restore"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.members.o.external",
+      "fields": {
+        "name": "Userlist 用户与公司",
+        "identity": [
+          "公司 identifier 为站点 ID 字符串",
+          "个人 identifier 为用户 ID 字符串"
+        ],
+        "attributes": [
+          "用户可带 company、email、properties.name",
+          "公司可带名称、注册时间、方案、子域名和创建者资料",
+          "删除请求只带用户标识"
+        ],
+        "states": [
+          "待分派",
+          "已请求更新",
+          "已请求移除"
+        ],
+        "associations": [
+          {
+            "target_id": "host.members.o.user",
+            "description": "管理员资格影响用户同步；外部删除与删除本站用户是不同操作。"
+          }
+        ]
+      },
+      "refs": [
+        "external",
+        "commands",
+        "syncUser",
+        "remove",
+        "createCompany",
+        "company",
+        "roleTask"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.staff",
+      "fields": {
+        "subject": "查看与邀请资格",
+        "layer": "页面和接口",
+        "when": "访问成员目录或发送邀请",
+        "effect": "管理员和协作者可查看成员及邮箱、发送邀请。普通成员没有此权限。公开站点未登录返回 401、角色不符返回 403，私有站点还先要求登录。"
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "staffRoutes",
+        "staff",
+        "sender",
+        "private",
+        "privateSite",
+        "withEmail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.copy",
+      "fields": {
+        "subject": "邀请文案资格",
+        "layer": "界面和服务",
+        "when": "编辑邀请或直接提交文案",
+        "effect": "未启用计费或当前为 Pro 时可编辑。计费开启且非 Pro 时隐藏编辑项，两种提交都会先用本站名称、邀请人及占位链接重置文案，再校验。自托管单站不启用计费。"
+      },
+      "refs": [
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.subject",
+      "fields": {
+        "subject": "邀请主题和正文",
+        "layer": "服务校验",
+        "when": "样信或正式邀请",
+        "effect": "修剪首尾空白。主题必填，最多 70 个 UTF-8 字节，控件上限 70，提示虽写 less than 70，恰好 70 字节通过长度检查。正文必填且须原样包含 %invite%，所有出现处都替换。"
+      },
+      "refs": [
+        "copyUI",
+        "mailFields",
+        "placeholder",
+        "format",
+        "trim",
+        "sample",
+        "buildMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.recipients",
+      "fields": {
+        "subject": "收件人拆分和上限",
+        "layer": "表单及服务",
+        "when": "正式邀请",
+        "effect": "界面按分号、逗号、空白或换行拆分并滤空，保留重复项，数量为零才禁用发送。服务按原数组长度限制 1 至 30 项，修剪并小写化地址。空串跳过逐项检查，非空必须是有效邮箱且不超过 200 字节。任一校验错误阻止整批提交。"
+      },
+      "refs": [
+        "split",
+        "addressUI",
+        "inviteButtons",
+        "inviteInput",
+        "addresses",
+        "unregistered",
+        "emailCheck",
+        "format",
+        "trim",
+        "byMail",
+        "readUser"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.eligible",
+      "fields": {
+        "subject": "可获邀请的收件人",
+        "layer": "服务",
+        "when": "正式邀请输入已通过校验",
+        "effect": "只为按小写邮箱在本站查不到的非空项生成邀请。已存在的账户包括封禁者会跳过，不影响其他新地址。查找的其他错误也未加入待邀集合。最终集合为空时报全部已注册。数组内未单独去重。"
+      },
+      "refs": [
+        "addresses",
+        "unregistered",
+        "byMail",
+        "readUser",
+        "invitation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.sample",
+      "fields": {
+        "subject": "样信",
+        "layer": "服务与页面",
+        "when": "请求预览邮件",
+        "effect": "跳过收件人检查，主题和正文仍校验。只向当前操作者自己的邮箱发，替换为 the link to join will be here 示意，不保存正式邀请。无本人邮箱时按钮禁用，接口仍可空成功。"
+      },
+      "refs": [
+        "sampleClick",
+        "inviteButtons",
+        "sample",
+        "addresses",
+        "mailFields"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.delivery",
+      "fields": {
+        "subject": "邮件交付",
+        "layer": "任务与邮件服务",
+        "when": "正式邀请通过",
+        "effect": "请求提交后排队。为每项保存 15 天有效的邀请验证记录，全部准备好才发布邮件；任一保存出错中断。正式信发件显示名来自邀请人，样信来自站点。邮件通道可按允许或阻止列表跳过地址，页面成功不能证明送达。"
+      },
+      "refs": [
+        "buildMail",
+        "publishMail",
+        "template",
+        "invitation",
+        "saveKey",
+        "commit",
+        "worker",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP",
+        "sample"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.key",
+      "fields": {
+        "subject": "邀请链接有效性",
+        "layer": "验证",
+        "when": "打开链接或提交资料",
+        "effect": "按当前站点、链接凭据和验证类型查询。无匹配 404，首次验证后超过 5 分钟为 410；超过原到期时间也返回 410 并尝试标记已用。宽限期内仍不能超过原到期时间，重复标记不延长宽限期。"
+      },
+      "refs": [
+        "validateKey",
+        "getKey",
+        "verified",
+        "errorPage",
+        "inviteKind"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.invited",
+      "fields": {
+        "subject": "邀请资格和已有账号",
+        "layer": "邀请登录",
+        "when": "验证链接有效",
+        "effect": "邀请类型允许在私有、禁止自主注册或禁止邮箱登录的站点创建账号。已有同邮箱账户时改为登录该账户。邀请记录姓名为空，未注册时进入补全资料，公共验证流程的带姓名直接注册分支不属于此类邀请。"
+      },
+      "refs": [
+        "verifyRoutes",
+        "inviteKind",
+        "validateKey",
+        "key",
+        "direct",
+        "openForm",
+        "exists",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "signupPolicy",
+        "invitation",
+        "byMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.profile",
+      "fields": {
+        "subject": "受邀人姓名与验证项",
+        "layer": "表单和服务",
+        "when": "补全资料",
+        "effect": "姓名初始空，空名禁用 Submit，界面上限 100，服务修剪后必填且限 50 字节。必须有 key，kind 限登录或邀请。再次验证并确认此邮箱仍未注册，账号邮箱取自验证记录。"
+      },
+      "refs": [
+        "profileUI",
+        "submitProfile",
+        "completeTx",
+        "profileFields",
+        "recheck",
+        "register",
+        "validateKey",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "trim",
+        "format"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.compose",
+      "fields": {
+        "capability_id": "host.members.compose",
+        "context_id": "host.members.c.invite",
+        "object_id": "host.members.o.invite",
+        "entry": "Site Settings → Invitations",
+        "before": "初始收件人为空。",
+        "input": "Send invitations to，若可见还含 Subject、Message",
+        "action": "输入一个或多个邮箱，以分号、逗号、空白或换行分隔。可编辑时保留 %invite% 并调整主题与正文。",
+        "after": "草稿待发，按钮显示拆分后的条目数。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "已输入地址",
+            "where": "Confirmation",
+            "what": "根据数量显示 Send 1 invite 或 Send N invites，重复项也计入。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有条目",
+            "where": "Confirmation",
+            "what": "显示 Send 0 invites 且禁用。"
+          },
+          {
+            "outcome": "success",
+            "when": "开启计费且为非 Pro",
+            "where": "Invitations",
+            "what": "不展示主题和正文编辑项，使用默认内容。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.invite",
+            "access": "update",
+            "detail": "在页面保存当前输入和计数，尚未寄信。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy",
+          "host.members.r.subject",
+          "host.members.r.recipients"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "staffRoutes",
+        "staff",
+        "sender",
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "split",
+        "edit",
+        "addressUI",
+        "inviteButtons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.compose",
+      "fields": {
+        "behavior_id": "host.members.b.compose",
+        "operation": "GET /admin/invitations",
+        "sender": "站点设置侧栏",
+        "receiver": "邀请页",
+        "mode": "sync",
+        "correlation": [
+          "当前站点",
+          "邀请人及计费状态"
+        ],
+        "mapping": [
+          "载入会话中的站名、用户和方案，初始化待发送文案。"
+        ],
+        "result": "页面可编辑性取决于计费开关和 isPro。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "defaultUI",
+        "billingUI",
+        "current",
+        "blank"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.sample",
+      "fields": {
+        "capability_id": "host.members.sample",
+        "context_id": "host.members.c.invite",
+        "object_id": "host.members.o.invite",
+        "entry": "Invitations → Sample Invite",
+        "before": "当前账号资料中有邮箱才提供可点击按钮。",
+        "input": "当前主题及正文",
+        "action": "点 Send a sample email to 后跟本人地址的按钮，在自己的邮箱查看示意内容。",
+        "after": "表单保留，不添加新邀请凭据。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "请求成功",
+            "where": "页面与本人邮箱",
+            "what": "页面提示 An email message was sent to 并列出本人地址。实际投递的样信中是示意说明。"
+          },
+          {
+            "outcome": "denied",
+            "when": "本人无邮箱",
+            "where": "样信按钮",
+            "what": "Your profile doesn't have an email，按钮禁用。直接提交可得到 200 但没有收件人。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "可定制文案未通过检查",
+            "where": "表单",
+            "what": "显示对应主题或正文错误，可修改重试。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.invite",
+            "access": "read",
+            "detail": "使用当前文案，不消费正式收件人数组。"
+          },
+          {
+            "object_id": "host.members.o.invite",
+            "access": "publish",
+            "detail": "有本人邮箱时仅发一封样信。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy",
+          "host.members.r.subject",
+          "host.members.r.sample",
+          "host.members.r.delivery"
+        ]
+      },
+      "refs": [
+        "sampleClick",
+        "inviteButtons",
+        "sampleTx",
+        "sample",
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "staffRoutes",
+        "staff",
+        "auth",
+        "access",
+        "template",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP",
+        "validation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.sample",
+      "fields": {
+        "behavior_id": "host.members.b.sample",
+        "operation": "POST /api/v1/invitations/sample",
+        "sender": "Sample Invite",
+        "receiver": "邀请样信服务",
+        "mode": "sync",
+        "correlation": [
+          "当前用户邮箱",
+          "站点"
+        ],
+        "mapping": [
+          "发送 subject、message。替换占位文字，按 Markdown 渲染，使用 invite_email 模板。"
+        ],
+        "result": "200 空对象，无邮箱也可返回。校验不通过返回 400。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy",
+          "host.members.r.subject",
+          "host.members.r.sample"
+        ]
+      },
+      "refs": [
+        "sampleClick",
+        "sampleTx",
+        "sample",
+        "staffRoutes",
+        "addresses",
+        "overwrite",
+        "mailFields",
+        "template",
+        "validation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.sampleMail",
+      "fields": {
+        "behavior_id": "host.members.b.sample",
+        "operation": "投递邀请样信",
+        "sender": "样信服务",
+        "receiver": "站点邮件通道",
+        "mode": "sync",
+        "correlation": [
+          "当前用户邮箱"
+        ],
+        "mapping": [
+          "仅当前用户作为收件人，站点名为发件显示名，传入主题、示意正文和标志。"
+        ],
+        "result": "在接口处理期间分派给邮件通道，允许列表、阻止列表及通道结果影响实收。",
+        "rule_ids": [
+          "host.members.r.sample",
+          "host.members.r.delivery"
+        ]
+      },
+      "refs": [
+        "sample",
+        "template",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.send",
+      "fields": {
+        "capability_id": "host.members.send",
+        "context_id": "host.members.c.invite",
+        "object_id": "host.members.o.invite",
+        "entry": "Confirmation → Send N invites",
+        "before": "准备一批站点收件人。",
+        "input": "subject、message、recipients",
+        "action": "查看数量并点 Send。核对反馈，已注册和未注册邮箱混合时留意实际收件人。",
+        "after": "成功受理后清空地址、计数与错误，保留当前主题和正文。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在至少一个合格的新邮箱",
+            "where": "Invitations",
+            "what": "Your invites have been sent.，发送按钮恢复 0 且禁用。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "地址数为 0、超过 30、含格式错误或文案无效",
+            "where": "表单及接口",
+            "what": "400 字段错误，保留输入，可以修改后重试。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "没有产生任何可邀地址",
+            "where": "recipients",
+            "what": "All these addresses have already been registered on this site."
+          },
+          {
+            "outcome": "partial",
+            "when": "同批混有已注册邮箱",
+            "where": "邀请结果",
+            "what": "只为未注册的条目安排发送，页面无逐一跳过清单。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按站点和规范化邮箱排除已注册成员。"
+          },
+          {
+            "object_id": "host.members.o.invite",
+            "access": "publish",
+            "detail": "将审核通过的文案和邀请条目交给后台任务。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy",
+          "host.members.r.subject",
+          "host.members.r.recipients",
+          "host.members.r.eligible",
+          "host.members.r.delivery"
+        ]
+      },
+      "refs": [
+        "sendClick",
+        "sendTx",
+        "send",
+        "defaultUI",
+        "blank",
+        "copyUI",
+        "defaults",
+        "overwrite",
+        "mailFields",
+        "placeholder",
+        "billing",
+        "billingUI",
+        "split",
+        "addressUI",
+        "inviteButtons",
+        "inviteInput",
+        "addresses",
+        "unregistered",
+        "emailCheck",
+        "format",
+        "trim",
+        "byMail",
+        "readUser",
+        "staffRoutes",
+        "staff",
+        "auth",
+        "access",
+        "validation",
+        "commit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.send",
+      "fields": {
+        "behavior_id": "host.members.b.send",
+        "operation": "POST /api/v1/invitations/send",
+        "sender": "邀请确认按钮",
+        "receiver": "正式邀请服务",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "操作者",
+          "收件人数组"
+        ],
+        "mapping": [
+          "发送 subject、message、recipients，先整批校验，再逐地址生成未注册条目。"
+        ],
+        "result": "200 空对象表示请求受理；校验错误为 400。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.copy",
+          "host.members.r.subject",
+          "host.members.r.recipients",
+          "host.members.r.eligible"
+        ]
+      },
+      "refs": [
+        "sendClick",
+        "sendTx",
+        "send",
+        "staffRoutes",
+        "addresses",
+        "unregistered",
+        "mailFields",
+        "overwrite",
+        "byMail",
+        "validation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.deliver",
+      "fields": {
+        "capability_id": "host.members.send",
+        "context_id": "host.members.c.invite",
+        "object_id": "host.members.o.verification",
+        "entry": "正式邀请后台投递",
+        "before": "请求已受理。",
+        "input": "所选新邮箱及对应邀请项",
+        "action": "等待正式邀请邮件，在每封邮件中核对站点、文案与加入链接。",
+        "after": "每个条目对应自己的邀请链接。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "后台保存验证记录且通道成功投递",
+            "where": "受邀人邮箱",
+            "what": "收到含本站 /invite/verify?k=… 链接的邮件。"
+          },
+          {
+            "outcome": "failure",
+            "when": "任一邀请记录保存失败",
+            "where": "后台任务",
+            "what": "在汇总发送前中止，先前页面回执不反映这一失败。"
+          },
+          {
+            "outcome": "partial",
+            "when": "收件地址受通道限制",
+            "where": "收件邮箱",
+            "what": "可能没有收到邮件，SMTP 处理遇到不允许的地址会提前返回。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.invite",
+            "access": "consume",
+            "detail": "按每个条目替换所有占位，渲染文案。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "create",
+            "detail": "保存站点、邮箱、邀请类型和有效期。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "publish",
+            "detail": "将邮件中的加入链接发给对应收件人。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.delivery",
+          "host.members.r.eligible"
+        ]
+      },
+      "refs": [
+        "buildMail",
+        "publishMail",
+        "template",
+        "invitation",
+        "saveKey",
+        "commit",
+        "worker",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP",
+        "send"
+      ],
+      "gaps": [
+        "本地证据不能确认外部邮箱的实际到达状态。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.deliver",
+      "fields": {
+        "behavior_id": "host.members.b.deliver",
+        "operation": "保存邀请并投递 invite_email",
+        "sender": "已受理的邀请任务",
+        "receiver": "站点邮件服务与受邀人邮箱",
+        "mode": "async",
+        "correlation": [
+          "当前站点",
+          "邀请人",
+          "每个受邀邮箱与验证项"
+        ],
+        "mapping": [
+          "每项先保存 15 天验证记录，将 %invite% 换为该项链接。",
+          "共用主题和站点标志，逐人传入渲染后的 message。"
+        ],
+        "result": "任务独立运行，保存失败则中断，最终送达由配置的邮件通道决定。",
+        "rule_ids": [
+          "host.members.r.delivery"
+        ]
+      },
+      "refs": [
+        "buildMail",
+        "publishMail",
+        "template",
+        "invitation",
+        "saveKey",
+        "commit",
+        "worker",
+        "emit",
+        "mailAllowed",
+        "allowSMTP",
+        "renderSMTP",
+        "sendSMTP",
+        "send"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.open",
+      "fields": {
+        "capability_id": "host.members.redeem",
+        "context_id": "host.members.c.reader",
+        "object_id": "host.members.o.verification",
+        "entry": "正式邀请邮件加入链接",
+        "before": "收到对应站点的有效邀请。",
+        "input": "链接参数 k",
+        "action": "从邮件打开邀请链接。",
+        "after": "按邀请邮箱是否已有账号分流。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "邮箱尚未注册",
+            "where": "Complete your profile",
+            "what": "显示姓名输入及 Submit，保留邀请类型与凭据。"
+          },
+          {
+            "outcome": "success",
+            "when": "打开时邮箱已有账户",
+            "where": "站点首页",
+            "what": "标记验证并建立该账号的登录会话，后续访问仍受封禁限制。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "本站无匹配邀请",
+            "where": "错误页",
+            "what": "404。"
+          },
+          {
+            "outcome": "expired",
+            "when": "超出到期时间或首次验证已超过五分钟",
+            "where": "错误页",
+            "what": "410 Expired。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.verification",
+            "access": "read",
+            "detail": "以用户邀请类型核验本站链接。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "以凭据中的邮箱查询本站成员。"
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "update",
+            "detail": "已有账号登录时标记验证，普通补全页尚未标记。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited"
+        ]
+      },
+      "refs": [
+        "verifyRoutes",
+        "inviteKind",
+        "validateKey",
+        "key",
+        "direct",
+        "openForm",
+        "exists",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "signupPolicy",
+        "invitation",
+        "byMail",
+        "profileUI",
+        "blocked",
+        "errorPage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.open",
+      "fields": {
+        "behavior_id": "host.members.b.open",
+        "operation": "GET /invite/verify?k=…",
+        "sender": "正式邀请邮件",
+        "receiver": "邀请验证页",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "kind=4",
+          "邮件验证项"
+        ],
+        "mapping": [
+          "从链接取 k，按邀请类型取得对应邮箱，区分现有与新账号。"
+        ],
+        "result": "新账号返回 200 资料页并传 kind、k，已有账号重定向。无记录 404，失效 410。",
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited"
+        ]
+      },
+      "refs": [
+        "verifyRoutes",
+        "inviteKind",
+        "validateKey",
+        "key",
+        "direct",
+        "openForm",
+        "exists",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "signupPolicy",
+        "buildMail",
+        "invitation",
+        "errorPage"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.complete",
+      "fields": {
+        "capability_id": "host.members.redeem",
+        "context_id": "host.members.c.reader",
+        "object_id": "host.members.o.user",
+        "entry": "Complete your profile → Submit",
+        "before": "原链接通过检查，本站尚无该邮箱。",
+        "input": "Name、当前凭据及类型",
+        "action": "输入姓名并点 Submit。",
+        "after": "以邀请邮箱登记本站普通成员，标记验证，建立会话并进入首页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "提交时仍可登记",
+            "where": "首页与成员目录",
+            "what": "登录并进入 /，目录重读可见对应姓名及邀请邮箱。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "姓名为空、过长，或验证字段不符合要求",
+            "where": "表单及接口",
+            "what": "空名按钮禁用。服务校验错误为 400，保留姓名及字段反馈。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "打开后其他流程已注册同一邮箱",
+            "where": "提交响应",
+            "what": "400 空对象，不再创建；此分支未返回字段说明。"
+          },
+          {
+            "outcome": "expired",
+            "when": "提交时链接已过期",
+            "where": "提交响应",
+            "what": "410。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "提交时无匹配验证记录",
+            "where": "提交响应",
+            "what": "404。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.verification",
+            "access": "read",
+            "detail": "复核凭据与邀请邮箱。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "create",
+            "detail": "按提交姓名及记录邮箱创建活跃 visitor。",
+            "fields": [
+              "name",
+              "email",
+              "role",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.members.o.verification",
+            "access": "update",
+            "detail": "账户创建后记录首次验证时间。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited",
+          "host.members.r.profile"
+        ]
+      },
+      "refs": [
+        "profileUI",
+        "submitProfile",
+        "completeTx",
+        "profileFields",
+        "recheck",
+        "register",
+        "validateKey",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "create",
+        "byMail",
+        "untrustedDefault",
+        "failure",
+        "errorPage",
+        "validation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.complete",
+      "fields": {
+        "behavior_id": "host.members.b.complete",
+        "operation": "POST /_api/signin/complete",
+        "sender": "Complete your profile",
+        "receiver": "首次登录资料登记",
+        "mode": "sync",
+        "correlation": [
+          "本站",
+          "kind",
+          "邀请项",
+          "记录邮箱"
+        ],
+        "mapping": [
+          "将页面 k 作为 key 发出，附姓名和邀请 kind。",
+          "服务依验证项取邮箱，检查是否仍未注册，登记并标记已用。"
+        ],
+        "result": "成功 200 空对象，邀请页进入首页；同邮箱已注册时 400。",
+        "rule_ids": [
+          "host.members.r.key",
+          "host.members.r.invited",
+          "host.members.r.profile"
+        ]
+      },
+      "refs": [
+        "profileUI",
+        "submitProfile",
+        "completeTx",
+        "profileFields",
+        "recheck",
+        "register",
+        "validateKey",
+        "getKey",
+        "verified",
+        "createAllowed",
+        "verifyRoutes",
+        "byMail",
+        "create"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.rows",
+      "fields": {
+        "subject": "成员目录范围",
+        "layer": "读取",
+        "when": "打开 Users 或调用查询接口",
+        "effect": "只取本站未删除成员，包含被封禁者。先按角色降序再按姓名升序，计数与列表使用同一筛选。列表专门提供邮箱。另一个用于提及的名单只含活跃姓名。"
+      },
+      "refs": [
+        "scope",
+        "ordering",
+        "withEmail",
+        "row",
+        "activeNames",
+        "nameOnly",
+        "mention",
+        "roles"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.badge",
+      "fields": {
+        "subject": "成员等级",
+        "layer": "展示",
+        "when": "从成员资料得到行标记",
+        "effect": "封禁优先，其次管理员、协作者，余下依据 isTrusted 显示 Trusted member 或 Member。界面标记转小写，等级与底层 role 并非一一对应。"
+      },
+      "refs": [
+        "levels",
+        "statusUI",
+        "row",
+        "roles",
+        "statuses"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.query",
+      "fields": {
+        "subject": "成员搜索",
+        "layer": "表单与读取",
+        "when": "输入 query",
+        "effect": "姓名或邮箱任一不区分大小写的包含匹配，查询串直接放入模糊匹配模式，% 与 _ 仍有通配含义。等待 300 毫秒，连续输入会取消待触发计时，保留角色并回第一页。清除会取消计时并立即重载。"
+      },
+      "refs": [
+        "match",
+        "debounce",
+        "reset",
+        "searchUI",
+        "reload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.filter",
+      "fields": {
+        "subject": "成员筛选",
+        "layer": "角色选择与接口",
+        "when": "设置 roles",
+        "effect": "界面单选，All Roles 省略参数。接口取第一个 roles，按逗号分开，组内任一命中，再和搜索取交集。administrator、collaborator 只取对应活跃角色，member 和 trusted 是活跃 visitor 中按信任与否拆分，blocked 不限角色。visitor 或未知值落到全部未删除 visitor，可能包含封禁者。"
+      },
+      "refs": [
+        "filter",
+        "roleUI",
+        "reload",
+        "rolesQS",
+        "pageNum",
+        "scope",
+        "match",
+        "filt"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.paging",
+      "fields": {
+        "subject": "页码和条数",
+        "layer": "页面与接口",
+        "when": "请求成员目录",
+        "effect": "首屏及页面翻页固定 10 条。接口 page 缺失、非整数或非正取 1；limit 缺失、无效或非正取 10，最高 100。页数向上取整，不自动修正超末页的正页码，空结果总页数为零。"
+      },
+      "refs": [
+        "members",
+        "pageData",
+        "restore",
+        "reload",
+        "pageArgs",
+        "listResponse",
+        "pageNum",
+        "ordering"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.navigation",
+      "fields": {
+        "subject": "翻页控件",
+        "layer": "界面",
+        "when": "总页数已加载",
+        "effect": "至多一页时不显示。2 至 7 页全部列出，更多时保留首尾，靠前显示前 5 页、靠后显示后 5 页，中段显示当前及相邻页，省略号不可选。首尾禁用相应方向，当前页点击无操作。"
+      },
+      "refs": [
+        "pages",
+        "ellipses",
+        "pageClick",
+        "buttons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.address",
+      "fields": {
+        "subject": "地址还原",
+        "layer": "页面",
+        "when": "直接访问带参数地址或在页内变化",
+        "effect": "服务先按地址加载首屏。界面初始空查询、全部角色、第 1 页，挂载后读 URL 的 query、roles 和 page，不再发首屏请求。前端 page 直接 parseInt 并未与服务纠错对齐。页内变化只发查询请求，未同步更改地址；刷新仍依据原 URL。"
+      },
+      "refs": [
+        "members",
+        "pageData",
+        "restore",
+        "reload",
+        "flip",
+        "debounce",
+        "filter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.accountFields",
+      "fields": {
+        "subject": "登记输入",
+        "layer": "管理员接口",
+        "when": "提交成员登记",
+        "effect": "姓名去首尾空白后必填且最多 100 字节。email、reference 至少一项，提供邮箱必须格式有效且至多 200 字节，reference 至多 100 字节。即使已有身份也要先通过校验。"
+      },
+      "refs": [
+        "format",
+        "trim",
+        "createFields",
+        "createValidation",
+        "emailCheck",
+        "bindCreate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.priority",
+      "fields": {
+        "subject": "账号复用顺序",
+        "layer": "登记服务",
+        "when": "校验完成",
+        "effect": "先按本站的 reference 提供方和 UID 查找，即使传空引用也先查。仅未找到且给出邮箱时按小写邮箱回退。两者均未命中才创建活跃 visitor。命中时不改原姓名、邮箱、角色及封禁状态；两个条件各自命中不同账号时引用优先。"
+      },
+      "refs": [
+        "lookup",
+        "byRef",
+        "byMail",
+        "byId",
+        "readUser",
+        "create"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.reference",
+      "fields": {
+        "subject": "外部标识关联",
+        "layer": "登记服务",
+        "when": "确定要复用或新建的用户后",
+        "effect": "非空引用且该用户尚无名为 reference 的关联时写入。判断依据是提供方名称，含其他 UID 的既有关联也阻止追加或替换。响应只给用户 id，不提供绑定成功标识。"
+      },
+      "refs": [
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "associate",
+        "link",
+        "unique"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.list",
+      "fields": {
+        "capability_id": "host.members.list",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Site Settings → Users",
+        "before": "已进入本站后台。",
+        "input": "可选 query、roles、page",
+        "action": "打开 Members，查看头像、Name、Email、Role 及可用操作。",
+        "after": "使用首屏数据和地址条件展示结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "存在匹配成员",
+            "where": "Members",
+            "what": "显示头像、姓名、邮箱或 No email 及小写等级。只有管理员查看他人行时有操作菜单。"
+          },
+          {
+            "outcome": "empty",
+            "when": "没有结果或页面超出范围",
+            "where": "成员表",
+            "what": "表头保留，无成员行，没有专门的空结果文本。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取异常",
+            "where": "错误响应",
+            "what": "未取得本次结果。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "read",
+            "detail": "按当前站点与条件加载前端首屏。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按 ID 显示符合范围的成员及邮箱。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.badge",
+          "host.members.r.paging",
+          "host.members.r.address"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "members",
+        "pageData",
+        "searchFields",
+        "scope",
+        "filt",
+        "match",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "userMap",
+        "levels",
+        "row",
+        "table",
+        "restore",
+        "controls",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.list",
+      "fields": {
+        "behavior_id": "host.members.b.list",
+        "operation": "GET /admin/users",
+        "sender": "Users 侧栏",
+        "receiver": "Members 首屏",
+        "mode": "sync",
+        "correlation": [
+          "本站",
+          "query、roles、page"
+        ],
+        "mapping": [
+          "读取 10 条，返回 users 和 totalPages，行按用户 ID 标识。"
+        ],
+        "result": "200 管理页，含当前页数据及页数。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.badge",
+          "host.members.r.paging"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "menuRoutes",
+        "menu",
+        "auth",
+        "access",
+        "members",
+        "pageData",
+        "searchFields",
+        "scope",
+        "filt",
+        "match",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "userMap",
+        "levels",
+        "row",
+        "table"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.api",
+      "fields": {
+        "capability_id": "host.members.list",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "GET /api/v1/users",
+        "before": "具备本站成员读取权限。",
+        "input": "可选 query、roles、page、limit",
+        "action": "请求成员目录，按用户 ID 核对邮箱、角色、状态和 isTrusted。",
+        "after": "获得分页结构。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "有匹配项",
+            "where": "成员接口",
+            "what": "users 含邮箱与身份字段；总数、总页数、页码和每页限制另列。"
+          },
+          {
+            "outcome": "empty",
+            "when": "无匹配项",
+            "where": "成员接口",
+            "what": "users 为空数组，totalCount 和 totalPages 为 0。"
+          },
+          {
+            "outcome": "denied",
+            "when": "已登录的普通成员直接访问",
+            "where": "后台或接口",
+            "what": "403 Forbidden。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取异常",
+            "where": "错误响应",
+            "what": "未取得本次结果。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "read",
+            "detail": "按参数取总数及分页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "返回属于本站的未删除用户资料。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.badge",
+          "host.members.r.filter",
+          "host.members.r.paging"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "staff",
+        "auth",
+        "access",
+        "rolesQS",
+        "userMap",
+        "failure"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.api",
+      "fields": {
+        "behavior_id": "host.members.b.api",
+        "operation": "GET /api/v1/users",
+        "sender": "接口调用者",
+        "receiver": "成员检索",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "query",
+          "roles",
+          "page、limit"
+        ],
+        "mapping": [
+          "外部接口可指定每页条数和多角色。",
+          "查询结果及计数采用相同条件。"
+        ],
+        "result": "200，含 users、totalCount、totalPages、page 和 limit。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.query",
+          "host.members.r.filter"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "rolesQS"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.search",
+      "fields": {
+        "capability_id": "host.members.search",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Members → Search by name / email ...",
+        "before": "已载入当前页。",
+        "input": "姓名或邮箱片段",
+        "action": "输入关键词，等待列表刷新，或点右侧 X 清除。",
+        "after": "保留角色条件并回到第一页。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次查询成功",
+            "where": "成员表",
+            "what": "保留角色条件并回到第一页。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前条件无记录或页码超范围",
+            "where": "成员表",
+            "what": "没有成员行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "接口返回非成功状态",
+            "where": "成员表",
+            "what": "不替换上次加载的成员行和页数，筛选框与行可能暂不一致。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "更新页面查询状态及结果页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按本站、姓名或邮箱、角色与页码查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.query"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "searchUI",
+        "debounce",
+        "reset"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.search",
+      "fields": {
+        "behavior_id": "host.members.b.search",
+        "operation": "GET /api/v1/users",
+        "sender": "Members 页面",
+        "receiver": "成员检索",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "query",
+          "roles",
+          "page、limit"
+        ],
+        "mapping": [
+          "输入关键词，等待列表刷新，或点右侧 X 清除。 界面 limit 固定 10。",
+          "查询结果及计数采用相同条件。"
+        ],
+        "result": "200，含 users、totalCount、totalPages、page 和 limit。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.query",
+          "host.members.r.filter"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "searchUI",
+        "debounce",
+        "reset",
+        "rolesQS"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.filter",
+      "fields": {
+        "capability_id": "host.members.filter",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Members → Role 下拉菜单",
+        "before": "已载入当前页。",
+        "input": "All Roles、Administrators、Collaborators、Trusted members、Members、Blocked",
+        "action": "选择等级并在新列表中核对目标 ID 与标记，再用 All Roles 取消。",
+        "after": "保留关键词回到第一页，单项筛选时菜单带数字 1。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次查询成功",
+            "where": "成员表",
+            "what": "保留关键词回到第一页，单项筛选时菜单带数字 1。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前条件无记录或页码超范围",
+            "where": "成员表",
+            "what": "没有成员行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "接口返回非成功状态",
+            "where": "成员表",
+            "what": "不替换上次加载的成员行和页数，筛选框与行可能暂不一致。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "更新页面查询状态及结果页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按本站、姓名或邮箱、角色与页码查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.filter",
+          "host.members.r.badge"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "roleUI",
+        "filter"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.filter",
+      "fields": {
+        "behavior_id": "host.members.b.filter",
+        "operation": "GET /api/v1/users",
+        "sender": "Members 页面",
+        "receiver": "成员检索",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "query",
+          "roles",
+          "page、limit"
+        ],
+        "mapping": [
+          "选择等级并在新列表中核对目标 ID 与标记，再用 All Roles 取消。 界面 limit 固定 10。",
+          "查询结果及计数采用相同条件。"
+        ],
+        "result": "200，含 users、totalCount、totalPages、page 和 limit。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.query",
+          "host.members.r.filter"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "roleUI",
+        "filter",
+        "rolesQS"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.page",
+      "fields": {
+        "capability_id": "host.members.page",
+        "context_id": "host.members.c.staff",
+        "object_id": "host.members.o.directory",
+        "entry": "Members → Members 底部页码",
+        "before": "已载入当前页。",
+        "input": "目标页码",
+        "action": "在有多页时点 Previous、Next 或页码；也可重新打开带查询参数的目录地址。",
+        "after": "保留搜索及角色条件，成功后替换列表、当前页与总页数。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "本次查询成功",
+            "where": "成员表",
+            "what": "保留搜索及角色条件，成功后替换列表、当前页与总页数。"
+          },
+          {
+            "outcome": "empty",
+            "when": "当前条件无记录或页码超范围",
+            "where": "成员表",
+            "what": "没有成员行。"
+          },
+          {
+            "outcome": "failure",
+            "when": "接口返回非成功状态",
+            "where": "成员表",
+            "what": "不替换上次加载的成员行和页数，筛选框与行可能暂不一致。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "更新页面查询状态及结果页。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按本站、姓名或邮箱、角色与页码查询。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.navigation",
+          "host.members.r.address"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "restore",
+        "flip",
+        "pages",
+        "pageClick",
+        "buttons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.page",
+      "fields": {
+        "behavior_id": "host.members.b.page",
+        "operation": "GET /api/v1/users",
+        "sender": "Members 页面",
+        "receiver": "成员检索",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "query",
+          "roles",
+          "page、limit"
+        ],
+        "mapping": [
+          "在有多页时点 Previous、Next 或页码；也可重新打开带查询参数的目录地址。 界面 limit 固定 10。",
+          "查询结果及计数采用相同条件。"
+        ],
+        "result": "200，含 users、totalCount、totalPages、page 和 limit。",
+        "rule_ids": [
+          "host.members.r.staff",
+          "host.members.r.rows",
+          "host.members.r.paging",
+          "host.members.r.query",
+          "host.members.r.filter"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "restore",
+        "flip",
+        "pages",
+        "pageClick",
+        "buttons",
+        "rolesQS"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.create",
+      "fields": {
+        "capability_id": "host.members.create",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "POST /api/v1/users",
+        "before": "管理员可登记本站成员。",
+        "input": "name 及 email、reference 中至少一个",
+        "action": "提交登记并保留响应 ID，按同一站点的邮箱或引用再次提交，比较返回 ID。",
+        "after": "返回新建或复用账号的 ID，不直接说明是哪种结果。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "两个条件均未命中",
+            "where": "登记响应",
+            "what": "新建活跃 visitor，邮箱小写，默认不受信任，仅返回 id。"
+          },
+          {
+            "outcome": "success",
+            "when": "引用或邮箱已存在",
+            "where": "登记响应",
+            "what": "复用账号返回原 ID，不用本次姓名或邮箱覆写。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "缺少有效姓名、标识或字段超限",
+            "where": "登记响应",
+            "what": "400，提供字段错误或 Either email or reference is required。"
+          },
+          {
+            "outcome": "denied",
+            "when": "仅为协作者",
+            "where": "接口",
+            "what": "403。"
+          },
+          {
+            "outcome": "failure",
+            "when": "读取出错且非未找到或写入失败",
+            "where": "接口",
+            "what": "停止登记，不再按未命中继续创建。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.reference",
+            "access": "read",
+            "detail": "优先按站点及外部 UID 查询。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "引用未命中时回退至邮箱。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "create",
+            "detail": "仅确无匹配时登记。",
+            "fields": [
+              "name",
+              "email",
+              "role",
+              "status"
+            ]
+          },
+          {
+            "object_id": "host.members.o.reference",
+            "access": "create",
+            "detail": "非空且尚无同提供方时关联。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.accountFields",
+          "host.members.r.priority",
+          "host.members.r.reference"
+        ]
+      },
+      "refs": [
+        "createFields",
+        "createValidation",
+        "emailCheck",
+        "bindCreate",
+        "lookup",
+        "associate",
+        "accountRoute",
+        "create",
+        "untrustedDefault",
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "link",
+        "unique",
+        "bind",
+        "validation",
+        "failure",
+        "errorPage",
+        "http",
+        "auth",
+        "access"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.create",
+      "fields": {
+        "behavior_id": "host.members.b.create",
+        "operation": "POST /api/v1/users",
+        "sender": "外部管理员客户端",
+        "receiver": "本站成员登记",
+        "mode": "sync",
+        "correlation": [
+          "当前站点",
+          "reference 或 email",
+          "返回用户 ID"
+        ],
+        "mapping": [
+          "校验 name、email、reference，先查外部标识再查邮箱，仅未命中时新增。"
+        ],
+        "result": "200 返回 id，输入无效 400，权限不足 403。",
+        "rule_ids": [
+          "host.members.r.accountFields",
+          "host.members.r.priority",
+          "host.members.r.reference"
+        ]
+      },
+      "refs": [
+        "createFields",
+        "createValidation",
+        "emailCheck",
+        "bindCreate",
+        "lookup",
+        "associate",
+        "accountRoute",
+        "create",
+        "untrustedDefault",
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "link",
+        "unique",
+        "validation"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.reference",
+      "fields": {
+        "capability_id": "host.members.reference",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.reference",
+        "entry": "成员登记接口的 reference",
+        "before": "已有本站账号或正在登记新账号。",
+        "input": "名称、reference，可同时提供邮箱",
+        "action": "为当前邮箱登记外部引用，再仅凭同一引用与有效名称请求，比较用户 ID。",
+        "after": "本次结果为指向本站用户的 ID。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "以邮箱找到无 reference 的账号",
+            "where": "登记结果",
+            "what": "将指定引用关联至原 ID。"
+          },
+          {
+            "outcome": "success",
+            "when": "引用已指向其他用户",
+            "where": "登记结果",
+            "what": "采用引用对应的用户，不合并传入邮箱对应的另一账号。"
+          },
+          {
+            "outcome": "conflict",
+            "when": "邮箱账号已有另一个 reference",
+            "where": "登记结果",
+            "what": "可返回原用户 ID 但不更换既有引用。仅凭本次成功不能判定新引用已关联。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "查询对应账号及其已载入的全部提供方。"
+          },
+          {
+            "object_id": "host.members.o.reference",
+            "access": "read",
+            "detail": "按提供方和 UID 解析引用，按提供方名检查是否已绑定。"
+          },
+          {
+            "object_id": "host.members.o.reference",
+            "access": "create",
+            "detail": "仅缺少 reference 提供方时新增关联。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.accountFields",
+          "host.members.r.priority",
+          "host.members.r.reference"
+        ]
+      },
+      "refs": [
+        "createFields",
+        "createValidation",
+        "emailCheck",
+        "bindCreate",
+        "lookup",
+        "associate",
+        "accountRoute",
+        "create",
+        "untrustedDefault",
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "link",
+        "unique",
+        "provider",
+        "cmdNew"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.reference",
+      "fields": {
+        "behavior_id": "host.members.b.reference",
+        "operation": "POST /api/v1/users",
+        "sender": "已有成员的外部登记请求",
+        "receiver": "引用关联服务",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "reference",
+          "目标用户 ID"
+        ],
+        "mapping": [
+          "reference 用作提供方 UID，取回该用户已有的提供方；仅允许为无 reference 的用户建立此项关联。"
+        ],
+        "result": "返回 id，已存在其他引用不会改写，也没有单独的绑定结果。",
+        "rule_ids": [
+          "host.members.r.priority",
+          "host.members.r.reference"
+        ]
+      },
+      "refs": [
+        "accountRoute",
+        "lookup",
+        "associate",
+        "lookups",
+        "has",
+        "byRef",
+        "byId",
+        "byMail",
+        "readUser",
+        "userMap",
+        "link",
+        "unique"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.level",
+      "fields": {
+        "subject": "等级与底层属性",
+        "layer": "成员菜单",
+        "when": "管理员针对他人选择新等级",
+        "effect": "管理员和协作者目标分别设相应角色，其他目标设 visitor；Blocked 设封禁，其他目标设活跃。Member 清除信任，Trusted member 打开信任，另三项保留原信任值。当前等级带勾且无操作。"
+      },
+      "refs": [
+        "levels",
+        "controls",
+        "sequence",
+        "statusUI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.order",
+      "fields": {
+        "subject": "等级变更顺序",
+        "layer": "界面编排",
+        "when": "目标与当前属性不同",
+        "effect": "仅请求不同的字段，依次为角色、封禁状态、信任。若返回非成功立即停止，用原搜索、筛选和页码重读；先前成功步骤可能保留。全部成功只改本地同 ID 行，没有重新排序或按条件移除，也不刷新计数。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "reload",
+        "roleTx",
+        "blockTx",
+        "unblockTx",
+        "trustTx",
+        "untrustTx"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.ownership",
+      "fields": {
+        "subject": "改角色权限及存在性",
+        "layer": "服务",
+        "when": "提交角色变更",
+        "effect": "仅管理员可改其他人。目标是本人时授权先于字段校验，返回 403。角色按 visitor、collaborator、administrator 或对应 1、2、3 解析，范围外或未知值返回 404；本站无该非删除成员时 userID 报 User not found.。"
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "roleInput",
+        "roleBinder",
+        "roles",
+        "parseRole",
+        "roleValidation",
+        "bind",
+        "validation",
+        "errorPage",
+        "byId",
+        "readUser"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.changeRole",
+      "fields": {
+        "subject": "角色影响",
+        "layer": "保存与后续访问",
+        "when": "角色写入成功",
+        "effect": "只改变本站账号角色并使带旧会话标记的登录需重新认证，不直接改变封禁或信任。角色决定后台资格及默认通知设置，既有个人设置可覆盖默认。启用 Userlist 时提交后台同步。"
+      },
+      "refs": [
+        "changeRole",
+        "newRole",
+        "relogin",
+        "prefs",
+        "staff",
+        "staffRoutes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.status",
+      "fields": {
+        "subject": "单独修改状态或信任",
+        "layer": "管理员接口",
+        "when": "以用户 ID 调用",
+        "effect": "路径无法转为整数返回 404。四个处理入口按本站与 ID 写入，未提供与改角色相同的本人排除、账号存在校验或影响行数检查；合法数字未命中也可能返回 200 空对象。界面另行隐藏本人菜单。"
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "controls",
+        "blockAPI",
+        "unblockAPI",
+        "trustAPI",
+        "untrustAPI",
+        "block",
+        "unblock",
+        "trust",
+        "untrust"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.blocked",
+      "fields": {
+        "subject": "封禁与恢复",
+        "layer": "登录与状态",
+        "when": "直接封禁或解除封禁",
+        "effect": "单独切换只改状态和会话有效性，保留角色和信任。封禁阻止继续登录，解封恢复 active，仍需正常认证。界面选 Blocked 时若原为工作人员，会先降为 visitor。"
+      },
+      "refs": [
+        "sequence",
+        "block",
+        "unblock",
+        "blocked",
+        "blockedAPI",
+        "relogin",
+        "explain"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.trusted",
+      "fields": {
+        "subject": "信任与审核",
+        "layer": "身份写入及后续发帖",
+        "when": "单独信任、撤销信任",
+        "effect": "信任同时设为 active，可恢复封禁账号，但不改变其角色。撤销只清信任，保留原状态和角色。审核生效时，只有未受信任 visitor 的新帖或新评论进入待审。"
+      },
+      "refs": [
+        "trust",
+        "untrust",
+        "staff",
+        "sessionUser",
+        "readUser",
+        "userMap",
+        "postApproval",
+        "commentApproval"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.level",
+      "fields": {
+        "capability_id": "host.members.level",
+        "context_id": "host.members.c.other",
+        "object_id": "host.members.o.user",
+        "entry": "Members → 他人行的 …",
+        "before": "已核对目标姓名、邮箱及 ID。",
+        "input": "五个等级之一",
+        "action": "选 Administrator、Collaborator、Trusted member、Member 或 Blocked，观察等级与筛选结果。",
+        "after": "全部步骤成功时本地替换目标行，部分失败时重取原条件的真实状态。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "所有必需步骤成功",
+            "where": "成员行",
+            "what": "等级标记切换为目标值。新等级不符合原筛选时该行也可能暂留。"
+          },
+          {
+            "outcome": "partial",
+            "when": "前一步已成功、后一步返回非成功结果",
+            "where": "成员列表",
+            "what": "中止后续请求，自动重载原页，可能显示中间等级或不再位于当前页。"
+          },
+          {
+            "outcome": "cancelled",
+            "when": "选择当前打勾项",
+            "where": "等级菜单",
+            "what": "未配置变更动作。"
+          },
+          {
+            "outcome": "denied",
+            "when": "本人行或非管理员查看",
+            "where": "成员行",
+            "what": "看不到等级菜单。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "按目标等级只提交有变化的属性。",
+            "fields": [
+              "role",
+              "status",
+              "isTrusted"
+            ]
+          },
+          {
+            "object_id": "host.members.o.directory",
+            "access": "update",
+            "detail": "成功替换一行，部分失败后重读原页。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.level",
+          "host.members.r.order",
+          "host.members.r.badge",
+          "host.members.r.ownership",
+          "host.members.r.status",
+          "host.members.r.blocked",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "levels",
+        "controls",
+        "sequence",
+        "partial",
+        "reload",
+        "roleTx",
+        "blockTx",
+        "unblockTx",
+        "trustTx",
+        "untrustTx",
+        "newRole",
+        "block",
+        "unblock",
+        "trust",
+        "untrust",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access"
+      ],
+      "gaps": [
+        "仅处理请求返回非成功结果的分支。网络抛错未见相同重载保证。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.partial",
+      "fields": {
+        "behavior_id": "host.members.b.level",
+        "operation": "GET /api/v1/users",
+        "sender": "等级切换中断后的重载",
+        "receiver": "成员列表",
+        "mode": "sync",
+        "correlation": [
+          "原查询及等级",
+          "原页码",
+          "被改用户 ID"
+        ],
+        "mapping": [
+          "变更步骤失败时再次使用 query、roles、page、limit，读回已提交结果。"
+        ],
+        "result": "按当前已保存数据换页，目标可因筛选和排序变化而离开原页。",
+        "rule_ids": [
+          "host.members.r.order",
+          "host.members.r.rows",
+          "host.members.r.paging"
+        ]
+      },
+      "refs": [
+        "reload",
+        "staffRoutes",
+        "pageArgs",
+        "listResponse",
+        "scope",
+        "match",
+        "filt",
+        "ordering",
+        "mapping",
+        "withEmail",
+        "row",
+        "table",
+        "partial"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.role",
+      "fields": {
+        "capability_id": "host.members.role",
+        "context_id": "host.members.c.other",
+        "object_id": "host.members.o.user",
+        "entry": "等级切换的角色步骤或直接改角色",
+        "before": "原角色与目标角色不同，或由管理员直接提交。",
+        "input": "路径角色和请求体 userID",
+        "action": "指定本站其他成员，向角色操作提交目标角色和成员 ID。",
+        "after": "角色持久化。若属于组合切换，继续处理状态和信任。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "权限及目标有效",
+            "where": "接口及重读的成员行",
+            "what": "200 空对象，重新读取可见新角色。旧会话可能需要重新登录。"
+          },
+          {
+            "outcome": "denied",
+            "when": "尝试更改自己或协作者越权",
+            "where": "响应",
+            "what": "403。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "未知角色或数值越界",
+            "where": "响应",
+            "what": "404。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "目标账号没有在本站找到",
+            "where": "响应",
+            "what": "400，userID 对应 User not found.。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "按操作者所属站点和用户 ID 验证目标。"
+          },
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "变更角色，影响下次身份加载与默认通知。",
+            "fields": [
+              "role"
+            ]
+          },
+          {
+            "object_id": "host.members.o.external",
+            "access": "publish",
+            "detail": "启用时安排 Userlist 资格同步。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.order",
+          "host.members.r.ownership",
+          "host.members.r.changeRole"
+        ]
+      },
+      "refs": [
+        "roleTx",
+        "sequence",
+        "roleInput",
+        "roleValidation",
+        "changeRole",
+        "newRole",
+        "byId",
+        "readUser",
+        "relogin",
+        "bind",
+        "validation",
+        "failure",
+        "errorPage",
+        "http",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.role",
+      "fields": {
+        "behavior_id": "host.members.b.role",
+        "operation": "POST /_api/admin/roles/:role/users",
+        "sender": "成员等级菜单或管理员客户端",
+        "receiver": "角色管理",
+        "mode": "sync",
+        "correlation": [
+          "本站",
+          "userID",
+          "目标角色"
+        ],
+        "mapping": [
+          "角色取自路径，用户 ID 位于 JSON 请求体。先检查管理员及非本人，再验证角色和目标是否存在。"
+        ],
+        "result": "成功 200 空对象，角色无效 404，未知成员 400，本人或无权限 403。",
+        "rule_ids": [
+          "host.members.r.ownership",
+          "host.members.r.changeRole"
+        ]
+      },
+      "refs": [
+        "roleTx",
+        "roleInput",
+        "roleValidation",
+        "changeRole",
+        "newRole",
+        "roleBinder",
+        "roles",
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "bind",
+        "validation",
+        "failure",
+        "errorPage",
+        "http"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.block",
+      "fields": {
+        "capability_id": "host.members.block",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "PUT /_api/admin/users/:userID/block",
+        "before": "原账号可用。",
+        "input": "本站用户 ID",
+        "action": "将成员调为 Blocked 或仅调用封禁接口。",
+        "after": "目标状态变为 blocked，后续无法继续以该账号访问。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标匹配",
+            "where": "成员资料及后续操作",
+            "what": "单独封禁保留原角色和信任，等级菜单可能已经先降为 visitor。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径不能转为整数",
+            "where": "接口",
+            "what": "404。"
+          },
+          {
+            "outcome": "empty",
+            "when": "数字 ID 未命中本站用户",
+            "where": "接口",
+            "what": "可返回 200 空对象，不能仅据此确认改动。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者直接调用",
+            "where": "接口",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "目标状态变为 blocked，后续无法继续以该账号访问。",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.order",
+          "host.members.r.blocked"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "blockTx",
+        "blockAPI",
+        "block",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "blocked",
+        "relogin",
+        "blockedAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.block",
+      "fields": {
+        "behavior_id": "host.members.b.block",
+        "operation": "PUT /_api/admin/users/:userID/block",
+        "sender": "等级切换或管理员客户端",
+        "receiver": "成员状态管理",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "路径 userID"
+        ],
+        "mapping": [
+          "只传目标用户 ID。目标状态变为 blocked，后续无法继续以该账号访问。"
+        ],
+        "result": "200 空对象，输入无法解析时 404。单独封禁保留原角色和信任，等级菜单可能已经先降为 visitor。",
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.blocked"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "blockTx",
+        "blockAPI",
+        "block",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "blocked",
+        "relogin",
+        "blockedAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.unblock",
+      "fields": {
+        "capability_id": "host.members.unblock",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "DELETE /_api/admin/users/:userID/block",
+        "before": "目标处于封禁状态。",
+        "input": "本站用户 ID",
+        "action": "选择非封禁等级或单独解除封禁。",
+        "after": "状态恢复 active，可重新认证。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标匹配",
+            "where": "成员资料及后续操作",
+            "what": "单独恢复不会重建之前被界面降掉的角色，信任标记保持原值。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径不能转为整数",
+            "where": "接口",
+            "what": "404。"
+          },
+          {
+            "outcome": "empty",
+            "when": "数字 ID 未命中本站用户",
+            "where": "接口",
+            "what": "可返回 200 空对象，不能仅据此确认改动。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者直接调用",
+            "where": "接口",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "状态恢复 active，可重新认证。",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.order",
+          "host.members.r.blocked"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "unblockTx",
+        "unblockAPI",
+        "unblock",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "blocked",
+        "relogin",
+        "blockedAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.unblock",
+      "fields": {
+        "behavior_id": "host.members.b.unblock",
+        "operation": "DELETE /_api/admin/users/:userID/block",
+        "sender": "等级切换或管理员客户端",
+        "receiver": "成员状态管理",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "路径 userID"
+        ],
+        "mapping": [
+          "只传目标用户 ID。状态恢复 active，可重新认证。"
+        ],
+        "result": "200 空对象，输入无法解析时 404。单独恢复不会重建之前被界面降掉的角色，信任标记保持原值。",
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.blocked"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "unblockTx",
+        "unblockAPI",
+        "unblock",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "blocked",
+        "relogin",
+        "blockedAPI"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.trust",
+      "fields": {
+        "capability_id": "host.members.trust",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "PUT /_api/admin/users/:userID/trust",
+        "before": "账号尚未受信任。",
+        "input": "本站用户 ID",
+        "action": "选择 Trusted member，或单独授予信任。",
+        "after": "isTrusted 为真且状态为 active。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标匹配",
+            "where": "成员资料及后续操作",
+            "what": "审核生效时后续普通成员的新内容可直接获批，独立接口也可把封禁状态改为活跃。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径不能转为整数",
+            "where": "接口",
+            "what": "404。"
+          },
+          {
+            "outcome": "empty",
+            "when": "数字 ID 未命中本站用户",
+            "where": "接口",
+            "what": "可返回 200 空对象，不能仅据此确认改动。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者直接调用",
+            "where": "接口",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "isTrusted 为真且状态为 active。",
+            "fields": [
+              "isTrusted",
+              "status"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.order",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "trustTx",
+        "trustAPI",
+        "trust",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "staff",
+        "sessionUser",
+        "readUser",
+        "userMap",
+        "postApproval",
+        "commentApproval"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.trust",
+      "fields": {
+        "behavior_id": "host.members.b.trust",
+        "operation": "PUT /_api/admin/users/:userID/trust",
+        "sender": "等级切换或管理员客户端",
+        "receiver": "成员状态管理",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "路径 userID"
+        ],
+        "mapping": [
+          "只传目标用户 ID。isTrusted 为真且状态为 active。"
+        ],
+        "result": "200 空对象，输入无法解析时 404。审核生效时后续普通成员的新内容可直接获批，独立接口也可把封禁状态改为活跃。",
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "trustTx",
+        "trustAPI",
+        "trust",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "staff",
+        "sessionUser",
+        "readUser",
+        "userMap",
+        "postApproval",
+        "commentApproval"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.untrust",
+      "fields": {
+        "capability_id": "host.members.untrust",
+        "context_id": "host.members.c.admin",
+        "object_id": "host.members.o.user",
+        "entry": "DELETE /_api/admin/users/:userID/trust",
+        "before": "账号已被信任。",
+        "input": "本站用户 ID",
+        "action": "选择 Member，或单独撤销信任。",
+        "after": "isTrusted 变为假。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "目标匹配",
+            "where": "成员资料及后续操作",
+            "what": "角色及状态不变，普通成员在审核生效时后续新内容需审核，工作人员不受此项限制。"
+          },
+          {
+            "outcome": "invalid",
+            "when": "路径不能转为整数",
+            "where": "接口",
+            "what": "404。"
+          },
+          {
+            "outcome": "empty",
+            "when": "数字 ID 未命中本站用户",
+            "where": "接口",
+            "what": "可返回 200 空对象，不能仅据此确认改动。"
+          },
+          {
+            "outcome": "denied",
+            "when": "协作者直接调用",
+            "where": "接口",
+            "what": "403。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "update",
+            "detail": "isTrusted 变为假。",
+            "fields": [
+              "isTrusted"
+            ]
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.order",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "untrustTx",
+        "untrustAPI",
+        "untrust",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "staff",
+        "sessionUser",
+        "readUser",
+        "userMap",
+        "postApproval",
+        "commentApproval"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.untrust",
+      "fields": {
+        "behavior_id": "host.members.b.untrust",
+        "operation": "DELETE /_api/admin/users/:userID/trust",
+        "sender": "等级切换或管理员客户端",
+        "receiver": "成员状态管理",
+        "mode": "sync",
+        "correlation": [
+          "站点",
+          "路径 userID"
+        ],
+        "mapping": [
+          "只传目标用户 ID。isTrusted 变为假。"
+        ],
+        "result": "200 空对象，输入无法解析时 404。角色及状态不变，普通成员在审核生效时后续新内容需审核，工作人员不受此项限制。",
+        "rule_ids": [
+          "host.members.r.status",
+          "host.members.r.trusted"
+        ]
+      },
+      "refs": [
+        "sessionRoutes",
+        "onlyAdmin",
+        "writeRoutes",
+        "auth",
+        "access",
+        "sequence",
+        "partial",
+        "controls",
+        "untrustTx",
+        "untrustAPI",
+        "untrust",
+        "cmdStatus",
+        "failure",
+        "errorPage",
+        "staff",
+        "sessionUser",
+        "readUser",
+        "userMap",
+        "postApproval",
+        "commentApproval"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.sync",
+      "fields": {
+        "subject": "Userlist 分派",
+        "layer": "站点集成",
+        "when": "启用 USER_LIST_ENABLED",
+        "effect": "默认关闭。启用时在请求提交后处理异步任务。外发使用 JSON，传输错误或响应状态不小于 300 视为任务失败。页面保存与外部更新是两个结果。"
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.syncRole",
+      "fields": {
+        "subject": "管理员资格同步",
+        "layer": "后台任务",
+        "when": "更改角色或删除本站账户",
+        "effect": "目标角色为管理员时根据任务所属站点和用户 ID 取资料，更新前再次确认现在仍为管理员。目标为其他角色则按用户 ID 移除。删除本站账号也按 visitor 触发移除；独立封禁及信任入口未直接分派此任务。"
+      },
+      "refs": [
+        "changeRole",
+        "deleteAccount",
+        "roleTask",
+        "promote",
+        "syncRead",
+        "remove",
+        "blockAPI",
+        "trustAPI",
+        "worker"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.members.r.syncProfile",
+      "fields": {
+        "subject": "个人资料同步范围",
+        "layer": "任务交接",
+        "when": "更改姓名或验证新邮箱后",
+        "effect": "改名只传新姓名，改邮箱只传新邮箱。任务未填写 TenantId，接收端却以该字段和用户 ID 查当前管理员。默认站点 ID 为 0，通常无法匹配实际站点，不能断言会发出外部请求。"
+      },
+      "refs": [
+        "newName",
+        "newEmail",
+        "profileTask",
+        "commands",
+        "syncRead",
+        "byId",
+        "readUser"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.sync",
+      "fields": {
+        "capability_id": "host.members.sync",
+        "context_id": "host.members.c.sync",
+        "object_id": "host.members.o.external",
+        "entry": "管理员资格变更或账户删除",
+        "before": "已启用 Userlist。",
+        "input": "目标角色和用户 ID",
+        "action": "更改成员角色，或由本人删除账号后，区分站内结果与外部用户变化。",
+        "after": "管理员资料可进入外部公司名下，非管理员目标触发移除请求。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "提升为管理员且重查仍符合资格",
+            "where": "外部用户请求",
+            "what": "发送用户标识、公司标识及非空邮箱和名称。"
+          },
+          {
+            "outcome": "success",
+            "when": "降为协作者、visitor 或删除账号",
+            "where": "外部移除请求",
+            "what": "发送用户标识请求删除关联的外部用户。"
+          },
+          {
+            "outcome": "empty",
+            "when": "同步前读取到角色已不再是管理员",
+            "where": "外部更新",
+            "what": "跳过管理员资料更新。"
+          },
+          {
+            "outcome": "failure",
+            "when": "查不到用户、发送失败或状态码不小于 300",
+            "where": "后台同步",
+            "what": "任务失败，成员编辑页面未核实外部结果。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "在管理员更新分支按用户及站点确认资格。"
+          },
+          {
+            "object_id": "host.members.o.external",
+            "access": "publish",
+            "detail": "按外部用户标识发送更新或删除请求。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.sync",
+          "host.members.r.syncRole"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "changeRole",
+        "deleteAccount",
+        "roleTask",
+        "promote",
+        "remove",
+        "syncRead",
+        "syncUser",
+        "byId"
+      ],
+      "gaps": [
+        "仅有本站调用和响应判断依据，外部持久化需在 Userlist 核实。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.sync",
+      "fields": {
+        "behavior_id": "host.members.b.sync",
+        "operation": "POST /users",
+        "sender": "管理员角色同步任务",
+        "receiver": "Userlist Push",
+        "mode": "async",
+        "correlation": [
+          "用户 ID 字符串",
+          "站点 ID 字符串"
+        ],
+        "mapping": [
+          "由角色变更任务在当前站点取用户，更新前复核管理员身份。",
+          "identifier、company 必填，非空时带 email 及 properties.name。"
+        ],
+        "result": "低于 300 视为成功。非管理员不进入更新，读取失败则任务失败。",
+        "rule_ids": [
+          "host.members.r.sync",
+          "host.members.r.syncRole"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "changeRole",
+        "roleTask",
+        "promote",
+        "syncRead",
+        "syncUser",
+        "byId"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.remove",
+      "fields": {
+        "behavior_id": "host.members.b.sync",
+        "operation": "DELETE /users",
+        "sender": "非管理员角色或账户删除任务",
+        "receiver": "Userlist Push",
+        "mode": "async",
+        "correlation": [
+          "用户 ID 字符串"
+        ],
+        "mapping": [
+          "以 identifier 发送删除目标。"
+        ],
+        "result": "请求错误或状态不小于 300 时任务失败。",
+        "rule_ids": [
+          "host.members.r.sync",
+          "host.members.r.syncRole"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "deleteAccount",
+        "changeRole",
+        "roleTask",
+        "remove",
+        "external"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.profileSync",
+      "fields": {
+        "capability_id": "host.members.sync",
+        "context_id": "host.members.c.sync",
+        "object_id": "host.members.o.external",
+        "entry": "本人保存设置或完成更换邮箱",
+        "before": "站内个人信息已保存。",
+        "input": "用户 ID 和本次变更字段",
+        "action": "保存姓名，或验证更换邮箱的链接，查看站内反馈。",
+        "after": "启用同步时产生资料任务，站点匹配存在缺口。",
+        "observations": [
+          {
+            "outcome": "pending",
+            "when": "站内更新完成",
+            "where": "个人设置",
+            "what": "姓名保存接口成功，邮箱变更验证后重定向至 /settings。"
+          },
+          {
+            "outcome": "failure",
+            "when": "异步任务无法按站点及用户定位资料",
+            "where": "外部同步",
+            "what": "无法完成外部推送，站内保存仍可成功。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.user",
+            "access": "read",
+            "detail": "读取准备同步的资料和资格。"
+          },
+          {
+            "object_id": "host.members.o.external",
+            "access": "publish",
+            "detail": "分派个人资料更新任务，只有能重新取得对应管理员才外发。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.sync",
+          "host.members.r.syncProfile"
+        ]
+      },
+      "refs": [
+        "newName",
+        "newEmail",
+        "profileTask",
+        "commands",
+        "syncRead",
+        "byId",
+        "syncUser",
+        "commit"
+      ],
+      "gaps": [
+        "个人资料任务未传站点 ID，未找到能证明成功的回查链路。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.profileSync",
+      "fields": {
+        "behavior_id": "host.members.b.profileSync",
+        "operation": "分派个人资料更新",
+        "sender": "个人设置或更换邮箱流程",
+        "receiver": "Userlist 资料更新任务",
+        "mode": "async",
+        "correlation": [
+          "用户 ID",
+          "姓名或邮箱"
+        ],
+        "mapping": [
+          "只提供本次更改的字段，接收时按 TenantId 和用户 ID 再查。"
+        ],
+        "result": "站点标识缺失时可能在重查处中止。",
+        "rule_ids": [
+          "host.members.r.sync",
+          "host.members.r.syncProfile"
+        ]
+      },
+      "refs": [
+        "newName",
+        "newEmail",
+        "profileTask",
+        "commands",
+        "syncRead",
+        "byId",
+        "syncUser",
+        "commit"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.members.b.company",
+      "fields": {
+        "capability_id": "host.members.sync",
+        "context_id": "host.members.c.sync",
+        "object_id": "host.members.o.external",
+        "entry": "站点登记、修改站名或方案变动",
+        "before": "已启用 Userlist。",
+        "input": "站点 ID、站名，创建时另带首个管理员及方案",
+        "action": "在站点登记或资料变更后区分公司同步与管理员资格更新。",
+        "after": "外部公司按本站 ID 关联。",
+        "observations": [
+          {
+            "outcome": "success",
+            "when": "公司创建请求发出",
+            "where": "Userlist 公司请求",
+            "what": "包含站名、注册时间、方案、子域及初始管理员。"
+          },
+          {
+            "outcome": "success",
+            "when": "站点名称更新",
+            "where": "公司更新请求",
+            "what": "按站点 ID 发送名称；提供正值方案时附方案属性。"
+          },
+          {
+            "outcome": "partial",
+            "when": "方案更新时无法通过域名查询取回站点",
+            "where": "同步任务",
+            "what": "可能没有排入公司更新。"
+          }
+        ],
+        "effects": [
+          {
+            "object_id": "host.members.o.external",
+            "access": "publish",
+            "detail": "将站点及初始管理员或变更字段发往公司接口。"
+          }
+        ],
+        "rule_ids": [
+          "host.members.r.sync"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "signupTenant",
+        "signupSocial",
+        "signupMail",
+        "createCompanyTask",
+        "createCompany",
+        "companyChange",
+        "plan",
+        "tenantRead",
+        "updateCompanyTask",
+        "company",
+        "updateCompany"
+      ],
+      "gaps": [
+        "计费更新用数字站点 ID 转字符串查域名，正常站点未必命中。"
+      ]
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.members.x.company",
+      "fields": {
+        "behavior_id": "host.members.b.company",
+        "operation": "POST /companies",
+        "sender": "公司创建或更新任务",
+        "receiver": "Userlist Push",
+        "mode": "async",
+        "correlation": [
+          "公司标识",
+          "创建时的首个管理员 ID"
+        ],
+        "mapping": [
+          "按站点 ID 字符串映射 identifier。创建含计划、子域名与管理员，更新含非空名称及可选计划。"
+        ],
+        "result": "传输失败或状态不小于 300 视为任务失败。",
+        "rule_ids": [
+          "host.members.r.sync"
+        ]
+      },
+      "refs": [
+        "userlistFlag",
+        "syncOn",
+        "commit",
+        "worker",
+        "method",
+        "delivery",
+        "syncBase",
+        "createCompanyTask",
+        "createCompany",
+        "updateCompanyTask",
+        "company",
+        "companyChange",
+        "plan",
+        "updateCompany",
+        "signupSocial",
+        "signupMail"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.compose.sample",
+      "fields": {
+        "from_id": "host.members.compose",
+        "to_id": "host.members.sample",
+        "kind": "条件与影响",
+        "reason": "样信采用当前文案，跳过正式收件人校验。"
+      },
+      "refs": [
+        "sampleClick",
+        "sampleTx",
+        "sample",
+        "addresses"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.compose.send",
+      "fields": {
+        "from_id": "host.members.compose",
+        "to_id": "host.members.send",
+        "kind": "条件与影响",
+        "reason": "地址拆分结果与文案一同提交。"
+      },
+      "refs": [
+        "split",
+        "sendClick",
+        "sendTx"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.sample.send",
+      "fields": {
+        "from_id": "host.members.sample",
+        "to_id": "host.members.send",
+        "kind": "条件与影响",
+        "reason": "样信成功不清空文案或收件人，可继续正式发送，不是发送前置条件。"
+      },
+      "refs": [
+        "sampleClick",
+        "sendClick",
+        "inviteButtons"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.send.redeem",
+      "fields": {
+        "from_id": "host.members.send",
+        "to_id": "host.members.redeem",
+        "kind": "条件与影响",
+        "reason": "只有正式邮件为每人分配可验证的入站链接。"
+      },
+      "refs": [
+        "send",
+        "buildMail",
+        "verifyRoutes",
+        "getKey"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.redeem.list",
+      "fields": {
+        "from_id": "host.members.redeem",
+        "to_id": "host.members.list",
+        "kind": "条件与影响",
+        "reason": "新用户按邀请邮箱及填写姓名注册后成为可查询的本站成员。"
+      },
+      "refs": [
+        "register",
+        "create",
+        "scope",
+        "ordering",
+        "pageData"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.redeem.search",
+      "fields": {
+        "from_id": "host.members.redeem",
+        "to_id": "host.members.search",
+        "kind": "条件与影响",
+        "reason": "受邀人邮箱是核对新成员身份的查询依据。"
+      },
+      "refs": [
+        "register",
+        "create",
+        "match"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.create.send",
+      "fields": {
+        "from_id": "host.members.create",
+        "to_id": "host.members.send",
+        "kind": "条件与影响",
+        "reason": "已存在的非删除账号不会再次进入正式待邀数组。"
+      },
+      "refs": [
+        "create",
+        "readUser",
+        "byMail",
+        "unregistered"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.create.reference",
+      "fields": {
+        "from_id": "host.members.create",
+        "to_id": "host.members.reference",
+        "kind": "条件与影响",
+        "reason": "登记先按 reference 检索，未命中才考虑邮箱和新建。"
+      },
+      "refs": [
+        "lookup",
+        "byRef",
+        "byMail",
+        "associate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.reference.create",
+      "fields": {
+        "from_id": "host.members.reference",
+        "to_id": "host.members.create",
+        "kind": "条件与影响",
+        "reason": "按已有外部关联再次登记将复用对应的用户 ID。"
+      },
+      "refs": [
+        "link",
+        "byRef",
+        "lookup",
+        "associate"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.create.list",
+      "fields": {
+        "from_id": "host.members.create",
+        "to_id": "host.members.list",
+        "kind": "条件与影响",
+        "reason": "登记产生的未删除账号可在本站目录找到。"
+      },
+      "refs": [
+        "create",
+        "scope",
+        "ordering",
+        "userMap"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.list.search",
+      "fields": {
+        "from_id": "host.members.list",
+        "to_id": "host.members.search",
+        "kind": "条件与影响",
+        "reason": "目录按姓名或邮箱过滤。"
+      },
+      "refs": [
+        "searchUI",
+        "debounce",
+        "reload",
+        "match"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.list.filter",
+      "fields": {
+        "from_id": "host.members.list",
+        "to_id": "host.members.filter",
+        "kind": "条件与影响",
+        "reason": "角色菜单触发按等级重查。"
+      },
+      "refs": [
+        "roleUI",
+        "filter",
+        "reload",
+        "filt"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.search.filter",
+      "fields": {
+        "from_id": "host.members.search",
+        "to_id": "host.members.filter",
+        "kind": "条件与影响",
+        "reason": "切换等级保留当前搜索条件。"
+      },
+      "refs": [
+        "filter",
+        "match",
+        "filt"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.search.page",
+      "fields": {
+        "from_id": "host.members.search",
+        "to_id": "host.members.page",
+        "kind": "条件与影响",
+        "reason": "搜索及清除回到第一页。"
+      },
+      "refs": [
+        "debounce",
+        "reset",
+        "reload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.filter.page",
+      "fields": {
+        "from_id": "host.members.filter",
+        "to_id": "host.members.page",
+        "kind": "条件与影响",
+        "reason": "切换角色后从第一页取结果，翻页沿用当前角色。"
+      },
+      "refs": [
+        "filter",
+        "flip",
+        "reload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.page.list",
+      "fields": {
+        "from_id": "host.members.page",
+        "to_id": "host.members.list",
+        "kind": "条件与影响",
+        "reason": "只取所选页，成功更新成员及总页数。"
+      },
+      "refs": [
+        "reload",
+        "ordering",
+        "listResponse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.list.level",
+      "fields": {
+        "from_id": "host.members.list",
+        "to_id": "host.members.level",
+        "kind": "条件与影响",
+        "reason": "仅管理员可见其他成员的等级选择菜单。"
+      },
+      "refs": [
+        "row",
+        "controls",
+        "sequence"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.list",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.list",
+        "kind": "条件与影响",
+        "reason": "成功只替换当前行，返回失败的步骤触发原条件重读。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "reload"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.filter",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.filter",
+        "kind": "条件与影响",
+        "reason": "实际保存的角色、状态及信任共同改变重新筛选的归属。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "filt"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.role.sync",
+      "fields": {
+        "from_id": "host.members.role",
+        "to_id": "host.members.sync",
+        "kind": "条件与影响",
+        "reason": "管理员升降及其他角色切换分派 Userlist 更新或删除。"
+      },
+      "refs": [
+        "changeRole",
+        "roleTask",
+        "promote",
+        "remove"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.block.unblock",
+      "fields": {
+        "from_id": "host.members.block",
+        "to_id": "host.members.unblock",
+        "kind": "条件与影响",
+        "reason": "解除封禁恢复活跃，不直接恢复原角色。"
+      },
+      "refs": [
+        "block",
+        "unblock",
+        "sequence"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.trust.untrust",
+      "fields": {
+        "from_id": "host.members.trust",
+        "to_id": "host.members.untrust",
+        "kind": "条件与影响",
+        "reason": "撤销后保留活跃状态，只清除信任。"
+      },
+      "refs": [
+        "trust",
+        "untrust"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.trust.unblock",
+      "fields": {
+        "from_id": "host.members.trust",
+        "to_id": "host.members.unblock",
+        "kind": "条件与影响",
+        "reason": "授予信任也会将状态切到活跃。"
+      },
+      "refs": [
+        "trust",
+        "unblock"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.block.redeem",
+      "fields": {
+        "from_id": "host.members.block",
+        "to_id": "host.members.redeem",
+        "kind": "条件与影响",
+        "reason": "已有受邀账户即使经邀请链接建立会话，下一次访问仍会检查封禁。"
+      },
+      "refs": [
+        "exists",
+        "byMail",
+        "blocked"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.role.compose",
+      "fields": {
+        "from_id": "host.members.role",
+        "to_id": "host.members.compose",
+        "kind": "条件与影响",
+        "reason": "成员被升为协作者或管理员后具备邀请资格。"
+      },
+      "refs": [
+        "newRole",
+        "sessionUser",
+        "staff",
+        "sender",
+        "staffRoutes"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.role.list",
+      "fields": {
+        "from_id": "host.members.role",
+        "to_id": "host.members.list",
+        "kind": "条件与影响",
+        "reason": "角色决定成员目录访问权及列表顺序。"
+      },
+      "refs": [
+        "newRole",
+        "menuRoutes",
+        "ordering"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.role",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.role",
+        "kind": "顺序提交",
+        "reason": "角色不同先改角色。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "roleTx",
+        "changeRole",
+        "newRole"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.role.filter",
+      "fields": {
+        "from_id": "host.members.role",
+        "to_id": "host.members.filter",
+        "kind": "筛选变化",
+        "reason": "单步成功后重新按等级查询可核对本站 ID 与实际属性，其他未改属性可能影响结果。"
+      },
+      "refs": [
+        "roleTx",
+        "changeRole",
+        "newRole",
+        "filt",
+        "reload",
+        "listResponse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.block",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.block",
+        "kind": "顺序提交",
+        "reason": "目标封禁且状态不同时，角色处理后封禁。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "blockTx",
+        "blockAPI",
+        "block"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.block.filter",
+      "fields": {
+        "from_id": "host.members.block",
+        "to_id": "host.members.filter",
+        "kind": "筛选变化",
+        "reason": "单步成功后重新按等级查询可核对本站 ID 与实际属性，其他未改属性可能影响结果。"
+      },
+      "refs": [
+        "blockTx",
+        "blockAPI",
+        "block",
+        "filt",
+        "reload",
+        "listResponse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.unblock",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.unblock",
+        "kind": "顺序提交",
+        "reason": "目标活跃且当前已封禁，角色处理后解除封禁。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "unblockTx",
+        "unblockAPI",
+        "unblock"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.unblock.filter",
+      "fields": {
+        "from_id": "host.members.unblock",
+        "to_id": "host.members.filter",
+        "kind": "筛选变化",
+        "reason": "单步成功后重新按等级查询可核对本站 ID 与实际属性，其他未改属性可能影响结果。"
+      },
+      "refs": [
+        "unblockTx",
+        "unblockAPI",
+        "unblock",
+        "filt",
+        "reload",
+        "listResponse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.trust",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.trust",
+        "kind": "顺序提交",
+        "reason": "目标 Trusted member 且尚未信任，在角色、状态完成后设信任。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "trustTx",
+        "trustAPI",
+        "trust"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.trust.filter",
+      "fields": {
+        "from_id": "host.members.trust",
+        "to_id": "host.members.filter",
+        "kind": "筛选变化",
+        "reason": "单步成功后重新按等级查询可核对本站 ID 与实际属性，其他未改属性可能影响结果。"
+      },
+      "refs": [
+        "trustTx",
+        "trustAPI",
+        "trust",
+        "filt",
+        "reload",
+        "listResponse"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.level.untrust",
+      "fields": {
+        "from_id": "host.members.level",
+        "to_id": "host.members.untrust",
+        "kind": "顺序提交",
+        "reason": "目标 Member 且仍受信任，在角色、状态完成后清除信任。"
+      },
+      "refs": [
+        "sequence",
+        "partial",
+        "untrustTx",
+        "untrustAPI",
+        "untrust"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "relations",
+      "id": "host.members.rel.untrust.filter",
+      "fields": {
+        "from_id": "host.members.untrust",
+        "to_id": "host.members.filter",
+        "kind": "筛选变化",
+        "reason": "单步成功后重新按等级查询可核对本站 ID 与实际属性，其他未改属性可能影响结果。"
+      },
+      "refs": [
+        "untrustTx",
+        "untrustAPI",
+        "untrust",
+        "filt",
+        "reload",
+        "listResponse"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.members.invite",
+      "goal": "发送邀请后用收件人链接补全资料并在成员列表核对新账户",
+      "start": "工作人员在本站邀请一位尚未注册的邮箱持有人。",
+      "end": "工作人员重读成员记录，核对实际受邀邮箱、姓名和新账号。",
+      "gaps": [
+        "收到邀请后已有同邮箱用户会进入既有账号登录分支，不能视为新注册。"
+      ],
+      "steps": [
+        {
+          "step_id": "compose",
+          "behavior_id": "host.members.b.compose",
+          "needs": [],
+          "provides": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请文案"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "输入有效邮箱及合格文案，点发送。",
+              "refs": [
+                "split",
+                "sendClick",
+                "inviteButtons"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.members.b.send",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请文案"
+          ],
+          "provides": [
+            "受理的邀请"
+          ],
+          "next": [
+            {
+              "to_step": "mail",
+              "when": "服务已为这一未注册邮箱生成邀请项并提交。",
+              "refs": [
+                "unregistered",
+                "send",
+                "commit"
+              ]
+            },
+            {
+              "to_step": "compose",
+              "when": "字段不通过，原输入保留，可编辑后再发。",
+              "refs": [
+                "sendClick",
+                "addressUI",
+                "copyUI",
+                "addresses"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "mail",
+          "behavior_id": "host.members.b.deliver",
+          "needs": [
+            "受理的邀请",
+            "受邀邮箱"
+          ],
+          "provides": [
+            "受邀人专属链接"
+          ],
+          "next": [
+            {
+              "to_step": "open",
+              "when": "受邀人实际收到带本人链接的邮件并打开。",
+              "refs": [
+                "buildMail",
+                "publishMail",
+                "template",
+                "verifyRoutes"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "open",
+          "behavior_id": "host.members.b.open",
+          "needs": [
+            "目标站点",
+            "受邀人专属链接"
+          ],
+          "provides": [
+            "邀请类型与凭据"
+          ],
+          "next": [
+            {
+              "to_step": "register",
+              "when": "受邀邮箱未登记且邀请没有姓名，显示补全资料页面。",
+              "refs": [
+                "invitation",
+                "openForm",
+                "submitProfile"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "register",
+          "behavior_id": "host.members.b.complete",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "邀请类型与凭据"
+          ],
+          "provides": [
+            "本次填写姓名"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "收到创建成功响应，工作人员在原站点搜索受邀邮箱。",
+              "refs": [
+                "register",
+                "create",
+                "searchUI",
+                "match"
+              ]
+            },
+            {
+              "to_step": "register",
+              "when": "姓名过长，保留输入后修改并再次提交。",
+              "refs": [
+                "profileFields",
+                "submitProfile",
+                "profileUI"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.search",
+          "needs": [
+            "目标站点",
+            "受邀邮箱",
+            "本次填写姓名"
+          ],
+          "provides": [
+            "重读的新成员"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "register",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "目标站点",
+          "受邀邮箱"
+        ],
+        "compare": [
+          "本次填写姓名"
+        ],
+        "link": "按同一站点和收信地址定位，验证项将邮箱带入登记。工作人员用受邀邮箱检索，逐行比对完整邮箱、本次姓名及角色。",
+        "ambiguity": "查询按包含匹配，必要时翻页。姓名或总数不足以证明登记；需排除邀请前已注册、并发登记或仅发送样信。",
+        "refs": {
+          "write": [
+            "register",
+            "create"
+          ],
+          "read": [
+            "match",
+            "reload",
+            "listResponse"
+          ],
+          "observe": [
+            "row",
+            "table"
+          ],
+          "link": [
+            "buildMail",
+            "getKey",
+            "register",
+            "byMail"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.members.identity",
+      "goal": "用邮箱或外部标识登记成员后再次提交并核对复用身份",
+      "start": "管理员用新邮箱和新外部引用为同站账号登记。",
+      "end": "再次用外部引用取得相同用户 ID，并在成员目录核对本次原始姓名与邮箱。",
+      "gaps": [
+        "再次调用登记本身可能写入。若原引用未绑定，不能把新的登记结果当作只读查询。"
+      ],
+      "steps": [
+        {
+          "step_id": "register",
+          "behavior_id": "host.members.b.create",
+          "needs": [],
+          "provides": [
+            "本站成员ID",
+            "本次姓名",
+            "本次邮箱",
+            "本次外部引用"
+          ],
+          "next": [
+            {
+              "to_step": "repeat",
+              "when": "保存返回 ID 后用同一引用和有效名称再次登记，可省略邮箱。",
+              "refs": [
+                "lookup",
+                "associate",
+                "link",
+                "byRef"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "repeat",
+          "behavior_id": "host.members.b.reference",
+          "needs": [
+            "本次外部引用",
+            "本站成员ID"
+          ],
+          "provides": [
+            "再次返回ID"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "再次响应 ID 与首次相同，按邮箱在同站目录查询。",
+              "refs": [
+                "byRef",
+                "byId",
+                "associate",
+                "match",
+                "listResponse"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "本站成员ID",
+            "再次返回ID",
+            "本次姓名",
+            "本次邮箱"
+          ],
+          "provides": [
+            "同一账号的目录资料"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "direct",
+        "write": "register",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "本站成员ID"
+        ],
+        "compare": [
+          "本次姓名",
+          "本次邮箱"
+        ],
+        "link": "先比较登记及仅按引用复用时的返回 ID，再以本站目录搜索原邮箱并按相同用户 ID 核对姓名与规范化邮箱。",
+        "ambiguity": "邮箱也会引起复用，第二次仅以引用和名称区分。目录不展示引用，原本已绑定其他 UID 时，仅凭邮箱查到原用户不能证明新关联。",
+        "refs": {
+          "write": [
+            "lookup",
+            "create"
+          ],
+          "read": [
+            "scope",
+            "match",
+            "listResponse"
+          ],
+          "observe": [
+            "withEmail",
+            "userMap"
+          ],
+          "link": [
+            "associate",
+            "byRef",
+            "byId"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.members.levels",
+      "goal": "从目录查找成员并变更等级后重新验证筛选结果",
+      "start": "管理员在 Members 查找另一位活跃、未受信任的普通成员。",
+      "end": "重新按 Trusted members 及原邮箱筛选，核对用户 ID、visitor、active 和信任标记。",
+      "gaps": [],
+      "steps": [
+        {
+          "step_id": "find",
+          "behavior_id": "host.members.b.search",
+          "needs": [],
+          "provides": [
+            "目标用户ID",
+            "原邮箱"
+          ],
+          "next": [
+            {
+              "to_step": "select",
+              "when": "当前标记为 member 且可以管理。",
+              "refs": [
+                "row",
+                "controls",
+                "levels"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "select",
+          "behavior_id": "host.members.b.level",
+          "needs": [
+            "目标用户ID"
+          ],
+          "provides": [
+            "目标等级"
+          ],
+          "next": [
+            {
+              "to_step": "trust",
+              "when": "选择 Trusted member，角色和状态不变，仅信任不同。",
+              "refs": [
+                "sequence",
+                "trustTx"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "trust",
+          "behavior_id": "host.members.b.trust",
+          "needs": [
+            "目标用户ID",
+            "原邮箱",
+            "目标等级"
+          ],
+          "provides": [
+            "本次信任值"
+          ],
+          "next": [
+            {
+              "to_step": "lookup",
+              "when": "服务确认成功，主动按 Trusted members 刷新筛选。",
+              "refs": [
+                "trustAPI",
+                "trust",
+                "roleUI",
+                "reload"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "lookup",
+          "behavior_id": "host.members.b.filter",
+          "needs": [
+            "目标用户ID",
+            "原邮箱",
+            "本次信任值"
+          ],
+          "provides": [
+            "重读的可信成员"
+          ],
+          "next": []
+        }
+      ],
+      "check": {
+        "method": "indirect",
+        "write": "trust",
+        "read": "lookup",
+        "observe": "lookup",
+        "scope": [
+          "目标用户ID",
+          "原邮箱"
+        ],
+        "compare": [
+          "本次信任值"
+        ],
+        "link": "沿用原邮箱搜索，以 Trusted members 重新读取列表，按原 ID 比对信任标记、角色和状态，并核对行标记。",
+        "ambiguity": "仅凭本地更新后的等级可能误判。其他等级切换可能还要先改角色及状态，任一步失败都要查看重载的部分结果。",
+        "refs": {
+          "write": [
+            "trustTx",
+            "trust"
+          ],
+          "read": [
+            "filt",
+            "reload",
+            "listResponse"
+          ],
+          "observe": [
+            "row",
+            "table"
+          ],
+          "link": [
+            "sequence",
+            "partial",
+            "filter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host.members.multi",
+      "goal": "把协作者改为封禁等级并区分组合操作部分成功",
+      "start": "管理员在成员清单中定位一名可管理的活跃协作者。",
+      "end": "确认封禁与角色降级均已生效，若中途失败则回到真实成员数据。",
+      "gaps": [
+        "失败后再次查询不代表已恢复原角色。原筛选可能已不再包含该账号。"
+      ],
+      "steps": [
+        {
+          "step_id": "find",
+          "behavior_id": "host.members.b.api",
+          "needs": [],
+          "provides": [
+            "原站点成员ID"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "在该成员行选择 Blocked。",
+              "refs": [
+                "listResponse",
+                "controls",
+                "levels"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.members.b.level",
+          "needs": [
+            "原站点成员ID"
+          ],
+          "provides": [
+            "封禁并降为普通成员"
+          ],
+          "next": [
+            {
+              "to_step": "check",
+              "when": "所有请求成功后，按 Blocked 重新检索。",
+              "refs": [
+                "sequence",
+                "partial",
+                "roleUI",
+                "filt"
+              ]
+            },
+            {
+              "to_step": "recover",
+              "when": "前序改角色成功但后续返回失败结果，按相同查询重取。",
+              "refs": [
+                "partial",
+                "reload"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "check",
+          "behavior_id": "host.members.b.filter",
+          "needs": [
+            "原站点成员ID",
+            "封禁并降为普通成员"
+          ],
+          "provides": [
+            "实际封禁行"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "recover",
+          "behavior_id": "host.members.b.api",
+          "needs": [
+            "原站点成员ID"
+          ],
+          "provides": [
+            "重载后的成员页"
+          ],
+          "next": []
+        }
+      ]
+    }
+  ]
+}

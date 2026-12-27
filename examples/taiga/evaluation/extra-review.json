@@ -1,0 +1,1126 @@
+{
+  "format": "additional-review.v1",
+  "selection_digest": "bb2338cd0dd8ee629cb9e649d7ae8089ca09b69f996f90d29fce6d09a17e4597",
+  "decisions": {
+    "host.space.compute": {
+      "intent": "product",
+      "support": "supported",
+      "note": "普通角色的估算开关分别调用启用和停用，停用先弹出确认。更新已有角色会触发项目同步，对缺项故事补入空值点，并且只有仍存在可估算角色时才清理退出者记录。确认指管理员操作。",
+      "refs": [
+        "E.5a09548cef053fc6",
+        "E.1f2afc8c7c188395",
+        "E.7f58d9de28b40667",
+        "E.6927facc68b126d8",
+        "E.741006caea553a14",
+        "E.f2bad1ced26a7d7d",
+        "E.aaa28bfdbec548d5",
+        "E.9c6b9551be9b3690",
+        "E.4086639050a1824e"
+      ]
+    },
+    "host.space.c.itemSave": {
+      "intent": "product",
+      "support": "supported",
+      "note": "四类工作项都能补缺省状态、初始化自定义值并处理名称或带颜色标签。故事无点记录时才补角色点，有任务时按全部任务是否关闭重算。切换完成状态只更新标志、日期两个字段，结果相同直接返回，这是保存逻辑。",
+      "refs": [
+        "E.108f37b5cef117ef",
+        "E.09bb55eda56e5e42",
+        "E.b689c99604af4828",
+        "E.5e97f3b9799e1b6b",
+        "E.b7654f6ad3ac7abc",
+        "E.c3c2662b34e3047d",
+        "E.d7faab5ef109b050",
+        "E.64a7cfd1248fbf51",
+        "E.c23cdbf29dd6ab98",
+        "E.d8d7799803c6d4e5",
+        "E.38974a6d2dc43561",
+        "E.7c63d045a654a8a1",
+        "E.2490f2c4850ab6fd",
+        "E.17061fc63678d8c6",
+        "E.6a92ceaf62833e76",
+        "E.43208fd3effaac76",
+        "E.ba36302a0f059992",
+        "E.8aaab25a41419943",
+        "E.989e2c614e9062d1",
+        "E.eb4e0ac5a0ea215c",
+        "E.a506ad44db335d85",
+        "E.30dab323cbab6845"
+      ]
+    },
+    "host.space.c.receiver": {
+      "intent": "product",
+      "support": "supported",
+      "note": "收件人从邮件链接带入短名和令牌。页面刷新账户后按可持有性决定显示接收和拒绝按钮或说明，失败校验转未找到。服务要求登录与查看权，校验七天及身份，接收另算名额并按需提升管理员，拒绝直接校验并清令牌。判断由程序执行。",
+      "refs": [
+        "E.67ebb11f3e4e4583",
+        "E.4c598d9796e267a8",
+        "E.6d6408484e20da0d",
+        "E.7e781344fc083fa7",
+        "E.edd9910875507af5",
+        "E.d4606c0bfb000d57",
+        "E.4918d91dc3cb82b8",
+        "E.08488fb240c6782e",
+        "E.bd4569520584e8fd",
+        "E.b9c98dcff51848bb",
+        "E.ba6c05074859095d",
+        "E.aa83dbfed89a1ceb",
+        "E.7431b825916c29c5",
+        "E.24caf405a728a48d",
+        "E.0cbce826e3204f95",
+        "E.109227d452be63f6",
+        "E.fb4cf1bb31caaf84",
+        "E.f847560174d8c084",
+        "E.28f59393f4cf2b76",
+        "E.00290fd608445dfa",
+        "E.33ce741d79a99650",
+        "E.dce5cc84a3dc87d8",
+        "E.f0b6e1c325cd42b9",
+        "E.20b9c0c2ca74ca7b",
+        "E.ef8540fc2645b84d",
+        "E.c2158cfa5a24d44d",
+        "E.1396e6ed2d1de02b",
+        "E.61af1cc6864e31d3"
+      ]
+    },
+    "host.space.o.recovery": {
+      "intent": "product",
+      "support": "supported",
+      "note": "账户仅有一个最长 200 的恢复 token 字段。每次申请会用新 UUID 替换原值，重设成功时把令牌清空并与密码一起保存。单值是存储结构。",
+      "refs": [
+        "E.fa47c86ef5b7bfa6",
+        "E.d0bb1d36a7409ee0",
+        "E.87cbb8ca325c6339"
+      ]
+    },
+    "host.bridge.r.cross": {
+      "intent": "product",
+      "support": "supported",
+      "note": "外部问题按项目及平台、地址组成的引用查找。评论处理仅按外部引用分别查询三类工作项，再遍历全部匹配对象建历史和通知，没有额外的项目过滤或单项截断。",
+      "refs": [
+        "E.ca11d1191bfa7123",
+        "E.57ff2af07feb9bff"
+      ]
+    },
+    "host.space.r.memberSingleLimit": {
+      "intent": "product",
+      "support": "supported",
+      "note": "服务在同一所有者和公开范围内分别去重已确认的用户编号与待接受邮箱，再按新增成员的类型固定加一。所有者限额与本项目待接受上限是两次不同的拒绝判断。",
+      "refs": [
+        "E.534eac38eb7e9400",
+        "E.bcaf0df8343996c1",
+        "E.aa53f26b75873d0f"
+      ]
+    },
+    "host.space.r.tagName": {
+      "intent": "product",
+      "support": "supported",
+      "note": "两处名称输入均规定必填、最长 255。创建和改名验证器用提交名称直接查询项目字典键，小写转换在写入服务内，不能把这一步提前理解成忽略大小写查重。",
+      "refs": [
+        "E.9b84271419894ada",
+        "E.8a2efc10d516bf49",
+        "E.5232f1dbc18e84f5",
+        "E.16824980829261b9",
+        "E.4bfe19df8ca30396"
+      ]
+    },
+    "host.space.r.rotate": {
+      "intent": "product",
+      "support": "supported",
+      "note": "续期服务先构造有效凭据，启用禁用记录模块时按编号拒绝已禁用项。轮换开关包围重设编号、截止时间和返回新凭据的操作，登记旧编号另受禁用开关约束。",
+      "refs": [
+        "E.0a57ae086d5d4b57",
+        "E.c5286f30824053ff",
+        "E.755d3070615340ee",
+        "E.5d4762aa6f54a0f6",
+        "E.e2e39ae5b2b61057"
+      ]
+    },
+    "host.space.r.echo": {
+      "intent": "product",
+      "support": "supported",
+      "note": "事件从请求上下文带出会话编号。订阅收到相同编号且未开启自通知时提前返回，否则附上路由键并尝试写入连接。这里描述服务自身的过滤条件。",
+      "refs": [
+        "E.64ffaf9474ce181a",
+        "E.c176677865c22e9c",
+        "E.df0ffc97d01a7703"
+      ]
+    },
+    "host.space.r.moduleForm": {
+      "intent": "product",
+      "support": "supported",
+      "note": "工作模块直接开关、保存按钮、表单提交及关闭会议都接入同一提交函数，重置校验后统一保存项目。未改动时保存方法直接返回本地模型。同一模板共有五个直接开关。",
+      "refs": [
+        "E.c4b5535047b93abe",
+        "E.f71bfbfa33cef926",
+        "E.f69dad90769724f4",
+        "E.c98caf6efb1b4197",
+        "E.1139a3833c1d6577",
+        "E.65f79ce719282465",
+        "E.52b4280d17c9abce"
+      ]
+    },
+    "host.bridge.r.limits": {
+      "intent": "product",
+      "support": "supported",
+      "note": "人员映射控件按本地编号去重后剔除本人，再加二判断公开或私有项目是否能继续加人。超限时只保留选择集和本人并隐藏邮箱入口，否则提供联系人和本人。",
+      "refs": [
+        "E.f71d1aa9bbf952a1",
+        "E.62870d3c5b37f837"
+      ]
+    },
+    "host.space.r.dutyKey": {
+      "intent": "product",
+      "support": "supported",
+      "note": "两种隐藏操作都按固定的工作和关注栏名校验。浏览器分别保存隐藏编号数组及展开开关，缺失设置对应空数组和折叠状态，限制属于组件本身。",
+      "refs": [
+        "E.7f6f139ff5edffed",
+        "E.876a0ee0a2f4b5f0",
+        "E.3b8ab490676d18da"
+      ]
+    },
+    "host.space.r.dateAccess": {
+      "intent": "product",
+      "support": "supported",
+      "note": "三类详情按钮分别绑定对应修改权限及工作项关闭标志。指令先隐藏再按权限显示，控件读取关闭标志，禁用时在创建日期弹窗前返回。",
+      "refs": [
+        "E.22dabb33891fada8",
+        "E.a65c21a671677bff",
+        "E.fe457e4b6d772fd1",
+        "E.8f8806dd9c17b440",
+        "E.426be4971875dc88",
+        "E.9e7245956acd374d",
+        "E.b12bcae0025c4428"
+      ]
+    },
+    "host.space.r.email": {
+      "intent": "product",
+      "support": "partial",
+      "note": "服务检查地址是否重复、格式、允许域及是否与本人地址相同，重复错误优先。但必填和最长 255 的依据来自资料页输入框。部分更新接口显式允许缺少 email，未直接施加这两个网页约束。",
+      "refs": [
+        "E.3f7d4721d3e5b9da",
+        "E.80c29d04c7a14fe3"
+      ]
+    },
+    "host.space.b.offRole": {
+      "intent": "product",
+      "support": "supported",
+      "note": "取消确认会恢复原值，保存失败会结束对话框、提示错误并恢复，成功则通知并重载。已有角色触发同步，尚有其他可估算角色时移除未参与者的估算，全部停用时直接退出。",
+      "refs": [
+        "E.f2bad1ced26a7d7d",
+        "E.aaa28bfdbec548d5",
+        "E.6927facc68b126d8",
+        "E.8f34d8343a4ab2ff",
+        "E.f05b2280831405e3",
+        "E.59485b040b5ed837",
+        "E.4061d2b1fdd15b30"
+      ]
+    },
+    "host.space.b.expireGrants": {
+      "intent": "product",
+      "support": "supported",
+      "note": "后台调度配置指向清理任务，任务调用命令按到期时间不晚于当前 UTC 时刻删除登记，禁用项通过一对一关系级联删除。未到期项不会命中，实际部署是否运行调度器确实无法由配置确认。",
+      "refs": [
+        "E.4ed1fc25ab11e27c",
+        "E.7a1e4ffb74a460e1",
+        "E.72881abe5e4446e2",
+        "E.6bcb8fff9f309e43"
+      ]
+    },
+    "host.space.b.clone": {
+      "intent": "product",
+      "support": "supported",
+      "note": "网页提交源项目、所选成员和新资料。服务先拒绝受限或不合法请求，再建立本人所有的项目、套用来源配置、保留原模板引用，按角色短名重建成员并写快照。无效成员在创建调用之后查找，整体回退没有保证。",
+      "refs": [
+        "E.d2699dc345921ce3",
+        "E.705069154595111a",
+        "E.aeb73d1fd662d5ba",
+        "E.8330cd044776f732",
+        "E.19a764f21bd98a10",
+        "E.6c6d3e4dc92c54ac",
+        "E.c170a2bad633ea7c",
+        "E.dcdccf9d937848f2",
+        "E.d1e2042b17ac456d",
+        "E.31a4171fb42a7306"
+      ]
+    },
+    "host.space.b.create": {
+      "intent": "product",
+      "support": "supported",
+      "note": "创建表单按项目类型赋模板编号，缺名称或说明时仅显示必填提示。插入前设置所有者和核算额度，成功后初始化模板、角色及管理员，客户端按权限和模块顺序选路并重读项目。部署中的模板实际内容没有由编号确定。",
+      "refs": [
+        "E.f573ff915bbd571d",
+        "E.1857bee65fab0dd9",
+        "E.cd63acd3c0b5b02b",
+        "E.077a1812e6159bda",
+        "E.591d9288db725f86",
+        "E.831b702f8da124d7",
+        "E.199332ea69f7d03e",
+        "E.e24a568fee686a17",
+        "E.6303345036ae340c",
+        "E.ce61485452ca6bf4",
+        "E.e1ebe9b5949f6efa",
+        "E.9321510e7d67b2aa",
+        "E.02ac10c04c11b40c",
+        "E.3d28fa240ae3d771",
+        "E.bd3e7386b98c6ab2"
+      ]
+    },
+    "host.space.b.mix": {
+      "intent": "product",
+      "support": "supported",
+      "note": "确认合并会传入项目、目标及来源集合，服务校验名称，取目标颜色后逐个替换并去重项目内的四类标签。选择清空和重读取决于成功回调，失败仍结束加载，局部代码没有单列错误通知。",
+      "refs": [
+        "E.d8f8312193663420",
+        "E.41724037f2a4f8c3",
+        "E.132c67e04b51340e",
+        "E.d442d9f77495bdd9",
+        "E.008e2a27be6d4fa0",
+        "E.c1e06e5976107bcb",
+        "E.4a19f12c2cba03f8",
+        "E.daf8720d5973dfb2"
+      ]
+    },
+    "host.space.b.privacy": {
+      "intent": "product",
+      "support": "supported",
+      "note": "可见性选项按服务返回的切换资格禁用，所有者可见具体限制。保存前核算名额，切换时重置或补入基础权限。成功后重取项目资料，失败走表单和消息回调。这里的验收指服务配额判断。",
+      "refs": [
+        "E.8016974e2f9aca31",
+        "E.7b1c1b91ebc33291",
+        "E.6eb5e1b35229c0bc",
+        "E.577d379fc084cf0a",
+        "E.057dd94c9a2809b8",
+        "E.e3cd33a1f4ead025",
+        "E.1e05287a9c86c5e2",
+        "E.dfa30578913fd809",
+        "E.4e3203973da54753",
+        "E.bd3e7386b98c6ab2"
+      ]
+    },
+    "host.space.b.take": {
+      "intent": "product",
+      "support": "supported",
+      "note": "接收请求缺令牌会先被拒。提交令牌后接口先核算项目与成员额度，服务再校验令牌并按需提升管理员、更换所有者、清令牌并通知原所有者。重新取项目成功才跳转和提示，所列失败回调局限成立。",
+      "refs": [
+        "E.f05fab77d6cabc0d",
+        "E.15ceff2b8f72b35f",
+        "E.b346716c7313901a",
+        "E.aafd9578981c0fe7",
+        "E.4c23d83f1c24e575",
+        "E.c2158cfa5a24d44d",
+        "E.1396e6ed2d1de02b",
+        "E.ef8540fc2645b84d",
+        "E.f0b6e1c325cd42b9",
+        "E.b9c98dcff51848bb",
+        "E.1970177b35114da2"
+      ]
+    },
+    "host.space.b.live": {
+      "intent": "product",
+      "support": "supported",
+      "note": "建立连接后客户端发送凭据和会话号并启动心跳及通知。服务只在两项具备且凭据有效时绑定，后续订阅依赖该身份。低于错误上限时延后重连，达到上限记日志，未见界面鉴权回执。",
+      "refs": [
+        "E.bba282e2bbb4556c",
+        "E.24da01fcb52a4f22",
+        "E.89bcba5a0f7ff88a",
+        "E.0f4c18a68f30aade",
+        "E.66d1d6255755355d",
+        "E.328d776977da7231",
+        "E.5e6f162809f4d786",
+        "E.5a4704367504a0eb"
+      ]
+    },
+    "host.space.b.singleInvite": {
+      "intent": "product",
+      "support": "supported",
+      "note": "成员验证器检查邀请人邮箱、目标身份及同项目重复，保存前复核名额、绑定邀请人并再次匹配账户，未识别且缺令牌才生成邀请令牌。创建后通知并返回管理员表示，管理标志缺省为假。角色归属检查另在同验证器第 174 至 184 行。",
+      "refs": [
+        "E.7680a005169d39e1",
+        "E.af64c7ae928651d8",
+        "E.1ad35de13ea66770",
+        "E.c1d7f79194a6231a",
+        "E.7a79eeacd857aa50",
+        "E.a261381f4e5c4ca3",
+        "E.137ad1b7a54eba3e",
+        "E.5a18537d16ed7a4d",
+        "E.8dce1ca10f4864a5",
+        "E.831b702f8da124d7",
+        "E.4c3bcd30973839ba",
+        "E.a5523280eda2c146",
+        "E.049e3f88f6005fd6",
+        "E.11284aace6e4bbc4"
+      ]
+    },
+    "host.space.b.cancelToken": {
+      "intent": "product",
+      "support": "supported",
+      "note": "注销页把路径令牌提交给服务。令牌对应的活跃账户会停用、匿名化并清除恢复值，名下项目受限、成员资格删除。成功后先退出当前会话并转首页，错误统一拒绝。指令注入列表确实缺少回调用到的翻译服务。",
+      "refs": [
+        "E.769d22bc2ab40d90",
+        "E.4eabc6f0dced0310",
+        "E.63bb540bb23321f5",
+        "E.334b283310a38af7",
+        "E.2528080aa6bad779",
+        "E.96af0b7ede8ce85a",
+        "E.cb33770a8901ab8e",
+        "E.e8077b5b1fa665e6",
+        "E.aa8adf91deec6a82",
+        "E.1764744fcbe6a235",
+        "E.c2a79f59b16b4524"
+      ]
+    },
+    "host.space.b.loginPage": {
+      "intent": "product",
+      "support": "partial",
+      "note": "普通表单、忘记密码、强制登录和跳转分支有依据。未授权分支仅移除根作用域身份和本地凭据，isAuthenticated 仍可从内存账户得到真值。虽已在局限中指出，结构化状态仍直接写为未登录，缺少完整退出依据。",
+      "refs": [
+        "E.5a04440f408c3991",
+        "E.b150215144c1347f",
+        "E.7da91b470de66010",
+        "E.9e7f29c0810b4f50",
+        "E.aa8adf91deec6a82",
+        "E.1764744fcbe6a235",
+        "E.cf0528a8638c8ace"
+      ]
+    },
+    "host.space.b.customList": {
+      "intent": "product",
+      "support": "supported",
+      "note": "四个分区均以本项目和工作项类型独立查询，记录最大顺序并处理缺选项的下拉定义。有数据展示名称、说明、类型与操作，空集合则显示创建表单并隐藏添加和取消按钮。",
+      "refs": [
+        "E.d02ce885c38c9338",
+        "E.8f89c930c671e931",
+        "E.a2fc0856c7ef1f25",
+        "E.f07f3d956aeb3943",
+        "E.92bede499f76f973",
+        "E.2ba06d3fe179cad2",
+        "E.46cdf174e15f80df",
+        "E.a8323da2aeb086fc",
+        "E.d688a1a24810f9b6"
+      ]
+    },
+    "host.space.b.guide": {
+      "intent": "product",
+      "support": "supported",
+      "note": "指引根据当前分区配置启用，待办和看板按 add_us 权限决定是否加入新增提示。查询异常会在内存开启三区并尝试创建，完成或退出分别关闭当前区或三区，更新请求没有等待成功确认，先后次序的保留说明合理。",
+      "refs": [
+        "E.3da903df0a51571c",
+        "E.82d64e920161c801",
+        "E.4475cc8b70263368",
+        "E.172f702dbbb2c5ad",
+        "E.9cd217ad8cf75547",
+        "E.1b91b6c877115c66",
+        "E.3b4b787e31724657",
+        "E.54bf03ef917652a1",
+        "E.aa2fdbd4fac482ac",
+        "E.a5be8240fc696702",
+        "E.01d000c522681ecc"
+      ]
+    },
+    "host.space.b.contact": {
+      "intent": "product",
+      "support": "supported",
+      "note": "联系开关控制页面入口和服务资格，私有项目还看成员关系。空留言禁用按钮，受限写入在保存前被拒并转受限页。创建成功后才同步或排队发信，收件人取成员中的管理员及所有者，再排除发件人，界面提示不能证明送达。",
+      "refs": [
+        "E.cac0258b9d806188",
+        "E.1ccbbd954ba339f6",
+        "E.b6d45dd296e2d766",
+        "E.f6674d94fcb99223",
+        "E.d28ebab82cfc3cf7",
+        "E.69880f120ceefcdf",
+        "E.dca981a725720d42",
+        "E.aafc8b28bfca44bf",
+        "E.f589bc6b9676e746",
+        "E.44cbcc7788cb160e",
+        "E.6303345036ae340c",
+        "E.922809bf22de150b",
+        "E.c170a2bad633ea7c",
+        "E.dcdccf9d937848f2"
+      ]
+    },
+    "host.space.b.dashboard": {
+      "intent": "product",
+      "support": "supported",
+      "note": "首页无用户时转发现页。有用户时并行请求项目与四类未关闭事项的指派、关注集合，等全部返回后关联项目，两栏分别按修改时间倒序。模板按隐藏编号和展开偏好分区，显示详情链接、阻断提示及空态。",
+      "refs": [
+        "E.b3ad6d2b026dd7e0",
+        "E.9a254cf0f671e510",
+        "E.1816fdfa991f6a1b",
+        "E.77cfc0c714eb2d40",
+        "E.4a88d73d0d1c9dcc",
+        "E.6812f613a6445b82",
+        "E.bfc70c28691d3d3e",
+        "E.f9f1eab98183664a",
+        "E.d4975a0213f676f2",
+        "E.0894d75aa59dfb56",
+        "E.955b21b0879c758a",
+        "E.2adfb4b4d995fd96",
+        "E.16bc0ca07ce1e7a4",
+        "E.0cc25f5ae0f3a723",
+        "E.e051454cc43c50a3",
+        "E.d4be5e1e5a6248dd",
+        "E.45700b8a92158a8f",
+        "E.3067964b128cacad"
+      ]
+    },
+    "host.space.l.membershipAdmin": {
+      "intent": "product",
+      "support": "supported",
+      "note": "页面勾选写入成员的管理标志。重新取得该资格后，权限计算按标志加入全部管理和成员权限，撤下后仍合并角色及公开授权。超级用户作为独立参数传入，独立授权在同一函数第 84 至 88 行可见。",
+      "refs": [
+        "E.b00e5e337108ef03",
+        "E.7969085423b958d2",
+        "E.6afa7a596b0ade77",
+        "E.12c86577d1543bea"
+      ]
+    },
+    "host.space.flow.laneOrder": {
+      "intent": "product",
+      "support": "supported",
+      "note": "拖动位置变化会重排全部泳道编号与下标，批量提交成功后再按同一项目取列表。模型按项目、顺序及名称排序，模板按返回次序逐行展示泳道名。相对位置是用户可见结果，页面没有逐条显示数字下标。",
+      "refs": [
+        "E.1c1188f4ac373b0b",
+        "E.22c5cc3f04a9f8e5",
+        "E.d2d68c0325f07f7f",
+        "E.937c312361353b99",
+        "E.73c92f24e08240be",
+        "E.80162df927d0af90",
+        "E.d48b03ecb5e73fc1",
+        "E.3b254c4725d336a5",
+        "E.24920543df8b3207",
+        "E.550bc1d946aa91ba",
+        "E.6c33c18eaaed0359",
+        "E.ad34261a78d542dc",
+        "E.0206a0b895c5d747",
+        "E.75d4620532932b5e",
+        "E.2dc8fe5162899159"
+      ]
+    },
+    "host.work.c.bestimate": {
+      "intent": "product",
+      "support": "supported",
+      "note": "多角色的表头选择会重绘故事行，先列所选角色估点名称再列总数，取消后只列总数。可修改者保存成功重取统计，失败回退模型，比较指待办的读数能力。",
+      "refs": [
+        "E.4e10cee0814d98b8",
+        "E.39dd7d74b777efa9",
+        "E.997176225d46c2ba",
+        "E.b2f3679d94291ba2",
+        "E.3d56f2e1e70448ed",
+        "E.0520e207d620cb13",
+        "E.68f1e768aec099e3",
+        "E.8f96ead97b6a9956",
+        "E.663089df038934d6",
+        "E.7f7395cc6fc96af4"
+      ]
+    },
+    "host.work.c.sopen": {
+      "intent": "product",
+      "support": "supported",
+      "note": "可移动的未完类别初始全选，目标限其他开放迭代。保存要求有目标和所选类别，各类独立请求，故事按关联一并更新全部子任务，汇合成功后广播并关闭。这里的选择是任务板操作。",
+      "refs": [
+        "E.bd8c0d6ed2758799",
+        "E.b37d38a593961de0",
+        "E.d7f7b56fc012b952",
+        "E.78e01cca0b0813aa",
+        "E.4659a10e7ba66d34",
+        "E.12cb0bc3ce7ad96f",
+        "E.ea666bad20b6a800",
+        "E.00b330675e91af8c",
+        "E.17d1bbe8a50b1c47",
+        "E.e3e450bfb608bdf9",
+        "E.c87c2c287223b3f3",
+        "E.baf55a5e3800123b",
+        "E.8347e0a9ca16347c",
+        "E.37f0da1ed5b946e0",
+        "E.94d00f567662a6cc",
+        "E.3fdf6d0bee5b4247"
+      ]
+    },
+    "host.work.c.uassign": {
+      "intent": "product",
+      "support": "supported",
+      "note": "详情指令收取完整名单，主负责人不在新名单时取首项，空集清空。自派时追加去重、指定本人并隐藏入口，移除时另走确认和重选逻辑。人数条件描述现有处理人。",
+      "refs": [
+        "E.0844772a400339bd",
+        "E.6f3be6c6bcd35c74",
+        "E.1cd565c47b7a968a",
+        "E.6ef7c41f03e99095",
+        "E.c08fca5ca916aa01",
+        "E.fc1a7307e13fc42a",
+        "E.b5ab1dcc6286471d",
+        "E.bd1b137fd647d439",
+        "E.7df3f1728e2a87ba",
+        "E.af261cacad119188",
+        "E.7a5ebccf5340efcd",
+        "E.d238874372644400",
+        "E.8314d20430c7da7c"
+      ]
+    },
+    "host.work.c.istats": {
+      "intent": "product",
+      "support": "supported",
+      "note": "接口要求查看项目权限。服务按关闭标记和六种现有属性计数，遍历从 27 天前到当日的日期，用创建、完成时间算当日增减，按当前严重度和优先级归集在办量。这是项目内的统计口径。",
+      "refs": [
+        "E.e40969472724c4aa",
+        "E.869d14f7e66397cb",
+        "E.8efe4d4e68f991c2",
+        "E.77a895564f7a1f06",
+        "E.da9ca70565c3038d",
+        "E.0396c2ebc6e1166c",
+        "E.1e3e008b7f6993ce",
+        "E.e2b0141c5d64ce9b"
+      ]
+    },
+    "host.work.x.uadd": {
+      "intent": "product",
+      "support": "supported",
+      "note": "故事窗口有主题、标签、描述、位置和估点，状态由列或项目默认值决定。表单、加载、权限和关联项目均有检查，关窗后只在 ref 存在时回读并广播。后两条回读条件语义重复。",
+      "refs": [
+        "E.8737842308d3d719",
+        "E.546c3bff0bfbca09",
+        "E.831b702f8da124d7",
+        "E.1ed69c4c58797c1b",
+        "E.ff8454ef5c28a16c",
+        "E.a01afaf8fb602622",
+        "E.b9454b3fa76092e0",
+        "E.ca4244e541443026",
+        "E.835ec250c2b9a8d4",
+        "E.7ff1c1f387166b3e"
+      ]
+    },
+    "host.work.x.tinline": {
+      "intent": "product",
+      "support": "partial",
+      "note": "关联区和新增按钮依赖两项权限，表单成功重置聚焦，图标成功关闭。失败分支在加载器结束前就尝试回填，输入框此时可能已被替换，随后恢复模板也可能清掉回填值。结合 loading.coffee 48–81 行，无法确认最终显示原主题。",
+      "refs": [
+        "E.36a1bb5867cbc40a",
+        "E.8d992698c720b3ab",
+        "E.16f37db5144e115c",
+        "E.4668501cf6e964df",
+        "E.ebbc5c0f0b1667a5",
+        "E.963c4caaf7b9ec7f"
+      ]
+    },
+    "host.work.x.formLane": {
+      "intent": "product",
+      "support": "supported",
+      "note": "单条和批量模板均依赖看板开关和泳道数。已有故事依自身泳道初始化，新故事依默认值。额外未分类按钮直接受模板与字符串 true 的比较控制。",
+      "refs": [
+        "E.23a800f2267598a0",
+        "E.ca30df38a45d1a67",
+        "E.217d69b5f1c8d68e",
+        "E.44f6b7b6de67dc9a",
+        "E.77526d7d51a8f9bf",
+        "E.b9cb22860292a3e9"
+      ]
+    },
+    "host.work.o.t": {
+      "intent": "product",
+      "support": "supported",
+      "note": "任务模型有必填主题、可空描述和负责人、独立序号、默认状态及关闭属性。故事外键可空且级联删除，迭代删除置空，项目内引用由信号分配，截止和阻塞字段也在转换时使用。",
+      "refs": [
+        "E.838e6934f2f291e1",
+        "E.714284fcd2fd8de3",
+        "E.0fcbf435681d5535",
+        "E.c31e62da84e18073",
+        "E.bd4c1dc64cdfd5fd",
+        "E.8abe0bb4b70ff759",
+        "E.d847c0e55d13ffdd",
+        "E.2c20f6bf1915dbed"
+      ]
+    },
+    "host.work.r.subject": {
+      "intent": "product",
+      "support": "supported",
+      "note": "详情输入模板明示 required 和 maxlength=500，按钮和按键分别调用保存或恢复原主题。这里描述输入层的限制与快捷键。",
+      "refs": [
+        "E.c9c3192049b2d0ef",
+        "E.f57cf906f04f4a4e"
+      ]
+    },
+    "host.social.r.live": {
+      "intent": "product",
+      "support": "supported",
+      "note": "发布函数对导入对象提前返回，三类工作项按创建、变更或删除设定地址，个人频道载有历史编号和超时。Wiki 类型比较写作 wiki.wiki_page，未把该分支必然命中当成事实。",
+      "refs": [
+        "E.4d6c4f39fb12c303",
+        "E.2ad3a9f1df81208e",
+        "E.839e42609f555566"
+      ]
+    },
+    "host.work.r.backContext": {
+      "intent": "product",
+      "support": "supported",
+      "note": "待办链接删页码、过滤空值并加前缀。详情按入口保存三种排序，未排期的详情请求去掉两个标记，导航另读本地编号找相邻项。",
+      "refs": [
+        "E.d1104f7f4f6c8dec",
+        "E.d265401203bbdfac",
+        "E.b84607a0cd3378f7",
+        "E.b9454b3fa76092e0",
+        "E.faf7fcc9117fdcda",
+        "E.05a70dc2c33be2d6"
+      ]
+    },
+    "host.work.r.banchor": {
+      "intent": "product",
+      "support": "supported",
+      "note": "排序校验器限定故事编号至少为一，按目标项目和迭代或空迭代查找锚点，拒绝同时传前后锚点，并比对项目内的命中数量。校验由接口执行。",
+      "refs": [
+        "E.9405ae6afe9eb49f",
+        "E.0e8d4d1e63693a66",
+        "E.e5a38f242f105e82"
+      ]
+    },
+    "host.work.r.tindex": {
+      "intent": "product",
+      "support": "supported",
+      "note": "任务拖动代码计算首位和前项加一的顺序并收集同序前项，保存头传给后端。服务按新旧键决定是否重排，故事、状态及迭代筛选取决于传参。",
+      "refs": [
+        "E.9062d3a141d81aea",
+        "E.30725734acb881fa",
+        "E.d3ec798e3c2c98a2",
+        "E.875216fec062a850",
+        "E.8cf503a42316af30",
+        "E.a4100631ed42a452"
+      ]
+    },
+    "host.work.r.sclosed": {
+      "intent": "product",
+      "support": "supported",
+      "note": "非空要求和三类事项均已关闭的要求同时存在，任务仅取无上级故事者。三种模型连接保存信号，相应处理函数也会重算变更前所属的迭代。",
+      "refs": [
+        "E.0a27efe12507cae7",
+        "E.d2850990487380f6",
+        "E.ceb95eab3fe299b0",
+        "E.6c168ebf411e7f78",
+        "E.d1dc350c55142d19",
+        "E.1d0c532b7280b5af",
+        "E.5e708a1172e475eb"
+      ]
+    },
+    "host.work.r.leave": {
+      "intent": "product",
+      "support": "supported",
+      "note": "网页对本人为所有者的情况打开专属提示并指向管理页。退出权限检查认证与成员关系，普通成员直接允许，管理员另验所有者身份和其他活跃管理员。",
+      "refs": [
+        "E.edc76d74b5f29ed3",
+        "E.54cd64a87055d1e7",
+        "E.89ef7cd7355a4685",
+        "E.6f8c24fb9dbf7a0b",
+        "E.4a735d917d8f7871"
+      ]
+    },
+    "host.work.b.idistribution": {
+      "intent": "product",
+      "support": "supported",
+      "note": "统计按项目全量问题汇总六个分组和开闭量，缺负责人用编号零，空列表保留初值。可空分类仍会取 id，文中对缺字段的返回结果保留疑问有代码依据。",
+      "refs": [
+        "E.e40969472724c4aa",
+        "E.869d14f7e66397cb",
+        "E.8efe4d4e68f991c2",
+        "E.77a895564f7a1f06",
+        "E.da9ca70565c3038d",
+        "E.0396c2ebc6e1166c",
+        "E.382286bba08c40c2",
+        "E.6415bd9d2cc01840"
+      ]
+    },
+    "host.work.b.uedit": {
+      "intent": "product",
+      "support": "supported",
+      "note": "待办和看板均携附件打开编辑，保存并处理附件后按 ref 回读，各自替换或重排。泳道选择支持写入编号或空值，分组键变化会重置次序，字段错误和版本冲突有独立反馈。",
+      "refs": [
+        "E.3a34d68ae38746f8",
+        "E.aa3992726aa43558",
+        "E.65be558b5a4e9fa9",
+        "E.294236768d0bccc1",
+        "E.8ed986796e340fc6",
+        "E.8ef481c4e222e168",
+        "E.22ac8970aff31694",
+        "E.7916bf926b9d4eb6",
+        "E.578c8faf5a93fe6f",
+        "E.9b7d7fc6e788e751",
+        "E.3f64b8779c6fde19",
+        "E.cfded10bfca00cb7",
+        "E.440eda5f72ebc943",
+        "E.d73d46c1a934b9b7",
+        "E.8e37cb76a6e64c98",
+        "E.c89b92388910b6be",
+        "E.55b96b73823b5288",
+        "E.c763acb82708a4ac",
+        "E.fb1f57e04c918033"
+      ]
+    },
+    "host.work.b.bforecast": {
+      "intent": "product",
+      "support": "supported",
+      "note": "预测按首个迭代的匹配故事与待办故事估点累计，按速度显示本轮或新迭代入口，退出时恢复已加载编号。开放迭代筛选另见同文件 305–320 行，告警中的核对是程序比较归属。",
+      "refs": [
+        "E.981870aaa84e9555",
+        "E.559797de7c23a7f3",
+        "E.632d021d55faf016",
+        "E.5e4c4464f501ac65",
+        "E.1b1ca810ee1f1d6a",
+        "E.73650c3e9bf7188a",
+        "E.8dbab76e741abf91"
+      ]
+    },
+    "host.work.b.leave": {
+      "intent": "product",
+      "support": "supported",
+      "note": "退出请求在确认后发送，所有者先获交接提示，取消或 Esc 不触发提交。服务删除成员前同步估点行，成功重读项目后回首页。失败回调重用了响应变量，通知能否执行确有疑点。",
+      "refs": [
+        "E.bd58c72d2249cd19",
+        "E.5a02dc7c92fc4ef8",
+        "E.cbfefd4fdd882a83",
+        "E.490c151385d6a4f7",
+        "E.89ef7cd7355a4685",
+        "E.6f8c24fb9dbf7a0b",
+        "E.3956736db45c9a9e",
+        "E.79b045ee963f10aa",
+        "E.54cd64a87055d1e7",
+        "E.092f2375798c21ba",
+        "E.db6b3ab98987c34b",
+        "E.35b4bd8486e1a6be",
+        "E.bca370d12c78d6ab",
+        "E.300fe70db0191507",
+        "E.64ec4d8038a7a2d8"
+      ]
+    },
+    "host.work.b.khide": {
+      "intent": "product",
+      "support": "supported",
+      "note": "收起已展开的归档列会把状态加入隐藏表并保存折叠偏好，后续补载只取差集。列名及归档标识由模板显示，重新初始化时把归档列置为折叠。",
+      "refs": [
+        "E.4eaa91509af55cac",
+        "E.de8e116af77b3785",
+        "E.2f01ac3926b0e888",
+        "E.7c4afbd0b1cc144a",
+        "E.5d542e9a13d60b5e",
+        "E.5e17818eb977ebae",
+        "E.34307047e8dc8660"
+      ]
+    },
+    "host.work.b.tagdel": {
+      "intent": "product",
+      "support": "supported",
+      "note": "四类详情接入同一标签组件。关闭图标触发名称小写去空白并从当前项副本中移除匹配项，只提交当前项。成功广播、失败清除加载、版本错误通知均有对应分支。",
+      "refs": [
+        "E.393218738644eb34",
+        "E.a1ef3756501018e4",
+        "E.3fb755cdcde2e976",
+        "E.8bffee60268518e2",
+        "E.f0565eaeeaf261db",
+        "E.01886ad1e4580277",
+        "E.df53640eb530538b",
+        "E.a051413e1380928f",
+        "E.7df3f1728e2a87ba",
+        "E.578c8faf5a93fe6f",
+        "E.e27110f93bce4a76",
+        "E.c6d851af16f9bd74",
+        "E.fb1f57e04c918033"
+      ]
+    },
+    "host.work.b.unblock": {
+      "intent": "product",
+      "support": "supported",
+      "note": "已阻塞时点锁直接广播解除，变换清空标志和备注，服务保存前也清备注。成功刷新详情，失败提示并安排结束加载，版本冲突单独通知。失败时 item 的可见范围确实存疑。",
+      "refs": [
+        "E.90e5756b8eae8295",
+        "E.6beea76ec064c417",
+        "E.5f92e50e4558706b",
+        "E.cffe86b99dfbfac7",
+        "E.5f36aeab17294c1b",
+        "E.564123d42fb31b0b",
+        "E.9925172447534624",
+        "E.e7579e3eb7792f1c",
+        "E.9cb1d5ce78e63b7c",
+        "E.7b4fce4b26646f58",
+        "E.7df3f1728e2a87ba",
+        "E.7e4788159d8a10b3",
+        "E.093c99e0bf185d88",
+        "E.fb1f57e04c918033"
+      ]
+    },
+    "host.work.b.kfold": {
+      "intent": "product",
+      "support": "supported",
+      "note": "列首和泳道标题切换各自的折叠状态，模板据此显示按钮及正文。两类偏好按项目分键保存，泳道切换后发出重绘 WIP 的事件。",
+      "refs": [
+        "E.60321d2d42ef0ea0",
+        "E.7fce1623aa631ebb",
+        "E.1d489a27fcd6ce6f",
+        "E.6dd3488452cd0923",
+        "E.7c4afbd0b1cc144a",
+        "E.05a6b59b2d121119"
+      ]
+    },
+    "host.collab.b.serve": {
+      "intent": "product",
+      "support": "supported",
+      "note": "独立服务按路径匹配，附件凭据无效时禁止访问，放行时用空主体及内部重定向头返回 200。是否经代理送达客户端已清楚限定。",
+      "refs": [
+        "E.5e71c7c4ea8b2fb1",
+        "E.a04be942e9208be4",
+        "E.ff2e8be310841053",
+        "E.e8ce8174e8f776e2",
+        "E.ee217b064946a4ee"
+      ]
+    },
+    "host.work.b.sroll": {
+      "intent": "product",
+      "support": "supported",
+      "note": "按所选类别发多个请求，汇合成功后刷新并区分两类未移提示。故事连同子任务迁移，逐条保存会重算新旧迭代，遗留问题确实参与开闭判断。权限、校验和问题字段名差异均可见，部分失败的恢复未获保证。",
+      "refs": [
+        "E.ea666bad20b6a800",
+        "E.00b330675e91af8c",
+        "E.17d1bbe8a50b1c47",
+        "E.e3e450bfb608bdf9",
+        "E.c87c2c287223b3f3",
+        "E.baf55a5e3800123b",
+        "E.8347e0a9ca16347c",
+        "E.37f0da1ed5b946e0",
+        "E.94d00f567662a6cc",
+        "E.3fdf6d0bee5b4247",
+        "E.f75833d9256b2724",
+        "E.5fc9eee2c18db7eb",
+        "E.068a1149307a0d62",
+        "E.0a27efe12507cae7",
+        "E.ceb95eab3fe299b0",
+        "E.5e708a1172e475eb",
+        "E.d1dc350c55142d19",
+        "E.badffbd57c5df687",
+        "E.0be28661ecf9c153",
+        "E.6b3a2a615e687f04",
+        "E.3361f28fd4bb48b8"
+      ]
+    },
+    "host.work.b.wip": {
+      "intent": "product",
+      "support": "supported",
+      "note": "计数按列或泳道和列读取。非归档列在渲染、移动、新增后重绘，剩一张、已满、超限各有样式与标线插入点。观察指查看看板已有反馈，未规定外部核验步骤。",
+      "refs": [
+        "E.845d551142c960b6",
+        "E.90c2fd4d0989e65e",
+        "E.83e4f87fd383336d",
+        "E.83b83a73d84af0b1",
+        "E.a4c5a783f69f906c",
+        "E.d48b03ecb5e73fc1",
+        "E.c8c0ab9ea2448374",
+        "E.39a9079351dcc9d3",
+        "E.1d06570aefeb6cf0"
+      ]
+    },
+    "host.work.b.eview": {
+      "intent": "product",
+      "support": "supported",
+      "note": "视图选项按项目写入本地存储，列和两类关闭行分别受开关控制。首次改变选项会保存，关联的隐藏史诗反馈只适用于首次更改的恰是史诗开关时。",
+      "refs": [
+        "E.1340c9693a98057c",
+        "E.9ea4bf40cc6d3bd0",
+        "E.1ccc6d3bfa7ac062",
+        "E.5c7543cafb917da9",
+        "E.fd73f7a05579a464",
+        "E.735bbc3db192af07",
+        "E.b1a624b9f1f15bc3",
+        "E.135fc567f8574d7c",
+        "E.510651b6de603b52",
+        "E.24072349eaf3adfc"
+      ]
+    },
+    "host.work.b.bmove": {
+      "intent": "product",
+      "support": "supported",
+      "note": "前端先本地移除故事并加点，再向首个开放迭代提交。后端校验归属，写入迭代和次序并同步子任务，成功后页面重载和重算。当前迭代对象与请求首项可能不同的说明有依据。",
+      "refs": [
+        "E.a9a7cb100006331b",
+        "E.c29c9e6a48430a03",
+        "E.9cab3e7822c72357",
+        "E.4766c21166f228e9",
+        "E.8ba15f9a472e0bf4",
+        "E.1bfdd06298ec2048",
+        "E.2cd7328ed5cc0da9",
+        "E.4d25747a0baf207c",
+        "E.3ddacebbe8f3e1c7",
+        "E.f5d6ad71f43c7b4d"
+      ]
+    },
+    "host.work.b.eform": {
+      "intent": "product",
+      "support": "supported",
+      "note": "面板有数据及空态均能调用创建窗口。控制器取随机默认色和项目默认史诗状态，标签与附件初始为空，模板提供颜色、主题、状态、标签和描述。随机选色属于应用初始化。",
+      "refs": [
+        "E.19ffa805c22a7b66",
+        "E.5389cc9f0d1e92cc",
+        "E.04dc5846d8d0ce3c",
+        "E.ecb0aa6c8066f677",
+        "E.25743b76209ec457",
+        "E.ecb8423065da840f"
+      ]
+    },
+    "host.work.b.uremove": {
+      "intent": "product",
+      "support": "supported",
+      "note": "移除按钮按姓名确认后扣除对应编号，必要时改用首个剩余人员或清空。成功更新并重绘，取消和 Esc 不提交。失败回调确实先引用未见绑定的 item，后续通知有不确定性。",
+      "refs": [
+        "E.0844772a400339bd",
+        "E.c08fca5ca916aa01",
+        "E.fc1a7307e13fc42a",
+        "E.bd1b137fd647d439",
+        "E.7df3f1728e2a87ba",
+        "E.af261cacad119188",
+        "E.7a5ebccf5340efcd",
+        "E.144fe3f86dac4337",
+        "E.7265bdd15ca65b27",
+        "E.fb1f57e04c918033"
+      ]
+    },
+    "host.social.b.inbox": {
+      "intent": "product",
+      "support": "supported",
+      "note": "服务按当前接收者及未读条件查询，匿名返回空对象。组件追加分页项并报告总数，视下一页与禁用开关恢复滚动，下拉框和全页有各自空态，已有总数增大才触发计数动画。",
+      "refs": [
+        "E.9f853add358cca9f",
+        "E.68a5f7b9d6cb69f6",
+        "E.2e422764dd8ad50b",
+        "E.f0cf3ef0adce7ba6",
+        "E.ac0ecd2e4a9a599c",
+        "E.5461cfb1c6b79559",
+        "E.443239c8efb9a2e8",
+        "E.b22d8b1bd0fbbdb8",
+        "E.45d4e25acbddb544",
+        "E.15d5f125aa41921a",
+        "E.7974f5c76f14b8a0"
+      ]
+    },
+    "host.social.b.batch": {
+      "intent": "product",
+      "support": "supported",
+      "note": "保存后经历史和发送开关筛选，隐藏历史提前返回。按对象键、操作者、项目及类型查找或创建待发记录，加入历史及按级别和权限筛出的接收人，间隔为零调用同步发送。",
+      "refs": [
+        "E.3d5da4c9c3c8730c",
+        "E.eec53ae0ff8b8467",
+        "E.6fc8729b92e81782",
+        "E.6b6f0c14eac4f05f",
+        "E.5a427ade2a42e7ec",
+        "E.157755a01c7424e1",
+        "E.2ce384804da1c5e5"
+      ]
+    },
+    "host.work.b.tbulk": {
+      "intent": "product",
+      "support": "supported",
+      "note": "批量入口携迭代和可选故事，服务按行创建并采用默认状态，成功关闭后由任务板刷新颜色并拼入卡片。校验错误返回 400，前端失败只结束加载，选择器与模板不一致的保留意见合理。",
+      "refs": [
+        "E.68997b6a92bc5e34",
+        "E.2de5697a26c5d6f3",
+        "E.c98881c2d092a32b",
+        "E.26e132a18e1509c1",
+        "E.83988d0df05ce67e",
+        "E.727477cda8a7fddb",
+        "E.693982138baa661a",
+        "E.b9a3bd11e547307f",
+        "E.e0b73eefa3016cf0",
+        "E.1e1dc38fda29a8a6",
+        "E.6b14f79a1391b071",
+        "E.11f8c7618e5a8de2",
+        "E.5d5a57705b51f1b4",
+        "E.311693e0562ebd54",
+        "E.87f89242339211b0",
+        "E.e5f60454e4824bd7",
+        "E.785280ac8871e9b1"
+      ]
+    },
+    "host.work.b.tinline": {
+      "intent": "product",
+      "support": "partial",
+      "note": "建任务前重置状态及负责人，继承故事迭代，表单成功聚焦而图标成功或 Esc 收起，均有依据。失败时先调用输入赋值再结束加载，loading.coffee 48–81 行显示此时可能仍是加载图且随后重建模板，最终能看见原主题缺少保证。",
+      "refs": [
+        "E.36a1bb5867cbc40a",
+        "E.8d992698c720b3ab",
+        "E.16f37db5144e115c",
+        "E.4668501cf6e964df",
+        "E.ebbc5c0f0b1667a5",
+        "E.963c4caaf7b9ec7f",
+        "E.aad57f888e68713e",
+        "E.831b702f8da124d7",
+        "E.9bdc0d04d65608db",
+        "E.1f6d31f4b5d05626",
+        "E.76555759c84c3c2e",
+        "E.1b8c8b20e16d9198"
+      ]
+    },
+    "host.work.b.uldel": {
+      "intent": "product",
+      "support": "supported",
+      "note": "确认后先删前端行再发删除请求，服务真正删除才返回成功，界面随之刷新迭代、统计与首条标记。取消不动本地列表，失败只复位确认并提示错误，未见补回原行。",
+      "refs": [
+        "E.c4816d6c7fb8e3ab",
+        "E.2b5f6a06ec684629",
+        "E.8644b15e497a7511",
+        "E.855c0d3be8a15d18",
+        "E.fe570457f646e747",
+        "E.2a558f2b12b66a23",
+        "E.c5a5e1cbf0467d7f",
+        "E.bb7f476439267778",
+        "E.7265bdd15ca65b27",
+        "E.4bce86df771e8e52"
+      ]
+    },
+    "host.work.l.ownerFilter": {
+      "intent": "product",
+      "support": "supported",
+      "note": "详情保存主负责人及完整成员集。筛选器对两个字段取并集，未分派分支则要求两者均空。看板还合并查询与归档条件，命中成员不代表卡片一定可见。",
+      "refs": [
+        "E.8e7e156a46e3d8ff",
+        "E.051f492f5a94f1ed",
+        "E.e43cb6823a5abcf7",
+        "E.073650685bd32e16",
+        "E.6f3be6c6bcd35c74",
+        "E.079187071918637c"
+      ]
+    },
+    "host.work.l.removeUserFilter": {
+      "intent": "product",
+      "support": "supported",
+      "note": "移除会重选主负责人或清空，未排期查询携项目与空迭代标识，成员和角色筛选都使用两个负责人字段的匹配结果。因此同角色其他成员仍可使故事命中。",
+      "refs": [
+        "E.8b182e91ce271555",
+        "E.e43cb6823a5abcf7",
+        "E.70f308bd37effc5b",
+        "E.317be3a1fd3b3727",
+        "E.7a5ebccf5340efcd",
+        "E.079187071918637c"
+      ]
+    },
+    "host.work.i.ipage": {
+      "intent": "product",
+      "support": "supported",
+      "note": "分页点击改写页号并复用当前筛选与项目，GET 响应体组装问题，三个响应头分别提供记录数、当前页和分页大小。路径另由 urls.py 第 21 行、routers.py 第 208 行确认。",
+      "refs": [
+        "E.e2c059821f76aa8b",
+        "E.8de094016ef94d47",
+        "E.faf2b0aae3c4078d",
+        "E.baf350706d2b27d0",
+        "E.34c1b7ec6ebe0bbe",
+        "E.e071c6de5cfe9637"
+      ]
+    },
+    "host.work.i.sroll.publish": {
+      "intent": "product",
+      "support": "supported",
+      "note": "迁移代码传目标项目、类别和批次主键，前缀生成主题并附会话，提交后交给配置后端。PostgreSQL 通知与 RabbitMQ 主题发布确有不同，独立服务的 rabbitmq/client.js 也使用后者，未承诺其他会话必然收到。",
+      "refs": [
+        "E.8347e0a9ca16347c",
+        "E.37f0da1ed5b946e0",
+        "E.94d00f567662a6cc",
+        "E.1a6e0e7504cf3be8",
+        "E.df0ffc97d01a7703",
+        "E.fae2b20d843f6984",
+        "E.cfe1b753ad3d2d28",
+        "E.16696b55af13622b",
+        "E.a49059f7774e52aa"
+      ]
+    }
+  }
+}

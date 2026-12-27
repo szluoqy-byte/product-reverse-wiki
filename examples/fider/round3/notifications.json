@@ -1,0 +1,961 @@
+{
+  "format": "revision.v1",
+  "task": "notifications",
+  "snapshot_id": "S-2e7f2af456ca825ed664",
+  "base_digest": "8e526d7839de88d28c56e4383314792fce5d8d8129cf7c78dde7594aaae55069",
+  "inspection_digest": "07d3ffcc342ee35f1368b98a5e6170c99b2113cd6e1a5d9a94a14a1b6aef9250",
+  "sources": {
+    "n3SystemRead": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/system.go",
+      "start": 14,
+      "end": 26,
+      "anchor": "func getSystemSettings(ctx context.Context, q *query.GetSystemSettings) error {"
+    },
+    "n3SystemSave": {
+      "repo": "site",
+      "path": "app/services/sqlstore/postgres/system.go",
+      "start": 28,
+      "end": 41,
+      "anchor": "func setSystemSettings(ctx context.Context, c *cmd.SetSystemSettings) error {"
+    },
+    "n3Start": {
+      "repo": "site",
+      "path": "app/jobs/job.go",
+      "start": 34,
+      "end": 46,
+      "anchor": "func (j fiderJob) Run() {"
+    },
+    "n3Context": {
+      "repo": "site",
+      "path": "app/jobs/job.go",
+      "start": 96,
+      "end": 111,
+      "anchor": "func newJobContext() (Context, *dbx.Trx, error) {"
+    },
+    "n3Keys": {
+      "repo": "site",
+      "path": "app/jobs/job_settings.go",
+      "start": 39,
+      "end": 63,
+      "anchor": "func setLastSuccessfulRun(jobName string, t time.Time) {"
+    },
+    "n3Purge": {
+      "repo": "site",
+      "path": "app/jobs/purge_notifications_job.go",
+      "start": 17,
+      "end": 30,
+      "anchor": "func (e PurgeExpiredNotificationsJobHandler) Run(ctx Context) error {"
+    }
+  },
+  "records": [
+    {
+      "dimension": "objects",
+      "id": "host.notifications.obj_job_run",
+      "fields": {
+        "name": "定时任务最近执行时间",
+        "identity": [
+          "系统设置键 jobs.<任务名>.last_successful_run 或 jobs.<任务名>.last_failed_run"
+        ],
+        "states": [
+          "没有时间记录",
+          "仅有成功或失败时间",
+          "成功与失败时间分别保留"
+        ],
+        "attributes": [
+          "退信名单任务名是 EmailSupressionJob，过期通知清理任务名是 PurgeExpiredNotificationsJob。没有按站点、账号或投递服务再分组。",
+          "内容是本轮开始时间的 RFC3339 字符串，按相同键插入或覆盖。成功和失败更新不同键，因此较早的失败时间不会因下一轮成功自动清除。",
+          "只保存各类结果的最近时间，没有每轮历史、变更行数或账号清单。每轮从成功键读取同步起点，失败键不参与范围计算。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.notifications.obj_suppression",
+            "description": "名单任务的成功开始时间用于选择下一轮读取范围，实际抑制时间跟随成员账号。"
+          },
+          {
+            "target_id": "host.notifications.obj_notice",
+            "description": "清理任务记录本轮结果时间，删除边界由通知创建时间和当前时间决定。"
+          }
+        ]
+      },
+      "refs": [
+        "cs53-68",
+        "n3SystemRead",
+        "n3SystemSave",
+        "n3Start",
+        "nJobKey",
+        "n3Keys",
+        "nJobLog",
+        "nJobAddress",
+        "no19-36"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "objects",
+      "id": "host.notifications.obj_suppression",
+      "fields": {
+        "name": "邮件投递抑制与同步进度",
+        "identity": [
+          "站点成员 ID 对应的抑制时间",
+          "服务返回的邮箱地址用于匹配",
+          "按定时任务名保存同步进度"
+        ],
+        "states": [
+          "待同步",
+          "已抑制",
+          "改邮箱后清除"
+        ],
+        "attributes": [
+          "上次成功时间",
+          "服务返回地址",
+          "每个账号的抑制时间",
+          "外部地址列表由本次任务获取，未见另存全局永久地址表。持久结果是各匹配账号的 email_supressed_at，统计数字按实际更新账号数计算。",
+          "同步进度按任务名区分上次成功与上次失败的开始时间，按 RFC3339 形式写到系统设置，不按站点或邮箱分开。",
+          "已换邮箱只清理本人的抑制标记。其他站点同地址账号不随之解除。用户表备份可带出该时间，个人设置中的 Email 开关不反映它。",
+          "查询请求含开始时间，输出为地址列表。SMTP 空操作也可正常完成任务，同名同步进度不会按发送服务另分。"
+        ],
+        "associations": [
+          {
+            "target_id": "host.notifications.obj_account",
+            "description": "所有匹配地址且尚未抑制的账号"
+          },
+          {
+            "target_id": "host.notifications.obj_service",
+            "description": "由启用的邮件服务提供名单"
+          },
+          {
+            "target_id": "host.signin.obj.ticket",
+            "description": "申请变更时仍使用原地址状态。验证通过后按请求所属成员更新。"
+          },
+          {
+            "target_id": "host.notifications.obj_job_run",
+            "description": "同名后台任务使用独立的成功和失败时间键，用户表的抑制时间不是调度进度。"
+          }
+        ]
+      },
+      "refs": [
+        "cs53-68",
+        "je17-46",
+        "jo44-46",
+        "jo75-93",
+        "no276-286",
+        "sup29-60",
+        "sup76-88",
+        "aw131-144",
+        "sm49-52",
+        "su196-201",
+        "nSuppressed",
+        "nJobKey",
+        "nJobStore",
+        "nJobLog",
+        "C15-47",
+        "nJobAddress",
+        "no185-189",
+        "nOAuthBackfill",
+        "nArchive",
+        "nExportSite",
+        "n2JobAddress",
+        "n3SystemRead",
+        "n3SystemSave",
+        "n3Start"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.notifications.rule_bounce",
+      "fields": {
+        "subject": "定期抑制",
+        "layer": "每小时第 5 分钟",
+        "when": "本轮取得执行资格",
+        "effect": "从上次成功任务开始时间取名单，无此时间则回溯两个日历日。同步失败记录失败时间并回滚，下次仍按最近一次成功时间起算。 同步起点无法解析时记录错误并按无起点处理。取得同名锁失败则跳过。进度由独立事务保存，先写成功时间才提交本轮业务事务，不能单凭进度标记证明账号已更新。 本轮在尝试取锁前已经读取成功时间。没有对应键时读到空值，若读失败且未取到值则记录错误，仍按无起点处理。进度另开事务失败只记错误，不能从没有新时间反推成员标记没有提交。"
+      },
+      "refs": [
+        "cs53-68",
+        "je17-46",
+        "jo44-46",
+        "jo75-93",
+        "no276-286",
+        "jo62-69",
+        "nJobInit",
+        "nJobKey",
+        "nJobStore",
+        "nJobLog",
+        "nJobAddress",
+        "n3SystemRead",
+        "n3SystemSave",
+        "n3Start",
+        "n3Context",
+        "n3Keys"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.notifications.act_sync",
+      "fields": {
+        "capability_id": "host.notifications.suppress",
+        "context_id": "host.notifications.ctx_schedule",
+        "object_id": "host.notifications.obj_suppression",
+        "entry": "每小时第 5 分钟",
+        "before": "取到同步任务执行资格",
+        "input": "上次成功起点或前两个日历日",
+        "action": "向已配置的服务读取异常地址",
+        "rule_ids": [
+          "host.notifications.rule_bounce",
+          "host.notifications.rule_provider"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "同步结果",
+            "when": "有返回地址",
+            "what": "取得 Mailgun 永久失败地址，或 SES 返回的受抑制目标。"
+          },
+          {
+            "outcome": "empty",
+            "where": "同步结果",
+            "when": "SMTP 或没有匹配项",
+            "what": "本轮没有新增候选地址。"
+          },
+          {
+            "outcome": "failure",
+            "where": "同步任务",
+            "when": "服务报错，或 Mailgun 响应状态至少 300、解析失败",
+            "what": "当轮失败，后续轮次仍以最近成功记录为起点。"
+          },
+          {
+            "outcome": "partial",
+            "where": "任务日志",
+            "when": "无法取得同步锁",
+            "what": "本实例跳过，不从本轮写新的成功起点。"
+          },
+          {
+            "outcome": "failure",
+            "where": "任务记录",
+            "when": "没有启用匹配的邮件处理服务",
+            "what": "未注册的名单查询导致本轮异常，走失败时间登记及回滚路径。"
+          },
+          {
+            "outcome": "partial",
+            "where": "下一轮同步",
+            "when": "SMTP 空操作完成后切换到其他服务",
+            "what": "成功起点按同名任务保存。更换邮件服务后仍可能沿用该时间，未见自动重置为两日前。"
+          },
+          {
+            "outcome": "failure",
+            "when": "本轮业务事务未能建立",
+            "where": "任务日志",
+            "what": "记录错误后结束，尚未读取上次成功起点，也没有到达登记本轮失败时间的步骤。"
+          },
+          {
+            "outcome": "partial",
+            "when": "获得锁但未取得可用的上次成功时间",
+            "where": "拉取范围",
+            "what": "缺键、空值或解析失败均改用前两个日历日。读取或解析报错会记录日志，缺键本身不产生读取失败。"
+          }
+        ],
+        "after": "根据返回地址匹配需停发邮件的账号。",
+        "effects": [
+          {
+            "object_id": "host.notifications.obj_service",
+            "access": "read",
+            "detail": "选取当前退信来源"
+          },
+          {
+            "object_id": "host.notifications.obj_suppression",
+            "access": "read",
+            "detail": "从已保存的同步起点拉取名单"
+          },
+          {
+            "object_id": "host.notifications.obj_job_run",
+            "access": "read",
+            "detail": "在尝试取得任务锁前按 EmailSupressionJob 成功键读取上一次起点。"
+          },
+          {
+            "object_id": "host.notifications.obj_job_run",
+            "access": "update",
+            "detail": "外部名单查询失败并结束本轮时，尝试只覆盖失败键。未取得执行锁时不写结果时间。"
+          }
+        ]
+      },
+      "refs": [
+        "cs53-68",
+        "je17-46",
+        "jo44-46",
+        "jo75-93",
+        "no276-286",
+        "sup29-60",
+        "sup76-88",
+        "aw131-144",
+        "sm49-52",
+        "sup63-88",
+        "nJobLog",
+        "nJobStore",
+        "nJobKey",
+        "nJobAddress",
+        "nMissing",
+        "n2JobAddress",
+        "n3SystemRead",
+        "n3Start",
+        "n3Context",
+        "n3Keys",
+        "n3SystemSave"
+      ],
+      "gaps": [
+        "SES 调用只读取单页，未能确认超过 1000 项时完整同步。"
+      ]
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.notifications.act_suppress",
+      "fields": {
+        "capability_id": "host.notifications.suppress",
+        "context_id": "host.notifications.ctx_schedule",
+        "object_id": "host.notifications.obj_account",
+        "entry": "同步到退信名单",
+        "before": "本轮已读取邮件服务名单",
+        "input": "名单中的邮箱地址",
+        "action": "标记匹配账号并在下次事件分发时核对资格",
+        "rule_ids": [
+          "host.notifications.rule_suppress",
+          "host.notifications.rule_bounce",
+          "host.notifications.rule_eligible"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "下次事件",
+            "when": "地址匹配",
+            "what": "该地址对应的账号不再列入邮件收件组，仍可收到符合条件的站内提醒。"
+          },
+          {
+            "outcome": "empty",
+            "where": "同步结果",
+            "when": "没有新增匹配或原本已受限",
+            "what": "没有新增抑制时间。空名单仍进入按地址更新的步骤，若处理完成且进度保存成功，本轮成功起点仍会前移。"
+          },
+          {
+            "outcome": "failure",
+            "where": "同步任务",
+            "when": "更新失败",
+            "what": "本轮回滚，后续轮次可再同步。"
+          },
+          {
+            "outcome": "partial",
+            "where": "调试日志",
+            "when": "同一地址关联数个站点账号",
+            "what": "记录的是本次新标记的账号数，可能高于不同邮箱数，已有时间的账号不重复计数。"
+          },
+          {
+            "outcome": "partial",
+            "when": "进度保存所需的独立事务无法建立，但名单更新事务能够提交",
+            "where": "调度记录与成员资料",
+            "what": "日志有进度登记错误，成功键可能仍旧。下次读取范围可能重叠，已有抑制时间的账号不会被再次改写。"
+          }
+        ],
+        "after": "邮箱修改验证通过或名单再次匹配时会改变后续资格。",
+        "effects": [
+          {
+            "object_id": "host.notifications.obj_suppression",
+            "access": "consume",
+            "detail": "按服务返回的地址匹配全部站点"
+          },
+          {
+            "object_id": "host.notifications.obj_account",
+            "access": "update",
+            "detail": "为尚未抑制的命中账号写入时间",
+            "fields": [
+              "email_supressed_at"
+            ]
+          },
+          {
+            "object_id": "host.notifications.obj_suppression",
+            "access": "update",
+            "detail": "将本轮命中的账号抑制时间写入用户表，任务开始时间另按成功或失败键保存。"
+          },
+          {
+            "object_id": "host.notifications.obj_job_run",
+            "access": "update",
+            "detail": "按本轮结果尝试覆盖对应开始时间。命中零行也可进入成功分支，不能把成功开始时间当作新标记账号数。"
+          }
+        ]
+      },
+      "refs": [
+        "cs53-68",
+        "je17-46",
+        "jo44-46",
+        "jo75-93",
+        "no276-286",
+        "nt35-43",
+        "no176-214",
+        "no215-245",
+        "su196-201",
+        "nJobLog",
+        "nJobStore",
+        "nJobAddress",
+        "nSuppressed",
+        "nArchive",
+        "nExportSite",
+        "n3SystemSave",
+        "n3Context",
+        "n3Keys",
+        "n3Start"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "interactions",
+      "id": "host.notifications.io_apply",
+      "fields": {
+        "behavior_id": "host.notifications.act_suppress",
+        "sender": "退信同步任务",
+        "receiver": "成员邮箱抑制",
+        "operation": "SupressEmail",
+        "mode": "async",
+        "correlation": [
+          "名单中的邮箱地址"
+        ],
+        "mapping": [
+          "对邮箱命中且无旧标志的账号记录当前时间，返回变更数",
+          "变更计数按实际更新的用户行，不代表唯一地址数。进度时间由定时任务单独登记。",
+          "即使地址为空也会提交更新命令。记录进度按任务名与结果分开保存，不按本轮地址数选择成功或失败。"
+        ],
+        "rule_ids": [
+          "host.notifications.rule_bounce",
+          "host.notifications.rule_suppress"
+        ],
+        "result": "后续邮件筛选跳过命中账号，站内不受影响。"
+      },
+      "refs": [
+        "cs53-68",
+        "je17-46",
+        "jo44-46",
+        "jo75-93",
+        "no276-286",
+        "no185-191",
+        "nJobAddress",
+        "nJobStore",
+        "nJobLog",
+        "n3SystemSave",
+        "n3Keys",
+        "n3Start"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "rules",
+      "id": "host.notifications.rule_year",
+      "fields": {
+        "subject": "保留期限",
+        "layer": "每小时整点",
+        "when": "创建时间距今达到 365 天",
+        "effect": "按创建时间清除全部站点的过期通知，未读也清除，刚读过不会延期。执行失败不作为成功清理记录。 按整点触发，取锁失败会跳过本轮。删除条件包含恰满 365 天的行，删除操作独立提交并记录行数，未清理关注或提及去重表。 清理不按上次成功时间划分区间。先独立提交删除，再交给调度器登记本轮结果。进度未更新不能直接推出删除没有提交。",
+        "field": {
+          "field_id": "created_at",
+          "value_type": "通知创建时间"
+        }
+      },
+      "refs": [
+        "cs53-68",
+        "jp13-29",
+        "no19-36",
+        "jo75-93",
+        "nJobKey",
+        "nJobStore",
+        "nJobLog",
+        "n3SystemRead",
+        "n3SystemSave",
+        "n3Keys",
+        "n3Purge",
+        "n3Start"
+      ],
+      "gaps": []
+    },
+    {
+      "dimension": "behaviors",
+      "id": "host.notifications.act_purge",
+      "fields": {
+        "capability_id": "host.notifications.purge",
+        "context_id": "host.notifications.ctx_schedule",
+        "object_id": "host.notifications.obj_notice",
+        "entry": "每小时整点",
+        "before": "服务在运行，按任务名取得执行资格",
+        "input": "本轮时间与各条通知的创建时间",
+        "action": "清除满 365 天的消息",
+        "rule_ids": [
+          "host.notifications.rule_year",
+          "host.notifications.rule_gone"
+        ],
+        "observations": [
+          {
+            "outcome": "success",
+            "where": "后续通知页与旧链接",
+            "when": "清除成功",
+            "what": "过期的已读和未读消息均消失，旧通知链接不再找到此条。"
+          },
+          {
+            "outcome": "failure",
+            "where": "定时执行",
+            "when": "清理失败",
+            "what": "记录失败，不能确认旧消息已清除。"
+          },
+          {
+            "outcome": "partial",
+            "where": "任务日志",
+            "when": "本轮拿不到同名任务锁",
+            "what": "记录 skipped，本实例没有执行删除，不能据此断定由其他实例成功清理。"
+          },
+          {
+            "outcome": "partial",
+            "when": "实际清理已经提交，但另开事务保存进度失败",
+            "where": "清理记录与旧通知地址",
+            "what": "删除不会因为独立的进度写入无法开始而撤回。应重新访问保存的原通知链接并对照清理日志。"
+          }
+        ],
+        "after": "新查询按剩余记录计算未读。",
+        "effects": [
+          {
+            "object_id": "host.notifications.obj_notice",
+            "access": "delete",
+            "detail": "跨站点按创建时间清理已达保留期的通知",
+            "fields": [
+              "created_at"
+            ]
+          },
+          {
+            "object_id": "host.notifications.obj_job_run",
+            "access": "update",
+            "detail": "按 PurgeExpiredNotificationsJob 的成功或失败键登记本轮开始时刻，取得锁失败的跳过轮次不写时间。"
+          }
+        ]
+      },
+      "refs": [
+        "cs53-68",
+        "jp13-29",
+        "no19-36",
+        "jo75-93",
+        "NI17-25",
+        "NM37-49",
+        "hn57-74",
+        "no68-84",
+        "no85-102",
+        "w551-555",
+        "w251-262",
+        "w274-293",
+        "db149-159",
+        "nJobLog",
+        "nJobStore",
+        "nJobKey",
+        "n3SystemRead",
+        "n3SystemSave",
+        "n3Keys",
+        "n3Purge",
+        "n3Start",
+        "n3Context"
+      ],
+      "gaps": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "host.notifications.old_read_link",
+      "goal": "区分已读消息退出近期列表和被永久清理",
+      "start": "本人曾保存已读通知的地址。该通知尚未满 365 天，阅读时间已不在近期窗口。",
+      "end": "旧地址可重复打开，阅读时间不会更新，近期组仍不重新显示。到保留期后清理才会使相同地址失效。",
+      "steps": [
+        {
+          "step_id": "window",
+          "behavior_id": "host.notifications.act_center",
+          "needs": [],
+          "provides": [
+            "当前站点与收件人",
+            "事先保留的通知 ID 与地址"
+          ],
+          "next": [
+            {
+              "to_step": "old",
+              "when": "本人打开原先保留的通知地址，不依赖近期列表内仍有这条记录",
+              "refs": [
+                "NM37-49",
+                "no104-124",
+                "hn57-74",
+                "no85-102"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "old",
+          "behavior_id": "host.notifications.act_open",
+          "needs": [
+            "当前站点与收件人",
+            "事先保留的通知 ID 与地址"
+          ],
+          "provides": [
+            "旧地址仍可重定向"
+          ],
+          "next": [
+            {
+              "to_step": "again",
+              "when": "记录存在且已经读过，重开通知页确认近期列表",
+              "refs": [
+                "no68-84",
+                "no85-102",
+                "hn39-53"
+              ]
+            },
+            {
+              "to_step": "out",
+              "when": "旧已读地址仍可跳转，但没有刷新阅读时间，回列表只能核对仍未进入近期组",
+              "refs": [
+                "no68-102",
+                "no104-124",
+                "hn39-53"
+              ],
+              "exception": {
+                "observation": 4,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "again",
+          "behavior_id": "host.notifications.act_center",
+          "needs": [
+            "当前站点与收件人",
+            "旧地址仍可重定向"
+          ],
+          "provides": [
+            "已读旧消息未重新进入近期组"
+          ],
+          "next": [
+            {
+              "to_step": "expire",
+              "when": "此后创建时间达到 365 天，定时任务取得执行资格",
+              "refs": [
+                "jp13-29",
+                "no19-36"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "expire",
+          "behavior_id": "host.notifications.act_purge",
+          "needs": [
+            "已读旧消息未重新进入近期组"
+          ],
+          "provides": [
+            "本轮已清理过期消息"
+          ],
+          "next": [
+            {
+              "to_step": "after",
+              "when": "本次清理成功后使用相同链接再次核对",
+              "refs": [
+                "no19-36",
+                "no85-102",
+                "hn57-74"
+              ]
+            },
+            {
+              "to_step": "verifyOld",
+              "when": "清理已提交而结果时间未更新，收件人用预留的站点和通知 ID 重开原地址，独立核实。",
+              "refs": [
+                "no19-36",
+                "n3Keys",
+                "hn57-74"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "after",
+          "behavior_id": "host.notifications.act_open",
+          "needs": [
+            "当前站点与收件人",
+            "事先保留的通知 ID 与地址",
+            "本轮已清理过期消息"
+          ],
+          "provides": [
+            "已清理链接返回 404"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "out",
+          "behavior_id": "host.notifications.act_center",
+          "needs": [
+            "当前站点与收件人",
+            "事先保留的通知 ID 与地址"
+          ],
+          "provides": [
+            "重开仍未进入近期分组的旧已读通知"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "verifyOld",
+          "behavior_id": "host.notifications.act_open",
+          "needs": [
+            "当前站点与收件人",
+            "事先保留的通知 ID 与地址"
+          ],
+          "provides": [
+            "进度缺失时原链接的实际响应"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "需要另行保留单条通知地址。若期间账号或帖子被删除，同样可能出现 404，不能仅据错误页判断清理原因。"
+      ]
+    },
+    {
+      "id": "host.notifications.suppressed_following",
+      "goal": "退信同步后，核对同一关注者的站内和邮件资格",
+      "start": "部署选用了返回异常地址的服务。活跃成员已关注目标帖，并开启新评论的两个渠道。",
+      "end": "本轮地址确实匹配并提交后，下一次普通评论仍可产生站内消息，已抑制的账号不再加入邮件候选。",
+      "steps": [
+        {
+          "step_id": "prefs",
+          "behavior_id": "host.notifications.act_settings",
+          "needs": [],
+          "provides": [
+            "目标成员与站点",
+            "新评论双渠道开启"
+          ],
+          "next": [
+            {
+              "to_step": "follow",
+              "when": "登录该成员，重开已关注帖核对实际关注状态",
+              "refs": [
+                "C51-78",
+                "h89-108",
+                "su149-182"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "follow",
+          "behavior_id": "host.notifications.act_page",
+          "needs": [
+            "目标成员与站点"
+          ],
+          "provides": [
+            "目标帖编号和当前关注状态"
+          ],
+          "next": [
+            {
+              "to_step": "sync",
+              "when": "本人地址发生投递异常并由外部服务列出，等待下一次同步读取",
+              "refs": [
+                "je17-46",
+                "sup29-60",
+                "aw131-144"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "sync",
+          "behavior_id": "host.notifications.act_sync",
+          "needs": [],
+          "provides": [
+            "本次取回的邮箱集合"
+          ],
+          "next": [
+            {
+              "to_step": "apply",
+              "when": "外部服务确实返回了对应地址，按地址匹配账号",
+              "refs": [
+                "n2JobAddress",
+                "nJobAddress",
+                "no276-286"
+              ]
+            },
+            {
+              "to_step": "sync",
+              "when": "名单读取错误，本轮记录失败，等待下次定时执行从可用成功起点重取",
+              "refs": [
+                "je17-46",
+                "nJobLog",
+                "nJobKey",
+                "cs53-68"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "wait"
+              }
+            },
+            {
+              "to_step": "sync",
+              "when": "当前实例没有取得锁，等待下一次定时调度重新判断",
+              "refs": [
+                "nJobLog",
+                "cs53-68",
+                "je17-46"
+              ],
+              "exception": {
+                "observation": 3,
+                "resolution": "wait"
+              }
+            },
+            {
+              "to_step": "emptyRun",
+              "when": "名单读取成功但没有地址，任务仍按空集合派发标记命令，核实更新数和本轮结果。",
+              "refs": [
+                "nJobAddress",
+                "no276-286",
+                "nJobLog"
+              ],
+              "exception": {
+                "observation": 1,
+                "resolution": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "apply",
+          "behavior_id": "host.notifications.act_suppress",
+          "needs": [
+            "本次取回的邮箱集合",
+            "目标成员与站点"
+          ],
+          "provides": [
+            "本人邮箱抑制已提交"
+          ],
+          "next": [
+            {
+              "to_step": "send",
+              "when": "确认本次标记命中，事务提交后由他人发表一条符合条件的普通评论",
+              "refs": [
+                "no276-286",
+                "nJobLog",
+                "v352-378",
+                "v380-393"
+              ]
+            },
+            {
+              "to_step": "sync",
+              "when": "标记阶段出错，任务回滚，下一轮重新拉取名单",
+              "refs": [
+                "nJobLog",
+                "nJobAddress",
+                "je17-46"
+              ],
+              "exception": {
+                "observation": 2,
+                "resolution": "retry"
+              }
+            }
+          ]
+        },
+        {
+          "step_id": "send",
+          "behavior_id": "host.notifications.act_comment",
+          "needs": [
+            "目标帖编号和当前关注状态"
+          ],
+          "provides": [
+            "后续普通评论"
+          ],
+          "next": [
+            {
+              "to_step": "deliver",
+              "when": "已批准且没有回复或提及，按新评论两种渠道各自筛选",
+              "refs": [
+                "nc26-38",
+                "nc39-70",
+                "no215-245"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "deliver",
+          "behavior_id": "host.notifications.act_newcomment",
+          "needs": [
+            "目标成员与站点",
+            "后续普通评论",
+            "新评论双渠道开启",
+            "本人邮箱抑制已提交"
+          ],
+          "provides": [
+            "仍符合站内条件的评论提醒"
+          ],
+          "next": [
+            {
+              "to_step": "list",
+              "when": "该成员重开通知页，核对站内提醒",
+              "refs": [
+                "no185-191",
+                "no215-245",
+                "nc73-95",
+                "hn39-53"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "list",
+          "behavior_id": "host.notifications.act_center",
+          "needs": [
+            "目标成员与站点",
+            "仍符合站内条件的评论提醒"
+          ],
+          "provides": [
+            "本次评论的站内标题"
+          ],
+          "next": []
+        },
+        {
+          "step_id": "emptyRun",
+          "behavior_id": "host.notifications.act_suppress",
+          "needs": [
+            "目标成员与站点"
+          ],
+          "provides": [
+            "空名单对应的变更计数和调度结果"
+          ],
+          "next": []
+        }
+      ],
+      "gaps": [
+        "没有面向成员展示抑制时间的开关。单凭未收到邮件无法排除未被选中、地址许可或批内中断。SMTP 不提供外部退信同步，SES 的读取只有单页。"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "tickets": [
+        "Q-1e52ec8624c0d680",
+        "Q-3c6612db84bf3d1c",
+        "Q-520b35cd224589b3",
+        "Q-fa372d94c28e1920"
+      ],
+      "ids": [
+        "host.notifications.obj_job_run",
+        "host.notifications.obj_suppression",
+        "host.notifications.rule_bounce",
+        "host.notifications.act_sync",
+        "host.notifications.act_suppress",
+        "host.notifications.io_apply",
+        "host.notifications.rule_year",
+        "host.notifications.act_purge",
+        "host.notifications.old_read_link",
+        "host.notifications.suppressed_following"
+      ],
+      "reason": "系统设置按任务名和成功或失败两类键覆盖。区分取锁前读取、空名单、建立事务失败与结果登记缺失。过期清理已经独立提交后，即使进度缺失也应按原通知核实。"
+    }
+  ]
+}
