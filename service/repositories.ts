@@ -43,7 +43,7 @@ export function sources(rows:SourceInput[]=[]):Source[] {
       ensure(Array.isArray(list) && list.length<=4000,key+' 的'+label+'请按目录或文件选择，最多 4000 项');
       return [...new Set(list.map(value=>{
         const p=field(value,label,2048).replace(/\/+$/,'');
-        ensure(safePath(p),key+' 的'+label+'请填写仓内相对路径，不能含隐藏目录或上级目录');
+        ensure(safePath(p)&&!/^[a-z]:/i.test(p),key+' 的'+label+'请填写仓内相对路径，不能含盘符、隐藏目录或上级目录');
         return p;
       }))];
     };
@@ -76,20 +76,22 @@ function git(path:string, ...args:string[]) {
   }).trimEnd();
 }
 const natural = (a:FileItem,b:FileItem) => a.name.localeCompare(b.name,'zh-CN',{numeric:true});
+// Ask Windows for canonical paths before comparing Explorer and Git spellings.
+const canonical = process.platform==='win32'?realpathSync.native:realpathSync;
 const within = (file:string, root:string) => file === root || file.startsWith(root+sep);
 
 export class Repositories {
   readonly roots:string[];
   grants:string[];
   constructor(roots:string[],grants:string[]=[]) {
-    this.roots=[...new Set(roots.map(dir=>realpathSync(dir)))];
+    this.roots=[...new Set(roots.map(dir=>canonical(dir)))];
     this.grants=grants;
-    ensure(this.roots.length>0 && this.roots.every(r=>r!==sep && statSync(r).isDirectory()),'请指定允许读取的工作目录');
+    ensure(this.roots.length>0 && this.roots.every(r=>r!==dirname(r) && statSync(r).isDirectory()),'请指定允许读取的工作目录，不能使用磁盘根目录');
   }
   path(value:string) {
     const raw=resolve(this.roots[0],field(value,'路径',2048));
     let file;
-    try { file=realpathSync(raw); }
+    try { file=canonical(raw); }
     catch { throw new UserError('路径不存在或无法读取，请检查本机路径'); }
     ensure(this.roots.some(r=>within(file,r)), '路径在授权目录之外。请在启动服务时通过 WIKI_REPO_ROOTS 添加该目录');
     return file;
@@ -121,14 +123,14 @@ export class Repositories {
     const raw=resolve(this.roots[0],field(value,'仓库路径',2048));
     let path;
     if(this.grants.includes(raw)) {
-      try { path=realpathSync(raw); } catch {}
-      ensure(path===raw && path!==sep,'已授权的仓库已移动，请重新选择');
+      try { path=canonical(raw); } catch {}
+      ensure(path===raw && path!==dirname(path),'已授权的仓库已移动，请重新选择');
     } else path=this.path(value);
     try {
-      const dir=realpathSync(git(path,'rev-parse','--absolute-git-dir'));
+      const dir=canonical(git(path,'rev-parse','--absolute-git-dir'));
       ensure(within(dir,path)||this.roots.some(root=>within(dir,root)),'Git 数据目录位于授权范围之外');
       const root=git(path,'rev-parse','--is-bare-repository')==='true' ? dir :
-        realpathSync(git(path,'rev-parse','--show-toplevel'));
+        canonical(git(path,'rev-parse','--show-toplevel'));
       ensure(root===path,'请选择 Git 仓库根目录，仓内目录请在「高级配置」里选择');
       return path;
     } catch(error) {
@@ -138,8 +140,8 @@ export class Repositories {
   }
   grant(value:string) {
     let path;
-    try { path=realpathSync(value); } catch {}
-    ensure(path && path!==sep,'请选择一个可读取的本机 Git 仓库');
+    try { path=canonical(value); } catch {}
+    ensure(path && path!==dirname(path),'请选择一个可读取的本机 Git 仓库');
     const proposed=new Repositories(this.roots,[path]);
     proposed.repository(path);
     if(!this.roots.some(root=>within(path,root))&&!this.grants.includes(path))this.grants.push(path);

@@ -4,6 +4,7 @@ import type {RequestData} from '../../shared/http'
 import React, {useEffect, useState, useRef}  from 'react'
 import {ArrowUp, ChevronRight, File, Folder, GitBranch, HardDrive, Search} from 'lucide-react'
 import {Actions,Alert,api,Dialog,Spinner,useAction,useApp} from './core'
+import {childPath, folderName} from './repo-paths'
 
 function useBrowse<K extends 'directory'|'tree'>(entry:K,input:RequestData<K>) {
   const {data,error,isPending}=useQuery({
@@ -50,20 +51,20 @@ export function DirectoryPicker({manifest=false,onClose,onPick,initial}:{
   })
   return <Dialog title={manifest?'选择项目清单':'选择本机 Git 仓库'} wide onClose={onClose} busy={pending}>
     {!manifest&&canPick&&<div className="native-pick">
-      <button onClick={choose} disabled={pending}>{pending?<Spinner/>:<Folder/>}{pending?'等待系统选择…':'从访达选择仓库'}</button>
-      <small>仅授权选中的仓库，可随时撤销。</small>
+      <button type="button" onClick={choose} disabled={pending}>{pending?<Spinner/>:<Folder/>}{pending?'等待系统选择…':'从系统选择仓库'}</button>
+      <small>选择窗口在服务所在机器上打开。仅授权选中的仓库，可随时撤销。</small>
     </div>}
     <Alert message={error}/>
     <fieldset disabled={pending}>
     <div className="tool-row locations">{roots.map((dir,i)=>
       <button key={dir} className="small" aria-pressed={path===dir} title={dir}
-        onClick={()=>move(dir)}><HardDrive/>{i===0?'项目目录':dir.endsWith('/.local/inputs')?'示例仓库':dir.split('/').pop()}</button>)}
+        onClick={()=>move(dir)}><HardDrive/>{i===0?'项目目录':/[\\/]\.local[\\/]inputs$/.test(dir)?'示例仓库':folderName(dir)}</button>)}
       {!manifest&&grants.map(dir=><button key={dir} className="small" title={dir} onClick={()=>onPick(dir)}>
-        <GitBranch/>{dir.split('/').pop()}</button>)}
+        <GitBranch/>{folderName(dir)}</button>)}
     </div>
     <Location path={data?.path||path} onUp={data?.parent?()=>move(data.parent!):null} setQuery={setQuery} query={query} searchable={!atRoot}/>
     {!atRoot&&<PathList {...state} query={query} render={item=>{
-      const next=data!.path+'/'+item.name
+      const next=childPath(data!.path,item.name)
       return <button className="path-line" key={item.name} onClick={()=>item.file?onPick(next):move(next)}>
         {item.file?<File/>:<Folder/>}<span>{item.name}</span>{!item.file&&<ChevronRight/>}</button>
     }}/>}

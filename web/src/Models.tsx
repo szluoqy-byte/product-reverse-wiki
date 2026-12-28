@@ -36,12 +36,13 @@ export function ModelDialog({model,onClose,onSaved}:{model?:Model|null;onClose:(
         <Field label="连接名称"><input {...bind('name')} data-focus required maxLength={100} placeholder="例如 内网代码模型"/></Field>
         <Field label="模型 ID"><input {...bind('model')} required maxLength={200} placeholder="服务端提供的模型名称"/></Field>
       </div>
-      <Field label="服务地址" hint="兼容 OpenAI Chat Completions，填写含版本前缀的地址。远端使用 HTTPS。">
+      <Field label="服务地址" hint="填写兼容 OpenAI Chat Completions 的 HTTP 或 HTTPS 地址，包含版本前缀。">
         <input type="url" {...bind('endpoint')} required placeholder="http://127.0.0.1:11434/v1" autoComplete="off"/>
       </Field>
+      {/^http:\/\//i.test(form.endpoint.trim())&&<Alert tone="warn" message="HTTP 会明文传输请求内容和 API Key，请仅在可信网络中使用。"/>}
       <Field label="API Key（可选）" hint="凭据保存在本机独立文件中，不随知识库导出。">
         <input type="password" {...bind('apiKey')} disabled={form.clearKey} autoComplete="new-password"
-          placeholder={saved?.hasKey?'已保存，留空保持不变':'无需鉴权的本机服务可留空'}/>
+          placeholder={saved?.hasKey?'已保存，留空保持不变':'无需鉴权的服务可留空'}/>
       </Field>
       {saved?.hasKey&&<label className="check"><input type="checkbox" {...box('clearKey')} onChange={e=>set({...form,apiKey:'',clearKey:e.target.checked})}/>清除已保存的 API Key</label>}
       <div className="tool-row">

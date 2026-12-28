@@ -7,6 +7,23 @@ import {workspace} from './workspace-fixture.ts';
 import {provider} from './model-fixture.ts';
 import {readProject,readProjectConfig} from '../src/source.ts';
 import {validateBundle} from '../src/validate.ts';
+import {childPath,folderName,pastedPath,scopePath} from '../web/src/repo-paths.ts';
+
+test('Windows 新建库可保存带空格的仓库路径，仓内目录使用 Git 分隔符',async t=>{
+  const w=await workspace(t);
+  const lib=await w.create({sources:[]});
+  const path=pastedPath('"D:\\研发 空间\\订单服务"');
+  assert.equal(path,childPath('D:\\研发 空间','订单服务'));
+  assert.equal(folderName(path),'订单服务');
+  assert.equal(childPath('\\\\host\\share','repo'),'\\\\host\\share\\repo');
+  assert.equal(childPath('/work','repo'),'/work/repo');
+  const app={key:'app',path,include:[scopePath('src\\api\\')],exclude:[scopePath('src\\api\\test')]};
+  const edit={revision:lib.revision,sources:[app]};
+  const [saved]=(await w.api('libraries/'+lib.id,edit)).sources;
+  assert.equal(saved.path,'D:\\研发 空间\\订单服务');
+  assert.deepEqual(saved.include,['src/api']);
+  assert.deepEqual(saved.exclude,['src/api/test']);
+});
 
 test('只选本机路径即可检查全仓。新增目录跟随下次检查，自动过滤仍生效',async t=>{
   const w=await workspace(t);
@@ -113,7 +130,7 @@ test('排除规则约束模型的文件列表与读取工具，不能通过引�
 
 test('非法配置不能静默扩大范围，独立 CLI 清单仍须显式授权全仓或声明包含路径',async t=>{
   const w=await workspace(t);
-  for(const exclude of ['src',null,[''],['.'],['/absolute'],['../x'],['src/.hidden'],['src\\outside'],[42]]) {
+  for(const exclude of ['src',null,[''],['.'],['/absolute'],['../x'],['src/.hidden'],['src\\outside'],['D:/repo'],[42]]) {
     await w.api('libraries',{name:'错误',sources:[{...w.spec,exclude}]},400);
   }
   await w.api('libraries',{name:'矛盾',sources:[{...w.spec,wholeRepository:true}]},400);

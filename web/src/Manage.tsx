@@ -4,7 +4,7 @@ import React, {useEffect, useMemo, useState} from 'react'
 import {Pencil, Play, Plus} from 'lucide-react'
 import {Actions, Alert, api, busy, Dialog, Field, type Tab, libUrl, Link, Mark, modes, ReaderLink, recent, Spinner, Tabs, useAction, useApp} from './core'
 import {LibraryDialog, ArchiveDialog} from './Libraries'
-import {Sources, SourceTools, sourceUid} from './Sources'
+import {Sources, SourceTools} from './Sources'
 import {ModelDialog} from './Models'
 import {Tasks} from './Tasks'
 import {ReleaseHistory, Versions} from './Versions'
@@ -96,7 +96,7 @@ function Strategy({form,update,editModel,lib}:{
 }
 
 const newForm=(lib:Library):Form=>({revision:lib.revision,settings:lib.settings,
-  sources:lib.sources.map(r=>({...r,uid:sourceUid()}))})
+  sources:lib.sources.map(r=>({...r,uid:'saved-'+lib.revision+'-'+r.key}))})
 function formInput({revision,settings,sources}:Form) {
   // Older browser drafts may still contain a manually selected ref.
   return {revision,settings,sources:sources.map(({uid,ref,exclude=[],...r})=>({...r,exclude}))}

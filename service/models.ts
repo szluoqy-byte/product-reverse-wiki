@@ -1,7 +1,9 @@
 import type {Model,Settings,State} from '../shared/domain.ts';
 import type {Body} from '../shared/http.ts';
 import { randomUUID } from 'node:crypto';
-import { ensure, field, number, UserError } from './util.ts';
+import * as tls from 'node:tls';
+import { Agent, fetch } from 'undici';
+import { ensure, field, number, UserError, errorCode } from './util.ts';
 
 export interface Message {
   role:string; content?:string|null; tool_call_id?:string
@@ -12,7 +14,7 @@ function parseURL(raw:string) {
   let url;
   try { url=new URL(raw); } catch { throw new UserError('请输入完整的模型服务地址，包含协议和接口前缀'); }
   const local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
-  ensure(url.protocol==='https:' || (local && url.protocol==='http:'),'远端模型须使用 HTTPS，本机模型可使用 HTTP');
+  ensure(url.protocol==='https:' || url.protocol==='http:','模型服务地址仅支持 HTTP 或 HTTPS');
   ensure(!url.username && !url.password && !url.search && !url.hash, '请勿在模型服务地址中携带密码、参数或片段');
   return {local,endpoint:url.href.replace(/\/+$/,'').replace(/\/chat\/completions$/,'')};
 }
@@ -54,6 +56,16 @@ export function tool(name:string,description:string,properties:Record<string,unk
   }}};
 }
 
+// Share the pool across probes and completions in this thread. Keep enterprise
+// trust roots scoped to model calls and preserve Node's default and extra CAs.
+let modelAgent:Agent|undefined;
+function httpsAgent() {
+  if(typeof tls.getCACertificates!=='function')return undefined;
+  return modelAgent??=new Agent({connect:{
+    ca:[...new Set([...tls.getCACertificates('default'),...tls.getCACertificates('system')])]
+  }});
+}
+
 // Do not return the upstream response body on error. Proxies sometimes include
 // authorization headers or a copy of the submitted source in their error pages.
 export async function complete(connection:Model,key:string,messages:Message[],tools:ReturnType<typeof tool>[]) {
@@ -63,6 +75,7 @@ export async function complete(connection:Model,key:string,messages:Message[],to
   const signal=AbortSignal.timeout(connection.timeout*1000);
   try {
     const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
+      dispatcher:url.startsWith('https:')?httpsAgent():undefined,
       body:JSON.stringify({model:connection.model,messages,...tools.length&&{tools},stream:false})});
     if(!response.ok) {
       await response.body?.cancel();
@@ -89,6 +102,12 @@ export async function complete(connection:Model,key:string,messages:Message[],to
   } catch(error) {
     if(error instanceof UserError) throw error;
     if(signal.aborted) throw new UserError('模型响应超时，请检查服务或调大超时时间');
+    const code=errorCode(error instanceof Error?error.cause:error);
+    if(code==='ERR_TLS_CERT_ALTNAME_INVALID')throw new UserError('模型地址与证书中的主机名不匹配，请核对服务地址');
+    if(code==='CERT_HAS_EXPIRED'||code==='CERT_NOT_YET_VALID')throw new UserError('模型服务证书不在有效期内，请检查证书和系统时间');
+    if(typeof code==='string'&&['SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+      'UNABLE_TO_GET_ISSUER_CERT_LOCALLY','UNABLE_TO_GET_ISSUER_CERT'].includes(code))
+      throw new UserError('模型证书链不受信任。请检查服务端证书链，或用 NODE_EXTRA_CA_CERTS 指定可信 CA 的 PEM 文件后重启服务');
     throw new UserError('无法连接模型服务，请检查地址、协议和网络。服务不跟随重定向');
   }
 }

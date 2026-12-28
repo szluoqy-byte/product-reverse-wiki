@@ -3,17 +3,16 @@ import React, {useRef, useState} from 'react'
 import {ChevronDown, FolderOpen, FolderTree, GitBranch, Info, Plus, Trash2, X} from 'lucide-react'
 import {Actions, Alert, Dialog, Empty, Field, scopeLabel, useAction, useApp} from './core'
 import {DirectoryPicker, TreePicker} from './Pickers'
+import {folderName, pastedPath, scopePath} from './repo-paths'
 
 export type SourceRow=Source & {uid:string;ref?:string}
-// LAN pages served over HTTP don't have crypto.randomUUID(). Draft IDs only identify form rows.
-export const sourceUid=()=>crypto.getRandomValues(new Uint32Array(4)).join('-')
 type Kind='include'|'exclude'
 type SourceProps={rows:SourceRow[];onChange:(rows:SourceRow[])=>void}
 type Editor={repo:SourceRow;update:(patch:Partial<SourceRow>)=>void}
 
 // Keep the full path selectable. If space is tight, elide parents before the repo name.
 function GitInput({value,...props}:React.InputHTMLAttributes<HTMLInputElement> & {value:string}) {
-  const split=value.lastIndexOf('/')
+  const split=Math.max(value.lastIndexOf('/'),value.lastIndexOf('\\'))
   return <div className="git-input">
     <input value={value} title={value} spellCheck={false} {...props}/>
     {split>0&&split<value.length-1&&<span aria-hidden="true">
@@ -28,7 +27,7 @@ function Paths({repo,kind,update,open}:Editor & {kind:Kind;open:(kind:Kind)=>voi
   const id=kind+'-'+repo.uid
   const [value,setValue]=useState('')
   const add=(text=value)=>{
-    const paths=text.split(/[\n,，]/).map(p=>p.trim()).filter(Boolean).map(p=>p.replace(/\/+$/,'')||p)
+    const paths=text.split(/[\n,，]/).map(p=>p.trim()).filter(Boolean).map(scopePath)
     if(paths.length)update({[kind]:[...new Set([...items,...paths])]})
     setValue('')
   }
@@ -58,14 +57,15 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
   const [advanced,setAdvanced]=useState(false)
   const original=useRef<SourceRow|null>(null)
   const close=()=>setPicker('')
-  const changePath=(path:string)=>{
+  const changePath=(value:string)=>{
+    const path=pastedPath(value)
     if(path===repo.path)return
     // A moved checkout keeps its scope. Never widen it by dropping exclusions.
     const start=original.current??repo
-    const same=path.trim().replace(/\/+$/,'')===start.path.trim().replace(/\/+$/,'')
+    const same=path.trim().replace(/[\\/]+$/,'')===start.path.trim().replace(/[\\/]+$/,'')
     update(same?{...start,path}:{path,repository:repo.key,github:false})
   }
-  const extra=repo.repository!==repo.key?repo.repository:!opened&&repo.path.split('/').filter(Boolean).at(-1)
+  const extra=repo.repository!==repo.key?repo.repository:!opened&&folderName(repo.path)
   return <section className="repo-box">
     <div className="repo-header">
       <button type="button" className="repo-toggle" onClick={()=>setOpened(!opened)} aria-expanded={opened}>
@@ -121,10 +121,11 @@ function AddRepo({rows,onChange}:SourceProps) {
   const add=()=>{
     let n=rows.length+1
     const name=(i:number)=>i===1?'app':'repo'+i
-    while(rows.some(row=>row.key===name(n)))n++
-    onChange([...rows,{uid:sourceUid(),key:name(n),path:'',repository:name(n),github:false,adapter:'source',include:[],exclude:[]}])
+    // Row IDs stay stable across renames and restored drafts, without browser crypto APIs.
+    while(rows.some(row=>row.key===name(n)||row.uid==='draft-'+n))n++
+    onChange([...rows,{uid:'draft-'+n,key:name(n),path:'',repository:name(n),github:false,adapter:'source',include:[],exclude:[]}])
   }
-  return <button className={rows.length?'small':'primary'} onClick={add}><Plus/>添加仓库</button>
+  return <button type="button" className={rows.length?'small':'primary'} onClick={add}><Plus/>添加仓库</button>
 }
 
 export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boolean}) {
@@ -147,7 +148,7 @@ export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boo
         <code className="wrap">{path}</code>
         <button className="text" onClick={()=>{setError('');setRevoke(path)}}>撤销授权</button>
       </div>)}
-      <p className="subtle">{info.canPick?'点击路径旁的文件夹，可通过访达授权其他仓库。':''}启动时可用 WIKI_REPO_ROOTS 增加目录。</p>
+      <p className="subtle">{info.canPick?'点击路径旁的文件夹，可通过系统选择器授权其他仓库。':''}启动时可用 WIKI_REPO_ROOTS 增加目录。</p>
       <Actions cancel="关闭" onClose={()=>showGuide(false)}/>
     </Dialog>}
     {revoke&&<Dialog title="撤销仓库授权" busy={pending} onClose={()=>setRevoke('')}>

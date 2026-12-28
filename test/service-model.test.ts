@@ -57,9 +57,15 @@ test('凭据隔离、地址变更与测试失败保护，既有检查不能静�
   assert.equal(JSON.parse(readFileSync(secret).toString()).key,key);
   assert.equal(statSync(secret).mode&0o777,0o600);
   await w.api('models',{...model,endpoint:'https://example.invalid/v1'},400);
-  await w.api('models',{...connection,endpoint:'http://example.invalid/v1',name:'非本机 HTTP'},400);
+  const http=await w.api('models',{...connection,endpoint:'http://example.invalid:8080/v1/chat/completions/',name:'非本机 HTTP'});
+  assert.equal(http.endpoint,'http://example.invalid:8080/v1');
+  assert.equal(http.local,false);
+  await w.api('models',{...connection,endpoint:'ftp://example.invalid/v1',name:'错误协议'},400);
+  await w.api('models',{...connection,endpoint:'http://example.invalid/v1?token=secret',name:'URL 参数'},400);
   await w.api('models',{...connection,endpoint:'https://x@example.invalid/',name:'URL 用户'},400);
   const lib=await agent();
+  const localOnly=await agent({modelId:http.id});
+  assert.match((await w.check(localOnly)).blocked,/本机/);
   await test();
   const checked=await w.check(lib);
   const second=await w.api('models',{...connection,name:'另一模型',makeDefault:true});
