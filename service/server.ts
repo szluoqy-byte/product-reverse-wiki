@@ -15,9 +15,12 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const defaultRoots=[root,join(root,'.local','inputs')].filter(existsSync);
 const contentTypes:Record<string,string>={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml'};
 
-function guard(req:FastifyRequest) {
-  const host=req.headers.host,port=req.socket.localPort;
-  ensure(host==='127.0.0.1:'+port || host==='localhost:'+port,'仅允许本机访问',403);
+function guard(req:FastifyRequest,bindHost:string) {
+  const host=req.headers.host,{localAddress,localPort}=req.socket;
+  const suffix=localPort===80?'':':'+localPort;
+  // Validate Host against the connection's destination even on a wildcard listener.
+  const localAlias=localAddress==='127.0.0.1' && (host==='localhost'+suffix || host===bindHost+suffix);
+  ensure(localAddress && (host===localAddress+suffix || localAlias),'请使用服务所在机器的 IP 地址和端口访问',403);
   const origin='http://'+host;
   ensure(!req.headers.origin || req.headers.origin===origin,'不允许跨站请求',403);
   ensure(['GET','HEAD','POST'].includes(req.method),'不支持此请求方式',405);
@@ -27,17 +30,17 @@ function guard(req:FastifyRequest) {
   if(!path.startsWith('/api/'))return ensure(req.method!=='POST','只允许读取',405);
   const client=req.headers['x-wiki-client'];
   if(isAgentQuery(path)){
-    ensure(client==='agent'||client==='workspace','请使用本机知识查询客户端',403);
+    ensure(client==='agent'||client==='workspace','请使用知识查询客户端',403);
     ensure(req.method==='POST','查询参数请通过 POST 提交',405);
-  } else ensure(client==='workspace','请从本机管理页面访问',403);
+  } else ensure(client==='workspace','请从管理页面访问',403);
   if(req.method==='POST')ensure(req.headers['content-type']?.split(';')[0]==='application/json','只接受 JSON 请求',415);
 }
 
-function transport(app:FastifyInstance) {
+function transport(app:FastifyInstance,host:string) {
   app.addHook('onRequest',async (req,reply)=>{
     reply.headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
       'X-Frame-Options':'DENY','Cross-Origin-Resource-Policy':'same-origin'});
-    guard(req);
+    guard(req,host);
   });
   app.addHook('preValidation',async req=>{
     if(req.method==='POST')ensure(req.body && typeof req.body==='object' && !Array.isArray(req.body),'请提交 JSON 对象');
@@ -83,33 +86,38 @@ function pages(app:FastifyInstance, db:Workspace, dist:string) {
 }
 
 interface Options {
-  port?:number; storage?:string; roots?:string[]; samples?:boolean; dist?:string; picker?:Picker; termsFile?:string
+  host?:string; port?:number; storage?:string; roots?:string[]; samples?:boolean; dist?:string; picker?:Picker; termsFile?:string
   rank?:Discovery
 }
-export async function startServer({port=4180,storage=join(root,'.local','workspace'),roots=defaultRoots,
+export async function startServer({host='127.0.0.1',port=4180,storage=join(root,'.local','workspace'),roots=defaultRoots,
   samples=true,dist=join(root,'web','dist'),picker,termsFile,rank}:Options={}) {
+  ensure(host==='127.0.0.1'||host==='0.0.0.0','HOST 仅支持 127.0.0.1 或 0.0.0.0');
   const terms=glossary(termsFile);
   const app=Fastify({logger:false,bodyLimit:1024*1024,forceCloseConnections:true});
   const db=new Workspace({root,storage,roots,samples,picker});
   try {
     app.addHook('onClose',async()=>db.close());
-    transport(app);
+    transport(app,host);
     api(app,db,root,terms,rank);
     pages(app,db,dist);
-    const url=await app.listen({port,host:'127.0.0.1'});
+    const url=await app.listen({port,host});
     return {url,close:()=>app.close()};
   } catch(error) {await app.close();throw error;}
 }
 
 export async function main() {
   const env=process.env;
-  const opts:Options={port:number(Number(env.PORT??4180),1,65535,'端口'),samples:env.WIKI_SAMPLES!=='0'};
+  const opts:Options={host:env.HOST,port:number(Number(env.PORT??4180),1,65535,'端口'),samples:env.WIKI_SAMPLES!=='0'};
   if(env.WIKI_HOME) opts.storage=resolve(env.WIKI_HOME);
   if(env.WIKI_TERMS) opts.termsFile=resolve(env.WIKI_TERMS);
   if(env.WIKI_REPO_ROOTS) opts.roots=[...defaultRoots,...env.WIKI_REPO_ROOTS.split(delimiter).filter(Boolean)];
   try {
     const app=await startServer(opts);
     console.log('产品知识库管理服务  '+app.url);
+    if(opts.host==='0.0.0.0') {
+      console.warn('正在监听 0.0.0.0:'+opts.port+'，其他设备可通过 http://<服务器局域网 IP>:'+opts.port+'/ 访问。');
+      console.warn('管理服务没有登录认证，能访问端口的设备均可操作工作区。请仅在可信网络使用。');
+    }
     const stop=async()=>{ await app.close();process.exit(0); };
     process.once('SIGTERM',stop);
     process.once('SIGINT',stop);

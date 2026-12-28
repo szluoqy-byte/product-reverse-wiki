@@ -221,9 +221,14 @@ test('默认 MCP 的五个业务工具支持空词浏览、直达条目、区分
       assert.ok(!JSON.stringify(row).includes(w.root));
     }
   });
-  const probe=await w.api('agent/probe',{library_id:lib.id,terms:[],kind:'feature'});
+  const browser={url:'http://localhost:'+port(w)};
+  const direct=await (await request(browser,'agent/wiki_browse',{...ref,kind:'feature'})).json();
+  const probe=await (await request(browser,'agent/probe',{library_id:lib.id,terms:[],kind:'feature'},'workspace')).json();
   assert.equal(probe.tool,'wiki_browse');
   assert.equal(probe.results[0].title,'查看商品');
+  assert.equal(new URL(probe.results[0].reader).origin,browser.url);
+  assert.equal(direct.results[0].reader,probe.results[0].reader);
+  assert.equal((await fetch(probe.results[0].reader)).status,200);
   await w.api('agent/probe',{library_id:lib.id,terms:[],kind:'detail'},400);
   assert.deepEqual(before,await w.api('workspace'));
 });

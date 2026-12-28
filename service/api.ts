@@ -1,4 +1,4 @@
-import type {FastifyInstance} from 'fastify';
+import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {routes} from '../shared/http.ts';
@@ -37,14 +37,16 @@ export const isAgentQuery=(path:string)=>/^\/api\/agent\/wiki_[a-z_]+$/.test(pat
 type Params={Params:{id:string}};
 type Result<K extends keyof Responses>=Responses[K]|Promise<Responses[K]>;
 const path=(key:keyof Responses)=>'/api/'+routes[key];
+// The transport guard has checked Host against the connection's local address.
+const origin=(req:FastifyRequest)=>'http://'+req.headers.host;
 
 export function api(app:FastifyInstance, db:Workspace, root:string, terms:ReturnType<typeof glossary>,rank?:Discovery) {
-  function post<K extends WriteRoute>(key:K,handle:(body:Body<K>,id:RouteId<K>,port:number)=>Result<K>) {
+  function post<K extends WriteRoute>(key:K,handle:(body:Body<K>,id:RouteId<K>,req:FastifyRequest)=>Result<K>) {
     app.post<{Params:{id:RouteId<K>}}>(path(key),async req=>{
       const parsed=inputs[key].safeParse(req.body);
       ensure(parsed.success,'请求参数格式有误，请核对「'+(parsed.error?.issues[0]?.path.join('.')||'参数')+'」');
       // TypeScript loses the correlation between a schema and its key on indexed access.
-      return handle(parsed.data as Body<K>,req.params.id,req.socket.localPort!);
+      return handle(parsed.data as Body<K>,req.params.id,req);
     });
   }
   app.get(path('workspace'),():Responses['workspace']=>db.info());
@@ -56,14 +58,24 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
       examples:Object.fromEntries(db.state.libraries.filter(l=>l.current&&!l.archived).map(l=>[l.id,terms.get(l.id)?.keys().next().value])),
       tools:Object.entries(tools).map(([name,t])=>({name,title:t.title,description:t.description}))};
   });
-  post('probe',(data,_,port)=>{
+  post('probe',async (data,_,req)=>{
     const lib=db.library(data.library_id);
     ensure(!lib.archived&&lib.current,'请选择已发布的知识库',409);
-    return probe(port,lib.id,data.terms,data.kind);
+    const result=await probe(req.socket.localPort!,lib.id,data.terms,data.kind);
+    // The MCP process uses loopback even when the browser is on a different machine.
+    const link=(address:string)=>{
+      const {pathname,search,hash}=new URL(address);
+      return origin(req)+pathname+search+hash;
+    };
+    for(const row of result.results) {
+      if(row.reader)row.reader=link(row.reader);
+      if(row.readers)row.readers=row.readers.map(link);
+    }
+    return result;
   });
   app.post<{Params:{tool:string}}>('/api/agent/:tool',req=>{
     ensure(isAgentQuery(req.url.split('?')[0]),'找不到该接口',404);
-    return readWiki(db,req.params.tool,req.body,terms,'http://127.0.0.1:'+req.socket.localPort,req.headers['x-wiki-profile']==='legacy',rank);
+    return readWiki(db,req.params.tool,req.body,terms,origin(req),req.headers['x-wiki-profile']==='legacy',rank);
   });
 
   post('choose',()=>db.choose());

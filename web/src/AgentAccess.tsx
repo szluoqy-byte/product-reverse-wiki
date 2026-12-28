@@ -25,7 +25,7 @@ function Config({guide,lib}:Props) {
         <option value="toml">Codex · TOML</option><option value="json">通用 JSON</option>
       </select>
     </div>
-    <p className="subtle">{codex?'将下面的配置加入 Codex 的 config.toml。':'将 product_wiki 合并到客户端的 mcpServers 配置。'}保持本机服务运行，重新加载客户端。</p>
+    <p className="subtle">{codex?'将下面的配置加入 Codex 的 config.toml。':'将 product_wiki 合并到客户端的 mcpServers 配置。'}请在服务所在机器上运行并重新加载客户端。</p>
     <div className="agent-code">
       <div className="split"><code>stdio</code><button className="text" onClick={copy}><Clipboard/>复制配置</button></div>
       <pre>{config}</pre>
@@ -53,7 +53,7 @@ function Check({lib,guide}:Props) {
   const directory=result?.tool==='wiki_browse'&&!kind
   return <section className="agent-check">
     <div className="split"><h2>验证接入</h2><small>当前版 · {current(lib)?.label}</small></div>
-    <p className="subtle">留空可浏览目录。多个词用逗号分隔。通过本机 MCP 查询，不调用模型。</p>
+    <p className="subtle">留空可浏览目录。多个词用逗号分隔。通过服务端 MCP 查询，不调用模型。</p>
     <form onSubmit={e=>{e.preventDefault();query()}} className="agent-search">
       <select aria-label="知识类型" value={kind} disabled={pending} onChange={e=>{choose(e.target.value);setResult(null);setError('')}}>
         <option value="">全部</option>

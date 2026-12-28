@@ -5,6 +5,8 @@ import {Actions, Alert, Dialog, Empty, Field, scopeLabel, useAction, useApp} fro
 import {DirectoryPicker, TreePicker} from './Pickers'
 
 export type SourceRow=Source & {uid:string;ref?:string}
+// LAN pages served over HTTP don't have crypto.randomUUID(). Draft IDs only identify form rows.
+export const sourceUid=()=>crypto.getRandomValues(new Uint32Array(4)).join('-')
 type Kind='include'|'exclude'
 type SourceProps={rows:SourceRow[];onChange:(rows:SourceRow[])=>void}
 type Editor={repo:SourceRow;update:(patch:Partial<SourceRow>)=>void}
@@ -120,7 +122,7 @@ function AddRepo({rows,onChange}:SourceProps) {
     let n=rows.length+1
     const name=(i:number)=>i===1?'app':'repo'+i
     while(rows.some(row=>row.key===name(n)))n++
-    onChange([...rows,{uid:crypto.randomUUID(),key:name(n),path:'',repository:name(n),github:false,adapter:'source',include:[],exclude:[]}])
+    onChange([...rows,{uid:sourceUid(),key:name(n),path:'',repository:name(n),github:false,adapter:'source',include:[],exclude:[]}])
   }
   return <button className={rows.length?'small':'primary'} onClick={add}><Plus/>添加仓库</button>
 }

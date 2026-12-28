@@ -1,12 +1,50 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs'
-import {tmpdir} from 'node:os'
+import {get} from 'node:http'
+import {networkInterfaces,tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {workspace} from './workspace-fixture.ts'
 import {startServer} from '../service/server.ts'
 
 const headers={'X-Wiki-Client':'workspace','content-type':'application/json'}
+
+function hostStatus(port:string,host:string) {
+  return new Promise<number|undefined>((resolve,reject)=>{
+    get('http://127.0.0.1:'+port+'/api/workspace',{headers:{...headers,host}},response=>{
+      response.resume()
+      resolve(response.statusCode)
+    }).on('error',reject)
+  })
+}
+
+test('默认仅监听回环地址，拒绝不支持的 HOST 和伪造的主机名',async t=>{
+  const w=await workspace(t)
+  const {hostname,port}=new URL(w.url)
+  assert.equal(hostname,'127.0.0.1')
+  assert.equal(await hostStatus(port,'localhost:'+port),200)
+  assert.equal(await hostStatus(port,'0.0.0.0:'+port),403)
+  assert.equal(await hostStatus(port,'other.example:'+port),403)
+  await assert.rejects(startServer({...w.opts,host:'other.example'}),/HOST/)
+})
+
+test('监听所有 IPv4 网卡时可同源访问，仍拒绝未知主机、错误端口和跨站请求',async t=>{
+  const w=await workspace(t,{host:'0.0.0.0'})
+  const {port}=new URL(w.url)
+  assert.equal(await hostStatus(port,'0.0.0.0:'+port),200)
+  assert.equal(await hostStatus(port,'other.example:'+port),403)
+  assert.equal(await hostStatus(port,'127.0.0.1:1'),403)
+  assert.equal(await hostStatus(port,'192.0.2.1:'+port),403)
+  const nic=Object.values(networkInterfaces()).flat().find(ip=>ip?.family==='IPv4'&&!ip.internal)
+  const origin='http://'+(nic?.address??'127.0.0.1')+':'+port
+  const url=origin+'/api/agent/wiki_list_baselines'
+  const query=(origin:string)=>fetch(url,{method:'POST',headers:{...headers,origin},body:'{}'})
+  assert.equal((await query('http://other.example:'+port)).status,403)
+  assert.equal((await query('http://localhost:'+port)).status,403)
+  assert.equal((await fetch(origin+'/api/workspace')).status,403)
+  assert.equal((await query(origin)).status,200)
+  assert.equal((await fetch(origin+'/api/workspace',{headers})).status,200)
+})
 
 test('本机服务保留管理页深链接、HEAD 与浏览器隔离响应头',async t=>{
   const dist=mkdtempSync(join(tmpdir(),'wiki-dist-'))
