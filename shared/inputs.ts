@@ -9,7 +9,7 @@ const num=z.number()
 const path={path:text}
 const revision={revision:num}
 const settings=z.object({
-  mode:z.enum(['static','agent']),modelId:text,localOnly:flag,parallel:num,rounds:num,maxCalls:num
+  mode:z.enum(['static','agent']),modelId:text,localOnly:flag,parallel:num,rounds:num,maxCalls:num.nullable()
 }).partial()
 const source=z.object({
   key:text,path:text,repository:text,github:flag,adapter:z.enum(['source','angular','openapi']),

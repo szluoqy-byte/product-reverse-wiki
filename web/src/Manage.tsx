@@ -2,7 +2,7 @@ import type {Adapter,Check,Library,Model,Settings} from '../../shared/domain'
 import type {SourceRow} from './Sources'
 import React, {useEffect, useMemo, useState} from 'react'
 import {Pencil, Play, Plus} from 'lucide-react'
-import {Actions, Alert, api, busy, Dialog, Field, type Tab, libUrl, Link, Mark, modes, ReaderLink, recent, Spinner, Tabs, useAction, useApp} from './core'
+import {Actions, Alert, api, busy, Dialog, Field, type Tab, libUrl, Link, Mark, modes, ReaderLink, recent, requestLimit, Spinner, Tabs, useAction, useApp} from './core'
 import {LibraryDialog, ArchiveDialog} from './Libraries'
 import {Sources, SourceTools} from './Sources'
 import {ModelDialog} from './Models'
@@ -32,7 +32,7 @@ function Confirmation({lib,check,changeSettings,onClose,addModel}:{
     <Snapshot summary={summary}/>
     {blocked?<Alert tone="warn" message={needModel?'解析前需要一个通过测试的模型连接。':blocked}/>:model?<><h3>{modes[settings.mode]} · {model.name}</h3>
       <p className="wrap">{model.model} · {model.endpoint}</p>
-      <p className="subtle">最多 {settings.maxCalls} 次请求 · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
+      <p className="subtle">{requestLimit(settings.maxCalls)} · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
       <Alert tone="warn">将向上述模型发送入选文件的路径、源码片段和提取结果。请确认已排除敏感内容，并核对费用。</Alert>
     </>:<p>静态提取在本机运行，不调用模型。</p>}
     <p className="subtle">本次只读取以上提交，不含未提交的改动。解析结果保存为草稿。</p>
@@ -88,14 +88,14 @@ function Strategy({form,update,editModel,lib}:{
         <div className="fields three">
           <Field label="复查轮数" hint="0 至 3 轮"><input type="number" min={0} max={3} {...num('rounds')}/></Field>
           <Field label="并行任务数" hint="受连接并发上限约束"><input type="number" min={1} max={8} {...num('parallel')}/></Field>
-          <Field label="请求次数上限" hint="单次解析的总预算"><input type="number" min={1} max={1000} {...num('maxCalls')}/></Field>
+          <Field label="请求次数上限" hint="留空不限，可填 1 至 1000 的整数"><input type="number" min={1} max={1000} placeholder="不限" {...num('maxCalls')}/></Field>
         </div>
       </details>
     </>}
   </section>
 }
 
-const newForm=(lib:Library):Form=>({revision:lib.revision,settings:lib.settings,
+const newForm=(lib:Library):Form=>({revision:lib.revision,settings:{...lib.settings,maxCalls:lib.settings.maxCalls??''},
   sources:lib.sources.map(r=>({...r,uid:'saved-'+lib.revision+'-'+r.key}))})
 function formInput({revision,settings,sources}:Form) {
   // Older browser drafts may still contain a manually selected ref.
@@ -143,8 +143,7 @@ export function Manage({lib,tab}:{lib:Library;tab:string}) {
     const {parallel,rounds,maxCalls}=input.settings
     if(parallel==='')throw Error('并行度应为 1 到 8 的整数')
     if(rounds==='')throw Error('复查轮数应为 0 到 3 的整数')
-    if(maxCalls==='')throw Error('模型请求上限应为 1 到 1000 的整数')
-    const body={...input,settings:{...input.settings,parallel,rounds,maxCalls}}
+    const body={...input,settings:{...input.settings,parallel,rounds,maxCalls:maxCalls===''?null:maxCalls}}
     const updated=await mutate('edit',{id:lib.id,body},notice)
     reset()
     return updated

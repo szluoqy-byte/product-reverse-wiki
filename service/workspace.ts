@@ -114,7 +114,8 @@ export class Workspace {
       if(data.name!==undefined)update.name=field(data.name,'知识库名称');
       if(data.description!==undefined)update.description=field(data.description,'简介',400,true,true);
       if(data.sources!==undefined)update.sources=sources(data.sources);
-      if(data.settings!==undefined)update.settings=settings(data.settings);
+      // Omission keeps a saved budget. Only an explicit null clears it.
+      if(data.settings!==undefined)update.settings=settings({...lib.settings,...data.settings});
       Object.assign(lib,update);
     }
     lib.updatedAt=now();

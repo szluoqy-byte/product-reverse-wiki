@@ -1,7 +1,7 @@
 import type {Job,Id,Library} from '../../shared/domain'
 import {useEffect, useState} from 'react'
 import {ArrowLeft, Layers, RefreshCcw, Square} from 'lucide-react'
-import {Actions, Alert, api, busy, Dialog, Empty, JobStatus, libUrl, Link, modes, ReaderLink, short, Spinner, Tabs, time, useAction, useApp} from './core'
+import {Actions, Alert, api, busy, Dialog, Empty, JobStatus, libUrl, Link, modes, ReaderLink, requestLimit, short, Spinner, Tabs, time, useAction, useApp} from './core'
 import {Snapshot} from './Snapshot'
 
 const taskUrl=(job:Id)=>'/tasks/'+job.id
@@ -116,7 +116,7 @@ export function Task({id}:Id) {
             <dt>模型服务</dt><dd>{model.name} · {model.model}<small>{model.endpoint}</small></dd>
             <dt>模型配置</dt><dd>第 {model.revision} 版 · {job.input.promptVersion}</dd>
             <dt>执行参数</dt><dd>并行 {Math.min(settings.parallel,model.parallel)} · 复查上限 {settings.rounds} 轮</dd>
-            <dt>请求用量</dt><dd>{job.calls} / {settings.maxCalls} 次 · {job.tokens==null?'Token 用量未知':job.tokens+' tokens'}</dd>
+            <dt>请求用量</dt><dd>{settings.maxCalls==null?job.calls+' 次（不限）':job.calls+' / '+settings.maxCalls+' 次'} · {job.tokens==null?'Token 用量未知':job.tokens+' tokens'}</dd>
           </>}
         </dl>
         <Snapshot summary={summary}/>
@@ -127,7 +127,7 @@ export function Task({id}:Id) {
     </div>
     {dialog&&<Dialog title={dialog==='retry'?'按原快照重试':'取消解析'} busy={pending} onClose={close}>
       {dialog==='retry'?<><p>将使用原任务的提交和设置重新解析，不跟随当前分支。已发布版本不受影响。</p>
-        {model&&<Alert tone="warn">会再次向 {model.endpoint} 发送所选源码片段，最多 {settings.maxCalls} 次请求。</Alert>}</>:
+        {model&&<Alert tone="warn">会再次向 {model.endpoint} 发送所选源码片段，{requestLimit(settings.maxCalls)}。</Alert>}</>:
         <p>将停止这次任务。已有版本不受影响，之后可按原输入重试。</p>}
       <Alert message={error}/>
       <Actions submit={dialog==='retry'?'确认重试':'停止解析'} cancel="返回" danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>

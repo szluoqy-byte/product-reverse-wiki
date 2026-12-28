@@ -20,6 +20,7 @@ export const recent=(lib:Library)=>current(lib)??lib.versions[0]
 export const short=(id?:string|null)=>id?.replace(/^B-/,'').slice(0,8)
 export const taskStatuses={running:'解析中',queued:'等待中',cancelled:'已取消',interrupted:'已中断',done:'已完成',failed:'失败'}
 export const modes={static:'静态提取',agent:'全产品解析'}
+export const requestLimit=(limit:number|null)=>limit==null?'请求次数不限':'最多 '+limit+' 次请求'
 export function scopeLabel({include=[],exclude=[]}:Partial<Scope>) {
   const base=include.length?'仅包含 '+include.length+' 项':'整个仓库'
   return exclude.length?base+' · 排除 '+exclude.length+' 项':base

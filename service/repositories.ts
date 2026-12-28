@@ -20,7 +20,7 @@ export function settings(input:Partial<Settings>={}):Settings {
   return { mode, modelId:field(input.modelId,'模型连接',80,true),
     localOnly:input.localOnly === true,
     parallel:number(input.parallel??2,1,8,'并行度'), rounds:number(input.rounds??1,0,3,'复查轮数'),
-    maxCalls:number(input.maxCalls??80,1,1000,'模型请求上限') };
+    maxCalls:input.maxCalls==null?null:number(input.maxCalls,1,1000,'模型请求上限') };
 }
 
 // Incomplete forms can be saved. The explicit check below requires usable repositories.

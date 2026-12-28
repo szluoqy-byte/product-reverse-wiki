@@ -7,7 +7,8 @@ export interface Source extends Scope {
   key: string; path: string; repository: string; adapter: Adapter; github: boolean
 }
 export interface Settings {
-  mode: Mode; modelId: string; localOnly: boolean; parallel: number; rounds: number; maxCalls: number
+  mode: Mode; modelId: string; localOnly: boolean; parallel: number; rounds: number
+  maxCalls: number | null // null means no per-job request limit
 }
 export interface Template {name: string; sources: Source[]; settings: Settings}
 export interface Version extends Id {

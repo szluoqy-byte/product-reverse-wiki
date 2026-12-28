@@ -119,6 +119,49 @@ test('任务取消后使用固定快照重试。重启中断未完成任务，�
   assert.equal((await w.current(lib)).current,null);
 });
 
+test('新库默认不限模型请求次数，超过 80 次仍可完成解析并记录用量',async t=>{
+  const {w,peer,test,agent}=await setup(t);
+  await test();
+  const lib=await agent();
+  assert.equal(lib.settings.maxCalls,null);
+  let reads=0;
+  peer.plan=()=>reads===81?{content:'按商品目录自主梳理'}:{content:null,tool_calls:[
+    {id:'call-'+(++reads),type:'function',function:{name:'read_source',
+      arguments:JSON.stringify({repo:'app',path:'src/index.js',limit:1})}}
+  ]};
+  const job=await w.parse(lib);
+  assert.equal(job.input.settings.maxCalls,null);
+  assert.equal(job.calls,88);
+  assert.equal(job.tokens,job.calls*13);
+  assert.equal(job.buildIds.length,1);
+});
+
+test('保留历史请求上限，支持清空和持久化，原快照重试保留原预算',async t=>{
+  const {w,test,agent}=await setup(t);
+  await test();
+  let lib=await agent({maxCalls:80});
+  const edit=(settings:Wiki.Payload,status=200)=>w.api('libraries/'+lib.id,{revision:lib.revision,settings},status);
+  lib=await edit({rounds:1});
+  assert.equal(lib.settings.maxCalls,80);
+  for(const value of [0,-1,1.5,1001,'']){
+    await edit({maxCalls:value},400);
+  }
+  lib=await edit({maxCalls:1});
+  const first=await w.parse(lib,'failed');
+  assert.equal(first.calls,1);
+  lib=await edit({maxCalls:null});
+  await w.restart();
+  lib=await w.current(lib);
+  assert.equal(lib.settings.maxCalls,null);
+  const retry=await w.api('jobs/'+first.id+'/retry',{});
+  const stopped=await w.wait(retry.id,'failed');
+  assert.equal(stopped.input.settings.maxCalls,1);
+  assert.match(stopped.error,/请求上限/);
+  const fresh=await w.parse(lib);
+  assert.equal(fresh.input.settings.maxCalls,null);
+  assert.ok(fresh.calls>1);
+});
+
 test('到达请求上限、没有实际读取引证行以及上游报错都不会发布',async t=>{
   const {w,peer,test,agent}=await setup(t);
   await test();

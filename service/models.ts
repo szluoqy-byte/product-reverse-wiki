@@ -66,6 +66,33 @@ function httpsAgent() {
   }});
 }
 
+export class ContextLimitError extends UserError {
+  constructor(){super('模型服务的上下文窗口不足，无法容纳当前任务。请检查服务端上下文设置或改用更长窗口的模型');}
+}
+
+// Read only small structured errors to distinguish context rejections from
+// e.g. unsupported tools. Never propagate the upstream text to the job log.
+async function contextRejected(response:Awaited<ReturnType<typeof fetch>>) {
+  if(![400,422].includes(response.status)||!response.body){
+    await response.body?.cancel();
+    return response.status===413;
+  }
+  try {
+    const parts=[];
+    let bytes=0;
+    for await(const part of response.body){
+      bytes+=part.length;
+      if(bytes>16384)return false;
+      parts.push(part);
+    }
+    const body=JSON.parse(Buffer.concat(parts).toString());
+    const error=body?.error??body;
+    const message=typeof error==='string'?error:error?.message;
+    return [error?.code,error?.type].some(code=>['context_length_exceeded','context_window_exceeded','context_size_exceeded'].includes(code))||
+      typeof message==='string'&&/maximum context length|exceeds? (?:the )?(?:available |maximum )?context (?:window|length|size)|context (?:window|length) (?:is )?(?:too (?:small|long)|exceeded)|超出(?:模型)?上下文(?:长度|窗口)/i.test(message);
+  } catch {return false;}
+}
+
 // Do not return the upstream response body on error. Proxies sometimes include
 // authorization headers or a copy of the submitted source in their error pages.
 export async function complete(connection:Model,key:string,messages:Message[],tools:ReturnType<typeof tool>[]) {
@@ -78,7 +105,7 @@ export async function complete(connection:Model,key:string,messages:Message[],to
       dispatcher:url.startsWith('https:')?httpsAgent():undefined,
       body:JSON.stringify({model:connection.model,messages,...tools.length&&{tools},stream:false})});
     if(!response.ok) {
-      await response.body?.cancel();
+      if(await contextRejected(response))throw new ContextLimitError();
       const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',
         404:'请检查地址前缀与模型名称',429:'请求过多或额度不足，请降低并行度或检查额度'};
       throw new UserError('模型请求失败（HTTP '+response.status+'）'+(explanation[response.status]??'，请稍后重试'));

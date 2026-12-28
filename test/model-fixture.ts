@@ -31,7 +31,12 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
     let message;
     const received=messages.some((m:Wiki.Payload)=>m.role==='tool');
     if(phase==='probe')message=received?answer({ok:true}):calls(call('check_connection',{status:'ok'}));
-    else if(phase==='plan'){
+    else if(phase==='plan'&&control.plan){
+      message=control.plan(messages);
+      if(message.status){
+        res.writeHead(message.status);res.end(JSON.stringify({error:message.error}));return;
+      }
+    }else if(phase==='plan'){
       message=received||control.skipRead?text('按商品目录自主梳理'):calls(
         call('read_source',{...source,start:1,limit:control.limit??1}),
         call('read_source',{repo:'app',path:'private.txt'},2),
