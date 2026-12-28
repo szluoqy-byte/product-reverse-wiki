@@ -240,10 +240,10 @@ export function newBundle(project:Project, buildId:string, {legacy=false}={}):Bu
     return row;
   }
   const e:Omit<Evidence,"evidence">={format:legacy?'product-wiki.evidence.v0.2':'product-wiki.evidence.v0.3',origin:'static_analysis',snapshot,build_id:buildId};
-  return {k,add,cite,finish(){
+  return {k,add,cite,finish(retained:string[]=[]){
     k.gaps=unique(k.gaps);
     for(const d of dimensions) k[d].sort((a,b)=>a.id.localeCompare(b.id,'en'));
-    const used = new Set(dimensions.flatMap(d=>k[d].flatMap(row=>row.evidence_ids)));
+    const used = new Set([...retained,...dimensions.flatMap(d=>k[d].flatMap(row=>row.evidence_ids))]);
     const selected = [...evidence.values()].filter(x=>used.has(x.id));
     return {knowledge:k,evidence:{...e,evidence:selected}};
   }};

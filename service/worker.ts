@@ -6,10 +6,10 @@ import { mkdirSync } from 'node:fs';
 import { readProject } from '../src/source.ts';
 import { build } from '../src/build.ts';
 import {readBuild as loadBuild} from './engine.ts';
-import { runProduct } from '../src/run.ts';
+import { runProduction } from '../src/production/preview.ts';
 import { inspect } from './repositories.ts';
 import { describeBuild } from './versions.ts';
-import { createAgent } from './agent.ts';
+import { createRuntime } from './agent.ts';
 import { ensure, writeJSON, errorCode, errorMessage } from './util.ts';
 
 const workerData:CheckTask|RunTask=payload;
@@ -35,15 +35,14 @@ async function run({input,roots,grants,dir,id,key}:RunTask):Promise<RunResult> {
     reused=result.reused;
   } else {
     ensure(model,"请先选择模型连接");
-    const agent=createAgent(project,model,key,settings,emit);
-    const result=await runProduct(file,join(work,'suite'),dir,agent,{
-      parallel:Math.min(model.parallel,settings.parallel),rounds:settings.rounds,perTask:true
+    const runtime=createRuntime(project,model,key,settings,emit);
+    const result=await runProduction(file,dir,{
+      project,...runtime,rounds:settings.rounds,
+      trace:(name,data)=>writeJSON(join(work,name+'.json'),data)
     });
     ids=result.previews;
-    reviews=result.rounds.map(({before,after,responses,cleared,raised,remaining},index)=>({
-      round:index+1,before,after,edits:responses.edited_ids.length,cleared:cleared.length,
-      raised:raised.length,remaining:remaining.length
-    }));
+    reviews=result.reviews;
+    reused=result.reused;
   }
   emit({stage:'校验页面与证据',completed:null,total:null});
   const versions=ids.map(buildId=>describeBuild(loadBuild(dir,buildId,{project,checkPages:true})));

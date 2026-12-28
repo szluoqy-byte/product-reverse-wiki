@@ -32,7 +32,7 @@ test('没有任何产品脚本、框架分析器或原有知识库的独立 CLI 
   mkdirSync('.local',{recursive:true});
   const dir=mkdtempSync(resolve('.local','semantic-test-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  const modules=['source','build','host','semantic','views','validate','brief','diff','locate','objects','facts','schema','boundary'];
+  const modules=['source','build','host','semantic','views','validate','brief','diff','locate','objects','facts','schema','boundary','statements'];
   for(const f of ['cli.ts','shared/knowledge.ts','tsconfig.json','package.json','pnpm-lock.yaml','schemas/product-wiki.schema.json',
     'schemas/semantic-input.schema.json','schemas/product-wiki.v0.2.schema.json','schemas/semantic-input.v1.schema.json',
     'schemas/revision.schema.json',...modules.map(n=>'src/'+n+'.ts')])

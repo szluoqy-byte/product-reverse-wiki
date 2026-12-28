@@ -1,0 +1,998 @@
+[
+  {
+    "value": "# 第一批：身份、用户对象与 API 渠道",
+    "task": "part1"
+  },
+  {
+    "value": "## 1. 入口与身份",
+    "task": "part1"
+  },
+  {
+    "value": "### Web 登录、注册与登出",
+    "task": "part1"
+  },
+  {
+    "value": "已实现 Web 登录入口 `/auth/login`，仅未登录用户正常显示登录页；已登录用户访问时直接跳转首页。登录表单要求用户名、密码，另有“记住我”选项。提交后按用户名查询 `User`，使用密码哈希校验；失败时提示“Invalid username or password”，成功后建立 Flask-Login 会话。`next` 仅在无网络位置时采用，否则回首页。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F12:14-30`；表单字段见 `F11:10-15`。",
+    "task": "part1"
+  },
+  {
+    "value": "已实现注册入口 `/auth/register`。注册要求用户名、邮箱、密码和重复密码；用户名、邮箱分别进行必填、邮箱格式及数据库重复校验。成功后创建 `User`、保存密码哈希、提交数据库，提示注册成功并跳转登录页。已登录用户不能通过该入口再次注册。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F11:17-37`；`F12:39-52`。",
+    "task": "part1"
+  },
+  {
+    "value": "已实现 `/auth/logout` 登出入口。调用 Flask-Login 清除当前登录用户，然后跳转首页；源码未规定该入口必须使用 POST。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F12:33-36`。",
+    "task": "part1"
+  },
+  {
+    "value": "未登录访问受 `@login_required` 保护的 Web 页面时，由 LoginManager 配置的 `auth.login` 作为登录入口，并显示“Please log in to access this page.”；具体会话 Cookie 的名称、保存方式和实际持久化时长，源码未说明。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F3:21-29`。",
+    "task": "part1"
+  },
+  {
+    "value": "### 密码存储与重置",
+    "task": "part1"
+  },
+  {
+    "value": "用户密码不以明文保存，`set_password` 使用 Werkzeug 生成哈希，`check_password` 使用哈希校验。用户表中的存储字段是 `password_hash`，长度为 256。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:98-105`、`F20:134-138`；`F60:21-26`。",
+    "task": "part1"
+  },
+  {
+    "value": "已实现密码重置申请入口 `/auth/reset_password_request`。未登录用户提交邮箱后，系统按邮箱查询用户；如果用户存在，则生成重置令牌并异步发送包含重置链接的文本和 HTML 邮件。无论邮箱是否匹配，页面都会提示检查邮箱并返回登录页，因此源码所示流程不会直接暴露邮箱是否存在。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F12:55-69`；`F10:6-15`；`F14:12-24`。",
+    "task": "part1"
+  },
+  {
+    "value": "重置令牌是 JWT，载荷包含用户 ID 和 `exp`，默认有效期 600 秒。访问 `/auth/reset_password/<token>` 时校验签名、过期时间和用户 ID；校验失败返回首页。校验成功后可提交两次一致的新密码，保存新哈希并跳转登录页。源码未实现令牌单次使用标记，也未显示密码修改后主动吊销旧重置令牌。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:181-193`；`F12:72-85`；`F11:44-48`。",
+    "task": "part1"
+  },
+  {
+    "value": "密码重置邮件使用 `ADMINS[0]` 作为发件人、用户邮箱作为收件人，并在邮件中生成外部重置 URL。实际邮件是否投递依赖邮件服务器配置和外部邮件系统。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F10:6-15`；`F14:7-24`；`F47:15-20`。",
+    "task": "part1"
+  },
+  {
+    "value": "## 2. User 对象与用户资料",
+    "task": "part1"
+  },
+  {
+    "value": "### 用户身份字段",
+    "task": "part1"
+  },
+  {
+    "value": "`User` 的身份主键为整数 `id`；`username` 长度最多 64、唯一且建索引；`email` 长度最多 120、唯一且建索引；密码存放于可空的 `password_hash`。`about_me` 最多 140 字符，可为空；`last_seen` 可为空且新用户模型默认使用当前 UTC 时间。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:98-111`；`F60:19-31`；`F54:19-32`。",
+    "task": "part1"
+  },
+  {
+    "value": "用户还包含 `last_message_read_time`、API `token`、`token_expiration`。token 长度最多 32、唯一且建索引；这些字段均可空，API token 通过单独迁移加入用户表。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:106-111`；`F56:19-31`；`F59:37-39`。",
+    "task": "part1"
+  },
+  {
+    "value": "登录用户在每个应用请求前更新 `last_seen` 并提交数据库；因此“最近在线”来源是该用户访问受应用处理的请求，而不是单独的在线状态服务。未登录请求只设置当前语言上下文，不更新用户时间。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F19:16-23`。",
+    "task": "part1"
+  },
+  {
+    "value": "头像不是本地对象或数据库字段，而是根据邮箱转小写后计算 MD5，再拼接 Gravatar URL；页面按 256、70、64 等尺寸调用。是否能实际加载头像依赖外部 Gravatar 服务。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:140-142`；`F41:4-7`；`F23:4-5`；`F42:1-3`。",
+    "task": "part1"
+  },
+  {
+    "value": "### Web 资料编辑",
+    "task": "part1"
+  },
+  {
+    "value": "已登录用户可通过个人页的“Edit your profile”进入 `/edit_profile`。编辑表单允许修改用户名和 `about_me`；用户名必填且最多由数据库长度约束为 64，`about_me` 在表单侧限制为 0 至 140 字符。修改用户名时会查询其他用户，重复则返回表单错误；用户名未改变时不触发重复查询。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F41:14-18`；`F18:11-27`；`F19:97-111`。",
+    "task": "part1"
+  },
+  {
+    "value": "提交成功后直接修改当前会话用户的 `username` 和 `about_me`，提交数据库，显示“Your changes have been saved.”并重新进入编辑页。GET 请求会用当前数据库值填充表单。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F19:97-111`。",
+    "task": "part1"
+  },
+  {
+    "value": "注册和资料编辑使用 Flask-WTF 表单并渲染 `hidden_tag()`，因此源码可见表单包含隐藏字段；具体 CSRF 是否启用、密钥实际值以及请求在运行环境中的校验结果，快照未单独配置说明。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F11:10-24`；`F18:11-15`；`F29:47-68`；`F47:8-10`。",
+    "task": "part1"
+  },
+  {
+    "value": "## 3. 关注关系",
+    "task": "part1"
+  },
+  {
+    "value": "### 对象、身份和状态",
+    "task": "part1"
+  },
+  {
+    "value": "关注关系存放在 `followers` 多对多表中：`follower_id` 表示发起关注者，`followed_id` 表示被关注者，两列共同组成主键并分别外键指向 `user.id`。关注关系本身没有独立状态字段，存在即表示正在关注，不存在即表示未关注。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:88-95`；`F57:19-27`。",
+    "task": "part1"
+  },
+  {
+    "value": "`User.following` 表示当前用户关注的用户集合，`User.followers` 表示关注当前用户的用户集合。`follow` 仅在尚未关注时加入关系，`unfollow` 仅在已关注时移除关系，因此重复关注或重复取消不会重复写入或报错。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:113-121`；`F20:144-154`。",
+    "task": "part1"
+  },
+  {
+    "value": "Web 个人页对其他用户显示“Follow”或“Unfollow”；对自己不显示关注操作，而显示编辑资料和导出帖子入口。用户弹窗也复用同一关注判断和 POST 操作。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F41:14-36`；`F42:10-25`。",
+    "task": "part1"
+  },
+  {
+    "value": "关注和取消关注均要求登录，并通过带隐藏字段的 POST 表单提交。目标用户名不存在时提示用户不存在并回首页；不能关注或取消关注自己；成功后提交关系并跳回目标个人页。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F19:114-153`。",
+    "task": "part1"
+  },
+  {
+    "value": "### 关注计数与用户展示",
+    "task": "part1"
+  },
+  {
+    "value": "个人页和用户弹窗展示 followers/following 计数，计数分别通过查询关注关系表实时统计；API 的用户表示也返回这两个计数。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:156-164`、`F20:231-246`；`F41:8-13`；`F42:6-9`。",
+    "task": "part1"
+  },
+  {
+    "value": "关注关系会影响首页内容：`following_posts()` 查询当前用户自己的帖子以及其关注对象的帖子，按时间倒序排列；不会把未关注的其他用户帖子加入首页。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:166-179`；`F19:41-51`。",
+    "task": "part1"
+  },
+  {
+    "value": "## 4. API 认证与用户渠道",
+    "task": "part1"
+  },
+  {
+    "value": "### API 入口和认证方式",
+    "task": "part1"
+  },
+  {
+    "value": "API 路径统一挂在 `/api` 下，包含用户和 token 蓝图；API 认证使用 HTTP Basic Auth 和 HTTP Token Auth。Basic Auth 按用户名查询用户并使用同一套密码哈希校验，Token Auth 按 token 查询用户。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F3:49-60`；`F4:1-6`；`F5:7-25`。",
+    "task": "part1"
+  },
+  {
+    "value": "`POST /api/tokens` 要求 Basic Auth。认证成功后调用当前用户的 `get_token()`，提交数据库并返回 `{\"token\": ...}`。如果已有 token 且距离到期仍超过 60 秒，则复用原 token；否则生成 16 字节随机值的十六进制字符串，并将有效期设置为当前 UTC 时间加 3600 秒。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F7:6-11`；`F20:259-267`。",
+    "task": "part1"
+  },
+  {
+    "value": "`DELETE /api/tokens` 要求 Token Auth。认证成功后把当前用户的 `token_expiration` 设置为当前时间减 1 秒，提交数据库并返回 204 空响应。源码没有清空 token 字符串，但后续校验会因过期而拒绝。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F7:14-18`；`F20:269-279`。",
+    "task": "part1"
+  },
+  {
+    "value": "Token API 与 Web 登录使用同一个 `User` 数据库对象和密码字段，但两者是不同认证状态：Basic Auth/Token Auth 不建立 Web 会话，Web 登录也不会自动产生 API token。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F5:11-25`；`F7:6-18`；`F12:19-29`；`F20:98-111`。",
+    "task": "part1"
+  },
+  {
+    "value": "### API 用户查询",
+    "task": "part1"
+  },
+  {
+    "value": "`GET /api/users/<id>` 要求有效 Token Auth，按整数 ID 查询用户；不存在时返回 API 形式的 404。`GET /api/users` 同样要求 token，支持 `page`，默认第 1 页，支持 `per_page`，默认 10，且上限为 100。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F8:10-23`。",
+    "task": "part1"
+  },
+  {
+    "value": "`GET /api/users/<id>/followers` 和 `/following` 要求 token，分别返回目标用户的关注者集合和其关注集合，使用相同分页参数及分页返回结构。查询目标用户不存在时为 404。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F8:25-43`。",
+    "task": "part1"
+  },
+  {
+    "value": "分页 API 返回 `items`、`_meta` 和 `_links`：元数据包含当前页、每页数、总页数、总条数；链接包含当前页、下一页和上一页，边界处对应链接为 `null`。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:63-85`。",
+    "task": "part1"
+  },
+  {
+    "value": "用户 API 默认返回 `id`、`username`、`last_seen`、`about_me`、帖子数、关注者数、关注数，以及自身、followers、following、avatar 链接；邮箱只有调用 `to_dict(include_email=True)` 时才会加入。当前给出的用户查询路由未传入 `include_email=True`，因此这些查询响应不会按该路由主动加入 email。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:231-250`；`F8:10-43`。",
+    "task": "part1"
+  },
+  {
+    "value": "### API 注册与更新",
+    "task": "part1"
+  },
+  {
+    "value": "`POST /api/users` 不要求 Token Auth，是公开注册渠道。请求 JSON 必须包含 `username`、`email`、`password`；缺字段返回 400。用户名或邮箱已存在时分别返回 400 及更换提示；成功后创建用户、设置密码哈希、提交数据库，返回用户字典、201 和指向该用户的 `Location`。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F8:45-61`；`F20:252-257`。",
+    "task": "part1"
+  },
+  {
+    "value": "公开 API 注册使用 `User.from_dict(..., new_user=True)`，只接收 `username`、`email`、`about_me` 三个普通字段，并且仅在新用户场景下处理 `password`。源码没有在该方法中对 API 的 `about_me` 单独做长度验证；数据库列长度和调用方输入行为仍是运行时约束。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F20:252-257`；`F20:98-105`。",
+    "task": "part1"
+  },
+  {
+    "value": "`PUT /api/users/<id>` 要求 Token Auth，且 token 对应用户的 ID 必须等于 URL 中的 ID，否则返回 403。因此已认证用户只能修改自己的资料。更新前对改变后的用户名、邮箱分别检查重复；成功后使用 `new_user=False` 更新允许字段并提交。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F8:64-80`。",
+    "task": "part1"
+  },
+  {
+    "value": "API 错误响应统一为 `{\"error\": <HTTP 状态文本>}`，传入附加消息时再包含 `message`。API 蓝图对 HTTP 异常使用该格式；全局 404/500 则依据请求的 `Accept` 头，在 JSON 更受偏好时返回 API JSON，否则渲染 HTML 错误页。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F6:6-18`；`F16:7-23`。",
+    "task": "part1"
+  },
+  {
+    "value": "## 5. 端到端使用链路",
+    "task": "part1"
+  },
+  {
+    "value": "### 注册到 Web 使用",
+    "task": "part1"
+  },
+  {
+    "value": "用户从登录页的“Click to Register!”进入注册页，填写唯一用户名、合法邮箱、两次一致密码；注册成功后产生 `User` 数据和密码哈希，并回到登录页。随后以用户名和密码登录，成功建立 Web 登录状态并进入原目标页或首页；未登录访问受保护页面时会先被引导至登录入口。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F24:5-15`；`F11:17-37`；`F12:39-52`；`F3:21-25`。",
+    "task": "part1"
+  },
+  {
+    "value": "### 重置密码",
+    "task": "part1"
+  },
+  {
+    "value": "用户从登录页进入密码重置申请页，提交邮箱；存在对应用户时，系统创建 10 分钟 JWT 并通过邮件发送链接。用户打开有效链接后提交一致的新密码，系统更新 `password_hash`，提示密码已重置并回登录页；无效或过期链接只回首页。邮件投递和链接实际可访问性依赖配置及外部环境。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F24:9-15`；`F12:55-85`；`F20:181-193`；`F14:12-24`。",
+    "task": "part1"
+  },
+  {
+    "value": "### API 调用",
+    "task": "part1"
+  },
+  {
+    "value": "API 客户端先以用户名和密码调用 `POST /api/tokens` 获取 token，再在用户查询、关注者/关注列表或自身资料更新请求中使用 Token Auth。token 默认约一小时有效，提前一分钟以上仍有效时可复用；过期或主动撤销后认证失败，需要重新通过 Basic Auth 获取 token。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F7:6-18`；`F20:259-279`；`F8:10-80`。",
+    "task": "part1"
+  },
+  {
+    "value": "## 6. 依赖环境与源码未知",
+    "task": "part1"
+  },
+  {
+    "value": "数据库连接由 `DATABASE_URL` 提供；未设置时使用基于应用目录的 SQLite `app.db`，`postgres://` 会转换为 `postgresql://`。用户、关注关系、token 及相关字段需要数据库迁移已实际执行；快照只能证明迁移脚本存在，不能证明当前环境已执行。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F47:8-13`；`F52:20-24`；`F55:19-31`；`F57:19-33`；`F56:19-31`。",
+    "task": "part1"
+  },
+  {
+    "value": "Web 会话签名依赖 `SECRET_KEY`，未设置时使用源码中的默认值；API token、重置 JWT 也分别依赖同一应用配置中的密钥或数据库状态。生产环境实际变量值、是否覆盖默认密钥及现有用户数据，源码未说明。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F47:8-10`；`F20:181-193`；`F20:259-279`。",
+    "task": "part1"
+  },
+  {
+    "value": "密码重置邮件依赖 `MAIL_SERVER` 等邮件配置；未配置邮件服务器时，应用工厂不会添加 SMTP 错误处理器，源码也未证明邮件发送一定成功。API、Web 表单和外部浏览器的实际 CSRF 行为、Flask-Login Cookie 的具体持久化结果，均不能仅由本快照确认。",
+    "task": "part1"
+  },
+  {
+    "value": "证据：`F3:61-75`；`F14:20-24`；`F29:47-68`。",
+    "task": "part1"
+  },
+  {
+    "value": "# 第二批：社交内容、主页、消息、搜索与翻译使用路径",
+    "task": "part2"
+  },
+  {
+    "value": "## 1. 登录后入口与可见性",
+    "task": "part2"
+  },
+  {
+    "value": "登录用户的全局导航提供“Home”“Explore”和搜索框；右侧提供“Messages”“Profile”“Logout”。搜索框仅在 `g.search_form` 存在时渲染，而该对象只在已认证请求中创建，因此未登录页面不显示这些登录后入口。未登录用户只能看到 Login 入口。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:18-65；F19:16-23。",
+    "task": "part2"
+  },
+  {
+    "value": "首页 `/` 与 `/index` 都是登录后入口。页面标题为 Home，顶部显示当前用户名；首页显示发帖表单、帖子列表和新旧帖子分页链接。没有登录时由登录保护机制拦截。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:25-51；F37:1-26。",
+    "task": "part2"
+  },
+  {
+    "value": "Explore 入口 `/explore` 显示所有帖子，按 `Post.timestamp` 倒序分页，不受当前用户关注关系限制。它复用首页的帖子卡片和分页布局，但不显示发帖表单。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:54-68；F37:5-10。",
+    "task": "part2"
+  },
+  {
+    "value": "个人页 `/user/<username>` 可从导航 Profile、帖子作者头像、帖子作者名或用户弹窗进入。个人页显示头像、用户名、简介、最近在线时间、关注计数、该用户自己的帖子及关注操作；查看他人时还显示 Send private message。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:56-58；F23:4-15；F19:71-86；F41:4-41。",
+    "task": "part2"
+  },
+  {
+    "value": "帖子作者名使用 `user_popup` 类，浏览器将其初始化为 Bootstrap hover/focus 弹窗。弹窗首次显示时才按作者用户名请求 `/user/<username>/popup`，收到 HTML 后填入弹窗；同一元素加载过后不再重复请求。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F23:9-12；F28:114-142；F19:89-95。",
+    "task": "part2"
+  },
+  {
+    "value": "## 2. 帖子对象、发帖和展示",
+    "task": "part2"
+  },
+  {
+    "value": "`Post` 的核心字段是整数 `id`、最多 140 字符的 `body`、UTC 时间戳 `timestamp`、作者外键 `user_id` 和可空的语言代码 `language`。作者通过 `author` 关系归属 User；帖子可被搜索索引。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:287-297；F55:21-31；F53:19-32。",
+    "task": "part2"
+  },
+  {
+    "value": "首页发帖表单要求文本非空且长度为 1 至 140 字符。提交来源是浏览器表单，表单数据先由 Flask-WTF 校验；系统再用 `langdetect.detect` 检测正文语言，检测抛出 `LangDetectException` 时把语言保存为空字符串。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F18:33-37；F19:29-38。",
+    "task": "part2"
+  },
+  {
+    "value": "发帖成功后，系统将正文、当前登录用户作为作者、检测出的语言写入 `Post`，提交数据库，显示 “Your post is now live!” 并重定向首页。帖子时间由模型默认使用当前 UTC 时间生成；源码未提供编辑或删除帖子的 Web 入口。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:31-40；F20:287-297。",
+    "task": "part2"
+  },
+  {
+    "value": "首页信息流不是全站帖子列表：`following_posts()` 查询作者是当前用户本人或当前用户关注对象的帖子，并按时间倒序排列；`group_by(Post)` 用于避免关注连接产生重复结果。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:166-179；F19:41-51。",
+    "task": "part2"
+  },
+  {
+    "value": "帖子会在四类页面复用同一个 `_post.html` 卡片：首页、探索页、个人页和搜索结果页。卡片显示作者头像、作者名、相对时间和正文；作者头像及作者名都链接到该作者个人页。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F23:1-18；F37:9-10；F39:5-6；F41:40-41。",
+    "task": "part2"
+  },
+  {
+    "value": "消息页也复用 `_post.html`，但其数据实际是 `Message` 对象而非 `Post`。由于 `Message` 具有 `author`、`body`、`timestamp`，模板可按相同字段渲染；源码未显示消息专用的发送者/接收者文字或消息卡片。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F38:4-7；F20:303-320；F23:4-18。",
+    "task": "part2"
+  },
+  {
+    "value": "个人页和探索页都使用 `POSTS_PER_PAGE` 分页，默认配置为 25；分页查询设置 `error_out=False`，因此源码可见超出范围时不会由该查询主动抛出分页错误。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:57-64、F19:75-86；F47:21-25。",
+    "task": "part2"
+  },
+  {
+    "value": "## 3. 关注关系对内容的传播",
+    "task": "part2"
+  },
+  {
+    "value": "个人页根据 `current_user.is_following(user)` 选择 Follow 或 Unfollow 按钮；查看自己时不显示关注按钮，而显示编辑资料和导出帖子入口。弹窗复用相同的关注状态判断和 POST 表单。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F41:14-36；F42:10-25。",
+    "task": "part2"
+  },
+  {
+    "value": "关注提交到 `/follow/<username>`，取消关注提交到 `/unfollow/<username>`，均要求登录、POST 和有效隐藏表单字段。目标不存在时提示用户不存在并回首页；目标是自己时提示不能关注自己；成功后更新 followers 关系并回到目标个人页。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:114-153。",
+    "task": "part2"
+  },
+  {
+    "value": "关注关系直接影响首页：用户关注某人后，该人的新帖子会进入当前用户的首页信息流；取消关注后，该用户的帖子不再满足首页查询条件，但其历史帖子仍保留在个人页、探索页和可能已有的搜索索引中。后半句中的“搜索索引中”取决于索引状态。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:127-150；F20:166-179；F20:287-297。",
+    "task": "part2"
+  },
+  {
+    "value": "个人页和弹窗实时统计 followers/following 数量，统计来源是 followers 关联查询，不是缓存字段；关注或取消关注提交后，下一次页面渲染会反映新的计数。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:152-164；F41:8-13；F42:6-9。",
+    "task": "part2"
+  },
+  {
+    "value": "## 4. 私信与未读消息",
+    "task": "part2"
+  },
+  {
+    "value": "个人页对其他用户显示 “Send private message”，其链接进入 `/send_message/<recipient>`；发送页根据 URL 中的用户名查询收件人，不存在时为 404。表单正文要求非空且长度为 1 至 140 字符。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F41:34-36；F19:181-186；F18:50-54；F40:1-8。",
+    "task": "part2"
+  },
+  {
+    "value": "私信提交后创建 `Message`，`author` 为当前登录用户，`recipient` 为 URL 指定用户，`body` 来自表单；消息时间由模型默认生成。随后系统为收件人写入名为 `unread_message_count` 的通知，其数据是当前未读消息数，提交后提示发送成功并返回收件人个人页。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:187-195；F20:303-318；F20:195-207。",
+    "task": "part2"
+  },
+  {
+    "value": "未读数的真实来源是收件人的 `last_message_read_time` 与 Message.timestamp：如果从未读过，起点使用 1900-01-01；只有时间戳晚于该时间的、且 recipient 为该用户的消息才计入未读数。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:195-200。",
+    "task": "part2"
+  },
+  {
+    "value": "全局导航每次渲染都会计算未读数，并以 `message_count` 徽章显示；有未读时可见，无未读时通过 CSS 设置为 hidden。发送消息后，通知轮询还可把该徽章更新为新数量。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:46-53；F28:144-148；F19:187-193。",
+    "task": "part2"
+  },
+  {
+    "value": "进入 `/messages` 会把当前用户的 `last_message_read_time` 更新为当前 UTC 时间，并写入 `unread_message_count=0` 通知，然后按收件人关系查询消息，按时间倒序分页。读取页面这一动作会清除当时及之前消息的未读状态，而不是逐条标记。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:199-210；F20:195-207。",
+    "task": "part2"
+  },
+  {
+    "value": "消息页模板的“Newer messages”和“Older messages”链接固定为 `#`，虽然路由已经计算了 `prev_url` 和 `next_url`，模板没有使用这些变量。因此源码能确认分页数据被查询，但不能确认用户能通过页面链接翻页；从该模板看，链接本身不会导航到计算出的分页 URL。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:205-216；F38:8-20。",
+    "task": "part2"
+  },
+  {
+    "value": "## 5. 通知轮询与前端反馈",
+    "task": "part2"
+  },
+  {
+    "value": "登录用户的浏览器在页面加载后每 10 秒请求 `/notifications?since=<timestamp>`。服务端筛选当前用户拥有、时间戳大于 `since` 的通知，并按时间戳升序返回 `name`、解析后的 `data` 和 `timestamp`。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:157-177；F19:230-241；F20:324-335。",
+    "task": "part2"
+  },
+  {
+    "value": "`unread_message_count` 通知的 payload 是数字，前端用它更新消息徽章；`task_progress` 通知的 payload 是包含 `task_id` 和 `progress` 的对象，前端按任务元素 ID更新进度百分比。未知通知名称不会触发前端分支，但仍会推进 `since`。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:202-207；F22:20-25；F28:161-174。",
+    "task": "part2"
+  },
+  {
+    "value": "通知查询依赖浏览器成功完成 JSON 请求。源码只定义了正常 JSON 处理，没有为轮询失败、非 JSON 响应或网络中断提供前端异常处理，因此这些情况下的用户界面结果属于源码未知。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:159-175。",
+    "task": "part2"
+  },
+  {
+    "value": "## 6. 搜索",
+    "task": "part2"
+  },
+  {
+    "value": "搜索框使用 GET 表单，目标为 `/search`，查询参数名为 `q`。`SearchForm` 从 `request.args` 取表单数据，并显式设置 `csrf=False`，因此搜索请求不依赖表单隐藏 CSRF 字段。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:32-37；F18:39-48。",
+    "task": "part2"
+  },
+  {
+    "value": "`/search` 要求登录。搜索表单无效时重定向到 Explore；有效时调用 `Post.search(q, page, POSTS_PER_PAGE)`，将结果按搜索服务返回的顺序渲染为搜索结果，并依据总数生成上一页/下一页 URL。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:165-179。",
+    "task": "part2"
+  },
+  {
+    "value": "帖子搜索的表达式先交给 Elasticsearch，索引名为模型表名 `post`，查询类型是 `multi_match`，字段为 `*`，分页通过 `from` 和 `size` 传递。返回的文档 ID 被转成整数，再从数据库取回对应 Post，并用 Elasticsearch 返回顺序排列。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:19-30；F21:19-28。",
+    "task": "part2"
+  },
+  {
+    "value": "Post 在数据库 session 提交后由 `SearchableMixin` 的事件监听器同步索引：新增和更新调用 `add_to_index`，删除调用 `remove_from_index`。当前快照没有 Post 删除入口，但模型层定义了删除时移除索引的行为。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:32-60；F21:4-17。",
+    "task": "part2"
+  },
+  {
+    "value": "若 `ELASTICSEARCH_URL` 为空，应用工厂将 `app.elasticsearch` 设为 `None`；写入索引直接返回，搜索返回空列表和总数 0，因此搜索页仍可形成响应，但不会返回搜索结果。已有索引内容、外部 Elasticsearch 可用性和索引是否已建立，快照无法确认。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F3:41-43；F21:4-28；F47:21-24。",
+    "task": "part2"
+  },
+  {
+    "value": "## 7. 帖子翻译",
+    "task": "part2"
+  },
+  {
+    "value": "帖子只有在保存了 `language` 且该语言不同于当前 `g.locale` 时显示 Translate 链接；因此语言检测为空、语言与当前界面语言相同，或当前页面语言与帖子语言无法形成差异时，用户看不到翻译入口。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F23:17-27；F19:16-23。",
+    "task": "part2"
+  },
+  {
+    "value": "点击 Translate 后，浏览器先把目标区域替换为 loading.gif，再以 JSON POST 请求 `/translate`，传递帖子正文、Post.language 作为 `source_language`、当前 `g.locale` 作为 `dest_language`。响应 JSON 的 `text` 被写入目标区域。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:98-112；F19:156-162。",
+    "task": "part2"
+  },
+  {
+    "value": "翻译路由要求登录，不做显式字段校验，直接读取 JSON 中的 `text`、`source_language` 和 `dest_language` 并调用翻译服务；缺少字段导致的异常处理未在该路由中声明。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:156-162。",
+    "task": "part2"
+  },
+  {
+    "value": "若 `MS_TRANSLATOR_KEY` 缺失或为空，返回本地化的“translation service is not configured”错误文本；配置存在时向 Microsoft Translator 发送带订阅密钥、固定 `westus` 区域和源/目标语言的 POST 请求，非 200 响应返回“service failed”错误文本，200 响应取第一条翻译结果。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F43:6-21。",
+    "task": "part2"
+  },
+  {
+    "value": "实际翻译结果、外部服务超时或请求异常时浏览器的显示行为不能由快照确认；前端只明确处理成功解析出的 JSON，未见 `fetch` 的 `catch` 分支。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F28:98-112；F43:14-21。",
+    "task": "part2"
+  },
+  {
+    "value": "## 8. 导出帖子",
+    "task": "part2"
+  },
+  {
+    "value": "自己的个人页在没有同名未完成任务时显示 “Export your posts”；点击后进入 `/export_posts`。若已有 `export_posts` 未完成任务，服务端不重复排队，只提示 “An export task is currently in progress”；否则创建任务、提交数据库并回到自己的个人页。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F41:14-18；F19:219-227。",
+    "task": "part2"
+  },
+  {
+    "value": "导出任务由 RQ 队列异步执行，任务记录保存 RQ job ID、名称 `export_posts`、描述和所属用户，`complete` 默认 false。任务状态查询以用户和任务名为条件，因此同一用户的未完成导出会阻止再次发起。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F20:209-224；F20:338-345；F19:222-227。",
+    "task": "part2"
+  },
+  {
+    "value": "worker 执行时按时间升序读取该用户的全部帖子，生成包含 `body` 和 ISO 时间戳的 JSON 数据；每处理一条睡眠 5 秒并更新进度。完成后通过同步邮件发送 `posts.json` 附件；邮件正文说明已请求的博客归档。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F22:28-51；F31:1-4；F32:1-7。",
+    "task": "part2"
+  },
+  {
+    "value": "任务进度写入 RQ job metadata，同时生成 `task_progress` 通知；进度达到 100 时将 Task.complete 设为 true。异常时记录日志并尝试把进度设为 100，`finally` 还会再次执行完成更新，因此页面最终可能显示完成，但邮件是否成功发送不能仅由任务记录确认。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F22:15-25、F22:44-55；F28:69-75、F168-174。",
+    "task": "part2"
+  },
+  {
+    "value": "导出完整链路是“个人页入口 → Flask 路由创建 Task/RQ job → worker读取用户帖子 → 轮询通知更新进度 → 同步邮件发送 JSON 附件”。它依赖 Redis、RQ worker、数据库和可用邮件服务器；这些外部组件是否实际运行、邮件是否抵达，属于环境依赖。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F3:41-44；F20:209-215；F22:7-13、F44-51；F14:12-24。",
+    "task": "part2"
+  },
+  {
+    "value": "## 9. 跨功能范围与静态边界",
+    "task": "part2"
+  },
+  {
+    "value": "发帖产生的 Post 以作者归属同时进入个人页；若当前用户关注作者，则进入其首页信息流；提交事件还可把 Post 同步到 Elasticsearch，随后被搜索消费；若语言不同于当前界面语言，帖子卡片暴露翻译入口。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:31-51；F20:166-179；F20:32-50；F23:17-27。",
+    "task": "part2"
+  },
+  {
+    "value": "发送私信产生 Message，并通过收件人的 Notification 传播未读数量；收件人打开消息页后更新时间边界并清零通知，前端轮询将该状态反映到导航徽章。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F19:187-215、F19:230-241；F28:144-177。",
+    "task": "part2"
+  },
+  {
+    "value": "上述功能的实际数据依赖数据库迁移已执行；搜索依赖 Elasticsearch，翻译依赖 `MS_TRANSLATOR_KEY` 和外部 Microsoft Translator，头像依赖外部 Gravatar，导出依赖 Redis/RQ worker 和邮件配置。快照不能确认外部服务可达、已有数据、前端实际渲染效果、静态 loading.gif 是否存在或邮件最终投递。",
+    "task": "part2"
+  },
+  {
+    "value": "证据：F47:11-24；F3:41-44；F21:4-28；F43:6-21；F20:347-355。",
+    "task": "part2"
+  },
+  {
+    "value": "# 第三批：运行边界、异步任务、邮件、搜索、国际化与部署协作",
+    "task": "part3"
+  },
+  {
+    "value": "## 1. 应用运行拓扑与启动路径",
+    "task": "part3"
+  },
+  {
+    "value": "应用工厂初始化数据库迁移、登录、邮件、时间格式化、Babel 等扩展，并注册错误、认证、主站、CLI 和 API 蓝图；ElasticSearch 仅在配置了 `ELASTICSEARCH_URL` 时创建，Redis 则始终按 `REDIS_URL` 创建，默认连接 `redis://`。`F3:31-60`、`F47:21-24`",
+    "task": "part3"
+  },
+  {
+    "value": "浏览器请求在部署配置中先到 Nginx。HTTP 80 被永久重定向到 HTTPS 443；HTTPS 请求转发到 `localhost:8000` 的 Gunicorn，静态文件由 Nginx 直接从 `/home/ubuntu/microblog/app/static` 提供。`F48:1-37`",
+    "task": "part3"
+  },
+  {
+    "value": "Supervisor 配置以 4 个 Gunicorn worker 启动 Web 进程，并以 1 个 RQ worker 启动 `microblog-tasks` 队列消费者；二者工作目录、运行用户和自动重启策略均写在配置中。`F49:1-8`、`F50:1-8`",
+    "task": "part3"
+  },
+  {
+    "value": "Docker 镜像安装依赖、复制应用和迁移目录，编译翻译资源后暴露 5000 端口，并通过 `boot.sh` 启动；`boot.sh` 会循环执行数据库升级，成功后启动绑定 5000 端口的 Gunicorn。`F1:1-16`、`F46:1-12`",
+    "task": "part3"
+  },
+  {
+    "value": "Procfile 另定义了 Web 进程和 RQ worker：Web 启动前执行数据库升级及翻译编译，worker 消费 `microblog-tasks`。快照同时存在 Docker 的 5000 端口路径和 Supervisor/Nginx 的 8000 端口路径，但未说明实际生产环境采用哪一套。`F2:1-2`、`F46:1-12`、`F48:23-30`、`F50:1-8`",
+    "task": "part3"
+  },
+  {
+    "value": "应用启动时若处于非 debug、非 testing 状态，会配置邮件错误处理器、标准输出或轮转文件日志，并记录 `Microblog startup`；`LOG_TO_STDOUT` 非真值时写入 `logs/microblog.log`。日志目录和文件能否在实际运行目录创建，属于环境条件。`F3:61-96`",
+    "task": "part3"
+  },
+  {
+    "value": "## 2. 配置、默认值与启用条件",
+    "task": "part3"
+  },
+  {
+    "value": "数据库连接优先取 `DATABASE_URL`，并将旧式 `postgres://` 改成 `postgresql://`；未配置时使用应用目录下的 SQLite `app.db`。`SECRET_KEY` 未设置时使用源码中的默认字符串，`SERVER_NAME` 没有源码默认值。`F47:8-13`",
+    "task": "part3"
+  },
+  {
+    "value": "邮件配置包括服务器、端口、TLS、用户名和密码；端口默认为 25，TLS 只要 `MAIL_USE_TLS` 环境变量存在便启用，管理员地址固定为 `your-email@example.com`。邮件服务器实际地址、认证信息和投递结果无法由快照确认。`F47:14-20`",
+    "task": "part3"
+  },
+  {
+    "value": "支持的界面语言配置是 `en` 和 `es`。Babel 根据请求的 `Accept-Language` 在该列表中选择最佳匹配；每次请求还把选择结果保存到 `g.locale`，登录用户的页面和翻译功能都使用该值。`F3:17-19`、`F19:16-23`、`F47:21-22`",
+    "task": "part3"
+  },
+  {
+    "value": "翻译功能由 `MS_TRANSLATOR_KEY` 控制；未配置时不调用外部服务，而返回本地化错误文本。搜索由 `ELASTICSEARCH_URL` 控制；未配置时应用仍能启动，但搜索结果固定为空。`F47:21-24`、`F43:6-21`、`F3:41-43`、`F21:4-28`",
+    "task": "part3"
+  },
+  {
+    "value": "Redis 地址由 `REDIS_URL` 提供，默认值是 `redis://`；应用工厂使用它创建 Redis 连接和 RQ 队列。默认值是否指向可用 Redis、队列是否有消费者，源码均不能证明。`F3:41-44`、`F47:23-24`",
+    "task": "part3"
+  },
+  {
+    "value": "默认每页帖子数为 25；用户 API 的默认每页数为 10，路由侧将其限制到最多 100。分页具体结果仍取决于数据库中的现有数据。`F47:21-25`、`F8:16-23`",
+    "task": "part3"
+  },
+  {
+    "value": "## 3. 数据库迁移与模型静态边界",
+    "task": "part3"
+  },
+  {
+    "value": "迁移环境从当前 Flask 配置读取数据库 URL，并以应用迁移扩展中的 metadata 作为目标 metadata；在线迁移建立连接、执行事务，最后关闭连接。启动脚本和 Procfile 都会主动执行 `flask db upgrade`。`F52:20-24`、`F52:68-87`、`F2:1-2`、`F46:3-10`",
+    "task": "part3"
+  },
+  {
+    "value": "迁移链从 `user` 表开始，依次建立 `post`、用户资料字段、`followers`、帖子语言、私信、token、通知和任务表。源码可确认这些迁移脚本的结构和依赖关系，但不能确认某个部署环境已经成功执行到最新版本。`F60:1-41`、`F55:1-42`、`F54:1-32`、`F57:1-33`、`F53:1-32`、`F59:1-52`、`F56:1-31`、`F61:1-45`、`F58:1-38`",
+    "task": "part3"
+  },
+  {
+    "value": "`user` 表保存身份、密码哈希、简介、在线时间、消息读取时间和 API token；`post` 通过 `user_id` 归属用户；`message` 通过 sender/recipient 两个外键连接用户；`notification` 和 `task` 也分别通过 `user_id` 归属用户。模型字段与相应迁移中声明的主要列、外键和索引相互对应。`F20:98-129`、`F20:287-345`、`F55:21-31`、`F59:21-39`、`F61:21-34`、`F58:21-30`",
+    "task": "part3"
+  },
+  {
+    "value": "迁移只描述模式变更，不提供初始用户、帖子、关注关系、搜索索引或任务记录；这些数据是否存在、是否完整，属于源码未知。`F52:21-24`、`F53:19-32`、`F57:19-27`",
+    "task": "part3"
+  },
+  {
+    "value": "## 4. 搜索索引协作",
+    "task": "part3"
+  },
+  {
+    "value": "数据库 session 提交前，搜索混入模型记录新增、更新和删除对象；提交成功后，`SearchableMixin` 对 `Post` 调用 Elasticsearch 的索引或删除操作。索引名使用模型表名 `post`，索引正文只包含模型声明的 `body` 字段。`F20:19-60`、`F21:4-17`",
+    "task": "part3"
+  },
+  {
+    "value": "搜索请求先向 Elasticsearch 发起 `multi_match` 查询，搜索字段为 `*`，再按返回的文档 ID 从数据库取回 Post，并按照搜索服务返回的 ID 顺序排列。搜索结果总数和分页来源于 Elasticsearch。`F21:19-28`、`F20:19-30`",
+    "task": "part3"
+  },
+  {
+    "value": "未配置 Elasticsearch 时，写索引操作直接返回，查询返回空 ID 列表和总数 0；因此搜索页面的路由可以继续生成响应，但不会显示搜索结果。已有索引是否与数据库同步、索引是否建立以及外部服务是否可达，均无法静态确认。`F3:41-43`、`F21:4-28`",
+    "task": "part3"
+  },
+  {
+    "value": "## 5. 邮件发送边界",
+    "task": "part3"
+  },
+  {
+    "value": "`send_email` 默认创建邮件后启动后台线程，在新的应用上下文中调用 Flask-Mail；传入 `sync=True` 时则在当前调用中直接发送。邮件附件逐项加入消息，正文同时支持纯文本和 HTML。`F14:7-24`",
+    "task": "part3"
+  },
+  {
+    "value": "密码重置使用默认异步邮件路径，邮件包括以 `ADMINS[0]` 为发件人、用户邮箱为收件人，以及基于 JWT 生成的外部重置链接。请求路由在发信调用后即向用户显示检查邮箱的提示，未等待邮件投递完成。`F10:6-15`、`F12:61-69`、`F14:12-24`",
+    "task": "part3"
+  },
+  {
+    "value": "帖子导出使用任务 worker 中的 `sync=True` 邮件路径；worker 将生成的 JSON 作为 `posts.json`、`application/json` 类型附件发送给用户。邮件是否被 SMTP 服务器接受、是否抵达收件箱，不能由任务完成字段单独证明。`F22:44-51`、`F31:1-4`、`F32:1-7`、`F14:12-24`",
+    "task": "part3"
+  },
+  {
+    "value": "生产错误邮件处理器只有在 `MAIL_SERVER` 配置存在时才添加；管理员地址仍来自固定的 `ADMINS` 配置。邮件服务器缺失时，源码没有提供成功投递的替代路径。`F3:61-75`、`F47:14-20`",
+    "task": "part3"
+  },
+  {
+    "value": "## 6. RQ 异步任务与进度状态",
+    "task": "part3"
+  },
+  {
+    "value": "导出入口把任务函数名 `app.tasks.export_posts`、当前用户 ID 和参数放入 RQ 队列，再创建对应的 `Task` 记录；记录保存 RQ job ID、任务名、描述、用户归属，`complete` 默认是 `False`。`F20:209-215`、`F20:338-345`",
+    "task": "part3"
+  },
+  {
+    "value": "worker 模块创建独立应用并推入应用上下文。`export_posts` 读取用户全部帖子，按时间升序生成正文和 ISO 时间戳；每处理一条等待 5 秒，然后以整数百分比写入 RQ job metadata。`F22:1-13`、`F22:28-43`",
+    "task": "part3"
+  },
+  {
+    "value": "每次进度更新还会为任务所属用户写入 `task_progress` 通知；进度达到 100 时把 `Task.complete` 设为真。任务异常时记录错误并尝试设置完成进度，`finally` 再次调用 100% 更新，因此“任务完成”不等同于“邮件发送成功”。`F22:15-25`、`F22:44-55`",
+    "task": "part3"
+  },
+  {
+    "value": "页面模板显示所属用户尚未完成的任务，并从 RQ job metadata 读取当前进度；浏览器每 10 秒轮询通知接口，收到 `task_progress` 后更新对应任务的百分比。没有可查到的 RQ job 时，模型的 `get_progress()` 返回 100。`F20:347-355`、`F28:69-75`、`F28:150-175`",
+    "task": "part3"
+  },
+  {
+    "value": "该链路至少依赖数据库、Redis、RQ worker、应用任务导入和邮件服务；这些组件中的任何一个实际不可用，都会使任务无法完整完成，但快照未定义面向用户的统一失败页面或重试提示。`F3:41-44`、`F20:209-215`、`F22:7-13`、`F22:44-55`",
+    "task": "part3"
+  },
+  {
+    "value": "## 7. 通知、错误和国际化",
+    "task": "part3"
+  },
+  {
+    "value": "通知记录以名称、用户、浮点时间戳和 JSON 字符串保存；同一用户和名称的新通知会先删除旧通知，因此通知更接近“当前状态快照”，而非不可丢失的事件队列。`F20:202-207`、`F20:324-335`",
+    "task": "part3"
+  },
+  {
+    "value": "当前源码定义的通知消费者只有 `unread_message_count` 和 `task_progress`。浏览器轮询按时间戳增量读取通知；未知通知名称虽不执行界面动作，但仍会推进客户端的 `since` 游标。`F19:230-241`、`F28:157-177`",
+    "task": "part3"
+  },
+  {
+    "value": "API 异常统一转换为包含 `error` 状态文本的 JSON；附加消息时再加入 `message`。应用级 404/500 则按 `Accept` 头比较 JSON 和 HTML 的偏好：偏好 JSON 时返回 API 风格响应，否则渲染 HTML 错误页；500 处理器还会回滚数据库 session。`F6:6-18`、`F16:7-23`",
+    "task": "part3"
+  },
+  {
+    "value": "翻译 CLI 提供初始化语言、更新语言目录和编译资源三个命令；抽取范围由 `babel.cfg` 指定 Python 源码和 Jinja 模板，运行镜像及 Procfile 会执行编译命令。`F13:1-40`、`F45:1-2`、`F1:12-13`、`F2:1-2`",
+    "task": "part3"
+  },
+  {
+    "value": "快照可见的翻译资源是西班牙语 `messages.po`，其中包含登录、注册、关注、消息、翻译、导出和错误等界面文案；配置和资源没有显示中文语言包，因此中文交付文档不代表产品界面已经中文化。编译后的 `.mo` 文件是否存在、运行时是否成功加载，源码未说明。`F44:1-320`、`F47:21-22`、`F13:36-40`",
+    "task": "part3"
+  },
+  {
+    "value": "## 8. 外部系统边界表",
+    "task": "part3"
+  },
+  {
+    "value": "| 外部系统 | 调用方与输入 | 结果使用 | 失败或缺失时可确认行为 |",
+    "task": "part3"
+  },
+  {
+    "value": "|---|---|---|---|",
+    "task": "part3"
+  },
+  {
+    "value": "| 数据库 | Flask-SQLAlchemy、迁移环境，URL 来自 `DATABASE_URL` | 保存用户、帖子、关注、消息、通知、任务及 token | 未配置时使用 SQLite；连接或迁移是否成功未知。`F47:11-13`、`F52:20-24` |",
+    "task": "part3"
+  },
+  {
+    "value": "| Redis/RQ | 应用工厂创建队列；导出提交用户 ID和函数名 | worker执行导出，读取 job metadata | 无可用 Redis/worker 时任务无法完成；具体用户反馈未定义。`F3:41-44`、`F20:209-215` |",
+    "task": "part3"
+  },
+  {
+    "value": "| Elasticsearch | 提交 Post 时写入 `post` 索引；搜索传递查询、页码和大小 | 返回文档 ID和总数，再由数据库取 Post | 未配置时搜索为空；网络、索引状态未知。`F21:4-28` |",
+    "task": "part3"
+  },
+  {
+    "value": "| Microsoft Translator | 发送正文、源语言、目标语言及订阅密钥 | 取第一条翻译文本返回浏览器 | 无密钥或非 200 时返回错误文本；超时/异常处理未声明。`F43:6-21` |",
+    "task": "part3"
+  },
+  {
+    "value": "| SMTP/Flask-Mail | 密码重置异步发送，导出同步发送，参数含收件人、正文、附件 | 用户收到重置链接或导出附件 | 配置缺失、服务器拒绝和最终投递结果未知。`F14:7-24`、`F47:14-20` |",
+    "task": "part3"
+  },
+  {
+    "value": "| Gravatar | 根据邮箱小写值计算 MD5 后请求头像 URL | 页面显示远程头像 | 外部头像是否可访问未知。`F20:140-142` |",
+    "task": "part3"
+  },
+  {
+    "value": "| Nginx/Gunicorn | Nginx 转发 HTTPS 请求并设置代理头 | Flask 处理业务请求，Nginx直接提供静态文件 | 证书、文件路径、端口和进程是否实际可用未知。`F48:15-37` |",
+    "task": "part3"
+  },
+  {
+    "value": "## 9. 跨批交接与静态缺口",
+    "task": "part3"
+  },
+  {
+    "value": "已实现的主链路是：用户通过 Web 会话或 API token进入系统；帖子写入数据库并按关注关系传播到首页，同时可被搜索索引消费；私信写入 Message 并产生未读通知；导出请求进入 RQ 任务并通过通知更新进度，最终尝试发送附件邮件。`F12:14-30`、`F19:31-51`、`F20:166-179`、`F20:32-60`、`F19:187-215`、`F22:28-51`",
+    "task": "part3"
+  },
+  {
+    "value": "跨链路的关键真实数据源分别是数据库中的 User/Post/Message/Notification/Task、followers 关联表、RQ job metadata 和外部服务响应；页面显示的未读数、任务进度和搜索结果不是独立静态字段，而是由这些来源在请求或轮询时计算、读取或覆盖。`F20:144-179`、`F20:195-207`、`F20:347-355`、`F21:19-28`、`F28:157-177`",
+    "task": "part3"
+  },
+  {
+    "value": "快照能够确认路由、模型、模板、配置声明和外部调用参数，但不能确认生产环境变量实际值、数据库迁移执行状态、数据库现有数据、Redis/RQ worker 是否运行、Elasticsearch 索引状态、翻译/SMTP/Gravatar 可达性、Nginx 证书有效性、静态资源是否存在、浏览器网络失败后的实际界面，以及邮件最终投递结果。`F47:8-24`、`F52:20-24`、`F3:41-44`、`F21:4-28`、`F43:14-21`、`F14:12-24`、`F48:15-37`",
+    "task": "part3"
+  },
+  {
+    "value": "因此，新增需求前可将上述内容作为产品现状基线：业务规则和跨对象传播以源码为已实现范围；服务启停、配置值、历史数据和外部成功结果必须标记为依赖环境或源码未知，不能从部署声明推断为已经可用。`F1:1-16`、`F3:31-60`、`F46:3-12`",
+    "task": "part3"
+  }
+]

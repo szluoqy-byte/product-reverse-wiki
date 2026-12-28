@@ -8,6 +8,7 @@ import {ensure,find,number,UserError,errorCode,errorMessage} from './util.ts';
 import {loadBuild} from '../src/build.ts';
 import {renderReader} from '../scripts/reader.ts';
 import {glossary} from './wiki-reader.ts';
+import type {Discovery} from './wiki-discovery.ts';
 import {api,isAgentQuery} from './api.ts';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -83,16 +84,17 @@ function pages(app:FastifyInstance, db:Workspace, dist:string) {
 
 interface Options {
   port?:number; storage?:string; roots?:string[]; samples?:boolean; dist?:string; picker?:Picker; termsFile?:string
+  rank?:Discovery
 }
 export async function startServer({port=4180,storage=join(root,'.local','workspace'),roots=defaultRoots,
-  samples=true,dist=join(root,'web','dist'),picker,termsFile}:Options={}) {
+  samples=true,dist=join(root,'web','dist'),picker,termsFile,rank}:Options={}) {
   const terms=glossary(termsFile);
   const app=Fastify({logger:false,bodyLimit:1024*1024,forceCloseConnections:true});
   const db=new Workspace({root,storage,roots,samples,picker});
   try {
     app.addHook('onClose',async()=>db.close());
     transport(app);
-    api(app,db,root,terms);
+    api(app,db,root,terms,rank);
     pages(app,db,dist);
     const url=await app.listen({port,host:'127.0.0.1'});
     return {url,close:()=>app.close()};

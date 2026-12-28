@@ -2,6 +2,7 @@ import type * as Wiki from '../shared/knowledge.ts';
 import MiniSearch from 'minisearch';
 import { dimensions, digest, unique } from './source.ts';
 import {objectIndex} from './objects.ts';
+import {matchStatements,statementNames} from './statements.ts';
 import {contract} from './boundary.ts';
 import {conditionFor,exceptionBranches} from './facts.ts';
 
@@ -213,6 +214,10 @@ export function query(k:Wiki.Knowledge,e:Wiki.Evidence,command:string,term?:stri
     scope:k.scope,gaps:k.gaps,...contract(k),origin:e.origin,runtime_observed:e.snapshot.runtime_observed};
   let results = [];
   switch (command) {
+    case 'facts':
+      results=matchStatements(e,[term]).map(x=>({...x,label:statementNames[x.type],
+        indexed:x.record_ids.length>0,sources:e.evidence.filter(s=>x.evidence_ids.includes(s.id))}));
+      break;
     case 'search':
       results = search(idx,term);
       break;
@@ -397,8 +402,8 @@ export function renderWiki(k:Wiki.Knowledge,e:Wiki.Evidence) {
   const sourceLinks = (numbers:number[],base?:string) => numbers.map(n=>'['+n+']('+base+'evidence.md#ev-'+n+')').join(' ');
   const cite = (base:string) => (r:Wiki.Payload) => {
     const numbers = r.evidence_ids.map((id:string)=>sourceNumbers.get(id)!).sort((a:number,b:number)=>a-b);
-    const basis = r.id.startsWith('host.')?'Agent 归纳，待复核':r.basis==='direct'?'直接依据':'静态推断';
-    if (numbers.length<=3) return basis+' · '+sourceLinks(numbers,base);
+    const basis = (r.id.startsWith('host.')||r.id.startsWith('note.'))?'Agent 归纳，待复核':r.basis==='direct'?'直接依据':'静态推断';
+    if (numbers.length<=3||r.id.startsWith('note.')) return basis+' · '+sourceLinks(numbers,base);
     if (!groups.has(r.id)) groups.set(r.id,{anchor:'record-'+(groups.size+1),numbers});
     return '['+basis+' · '+numbers.length+' 处来源]('+base+'evidence.md#'+groups.get(r.id).anchor+')';
   };
@@ -431,7 +436,7 @@ export function renderWiki(k:Wiki.Knowledge,e:Wiki.Evidence) {
   ].join('\n');
   function page(path:string,heading:string,body:unknown[]) {
     const up = path.includes('/')?'../':'';
-    const menu = [['首页','index.md'],...(e.product&&!k.purpose?[['覆盖与查漏','coverage.md']]:[]),
+    const menu = [['首页','index.md'],...(e.product?.statements?.length?[['逐条事实','facts.md']]:[]),...(e.product&&!k.purpose?[['覆盖与查漏','coverage.md']]:[]),
       ...(goals.length?[['用户目标','goals.md']]:[]),
       ...(gates.length?[['操作条件','conditions.md']]:[]),
       ...(dependencies.length?[['数据来源','data.md']]:[]),
@@ -445,6 +450,17 @@ export function renderWiki(k:Wiki.Knowledge,e:Wiki.Evidence) {
       k.purpose?'固定源码中的已有行为 · 未运行系统':'旧版回放 · 可能含测试建议，未按新版产品知识约定提取。',
       ...body,'基线 '+md(k.snapshot_id)+' · 构建 '+md(k.build_id)]
       .filter(Boolean).join('\n\n')+'\n');
+  }
+  const statements=e.product?.statements;
+  if(statements?.length){
+    const alone=statements.filter(x=>!x.record_ids.length).length;
+    page('facts.md','逐条事实与证据',[
+      '共 '+statements.length+' 条有源码定位的陈述，含 '+alone+' 条独立陈述。独立陈述保留原始业务说明，未建立完整的对象、操作或因果关联。所有陈述仍需核实语义。',
+      ...Array.from(Map.groupBy(statements,x=>x.type),([type,rows])=>[
+        '## '+statementNames[type],
+        ...rows.map(x=>'- '+md(x.body)+' · '+(x.record_ids.length?'已索引':'独立陈述')+' · '+evidence(x))
+      ]).flat()
+    ]);
   }
   function capTable(items:Wiki.Feature[],grouped:boolean=false) {
     const feature = (c:Wiki.Feature) => c.feature_path.filter(name=>name!==c.domain);

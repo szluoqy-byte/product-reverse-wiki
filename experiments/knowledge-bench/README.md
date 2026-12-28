@@ -1,5 +1,11 @@
 # 产品知识逆向对照实验
 
+**当前回归基准**　固定使用 [mall 三仓](MALL.md)。运行 `pnpm bench mall-recall` 离线复算[同一份入库知识的两版 MCP 检索对照](runs/mall-12/README.md)，核对 531 项业务事实、整题保留率、返回量和 Token 用量。历史结果包括[入库重绑](runs/mall-11/README.md)、[知识归属](runs/mall-10/README.md)、[原稿提取](runs/mall-09/README.md)和[旧版评分](runs/mall-08/README.md)。
+
+[新版四组成绩及同首稿消融](runs/microblog-05/README.md) · [解读](runs/microblog-05/discussion.md) · [协议](PAIRED.md) · [校准](runs/microblog-05/calibration.md) · [离线报告](../../out/comparison/microblog-05/report.html) · [结果包与三份 Wiki 预览](../../out/comparison/microblog-05/microblog-05-results.zip) · [轻量提取使用说明](../../docs/23-lightweight-knowledge.md)
+
+本页以下内容描述最初的四组和全量语义提交流程。复测沿用源码和评委协议，新增轻量入口与同首稿对照，见新版协议。
+
 [第一阶段的实测与八维明细](runs/microblog-02/README.md) ｜ [结果解读](runs/microblog-02/discussion.md) ｜ [参照回源](runs/microblog-02/spot-checks.md) ｜ [准确性分歧复核](runs/microblog-02/accuracy-checks.md) ｜ [构建诊断](runs/microblog-02/delivery.md) ｜ [离线逐题复核](../../out/comparison/microblog-02/report.html) ｜ [前置选型](../../docs/21-comparison-feasibility.md)
 
 本目录把产品、提取工作流、评审和报告分开。评的是测试人员或测试 Agent 在开展新增需求测试设计前，能从一份静态代码快照了解多少**现有产品事实**。未引入历史用例、新需求、指定流程、运行环境或已生成 Wiki。没有衡量测试设计能力、白盒覆盖、单元测试、安全或 DFX 测试。
@@ -163,3 +169,15 @@ pnpm bench init five-run microblog roster-five.json protocol-compact.json
 | `results.json`、`dimensions.csv`、`facts.csv`、`pairings.csv`、`accuracy.csv`、`usage.csv` | 机器摘要、八维明细、共同题对照、两种口径下各组两两配对、输出抽查、计分轮用量 |
 | `out/comparison/<run>/report.html`、`audit.json` | 离线报告及可移植的数据副本，来源链接按固定版本跳到 GitHub |
 
+
+## 固定原稿的入库验证
+
+[同一份 mall 三仓原稿的配对结果](runs/mall-05/README.md)只改变结构转换。按固定题号计算完整保留、新命中、恢复和退化，分别检查落盘陈述和八类正式记录。前一阶段的 [三段交付](runs/mall-03/README.md) 仍可按原版本回放。
+
+```sh
+node --experimental-strip-types experiments/knowledge-bench/scripts/replay-storage.ts \
+  experiments/knowledge-bench/runs/mall-03/project.json \
+  out/comparison/mall-05/recording.json
+```
+
+需要本机有相同 Git 快照和脱敏的模型回复记录。命令只读取原有回复，临时重建两版知识，核对请求、响应、落盘与评审指纹，再通过原 MCP 执行固定查询。查询回复只做兼容性校验，未计入入库保留率。

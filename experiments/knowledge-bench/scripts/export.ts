@@ -68,7 +68,7 @@ export function exportResults(run:string){
       collect('artifacts/'+arm.name+'/'+name);
   }
   entries.set('README.md',Buffer.from(entries.get('README.md')!.toString()
-    .replaceAll('../../../../out/comparison/'+run+'/report.html','report.html')
+    .replaceAll('../../../../out/comparison/'+run+'/','')
     .replaceAll('[运行协议](../../README.md)','[运行协议](protocol.json)')
     .replaceAll('[判读与提取用量](calls/)','[判读与提取用量](usage.csv)')));
   entries.set('ABOUT.txt',Buffer.from(
@@ -76,6 +76,13 @@ export function exportResults(run:string){
     'audit.json 保存评审采用的各组原文、支持位置和裁决。artifacts 内的作者原始交付可能含被隔离的额外格式修改，应以 audit.json 为准。\n'+
     '该包未包含模型请求上下文、会话标识、可执行依赖或完整产品代码。独立重放请使用项目内 experiments/knowledge-bench。\n'));
 
+  if(entries.has('change-protocol.json')&&entries.has('delivery.csv')){
+    entries.set('check_results.py',readFileSync(join(root,'scripts/check_results.py')));
+    entries.set('ABOUT.txt',Buffer.from(entries.get('ABOUT.txt')!.toString()+
+      '运行 python3 check_results.py '+run+'-results.zip 可在本地复算指标。delivery.csv 逐行对应结构化交付与隔离结果。README.md 提供编译、普通复查、定向复查三个阶段可用的 Markdown 预览入口。\n'));
+    if(entries.has('calibration.md'))entries.set('calibration.md',Buffer.from(entries.get('calibration.md')!.toString()
+      .replace(/\(\.\.\/[^)]+\/reference\.json\)/g,'(reference.json)').replace(/\[([^\]]+)\]\(\.\.\/[^)]+\)/g,'$1')));
+  }
   const packages=new Map([['results',entries]]);
   const independent=join(out,'independent'),manifest=join(independent,'manifest.json');
   if(existsSync(manifest)){

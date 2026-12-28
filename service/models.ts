@@ -63,7 +63,7 @@ export async function complete(connection:Model,key:string,messages:Message[],to
   const signal=AbortSignal.timeout(connection.timeout*1000);
   try {
     const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
-      body:JSON.stringify({model:connection.model,messages,tools,stream:false})});
+      body:JSON.stringify({model:connection.model,messages,...tools.length&&{tools},stream:false})});
     if(!response.ok) {
       await response.body?.cancel();
       const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',

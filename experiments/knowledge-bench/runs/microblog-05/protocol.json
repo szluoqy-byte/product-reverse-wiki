@@ -1,0 +1,278 @@
+{
+  "format": "product-knowledge-comparison.v1",
+  "target": "固定的全部生产源码，中文产品现状，不指定流程，不含新需求、历史用例、测试设计及部署判断。仅静态可证范围。",
+  "mode": "same-host-workflow",
+  "model": "gpt-5.6-luna",
+  "effort": "medium",
+  "provider": "codex-exec-json",
+  "budget": {
+    "normalCalls": 5,
+    "maxCalls": 6,
+    "totalTokens": 460000,
+    "outputTokens": 56000,
+    "targets": [
+      3000,
+      3800,
+      3800,
+      3800,
+      3200
+    ],
+    "repairTarget": 1800,
+    "comment": "相同上限，每组计划、三次分段交付、一次自查修订。公共计划不评分，方法规范计费。可有一次纯格式校正，不得补充事实。CLI 在完成一轮后报告真实用量。毛量含缓存输入和所有输出，推理已在输出内。发起前估算余量，超额整轮隔离标记，不加预算，不有选择地保留。用量未知不声明等预算。"
+  },
+  "references": {
+    "perAxis": 10,
+    "axes": [
+      "breadth",
+      "depth"
+    ],
+    "stage": "独立于作者的模型上下文先出题，另一个上下文逐题读源码核对。每个维度广度、深度各十项。每项须有明确条件和原文范围，等义即可，错漏或重复可在封存前修正。"
+  },
+  "dimensions": [
+    [
+      "能力与入口",
+      "独立目标和可用渠道",
+      "入口可见性、不同选项或同一目标多个途径的差异"
+    ],
+    [
+      "适用条件与数据来源",
+      "主体、前置对象、环境开关、输入出处",
+      "前态、组合条件、身份和跨步骤数据的真实来源"
+    ],
+    [
+      "业务对象与状态",
+      "对象身份、用途、归属、状态",
+      "表示差异、身份约束、状态迁移或保留条件"
+    ],
+    [
+      "字段与规则",
+      "字段、业务约束、默认和计算",
+      "边界、组合、例外、回退、在哪一侧生效"
+    ],
+    [
+      "行为与反馈",
+      "用户动作或系统事件及可见结果",
+      "具体分支、何时何处可见、失败与异步结果"
+    ],
+    [
+      "跨功能关系",
+      "某个功能对另一个功能或对象有方向的影响",
+      "触发条件、跨对象传播、消费者及不生效分支"
+    ],
+    [
+      "接口与系统协作",
+      "系统边界上的调用、接收、传递",
+      "两端参数映射、结果如何使用、受理与完成"
+    ],
+    [
+      "端到端旅程",
+      "有起点、真实交接和自然结果的操作链",
+      "多步身份与数据交接、条件出口、异常分支与最终范围"
+    ]
+  ],
+  "assessment": {
+    "isolation": "各调用使用独立空目录和 ephemeral 会话，禁用外部工具，输入为冻结文本。作者不可读题、互读或接触分数。冻结四组产物后匿名化，批次独立随机排序。评委不知道组别或希望的胜者，但原文风格可能保留。所有角色使用同模型独立上下文。",
+    "content": "不按本项目 Schema 或原始章节计分。先隐藏引文，全文检索任意位置的等义事实，保留对象、前后文、显式链接与步骤。不替作者补关键连接。H=所有必要要素正确，P=部分正确但缺要素，M=无可用描述，X=关键矛盾。H/全部参照为严格命中率。两次独立判读，标签不同另评裁决，不使用强制引证作为命中条件。",
+    "trace": "取最终 H 对应的原始陈述，单独评估自带引文对所需事实是否充分。直接引文充分且命中/同一参照总数。无定位、越界、只在别处有证据不能补引。",
+    "precision": "额外从各组产物本身分层选取核验单位。按陈述主要内容重新归类，排除标题、格式或工具说明。每维最多 8 条，按已登记种子的摘要排序抽取，不足按实际分母。独立回源核对原文，充分正确、部分正确、错误、无法核实分列。严格准确率为充分正确/样本。多事实单位全部成立才记充分。两次判读与分歧裁决。",
+    "accuracyPerDimension": 8,
+    "seed": "neutral-eight-v1-20261227",
+    "aggregation": "八维各列 n、严格广度、严格深度、准确性、直接引文和原文定位。主指标为八维等权广度、深度。输出准确性以维度等权及原始分母并列。按共同参照给出配对的独占命中与差值。每产品一次，仅作描述，不作显著性或行业泛化判断。",
+    "failures": "不可解析、超预算、不可用和未完成各自注明。修正仅限通用传输与校验错误，保留原文及差异，禁止读评审补写。评分与输入准备单独计量。"
+  },
+  "calibration": {
+    "mode": "compact-01",
+    "reason": "使用已校准的写作目标和格式说明。新项目独立编制参照、制定计划并计分，禁止复用其他项目的结果。",
+    "changes": {
+      "write": "\n统一长度控制。单批务必在当轮目标以内完成，中文混合文档以约三千汉字或等价篇幅为参考，英文、标点、结构、表格和引用也占 Token。先为整个产品和本批核心事实预留篇幅。不要重复已写内容或文件框架，不确定是否超限时提前收束。完整而精炼。正式引文请逐个核准起止行，不要超过实际文件末行。若有记录级和子项级两层定位，二者都按各自规范填写，不能互相代替。\n对纯文本，每条实质段落带紧邻的非空证据。对 JSONL，除旅程例外，每一条外层数组的第 3 项必须非空，内部如有子项证据不能替代外层证据。只使用方法要求的交付类型。",
+      "review": "\n统一长度控制。单批务必在当轮目标以内完成，中文混合文档以约三千汉字或等价篇幅为参考，英文、标点、结构、表格和引用也占 Token。先为整个产品和本批核心事实预留篇幅。不要重复已写内容或文件框架，不确定是否超限时提前收束。完整而精炼。正式引文请逐个核准起止行，不要超过实际文件末行。若有记录级和子项级两层定位，二者都按各自规范填写，不能互相代替。\n仅返回必要的少量修改，最长不能超过本轮目标。若发现多项同类缺陷，先抓重要的错漏，不要重写整篇。"
+    },
+    "script": {
+      "lib/calibration.ts": "aa1a4f034f7f1274507236e68a174fe3b7d67ea2d4208090b73a5d15cdb05565"
+    }
+  },
+  "paired": {
+    "name": "paired-authoring.v1",
+    "comparison": [
+      "plain",
+      "reverse",
+      "codewiki",
+      "product"
+    ],
+    "effects": [
+      [
+        "free",
+        "draft",
+        "同一通用计划下改用轻量作者协议，另一次写作抽样，含提示与采样差异"
+      ],
+      [
+        "draft",
+        "structure",
+        "相同短句编译前后，检验编译损失。内容相同的盲评差值仅作评委波动参考"
+      ],
+      [
+        "free",
+        "structure",
+        "轻量协议和程序编译的联合差异"
+      ],
+      [
+        "structure",
+        "ordinary",
+        "增加普通复查，含额外调用"
+      ],
+      [
+        "structure",
+        "product",
+        "增加定向复查，含额外调用"
+      ],
+      [
+        "ordinary",
+        "product",
+        "同一首稿、相同追加预算，仅增加源码和首稿触发的定向线索"
+      ],
+      [
+        "free",
+        "plain",
+        "自由首稿增加普通复查"
+      ],
+      [
+        "plain",
+        "product",
+        "完整工作流之差，不能归于某个组件"
+      ],
+      [
+        "indexed",
+        "product",
+        "同一交付额外阅读未建立完整实体关联的独立陈述"
+      ]
+    ],
+    "scoring": "沿用源实验封存参照、双评及裁决口径。原文按事实逐行盲评，先遮引文，定位另评。程序不补事实，编译后只计可构建的行，交付清单须逐条绑定原生记录和证据。不按结构或条目数量得分。若无可用能力则标记失败，仅另列候选成绩。",
+    "precision": "每维最多八个实质单元，按预定种子抽样，逐维给分母。另核对复查实际变动的行与共同证据差异，作敏感性分析，主分不变。",
+    "interpretation": "固定同产品一次样本。沿用题库仅供回归比较。作者及诊断不可读题库、外部判读或其他方法文档，共享仅限登记步骤。报告固定双票交集与并集、共同题独占命中、对外事实子集及评委波动。结果不能直接推广。",
+    "carry": {
+      "source": "microblog-03",
+      "registration": "b69c5f6b86265f3241daf163cfc7bf9f685bb44dba3a5c553732390939a36b13",
+      "outputs": "338868b7b16bd196ce4d014d5dcad2aaea6a8ddc7120b2501a6a36e8a6b9dc91",
+      "since": "2026-12-27T10:35:33.093Z",
+      "through": "2026-12-27T10:52:13.395Z",
+      "copied": {
+        "author-plain/part-1.meter.json": "3c64afc76a7fa50182730f66993b60df7562af33390657ac102d1414cb72dd9c",
+        "author-plain/part-1.txt": "748591dea7bcd0fc39cd5360249ed8dc74906481a2a3d342de2335f332f5e755",
+        "author-plain/part-2.meter.json": "bd974bba1e08307ce78fc6d9a5f2dc96345f26bed4138350b1213229ffaaf2f8",
+        "author-plain/part-2.txt": "c69e27d115d08093f0020873248628d602a57e28eabe82503fd3866333a99682",
+        "author-plain/part-3.meter.json": "d9eeb0928fbac2e7fd13f93d3beb12ee3976e515354704c20419d26a8f339ea0",
+        "author-plain/part-3.txt": "e349907752b99d9a982b5f4a838c82ce47f9e52d3810c229f5bf6dc1e8b29f7b",
+        "author-plain/plan.meter.json": "7a34f4cf1f36f085b5670d7c16fc9ce80d40d8ffcd14e54ecdfef152b3803825",
+        "author-plain/plan.txt": "9c3e34063ef8c8afeeb913e185e71a70672c4759ce4517f694fb8c21e410a915",
+        "author-plain/review.meter.json": "4c6756d6dc7277b7f891ee627017918dfb432168ab181b47a8b19795d14c0fe3",
+        "author-plain/review.txt": "2eb6b4b9328742fbce1291cb3a9284efdd701f8c35e6e5ae9a1d39ab735fda91",
+        "author-reverse/part-1.meter.json": "f263d6e585af3883917df7d862a6c41b555f469f6864f346a1b67466e873702a",
+        "author-reverse/part-1.txt": "c9bc5768bd254dc7dde3079c2c1dabdd820aaae4974a0837c524dcc81d2735b8",
+        "author-reverse/part-2.meter.json": "98ea48a8f51ff152f72f5fa27e4d87feb963fec62cd49a3fd26123d0cf3ebc1e",
+        "author-reverse/part-2.txt": "202f1c00080ce7890bd72b922496242f88d7ef57f3e7b21df278adc5e755c4d6",
+        "author-reverse/part-3.meter.json": "c8b9836ee5868a525bc998994c4ca8ba5208e71bb2b8af1d9edf1101e3cf1cd5",
+        "author-reverse/part-3.txt": "208cd1596b55c2122419b3b4f702e0067b4ac3d9616351d38a32e53a4278db51",
+        "author-reverse/plan.meter.json": "446cbbe8f711146d7f258ba80218bb119a0fc877a7a3cf2689e11ac3223d2c60",
+        "author-reverse/plan.txt": "f4defafd852ed2a4769150ba348dfccb48ee24dc320277f6f2d569d454ac5444",
+        "author-reverse/review.meter.json": "cf32bb4d05260d88b5646cb689b98d98d786a137fdae459d20c006790ede0164",
+        "author-reverse/review.txt": "b435ef17e3866c27d72ba889cf88c9ed8991e6ad21e426c4303a8646ec72b4c7",
+        "author-codewiki/part-1.meter.json": "91d3ed2c99cc07a57f273f02c789dde1aca659e12e91ecce97bb8f3d31e6a24a",
+        "author-codewiki/part-1.txt": "1a86b48706c8e55c912529b43a9bcca7b18a20842f6f19078ef646ecf3e380ac",
+        "author-codewiki/part-2.meter.json": "4db66c4f5a29541cbe622c5f2dc371d5b1abb3a969f38bd1e3b212efa70a3754",
+        "author-codewiki/part-2.txt": "023c837cf065d82ddc67424df6947a1ef22f9c44270d83813e7e8b50215d9791",
+        "author-codewiki/part-3.meter.json": "be78702a2905954f66ed7a5d94f515e1521dd83f0aa001881d6cf432ce65b956",
+        "author-codewiki/part-3.txt": "6da5f33184f609b0a0c0491856197a268a082c0a38f297ff1f971094dd5ef95d",
+        "author-codewiki/plan.meter.json": "bec5e3efafbaa741fef9371ea9dba9e1afa2758fda9a851681c13cbcc06331b9",
+        "author-codewiki/plan.txt": "3f3f94ad9163a5b13d4e985d0f82fbf22e004a9dd7075f892c5e1e44664e98eb",
+        "author-codewiki/review.meter.json": "95f3049583ae4d40f8620084a5e5b4ed6c873c8d243c462aec5a57dd49e989be",
+        "author-codewiki/review.txt": "c8bf0bee21cbb5053fbcee52dabfe0ca874c6fc48bbd1e757a613216e7e120f2",
+        "author-draft/part-1.meter.json": "2703494f8723f05d99855283a05d293356b59801d7940d0202d3aa05aa25a0b0",
+        "author-draft/part-1.txt": "ae4a8296f65072a4832df2a2893f9b23236f022f431366e7ae1d00df66647265",
+        "author-draft/part-2.meter.json": "802730d6f67293066240c55ccf7649ffdb04e0644eecab049eda97b81d7f20bd",
+        "author-draft/part-2.txt": "65877d6d6f7bd1936c3defd3a7a14dd9838b661ccfc0d49eaec67ab013525afa",
+        "author-draft/part-3.meter.json": "6b383d19bcd7c0c9da1a831f5bdfb4be37a5a97bb7104c2d2d9ceb8a747838e4",
+        "author-draft/part-3.txt": "6da2d4623a9e45de9ab0da5f21a1cf1c0a527fdac6dd8442683e2478da6812be"
+      },
+      "other": [
+        "author-ordinary/review.meter.json",
+        "author-product/review.meter.json"
+      ],
+      "isolated": {
+        "calls": 2,
+        "input": 112170,
+        "cached": 61336,
+        "output": 5520,
+        "reasoning": 2061,
+        "gross": 117690,
+        "uncached": 56354,
+        "seconds": 152.8
+      },
+      "reason": "三批合并后多数原稿无法进入严格索引。尚未启动判读。冻结旧结果和计量。仅修改通用事实绑定、歧义隔离和诊断，不换模型、产品、计划、对照、题目或短行首稿，两种复查全部重做。"
+    },
+    "host": "107775f1a036ceb81332747b0cf2c2447a8299fe766cd3448fd7b17abc2801b6",
+    "prior": "microblog-02",
+    "branches": {
+      "free": [
+        "plain/plan",
+        "plain/part-1",
+        "plain/part-2",
+        "plain/part-3"
+      ],
+      "draft": [
+        "plain/plan",
+        "draft/part-1",
+        "draft/part-2",
+        "draft/part-3"
+      ],
+      "structure": [
+        "plain/plan",
+        "draft/part-1",
+        "draft/part-2",
+        "draft/part-3"
+      ],
+      "ordinary": [
+        "plain/plan",
+        "draft/part-1",
+        "draft/part-2",
+        "draft/part-3",
+        "ordinary/review"
+      ],
+      "product": [
+        "plain/plan",
+        "draft/part-1",
+        "draft/part-2",
+        "draft/part-3",
+        "product/review"
+      ],
+      "indexed": [
+        "plain/plan",
+        "draft/part-1",
+        "draft/part-2",
+        "draft/part-3",
+        "product/review"
+      ]
+    },
+    "implementation": {
+      "lib/paired.ts": "fbd7bfb4a00b2230604d716bf6bf54348e4dd3fb8ec048f9500c423a8018bf4b",
+      "lib/carry.ts": "0a2629c78a4d0743671ea0a27181d31226e4c6cade7eeeb505a8c70de01c89ee",
+      "lib/checkpoints.ts": "5cf9ee04030390c16a2641912bb1908dd14375c2549e8c6bc67fcee3d7c08949",
+      "lib/calibration.ts": "aa1a4f034f7f1274507236e68a174fe3b7d67ea2d4208090b73a5d15cdb05565",
+      "lib/core.ts": "69f3b8c2c498b7a0068662cbacfde83e47a92a55a55fd813ccc041b3cc372c80",
+      "lib/runner.ts": "27e33cb520c4f77e0514f9a6b807063fca6e5b9f431b2873ab703e87624b3fdc",
+      "lib/extract.ts": "fb35c7b2d9f72eb3303f94554dfe398d7bbae4581be16e5e32da410e428f615e",
+      "lib/adapters.ts": "7c81050296b1873ddb31ccab399e3405aa9237093beb77e13dd5e68f2fd424aa",
+      "lib/blind.ts": "b173b9a5a51e98256f0df5a49200c737f7ce295a8b2c6be17d6165fb72b8fce6",
+      "lib/assessment.ts": "dc5e85a7a7bb0328f0322e04109da98548f1f1a7a953457f931d9c5ade481cc8",
+      "lib/panels.ts": "c8b3b60de650d1d3d9a500d56f8d01c16fbb184e481e08581aa9f9ddd681e9a8",
+      "lib/reviewer-repair.ts": "86fa4fa7f8cf344fcf757f462962344dc3605aa072397d45b873c57a8d6e4a9f",
+      "lib/format-guard.ts": "8f8c71809a692189895728f61c4b5130db8632268d6b6348bc6260d1395c9f37",
+      "lib/results.ts": "f59e1aee9ed6876a5c58e47f30ea5132fbafd66d28d895932688d63e7f3536fb",
+      "lib/limit.ts": "397dbd925f040c40555c096e4b8a697a5b6033d9c904734b9133620144ab1219",
+      "lib/failures.ts": "cc116d13d609b52c420a0ce801520536dc700b6ec3e12a6df1261e29c77fd0a3"
+    },
+    "generator": "c7c3ddd192d40e83f18bcfdc445cef62078cf8a40b03ddf6b1e35b24287d9ce7",
+    "gold": "3b115e2d9dfb1e8a2663175a9f345780bd1ffc80aad68dbbb927dc70acfdb422",
+    "scope": "e7c9c859794d54c6780de606d596ddba6d9adb905c2c1e3a06fd618057d994a3",
+    "guide": "1b4f4934fa436a9730280ce2271bb292f4a8ac4e0c943c1a8c8fabb2ec82862a"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-27T10:58:27.390Z",
+  "registration": "8a525d3901363c1ded420de2e60097fc2b221074360dfce4332e666e47be2286",
+  "format": "paired-robustness.v1",
+  "pairs": [
+    [
+      "free",
+      "structure"
+    ],
+    [
+      "draft",
+      "structure"
+    ],
+    [
+      "structure",
+      "ordinary"
+    ],
+    [
+      "structure",
+      "product"
+    ],
+    [
+      "ordinary",
+      "product"
+    ],
+    [
+      "plain",
+      "product"
+    ]
+  ],
+  "budget": {
+    "maxCalls": 38,
+    "totalTokens": 1500000,
+    "outputTokens": 96000
+  },
+  "scope": "先固定主评分。对预登记配对仅复核 H 与非 H 的分歧题，两次使用独立上下文，交换匿名左右文档与题序。两票仅在一致时计稳定增减。其余给最小与最大可能净增，不替换主分。原文和证据相同直接记净增零。",
+  "edits": "对正式方法与普通复查，比较各自复查前后的匿名正文，忽略编号、引文、纯排版和完全重复。覆盖所有归为产品事实且正文变动的去重行。复用已抽到的独立判读，其余遵循相同的回源双评和裁决。测改后整条陈述，不估未改文字之外的子句。删除不进入正确率。",
+  "caveats": "补充核查与主分使用同一模型。两票分歧上下界只覆盖这次复核的不一致，不是置信区间。相同标签题未重复审阅。",
+  "implementation": {
+    "lib/changes.ts": "ca9d12214917b80bf1f0aa863835ed4784a6bc0c3af1dab0b189ed3a1ece0fe7",
+    "lib/panels.ts": "c8b3b60de650d1d3d9a500d56f8d01c16fbb184e481e08581aa9f9ddd681e9a8",
+    "lib/blind.ts": "b173b9a5a51e98256f0df5a49200c737f7ce295a8b2c6be17d6165fb72b8fce6",
+    "lib/runner.ts": "27e33cb520c4f77e0514f9a6b807063fca6e5b9f431b2873ab703e87624b3fdc",
+    "lib/adapters.ts": "7c81050296b1873ddb31ccab399e3405aa9237093beb77e13dd5e68f2fd424aa"
+  }
+}

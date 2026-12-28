@@ -97,8 +97,11 @@ export interface Project {snapshot:Snapshot; sources:Record<string,SourceFiles>}
 // These records are validated by their protocol before entering a published bundle.
 export type Payload=Record<string,any>
 export type Ask=(focus:string,kind:string,subject:string,related:string[],question:string,extra?:Payload,priority?:number,also?:string[])=>void
+export interface ProductStatement {
+  id:string;type:string;body:string;record_ids:string[];evidence_ids:string[]
+}
 export interface Evidence {
-  build_id:string; origin:string; format:string; product?:{report:Payload; plan:Payload; origin:Payload; part_digests:Payload}
+  build_id:string; origin:string; format:string; product?:{report:Payload; plan:Payload; origin:Payload; part_digests:Payload; statements?:ProductStatement[]}
   semantic?:Payload; snapshot:Snapshot; evidence:Citation[]
 }
 export interface Generator {version:string;node:string;icu?:string;revision:string}
@@ -115,7 +118,7 @@ export interface Builder {
   k:Knowledge
   cite(repo:string,ref:SourceRef):string
   add<D extends Dimension>(dimension:D,id:string,fields:Omit<Rows[D],keyof Metadata>,refs:(string|null|undefined|false)[],gaps?:string[],basis?:string):Rows[D]
-  finish():{knowledge:Knowledge;evidence:Evidence}
+  finish(retained?:string[]):{knowledge:Knowledge;evidence:Evidence}
 }
 
 export type Page<T=Payload>={start:number;total:number;next_start:number|null;items:T[]}

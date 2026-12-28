@@ -7,6 +7,7 @@ import {applyCandidates} from './host.ts';
 import {applySemantic} from './semantic.ts';
 import {validateBundle} from './validate.ts';
 import {renderWiki} from './views.ts';
+import {bindStatements} from './statements.ts';
 import {contract} from './boundary.ts';
 
 const home=fileURLToPath(new URL('../',import.meta.url));
@@ -29,6 +30,7 @@ export function generator(root=home) {
 }
 
 export async function analyze(project:Project,buildId:string,candidates?:Payload):Promise<Analyzed> {
+  const notes=candidates?.format==='product.v1'?candidates.statements:undefined;
   let coverage:Record<string,Coverage>,semantic,product;
   if(candidates?.format==='product.v1') {
     const {mergeSuite}=await import('./product.ts');
@@ -71,7 +73,8 @@ export async function analyze(project:Project,buildId:string,candidates?:Payload
     if(legacy) bundle.k.gaps.push('包含 '+count+' 条宿主归纳记录。来源位置已核对，语义与覆盖范围需复核。');
   }
   if(!bundle.k.capabilities.length) throw Error('未提取到可用入口，请核对范围或通过 packet 和 --candidates 补充有依据的记录。');
-  const {knowledge,evidence}=bundle.finish();
+  const statements=notes!==undefined?bindStatements(project,bundle,notes):undefined;
+  const {knowledge,evidence}=bundle.finish(statements?.flatMap(x=>x.evidence_ids));
   if(semantic) evidence.semantic=semantic;
   for(const [key,report] of Object.entries(coverage)) {
     const used=evidence.evidence.filter(row=>row.repo===key);
@@ -84,7 +87,7 @@ export async function analyze(project:Project,buildId:string,candidates?:Payload
     const report:Payload=assess(knowledge,evidence,product,project);
     const {inspection}=await import('./inspection.ts');
     report.inspection=inspection(knowledge,evidence,product.origin,report,project,product.plan);
-    evidence.product={plan:product.plan,origin:product.origin,part_digests:product.part_digests,report};
+    evidence.product={plan:product.plan,origin:product.origin,part_digests:product.part_digests,report,...(statements&&{statements})};
     if(legacy&&report.follow_up.length) knowledge.gaps.push('有 '+report.follow_up.length+' 项结构检查提示，见覆盖与查漏。');
     validateBundle(knowledge,evidence,project);
   }

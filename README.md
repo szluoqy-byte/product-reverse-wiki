@@ -4,14 +4,22 @@
 
 **版本边界**　为新增需求设计测试时，固定使用这项变更之前的产品基线 V0。测试设计 Agent 读取新增需求、查询 V0 Wiki，并单独检索历史用例库。需求文本、历史用例和本次开发中的代码都不进入 V0。后续选定 V1 为新的产品基线时，再从 V1 代码构建对应版本的 Wiki，V0 仍可查询。
 
+算法迭代使用 [mall 三仓](experiments/knowledge-bench/MALL.md) 的 160 道题。运行 `pnpm bench mall-recall` 离线复算[同一份入库知识的两版 MCP 检索对照](experiments/knowledge-bench/runs/mall-12/README.md)，核对 531 项业务事实、整题保留率、返回量和 Token 用量。历史结果包括[入库重绑](experiments/knowledge-bench/runs/mall-11/README.md)、[知识归属](experiments/knowledge-bench/runs/mall-10/README.md)、[原稿提取](experiments/knowledge-bench/runs/mall-09/README.md)和[旧版评分](experiments/knowledge-bench/runs/mall-08/README.md)。
+
 **要解决的问题**　拿到一条新需求，测试人员应能迅速看清原有能力、找到可能被牵动的旧行为、复用已有操作流程，把设计精力用在真正变化和容易遗漏的地方。
+
+[短行业务事实、分批编译和定向查漏](docs/23-lightweight-knowledge.md) · [同首稿消融与四组对比协议](experiments/knowledge-bench/PAIRED.md) · [Microblog 四组复测](experiments/knowledge-bench/runs/microblog-05/README.md)
+
+### 默认知识生产引擎
+
+Web 全产品解析采用[通用 Agent 归纳](docs/24-production-engine.md)。按用户目标跨仓归纳，依据索引和正文引文提示复查可能遗漏的条件、反馈与交接，再把有出处的内容转换成现有知识格式，交付草稿供选择发布。查询仍使用已发布版本。结构转换使用原稿行号绑定出处，保留条件、反馈和跨功能交接。见 [mall 三仓同稿入库对比](experiments/knowledge-bench/runs/mall-05/README.md) 和 [上一轮提取、入库及 MCP 逐题验证](experiments/knowledge-bench/runs/mall-03/README.md)。
 
 ### 当前输出边界
 
 Wiki 回答谁在什么条件下能做什么，数据从哪里来、流向哪里，系统实际实现了哪些反馈，哪些环节证据不足。测试人员和测试设计 Agent 自行决定选样、覆盖、用例、断言与优先级。SDV、SIT、SVT 只影响查询顺序。
 
 - [八维 Schema 与查询](docs/05-wiki-schema.md) · [整改记录、验收和旧版处理](docs/17-knowledge-boundary.md) · [新版 Agent 提交说明](.agents/skills/reverse-product-knowledge/references/submission.md)
-- 新接入采用 `discovery.v3`、`semantic.v2`、`revision.v2`。模型服务和通用静态解析器生成 `product-wiki.v0.3`。旧版提交按原协议回放，读取时有旧版提示。未检查过语义的历史包不自动升级。
+- 旧流程和手工提交继续支持 `discovery.v3`、`semantic.v2`、`revision.v2`。模型服务和通用静态解析器生成 `product-wiki.v0.3`。旧版提交按原协议回放，读取时有旧版提示。未检查过语义的历史包不自动升级。
 
 安装依赖后，运行以下命令重放 [Petclinic 现有就诊流程的取证样例](examples/petclinic/system-knowledge.json)。首次缺少固定提交时会取得公开 Git 对象。脚本无需模型，只生成预览。输出中 `reader` 是离线阅读页，`wiki` 是 Markdown 入口。
 
@@ -66,7 +74,7 @@ pnpm start
 ### 历史实验与旧版回放
 
 - `pnpm verify:history` 只读检查当前知识库和 `out/` 归档，包括 v0.2、v0.3 的正文、证据、页面以及离线阅读数据。
-- `pnpm verify:bench` 使用本地私有调用记录及已缓存的源码和方法复核 [Microblog 对照实验](experiments/knowledge-bench/README.md)。用 `pnpm bench replay microblog-02` 可从已记录的评审响应重放评分。这两个操作均不调用模型。
+- `pnpm verify:bench` 使用本地私有调用记录及已缓存的源码和方法复核 [Microblog 对照实验](experiments/knowledge-bench/README.md)。用 `pnpm bench replay microblog-02` 可从已记录的评审响应重放评分。这两个操作均不调用模型。轻量提取复测的本地复核命令为 `pnpm bench:paired verify microblog-05`，可分享结果包可用 `python3 experiments/knowledge-bench/scripts/check_results.py out/comparison/microblog-05/microblog-05-results.zip` 独立验算。
 
 v0.8 对 [Easy!Appointments](examples/appointments/README.md) 的 1,002 份生产文件做全产品逆向，未指定业务场景。自主复查前后严格命中 466 → 517 / 687。适用条件 24 → 41 / 45，跨功能关联 13 → 32 / 45。能力仍为 99 / 213，状态变化与保留的增量声明仅 2 / 12 获充分支持。完整结果见[八维评审](docs/13-action-evidence.md#八维结果)。
 

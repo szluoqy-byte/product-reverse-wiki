@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>mall 三仓 · 产品知识对照</title>
+<style>
+:root{--ink:#172f36;--dim:#536871;--line:#d8e0e0;--accent:#00685d;--pos:#dff4ef;--warn:#9d401b;--neg:#fcece4}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:32px}h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:.02em}h2{font-size:20px;margin-bottom:12px}h3{font-size:16px}p{color:var(--dim);margin:8px 0}
+header{border-radius:14px;padding:26px;background:#142f3b;color:white}header p{color:#c4dcdf}header small{font-weight:700;color:#82dacb;letter-spacing:.12em}
+#values{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}#values strong{display:block;color:white;font-size:27px}#values div{font-size:13px;color:#c4dcdf}
+section{border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:22px 24px;background:white;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}label,.note,footer{font-size:13px;color:var(--dim)}
+input,select,button{border-radius:6px;border:1px solid #b6c6c7;background:white;font:inherit;color:var(--ink);padding:7px 10px;max-width:100%}
+select,button{cursor:pointer}label select{margin-left:7px;font-size:14px}button:hover{color:var(--accent);background:var(--pos)}
+:focus-visible{outline:3px solid #3d95c8;outline-offset:2px}
+.scroll{overflow:auto}table{width:100%;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}
+th,td{border-bottom:1px solid #e5ebea;padding:9px 11px}th{background:#f0f4f3;color:var(--dim);font-size:13px}
+td:first-child,th:first-child{position:sticky;left:0;background:white;text-align:left}th:first-child{background:#f0f4f3}
+tr.own td,td.own,th.own{background:#eaf6f4;font-weight:680}tr:last-child td{border-bottom:0}
+.up{color:var(--accent);font-weight:650}.down{color:var(--warn);font-weight:650}
+.axis{border:0;padding:0 3px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+details{margin-top:10px;padding:10px 0}summary{cursor:pointer;color:var(--accent);font-weight:650}
+#filterBar{margin-bottom:16px}.layout{display:grid;grid-template-columns:247px minmax(0,1fr);gap:18px}
+nav{max-height:630px;overflow:auto}nav button{display:block;width:100%;border:0;text-align:left;margin-bottom:4px;font-size:14px}
+nav small{display:block;color:var(--dim)}nav button[aria-current=true]{background:#d6eee9}
+article{min-width:0}article p{font-size:14px}article table{text-align:center}
+article td,article th{padding:7px 5px}article td:first-child{white-space:normal;min-width:170px;max-width:250px;font-size:14px}
+.mark{border:0;min-width:36px;padding:5px 6px;font-weight:650;background:#edf1f1;color:#536871}.H{background:var(--pos);color:var(--accent)}.X,.U{color:var(--warn);background:var(--neg)}
+.mark[aria-pressed=true]{box-shadow:inset 0 0 0 2px #0d594e}
+#evidence{padding:16px;margin-top:14px;background:#f5f8f8;border-radius:10px;overflow-wrap:anywhere;font-size:14px}
+#evidence pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:#273e45}
+.material{max-height:370px;overflow:auto;overflow-wrap:anywhere;font-size:14px}.material div{padding:9px 0;border-bottom:1px solid var(--line)}
+.material b{display:block;color:var(--dim)}.lookup{margin-top:10px;width:min(100%,380px)}
+a{color:var(--accent);margin-right:10px;display:inline-block}footer{padding:18px 4px}#count{margin-left:auto}
+@media(max-width:760px){main{padding:12px}h1{font-size:24px}h2{font-size:18px}section,header{padding:16px}#values{gap:10px 18px}#values div{width:45%}#values strong{font-size:22px}.layout{grid-template-columns:1fr}nav{max-height:155px}th,td{padding:8px}article td:first-child{min-width:117px}input{width:100%}}
+#ownerRows{max-height:510px;overflow:auto}
+#ownerRows table{width:100%;min-width:650px;table-layout:fixed}
+#ownerRows th:first-child{width:38%}
+#ownerRows th,#ownerRows td{text-align:left;white-space:normal;vertical-align:top;overflow-wrap:anywhere}
+#ownerRows td{font-size:14px}
+#ownerRows .flag{border-radius:5px;display:inline-block;font-weight:600;padding:0 6px;margin-bottom:3px}
+#ownerRows summary{line-height:1.55;margin:7px 0}
+#ownerRows small{color:var(--dim)}
+#ownerRows td details{border-top:1px solid var(--line)}
+#ownerCount{margin-left:auto}
+</style></head><body><main>
+<header><small>MALL　/　知识评审 09</small><h1>三仓产品知识对照</h1>
+<p>同一份源码，三个外部对照，两版原稿。按题内业务事实核对产品行为与读取结果。</p>
+<div id="values" aria-live="polite"></div></header>
+<section id="targets" hidden><h2>全量目标</h2><div class="scroll" id="goalTable"></div>
+<p class="note">三个指标各用自己的分母。下方范围筛选只影响知识覆盖和逐题结果。归属材料完全相同时沿用上版原票，变化项重新盲评。</p></section>
+<section><div class="row">
+<label>范围<select id="scope"><option value="">全部八维</option><option>产品行为</option><option value="focus">字段、反馈与旅程</option><option>协作契约</option><option>环境依赖</option></select></label>
+<label>层次<select id="kind"><option value="">全部层次</option><option>广度</option><option>深度</option></select></label>
+<label><span id="baseLabel">新版原稿对比</span><select id="base"></select></label>
+</div><p class="note">题均覆盖先按题计算有证据的事实比例，再对题等权平均。差值以百分点计。完整题要求每项均命中。“字段、反馈与旅程”单列本轮关注的三个维度，属于补充分析。</p>
+<div class="scroll" id="top"></div>
+<details><summary>查看本次及历史 Token 用量</summary><div class="scroll" id="usage"></div>
+<p class="note">仅计完成请求。输入含缓存，输出含推理。评审用量不计入原稿成本。转换只计最终稿，检索无需模型。切换题目范围不改变成本。</p></details></section>
+<section><h2>各维度覆盖率</h2><div class="scroll" id="axes"></div><p class="note">点击维度名定位到逐题证据。各组均为原稿全文，两项开源方案采用同一宿主上的工作流适配。</p></section>
+<section><h2>知识传递</h2><div class="scroll" id="flow"></div><p class="note">保留率只计算两端都命中的同一项。库内读入全部陈述，MCP 仅读取该题实际返回。两版共用相同查询词和阅读次数限制。</p>
+<p class="down">新版预览中有原文绑定到错误对象的情况，且未建成独立旅程记录。知识覆盖得分不代表目录归属正确。可在下方展开各组材料核对。</p></section>
+<section id="assignments" hidden><h2>同一句原稿落到了哪里</h2>
+<p class="note">归属由原句和实际挂载位置独立盲评。每个版本的全部已挂载陈述作分母，同一原句可能挂载多条。原句合格要求至少挂载一条且全部有据。此处显示固定全量，不受上面的题目筛选影响。</p>
+<div id="ownerSummary" class="scroll"></div>
+<div class="row" style="margin:16px 0">
+<label>原句筛选<select id="ownerFilter"><option value="changed">归属结论改变</option><option value="fixed">修复为全对</option><option value="remaining">新版仍有错配</option><option value="lost">新版未挂载</option><option value="all">全部原句</option></select></label>
+<input type="search" id="ownerSearch" placeholder="原句关键词或 #行号" aria-label="搜索原句"><span id="ownerCount" class="note"></span></div>
+<div id="ownerRows" class="scroll"></div></section>
+<section id="questions"><h2>从得分回到原文</h2>
+<div id="filterBar" class="row"><select id="dimension" aria-label="维度"></select>
+<select id="filter" aria-label="分差"><option value="">全部题目</option><option value="gain">原稿得分上升</option><option value="loss">原稿得分下降</option><option value="storage">入库有失分项</option><option value="mcp">MCP 有失分项</option><option value="uncertain">原稿初评分歧</option></select>
+<input type="search" id="search" placeholder="题号、题面或事实" aria-label="搜索"><button id="reset">重置</button><span id="count" class="note"></span></div>
+<div class="layout"><nav id="list" aria-label="题目列表"></nav><article id="item"></article></div>
+</section><footer>同一模型在隔离会话中双评，分歧项用第三票裁决。证据支持情况不能代替全库准确率。源码链接指向固定版本，访问时需要网络。</footer>
+</main>
+<script id="input" type="application/json">AUTHOR_DATA</script>
+<script>
+const el=id=>document.getElementById(id)
+const {questions,docs,cost,labels,ownership,accounting,edition,affected=[]}=JSON.parse(el('input').textContent)
+const all=Object.keys(labels),authors=all.filter(k=>['plain','codewiki','reverse','prior','raw'].includes(k))
+const recall=edition===12
+const subject=ownership||recall?'current':'raw'
+if(recall){
+ document.querySelector('header small').textContent='MALL　/　知识评审 12'
+ document.querySelector('header h1').textContent='同一份入库知识，两版 MCP 检索'
+ document.querySelector('header p').textContent='补充验证。原批次未能产出完整结果。'+affected.length+' 题因连续缺题序，仅将第一票改为每批 5 题重评。其余有效票沿用，判分与裁决规则固定。'
+ el('baseLabel').textContent='新版 MCP 对比'
+ el('targets').querySelector('.note').textContent='保留率只取入库完整题。补全和新增失分也只统计这批题。全量指标不受下方筛选影响。'
+ el('top').parentElement.querySelector('details p').textContent='两版共用原稿和入库，检索不调用模型。评审用量单列。输入含缓存，输出含推理。'
+ el('axes').nextElementSibling.textContent='通用 Agent 和两项开源适配均评全文。MCP 只评本题返回。点击维度查看证据。'
+ el('flow').parentElement.querySelector('.down').textContent='检索词相似和同文件提示只供定位。静态知识中的状态码、入口和结果仍须核对适用条件。'
+ el('top').previousElementSibling.textContent='先按题计算得到支持的事实比例，再对题等权平均。完整题要求每项均命中。深度只取深度题。各组全文和两版 MCP 可以分别比较。'
+ const focus=el('scope').querySelector('option[value=focus]')
+ focus.textContent='对象、状态与行为反馈'
+ el('scope').add(new Option('原批次双评题','regular'))
+ el('scope').add(new Option('小批补评题','supplement'))
+ const filter=el('filter')
+ for(const o of filter.options)o.text=o.text.replace('原稿','MCP')
+ for(const [name,key] of [['上版未保留的完整题','oldMiss'],['本轮补全','restored'],['新增失分','dropped'],['仍未补全','remaining']])
+   filter.add(new Option(name,key))
+}
+if(ownership){
+ document.querySelector('header small').textContent='MALL　/　知识评审 '+(edition||10)
+ document.querySelector('header h1').textContent='同一份原稿，两版入库结果'
+ document.querySelector('header p').textContent='检索与评分规则固定。逐题查看测试人员能读到的知识，再核对原句的挂载位置。'
+ el('baseLabel').textContent='新版 MCP 对比'
+ el('top').parentElement.querySelector('details p').textContent=edition===11?'输入含缓存，输出含推理。每版成品计共用原稿和本版入库。归属核对包含沿用和新调用，两者分别计入入库。评审单列。':'输入含缓存，输出含推理。每版成品计共用原稿和本版入库。入库子项有重叠，归属核对已计入本次新调用。试跑及评审单列。'
+ el('axes').nextElementSibling.textContent='通用 Agent 与两项开源工作流为全文材料，均由相同宿主运行。MCP 只计实际回复。点击维度查看逐题引文。'
+ el('flow').parentElement.querySelector('.down').textContent='能从正文答出来与挂载正确分别计量。下方可核对实际记录、各次归属判读和未挂载的原句。'
+ for(const option of el('filter').options)option.text=option.text.replace('原稿','MCP')
+}
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const group=(q,k)=>q.stages[k],hit=v=>v.status==='H',full=(q,k)=>group(q,k).every(hit)
+const hits=(q,k)=>group(q,k).filter(hit).length,frac=(q,k)=>hits(q,k)/q.item.atoms.length
+const sum=(xs,fn)=>xs.reduce((n,x)=>n+fn(x),0)
+const mean=(xs,k)=>xs.length?sum(xs,x=>frac(x,k))/xs.length:null
+const pct=v=>v==null?'—':(100*v).toFixed(2)+'%'
+const num=v=>v.toLocaleString('en-US')
+const diff=(v,b)=>v==null||b==null?'—':'<span class="'+(v>b?'up':v<b?'down':'')+'">'+(v>b?'+':'')+(100*(v-b)).toFixed(2)+'</span>'
+const opt=(val,label)=>'<option value="'+escapeText(val)+'">'+escapeText(label)+'</option>'
+if(edition===11||recall){
+ el('targets').hidden=false
+ const paired=(a,b,atom)=>{
+  const hitsAt=k=>questions.flatMap(q=>atom?q.stages[k].map(hit):[full(q,k)])
+  const left=hitsAt(a),right=hitsAt(b)
+  return [left.filter((x,i)=>x&&right[i]).length,left.filter(Boolean).length]
+ }
+ const owner=k=>[ownership[k].all.H,ownership[k].all.n]
+ const rate=([h,n])=>n?h/n:null
+ const show=v=>v.join('/')+'　'+pct(rate(v))
+ const goals=recall?[
+  ['入库到 MCP 的整题保留率',.85,paired('stored','priorMcp',false),paired('stored','current',false)]
+ ]:[['挂载陈述归属准确率',.98,owner('before'),owner('after')],
+  ['原稿到入库的事实保留率',.97,paired('raw','priorStored',true),paired('raw','stored',true)],
+  ['入库到 MCP 的整题保留率',.85,paired('priorStored','priorMcp',false),paired('stored','current',false)]]
+ el('goalTable').innerHTML=table(['指标','目标','上版','新版','变化 · 百分点','结果'],goals.map(([name,limit,a,b])=>[
+   name,pct(limit),show(a),show(b),diff(rate(b),rate(a)),rate(b)>=limit?'<span class="up">达标</span>':'<span class="down">未达标</span>'
+ ]))
+}
+const axes=Array.from(new Set(questions.map(x=>x.item.axis)))
+if(recall){
+ const included=questions.filter(q=>full(q,'stored'))
+ const kept=included.filter(q=>full(q,'priorMcp'))
+ const wins=included.filter(q=>!full(q,'priorMcp')&&full(q,'current'))
+ const losses=kept.filter(q=>!full(q,'current'))
+ el('targets').querySelector('.note').prepend('上版未保留 '+(included.length-kept.length)+' 题，本轮补全 '+wins.length+' 题，新增失分 '+losses.length+' 题。')
+}
+el('base').innerHTML=(recall?['priorMcp','stored','raw','plain','codewiki','reverse']:ownership?['priorMcp','stored','priorStored','raw',...authors.slice(0,-1)]:authors.slice(0,4)).map(k=>opt(k,labels[k])).join('')
+el('dimension').innerHTML=opt('','全部维度')+axes.map(a=>opt(a,a)).join('')
+function table(head,rows,own=-1,col=-1){
+ const tr=(row,tag,i)=>'<tr class="'+(tag==='td'&&i===own?'own':'')+'">'+row.map((v,j)=>'<'+tag+(j===col?' class="own"':'')+'>'+v+'</'+tag+'>').join('')+'</tr>'
+ return '<table><thead>'+tr(head,'th',0)+'</thead><tbody>'+rows.map((r,i)=>tr(r,'td',i)).join('')+'</tbody></table>'
+}
+el('usage').innerHTML=table(['阶段','调用','输入','含缓存','输出','含推理','总 Token'],(accounting?Object.keys(accounting):[...authors,'priorMapping','mapping','assessment']).map(k=>{
+ const c=cost[k]
+ return [accounting?.[k]||labels[k]||{priorMapping:'上版转换',mapping:'新版转换',assessment:'本次评审'}[k],...[c.calls,c.input,c.cached,c.output,c.reasoning,c.gross].map(num)]
+ }),recall?6:ownership?5:4)
+if(ownership){
+ el('assignments').hidden=false
+ const sides=['before','after']
+ const part=(hit,n)=>hit+'/'+n+'　'+pct(n?hit/n:null)
+ el('ownerSummary').innerHTML=table(['入库版本','归属准确','其中逐字入库','明确错配','未决','原句全对','未挂载原句'],sides.map((key,i)=>{
+   const {all:a,direct:d,sources:s}=ownership[key]
+   return [i?'新版':'上版',part(a.H,a.n),part(d.H,d.n),a.X,a.U,part(s.H,s.n),s.M]
+ }),1)
+ const byLine=new Map(docs.raw.map(r=>[r.n,r.body]))
+ const flag=code=>'<span class="flag '+code+'">'+({H:'有据',X:'错配',U:'未决',M:'未挂载'})[code]+'</span>'
+ const record=(side,i)=>{
+  const x=ownership[side].lines[i],paper=ownership.cards[side]
+  return flag(x.status)+x.rows.map(n=>{
+   const row=paper.rows[n-1],card=paper.contents[row.key],vote=ownership.grades[row.key]
+   return '<details><summary>'+escapeText(card.owner.join(' / '))+'</summary><small>入库行 '+n+' · '+vote.votes.join(' / ')+'</small><div>'+flag(vote.status)+' '+escapeText(card.claim)+'</div></details>'
+  }).join('')
+ }
+ function renderOwners(){
+   const term=el('ownerSearch').value.trim().toLowerCase(),filter=el('ownerFilter').value,subset=[]
+   ownership.before.lines.forEach(({n,status:a},i)=>{
+     const b=ownership.after.lines[i].status,body=byLine.get(n)||''
+     if(!({changed:a!==b,fixed:a!=='H'&&b==='H',remaining:b==='X',lost:b==='M',all:true})[filter])return
+     if(/^#\d+$/.test(term)?n!==+term.slice(1):!body.toLowerCase().includes(term))return
+     subset.push(['<small>原稿行 '+n+'</small><br>'+escapeText(body),...sides.map(key=>record(key,i))])
+   })
+   el('ownerCount').textContent=subset.length+' 句'
+   el('ownerRows').innerHTML=subset.length?table(['原句','上版挂载','新版挂载'],subset):'没有符合条件的原句。'
+   el('ownerRows').scrollTop=0
+ }
+ el('ownerFilter').onchange=el('ownerSearch').oninput=renderOwners
+ renderOwners()
+}
+let scope=questions,active,base='plain'
+function refresh(){
+ base=el('base').value
+ const region=el('scope').value,kind=el('kind').value
+ const within=item=>region==='regular'?!affected.includes(item.id):region==='supplement'?affected.includes(item.id):region==='focus'?(recall?['业务对象与状态','行为与反馈']:['字段与规则','行为与反馈','端到端旅程']).includes(item.axis):!region||item.scope===region
+ scope=questions.filter(q=>within(q.item)&&(!kind||q.item.kind===kind))
+ const current=mean(scope,subject),old=mean(scope,base),points=scope.length?100*(current-old):0
+ const stat=(v,t)=>'<div><strong>'+v+'</strong>'+t+'</div>'
+ el('values').innerHTML=stat(pct(current),labels[subject]+' 覆盖')+stat(scope.length?(points>0?'+':'')+points.toFixed(2):'—','相比'+labels[base]+' · 百分点')+
+  (ownership||recall?stat(pct(mean(scope,'stored')),recall?'共用入库覆盖':'新版入库覆盖'):stat(pct(mean(scope,'current')),'新版 MCP 覆盖'))+stat(scope.length+' / '+sum(scope,q=>q.item.atoms.length),'题目 / 题内事实')
+ el('top').innerHTML=table(['全文材料','题均覆盖','完整题','事实命中','广度题','深度题','原稿 Token'],authors.map(k=>[
+  labels[k],pct(mean(scope,k)),scope.filter(q=>full(q,k)).length,sum(scope,q=>hits(q,k)),...['广度','深度'].map(t=>pct(mean(scope.filter(q=>q.item.kind===t),k))),num(cost[k].gross)
+ ]),authors.length-1)
+ const columns=ownership||recall?all:authors
+ const dims=axes.filter(a=>scope.some(q=>q.item.axis===a))
+ el('axes').innerHTML=table(['维度','题数',...columns.map(k=>labels[k]),'较'+labels[base]],dims.map(a=>{
+  const xs=scope.filter(q=>q.item.axis===a)
+  return ['<button class="axis" data-axis="'+escapeText(a)+'">'+escapeText(a)+'</button>',xs.length,...columns.map(k=>pct(mean(xs,k))),diff(mean(xs,subject),mean(xs,base))]
+ }),-1,columns.length+1)
+ const kept=(a,b,atom)=>{
+  const x=scope.flatMap(q=>atom?q.stages[a].map(hit):[full(q,a)]),y=scope.flatMap(q=>atom?q.stages[b].map(hit):[full(q,b)])
+  const n=x.filter(Boolean).length,common=x.filter((v,i)=>v&&y[i]).length
+  return n?common+'/'+n+'　'+pct(common/n):'—'
+ }
+ el('flow').innerHTML=table(['环节','题均覆盖','完整题','相对上游事实保留','相对上游整题保留'],(recall?[['raw'],['stored','raw'],['priorMcp','stored'],['current','stored']]:[
+  [ownership?'raw':'prior'],['priorStored',ownership?'raw':'prior'],['priorMcp','priorStored'],...(ownership?[]:[['raw']]),['stored','raw'],['current','stored']
+ ]).map(([k,a])=>[labels[k],pct(mean(scope,k)),scope.filter(q=>full(q,k)).length,a?kept(a,k,true):'—',a?kept(a,k,false):'—']),recall?3:ownership?4:5)
+ renderList()
+}
+const lost=(q,a,b)=>q.stages[a].some((v,i)=>hit(v)&&!hit(q.stages[b][i]))
+function renderList(){
+ const type=el('filter').value,axis=el('dimension').value,term=el('search').value.trim().toLowerCase()
+ const xs=scope.filter(q=>{
+   const t=q.item
+   if(axis&&t.axis!==axis||term&&![t.id,t.q,...t.atoms].join(' ').toLowerCase().includes(term))return false
+   return !type||({gain:frac(q,subject)>frac(q,base),loss:frac(q,subject)<frac(q,base),
+     oldMiss:recall&&full(q,'stored')&&!full(q,'priorMcp'),
+     restored:recall&&full(q,'stored')&&!full(q,'priorMcp')&&full(q,'current'),
+     dropped:recall&&full(q,'stored')&&full(q,'priorMcp')&&!full(q,'current'),
+     remaining:recall&&full(q,'stored')&&!full(q,'priorMcp')&&!full(q,'current'),
+     storage:lost(q,'raw','stored'),mcp:lost(q,'stored','current'),uncertain:q.stages[subject].some(v=>v.votes.length===3)})[type]
+ })
+ if(!xs.includes(active))active=xs[0]
+ el('count').textContent=xs.length+' 题'
+ el('list').innerHTML=xs.map(x=>'<button data-id="'+escapeText(x.item.id)+'" aria-current="'+(x===active)+'"><small>'+escapeText(x.item.id)+'　'+hits(x,base)+' → '+hits(x,subject)+' / '+x.item.atoms.length+'</small>'+escapeText(x.item.q)+'</button>').join('')
+ if(!active){el('item').textContent='没有符合筛选条件的题目。';return}
+ const q=active.item
+ const mark=(i,k)=>{
+  const v=active.stages[k][i]
+  return '<button class="mark '+v.status+'" aria-label="'+labels[k]+' 第'+(i+1)+'项 '+v.status+'" data-key="'+k+'" data-index="'+i+'">'+v.status+(v.votes.length>2?'*':'')+'</button>'
+ }
+ el('item').innerHTML='<p>'+escapeText([q.id,q.axis,q.kind,q.scope,...(affected.includes(q.id)?['小批补评']:[])].join('　'))+'</p><h3>'+escapeText(q.q)+'</h3><p class="note">点格子查看引文。H 支持 · M 证据不足 · X 冲突 · U 未决 · * 初评有分歧</p><div class="scroll">'+
+ table(['业务事实',...all.map(k=>labels[k])],q.atoms.map((a,i)=>[escapeText(a),...all.map(k=>mark(i,k))]))+'</div><div id="evidence"></div>'+
+ '<p>参照来源　'+active.links.map(l=>'<a rel="noreferrer" target="_blank" href="'+escapeText(l.url)+'">'+escapeText(l.title)+'</a>').join('')+'</p>'+
+ '<details id="sourcePanel"><summary>查阅各组匿名材料，包括未引用的行</summary><div class="row"><select id="sourceGroup" aria-label="查阅材料">'+
+ all.map(k=>opt(k,labels[k])).join('')+'</select><input class="lookup" id="sourceText" aria-label="材料内容或行号" placeholder="输入内容或 #行号"><span id="sourceCount" class="note"></span></div><div class="material" id="sourceLines"></div></details>'
+ el('sourceGroup').value='current'
+ const read=()=>{
+   const doc=docs[el('sourceGroup').value],term=el('sourceText').value.trim().toLowerCase()
+   const rows=(Array.isArray(doc)?doc:doc[q.id]).filter(row=>/^#\d+$/.test(term)?row.n===+term.slice(1):row.body.toLowerCase().includes(term))
+   el('sourceCount').textContent=(Array.isArray(doc)?'全文':'本题回复')+' · '+rows.length+' 行'
+   el('sourceLines').innerHTML=rows.map(row=>'<div><b>正文 '+row.n+'</b>'+escapeText(row.body)+'</div>').join('')
+   el('sourceLines').scrollTop=0
+ }
+ el('sourcePanel').ontoggle=()=>{if(el('sourcePanel').open)read()}
+ el('sourceGroup').onchange=read
+ el('sourceText').oninput=read
+ const selected=type==='mcp'?'current':type==='storage'?'stored':subject
+ const n=q.atoms.findIndex((a,i)=>{
+   const h=k=>hit(active.stages[k][i])
+   if(type==='mcp')return h('stored')&&!h('current')
+   if(type==='storage')return h('raw')&&!h('stored')
+   if(type==='uncertain')return active.stages[subject][i].votes.length===3
+   if(type==='gain')return h(subject)&&!h(base)
+   if(type==='loss')return h(base)&&!h(subject)
+   return h(base)!==h(subject)
+ })
+ show(selected,n<0?0:n)
+}
+function show(k,i){
+ const item=active.item,v=active.stages[k][i],src=Array.isArray(docs[k])?docs[k]:docs[k][item.id]
+ const rows=[...new Set(v.votes.flatMap(x=>x.cited))]
+ const vote=v.votes.map((x,n)=>['初评 1','初评 2','裁决'][n]+'　'+x.status+(x.cited.length?' ['+x.cited.join(', ')+']':'')).join('　/　')
+ el('evidence').innerHTML='<h3>'+labels[k]+'　'+escapeText(item.atoms[i])+'</h3><p>'+vote+'</p>'+
+ (rows.length?rows.map(j=>'<pre>正文 '+j+'　'+escapeText(src.find(r=>r.n===j).body)+'</pre>').join(''):'<p>该项没有支持或冲突的引文。</p>')
+ el('item').querySelectorAll('.mark').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===k&&+b.dataset.index===i)))
+}
+el('axes').onclick=e=>{
+ const button=e.target.closest('[data-axis]')
+ if(button){el('dimension').value=button.dataset.axis;el('filter').value='';el('search').value='';renderList();el('questions').scrollIntoView()}
+}
+el('list').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b){active=scope.find(q=>q.item.id===b.dataset.id);const y=el('list').scrollTop;renderList();el('list').scrollTop=y;el('list').querySelector('[aria-current=true]').focus({preventScroll:true})}
+}
+el('item').onclick=e=>{const b=e.target.closest('.mark');if(b)show(b.dataset.key,+b.dataset.index)}
+for(const k of ['scope','kind','base'])el(k).onchange=()=>{el('dimension').selectedIndex=0;refresh()}
+for(const k of ['dimension','filter'])el(k).onchange=renderList
+el('search').oninput=renderList
+el('reset').onclick=()=>{for(const k of ['scope','kind','base','dimension','filter'])el(k).selectedIndex=0;el('search').value='';active=null;refresh()}
+refresh()
+</script></body></html>

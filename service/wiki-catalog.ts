@@ -8,8 +8,12 @@ export interface Page<T> {
   total:number; start:number; results:T[]; truncated:boolean; next_start?:number;
   filtered_out?:number; interpretation?:string; missing_ids?:string[]
 }
+export interface RelatedPreview {id:string;by:string;via?:string;title?:string;body:string}
 export interface Hit extends Id,Partial<Omit<Metadata,"id">> {
   title:string;type:string;actor?:string;entry?:string;rank:number;position:number;matches:{term:string;by:string}[]
+  quote?:{id:string;body:string};
+  refs?:{from_id:string;to_id:string}|{behavior_id:string};
+  preview?:{summary?:string;nearby:RelatedPreview[]};
 }
 
 const types={feature:'capabilities',object:'objects',journey:'journeys'} as const;
@@ -112,9 +116,19 @@ export function catalog(k:Knowledge,index:Index) {
     for(const r of ordered)groups[classify(r)]++;
     const primary=ordered.filter(r=>classify(r)!=='detail');
     const items=opts.kind?ordered.filter(r=>classify(r)===opts.kind):primary.length?primary:ordered;
-    const preview=({id,title,type,matches,actor,entry}:Hit)=>{
+    const preview=({id,title,type,matches,actor,entry,quote,refs,preview:focus}:Hit)=>{
       const row=card(get(id),opts);
-      return {...row,type,title,actor,entry:('entry' in row?row.entry:undefined)??entry,matches};
+      if(focus){
+        const {basis,depth,gaps,kind}=row;
+        const path='feature_path' in row?row.feature_path:undefined;
+        return {id,kind,type,title,matches,actor,basis,depth,gaps,refs,
+          domain:'domain' in row?row.domain:undefined,
+          feature_path:path?.length===1&&path[0]===title?undefined:path,
+          entry:entry??('entry' in row?row.entry:undefined),
+          summary:focus.summary,...(focus.nearby.length&&{nearby:focus.nearby})};
+      }
+      return {...row,type,title,actor,entry:('entry' in row?row.entry:undefined)??entry,matches,
+        ...(quote&&{quote}),...(refs&&{refs})};
     };
     const extra=!opts.kind&&primary.length&&groups.detail?ordered.find(r=>classify(r)==='detail'):null;
     return {groups,...(extra&&{detail_hint:{id:extra.id,type:extra.type,title:extra.title,

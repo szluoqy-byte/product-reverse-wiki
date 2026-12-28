@@ -6,6 +6,7 @@ import type {ToolInput} from './wiki-tools.ts';
 import type {Paging,Page,Hit} from './wiki-catalog.ts';
 import type {ViewParams} from './wiki-consumer.ts';
 import {readBuild as loadBuild,queries} from './engine.ts';
+import {matchStatements} from '../src/statements.ts';
 import {contract} from '../src/boundary.ts';
 import {dimensions} from '../src/source.ts';
 import {searchTerms} from '../src/views.ts';
@@ -13,6 +14,8 @@ import {ensure,readJSON} from './util.ts';
 import {tools,legacyTools} from './wiki-tools.ts';
 import {catalog as makeCatalog,normalize,page,citation} from './wiki-catalog.ts';
 import {readEntry,neighbors} from './wiki-consumer.ts';
+import type {Discovery} from './wiki-discovery.ts';
+import {jointSearch} from './wiki-joint.ts';
 import exampleTerms from '../examples/wiki-terms.json' with {type:'json'};
 
 type Glossary=Map<string,Map<string,string>>;
@@ -71,7 +74,7 @@ function baselines(db:Workspace,opts:ToolInput<'wiki_list_baselines'>) {
 }
 
 function search(k:Knowledge,e:Evidence,opts:ToolInput<'wiki_search'> & {type?:string},
-  aliases:Map<string,string>|undefined,get:Get,catalog:ReturnType<typeof makeCatalog>|null) {
+  aliases:Map<string,string>|undefined,get:Get,catalog:ReturnType<typeof makeCatalog>|null,index:Index,rank:Discovery) {
   const terms=new Set(opts.terms);
   for(const term of opts.terms) {
     const alternative=aliases?.get(normalize(term));
@@ -103,7 +106,15 @@ function search(k:Knowledge,e:Evidence,opts:ToolInput<'wiki_search'> & {type?:st
     counts.push({term:names[i],expanded:!opts.terms.includes(names[i]),count});
   }
   const ordered=[...matches.values()].sort((a,b)=>a.rank-b.rank||b.matches.length-a.matches.length||a.position-b.position);
-  if(catalog)return {terms:counts,...catalog.matches(ordered,opts)};
+  if(catalog) {
+    const hits=rank({ordered,index,terms:names,limit:opts.limit,sources:e.evidence,statements:e.product?.statements??[],
+      allowed:id=>!opts.actor||catalog.hasActor(id,opts.actor)});
+    for(const h of hits)if(!matches.has(h.id))for(const m of h.matches){
+      const count=counts.find(c=>c.term===m.term);
+      if(count)count.count++;
+    }
+    return {terms:counts,...catalog.matches(hits,opts)};
+  }
   return {terms:counts,...page(ordered,opts,({rank,position,...entry})=>citation(entry))};
 }
 
@@ -213,7 +224,7 @@ function parseRequest(tool:string,input:object,legacy:boolean):WikiRequest {
   return {tool,opts:parsed.data} as WikiRequest;
 }
 
-export function readWiki(db:Workspace,name:string,input:unknown,terms:Glossary,base:string,legacy=false) {
+export function readWiki(db:Workspace,name:string,input:unknown,terms:Glossary,base:string,legacy=false,rank:Discovery=jointSearch) {
   ensure(input && typeof input==='object'&&!Array.isArray(input),'请提交 JSON 对象');
   // Preserve the original HTTP names and explicit type filters for older clients.
   legacy=legacy||!Object.hasOwn(tools,name)||(name==='wiki_search'&&Object.hasOwn(input,'type'));
@@ -248,9 +259,28 @@ export function readWiki(db:Workspace,name:string,input:unknown,terms:Glossary,b
   }
   if('view' in opts&&opts.view)result.view=opts.view;
   let data:Page<object>,empty='no_links';
+  let statementHits=0;
   if(tool==='wiki_browse'||tool==='wiki_search') {
-    data=tool==='wiki_browse'?directory!.browse(opts):search(k,e,opts,terms.get(lib.id),get,directory);
-    empty='kind' in opts&&opts.kind&&directory?.counts[opts.kind]===0?'not_collected':'not_found';
+    data=tool==='wiki_browse'?directory!.browse(opts):search(k,e,opts,terms.get(lib.id),get,directory,index,rank);
+    // A freestanding statement has neither a verified actor link nor
+    // membership in the feature/object/journey catalog. Respect filters.
+    if(tool==='wiki_search'&&!legacy&&!opts.actor&&(!('kind' in opts)||!opts.kind||opts.kind==='detail')&&e.product?.statements?.length){
+      const extra=matchStatements(e,opts.terms,true);
+      if(extra.length){
+        const evidence=new Map(e.evidence.map(x=>[x.id,x]));
+        const section=page(extra,opts,row=>({
+          id:row.id,body:row.body,indexed:false,evidence_ids:row.evidence_ids,
+          sources:row.evidence_ids.map(id=>{
+            const {repo,path,lines}=evidence.get(id)!;
+            return {repo,path,commit:e.snapshot.repos[repo].commit,lines};
+          })
+        }));
+        result.independent_statements=section;
+        statementHits=section.results.length;
+        if(!section.results.length)empty='page_out_of_range';
+      }
+    }
+    if(empty!=='page_out_of_range')empty='kind' in opts&&opts.kind&&directory?.counts[opts.kind]===0?'not_collected':'not_found';
   } else if(tool==='wiki_trace') {
     data=sources(e,opts,key=>index.get(key)?.row);
     if(Array.isArray(opts.id))result.subject={type:'batch',ids:opts.id};
@@ -297,6 +327,6 @@ export function readWiki(db:Workspace,name:string,input:unknown,terms:Glossary,b
       row.reader_count=links.length;
     }
   }
-  const status=!data.total?empty:!data.results.length?'page_out_of_range':data.missing_ids?.length?'partial':'ok';
+  const status=!data.results.length&&statementHits?'statements_only':!data.total?empty:!data.results.length?'page_out_of_range':data.missing_ids?.length?'partial':'ok';
   return {...result,status,...data};
 }

@@ -27,7 +27,7 @@ const queries={
     {...baseline,kind:kind.optional(),domain:phrase.optional().describe('限定目录返回的业务域全名'),
       group_by:z.enum(['domain']).optional().describe('按域列出数量，不与 kind 或 domain 合用')}),
   wiki_search:define('检索功能、对象、旅程或明细',
-    '有词直接搜。默认优先列出业务条目，明细命中另附提示。kind=detail 直接定位规则、操作、接口等。用 id 继续阅读。',
+    '有词直接搜，kind=detail 定位规则、操作、接口等。用主结果 id 继续阅读。independent_statements 单独分页，仅含带出处的独立陈述。statements_only 表示本页仅命中这类陈述，不能把它们当作完整记录或交接证明。',
     {...baseline,terms,kind:z.enum([...kind.options,'detail']).optional().describe('限定功能、对象、旅程或底层明细。留空优先返回业务条目'),
       actor:phrase.optional().describe('限定有对应角色依据的结果，按名称包含匹配')}),
   wiki_read:define('阅读条目或指定章节',
@@ -42,8 +42,8 @@ const queries={
 };
 
 // Validate the shared page and version contract without stripping type-specific facts.
+const status=z.enum(['ok','no_published_baseline','not_found','not_collected','inventory_only','no_facts','no_links','page_out_of_range']);
 const output={
-  status:z.enum(['ok','no_published_baseline','not_found','not_collected','inventory_only','no_facts','no_links','page_out_of_range']),
   total:z.number().int().nonnegative(),start:z.number().int().positive(),truncated:z.boolean(),next_start:z.number().int().positive().optional()
 };
 const version={library_id:z.string(),build_id:z.string(),snapshot_id:z.string()};
@@ -52,12 +52,20 @@ const fact={id:z.string().optional(),title:z.string().optional(),kind:z.string()
   reader:z.string().optional(),readers:z.array(z.string()).optional()};
 const counts=z.record(z.string(),z.number().int().nonnegative());
 const outputs={
-  wiki_list_baselines:{results:z.array(z.looseObject({...version,library:z.string(),current:z.boolean(),counts}))},
-  wiki_browse:{counts,results:z.array(z.looseObject({...fact,count:z.number().optional(),domain:z.string().optional(),summary:z.string().optional()}))},
-  wiki_search:{groups:counts,results:z.array(z.looseObject({...fact,id:z.string(),type:z.string(),title:z.string(),matches:z.array(z.looseObject({term:z.string(),by:z.string()}))}))},
-  wiki_read:{section:z.enum(sections).optional(),results:z.array(z.looseObject({...fact,
+  wiki_list_baselines:{status,results:z.array(z.looseObject({...version,library:z.string(),current:z.boolean(),counts}))},
+  wiki_browse:{status,counts,results:z.array(z.looseObject({...fact,count:z.number().optional(),domain:z.string().optional(),summary:z.string().optional()}))},
+  wiki_search:{groups:counts,status:status.or(z.literal('statements_only')),
+    independent_statements:z.object({
+      total:output.total,start:output.start,truncated:output.truncated,next_start:output.next_start,
+      results:z.array(z.object({
+        id:z.string(),body:z.string(),indexed:z.literal(false),evidence_ids:z.array(z.string()),
+        sources:z.array(z.object({repo:z.string(),path:z.string(),commit:z.string(),lines:z.tuple([z.number(),z.number()])}))
+      }))
+    }).optional(),
+    results:z.array(z.looseObject({...fact,id:z.string(),type:z.string(),title:z.string(),matches:z.array(z.looseObject({term:z.string(),by:z.string()}))}))},
+  wiki_read:{status,section:z.enum(sections).optional(),results:z.array(z.looseObject({...fact,
     available_sections:z.array(z.enum(sections)).optional(),step_id:z.string().optional(),behavior_id:z.string().optional()}))},
-  wiki_related:{results:z.array(z.looseObject({...fact,paths:z.array(z.looseObject({via:z.string(),reason:z.string()})).optional()}))}
+  wiki_related:{status,results:z.array(z.looseObject({...fact,paths:z.array(z.looseObject({via:z.string(),reason:z.string()})).optional()}))}
 };
 function defineOutput<N extends keyof typeof queries, S extends z.ZodRawShape>(name:N,shape:S){
   return {...queries[name],outputSchema:z.looseObject({tool:z.literal(name),...output,...shape})};

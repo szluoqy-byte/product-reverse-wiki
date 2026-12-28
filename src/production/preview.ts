@@ -1,0 +1,28 @@
+import type {Review} from '../../shared/domain.ts'
+import type {Bundle} from '../../shared/knowledge.ts'
+import {build,loadBuild} from '../build.ts'
+import {summarizeRevision} from '../revise.ts'
+import {produce,type ProductionEngine,type ProductionInput} from './index.ts'
+
+// Only this adapter can write previews. The engine cannot publish or choose
+// the user's baseline. All consumers continue reading ordinary product.v1 builds.
+export async function runProduction(file:string,out:string,input:ProductionInput,engine:ProductionEngine=produce){
+  const previews:string[]=[],reviews:Review[]=[]
+  let previous:Bundle|undefined,reused=false
+  for await(const {round,edits,candidates} of engine(input)){
+    if(candidates?.format!=='product.v1'||candidates.plan?.snapshot_id!==input.project.snapshot.snapshot_id)
+      throw Error('引擎必须交付当前快照的 product.v1 候选知识')
+    const same=previous&&round>0&&!edits
+    const result=same?null:await build(file,out,{candidates,previewOnly:true})
+    if(result)reused=result.reused
+    const current:Bundle=result?loadBuild(out,result.build_id,{project:input.project,checkPages:true}):previous!
+    if(previous){
+      const {before,after,cleared,raised,remaining}=summarizeRevision(previous,current)
+      reviews.push({round,edits,before,after,cleared:cleared.length,raised:raised.length,remaining:remaining.length})
+    }
+    if(previous?.knowledge.build_id!==current.knowledge.build_id)previews.push(current.knowledge.build_id)
+    previous=current
+  }
+  if(!previews.length)throw Error('引擎未交付可预览的产品知识')
+  return {previews,reviews,reused}
+}

@@ -10,6 +10,7 @@ import {ensure,find,number,UserError,errorMessage} from './util.ts';
 import {loadBuild} from '../src/build.ts';
 import {query} from '../src/views.ts';
 import { glossary, readWiki } from './wiki-reader.ts';
+import type {Discovery} from './wiki-discovery.ts';
 import { tools } from './wiki-tools.ts';
 import { launch, probe } from './wiki-client.ts';
 
@@ -37,7 +38,7 @@ type Params={Params:{id:string}};
 type Result<K extends keyof Responses>=Responses[K]|Promise<Responses[K]>;
 const path=(key:keyof Responses)=>'/api/'+routes[key];
 
-export function api(app:FastifyInstance, db:Workspace, root:string, terms:ReturnType<typeof glossary>) {
+export function api(app:FastifyInstance, db:Workspace, root:string, terms:ReturnType<typeof glossary>,rank?:Discovery) {
   function post<K extends WriteRoute>(key:K,handle:(body:Body<K>,id:RouteId<K>,port:number)=>Result<K>) {
     app.post<{Params:{id:RouteId<K>}}>(path(key),async req=>{
       const parsed=inputs[key].safeParse(req.body);
@@ -62,7 +63,7 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
   });
   app.post<{Params:{tool:string}}>('/api/agent/:tool',req=>{
     ensure(isAgentQuery(req.url.split('?')[0]),'找不到该接口',404);
-    return readWiki(db,req.params.tool,req.body,terms,'http://127.0.0.1:'+req.socket.localPort,req.headers['x-wiki-profile']==='legacy');
+    return readWiki(db,req.params.tool,req.body,terms,'http://127.0.0.1:'+req.socket.localPort,req.headers['x-wiki-profile']==='legacy',rank);
   });
 
   post('choose',()=>db.choose());

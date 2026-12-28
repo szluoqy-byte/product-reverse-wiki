@@ -6,6 +6,7 @@ import { digest, dimensions, matchesPath, safePath } from './source.ts';
 import {checkSemantics} from './semantic.ts';
 import {checkSource} from './host.ts';
 import {objectIndex} from './objects.ts';
+import {checkStatements} from './statements.ts';
 import {checkFacts} from './facts.ts';
 
 const named = (x:unknown) => typeof x === 'string' && !!x.trim();
@@ -195,6 +196,7 @@ export function validateBundle(k:Wiki.Knowledge, e:Wiki.Evidence, project?:Wiki.
   for (const journey of k.journeys) checkJourney(journey, requireId);
   checkSemantics(k,e,project);
   if(e.product) {
+    checkStatements(k,e,project);
     const {plan,report}=e.product;
     ensure(plan.snapshot_id===k.snapshot_id && report.snapshot_id===k.snapshot_id &&
       digest(plan)===report.plan_digest,'全产品计划版本不匹配');

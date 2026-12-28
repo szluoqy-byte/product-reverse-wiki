@@ -1,0 +1,116 @@
+{
+  "lock": {
+    "engineVersion": "general-author.v2/typed-projection.v2.1",
+    "snapshot": "S-351b66c1e9cca9a0e71b",
+    "packet": "fda1d916a9514c05de8bc7833d7d8b3e4b16956aa169f148d52658fd8344ef68",
+    "model": "gpt-5.6-luna",
+    "effort": "medium",
+    "cli": "codex-cli 0.144.5",
+    "argv": [
+      "app-server",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "memories",
+      "--disable",
+      "shell_tool",
+      "--disable",
+      "hooks",
+      "--disable",
+      "browser_use",
+      "--disable",
+      "computer_use",
+      "--disable",
+      "image_generation",
+      "--disable",
+      "js_repl",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "notify=[]",
+      "-c",
+      "model_context_window=872000",
+      "-c",
+      "model_auto_compact_token_limit=790000",
+      "-c",
+      "model_reasoning_effort=\"medium\""
+    ],
+    "policy": "ccd33229f41ed11e343efa96e2b2c43db22e094723f4f77dd22ab7d9b80dad6c",
+    "budget": {
+      "normalCalls": 5,
+      "maxCalls": 5,
+      "totalTokens": 3200000,
+      "outputTokens": 56000,
+      "targets": [
+        3000,
+        3800,
+        3800,
+        3800,
+        3200
+      ],
+      "repairTarget": 1800,
+      "comment": "相同上限，每组计划、三次分段交付、一次自查修订。公共计划不评分，方法规范计费。可有一次纯格式校正，不得补充事实。CLI 在完成一轮后报告真实用量。毛量含缓存输入和所有输出，推理已在输出内。发起前估算余量，超额整轮隔离标记，不加预算，不有选择地保留。用量未知不声明等预算。"
+    },
+    "production": {
+      "src/production/align.ts": "81eb6419ad03201b35f8cd72021ab1df3016c4f5638c096adbe5880195861c01",
+      "src/production/author.ts": "b383d9722eedfcc0513924c93dd99767d864426978458790a7dc3344651923e7",
+      "src/production/discovery.ts": "bd95252e4bc330fd78df7a42f15947db0ce72602a9c74c3386c019a83dbc6660",
+      "src/production/document.ts": "95996d53b93ee84b1284d0f3500dd036f20eb494c196dca9c153ccfb34337cf3",
+      "src/production/facets.ts": "05336eb599648dcf8b3db1880fffb3b79437c6283d3752f0cede1a1b81d883c4",
+      "src/production/index.ts": "8a5a18ed086616566223adf053416b00b5074b3b80db636780abb9014c151809",
+      "src/production/linker.ts": "8dae7eb9f11933ecd1f3b4c5298140b48d2f13b676c0ea91d9a2a31244ac69b9",
+      "src/production/mapping.ts": "08d848fee50fbfba5330067e96cb67bca6092ec8be8727aaca76bee7ce0d1788",
+      "src/production/placement.ts": "e0517eb0457f0e676168dc1f461e7a0beb770fa7b6b996b788d8f4ec41f09004",
+      "src/production/preview.ts": "42bd9d074e741c435c3c8a300b7f75a288b321a5cbe9948268ab06697bd91c08",
+      "src/production/projection.ts": "99bb79dc66a4434764b9887d8778b450b312b16c93f689f7651900ca2623d2fa",
+      "src/production/properties.ts": "552c7e8a0501ea1e4e21ff877d00cd76371518cdd78bc361f188d448f9f3c4f1",
+      "src/production/reading.ts": "3e17f23665e369a8d6b472ca727ad98b9f74ba3b345c19e9f882aaeea74f838e",
+      "src/production/rebind.ts": "ff8098bd99931a5ff562fdb63171ce4eb1a36a480ba266547920faeae89cdb21",
+      "src/build.ts": "6a514b4fa57feb9777023463cacd4c20f4ffd5fae6273f3214b555a1b667cf02",
+      "mcp.ts": "ecd96dd48c3f48a1fe677ea83e25809bfa0b86217bf6810ed2289a1d4c6f00e7",
+      ".local/bench-scale/host.mjs": "11467ddfcbd359eaf2a7300ce6d9f2f290747d3c19d0eefaa59b3b7c2983275b"
+    },
+    "fixed": {
+      "lib/atomic-panel.ts": "b1e34fd4f76fe3488ccea3bd78416313b5409c8558512682a269cac6f658856d",
+      "lib/atomic-metrics.ts": "936710e674bf3632151025648ef5eb7bad31b6381445e2b0f3cccd1ead3345bb",
+      "lib/delivery-panel.ts": "718e49831d4bd52d7336c6c9488a048bd620bd6195fa74b330e4c4b7cbcc7ec1",
+      "lib/delivery.ts": "f1336a32d292f8e67a4bc5faa651cf59345c52dc68afbadaf06a0dd860dbb001",
+      "runs/mall-08-atomic/protocol.json": "ca677e239c9b766beee53d7bfd765fb9fedb7043fba6756c3d0c69dbd875805d",
+      "runs/mall-08-atomic/rubric.json": "2bb198b863aa17019adf1eb826fc9ffa6a84068ae4412935f8e6a407c4278f23",
+      "runs/mall-08-atomic/metrics.json": "5905a2d2b96b2df5786e0f8eab66b995147b869fdd830fab2d70010db96edc73",
+      "runs/mall-08-atomic/recording.json": "e05ce970e258fe6632115c17d60be0c944f2b343e90e12359bac4cf93f621177",
+      "runs/mall-08/edition.json": "2aa01e20e38199a6d9a5aa0485d107ac3d84a68119e97833380a78cc606934a7"
+    },
+    "goal": "First completed generation. Test raw product behavior vs plain and prior raw. Reuse sealed grades. Report all axes, stage losses and inclusive costs. No threshold selection."
+  },
+  "fixed": {
+    "protocol": "afc0c40227a9309ba739e512483d424d22ead541d67899c832e6fc2f9d6d999f",
+    "service": {
+      "service/wiki-joint.ts": "194b801c011fc166ad8c77de6179226a1cd486179d5207836d00ead629f3cd49",
+      "service/wiki-links.ts": "b19b926c18c84f1095818c1ad454fd43f2d8f457d4392574841a9f5686e82118",
+      "service/wiki-ranking.ts": "1082ac623ff56e8e91088f47955ecf51c055e6db652cd63d55220d9a9e24bd8e",
+      "service/wiki-provenance.ts": "62e6c1275f3f13df7088fb5bb6f47c9279cc4ee3d75f94b4e20ff5358ba96720",
+      "service/wiki-discovery.ts": "6a75b47b77668263d71a15fcf57a669b08374a8df5e7ea90741447684d94d7e7",
+      "service/wiki-reader.ts": "fd0de3361de7fa3c1e88dc5e94edc4e2f4264c532f5b6acd459733341bb0360c",
+      "service/wiki-catalog.ts": "26430f277ea1e61ee45c73f5e5fdbf0c873ffed1e32170fee2cd05624faae4f2",
+      "service/wiki-tools.ts": "f419b499f5442ac7958e123108299119b473a9a334e6932eda47239f7087bc59"
+    },
+    "budget": {
+      "maxCalls": 40,
+      "totalTokens": 680000,
+      "outputTokens": 180000
+    },
+    "anchor": "50434625439580c4682fd3d6df0266107a5a5e6349417e27ba8b0fdc3d4ed013",
+    "terms": "77b430e15026c6eefe6fcbed9575f5e621f3a6bca0dbe196e6f7373654a168b2",
+    "stages": [
+      "raw",
+      "stored",
+      "current"
+    ],
+    "method": "Final revision only. Apply frozen projection to the new draft. No filtering by assessment or text size. Assess new outputs only."
+  }
+}

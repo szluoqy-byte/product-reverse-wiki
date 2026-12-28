@@ -17,6 +17,11 @@ case undefined:case 'help':case '--help':
   console.log([
     'Product knowledge comparison · run from the project root',
     'Read locally',
+    '  pnpm bench mall-recall [--json] [--full] [--export=DIR]',
+    '  pnpm bench mall-lineage [--json] [--full]',
+    '  pnpm bench mall-ownership [--json] [--full]',
+    '  pnpm bench mall-atomic [--json] [--full]',
+    '  pnpm bench mall [candidate.json] [--json]',
     '  pnpm bench check CASE [METHODS] [PROTOCOL]',
     '  pnpm bench extend METHODS DESCRIPTOR NEW_METHODS',
     '  pnpm bench <status|verify|replay|report|review-pack|export> RUN',
@@ -32,6 +37,11 @@ case undefined:case 'help':case '--help':
     '  pnpm bench judge RUN [classify|coverage|accuracy|focus|evidence]',
     'See README.md for partial runs, first-stage calibration, controls and costs.'
   ].join('\n'));break;
+case 'mall-recall':await import('./scripts/replay-recall.ts');break;
+case 'mall-lineage':
+case 'mall-ownership':await import('./scripts/replay-ownership.ts');break;
+case 'mall-atomic':await import('./scripts/replay-author.ts');break;
+case 'mall':(await import('./scripts/anchor.ts')).showScores(args.slice(1));break;
 case 'setup':setup(run,a);break;
 case 'init':(await import('./lib/preflight.ts')).preflight(a,b,c);console.log(start(run,a,b,c));break;
 case 'check':console.log(JSON.stringify((await import('./lib/preflight.ts')).preflight(run,a,b),null,2));break;

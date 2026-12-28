@@ -122,6 +122,7 @@ export function boundaryReport(k:Wiki.Knowledge,e?:Partial<Wiki.Evidence>) {
   const issues:Wiki.Payload[]=[],review:Wiki.Payload[]=[];
   for(const key of ['scope','gaps',...dimensions])walk(k[key as Wiki.Dimension],'/'+key,undefined,issues,review);
   for(const [i,flow] of (e!.semantic?.flows??[]).entries())walk(flow,'/evidence/semantic/flows/'+i,flow.id,issues,review);
+  for(const note of e?.product?.statements??[])walk(note.body,'/evidence/product/statements',note.id,issues,review);
   const legacy=k.purpose!==purpose;
   return {format:k.format,purpose:k.purpose??null,build_id:k.build_id,
     status:legacy?'legacy':issues.length?'flagged':review.length?'review':'no_explicit_instruction',

@@ -4,6 +4,8 @@ import type * as B from './types.ts';
 // support pass. Source links and verbatim original units remain available for audit.
 import {join} from 'node:path';
 import {sha,check,json,refs,sums,locRE,text} from './core.ts';
+import {carried,loadCarry} from './carry.ts';
+import {checkpoint} from './checkpoints.ts';
 import {allowed,usageIn} from './runner.ts';
 import {verifyShared} from './calibration.ts';
 import {admissible} from './format-guard.ts';
@@ -71,22 +73,29 @@ export function inspectRun(ctx:B.Run){
   check(sha(sums(join(ctx.dir,'calls/reference')))===sha(gold.files),'Reference calls changed');
   check(sha(gold)===protocol.referenceSeal&&lock.lock===sha(protocol)&&protocol.registration===sha(ctx.seal),'Extraction logs disconnected');
   check(gold.at>=ctx.seal.at&&protocol.at>=gold.at&&lock.at>=protocol.at,'Invalid seal sequence');
+  loadCarry(ctx);
   const shared=verifyShared(ctx);
   check(!shared||sha(shared)===gold.shared,'Unlinked shared reference');
   const enrolled=ctx.arms.map(arm=>{
     const dir=join(ctx.dir,'artifacts',arm.key),calls=join(ctx.dir,'calls','author-'+arm.key);
     const m=json(join(dir,'lock.json'));
     check(sha(m)===lock.hashes[arm.key]&&m.lock===lock.lock&&m.arm===arm.key,'Arm lock does not match '+arm.key);
-    check(sha(sums(dir,Object.keys(m.files)))===sha(m.files)&&sha(sums(calls))===sha(m.requests),'Changed output '+arm.key);
-    const meters=Object.keys(m.requests).filter(f=>f.endsWith('.meter.json')).map(f=>json(join(calls,f)));
-    check(meters.every(x=>(x.at>=protocol.at||shared&&x.job==='plan'&&x.done<=shared.at)&&x.done<=m.at&&x.model===ctx.p.model&&x.effort===ctx.p.effort&&
-      x.cli===ctx.seal.cli&&!x.tools.length&&sha(text(join(calls,x.job+'.txt')))===x.response),'Timing, response or model mismatch');
-    const totals=usageIn(calls);
-    check(sha(totals)===sha(m.totals),'Meter mismatch');
-    if(m.status==='budget_guard'||m.status==='over_limit'){
-      const {state,rows}=onBudget(ctx,arm);
-      check(sha(rows)===sha(json(join(dir,'rows.json')))&&Object.entries(state).every(([k,value])=>sha(value)===sha(m[k])),'Invalid stop');
-    }else check(allowed(totals,ctx.p.budget)&&totals.calls>=ctx.p.budget.normalCalls,'Budget mismatch');
+    check(sha(sums(dir,Object.keys(m.files)))===sha(m.files),'Changed output '+arm.key);
+    if(ctx.p.paired&&Object.hasOwn(ctx.p.paired.branches,arm.key)){
+      const used=checkpoint(ctx,arm.key,protocol.at,m.at);
+      check(sha(used.requests)===sha(m.requests)&&sha(used.totals)===sha(m.totals),'Checkpoint receipt changed');
+    }else{
+      check(sha(sums(calls))===sha(m.requests),'Changed output '+arm.key);
+      const meters=Object.keys(m.requests).filter(f=>f.endsWith('.meter.json')).map(f=>json(join(calls,f)));
+      check(meters.every(x=>(x.at>=protocol.at||carried(ctx,x)||shared&&x.job==='plan'&&x.done<=shared.at)&&x.done<=m.at&&x.model===ctx.p.model&&x.effort===ctx.p.effort&&
+        x.cli===ctx.seal.cli&&!x.tools.length&&sha(text(join(calls,x.job+'.txt')))===x.response),'Timing, response or model mismatch');
+      const totals=usageIn(calls);
+      check(sha(totals)===sha(m.totals),'Meter mismatch');
+      if(m.status==='budget_guard'||m.status==='over_limit'){
+        const {state,rows}=onBudget(ctx,arm);
+        check(sha(rows)===sha(json(join(dir,'rows.json')))&&Object.entries(state).every(([k,value])=>sha(value)===sha(m[k])),'Invalid stop');
+      }else check(allowed(totals,ctx.p.budget)&&totals.calls>=ctx.p.budget.normalCalls,'Budget mismatch');
+    }
     check(m.at<=lock.at,'Post-freeze revision');
     const saved=json<B.Row[]>(join(dir,'rows.json'));
     const {rows,transport}=admissible(ctx,arm,m,saved);

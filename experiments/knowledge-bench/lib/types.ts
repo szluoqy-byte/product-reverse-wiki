@@ -15,6 +15,7 @@ export interface Protocol {
   target:string; model:string; effort:string; mode:string; provider:string; budget:Budget;
   references:{perAxis:number}; dimensions:[string,string,string][];
   assessment:{seed:string;accuracyPerDimension:number};
+  paired?:{prior:string;branches:Record<string,string[]>;implementation:Hashes;gold:string;scope:string;generator:string;carry?:import('./carry.ts').Carry};
   calibration?:{mode:string;script:Hashes;changes:{write:string;review:string}};
 }
 export interface Registration {

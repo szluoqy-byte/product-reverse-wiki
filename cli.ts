@@ -11,10 +11,12 @@ import {contract} from './src/boundary.ts';
 import {diffBundles} from './src/diff.ts';
 
 const help = `Product Reverse Wiki · 指定版本的产品知识
-  pnpm cli build <project.json> <输出目录> [--candidates <候选.json> | --suite <全产品任务目录>]
+  pnpm cli notes <project.json> [事实批次.json]
+  pnpm cli build <project.json> <输出目录> [--candidates <候选.json> | --suite <全产品任务目录> | --notes <事实批次.json>]
   pnpm cli survey <project.json> [片段ID] [--budget 1800]
   pnpm cli contracts <project.json> [输出目录 --build ID]
   pnpm cli dispatch <project.json> <全产品任务目录> [任务键]
+  pnpm cli run-notes <project.json> <新任务目录> <输出目录> --agent <本机宿主模块.ts> [--batches 3] [--rounds 1]
   pnpm cli run <project.json> <新任务目录> <输出目录> --agent <可信宿主模块.ts> [--parallel 3] [--rounds 1] [--per-task]
   pnpm cli coverage <输出目录> [--build ID]
   pnpm cli inspect <输出目录> [问题ID] --project <project.json> [--build ID] [--task 键] [--focus conditions|boundary|depth|lifecycle|causes|objects|impacts|exceptions|inventory] [--topic gate|storage|setting|async|downstream|divergence] [--start 1] [--limit 数量]
@@ -32,6 +34,7 @@ const help = `Product Reverse Wiki · 指定版本的产品知识
   pnpm cli brief <project.json>
   pnpm cli packet <project.json> [<仓库键> <相对路径> [--start 1] [--limit 100]]
   pnpm cli locate <project.json> <源码字面词> [--repo 仓库键] [--start 1] [--limit 30]
+  pnpm cli facts <输出目录> <关键词或 '*'> [--build ID] [--start 1] [--limit 10]
   pnpm cli search <输出目录> <词或 ID> [--start 1] [--limit 10] [--build ID]
   pnpm cli describe <输出目录> <ID> [--stage SDV|SIT|SVT] [--build ID]
   pnpm cli related|journey|trace|impact <输出目录> <目标> [--build ID] [--start 1] [--limit 10]
@@ -46,12 +49,12 @@ const help = `Product Reverse Wiki · 指定版本的产品知识
   pnpm cli diff <输出目录> <旧构建 ID> <新构建 ID>
   pnpm cli progress <输出目录> <首轮构建 ID> <复查构建 ID>
   pnpm cli select <输出目录> <构建 ID>
-不指定 --build 时读取 current.json。带 --candidates 或 --suite 时只生成预览，select 可显式启用。`;
+不指定 --build 时读取 current.json。带 --candidates、--suite 或 --notes 时只生成预览，select 可显式启用。`;
 
 async function run() {
   const {values,positionals}=parseArgs({allowPositionals:true,options:{
     stage:{type:'string'},limit:{type:'string'},build:{type:'string'},all:{type:'boolean'},assessment:{type:'string'},
-    budget:{type:'string'},suite:{type:'string'},agent:{type:'string'},parallel:{type:'string'},rounds:{type:'string'},
+    budget:{type:'string'},suite:{type:'string'},notes:{type:'string'},agent:{type:'string'},batches:{type:'string'},parallel:{type:'string'},rounds:{type:'string'},
     task:{type:'string'},focus:{type:'string'},topic:{type:'string'},'per-task':{type:'boolean'},job:{type:'string'},round:{type:'string'},uncovered:{type:'boolean'},readers:{type:'boolean'},
     propagation:{type:'boolean'},branches:{type:'boolean'},support:{type:'boolean'},goals:{type:'boolean'},handoffs:{type:'boolean'},repo:{type:'string'},project:{type:'string'},help:{type:'boolean',short:'h'},start:{type:'string'},candidates:{type:'string'}
   }});
@@ -59,17 +62,37 @@ async function run() {
   if(!command || values.help) return console.log(help);
   const allowed:Record<string,string[]>={
     'intent-pass':['build','assessment'],intent:['build','task','start','limit','all','assessment'],
-    build:['candidates','suite'],survey:['budget'],contracts:['build'],dispatch:[],coverage:['build'],boundary:['build'],diagnose:['build','task','focus','round','start','limit'],audit:['build','project'],run:['agent','parallel','rounds','per-task'],
+    notes:[],build:['candidates','suite','notes'],survey:['budget'],contracts:['build'],dispatch:[],coverage:['build'],boundary:['build'],diagnose:['build','task','focus','round','start','limit'],audit:['build','project'],'run-notes':['agent','batches','rounds'],run:['agent','parallel','rounds','per-task'],
     inspect:['project','build','propagation','task','topic','focus','start','limit','job','round','uncovered','readers','branches','support','goals','handoffs'],revise:['round'],
     brief:[],packet:['start','limit'],locate:['repo','start','limit'],verify:['build','project'],select:[],diff:[],
-    search:['start','limit','build'],describe:['stage','build'],related:['start','limit','build'],
+    facts:['start','limit','build'],search:['start','limit','build'],describe:['stage','build'],related:['start','limit','build'],
     journey:['start','limit','build'],trace:['start','limit','build'],impact:['start','limit','build'],
     explain:['start','limit','build','focus'],reader:['build'],progress:[]
   };
-  const arity=new Map(Object.entries({packet:[2,4],survey:[2,3],contracts:[2,3],dispatch:[3,4],coverage:[2],boundary:[2],intent:[2,3],'intent-pass':[2,3],diagnose:[2,3],
-    inspect:[2,3],revise:[5],audit:[3,4],run:[4],diff:[4],progress:[4],verify:[2],reader:[2],brief:[2]})).get(command)??[3];
+  const arity=new Map(Object.entries({notes:[2,3],packet:[2,4],survey:[2,3],contracts:[2,3],dispatch:[3,4],coverage:[2],boundary:[2],intent:[2,3],'intent-pass':[2,3],diagnose:[2,3],
+    inspect:[2,3],revise:[5],audit:[3,4],'run-notes':[4],run:[4],diff:[4],progress:[4],verify:[2],reader:[2],brief:[2]})).get(command)??[3];
   if(!Object.hasOwn(allowed,command) || !arity.includes(positionals.length)
      || Object.keys(values).some(k=>!allowed[command].includes(k))) throw Error(help);
+  if(command==='notes'||command==='build'&&values.notes!==undefined){
+    if(values.suite!==undefined||values.candidates!==undefined)throw Error('不能同时使用其他提交入口和 --notes');
+    const project=readProject(root);
+    const {compileNotes,noteIndex}=await import('./src/notes.ts');
+    const path=command==='notes'?term:values.notes;
+    const {noteGuide,noteIssues,directedReview}=await import('./src/note-author.ts');
+    if(path===undefined)return {...noteIndex(project),guide:noteGuide};
+    const input=JSON.parse(readFileSync(path,'utf8'));
+    if(command==='notes'){
+      const {examineNotes}=await import('./src/note-review.ts');
+      const {compiled,leads}=await examineNotes(project,input);
+      const {suite,...receipt}=compiled;
+      return {...receipt,buildable:!!suite,leads,review:[noteIssues(receipt.issues),directedReview(leads)].join('\n')};
+    }
+    const {suite,issues,accepted,input_digest}=compileNotes(project,input);
+    if(!suite)throw Error('没有可用的能力。请运行 notes 查看逐行错误。');
+    const result=await build(root,term,{candidates:suite,previewOnly:true});
+    return {...result,input_digest,accepted:accepted.length,indexed:accepted.filter(r=>r.ids.length).length,
+      independent:accepted.filter(r=>!r.ids.length).length,quarantined:issues.length,issues};
+  }
   if(command==='brief') return brief(readProject(root));
   if(command==='contracts'){
     if(!term&&values.build!=null)throw Error('指定 --build 时需提供输出目录');
@@ -80,6 +103,12 @@ async function run() {
   if(command==='revise'){
     const {applyRound}=await import('./src/round.ts');
     return applyRound(root,term,target,positionals[4],Number(values.round??1));
+  }
+  if(command==='run-notes'){
+    if(!values.agent)throw Error('请用 --agent 指定本机可信的短行宿主模块');
+    const {runNotes}=await import('./scripts/notes-host.ts');
+    const {default:agent}=await import(pathToFileURL(values.agent).href);
+    return runNotes(root,term,target,agent,{batches:Number(values.batches??3),rounds:Number(values.rounds??1)});
   }
   if(command==='run'){
     if(!values.agent) throw Error('请用 --agent 指定本机可信的宿主模块');

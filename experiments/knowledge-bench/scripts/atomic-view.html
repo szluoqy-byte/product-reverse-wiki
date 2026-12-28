@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>mall 三仓 · 产品知识事实复核</title>
+<style>
+:root{--ink:#173431;--muted:#536c69;--line:#d6e1dd;--teal:#136557;--paper:#f3f6f4;--green:#deeee6;--amber:#fff1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:28px 36px 52px}
+header{display:flex;gap:25px;justify-content:space-between;align-items:center;border-radius:14px;background:#123d39;color:white;padding:26px 30px}
+.tag{font-size:12px;letter-spacing:.12em;color:#b1dbd1;font-weight:650}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.4;margin:5px 0}h2{font-size:21px;line-height:1.45}h3{font-size:17px;margin:22px 0 9px}
+header p{color:#daede7;font-size:14px}
+#totals{display:flex;gap:28px;flex-shrink:0}#totals span{display:block;font-size:13px;color:#c7e5dc}#totals strong{font-size:26px;font-weight:550}
+section,article,nav{border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+section,article{padding:22px 24px}section{margin:18px 0}
+.controls,.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head{justify-content:space-between;margin-bottom:15px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cbdad3;background:white;border-radius:7px;padding:6px 11px;max-width:100%}input{cursor:text;min-width:190px;flex:auto}
+button:hover{background:#edf5f2}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #388e82;outline-offset:1px}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;white-space:nowrap;text-align:right;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid #e4ebe8}
+th{background:#f5f8f6;font-size:13px;color:#47625b;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f2f7f5}td.em{font-weight:650;color:#0c5b50;background:#edf6f2}
+#matrix tbody tr:last-child{font-weight:650;background:#f5f8f6}
+#matrix button{border:0;padding:1px;color:var(--teal);background:none;font-weight:550}#matrix button:hover{text-decoration:underline}
+small,.note,footer{display:block;color:var(--muted);font-size:13px;line-height:1.65}
+.note{margin-top:10px}
+#count{color:var(--muted);min-width:46px}
+#review{scroll-margin:14px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;margin-top:13px}
+nav{max-height:84vh;overflow:auto;position:sticky;top:14px;align-self:start;padding:4px}
+nav button{display:block;border:0;width:100%;font-size:14px;line-height:1.45;text-align:left;padding:10px 13px}
+nav button.on{background:var(--green);font-weight:550}
+nav small{font-size:12px;margin-bottom:3px}
+article{overflow-wrap:anywhere}
+article h2{margin:6px 0}
+details{margin:13px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--teal);font-size:14px}
+details p,.evidence{font-size:14px;padding:12px 15px;border-radius:9px;margin:7px 0;background:#f4f7f5}
+a{color:#176d61;text-decoration:underline;text-underline-offset:3px}article a{display:inline-block;margin-right:12px}
+#facts table{white-space:normal;min-width:765px;text-align:center}#facts td,#facts th{padding:6px}
+#facts td:first-child{min-width:162px;width:36%}#facts button{border-color:transparent;padding:2px 9px;min-width:36px;font-size:14px}
+#facts button.sel{outline:2px solid var(--teal);outline-offset:1px}.H{color:#14654b;background:var(--green)}.M{color:#66716d;background:#eef0ef}.X,.U{color:#8d402a;background:var(--amber)}
+#facts th:first-child,#facts td:first-child{position:sticky;left:0;background:white;z-index:1}
+#evidence{scroll-margin:16px}
+#evidence .controls{margin:12px 0}.evidence{line-height:1.8;white-space:pre-line}
+.evidence b{font-size:12px;color:#197260}.hint{padding:10px 13px;background:var(--amber);font-size:14px;border-radius:7px;margin-top:10px}
+footer{margin-top:20px}
+@media(max-width:1050px){header{align-items:flex-start;flex-direction:column;gap:16px}main{padding:20px}#totals{gap:22px}.layout{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:760px){.layout{grid-template-columns:100%}nav{max-height:185px;position:static}section,article,header{padding:16px}main{padding:12px}#totals{gap:14px;flex-wrap:wrap}#totals strong{font-size:22px}h1{font-size:23px}h2{font-size:19px}#totals span{font-size:12px}#facts td:first-child{max-width:165px;width:165px;min-width:120px}}
+</style></head><body>
+<main><header><div><div class="tag">MALL　/　三仓固定回归　·　ATOMIC 01</div><h1>测试设计需要的产品知识，保留了多少？</h1><p>160 道题，531 条业务事实。提取、结构化和检索沿用原运行结果。</p></div><div id="totals"></div></header>
+<section>
+<div class="head"><h2>四组全文与交付阶段</h2><div class="controls"><select id="layer" aria-label="评审层次"><option value="total">广度与深度</option><option value="breadth">仅广度题</option><option value="depth">仅深度题</option></select>
+<select id="mode" aria-label="显示指标"><option value="macro">题均事实覆盖</option><option value="full">新标准完整题数</option><option value="old">旧标准完整题数</option><option value="atoms">命中事实数</option><option value="disputes">初评分歧事实数</option></select></div></div>
+<div class="scroll" id="matrix"></div>
+<p class="note" id="intro"></p>
+</section>
+<section><h2>同一事实在各阶段的去向</h2>
+<div class="scroll" id="flows"></div>
+<p class="note">以起点命中为分母。反向新增可能来自改写、其他证据或评审差异，不抵扣损耗。正式记录为同一构建的独立读法。两版 MCP 共用入库结果。</p>
+</section>
+<div id="review"><div class="controls"><select id="axis" aria-label="复核维度"></select><select id="filter" aria-label="核对范围">
+<option value="all">全部题目</option><option value="raw">原稿缺事实</option><option value="store">入库少了事实</option>
+<option value="lost">MCP 少了事实</option><option value="gap">原句片段在但未命中</option>
+<option value="prev">上版完整本版未全</option><option value="old">旧标准遗留 21 题</option>
+<option value="focus">旧跨功能与接口退化 7 题</option>
+<option value="edited">题面有调整</option><option value="tie">本版 MCP 初评分歧</option><option value="x">任一阶段出现明确冲突</option>
+</select><input id="query" type="search" aria-label="搜索题目" placeholder="搜索题号、题面或事实"><button id="reset">重置</button><span id="count" aria-live="polite"></span></div></div>
+<div class="layout"><nav id="nav" aria-label="题目导航"></nav><article id="card"></article></div>
+<footer>每格来自同一模型的两个独立会话。分歧由第三次会话裁决。来源只用于核实参照，评分依据限于该组匿名材料。仅能反映本快照和固定问题。查看源码链接需要联网。</footer></main>
+<script type="application/json" id="data">ATOMIC_DATA</script>
+<script>
+const el=id=>document.getElementById(id)
+const d=JSON.parse(el('data').textContent), {keys,labels,xs,result,losses,sources,cards,terms}=d
+const e=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const label=k=>labels[keys.indexOf(k)],pct=n=>n==null?'—':(n*100).toFixed(1)+'%'
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(headers.length===9&&[4,8].includes(i)?' class="em"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const pairs=result.total.pairs
+el('totals').innerHTML=[['本项目原稿',pct(result.total.stages.raw.macro)],['入库事实保留',pct(pairs['raw-stored'].atoms.retained)],['检索事实保留',pct(pairs['stored-current'].atoms.retained)]].map(([name,v])=>'<div><span>'+name+'</span><strong>'+v+'</strong></div>').join('')
+function matrix(){
+  const mode=el('mode').value,l=el('layer').value
+  const render=v=>mode==='macro'?pct(v.macro):mode==='atoms'?v.H+'/'+v.atoms:mode==='disputes'?v.disputes:v[mode]+'/'+v.n
+  el('matrix').innerHTML=table(['知识维度',...labels],[...result.axes,result].map((x,i)=>['<button data-axis="'+(i+1)+'">'+(x.axis||'全部')+'</button>',...keys.map(k=>render(x[l].stages[k]))]))
+  el('intro').textContent=({macro:'先算每题命中事实比例，再对题目等权平均。',full:'所有事实均获支持才算完整。',old:'沿用此前整题判定，不能把换标准的分差当成算法提升。',atoms:'分母是本组题的事实总数，长题占比更大。',disputes:'统计最初两次会话判定不一致的事实。'})[mode]+' 前四列用全文对比。MCP 每题仅看该题实际返回。点维度查看对应题目。'
+}
+el('matrix').onclick=ev=>{const n=ev.target.dataset.axis;if(n){el('axis').value=result.axes[n-1]?.axis||'';el('filter').value='all';el('query').value='';list();el('review').scrollIntoView()}}
+el('mode').onchange=el('layer').onchange=matrix
+matrix()
+const rfmt=x=>x.kept+'/'+x.n+'　'+pct(x.retained)
+el('flows').innerHTML=table(['环节','事实保留','未保留','反向新增','整题保留','未答全','反向新增'],['raw-stored','stored-previous','stored-current','previous-current'].map(key=>{
+ const v=pairs[key],{atoms:a,questions:b}=v
+ return [key.split('-').map(label).join(' → '),rfmt(a),a.lost,a.additional,rfmt(b),b.lost,b.additional]
+}))
+el('axis').innerHTML='<option value="">全部维度</option>'+result.axes.map(x=>'<option>'+e(x.axis)+'</option>').join('')
+const gap=id=>losses.rows.filter(r=>r.id===id)
+const full=s=>s.atoms.every(x=>x.status==='H')
+const grade=s=>s.atoms.map(t=>t.status).join('')
+const filters={
+  all:()=>true,raw:s=>!full(s.raw),store:(s,r)=>r.some(x=>x.stored),lost:(s,r)=>r.some(x=>x.mcp),
+  gap:(s,r)=>r.some(x=>x.mcp==='present'),prev:s=>full(s.previous)&&!full(s.current),
+  old:s=>s.stored.old==='H'&&s.current.old!=='H',
+  focus:(s,r,q)=>/^Q[67]/.test(q.id)&&s.previous.old==='H'&&s.current.old!=='H',
+  edited:(s,r,q)=>q.original!==q.q,tie:s=>s.current.atoms.some(a=>a.votes.length===3),
+  x:s=>keys.some(k=>grade(s[k]).includes('X'))
+}
+let active,at=0,stage='current'
+const status={H:'完整支持',M:'证据不足',X:'明确冲突',U:'三票各异',P:'部分支持'}
+function list(){
+ const term=el('query').value.trim().toLowerCase(),axis=el('axis').value
+ const matches=xs.filter(({item:q,stages:s})=>(!axis||q.axis===axis)&&filters[el('filter').value](s,gap(q.id),q)&&[q.id,q.q,q.original,...q.atoms].join(' ').toLowerCase().includes(term))
+ el('count').textContent=matches.length+' 题'
+ el('nav').innerHTML=matches.map(({item:q,stages:s})=>'<button data-id="'+q.id+'"><small>'+q.id+'　'+q.kind+'　MCP '+s.current.atoms.filter(a=>a.status==='H').length+'/'+q.atoms.length+'</small>'+e(q.q)+'</button>').join('')
+ el('nav').scrollTop=0
+ if(!matches.length){el('card').textContent='没有符合条件的题目。请调整筛选条件。';return}
+ select(matches[0].item.id)
+}
+function select(id){
+ active=xs.find(x=>x.item.id===id)
+ const {item:q,stages:s}=active
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id))
+ at=Math.max(0,s.current.atoms.findIndex(x=>x.status!=='H'));stage='current'
+ const links=q.refs.map(r=>{const [f,rng]=r.split(':'),v=sources[f];return '<a target="_blank" rel="noopener noreferrer" title="'+e(v.path)+'" href="'+e(v.url)+'#L'+rng.replace('-','-L')+'">'+r+'</a>'}).join('')
+ el('card').innerHTML='<small>'+q.id+'　'+q.axis+'　'+q.scope+'　'+q.kind+'</small><h2>'+e(q.q)+'</h2><p>'+e(q.reason)+'</p><details><summary>旧题、旧参照与原查询</summary><p>'+e(q.original)+'<br>'+e(q.before)+'<br>原检索词　'+e(terms[id].join(' / '))+'</p></details><small>本题源码　'+links+'</small><h3>点击判定格，查看支持原文</h3><div class="scroll" id="facts"></div><div class="note">H 完整支持　M 证据不足　X 明确冲突　U 三票各异　* 初评分歧。旧版另有 P 部分支持。</div><div id="evidence"></div>'
+ const rows=q.atoms.map((a,i)=>[(i+1)+'　'+e(a),...keys.map(k=>{const v=s[k].atoms[i];return '<button class="'+v.status+'" data-k="'+k+'" data-i="'+i+'" aria-label="'+e(label(k)+' 第'+(i+1)+'项 '+status[v.status])+'">'+v.status+(v.votes.length===3?'*':'')+'</button>'})])
+ rows.push(['旧版整题',...keys.map(k=>s[k].old)])
+ el('facts').innerHTML=table(['业务事实','通用','CodeWiki','reverse','原稿','入库','记录','07','08'],rows)
+ el('facts').onclick=ev=>{const b=ev.target.closest('button');if(b){stage=b.dataset.k;at=Number(b.dataset.i);evidence()}}
+ evidence()
+}
+function evidence(){
+ const {item:q,stages:s}=active, v=s[stage].atoms[at],t=gap(q.id)[at]
+ document.querySelectorAll('#facts button').forEach(b=>b.classList.toggle('sel',b.dataset.k===stage&&+b.dataset.i===at))
+ const rows=Array.isArray(cards[stage])?cards[stage]:cards[stage][q.id]
+ const ns=[...new Set(v.votes.flatMap(x=>x.cited))]
+ const trace=[d.conversion[t.stored],d.retrieval[t.mcp],d.version[t.version]].filter(Boolean).join(' · ')
+ const line=n=>{
+   const body=rows.find(x=>x.n===n).body
+   let view=e(body)
+   if(!Array.isArray(cards[stage])){
+     const obj=JSON.parse(body), summary=[obj.title,obj.actor,obj.entry,obj.summary,obj.body].filter(x=>typeof x==='string')
+     for(const rel of Array.isArray(obj.nearby)?obj.nearby:[])if(rel.body)summary.push('关联摘录　'+rel.body)
+     if(summary.length)view=summary.map(x=>e(x)).join('<br>')+'<details><summary>展开原始评审行</summary>'+e(body)+'</details>'
+   }
+   return '<div class="evidence"><b>正文 '+n+'</b>　'+view+'</div>'
+ }
+ el('evidence').innerHTML='<h3>'+e(label(stage))+'　'+status[v.status]+'　'+(at+1)+' · '+e(q.atoms[at])+'</h3><p>'+v.votes.map((x,i)=>(i===2?'裁决':'初评'+(i+1))+'　'+x.status+(x.cited.length?' ['+x.cited.join(', ')+']':'')).join('　 /　')+'</p>'+(trace?'<p class="hint">跨阶段核对　'+e(trace)+'。仅作线索，不改原票。</p>':'')+(ns.length?ns.map(line).join(''):'<p class="note">各票均无足够依据。可展开材料核对是否漏判。</p>')+'<details id="more"><summary>核对该组全部可见材料（'+rows.length+' 行）</summary><div></div></details>'
+ el('more').ontoggle=ev=>{if(ev.target.open)el('more').lastElementChild.innerHTML=rows.map(r=>'<div class="evidence"><b>正文 '+r.n+'</b>　'+e(r.body)+'</div>').join('')}
+}
+el('nav').onclick=ev=>{const b=ev.target.closest('button');if(b){select(b.dataset.id);if(el('card').getBoundingClientRect().top<0)el('card').scrollIntoView()}}
+el('axis').onchange=el('filter').onchange=el('query').oninput=list
+el('reset').onclick=()=>{el('axis').value=el('query').value='';el('filter').value='all';list()}
+list()
+</script></body></html>

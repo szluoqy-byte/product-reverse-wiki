@@ -1,6 +1,7 @@
 import type * as B from './types.ts';
 // Portable, read-only audit view. All active content is repository-authored.
 // Model text is inert data. No external requests are needed to open or filter.
+import {addPairView,pairStyle} from './pair-view.ts';
 import {statuses} from './publish.ts';
 const escape=(s:unknown)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const style=`
@@ -19,11 +20,12 @@ button,select,input{font:inherit;color:inherit;border:1px solid #c7d5d4;border-r
 `;
 export function report(data:{summary:{product:string;run:string};notes?:string[];reference:unknown[];detail?:unknown[];files?:unknown[]}){
   const s=data.summary;
+  const paired='paired' in s;
   const doc={...data,statuses};
   const script=JSON.stringify(doc).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'+
-    '<title>'+escape(s.product)+' · 产品知识提取实测</title><style>'+style+'</style></head><body>'+
+    '<title>'+escape(s.product)+' · 产品知识提取实测</title><style>'+style+(paired?pairStyle:'')+'</style></head><body>'+
     '<header><div><div class="nav"><span class="kicker">KNOWLEDGE BENCH　/　'+escape(s.run.toUpperCase())+'</span><nav><a href="#matrix">八维对比</a><a href="#audit">逐条复核</a><a href="#cost">成本与协议</a></nav></div>'+
     '<h1>'+escape(s.product)+' 产品知识提取实测</h1><div class="row"><p id="scope"></p><span class="topnote" id="model"></span></div></div></header>'+
     '<main><section><div class="section-head"><h2>同一份源码，能还原多少产品事实</h2><small>单产品 · 单次计分 · 同宿主工作流</small></div><div id="summary" class="paper"></div></section>'+
@@ -35,7 +37,7 @@ export function report(data:{summary:{product:string;run:string};notes?:string[]
     '<div class="paper"><div class="filters"><select id="arm" aria-label="审阅方法"></select><select id="dim" aria-label="知识维度"></select><select id="axis" aria-label="参照类型"></select><select id="boundary" aria-label="产品事实范围"></select><select id="grade" aria-label="判定筛选"></select><input id="query" type="search" aria-label="搜索原文" placeholder="搜索题号、事实或原文"><button id="clear">清空筛选</button></div>'+
     '<div class="browse"><div class="queue"><div class="listHead" id="nav"></div><div class="queueItems" id="list"></div></div><div id="detail" class="detail"></div></div></div></section>'+
     '<section id="cost"><div class="section-head"><h2>成本与协议</h2><small>毛量含缓存输入和推理输出</small></div><div id="costTable" class="paper"></div><div class="paper note" id="limits"></div></section>'+
-    '<footer id="foot"></footer></main><script type="application/json" id="payload">'+script+'</script><script>('+interact.toString()+')();</script></body></html>';
+    '<footer id="foot"></footer></main><script type="application/json" id="payload">'+script+'</script><script>('+interact.toString()+')();'+(paired?'('+addPairView.toString()+')();':'')+'</script></body></html>';
 }
 
 
