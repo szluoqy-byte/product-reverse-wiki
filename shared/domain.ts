@@ -23,6 +23,7 @@ export interface Library extends Template, Id {
   createdAt: string; updatedAt: string; current: string | null; release: number; versions: Version[]
   history: {at: string; id: string; previous: string | null; restore: boolean}[]
 }
+export const modelTimeoutSeconds={min:5,default:300,max:600} as const
 export interface Model extends Id {
   name: string; model: string; endpoint: string; revision: number; enabled: boolean; local: boolean
   hasKey: boolean; testedAt?: string; timeout: number; parallel: number

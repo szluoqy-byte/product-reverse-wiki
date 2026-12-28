@@ -24,6 +24,7 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
     const {tools,messages}=body;
     const phase=tools?.[0]?.function.name==='check_connection'?'probe':JSON.parse(messages[1].content).phase;
     requests.push({phase,body,auth:req.headers.authorization,path:req.url});
+    if(control.intercept?.(phase,res))return;
     if(control.pause===phase)return;
     if(control.fail===phase){
       res.writeHead(401);res.end('UNSAFE '+req.headers.authorization);return;

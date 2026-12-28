@@ -1,4 +1,4 @@
-import type {Model} from '../../shared/domain'
+import {modelTimeoutSeconds,type Model} from '../../shared/domain'
 import React, {useState} from 'react'
 import {Link2, Plus, Trash2} from 'lucide-react'
 import {Actions, Alert, Dialog, Empty, Field, Spinner, Status, time, useAction, useApp} from './core'
@@ -8,7 +8,7 @@ export function ModelDialog({model,onClose,onSaved}:{model?:Model|null;onClose:(
   const [saved,setSaved]=useState(model)
   const [form,set]=useState(()=>({
     name:model?.name??'',model:model?.model??'',endpoint:model?.endpoint??'',
-    apiKey:'',clearKey:false,parallel:String(model?.parallel??2),timeout:String(model?.timeout??120),
+    apiKey:'',clearKey:false,parallel:String(model?.parallel??2),timeout:String(model?.timeout??modelTimeoutSeconds.default),
     enabled:model?.enabled??true,makeDefault:!info.defaultModel||model?.id===info.defaultModel
   }))
   const {run,error,pending}=useAction()
@@ -52,7 +52,9 @@ export function ModelDialog({model,onClose,onSaved}:{model?:Model|null;onClose:(
       <details className="details parameters">
         <summary>超时与并发限制</summary>
         <div className="fields">
-          <Field label="单次请求超时（秒）"><input type="number" min="5" max="600" required {...bind('timeout')}/></Field>
+          <Field label="单次请求超时（秒）" hint={`默认 ${modelTimeoutSeconds.default} 秒，可设 ${modelTimeoutSeconds.min} 至 ${modelTimeoutSeconds.max} 秒`}>
+            <input type="number" min={modelTimeoutSeconds.min} max={modelTimeoutSeconds.max} required {...bind('timeout')}/>
+          </Field>
           <Field label="最大并行请求数"><input type="number" min="1" max="8" required {...bind('parallel')}/></Field>
         </div>
       </details>
@@ -88,7 +90,7 @@ export function Models() {
     <div className="table-wrap list-table"><table><thead><tr><th>连接名称</th><th>模型与地址</th><th>状态</th><th>操作</th></tr></thead>
     <tbody>{info.models.map(m=><tr key={m.id}>
       <td><strong>{m.name}</strong>{m.id===info.defaultModel&&<small className="accent">系统默认</small>}</td>
-      <td><span className="wrap">{m.model}</span><small className="wrap">{m.endpoint}</small></td>
+      <td><span className="wrap">{m.model}</span><small className="wrap">{m.endpoint}</small><small>单次超时 {m.timeout} 秒</small></td>
       <td>{!m.enabled?<Status>已停用</Status>:m.testedAt?<Status tone="green">已通过测试</Status>:<Status tone="amber">待测试</Status>}
         {m.testedAt&&<small>{time(m.testedAt)}</small>}</td>
       <td><div className="row-actions flex-wrap">

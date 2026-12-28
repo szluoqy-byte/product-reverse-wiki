@@ -1,4 +1,5 @@
 import type {Model,Progress,Settings} from '../shared/domain.ts'
+import {setTimeout as delay} from 'node:timers/promises'
 import type {Project} from '../shared/knowledge.ts'
 import {packet} from '../src/host.ts'
 import {locate} from '../src/locate.ts'
@@ -8,11 +9,13 @@ import {guidance} from '../src/boundary.ts'
 import {engineVersion} from '../src/production/index.ts'
 import {parseLocation} from '../src/production/reading.ts'
 import type {Generate,Reading} from '../src/production/author.ts'
-import {complete,ContextLimitError,tool} from './models.ts'
+import {complete,tool} from './models.ts'
+import {ContextLimitError,retryDelay,TemporaryModelError} from './model-errors.ts'
 import {AgentContext,type Batch,type Page} from './agent-context.ts'
-import {ensure,errorMessage} from './util.ts'
+import {ensure,errorMessage,UserError} from './util.ts'
 
 export const promptVersion=engineVersion
+const budgetMessage='已达到模型请求上限，请在解析设置中调高或清空上限后新建任务'
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
   tool('list_files','按页列出快照中的文件号和路径。start 从 1 开始，每页最多 80 个',{start:num},[]),
@@ -120,20 +123,39 @@ export function createRuntime(project:Project,connection:Model,key:string,settin
       {role:'user',content:JSON.stringify({phase,name,input:prompt})}
     ])
     let pending:Batch|undefined
-    let retries=0
     for(;;){
-      ensure(settings.maxCalls==null||calls<settings.maxCalls,'已达到模型请求上限，请在解析设置中调高或清空上限后新建任务')
-      const request=context.request(pending)
-      emit({calls:++calls,tokens:null})
-      let result
-      try{result=await complete(connection,key,request.messages,tools)}
-      catch(error){
-        if(!(error instanceof ContextLimitError)||!pending||retries>=3)throw error
-        retries++
-        context.shrink(request.messages,retries)
-        continue
+      let request=context.request(pending)
+      let result,transient=0,shrinks=0
+      // Retry the current completion only. Never execute a tool, apply a
+      // patch or accept evidence twice. Mixed errors share one retry bound.
+      for(;;){
+        ensure(settings.maxCalls==null||calls<settings.maxCalls,budgetMessage)
+        emit({stage,calls:++calls,tokens:null})
+        try{
+          result=await complete(connection,key,request.messages,tools)
+          break
+        }catch(error){
+          if(!(error instanceof UserError))throw error
+          const retries=transient+shrinks
+          const location=stage+'（'+name+'）'
+          const cause=location+(retries?'已重试 '+retries+' 次，':'')+error.message
+          const canShrink=error instanceof ContextLimitError&&!!pending
+          const canResend=error instanceof TemporaryModelError&&transient<2
+          if(retries>=3||!(canShrink||canResend))throw new UserError(cause)
+          if(settings.maxCalls!=null&&calls>=settings.maxCalls)throw new UserError(cause+'。'+budgetMessage)
+          if(error instanceof TemporaryModelError){
+            // A lost response may have been billed without returning usage.
+            tokens=null
+            const ms=retryDelay(error,++transient)
+            emit({stage:location+' · '+error.message.split('，')[0]+' · '+(ms/1000).toFixed(1)+' 秒后第 '+(retries+1)+' 次重试'})
+            await delay(ms)
+          }else{
+            emit({stage:location+' · 缩减上下文后第 '+(retries+1)+' 次重试'})
+            context.shrink(request.messages,++shrinks)
+            request=context.request(pending)
+          }
+        }
       }
-      retries=0
       const {message,tokens:used}=result
       // Only successful requests make the delivered rows eligible as evidence.
       for(const page of request.accept())accept(page)

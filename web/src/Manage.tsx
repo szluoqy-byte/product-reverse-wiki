@@ -32,8 +32,8 @@ function Confirmation({lib,check,changeSettings,onClose,addModel}:{
     <Snapshot summary={summary}/>
     {blocked?<Alert tone="warn" message={needModel?'解析前需要一个通过测试的模型连接。':blocked}/>:model?<><h3>{modes[settings.mode]} · {model.name}</h3>
       <p className="wrap">{model.model} · {model.endpoint}</p>
-      <p className="subtle">{requestLimit(settings.maxCalls)} · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
-      <Alert tone="warn">将向上述模型发送入选文件的路径、源码片段和提取结果。请确认已排除敏感内容，并核对费用。</Alert>
+      <p className="subtle">单次超时 {model.timeout} 秒 · {requestLimit(settings.maxCalls)} · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
+      <Alert tone="warn">将向上述模型发送入选文件的路径、源码片段和提取结果。请确认已排除敏感内容。短暂故障会自动重试，超时的请求可能仍会计费。</Alert>
     </>:<p>静态提取在本机运行，不调用模型。</p>}
     <p className="subtle">本次只读取以上提交，不含未提交的改动。解析结果保存为草稿。</p>
     <Alert message={error}/>

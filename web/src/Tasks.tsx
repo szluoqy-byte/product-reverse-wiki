@@ -115,7 +115,7 @@ export function Task({id}:Id) {
           {model&&<>
             <dt>模型服务</dt><dd>{model.name} · {model.model}<small>{model.endpoint}</small></dd>
             <dt>模型配置</dt><dd>第 {model.revision} 版 · {job.input.promptVersion}</dd>
-            <dt>执行参数</dt><dd>并行 {Math.min(settings.parallel,model.parallel)} · 复查上限 {settings.rounds} 轮</dd>
+            <dt>执行参数</dt><dd>单次超时 {model.timeout} 秒 · 并行 {Math.min(settings.parallel,model.parallel)} · 复查上限 {settings.rounds} 轮</dd>
             <dt>请求用量</dt><dd>{settings.maxCalls==null?job.calls+' 次（不限）':job.calls+' / '+settings.maxCalls+' 次'} · {job.tokens==null?'Token 用量未知':job.tokens+' tokens'}</dd>
           </>}
         </dl>

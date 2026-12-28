@@ -134,6 +134,20 @@ test('上游拒绝大请求后缩小同批重送，只承认成功应答的行�
   assert.equal(requests().length,10)
 })
 
+test('网络故障与上下文溢出交替发生时共用重试上限，不把未成功交付的行当作证据',async t=>{
+  const {peer,runtime,requests}=await setup(t)
+  const busy={status:503},overflow={status:400,error:{code:'context_length_exceeded'}}
+  let n=0
+  peer.plan=()=>[batch(1,1),busy,overflow,overflow,busy,done][n++]
+  const {generate,reading}=runtime()
+  await assert.rejects(generate(task),/已重试 3 次.*HTTP 503/)
+  const sent=requests()
+  assert.equal(sent.length,5)
+  assert.deepEqual(sent[1],sent[2])
+  assert.ok(responses(sent[4])[0].lines.length<responses(sent[3])[0].lines.length)
+  assert.equal(reading.visible('F1:1'),false)
+})
+
 test('固定任务过长、非上下文 400 或没有可折叠内容时不盲目重试或回显上游正文',async t=>{
   const {peer,runtime,requests}=await setup(t)
   await assert.rejects(runtime().generate({...task,prompt:'文'.repeat(360000)}),/任务说明/)

@@ -1,12 +1,14 @@
-import type {Model,Settings,State} from '../shared/domain.ts';
+import { modelTimeoutSeconds, type Model, type Settings, type State } from '../shared/domain.ts';
 import type {Body} from '../shared/http.ts';
 import { randomUUID } from 'node:crypto';
 import * as tls from 'node:tls';
 import { Agent, fetch } from 'undici';
-import { ensure, field, number, UserError, errorCode } from './util.ts';
+import { ensure, field, number, UserError } from './util.ts';
+import { httpFailure, TemporaryModelError, transportFailure } from './model-errors.ts';
+export { ContextLimitError } from './model-errors.ts';
 
 export interface Message {
-  role:string; content?:string|null; tool_call_id?:string
+  role:string; content?:string|null; tool_call_id?:string; refusal?:string|null
   tool_calls?: {id:string;function:{name:string;arguments:string}}[]
 }
 
@@ -31,7 +33,7 @@ export function modelConfig(data:Body<"saveModel">, old:Model|null) {
   }
   const config:Model={id:old?.id??randomUUID(),name,endpoint,local,model,hasKey,
     revision:(old?.revision??0)+1,enabled:data.enabled!==false,
-    timeout:number(data.timeout??120,5,600,'请求超时'),
+    timeout:number(data.timeout??old?.timeout??modelTimeoutSeconds.default,modelTimeoutSeconds.min,modelTimeoutSeconds.max,'请求超时'),
     parallel:number(data.parallel??2,1,8,'连接并发上限')};
   if(old && !apiKey && old.hasKey===hasKey && old.model===model && old.endpoint===endpoint) {
     config.testedAt=old.testedAt;
@@ -58,39 +60,16 @@ export function tool(name:string,description:string,properties:Record<string,unk
 
 // Share the pool across probes and completions in this thread. Keep enterprise
 // trust roots scoped to model calls and preserve Node's default and extra CAs.
-let modelAgent:Agent|undefined;
-function httpsAgent() {
-  if(typeof tls.getCACertificates!=='function')return undefined;
-  return modelAgent??=new Agent({connect:{
+// The per-attempt AbortSignal covers headers and the entire body. Do not
+// preempt longer user deadlines with an independent 300 s idle timeout.
+const timing={headersTimeout:0,bodyTimeout:0};
+const defaultAgent=new Agent(timing);
+let secureAgent:Agent|undefined;
+function modelAgent(url:string) {
+  if(!url.startsWith('https:')||typeof tls.getCACertificates!=='function')return defaultAgent;
+  return secureAgent??=new Agent({...timing,connect:{
     ca:[...new Set([...tls.getCACertificates('default'),...tls.getCACertificates('system')])]
   }});
-}
-
-export class ContextLimitError extends UserError {
-  constructor(){super('模型服务的上下文窗口不足，无法容纳当前任务。请检查服务端上下文设置或改用更长窗口的模型');}
-}
-
-// Read only small structured errors to distinguish context rejections from
-// e.g. unsupported tools. Never propagate the upstream text to the job log.
-async function contextRejected(response:Awaited<ReturnType<typeof fetch>>) {
-  if(![400,422].includes(response.status)||!response.body){
-    await response.body?.cancel();
-    return response.status===413;
-  }
-  try {
-    const parts=[];
-    let bytes=0;
-    for await(const part of response.body){
-      bytes+=part.length;
-      if(bytes>16384)return false;
-      parts.push(part);
-    }
-    const body=JSON.parse(Buffer.concat(parts).toString());
-    const error=body?.error??body;
-    const message=typeof error==='string'?error:error?.message;
-    return [error?.code,error?.type].some(code=>['context_length_exceeded','context_window_exceeded','context_size_exceeded'].includes(code))||
-      typeof message==='string'&&/maximum context length|exceeds? (?:the )?(?:available |maximum )?context (?:window|length|size)|context (?:window|length) (?:is )?(?:too (?:small|long)|exceeded)|超出(?:模型)?上下文(?:长度|窗口)/i.test(message);
-  } catch {return false;}
 }
 
 // Do not return the upstream response body on error. Proxies sometimes include
@@ -102,17 +81,12 @@ export async function complete(connection:Model,key:string,messages:Message[],to
   const signal=AbortSignal.timeout(connection.timeout*1000);
   try {
     const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
-      dispatcher:url.startsWith('https:')?httpsAgent():undefined,
+      dispatcher:modelAgent(url),
       body:JSON.stringify({model:connection.model,messages,...tools.length&&{tools},stream:false})});
-    if(!response.ok) {
-      if(await contextRejected(response))throw new ContextLimitError();
-      const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',
-        404:'请检查地址前缀与模型名称',429:'请求过多或额度不足，请降低并行度或检查额度'};
-      throw new UserError('模型请求失败（HTTP '+response.status+'）'+(explanation[response.status]??'，请稍后重试'));
-    }
+    if(!response.ok) throw await httpFailure(response);
     const chunks=[];
     let bytes=0;
-    ensure(response.body,'接口未返回 Chat Completions 消息，请检查服务地址');
+    if(!response.body)throw new TemporaryModelError('模型服务返回了空响应');
     for await (const chunk of response.body) {
       bytes+=chunk.length;
       ensure(bytes<=8*1024*1024,'模型单次响应过大，请缩小任务范围');
@@ -120,22 +94,23 @@ export async function complete(connection:Model,key:string,messages:Message[],to
     }
     let result:{choices?:{message?:Message;finish_reason?:string}[];usage?:{total_tokens?:number}};
     try { result=JSON.parse(Buffer.concat(chunks).toString()); }
-    catch { throw new UserError('模型响应不是有效的 JSON，请检查接口协议'); }
-    const item=result?.choices?.[0];
-    ensure(item?.message,'接口未返回 Chat Completions 消息，请检查服务地址');
-    ensure(item.finish_reason!=='length','模型输出达到长度限制，请减小读取范围或增加服务端输出上限');
+    catch { throw new TemporaryModelError('模型响应为空或不是有效的 JSON，请检查接口协议'); }
+    ensure(Array.isArray(result?.choices),'接口未返回 Chat Completions 消息，请检查服务地址');
+    const item=result.choices[0];
+    ensure(item?.finish_reason!=='length','模型输出达到长度限制，请减小读取范围或增加服务端输出上限');
+    ensure(item?.finish_reason!=='content_filter'&&!item?.message?.refusal,'模型服务拒绝交付内容，请核查输入范围和模型服务设置');
+    if(!item?.message||item.finish_reason==='error')throw new TemporaryModelError('模型服务未交付完整消息');
+    const {tool_calls,content}=item.message;
+    if(item.finish_reason==='tool_calls'&&!tool_calls?.length)throw new TemporaryModelError('模型未交付工具调用');
+    if(tool_calls!=null&&(!Array.isArray(tool_calls)||tool_calls.some(c=>typeof c?.id!=='string'||!c.id||
+      typeof c.function?.name!=='string'||!c.function.name||typeof c.function.arguments!=='string')))
+      throw new TemporaryModelError('模型返回的工具调用不完整');
+    if(!tool_calls?.length&&(content==null||typeof content==='string'&&!content.trim()))
+      throw new TemporaryModelError('模型未交付有效正文');
     const total=result?.usage?.total_tokens;
     return {message:item.message, tokens:typeof total==="number"&&Number.isSafeInteger(total)&&total>=0?total:null};
   } catch(error) {
-    if(error instanceof UserError) throw error;
-    if(signal.aborted) throw new UserError('模型响应超时，请检查服务或调大超时时间');
-    const code=errorCode(error instanceof Error?error.cause:error);
-    if(code==='ERR_TLS_CERT_ALTNAME_INVALID')throw new UserError('模型地址与证书中的主机名不匹配，请核对服务地址');
-    if(code==='CERT_HAS_EXPIRED'||code==='CERT_NOT_YET_VALID')throw new UserError('模型服务证书不在有效期内，请检查证书和系统时间');
-    if(typeof code==='string'&&['SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE',
-      'UNABLE_TO_GET_ISSUER_CERT_LOCALLY','UNABLE_TO_GET_ISSUER_CERT'].includes(code))
-      throw new UserError('模型证书链不受信任。请检查服务端证书链，或用 NODE_EXTRA_CA_CERTS 指定可信 CA 的 PEM 文件后重启服务');
-    throw new UserError('无法连接模型服务，请检查地址、协议和网络。服务不跟随重定向');
+    throw transportFailure(error,signal,connection.timeout);
   }
 }
 
