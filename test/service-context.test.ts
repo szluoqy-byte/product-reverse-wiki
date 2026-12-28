@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test,type TestContext} from 'node:test'
 import {readProjectConfig} from '../src/source.ts'
 import {createRuntime} from '../service/agent.ts'
-import {AgentContext,type Page} from '../service/agent-context.ts'
+import {AgentContext,toolBatch,type Page} from '../service/agent-context.ts'
 import {modelConfig,type Message} from '../service/models.ts'
 import {settings} from '../service/repositories.ts'
 import {provider} from './model-fixture.ts'
@@ -85,6 +85,67 @@ test('32 个高转义开销的并行请求按整行分页，未发送的部分�
     assert.ok(reading.visible('F1:'+start+'-'+(nextStart-1)))
     assert.equal(reading.visible('F1:'+nextStart),false)
   }
+})
+
+test('模型一次提出 65 次读码时，按 32 项拆分并在一次请求中按序交付全部结果',async t=>{
+  const {peer,runtime,requests}=await setup(t,'short')
+  const calls=Array.from({length:65},(_,i)=>read(1+i*8))
+  peer.plan=(messages:Message[])=>messages.length===2?{content:'保留一次进度',tool_calls:calls}:done
+  const {generate,reading}=runtime(2)
+  assert.equal(await generate(task),done.content)
+  const sent=requests()
+  assert.equal(sent.length,2)
+  const groups=sent[1].filter(m=>m.role==='assistant')
+  assert.deepEqual(groups.map(m=>m.tool_calls!.length),[32,32,1])
+  assert.deepEqual(groups.flatMap(m=>m.tool_calls!),calls)
+  assert.deepEqual(groups.map(m=>m.content).filter(Boolean),['保留一次进度'])
+  const pages=responses(sent[1])
+  assert.deepEqual(pages.map(p=>p.lines[0][0]),calls.map((_,i)=>1+i*8))
+  assert.ok(reading.visible('F1:528'))
+  assert.ok(!reading.visible('F1:529'))
+})
+
+test('跨组读码被上游拒绝时整体缩窗，未交付的尾行不能引证',async t=>{
+  const {peer,runtime,requests}=await setup(t)
+  let turn=0
+  peer.plan=()=>[batch(1,33),{status:400,error:{code:'context_length_exceeded'}},done][turn++]
+  const {generate,reading}=runtime(3)
+  await generate(task)
+  const [,original,retry]=requests()
+  const before=responses(original),after=responses(retry)
+  assert.equal(before.length,33)
+  assert.equal(after.length,33)
+  assert.ok(JSON.stringify(original).length<=360000)
+  assert.ok(JSON.stringify(retry).length<JSON.stringify(original).length)
+  for(const [i,page] of after.entries()){
+    assert.ok(page.lines.length>0&&page.lines.length<before[i].lines.length)
+    assert.equal(page.nextStart,1+i*16+page.lines.length)
+    assert.ok(reading.visible('F1:'+page.lines[0][0]))
+    assert.ok(!reading.visible('F1:'+page.nextStart))
+  }
+})
+
+test('连工具参数都放不下时只执行能配对应答的前缀，提醒模型补读，缩窗不重复执行工具',()=>{
+  const context=new AgentContext([{role:'system',content:'规则'},{role:'user',content:'任务'}])
+  const calls=Array.from({length:100},(_,i)=>({...read(i+1),id:i+'-'+'c'.repeat(2200)}))
+  const invoked:string[]=[]
+  const pending=toolBatch({role:'assistant',tool_calls:calls},call=>{
+    invoked.push(call.id)
+    return {key:'F1',lines:[[invoked.length,'行']],total:100}
+  })
+  const original=context.request(pending)
+  const first=invoked.length
+  assert.ok(first>32&&first<calls.length)
+  assert.deepEqual(invoked,calls.slice(0,first).map(c=>c.id))
+  assert.ok(JSON.stringify(original.messages).length<=360000)
+  assert.match(original.messages.at(-1)!.content!,/请分批重新请求/)
+  assert.equal(responses(original.messages.slice(0,-1)).length,first)
+  context.shrink(original.messages,2)
+  const retry=context.request(pending)
+  const sent=responses(retry.messages.slice(0,-1))
+  assert.ok(sent.length>0&&sent.length<first)
+  assert.equal(invoked.length,first)
+  assert.deepEqual(retry.accept(),sent)
 })
 
 test('并行目录和检索页从原始偏移量续读，短结果不被等分预算截短',()=>{

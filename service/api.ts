@@ -105,6 +105,6 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
 
   const job=(id:string)=>find(db.state.jobs,id,'任务');
   app.get<Params>(path('job'),(req):Responses['job']=>job(req.params.id));
-  post('cancel',(_,id)=>{db.jobs.cancel(job(id));return {ok:true};});
-  post('retry',(_,id)=>db.jobs.retry(job(id)));
+  post('cancel',async(_,id)=>{await db.jobs.cancel(job(id));return {ok:true};});
+  post('retry',({resume},id)=>db.jobs.retry(job(id),resume));
 }

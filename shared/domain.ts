@@ -27,6 +27,8 @@ export const modelTimeoutSeconds={min:5,default:300,max:600} as const
 export interface Model extends Id {
   name: string; model: string; endpoint: string; revision: number; enabled: boolean; local: boolean
   hasKey: boolean; testedAt?: string; timeout: number; parallel: number
+  // Stable across edits to the request timeout only.
+  resumeRevision?: number
 }
 export interface FileItem {name: string; file: boolean}
 export interface Directory {path: string; parent: string | null; items: FileItem[]; git: boolean}
@@ -51,11 +53,15 @@ export interface JobInput {
 export interface Review {
   round: number; before: string; after: string; edits: number; cleared: number; raised: number; remaining: number
 }
-export interface Progress {stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null}
+export interface Checkpoint {turns:number; batches:number; stage:string; name:string; reading:boolean}
+export interface Progress {
+  stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null
+  checkpoint?: Checkpoint; restored?: number; rejectedMapping?: boolean
+}
 export interface Job extends Id, Progress {
   status: 'running' | 'queued' | 'cancelled' | 'interrupted' | 'done' | 'failed'
   createdAt: string; startedAt?: string; endedAt?: string; library: string; input: JobInput
-  retryOf?: string; events: {stage: string; at: string}[]; error?: string; reused?: boolean
+  retryOf?: string; resumeAt?: number; events: {stage: string; at: string}[]; error?: string; reused?: boolean
   buildIds?: string[]; reviews?: Review[]
 }
 export type JobSummary = Omit<Job,'input'|'events'> & {mode: Mode; modelName?: string; files: number}

@@ -10,6 +10,7 @@ import { runProduction } from '../src/production/preview.ts';
 import { inspect } from './repositories.ts';
 import { describeBuild } from './versions.ts';
 import { createRuntime } from './agent.ts';
+import { Checkpoints } from './checkpoints.ts';
 import { ensure, writeJSON, errorCode, errorMessage } from './util.ts';
 
 const workerData:CheckTask|RunTask=payload;
@@ -17,7 +18,7 @@ ensure(parentPort,'请通过后台线程运行解析任务');
 const port=parentPort;
 const send=(message:WorkerMessage)=>port.postMessage(message);
 const emit=(patch:Partial<Progress>)=>send({patch});
-async function run({input,roots,grants,dir,id,key}:RunTask):Promise<RunResult> {
+async function run({input,roots,grants,dir,id,key,history=[]}:RunTask):Promise<RunResult> {
   const {config,settings,model,summary}=input;
   emit({stage:'核对代码快照'});
   const checked=inspect(config,roots,grants);
@@ -35,11 +36,17 @@ async function run({input,roots,grants,dir,id,key}:RunTask):Promise<RunResult> {
     reused=result.reused;
   } else {
     ensure(model,"请先选择模型连接");
-    const runtime=createRuntime(project,model,key,settings,emit);
+    const checkpoints=new Checkpoints(dir,id,input,history,emit);
+    if(checkpoints.replaying)emit({stage:'恢复原快照与读码证据'});
+    const runtime=createRuntime(project,model,key,settings,emit,checkpoints);
     const result=await runProduction(file,dir,{
       project,...runtime,rounds:settings.rounds,
-      trace:(name,data)=>writeJSON(join(work,name+'.json'),data)
+      trace:(name,data,status)=>{
+        checkpoints.artifact(status);
+        writeJSON(join(work,name+'.json'),data);
+      }
     });
+    checkpoints.finish();
     ids=result.previews;
     reviews=result.reviews;
     reused=result.reused;

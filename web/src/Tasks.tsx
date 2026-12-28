@@ -39,6 +39,7 @@ export function Task({id}:Id) {
   const {info,mutate,go}=useApp()
   const [job,setJob]=useState<Job|null>(null)
   const [dialog,setDialog]=useState<'cancel'|'retry'|null>(null)
+  const [restart,setRestart]=useState(false)
   const [loadError,setLoadError]=useState('')
   const {pending,error,run}=useAction()
   const row=info.jobs.find(j=>j.id===id)
@@ -50,15 +51,19 @@ export function Task({id}:Id) {
     return ()=>controller.abort()
   },[id,row])
   if(loadError)return <><Alert message={loadError}/><Link to="/tasks">返回任务列表</Link></>
-  if(!job)return <div className="loading"><Spinner/>读取任务</div>
+  if(!job||job.id!==id)return <div className="loading"><Spinner/>读取任务</div>
   const lib=info.libraries.find(l=>l.id===job.library)
   if(!lib)return <Empty title="未找到知识库" actions={<Link to="/tasks">返回任务列表</Link>}/>
   const v=lib.versions.find(v=>v.id===job.buildIds?.at(-1))
   const {model,settings,summary}=job.input
+  const point=job.checkpoint
+  const retryTitle=point?'按原快照续跑':'按原快照重试'
+  const resume=!!point&&!restart
+  const connection=info.models.find(m=>m.id===model?.id)
   const close=()=>setDialog(null)
   const act=()=>run(async()=>{
     if(dialog==='retry'){
-      const response=await mutate('retry',{id,body:{}},'已按原输入创建新任务')
+      const response=await mutate('retry',{id,body:{resume}},resume?'已创建续跑任务':'已按原快照创建新任务')
       close()
       go(taskUrl(response))
     } else {
@@ -75,7 +80,7 @@ export function Task({id}:Id) {
         <h1>{lib.name}</h1><JobStatus job={job}/></div>
       <div className="tools">
         {busy(job)&&<button onClick={()=>setDialog('cancel')}><Square/>取消解析</button>}
-        {canRetry&&<button onClick={()=>setDialog('retry')}><RefreshCcw/>按原快照重试</button>}
+        {canRetry&&<button onClick={()=>{setRestart(false);setDialog('retry')}}><RefreshCcw/>{retryTitle}</button>}
         {v&&<ReaderLink lib={lib} version={v} className="btn"/>}
         {finished&&job.buildIds?<Link className="btn primary" to={libUrl(lib,'versions')+'?build='+job.buildIds.at(-1)}>查看版本</Link>:
           <Link className="btn" to={libUrl(lib)}>返回库设置</Link>}
@@ -86,6 +91,10 @@ export function Task({id}:Id) {
     </p>
     {job.retryOf&&<Link to={'/tasks/'+job.retryOf}>查看原任务</Link>}
     {job.error&&<Alert message={job.error}/>}
+    {job.rejectedMapping&&<p>{point?'最后一轮转换未生成可入库的知识，续跑时会重新执行该轮。':'正文缺少可用引证，重试会从头解析原快照。'}</p>}
+    {!finished&&point&&<p className="subtle wrap">已保存 {point.turns} 次模型结果
+      {point.name&&<> · 已完成 {point.batches} 批 · {point.stage}（{point.name}）{point.reading?'读码中':'已完成'}</>}</p>}
+    {job.restored!=null&&<p>已从原快照复用 {job.restored} 次模型结果，本次新增 {job.calls} 次请求。</p>}
     {finished&&v&&<Alert tone="success">{job.reused?'已复用相同构建':'已通过结构与证据校验'} · {v.counts.capabilities} 项功能 · {v.counts.journeys} 条旅程。
       {v.label?'已发布为「'+v.label+'」。':'请预览草稿，核对后再发布。'}</Alert>}
     {busy(job)&&<Alert tone="info">任务在后台运行，可关闭页面，稍后从解析任务中继续查看。</Alert>}
@@ -125,12 +134,14 @@ export function Task({id}:Id) {
         </details>
       </section>
     </div>
-    {dialog&&<Dialog title={dialog==='retry'?'按原快照重试':'取消解析'} busy={pending} onClose={close}>
-      {dialog==='retry'?<><p>将使用原任务的提交和设置重新解析，不跟随当前分支。已发布版本不受影响。</p>
-        {model&&<Alert tone="warn">会再次向 {model.endpoint} 发送所选源码片段，{requestLimit(settings.maxCalls)}。</Alert>}</>:
-        <p>将停止这次任务。已有版本不受影响，之后可按原输入重试。</p>}
+    {dialog&&<Dialog title={dialog==='retry'?retryTitle:'取消解析'} busy={pending} onClose={close}>
+      {dialog==='retry'?<><p>使用原任务的代码提交和解析设置创建新任务。当前分支和已发布版本不受影响。</p>
+        {point&&<label className="check"><input type="checkbox" checked={restart} onChange={e=>setRestart(e.target.checked)}/>放弃复用，从头解析原快照</label>}
+        {resume&&<p>校验通过后复用已保存的 {point.turns} 次模型结果，从未完成的请求继续。复用部分不计入本次用量。</p>}
+        {model&&<Alert tone="warn">新请求会向 {model.endpoint} 发送所选源码片段，单次超时 {connection?.timeout??model.timeout} 秒，{requestLimit(settings.maxCalls)}。</Alert>}</>:
+        <p>将停止这次任务。保留已保存的断点，已发布版本不受影响。</p>}
       <Alert message={error}/>
-      <Actions submit={dialog==='retry'?'确认重试':'停止解析'} cancel="返回" danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>
+      <Actions submit={dialog==='retry'?(resume?'确认续跑':'确认重试'):'停止解析'} cancel="返回" danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>
     </Dialog>}
   </>
 }

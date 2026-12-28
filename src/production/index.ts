@@ -3,7 +3,7 @@ import {author,type Generate,type Reading} from './author.ts'
 import {projectDocument,projectionRelease} from './projection.ts'
 
 export const engineVersion='general-author.v2/'+projectionRelease
-export type Trace=(artifact:string,value:unknown)=>void
+export type Trace=(artifact:string,value:unknown,status?:'rejected')=>void
 export interface ProductionInput {
   project:Project
   reading:Reading
@@ -35,9 +35,10 @@ export const withProjector=(projector:Projector,write:typeof author=author):Prod
       break
     }
     const {candidates,report}=await projector(project,reading,revision,generate)
-    trace?.('mapping-'+round,report)
+    const rejected=!candidates&&revision===document.revisions.at(-1)
+    trace?.('mapping-'+round,report,rejected?'rejected':undefined)
     if(!candidates){
-      if(revision!==document.revisions.at(-1))continue
+      if(!rejected)continue
       throw Error('未得到可入库的能力。请确认 read_source 已读取引证范围，核查正文定位和转换回执。'+
         (report.issues[0]?.reason??report.rejected[0]?.reason??''))
     }

@@ -29,5 +29,5 @@ export const inputs={
   saveModel:z.object({id:text.optional(),revision:num.optional(),name:text,model:text,endpoint:text,
     apiKey:text.optional(),enabled:flag.optional(),clearKey:flag.optional(),makeDefault:flag.optional(),
     parallel:num.optional(),timeout:num.optional()}),
-  test:z.object(revision),default:z.object(revision),remove:z.object(revision),retry:empty,cancel:empty
+  test:z.object(revision),default:z.object(revision),remove:z.object(revision),retry:z.object({resume:flag.optional()}),cancel:empty
 } satisfies Record<WriteRoute,z.ZodType>

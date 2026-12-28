@@ -19,6 +19,7 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
   const control:Wiki.Payload & {requests:Wiki.Payload[]}={requests};
   const server=createServer(async (req,res)=>{
     let raw='';
+    req.setEncoding('utf8');
     for await (const part of req)raw+=part;
     const body=JSON.parse(raw);
     const {tools,messages}=body;

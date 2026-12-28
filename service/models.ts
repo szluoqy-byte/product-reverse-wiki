@@ -37,6 +37,8 @@ export function modelConfig(data:Body<"saveModel">, old:Model|null) {
     parallel:number(data.parallel??2,1,8,'连接并发上限')};
   if(old && !apiKey && old.hasKey===hasKey && old.model===model && old.endpoint===endpoint) {
     config.testedAt=old.testedAt;
+    if(old.name===config.name && old.enabled===config.enabled && old.parallel===config.parallel)
+      config.resumeRevision=old.resumeRevision??old.revision;
   }
   return {config,apiKey};
 }

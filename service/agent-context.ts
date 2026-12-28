@@ -7,7 +7,15 @@ export type Page={error:string}|({total:number;nextStart?:number}&(
   |{key:string;lines:[number,string][]}
   |{matches:(Location&{line:number;text:string})[]}
 ))
-export interface Batch {assistant:Message;pages:Page[]}
+export const toolGroupSize=32
+type ToolCall=NonNullable<Message['tool_calls']>[number]
+export interface Batch {assistant:Message;pages:Page[]|((index:number)=>Page)}
+export function toolBatch(assistant:Message,invoke:(call:ToolCall)=>Page):Batch{
+  // Shrinking a rejected request can change the page sizes. Execute each
+  // selected tool only once, and don't run tools that cannot fit at all.
+  const cache:Page[]=[]
+  return {assistant,pages:i=>cache[i]??=invoke(assistant.tool_calls![i])}
+}
 interface Turn {messages:Message[];size:number;notes:string[]}
 
 // Measure the wire representation, including the second escaping of JSON in
@@ -35,21 +43,59 @@ function shorten(id:string,page:Page,budget:number):Page {
   return best
 }
 
+// One model response can exceed the suggested group size. Split only at a
+// complete call/reply boundary, and budget all groups as a single turn.
+function groupCalls(assistant:Message,space:number){
+  const calls=assistant.tool_calls!
+  const groups:Message[]=[]
+  let count=0,remaining=space,floor=0,width=toolGroupSize
+  const notice=(n:number):Message=>({role:'user',content:
+    '本轮共请求 '+calls.length+' 项工具调用，窗口仅容纳前 '+n+' 项。其余调用未交付，不可引用。请分批重新请求其余内容。'})
+  while(count<calls.length&&width){
+    const part=calls.slice(count,count+width)
+    const group={...assistant,content:count?null:assistant.content,tool_calls:part}
+    const end=count+part.length
+    const minimum=Math.max(floor,...part.map(c=>cost(reply(c.id,smaller))))
+    const left=remaining-cost(group)
+    if(left<end*minimum+(end<calls.length?cost(notice(end)):0)){
+      width=Math.floor(part.length/2)
+      continue
+    }
+    groups.push(group)
+    count=end
+    remaining=left
+    floor=minimum
+  }
+  ensure(count,'当前任务和工具请求太长，无法容纳完整工具应答，请使用更长上下文的模型')
+  const deferred=count<calls.length?notice(count):null
+  return {groups,count,deferred,remaining:remaining-(deferred?cost(deferred):0)}
+}
+
 function prepare({assistant,pages}:Batch,space:number){
   const calls=assistant.tool_calls!
-  let remaining=space-cost(assistant)
+  const {groups,count,deferred,remaining:available}=groupCalls(assistant,space)
+  let remaining=available
   // Short results use only their actual size. Split the rest among long
   // responses, retaining the model's original call order in the transcript.
-  const sent=pages.slice(),messages=[assistant,...pages.map((page,i)=>reply(calls[i].id,page))]
-  const order=pages.map((_,i)=>({i,size:cost(messages[i+1])})).sort((a,b)=>a.size-b.size)
+  const sent=Array.isArray(pages)?pages.slice(0,count):Array.from({length:count},(_,i)=>pages(i))
+  const replies=sent.map((p,i)=>reply(calls[i].id,p))
+  const order=replies.map((m,i)=>({i,size:cost(m)})).sort((a,b)=>a.size-b.size)
   for(const [j,{i,size}] of order.entries()){
-    const budget=Math.floor(remaining/(pages.length-j))
+    const budget=Math.floor(remaining/(count-j))
     if(size<=budget){remaining-=size;continue}
     const {id}=calls[i]
-    sent[i]=shorten(id,pages[i],budget)
-    messages[i+1]=reply(id,sent[i])
-    remaining-=cost(messages[i+1])
+    sent[i]=shorten(id,sent[i],budget)
+    replies[i]=reply(id,sent[i])
+    remaining-=cost(replies[i])
   }
+  const messages:Message[]=[]
+  let offset=0
+  for(const group of groups){
+    const end=offset+group.tool_calls!.length
+    messages.push(group,...replies.slice(offset,end))
+    offset=end
+  }
+  if(deferred)messages.push(deferred)
   return {sent,messages,size:space-remaining}
 }
 
