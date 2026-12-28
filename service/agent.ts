@@ -17,7 +17,7 @@ import {assistantReply,type Checkpoints} from './checkpoints.ts'
 import {ensure,errorMessage,UserError} from './util.ts'
 
 export const promptVersion=engineVersion
-const budgetMessage='已达到模型请求上限，请在解析设置中调高或清空上限后新建任务'
+const budgetMessage='已达到模型请求上限，请新建任务并调高上限或选择不限次数'
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
   tool('list_files','按页列出快照中的文件号和路径。start 从 1 开始，每页最多 80 个',{start:num},[]),

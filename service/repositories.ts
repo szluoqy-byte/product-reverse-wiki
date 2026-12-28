@@ -206,7 +206,7 @@ export class Repositories {
         ensure(item.path,'请填写本机 Git 仓库路径');
         const path=this.repository(item.path);
         const adapter=opts.mode==='agent' ? 'source' : item.adapter;
-        ensure(adapter!=='source'|| opts.mode==='agent','请在解析设置中选择 Angular 或 OpenAPI 适配器');
+        ensure(adapter!=='source'|| opts.mode==='agent','请在新建任务中选择 Angular 或 OpenAPI 解析器');
         repos[key]={path,repository,github,commit:this.currentCommit(path),adapter,include,
           ...(!include.length&&{wholeRepository:true}),...(exclude.length&&{exclude})};
       } catch(error) { throw new UserError(key+' · '+errorMessage(error)); }

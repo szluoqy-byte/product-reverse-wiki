@@ -7,12 +7,12 @@ const skips:Record<string,string>={outsideScope:'范围外',notRegular:'非常�
 
 export function Snapshot({summary}:{summary:Summary}) {
   return <section className="snapshot">
-    <p>{summary.reports.length} 个仓库 · {summary.files.toLocaleString()} 个文件 · {summary.lines.toLocaleString()} 行</p>
+    <p>共 {summary.reports.length} 个仓库 · 入选 <strong>{summary.files.toLocaleString()}</strong> 个文件 · {summary.lines.toLocaleString()} 行</p>
     <div className="summary">{summary.reports.map(r=><div key={r.key}>
       <details>
         <summary className="split" title="查看提交、目录与过滤结果">
           <span className="inline"><GitBranch/><strong>{r.key}</strong><code title={r.commit}>{r.commit.slice(0,12)}</code>
-            <small>{scopeLabel(r)}</small></span>
+            <small>{r.adapter==='source'?'':r.adapter==='angular'?'Angular · ':'OpenAPI · '}{scopeLabel(r)}</small></span>
           <span className="inline">入选 {r.selected} / {r.tracked}<ChevronDown/></span>
         </summary>
         <code className="wrap block">{r.commit}</code>

@@ -1,7 +1,8 @@
 import type {Library,Guide,Probe} from '../../shared/domain'
 import {useEffect, useState} from 'react'
+import {useSearchParams} from 'react-router'
 import {ArrowUpRight, Clipboard, FileDown, Play, Unplug} from 'lucide-react'
-import {Alert, Empty, Link, Spinner, Status, api, current, short, useAction, useApp} from './core'
+import {Alert, Empty, libUrl, Link, ReaderLink, Spinner, Status, api, current, short, useAction, useApp} from './core'
 
 type Props={lib:Library;guide:Guide}
 
@@ -10,16 +11,17 @@ const kinds={feature:'功能',object:'对象',journey:'旅程',detail:'明细'}
 
 function Config({guide,lib}:Props) {
   const {notify}=useApp()
+  const [manual,showManual]=useState(false)
   const [codex,setCodex]=useState(true)
   const {command,args}=guide.launch
   const launch={command,args:[...args,'--library',lib.id]}
   const config=codex?'[mcp_servers.product_wiki]\ncommand = '+JSON.stringify(command)+'\nargs = '+JSON.stringify(launch.args,null,2)
     :JSON.stringify({mcpServers:{product_wiki:launch}},null,2)
   const copy=async()=>{
-    try {await navigator.clipboard.writeText(config);notify('已复制 MCP 配置')}
-    catch{notify('无法访问剪贴板，请手动复制配置')}
+    try {await navigator.clipboard.writeText(config);showManual(false);notify('已复制 MCP 配置')}
+    catch{showManual(true)}
   }
-  return <section className="agent-config">
+  return <section className="agent-config panel">
     <div className="split"><h2>MCP 配置</h2>
       <select aria-label="配置格式" value={codex?'toml':'json'} onChange={e=>setCodex(e.target.value==='toml')}>
         <option value="toml">Codex · TOML</option><option value="json">通用 JSON</option>
@@ -28,6 +30,7 @@ function Config({guide,lib}:Props) {
     <p className="subtle">{codex?'将下面的配置加入 Codex 的 config.toml。':'将 product_wiki 合并到客户端的 mcpServers 配置。'}请在服务所在机器上运行并重新加载客户端。</p>
     <div className="agent-code">
       <div className="split"><code>stdio</code><button className="text" onClick={copy}><Clipboard/>复制配置</button></div>
+      {manual&&<Alert tone="warn">无法访问剪贴板，请选中下方配置手动复制。</Alert>}
       <pre>{config}</pre>
     </div>
     <details className="details">
@@ -51,21 +54,24 @@ function Check({lib,guide}:Props) {
     run(async()=>setResult(await api('probe',{body:{library_id:lib.id,terms:words,kind:selected||undefined}})))
   }
   const directory=result?.tool==='wiki_browse'&&!kind
-  return <section className="agent-check">
-    <div className="split"><h2>验证接入</h2><small>当前版 · {current(lib)?.label}</small></div>
-    <p className="subtle">留空可浏览目录。多个词用逗号分隔。通过服务端 MCP 查询，不调用模型。</p>
+  return <section className="agent-check panel">
+    <div className="split"><h2>验证接入</h2>
+      {(!!kind||terms.length>0)&&<button className="text" disabled={pending} onClick={()=>{change('');query('',[])}}>浏览全部目录</button>}
+    </div>
+    <p className="subtle">通过服务端 MCP 查询，不调用模型。多个词用逗号分隔。</p>
     <form onSubmit={e=>{e.preventDefault();query()}} className="agent-search">
       <select aria-label="知识类型" value={kind} disabled={pending} onChange={e=>{choose(e.target.value);setResult(null);setError('')}}>
         <option value="">全部</option>
         {Object.entries(kinds).map(([k,title])=><option key={k} value={k}>{title}</option>)}
       </select>
-      <input aria-label="检索词" placeholder={kind==='detail'?'输入字段、操作或接口名':'业务词、界面名称或字段名'} value={value} disabled={pending}
+      <input type="search" aria-label="检索词" placeholder={kind==='detail'?'输入字段、操作或接口名':'业务词、界面名称或字段名'} value={value} disabled={pending}
         onChange={e=>{change(e.target.value);setResult(null);setError('')}}/>
       <button className="primary" disabled={pending||(!terms.length&&kind==='detail')}>{pending?<Spinner/>:<Play/>}{terms.length||kind==='detail'?'测试查询':'浏览目录'}</button>
     </form>
+    {kind==='detail'&&!terms.length&&<small>查询明细需要输入关键词。</small>}
     <Alert message={error}/>
     {result&&<div className="probe-result">
-      <div className="split" role="status"><Status tone="green">已连接 · {result.tool_count} 个工具</Status>
+      <div className="split" role="status"><Status tone="green">服务端可用 · {result.tool_count} 个工具</Status>
         <small title={result.build_id}>版本 {short(result.build_id)} · {result.total} {directory?'类知识':'条结果'}</small></div>
       {result.terms?.some(t=>t.expanded)&&<small>同时检索 {result.terms.filter(t=>t.expanded).map(t=>t.term).join('、')}</small>}
       {directory?result.results.map(item=><div className="probe-hit" key={item.kind}>
@@ -92,7 +98,8 @@ function Check({lib,guide}:Props) {
 
 export function AgentAccess() {
   const {info}=useApp()
-  const [choice,select]=useState('')
+  const [params,setParams]=useSearchParams()
+  const choice=params.get('library')
   const [guide,setGuide]=useState<Guide|null>(null)
   const [error,setError]=useState('')
   const [attempt,retry]=useState(0)
@@ -102,16 +109,22 @@ export function AgentAccess() {
     return ()=>controller.abort()
   },[attempt])
   const libs=info.libraries.filter(l=>!l.archived&&current(l))
-  const lib=libs.find(l=>l.id===choice)??libs[0]
+  const lib=choice?libs.find(l=>l.id===choice):libs[0]
   return <>
-    <div className="title-line"><h1>Agent 接入</h1>
-      {lib&&<label className="inline agent-library">接入知识库
-        <select value={lib.id} onChange={e=>select(e.target.value)}>
-          {libs.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}
-        </select>
-      </label>}
-    </div>
-    {!lib?<Empty icon={Unplug} title="还没有可接入的知识库" actions={<Link to="/">查看知识库</Link>}>请先在版本管理中发布一个版本。</Empty>:
+    <div className="title-line"><h1>Agent 接入</h1></div>
+    {lib&&<div className="panel split agent-target">
+      <div className="inline">
+        <label className="inline lib-select">接入知识库
+          <select value={lib.id} onChange={e=>setParams({library:e.target.value},{replace:true})}>
+            {libs.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}
+          </select>
+        </label>
+        <Status tone="green">当前发布</Status><strong>{current(lib)?.label}</strong>
+      </div>
+      <div className="inline"><ReaderLink lib={lib}/><Link to={libUrl(lib,'versions')}>版本管理</Link></div>
+    </div>}
+    {!lib&&choice?<Empty icon={Unplug} title="指定的知识库暂不可用" actions={libs.length?<Link to="/agent">选择其他知识库</Link>:<Link to="/">查看知识库</Link>}>请检查该库是否已归档或尚未发布。</Empty>:
+      !lib?<Empty icon={Unplug} title="还没有可接入的知识库" actions={<Link to="/">查看知识库</Link>}>请先在版本管理中发布一个版本。</Empty>:
       error?<Alert message={error}><button className="text" onClick={()=>{setError('');retry(x=>x+1)}}>重试</button></Alert>:
       !guide?<div className="loading"><Spinner/>正在加载配置</div>:<>
         <p className="subtle">此配置只允许查询所选库的已发布版本。查阅同一版本时，后续查询沿用相同的构建 ID。</p>

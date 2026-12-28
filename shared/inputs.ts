@@ -11,8 +11,9 @@ const revision={revision:num}
 const settings=z.object({
   mode:z.enum(['static','agent']),modelId:text,localOnly:flag,parallel:num,rounds:num,maxCalls:num.nullable()
 }).partial()
+const adapter=z.enum(['source','angular','openapi'])
 const source=z.object({
-  key:text,path:text,repository:text,github:flag,adapter:z.enum(['source','angular','openapi']),
+  key:text,path:text,repository:text,github:flag,adapter,
   wholeRepository:flag,include:z.array(text),exclude:z.array(text)
 }).partial().required({key:true})
 const library={name:text,description:text.optional(),sources:z.array(source).optional(),settings:settings.optional()}
@@ -23,7 +24,8 @@ export const inputs={
   directory:z.object({path:text.optional(),manifests:flag.optional()}),
   tree:z.object({...path,ref:text.optional(),sub:text.optional(),expectedCommit:text.optional()}),
   create:z.object(library),edit:z.object({...library,archived:flag}).partial().extend(revision),
-  check:z.object(revision),run:z.object({ticket:text.optional()}),
+  check:z.object({...revision,settings:settings.optional(),adapters:z.record(text,adapter).optional()}),
+  run:z.object({ticket:text.optional()}),
   publish:z.object({id:text,label:text.optional(),expected:text.nullable(),release:num}),
   compare:z.object({from:text,to:text}),
   saveModel:z.object({id:text.optional(),revision:num.optional(),name:text,model:text,endpoint:text,

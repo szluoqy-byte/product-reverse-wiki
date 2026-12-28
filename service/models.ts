@@ -47,9 +47,9 @@ export function selectModel(state:State, settings:Settings) {
   if(settings.mode!=='agent') return null;
   const id=settings.modelId||state.defaultModel;
   const model=state.models.find(m=>m.id===id);
-  ensure(model,'请先选择模型连接，或在解析设置中添加连接');
+  ensure(model,'请在新建任务中选择或添加模型连接');
   ensure(model.enabled,'模型连接已停用，请切换连接');
-  ensure(!settings.localOnly||model.local,'此库仅允许本机模型，请重新选择连接');
+  ensure(!settings.localOnly||model.local,'仅允许本机模型，请重新选择连接');
   ensure(model.testedAt,'请先测试模型连接，确认工具调用可用');
   return model;
 }

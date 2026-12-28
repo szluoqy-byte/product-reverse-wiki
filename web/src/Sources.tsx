@@ -21,7 +21,7 @@ function GitInput({value,...props}:React.InputHTMLAttributes<HTMLInputElement> &
   </div>
 }
 
-function Paths({repo,kind,update,open}:Editor & {kind:Kind;open:(kind:Kind)=>void}) {
+function Paths({repo,kind,update,open,confirmWhole}:Editor & {kind:Kind;open:(kind:Kind)=>void;confirmWhole?:()=>void}) {
   const items=repo[kind]??[]
   const label=kind==='include'?'包含路径':'排除路径'
   const id=kind+'-'+repo.uid
@@ -36,7 +36,10 @@ function Paths({repo,kind,update,open}:Editor & {kind:Kind;open:(kind:Kind)=>voi
     <div className="paths">
       <div className="tokens" onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.querySelector('input')?.focus()}}>
         {items.map(path=><span key={path}>{path}<button type="button" className="icon-btn"
-          aria-label={'移除'+label+' '+path} onClick={()=>update({[kind]:items.filter(p=>p!==path)})}><X/></button></span>)}
+          aria-label={'移除'+label+' '+path} onClick={()=>{
+            if(confirmWhole&&items.length===1)confirmWhole()
+            else update({[kind]:items.filter(p=>p!==path)})
+          }}><X/></button></span>)}
         <input id={id} value={value} placeholder={items.length?'':kind==='include'?'留空时读取整个仓库':'例如 src/legacy'}
           spellCheck={false} onChange={e=>setValue(e.target.value)} onBlur={()=>add()} onKeyDown={e=>{
             if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();add()}
@@ -55,6 +58,7 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
   const [picker,setPicker]=useState<Kind|'directory'|''>('')
   const [opened,setOpened]=useState(expanded)
   const [advanced,setAdvanced]=useState(false)
+  const [whole,setWhole]=useState(false)
   const original=useRef<SourceRow|null>(null)
   const close=()=>setPicker('')
   const changePath=(value:string)=>{
@@ -70,10 +74,11 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
     <div className="repo-header">
       <button type="button" className="repo-toggle" onClick={()=>setOpened(!opened)} aria-expanded={opened}>
         <ChevronDown className={opened?'':'closed'}/><GitBranch/><strong>{repo.key||'新仓库'}</strong>
-        {extra&&extra!==repo.key&&<span>{extra}</span>}
+        {extra&&extra!==repo.key&&<span title={repo.path}>{extra}</span>}
+        {!opened&&<span className="edit-source">编辑</span>}
       </button>
       {!opened&&<small>{scopeLabel(repo)}</small>}
-      <button className="icon-btn" aria-label={'移除仓库 '+repo.key} title="移除仓库" onClick={remove}><Trash2/></button>
+      <button className="text remove" aria-label={'移除仓库 '+repo.key} title="移除仓库" onClick={remove}><Trash2/>移除</button>
     </div>
     {opened&&<div className="repo-body">
       <div className="line-field">
@@ -81,8 +86,8 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
         <div className="input-group">
           <GitInput id={'path-'+repo.uid} value={repo.path} autoFocus={!repo.path}
             onFocus={()=>{original.current=repo}} onBlur={()=>{original.current=null}}
-            onChange={e=>changePath(e.target.value)} placeholder="本机 Git 仓库根目录"/>
-          <button aria-label={'浏览本机仓库 '+repo.key} title="浏览本机仓库" onClick={()=>setPicker('directory')}><FolderOpen/></button>
+            onChange={e=>changePath(e.target.value)} placeholder="粘贴本机 Git 仓库根目录，或点击浏览"/>
+          <button aria-label={'浏览本机仓库 '+repo.key} title="浏览本机仓库" onClick={()=>setPicker('directory')}><FolderOpen/>浏览</button>
         </div>
       </div>
       <div className="split scope-row">
@@ -90,12 +95,12 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
           <ChevronDown className={advanced?'':'closed'}/>高级配置<small>{scopeLabel(repo)}</small>
         </button>
         {advanced&&repo.include.length>0&&<button type="button" className="text" title="清空包含路径，保留排除路径"
-          onClick={()=>update({include:[]})}>改为整仓{repo.exclude?.length?'，保留排除项':''}</button>}
+          onClick={()=>setWhole(true)}>改为整仓</button>}
       </div>
       {advanced&&<div className="repo-advanced">
-        <Paths repo={repo} kind="include" update={update} open={setPicker}/>
+        <Paths repo={repo} kind="include" update={update} open={setPicker} confirmWhole={()=>setWhole(true)}/>
         <Paths repo={repo} kind="exclude" update={update} open={setPicker}/>
-        <small className="scope-hint">选择目录或文件，也可输入仓内相对路径后按回车。目录包含所有下级文件，排除优先。</small>
+        <small className="scope-hint">留空包含路径会读取整仓。输入相对路径后按回车，或点击「选择」勾选文件和目录。排除优先。</small>
         <details className="details">
           <summary>仓库标识与来源链接</summary>
           <div className="fields">
@@ -111,6 +116,10 @@ function RepoEditor({repo,update,remove,expanded}:Editor & {remove:()=>void;expa
         </details>
       </div>}
     </div>}
+    {whole&&<Dialog title="改为整仓" onClose={()=>setWhole(false)}>
+      <p>将清空 {repo.key} 的 {repo.include.length} 项包含路径，扩大到整个仓库。已设置的排除路径仍然生效。</p>
+      <Actions submit="确认改为整仓" onClose={()=>setWhole(false)} onSubmit={()=>{update({include:[]});setWhole(false)}}/>
+    </Dialog>}
     {picker==='directory'&&<DirectoryPicker initial={repo.path} onClose={close} onPick={path=>{changePath(path);close()}}/>}
     {(picker==='include'||picker==='exclude')&&<TreePicker repo={repo} kind={picker}
       onClose={close} onPick={paths=>{update({[picker]:paths});close()}}/>}
@@ -135,7 +144,7 @@ export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boo
   const {pending,run,error,setError}=useAction()
   return <>
     <fieldset className="inline" disabled={disabled}>
-      <button className="icon-btn" aria-label="可用目录与读取规则" title="可用目录与读取规则" onClick={()=>showGuide(true)}><Info/></button>
+      <button className="text" onClick={()=>showGuide(true)}><Info/>目录与授权</button>
       {rows.length>0&&<AddRepo rows={rows} onChange={onChange}/>}
     </fieldset>
     {guide&&<Dialog title="可用目录与读取规则" onClose={()=>showGuide(false)}>
@@ -148,7 +157,7 @@ export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boo
         <code className="wrap">{path}</code>
         <button className="text" onClick={()=>{setError('');setRevoke(path)}}>撤销授权</button>
       </div>)}
-      <p className="subtle">{info.canPick?'点击路径旁的文件夹，可通过系统选择器授权其他仓库。':''}启动时可用 WIKI_REPO_ROOTS 增加目录。</p>
+      <p className="subtle">{info.canPick?'点击路径旁的「浏览」，可通过系统选择器授权其他仓库。':''}启动时可用 WIKI_REPO_ROOTS 增加目录。</p>
       <Actions cancel="关闭" onClose={()=>showGuide(false)}/>
     </Dialog>}
     {revoke&&<Dialog title="撤销仓库授权" busy={pending} onClose={()=>setRevoke('')}>
@@ -163,7 +172,7 @@ export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boo
   </>
 }
 
-export function Sources({rows,onChange}:SourceProps) {
+export function Sources({rows,onChange,compact=false}:SourceProps & {compact?:boolean}) {
   const [removing,setRemoving]=useState<SourceRow|null>(null)
   if(!rows.length)return <Empty icon={GitBranch} title="添加代码来源" actions={<AddRepo rows={rows} onChange={onChange}/>}>
     选择本机 Git 仓库，默认解析当前提交中的所有可用文件。
@@ -171,7 +180,7 @@ export function Sources({rows,onChange}:SourceProps) {
   return <>
     <div className="repo-stack">{rows.map((r,index)=><RepoEditor key={r.uid} repo={r}
       update={patch=>onChange(rows.map(row=>row.uid===r.uid?{...row,...patch}:row))}
-      expanded={index===0||!r.path} remove={()=>setRemoving(r)}/>)}</div>
+      expanded={(!compact&&index===0)||!r.path} remove={()=>setRemoving(r)}/>)}</div>
     {removing&&<Dialog title="移除仓库" onClose={()=>setRemoving(null)}>
       <p>将 {removing.key} 从下次解析中移除？代码文件和既有版本都会保留。</p>
       <Actions danger submit="移除" onClose={()=>setRemoving(null)} onSubmit={()=>{

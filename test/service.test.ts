@@ -6,6 +6,30 @@ import { join } from 'node:path';
 import { workspace } from './workspace-fixture.ts';
 import { startServer } from '../service/server.ts';
 
+test('本次解析方式与静态解析器随检查单固定，检查和下发都不写回库配置',async t=>{
+  const w=await workspace(t);
+  const lib=await w.create({sources:[{...w.spec,adapter:'source'}],settings:{mode:'agent',maxCalls:80}});
+  const url='libraries/'+lib.id+'/check';
+  const draft={revision:lib.revision,settings:{mode:'static'},adapters:{app:'openapi'}};
+  const checked=await w.api(url,draft);
+  assert.equal(checked.summary.reports[0].adapter,'openapi');
+  assert.equal(checked.settings.mode,'static');
+  assert.equal(checked.settings.maxCalls,80);
+  assert.deepEqual(await w.current(lib),lib);
+  await w.api(url,{...draft,settings:{maxCalls:1001}},400);
+  await w.api(url,{...draft,adapters:{missing:'openapi'}},409);
+  const original=await w.check(lib);
+  assert.match(original.blocked,/模型/);
+  assert.equal(original.settings.mode,'agent');
+  const job=await w.wait((await w.run(lib,checked)).id);
+  assert.equal(job.input.settings.mode,'static');
+  assert.equal(job.input.config.repos.app.adapter,'openapi');
+  const after=await w.current(lib);
+  assert.deepEqual(after.settings,lib.settings);
+  assert.deepEqual(after.sources,lib.sources);
+  assert.equal(after.revision,lib.revision);
+});
+
 test('工作区仅本机同源可操作，同一工作区有且只有一个服务',async t=>{
   const w=await workspace(t);
   assert.equal((await fetch(w.url+'/api/workspace')).status,403);

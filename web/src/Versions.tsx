@@ -1,7 +1,8 @@
 import type {Library,Version,Dimension,Comparison} from '../../shared/domain'
 import {useEffect, useState} from 'react'
-import {ChevronDown, Clock3, GitBranch, GitCompare, History, Layers} from 'lucide-react'
-import {Actions, Alert, api, Dialog, Empty, Link, modes, ReaderLink, short, Spinner, Status, Tabs, time, useAction, useApp} from './core'
+import {ChevronDown, Clock3, GitBranch, GitCompare, History, Layers, Plug} from 'lucide-react'
+import {pendingVersion} from './workflow'
+import {Actions, Alert, api, current, Dialog, Empty, Link, modes, ReaderLink, short, Spinner, Status, Tabs, time, useAction, useApp} from './core'
 
 type ChangeBase=(id:string)=>void
 type ReviewProps={lib:Library;v:Version;publish?:boolean}
@@ -26,7 +27,7 @@ function Diff({lib,older,newer,changeBase,onReady}:{
   const from=older.id,to=newer.id
   useEffect(()=>{
     const controller=new AbortController()
-    set(null);setError('')
+    set(null);setError('');filter('');show(30)
     api('compare',{id:lib.id,body:{from,to}},controller.signal).then(data=>{
       set(data);choose((Object.keys(changes) as (keyof Comparison)[]).find(k=>data[k].length)??'added')
       onReady?.(true)
@@ -34,15 +35,20 @@ function Diff({lib,older,newer,changeBase,onReady}:{
     return ()=>controller.abort()
   },[lib.id,from,to,onReady])
   const same=diff&&!Object.values(diff).some(rows=>rows.length)
+  const removedRepos=older.repos.filter(r=>!newer.repos.some(n=>n.key===r.key))
+  const addedRepos=newer.repos.filter(r=>!older.repos.some(n=>n.key===r.key))
+  const scopeChange=[removedRepos.length?'移除 '+removedRepos.map(r=>r.key).join('、'):'',
+    addedRepos.length?'新增 '+addedRepos.map(r=>r.key).join('、'):''].filter(Boolean).join('，')
   const rows=diff?.[kind]?.filter(r=>!q||[r.name,r.id,dimensions[r.type]].join(' ').toLowerCase().includes(q.trim().toLowerCase()))??[]
   return <section className="diff">
     {changeBase?<FieldBase {...{lib,changeBase,from,to}}/>:<h3>与当前版本「{older.label}」对比</h3>}
+    {scopeChange&&<Alert tone="warn">仓库范围变化 · {scopeChange}。记录增减可能来自来源或标识变化，请核对后再判断产品变化。</Alert>}
     <Alert message={error}/>
     {!diff&&!error&&<div className="loading"><Spinner/>正在对比两个构建</div>}
     {same&&<p className="subtle">知识记录与依据位置均无变化。</p>}
     {diff&&!same&&<>
       <Tabs items={(Object.keys(changes) as (keyof Comparison)[]).map(k=>[k,changes[k],diff[k].length])} value={kind} label="差异类型" onChange={k=>{choose(k);show(30);filter('')}}/>
-      <p className="subtle">按记录标识比较。标识变化或提取范围不同也会产生增删，不能据此断定功能已下线。</p>
+      {!scopeChange&&<p className="subtle">按记录标识比较。标识变化或提取范围不同也会产生增删，不能据此断定功能已下线。</p>}
       <input type="search" placeholder="按名称、类型或标识筛选" aria-label="筛选差异" value={q} onChange={e=>filter(e.target.value)}/>
       <div className="diff-rows">{rows.slice(0,limit).map(row=>{
         const direct=['capabilities','objects','journeys','behaviors'].includes(row.type)
@@ -100,6 +106,7 @@ function Review({lib:initial,v,publish,onClose}:ReviewProps & {onClose:()=>void}
   const [ready,setReady]=useState(!initial.current)
   const stale=initial.release!==info.libraries.find(l=>l.id===initial.id)?.release
   const older=initial.versions.find(row=>row.id===base)
+  const duplicate=initial.versions.some(row=>row.label===name.trim())
   const title=!publish?'对比版本':v.label?'切换到历史版本':'发布知识版本'
   const confirm=()=>run(async()=>{
     await mutate('publish',{id:initial.id,body:{id:v.id,label:name,expected:initial.current,release:initial.release}},
@@ -107,20 +114,22 @@ function Review({lib:initial,v,publish,onClose}:ReviewProps & {onClose:()=>void}
     onClose()
   })
   return <Dialog title={title} wide busy={pending} onClose={onClose}>
-    <div className="split"><strong className="wrap">{versionTitle(v)}</strong><ReaderLink lib={initial} version={v}/></div>
-    {publish?<Evidence lib={initial} v={v}/>:<details className="details">
-      <summary>目标版本的来源与统计</summary><Evidence lib={initial} v={v}/>
-    </details>}
-    {older&&(!publish||initial.current)&&<Diff lib={initial} older={older} newer={v}
-      changeBase={publish?null:changeBase} onReady={publish?setReady:null}/>}
+    <div className="split"><strong className="wrap">{initial.name} · {versionTitle(v)}</strong><ReaderLink lib={initial} version={v}/></div>
     {publish&&<>
-      {!v.label&&<label className="field">版本名称<input maxLength={80} required value={name}
+      {!v.label&&<label className="field version-name">版本名称<input data-focus maxLength={80} required value={name} disabled={pending} aria-invalid={duplicate}
         placeholder="例如 V1.0 或 12 月测试基线" onChange={e=>setName(e.target.value)}/></label>}
+      {duplicate&&<Alert message="此版本名称已被使用，请换一个名称。"/>}
       <p className="subtle">确认后默认阅读和查询将使用{v.label?'「'+v.label+'」':'此版本'}，旧版固定链接保留。结构校验无法保证业务语义完整，请先核对依据。</p>
       {stale&&<Alert message="当前版本已变化，请关闭后重新对比。"/>}
     </>}
+    {publish&&(!initial.current||v.purpose!=='existing_product_behavior')?<Evidence lib={initial} v={v}/>:<details className="details">
+      <summary>目标版本的来源与统计 · {v.counts.capabilities} 项功能 · {v.counts.journeys} 条旅程 · {v.followUp} 条待复查</summary>
+      <Evidence lib={initial} v={v}/>
+    </details>}
+    {older&&(!publish||initial.current)&&<Diff lib={initial} older={older} newer={v}
+      changeBase={publish?null:changeBase} onReady={publish?setReady:null}/>}
     <Alert message={error}/>
-    <Actions onClose={onClose} busy={pending} disabled={stale||!ready||(!v.label&&!name.trim())}
+    <Actions onClose={onClose} busy={pending} disabled={stale||!ready||(!v.label&&(!name.trim()||duplicate))}
       submit={publish?(v.label?'确认切换':'确认发布'):null} cancel={publish?'取消':'关闭'} onSubmit={confirm}/>
   </Dialog>
 }
@@ -141,33 +150,43 @@ export function Versions({lib}:{lib:Library}) {
   const [modal,set]=useState<ReviewProps|null>(null)
   const selected=new URLSearchParams(location.search).get('build')
   const versions=lib.versions
+  const live=current(lib)
+  const newest=pendingVersion(lib)
   const [expanded,open]=useState(selected)
   useEffect(()=>open(selected),[selected])
   const initial=selected?versions.find(v=>v.id===selected):null
   if(!versions.length)return <Empty title="尚未生成版本" icon={Layers}>完成一次解析后，可以在这里预览、对比并发布知识。</Empty>
   return <>
     {lib.archived&&<Alert tone="info">该库已归档，恢复后可继续管理版本。</Alert>}
+    {!lib.archived&&<div className="split version-summary">
+      {live?<><div className="inline"><Status tone="green">当前发布</Status><strong>{live.label}</strong><ReaderLink lib={lib} version={live}/></div>
+        <Link className="btn small" to={'/agent?library='+lib.id}><Plug/>Agent 接入</Link></>:
+        <span>尚未发布。请先预览草稿并核对依据，发布后即可供 Agent 查询。</span>}
+    </div>}
+    {selected&&!initial&&<Alert tone="warn">未找到指定构建，下面列出了该库的所有版本。</Alert>}
     <div className="version-list">
       {(initial?[initial,...versions.filter(v=>v!==initial)]:versions).map(v=>{
         const active=v.id===lib.current
-        return <article className="version" key={v.id}>
+        return <article className={expanded===v.id?'version expanded':'version'} key={v.id}>
           <div className="version-head">
             <button className="version-toggle" onClick={()=>open(expanded===v.id?null:v.id)} aria-expanded={expanded===v.id}>
               <ChevronDown className={expanded===v.id?'':'closed'}/>
-              <div><span className="inline"><strong className="wrap">{v.label??short(v.id)}</strong>
+              <div><span className="inline"><strong className="wrap">{v.label??(newest?.id===v.id?'最新草稿':'草稿')+' '+short(v.id)}</strong>
                 {active?<Status tone="green">当前版本</Status>:v.label?<Status>历史版本</Status>:<Status tone="amber">待发布</Status>}
               </span>
-              <small>{time(v.createdAt,true)} · {v.counts.capabilities} 项功能 · {v.counts.journeys} 条旅程</small></div>
+              <small>{time(v.createdAt,true)} · {modes[v.mode]} · {v.counts.capabilities} 项功能 · {v.counts.journeys} 条旅程{v.followUp>0?' · '+v.followUp+' 条待复查':''}</small></div>
             </button>
             <div className="row-actions flex-wrap">
               <ReaderLink lib={lib} version={v}/>
               {versions.length>1&&<button className="small" onClick={()=>set({lib,v})}><GitCompare/>对比</button>}
-              {!active&&!lib.archived&&<button className="primary small" onClick={()=>set({lib,v,publish:true})}>{v.label?'回退到此版本':'发布'}</button>}
+              {!active&&!lib.archived&&<button className={v.id===(initial??newest)?.id&&!v.label?'primary small':'small'} onClick={()=>set({lib,v,publish:true})}>{v.label?'回退到此版本':'发布'}</button>}
             </div>
           </div>
           {expanded===v.id&&<div className="version-body">
             <Evidence v={v} lib={lib} compact/>
-            <code className="wrap block">{v.id} · {v.snapshot}</code>
+            <details className="details"><summary>构建与快照编号</summary>
+              <code className="wrap block">{v.id}</code><code className="wrap block">{v.snapshot}</code>
+            </details>
             {v.jobId&&<Link to={'/tasks/'+v.jobId}>查看原始解析任务</Link>}
             {v.example&&<small>从本机已有构建导入</small>}
           </div>}

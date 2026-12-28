@@ -88,7 +88,7 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
   app.get<Params>('/api/libraries/:id/query',req=>lookup(db,db.library(req.params.id),new URL(req.url,'http://localhost').searchParams));
   post('create',data=>db.create(data));
   post('edit',(data,id)=>db.edit(db.library(id),data));
-  post('check',(data,id)=>db.jobs.check(db.library(id),data.revision));
+  post('check',(data,id)=>db.jobs.check(db.library(id),data));
   post('run',(data,id)=>db.jobs.start(db.library(id),data.ticket));
   post('publish',(data,id)=>db.publish(db.library(id),data));
   post('compare',(data,id)=>db.compare(db.library(id),data.from,data.to));

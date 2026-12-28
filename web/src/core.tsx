@@ -1,11 +1,13 @@
 import {useQuery} from '@tanstack/react-query'
-import {Link as RouterLink,useNavigate} from 'react-router'
+import {Link as RouterLink,useLocation,useNavigate,useSearchParams} from 'react-router'
 import type {LucideIcon} from 'lucide-react'
 import type {Id,Job,Scope,Library,Version,WorkspaceInfo} from '../../shared/domain'
 import type {RequestData,Responses,WriteRoute} from '../../shared/http'
 import {api} from './api'
+import {busy,current} from './workflow'
+export {busy,current,recent} from './workflow'
 import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react'
-import {ArrowUpRight, BookOpen, Bookmark, CalendarCheck, CircleAlert, LoaderCircle, MessageSquareMore, PawPrint, PenTool, X} from 'lucide-react'
+import {ArrowUpRight, BookOpen, Bookmark, CalendarCheck, CheckCircle2, CircleAlert, Info, LoaderCircle, MessageSquareMore, PawPrint, PenTool, X} from 'lucide-react'
 
 type AppState=ReturnType<typeof useWorkspace> & {info:WorkspaceInfo}
 export const AppContext=createContext<AppState|null>(null)
@@ -14,9 +16,6 @@ export function useApp(){
   if(!app)throw Error('工作区尚未加载')
   return app
 }
-export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'
-export const current=(lib:Library)=>lib.versions.find(v=>v.id===lib.current)
-export const recent=(lib:Library)=>current(lib)??lib.versions[0]
 export const short=(id?:string|null)=>id?.replace(/^B-/,'').slice(0,8)
 export const taskStatuses={running:'解析中',queued:'等待中',cancelled:'已取消',interrupted:'已中断',done:'已完成',failed:'失败'}
 export const modes={static:'静态提取',agent:'全产品解析'}
@@ -26,11 +25,12 @@ export function scopeLabel({include=[],exclude=[]}:Partial<Scope>) {
   return exclude.length?base+' · 排除 '+exclude.length+' 项':base
 }
 export const readUrl=(lib:Id,version?:Id)=>'/read/'+lib.id+(version?'/'+version.id:'')
+export const setupUrl=(lib?:Id)=>'/tasks/new'+(lib?'?library='+lib.id:'')
 export const libUrl=(lib:Id,tab='sources')=>'/libraries/'+lib.id+'/'+tab
 const number=(v:number)=>String(v).padStart(2,'0')
 export function time(value:string,seconds=false) {
   const d=new Date(value)
-  return number(d.getMonth()+1)+' 月 '+number(d.getDate())+' 日 '+number(d.getHours())+':'+number(d.getMinutes())+(seconds?':'+number(d.getSeconds()):'')
+  return (d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'/')+number(d.getMonth()+1)+'/'+number(d.getDate())+' '+number(d.getHours())+':'+number(d.getMinutes())+(seconds?':'+number(d.getSeconds()):'')
 }
 export {api}
 export function useAction() {
@@ -50,7 +50,13 @@ export function useAction() {
 }
 
 export function Link({to,children,...props}:React.ComponentProps<typeof RouterLink>) {
-  return <RouterLink to={to} {...props} onClick={event=>{
+  const {pathname,search,state}=useLocation()
+  const libraryList=pathname==='/'?pathname+search:state?.libraryList
+  const destination=typeof to==='string'?to.split('?')[0]:to.pathname
+  const setup=destination===setupUrl()
+  const origin=setup&&pathname!==setupUrl()?pathname+search:state?.origin
+  const context=setup?{origin,libraryList}:destination?.startsWith('/libraries/')?{libraryList}:undefined
+  return <RouterLink to={to} state={context} {...props} onClick={event=>{
     if(!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey&&event.button===0)window.scrollTo(0,0)
   }}>{children}</RouterLink>
 }
@@ -75,8 +81,9 @@ export function JobStatus({job}:{job:Pick<Job,'status'>}) {
 export function Spinner() {return <LoaderCircle className="spin" aria-label="处理中"/>}
 export function Alert({message,children,tone='error'}:React.PropsWithChildren<{message?:React.ReactNode;tone?:string}>) {
   if(!message&&!children)return null
+  const Icon=tone==='success'?CheckCircle2:tone==='info'?Info:CircleAlert
   return <div className={'alert '+tone} role={tone==='error'?'alert':'status'}>
-    <CircleAlert aria-hidden/><div>{message}{children}</div>
+    <Icon aria-hidden/><div>{message}{children}</div>
   </div>
 }
 export function Empty({icon:Icon=BookOpen,title,children,actions}:React.PropsWithChildren<{icon?:LucideIcon|null;title:string;actions?:React.ReactNode}>) {
@@ -110,18 +117,56 @@ export type Tab<T extends string=string>=[T,string,number?,string?]
 export function Tabs<T extends string>({items,value,onChange,label,children}:React.PropsWithChildren<{
   items:Tab<T>[];value:T;onChange?:(id:T)=>void;label:string
 }>) {
-  return <div className="tabstrip"><nav className="tabs" aria-label={label}>
+  return <div className={onChange?'tabstrip filters':'tabstrip'}><nav className="tabs" aria-label={label}>
     {items.map(([id,title,count,to])=> {
       const props={key:id,'aria-current':value===id?'page' as const:undefined}
       const text=<>{title}{count!==undefined&&<span>{count}</span>}</>
       return to?<Link key={id} to={to} aria-current={props['aria-current']}>{text}</Link>:
-        <button key={id} aria-current={props['aria-current']} onClick={()=>onChange?.(id)}>{text}</button>
+        <button type="button" key={id} aria-pressed={value===id} onClick={()=>onChange?.(id)}>{text}</button>
     })}
   </nav>{children}</div>
 }
-export function Field({label,hint,children}:React.PropsWithChildren<{label:React.ReactNode;hint?:React.ReactNode}>) {
-  return <label className="field"><span>{label}</span>{children}{hint&&<small>{hint}</small>}</label>
+export function Field({label,hint,children}:{
+  label:React.ReactNode;hint?:React.ReactNode;children:React.ReactElement<React.HTMLAttributes<HTMLElement>>
+}) {
+  const id=React.useId()
+  return <div className="field">
+    <label htmlFor={id}>{label}</label>
+    {React.cloneElement(children,{id,'aria-describedby':hint?id+'-hint':undefined})}
+    {hint&&<small id={id+'-hint'}>{hint}</small>}
+  </div>
 }
+// Keep searches, sorting and pagination in history when opening a record and returning.
+export function useListParams() {
+  const [params,set]=useSearchParams()
+  const {state}=useLocation()
+  const update=(patch:Record<string,string>)=>{
+    const next=new URLSearchParams(params)
+    next.delete('page')
+    for(const [key,value] of Object.entries(patch))value?next.set(key,value):next.delete(key)
+    set(next,{replace:true,preventScrollReset:true,state})
+  }
+  return {params,update}
+}
+
+export function usePage<T>(rows:T[]) {
+  const {params,update}=useListParams()
+  const size=[10,20,50].find(n=>n===Number(params.get('size')))??10
+  const pages=Math.max(1,Math.ceil(rows.length/size))
+  const page=Math.max(1,Math.min(pages,Math.floor(Number(params.get('page')))||1))
+  const offset=(page-1)*size
+  const move=(next:number)=>{update({page:String(next)});window.scrollTo(0,0)}
+  return {visible:rows.slice(offset,offset+size),pager:<div className="pager">
+    <span role="status">显示 {offset+1}–{Math.min(offset+size,rows.length)} 条，共 {rows.length} 条</span>
+    {rows.length>10&&<div className="inline">
+      <label>每页 <select value={size} onChange={e=>update({size:e.target.value})}>{[10,20,50].map(n=><option key={n}>{n}</option>)}</select> 条</label>
+      <button className="small" disabled={page<=1} onClick={()=>move(page-1)}>上一页</button>
+      <span>{page} / {pages}</span>
+      <button className="small" disabled={page>=pages} onClick={()=>move(page+1)}>下一页</button>
+    </div>}
+  </div>}
+}
+
 export function useWorkspace() {
   const [toast,notify]=useState('')
   const navigate=useNavigate()

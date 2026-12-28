@@ -27,7 +27,7 @@ function Location({path,onUp,setQuery,query,searchable=true}:{
 }) {
   return <>
     <div className="location">
-      <button onClick={onUp??undefined} disabled={!onUp} className="icon-btn" title="上一级" aria-label="上一级"><ArrowUp/></button>
+      <button onClick={onUp??undefined} disabled={!onUp} className="small" title="上一级"><ArrowUp/>上一级</button>
       <code className="wrap">{path}</code>
     </div>
     {searchable&&<label className="search"><Search/><input type="search" placeholder="筛选本层文件和目录" aria-label="筛选本层文件和目录"
@@ -68,7 +68,7 @@ export function DirectoryPicker({manifest=false,onClose,onPick,initial}:{
       return <button className="path-line" key={item.name} onClick={()=>item.file?onPick(next):move(next)}>
         {item.file?<File/>:<Folder/>}<span>{item.name}</span>{!item.file&&<ChevronRight/>}</button>
     }}/>}
-    <small>{manifest?'进入目录后点击 JSON 文件导入。':'选择仓库根目录。需要限定范围时，可在高级配置中设置。'}</small>
+    <small>{manifest?'点击 JSON 文件读取清单，核对后再导入。':data?.git?'当前目录是 Git 仓库，可选择此仓库。':'请进入包含 Git 仓库的目录，选中仓库根目录。'}</small>
     </fieldset>
     <Actions busy={pending} onClose={onClose} disabled={!data?.git} submit={manifest?null:'选择此仓库'} onSubmit={()=>data&&onPick(data.path)}/>
   </Dialog>
@@ -100,7 +100,7 @@ export function TreePicker({repo,kind,onPick,onClose}:{
           const paths=shown.map(i=>full(i.name)).filter(p=>!inherited(p))
           setSelected(new Set([...[...selected].filter(p=>!paths.some(path=>p.startsWith(path+'/'))),...paths]))
         }}>全选当前列表</button>
-        <button className="text" onClick={()=>setSelected(new Set())}>清空</button>
+        <button className="text" disabled={!selected.size} onClick={()=>setSelected(new Set())}>清空全部</button>
       </div>
     </div>
     <PathList {...state} query={query} render={item=>{
@@ -113,7 +113,14 @@ export function TreePicker({repo,kind,onPick,onClose}:{
         </button>
       </div>
     }}/>
+    {selected.size>0&&<details className="details selected-paths">
+      <summary>已选 {selected.size} 项（含其他目录）</summary>
+      <div className="picked">{[...selected].map(path=><span key={path} className="split">
+        <code>{path}</code><button className="text" type="button" aria-label={'移除 '+path} onClick={()=>toggle(path,false)}>移除</button>
+      </span>)}</div>
+    </details>}
     <small>勾选目录会{including?'包含':'排除'}下级文件，点击目录名可进入子目录。</small>
+    {including&&!selected.size&&<small className="caution">未勾选包含路径将读取整个仓库，仍保留排除项。</small>}
     <Actions onClose={onClose} submit={selected.size?'确认选择（'+selected.size+'）':including?'使用整个仓库':'不额外排除'}
       disabled={!!state.loading||!!state.error} onSubmit={()=>onPick([...selected])}/>
   </Dialog>

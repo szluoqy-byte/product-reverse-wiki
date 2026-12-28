@@ -16,6 +16,27 @@ async function setup(t:import('node:test').TestContext){
   return {w,peer,connection,model,test,agent};
 }
 
+test('一次性模型参数保留在任务中，检查不能解除本库的本机模型限制',async t=>{
+  const {w,model,test,agent}=await setup(t);
+  const lib=await agent({maxCalls:80});
+  const url='libraries/'+lib.id+'/check';
+  const remote=await w.api('models',{name:'远程占位',endpoint:'https://example.invalid/v1',model:'sample'});
+  const forbidden=await w.api(url,{revision:lib.revision,settings:{modelId:remote.id,localOnly:false}});
+  assert.match(forbidden.blocked,/本机/);
+  assert.equal(forbidden.ticket,undefined);
+  await test();
+  const settings={modelId:model.id,rounds:0,parallel:1,maxCalls:20};
+  const request={revision:lib.revision,settings};
+  const checked=await w.api(url,request);
+  const other=await w.api(url,{...request,settings:{...settings,maxCalls:null}});
+  assert.equal(other.settings.maxCalls,null);
+  assert.deepEqual(await w.current(lib),lib);
+  const job=await w.wait((await w.run(lib,checked)).id);
+  assert.deepEqual(job.input.settings,{...lib.settings,...settings});
+  assert.equal(job.input.model.id,model.id);
+  assert.deepEqual((await w.check(lib)).settings,lib.settings);
+});
+
 test('模型协议、限域读取、自主归纳、复查、转换、引证、预览、发布与离线查阅',async t=>{
   const {w,peer,model,test,agent}=await setup(t);
   const lib=await agent();

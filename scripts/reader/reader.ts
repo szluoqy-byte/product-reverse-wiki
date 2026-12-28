@@ -226,26 +226,45 @@ function treeLink({en,matched}:{en:Entry;matched?:Behavior},result:boolean=false
   link.className='row';link.title=[en.group,meta,title].filter(Boolean).join(' / ');
   return active(link,item.id===selected?.item.id);
 }
-let filter:string|null=null;
+const totals=new Map(Object.keys(names).map(type=>[type,entries.filter(en=>en.kind===type).length]))
+const searchTools=h('div','search-tools')
+toolbar.after(searchTools)
+let filter:string|null=null
+function clearSearch(){
+  search.value=''
+  filter=null
+  if(selected)category=selected.kind
+  drawRail(true)
+  search.focus()
+}
 function drawRail(locate=false) {
   const y=tree.scrollTop;
   const terms=norm(search.value).trim().split(/\s+/u).filter(Boolean);
   const found=terms.length?entries.map(en=>hit(en,terms)).filter(Boolean).sort((a,b)=>a!.n-b!.n):[];
   const types=Object.keys(names);
-  toolbar.replaceChildren(...types.map(type=>{
-    const n=found.filter(m=>m!.en.kind===type).length;
+  toolbar.replaceChildren(...types.map((type,i)=>{
+    const n=terms.length?found.filter(m=>m!.en.kind===type).length:totals.get(type)
     const v=btn('tab',()=>{
-      if(terms.length)filter=filter===type?null:type;
-      else category=type;
-      drawRail(!terms.length);
-    },names[type]+(terms.length?' '+n:''));
-    return active(v,type===(terms.length?filter:category));
-  }));
+      if(terms.length)filter=type
+      else category=type
+      drawRail(!terms.length)
+      toolbar.querySelectorAll('button')[i].focus({preventScroll:true})
+    },names[type],h('span','total',n))
+    v.setAttribute('aria-pressed',String(type===(terms.length?filter:category)))
+    return v
+  }))
+  searchTools.replaceChildren()
   if(terms.length){
-    const list=filter?found.filter(m=>m!.en.kind===filter):found;
-    tree.replaceChildren(...list.map(m=>treeLink(m!,true)));
-    if(!list.length)tree.append(empty(filter?'该类没有匹配项。可再次点选该分类查看全部。':'没有找到匹配的知识。试试其他关键词。'),
-       btn('text',()=>{search.value='';filter=null;drawRail(true);search.focus()},'清空搜索'));
+    const list=filter?found.filter(m=>m!.en.kind===filter):found
+    const all=btn('text',()=>{
+      filter=null
+      drawRail()
+      searchTools.querySelector('button')?.focus()
+    },'全部结果（'+found.length+'）')
+    all.setAttribute('aria-pressed',String(!filter))
+    searchTools.append(all,btn('text',clearSearch,'清空搜索'))
+    tree.replaceChildren(...list.map(m=>treeLink(m!,true)))
+    if(!list.length)tree.append(empty(filter?'该类没有匹配项，可查看全部结果。':'没有找到匹配的知识。试试其他关键词。'))
     tree.scrollTop=0;
   }else{
     const groups=new Map();
@@ -303,7 +322,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();startSearch();
   }
   if(e.key==='Escape'){
-    if(search.value){search.value='';filter=null;drawRail(true)}
+    if(search.value)clearSearch()
     else if(document.body.classList.contains('open')){closeRail();$('#menu').focus()}
     else search.blur();
   }
@@ -316,13 +335,13 @@ if(library) {
   const home=h('a','brand',...$('.brand').childNodes);
   home.href='/';home.title='返回知识库列表';home.setAttribute('aria-label',home.title);
   $('.brand').replaceWith(home);
-  const link=h('a','release',version||'草稿预览');
+  const link=h('a','release',h('span','',version||'草稿预览'),h('span','manage-version','版本管理'),icon('next'));
   link.href='/libraries/'+encodeURIComponent(library)+'/versions?build='+encodeURIComponent(k.build_id);
   link.title=(version||'草稿预览')+' · 查看版本管理';
   $('#version').replaceWith(link);
 } else $('#version').append(icon('branch'),repos.length===1?'版本 '+repos[0].commit.slice(0,8):repos.length+' 个仓库');
 $('#about').onclick=()=>popup('版本信息',
-  dl([['产品',product],['知识格式',k.format],['快照',h('code','',k.snapshot_id)],['构建',h('code','',k.build_id)],['范围',k.scope],
+  dl([['产品',product],['版本',version|| (library?'预览草稿':null)],['功能与旅程',k.capabilities.length+' 项功能 · '+k.objects.length+' 个对象 · '+k.journeys.length+' 条旅程'],['知识格式',k.format],['快照',h('code','',k.snapshot_id)],['构建',h('code','',k.build_id)],['范围',k.scope],
     ...repos.map(r=>[r.id,h('code','',r.commit)])]),
   h('h3','','适用范围'),h('p','','当前生产源码的静态归纳，仅支持理解已有功能。新增需求、实际部署配置与运行结果需要另行核对。'),
   k.gaps?.length?ul(k.gaps):null);

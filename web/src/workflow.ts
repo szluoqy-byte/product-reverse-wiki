@@ -1,0 +1,47 @@
+import type {Job, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
+
+export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'
+export const current=(lib:Pick<Library,'versions'|'current'>)=>lib.versions.find(v=>v.id===lib.current)
+export const recent=(lib:Library)=>current(lib)??lib.versions[0]
+export function pendingVersion(lib:Pick<Library,'versions'|'current'|'history'>) {
+  const released=lib.history[0]?.at??current(lib)?.releasedAt
+  return lib.versions.find(v=>!v.label&&(!released||v.createdAt>released))
+}
+
+export function validBudget(value:number|''|null):value is number|null {
+  return value===null||value!==''&&Number.isInteger(value)&&value>=1&&value<=1000
+}
+
+export function modelIssue(model:Model|undefined,localOnly:boolean) {
+  if(!model)return '请添加或选择模型连接'
+  if(!model.enabled)return '连接已停用，请启用或更换连接'
+  if(localOnly&&!model.local)return '仅允许本机模型，请更换连接'
+  if(!model.testedAt)return '请先测试模型连接'
+  return ''
+}
+
+// A local range check is still useful when the model is unavailable.
+// The service remains responsible for validating the snapshot and issuing the ticket.
+export function readiness(sources:Source[],settings:Pick<Settings,'mode'|'localOnly'|'modelId'>,
+  info:Pick<WorkspaceInfo,'models'|'defaultModel'>) {
+  const model=settings.mode==='agent'?info.models.find(m=>m.id===(settings.modelId||info.defaultModel)):undefined
+  const missing=sources.find(s=>!s.path.trim())
+  const parser=settings.mode==='static'&&sources.find(s=>s.adapter==='source')
+  const sourceIssue=!sources.length?'请先添加代码仓库':missing?'请填写 '+(missing.key||'新仓库')+' 的仓库路径':''
+  const parserIssue=parser?'请为 '+parser.key+' 选择静态解析器':''
+  const connectionIssue=settings.mode==='agent'?modelIssue(model,settings.localOnly):''
+  return {model,sourceIssue,parserIssue,connectionIssue}
+}
+
+type TaskResult=Pick<Job,'status'|'stage'|'total'|'completed'|'error'|'checkpoint'|'buildIds'|'reused'>
+
+export function jobOutcome(job:TaskResult,lib?:Pick<Library,'versions'>) {
+  if(busy(job))return job.stage+(job.total&&job.completed!=null?' · '+job.completed+' / '+job.total:'')
+  if(job.status!=='done'){
+    if(job.checkpoint)return '可从断点继续'+(job.error?' · '+job.error:'')
+    return job.error||(job.status==='cancelled'?'未保存断点':job.stage)
+  }
+  const version=lib?.versions.find(v=>v.id===job.buildIds?.at(-1))
+  if(!version)return '解析完成'
+  return (job.reused?'复用 · ':'')+version.counts.capabilities+' 项功能 · '+version.counts.journeys+' 条旅程'
+}

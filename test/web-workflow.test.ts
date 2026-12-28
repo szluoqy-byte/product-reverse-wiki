@@ -1,0 +1,64 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import type {Model,Source,Version} from '../shared/domain.ts'
+import {busy,current,jobOutcome,pendingVersion,readiness,validBudget} from '../web/src/workflow.ts'
+
+const source:Source={key:'app',path:'/app',repository:'app',adapter:'source',github:false,include:[]}
+const agent={mode:'agent',modelId:'',localOnly:false} as const
+const model:Model={id:'a',name:'A',model:'local',endpoint:'http://localhost',local:true,enabled:true,
+  revision:1,hasKey:false,parallel:2,timeout:300,testedAt:'2026-07-01'}
+const info={defaultModel:model.id,models:[model]}
+
+test('任务准备时分别提示仓库、解析器和连接问题，没有模型仍可在本机检查',()=>{
+  const noModels={defaultModel:'',models:[]}
+  assert.match(readiness([],agent,noModels).sourceIssue,/添加代码仓库/)
+  assert.match(readiness([{...source,path:' '}],agent,info).sourceIssue,/app/)
+  const result=readiness([source],agent,noModels)
+  assert.equal(result.sourceIssue,'')
+  assert.equal(result.parserIssue,'')
+  assert.match(result.connectionIssue,/模型连接/)
+  const local={...agent,mode:'static'} as const
+  assert.match(readiness([source],local,noModels).parserIssue,/app/)
+  assert.deepEqual(readiness([{...source,adapter:'openapi'}],local,noModels),
+    {sourceIssue:'',parserIssue:'',connectionIssue:'',model:undefined})
+})
+
+test('模型连接沿用默认值，指定连接失效、停用、未测试或违反本机限制时都有提示',()=>{
+  assert.equal(readiness([source],agent,info).model,model)
+  assert.equal(readiness([source],agent,info).connectionIssue,'')
+  assert.equal(readiness([source],{...agent,modelId:'removed'},info).model,undefined)
+  const issue=(patch:Partial<Model>)=>readiness([source],{...agent,localOnly:true},
+    {...info,models:[{...model,...patch}]}).connectionIssue
+  assert.match(issue({enabled:false}),/停用/)
+  assert.match(issue({testedAt:undefined}),/测试/)
+  assert.match(issue({local:false}),/本机/)
+})
+
+test('不限请求次数需明确选择，填写一半的自定义上限不能视为不限',()=>{
+  for(const n of [null,1,80,1000])assert.ok(validBudget(n))
+  for(const n of ['',0,-1,1.1,1001,NaN] as const)assert.ok(!validBudget(n))
+})
+
+const version=(id:string,createdAt:string):Version=>({
+  id,createdAt,mode:'static',snapshot:id,repos:[],gaps:[],gapCount:0,followUp:0,files:10,cited:5,
+  counts:{capabilities:5,objects:0,journeys:1,contexts:0,rules:0,behaviors:0,relations:0,interactions:0}
+})
+
+test('已发布库保留默认阅读版本，单独显示新草稿，回退之后不再提示早期草稿',()=>{
+  const draft=version('draft','2026-07-03')
+  const live={...version('live','2026-07-01'),label:'V1',releasedAt:'2026-07-02'}
+  const lib={versions:[draft,live,version('old','2026-06-30')],current:live.id,history:[]}
+  assert.equal(current(lib),live)
+  assert.equal(pendingVersion(lib),draft)
+  const restore={at:'2026-07-04',id:live.id,previous:'v2',restore:true}
+  assert.equal(pendingVersion({...lib,history:[restore]}),undefined)
+})
+
+test('任务显示零进度、续跑机会和最后一轮产出',()=>{
+  assert.ok(busy({status:'queued'}))
+  assert.equal(jobOutcome({status:'running',stage:'读码',completed:0,total:3}),'读码 · 0 / 3')
+  const checkpoint={turns:2,batches:1,stage:'读码',name:'plan',reading:false}
+  assert.match(jobOutcome({status:'failed',stage:'失败',error:'超时',checkpoint}),/断点.*超时/)
+  assert.equal(jobOutcome({status:'done',stage:'完成',buildIds:['first','last'],reused:true},
+    {versions:[version('last','2026-07-02')]}),'复用 · 5 项功能 · 1 条旅程')
+})
