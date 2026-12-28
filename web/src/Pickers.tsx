@@ -1,9 +1,10 @@
 import {useQuery} from '@tanstack/react-query'
-import type {Directory,FileItem,Source,Tree} from '../../shared/domain'
+import type {Directory,FileItem,Scope,Source,Tree} from '../../shared/domain'
+import {scopeFilter} from '../../shared/scope'
 import type {RequestData} from '../../shared/http'
-import React, {useEffect, useState, useRef}  from 'react'
+import React, {useEffect, useState, useRef, useMemo} from 'react'
 import {ArrowUp, ChevronRight, File, Folder, GitBranch, HardDrive, Search} from 'lucide-react'
-import {Actions,Alert,api,Dialog,Spinner,useAction,useApp} from './core'
+import {Actions,Alert,api,Dialog,Spinner,Tabs,useAction,useApp} from './core'
 import {childPath, folderName} from './repo-paths'
 
 function useBrowse<K extends 'directory'|'tree'>(entry:K,input:RequestData<K>) {
@@ -73,12 +74,27 @@ export function DirectoryPicker({manifest=false,onClose,onPick,initial}:{
     <Actions busy={pending} onClose={onClose} disabled={!data?.git} submit={manifest?null:'选择此仓库'} onSubmit={()=>data&&onPick(data.path)}/>
   </Dialog>
 }
-export function TreePicker({repo,kind,onPick,onClose}:{
-  repo:Source;kind:'include'|'exclude';onPick:(paths:string[])=>void;onClose:()=>void
-}) {
+type Kind='include'|'exclude'
+type TreeProps={repo:Source;onClose:()=>void} & (
+  {kind:Kind;onPick:(paths:string[])=>void} |
+  {kind:'task';choice:Partial<Scope>;onPick:(paths:Partial<Scope>)=>void}
+)
+export function TreePicker(props:TreeProps) {
+  const {repo,onClose}=props
+  const task=props.kind==='task'
+  const initial=task?props.choice:repo
+  const [kind,setKind]=useState<Kind>(task?(!initial.include?.length&&initial.exclude?.length?'exclude':'include'):props.kind)
   const including=kind==='include'
-  const [selected,setSelected]=useState(()=>new Set(repo[kind]))
-  const [sub,setSub]=useState('')
+  const [picks,setPicks]=useState(()=>({include:new Set(initial.include),exclude:new Set(initial.exclude)}))
+  const selected=picks[kind]
+  const setSelected=(paths:Set<string>)=>setPicks({...picks,[kind]:paths})
+  const limit=useMemo(()=>task?scopeFilter(repo):null,[task,repo])
+  const [sub,setSub]=useState(()=>{
+    if(!task||!repo.include.length)return ''
+    const parts=repo.include[0].split('/').slice(0,-1)
+    while(parts.length&&!repo.include.every(path=>path.startsWith(parts.join('/')+'/')))parts.pop()
+    return parts.join('/')
+  })
   const [query,setQuery]=useState('')
   const [expectedCommit,setExpectedCommit]=useState<string>()
   const state=useBrowse('tree',{body:{path:repo.path,expectedCommit,sub}})
@@ -88,10 +104,21 @@ export function TreePicker({repo,kind,onPick,onClose}:{
     if(checked)next.add(path)
     setSelected(next)
   }
-  const shown=state.data?.items.filter(i=>i.name.toLowerCase().includes(query.trim().toLowerCase()))??[]
   const full=(name:string)=>sub?sub+'/'+name:name
+  const data=limit&&state.data?{...state.data,items:state.data.items.filter(i=>limit.visible(full(i.name),i.file))}:state.data
+  const shown=data?.items.filter(i=>i.name.toLowerCase().includes(query.trim().toLowerCase())&&(!limit||limit.allows(full(i.name))))??[]
   const inherited=(path:string)=>[...selected].some(p=>path.startsWith(p+'/'))
-  return <Dialog title={including?'选择包含路径':'选择排除路径'} onClose={onClose} wide>
+  const confirm=()=>{
+    if(props.kind==='task'){
+      props.onPick({include:picks.include.size?[...picks.include]:undefined,exclude:picks.exclude.size?[...picks.exclude]:undefined})
+    } else props.onPick([...selected])
+  }
+  return <Dialog title={task?'选择本次范围 · '+repo.key:including?'选择包含路径':'选择排除路径'} onClose={onClose} wide>
+    {task&&<>
+      <Tabs<Kind> items={[['include','仅解析',picks.include.size],['exclude','额外排除',picks.exclude.size]]}
+        value={kind} label="本次范围" onChange={setKind}/>
+      <p className="dialog-hint">{including?'勾选本次要解析的文件或目录。':'勾选本次要跳过的文件或目录，排除优先。'}只显示知识库允许的范围。</p>
+    </>}
     <Location path={repo.key+' / '+sub} onUp={sub?()=>move(sub.split('/').slice(0,-1).join('/')):null} setQuery={setQuery} query={query}/>
     <div className="split compact">
       <small>{state.data&&'当前提交 '+state.data.commit.slice(0,12)}</small>
@@ -103,13 +130,14 @@ export function TreePicker({repo,kind,onPick,onClose}:{
         <button className="text" disabled={!selected.size} onClick={()=>setSelected(new Set())}>清空全部</button>
       </div>
     </div>
-    <PathList {...state} query={query} render={item=>{
+    <PathList {...state} data={data} query={query} render={item=>{
       const path=full(item.name),covered=inherited(path)
+      const parent=limit&&!limit.allows(path)
       return <div key={item.name} className="path-line">
-        <input type="checkbox" aria-label={'选择 '+path} checked={covered||selected.has(path)} disabled={covered}
+        <input type="checkbox" aria-label={'选择 '+path} checked={covered||selected.has(path)} disabled={covered||!!parent}
           onChange={e=>toggle(path,e.target.checked)}/>
         <button className="text link-path" disabled={covered&&item.file} onClick={()=>item.file?toggle(path,!selected.has(path)):move(path)}>
-          {item.file?<File/>:<Folder/>}<span>{item.name}</span>{!item.file&&<ChevronRight/>}
+          {item.file?<File/>:<Folder/>}<span>{item.name}</span>{parent&&<small>进入后选择</small>}{!item.file&&<ChevronRight/>}
         </button>
       </div>
     }}/>
@@ -120,8 +148,9 @@ export function TreePicker({repo,kind,onPick,onClose}:{
       </span>)}</div>
     </details>}
     <small>勾选目录会{including?'包含':'排除'}下级文件，点击目录名可进入子目录。</small>
-    {including&&!selected.size&&<small className="caution">未勾选包含路径将读取整个仓库，仍保留排除项。</small>}
-    <Actions onClose={onClose} submit={selected.size?'确认选择（'+selected.size+'）':including?'使用整个仓库':'不额外排除'}
-      disabled={!!state.loading||!!state.error} onSubmit={()=>onPick([...selected])}/>
+    {task?<small>本次将解析{picks.include.size?'所选 '+picks.include.size+' 项':'知识库原有范围'}{picks.exclude.size?'，额外排除 '+picks.exclude.size+' 项':''}。</small>:
+      including&&!selected.size&&<small className="caution">未勾选包含路径将读取整个仓库，仍保留排除项。</small>}
+    <Actions onClose={onClose} submit={task?'应用本次范围':selected.size?'确认选择（'+selected.size+'）':including?'使用整个仓库':'不额外排除'}
+      disabled={!!state.loading||!!state.error||task&&!picks.include.size&&!picks.exclude.size} onSubmit={confirm}/>
   </Dialog>
 }

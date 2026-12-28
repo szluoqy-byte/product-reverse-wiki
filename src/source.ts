@@ -1,5 +1,7 @@
 import {dimensions,type Repository,type Builder,type Project,type SourceFiles,type Citation,type SourceRef,type Sections,type Rows,type Metadata,type Evidence} from '../shared/knowledge.ts'
 import type {Dimension} from '../shared/domain.ts'
+import {matchesPath} from '../shared/scope.ts'
+export {matchesPath} from '../shared/scope.ts'
 type RepoInput=Partial<Repository>&{path:string;repository:string;commit:string}
 type Entry=[string,string]
 import { isUtf8 } from 'node:buffer';
@@ -28,22 +30,6 @@ function checkKeys(obj:unknown, allowed:string[]) {
 export const safePath = (path:unknown):path is string => typeof path === 'string' && !/[\\\x00-\x1f]/.test(path)
   && path.split('/').every(p => p && !p.startsWith('.'));
 
-// Match complete path components. A rule for "src/api" must not match "src/api2".
-// Check ancestors rather than scanning every configured rule for every file.
-export function matchesPath(file:string, roots:Set<string>, matched?:Set<string>) {
-  if (!roots?.size) return false;
-  let found=false;
-  for (let path=file; ; ) {
-    if (roots.has(path)) {
-      if (!matched) return true;
-      matched.add(path);
-      found=true;
-    }
-    const slash=path.lastIndexOf('/');
-    if (slash<0) return found;
-    path=path.slice(0,slash);
-  }
-}
 const excluded = /(^|\/)(tests?|__tests__|fixtures?|__fixtures__|e2e|specs?|mocks?|__mocks__|docs?|examples?|stories|node_modules|dist|generated|vendor)(\/|$)|[.](spec|test|mock|stories|e2e|cy)[.]/i;
 const testFile = /(?:Tests?|IT)\.java$|(?:^|\/)test_[^/]+\.py$|_test\.(go|py|rs)$/;
 
@@ -177,7 +163,7 @@ function snapshotRepo(key:string, config:RepoInput, base:string):SourceFiles {
     for (const batch of batches) readBlobs(dir,batch,files,blobs,skipped);
   }
   if (skipped && omitted.size) skipped.userExcluded=excludedByUser;
-  if (!files.size && omitted.size) throw Error(key + ' 没有可分析的生产文件，请在高级配置中检查包含和排除路径。已按规则排除 '+excludedByUser+' 个文件');
+  if (!files.size && omitted.size) throw Error(key + ' 没有可分析的生产文件，请检查包含和排除路径。已按规则排除 '+excludedByUser+' 个文件');
   if (!files.size) throw Error(key + ' 没有可分析的生产文件，请检查版本与范围'
     + (skipped ? '，跳过统计 '+JSON.stringify(skipped) : ''));
   const meta = {repository,commit,adapter,github,include:[...included].sort(),

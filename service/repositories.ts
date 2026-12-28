@@ -1,5 +1,6 @@
 import type {Source,Settings,Library,FileItem,Pinned,Summary} from '../shared/domain.ts';
 import type {Body} from '../shared/http.ts';
+import {scopeFilter} from '../shared/scope.ts';
 import { execFileSync } from 'node:child_process';
 import { realpathSync, statSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname, join, sep } from 'node:path';
@@ -23,6 +24,15 @@ export function settings(input:Partial<Settings>={}):Settings {
     maxCalls:input.maxCalls==null?null:number(input.maxCalls,1,1000,'模型请求上限') };
 }
 
+function paths(key:string,list:string[]=[],label:string){
+  ensure(Array.isArray(list) && list.length<=4000,key+' 的'+label+'请按目录或文件选择，最多 4000 项');
+  return [...new Set(list.map(value=>{
+    const p=field(value,label,2048).replace(/\/+$/,'');
+    ensure(safePath(p)&&!/^[a-z]:/i.test(p),key+' 的'+label+'请填写仓内相对路径，不能含盘符、隐藏目录或上级目录');
+    return p;
+  }))];
+}
+
 // Incomplete forms can be saved. The explicit check below requires usable repositories.
 export function sources(rows:SourceInput[]=[]):Source[] {
   ensure(Array.isArray(rows) && rows.length<=50, '最多配置 50 个仓库');
@@ -39,17 +49,36 @@ export function sources(rows:SourceInput[]=[]):Source[] {
     ensure(!github || repository.includes('/'),key+' 的 GitHub 名称须包含组织和仓库名');
     const adapter=item.adapter??'source';
     ensure(['source','angular','openapi'].includes(adapter),'未知解析器');
-    const paths=(list:string[]=[],label:string)=>{
-      ensure(Array.isArray(list) && list.length<=4000,key+' 的'+label+'请按目录或文件选择，最多 4000 项');
-      return [...new Set(list.map(value=>{
-        const p=field(value,label,2048).replace(/\/+$/,'');
-        ensure(safePath(p)&&!/^[a-z]:/i.test(p),key+' 的'+label+'请填写仓内相对路径，不能含盘符、隐藏目录或上级目录');
-        return p;
-      }))];
-    };
-    const include=paths(item.include,'包含路径'),exclude=paths(item.exclude,'排除路径');
+    const include=paths(key,item.include,'包含路径'),exclude=paths(key,item.exclude,'排除路径');
     ensure(item.wholeRepository===undefined || item.wholeRepository===!include.length,key+' 的整仓设置与包含路径冲突');
     return {key,path,repository,github,adapter,include,exclude};
+  });
+}
+
+export function withAdapters(rows:Source[],adapters:Body<'check'>['adapters']) {
+  if(!adapters)return rows;
+  ensure(Object.keys(adapters).every(key=>rows.some(s=>s.key===key)),'代码来源已变化，请重新检查',409);
+  return rows.map(s=>Object.hasOwn(adapters,s.key)?{...s,adapter:adapters[s.key]}:s);
+}
+
+// Resolve identity, paths and permissions from the saved library only. A task can
+// select fewer repositories, narrow their includes and add exclusions.
+export function taskSources(rows:Source[],scope:Body<'check'>['scope']) {
+  if(!scope)return rows;
+  ensure(scope.length,'请至少选择一个仓库');
+  const choices=new Map(scope.map(item=>[item.key,item]));
+  ensure(choices.size===scope.length,'本次任务不能重复选择同一个仓库');
+  const selected=rows.filter(r=>choices.has(r.key));
+  ensure(selected.length===choices.size,'代码来源已变化，请重新选择仓库',409);
+  return selected.map(row=>{
+    const {key}=row,choice=choices.get(key)!;
+    const include=choice.include?paths(key,choice.include,'包含路径'):row.include;
+    if(choice.include){
+      const {allows}=scopeFilter(row);
+      ensure(include.length&&include.every(allows),key+' 的所选路径超出知识库范围或已被排除');
+    }
+    const exclude=paths(key,[...(row.exclude??[]),...(choice.exclude??[])],'排除路径');
+    return {...row,include,exclude};
   });
 }
 

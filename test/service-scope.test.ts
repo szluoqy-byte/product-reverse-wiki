@@ -9,6 +9,52 @@ import {readProject,readProjectConfig} from '../src/source.ts';
 import {validateBundle} from '../src/validate.ts';
 import {childPath,folderName,pastedPath,scopePath} from '../web/src/repo-paths.ts';
 
+test('本次只解析选中的仓库和文件，未选仓库无需可用，任务和默认范围彼此独立',async t=>{
+  const w=await workspace(t);
+  const lib=await w.create({sources:[{key:'portal',path:''},{...w.spec,include:['src'],exclude:['src/index.js']}]});
+  const url='libraries/'+lib.id;
+  const draft={revision:lib.revision,scope:[{key:'app',include:['src/openapi.json']}]};
+  const check=await w.api(url+'/check',draft);
+  assert.deepEqual(check.summary.reports.map((r:Wiki.Payload)=>r.key),['app']);
+  assert.deepEqual(check.summary.reports[0].include,['src/openapi.json']);
+  assert.deepEqual(check.summary.reports[0].exclude,['src/index.js']);
+  assert.equal(check.summary.files,1);
+  assert.deepEqual(await w.current(lib),lib);
+  const job=await w.wait((await w.run(lib,check)).id);
+  assert.deepEqual(job.input.summary,check.summary);
+  assert.deepEqual(Object.keys(job.input.config.repos),['app']);
+  assert.deepEqual(job.input.config.repos.app.include,['src/openapi.json']);
+  assert.equal(job.input.config.repos.app.path,w.repo);
+  const after=await w.current(lib);
+  assert.deepEqual(after.sources,lib.sources);
+  assert.equal(after.revision,lib.revision);
+  const saved=await w.api(url,{revision:after.revision,adapters:{app:'angular'}});
+  assert.deepEqual(saved.sources,[lib.sources[0],{...lib.sources[1],adapter:'angular'}]);
+  assert.match((await w.check(saved,400)).error,/portal/);
+});
+
+test('本次范围只能缩小，排除项叠加，空选择、重复仓库及越界路径不会退回全仓',async t=>{
+  const w=await workspace(t);
+  const lib=await w.create({settings:{mode:'agent'},sources:[{...w.source,include:['src'],exclude:['src/index.js']},{...w.spec,key:'spec'}]});
+  const check=(scope:unknown,status=400,adapters?:unknown)=>w.api('libraries/'+lib.id+'/check',{revision:lib.revision,scope,adapters},status);
+  const row={key:'app'};
+  for(const scope of [[],[row,row],[{...row,path:w.repo}],[{...row,include:[]}],[{...row,exclude:['../src']}]]){
+    await check(scope);
+  }
+  await check([{key:'missing'}],409);
+  await check([row],409,{spec:'openapi'});
+  for(const path of ['src2','src/index.js','src/index.js/a','src/../private.txt','private.txt']){
+    await check([{...row,include:[path]}]);
+  }
+  const {summary}=await check([{...row,exclude:['src/app.test.js']}],200);
+  assert.deepEqual(summary.reports[0].include,['src']);
+  assert.deepEqual(summary.reports[0].exclude,['src/app.test.js','src/index.js']);
+  const next=await w.check(lib);
+  assert.equal(next.summary.reports.length,2);
+  assert.deepEqual(next.summary.reports[0].exclude,['src/index.js']);
+  assert.deepEqual(await w.current(lib),lib);
+});
+
 test('Windows 新建库可保存带空格的仓库路径，仓内目录使用 Git 分隔符',async t=>{
   const w=await workspace(t);
   const lib=await w.create({sources:[]});

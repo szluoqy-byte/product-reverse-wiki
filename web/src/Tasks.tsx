@@ -39,7 +39,7 @@ export function Tasks({lib}:{lib?:Library}) {
       </div>
     </Tabs>}
     {!list.length?<Empty icon={Layers} title="还没有解析任务" actions={!lib&&<Link to="/" className="btn">管理知识库</Link>}>
-      点击「新建任务」选择代码来源和解析方式。确认下发后可在这里跟踪进度、预览草稿。
+      点击「新建任务」勾选仓库和解析范围，选择解析方式。确认下发后可在这里跟踪进度、预览草稿。
     </Empty>:!rows.length?<Empty icon={Search} title="没有匹配的任务" actions={<button onClick={reset}>清除筛选</button>}/>:
     <div className="table-wrap task-table"><table>
       <thead><tr><th>{lib?'任务编号':'知识库 / 任务编号'}</th><th>解析方式</th><th>状态与结果</th><th>创建时间</th><th>操作</th></tr></thead>

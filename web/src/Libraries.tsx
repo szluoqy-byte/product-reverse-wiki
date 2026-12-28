@@ -105,7 +105,7 @@ function Row({lib,latest,open,showDraft}:{lib:Library;showDraft:boolean;latest?:
   const v=showDraft?draft:recent(lib)
   const versions=libUrl(lib,'versions')+(draft?'?build='+draft.id:'')
   const active=busy(latest)
-  const missing=!lib.sources.length||lib.sources.some(s=>!s.path)
+  const missing=!lib.sources.some(s=>s.path.trim())
   const repoCount=lib.sources.length
   const status=lib.archived?<Status>已归档</Status>:lib.current&&!showDraft?<Status tone="green">已发布</Status>:
     v?<Status tone="amber">待发布</Status>:<Status>{missing?'待配置':'待解析'}</Status>

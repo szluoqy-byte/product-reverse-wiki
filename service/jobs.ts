@@ -5,7 +5,7 @@ import { Worker } from 'node:worker_threads';
 import { randomUUID } from 'node:crypto';
 import { ensure, now, find, UserError, errorMessage } from './util.ts';
 import { selectModel } from './models.ts';
-import { settings as validateSettings } from './repositories.ts';
+import { settings as validateSettings, taskSources, withAdapters } from './repositories.ts';
 import { promptVersion } from './agent.ts';
 import { recoverProgress,type Segment } from './checkpoints.ts';
 
@@ -66,7 +66,7 @@ export class Jobs {
     }
     if(dirty)db.save();
   }
-  async check(lib:Library,{revision,settings:overrides,adapters={}}:Body<'check'>):Promise<Check> {
+  async check(lib:Library,{revision,settings:overrides,adapters,scope}:Body<'check'>):Promise<Check> {
     ensure(!lib.archived,'请先恢复归档的知识库');
     ensure(lib.revision===revision,'配置已变化，请刷新后重新检查',409);
     ensure(this.checks.size<3,'同时检查的任务过多，请稍后再试',429);
@@ -75,8 +75,7 @@ export class Jobs {
     // clients can still send just the revision to use the saved defaults.
     const settings=validateSettings({...lib.settings,...overrides});
     if(lib.settings.localOnly)settings.localOnly=true;
-    ensure(Object.keys(adapters).every(key=>lib.sources.some(s=>s.key===key)),'代码来源已变化，请重新检查',409);
-    const sources=lib.sources.map(s=>Object.hasOwn(adapters,s.key)?{...s,adapter:adapters[s.key]}:s);
+    const sources=withAdapters(taskSources(lib.sources,scope),adapters);
     const config=access.pin({...lib,sources,settings});
     const {worker,promise}=spawn({check:true,config,roots:access.roots,grants:access.grants});
     this.checks.add(worker);

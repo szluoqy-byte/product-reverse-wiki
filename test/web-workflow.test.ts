@@ -1,13 +1,46 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import type {Model,Source,Version} from '../shared/domain.ts'
-import {busy,current,jobOutcome,pendingVersion,readiness,validBudget} from '../web/src/workflow.ts'
+import type {Check,Model,Source,Version} from '../shared/domain.ts'
+import {scopeFilter} from '../shared/scope.ts'
+import {busy,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
 
 const source:Source={key:'app',path:'/app',repository:'app',adapter:'source',github:false,include:[]}
 const agent={mode:'agent',modelId:'',localOnly:false} as const
 const model:Model={id:'a',name:'A',model:'local',endpoint:'http://localhost',local:true,enabled:true,
   revision:1,hasKey:false,parallel:2,timeout:300,testedAt:'2026-07-01'}
 const info={defaultModel:model.id,models:[model]}
+
+test('任务只能进入允许范围的父目录，不能全选父目录或被排除的子树',()=>{
+  const {visible,allows}=scopeFilter({include:['src/app','src/main.ts'],exclude:['src/app/config']})
+  assert.equal(visible('src',false),true)
+  assert.equal(visible('src',true),false)
+  assert.equal(allows('src'),false)
+  assert.equal(allows('src/main.ts'),true)
+  assert.equal(allows('src/app'),true)
+  assert.equal(allows('src/app/config2/page.ts'),true)
+  assert.equal(visible('src/app/config',false),false)
+  assert.equal(visible('src/app/config/secret',true),false)
+  assert.equal(visible('src/app2',false),false)
+  assert.equal(scopeFilter({include:[]}).allows('new/items.js'),true)
+})
+
+test('新任务只选择已配置的仓库，临时范围保留库内排除项，并拒绝不匹配的检查结果',()=>{
+  const app={...source,include:['src'],exclude:['src/private']}
+  const saved=[app,{...source,key:'api'},{...source,key:'old',path:''}]
+  const choices=initialChoices(saved)
+  assert.deepEqual(selectedSources(saved,choices).map(r=>r.key),['app','api'])
+  assert.deepEqual(selectedSources(saved,choices.map(c=>({...c,selected:false}))),[])
+  const selected=selectedSources(saved,[{...choices[0],include:['src/app'],exclude:['src/app/test']},{...choices[1],selected:false}])
+  assert.deepEqual(selected,[{...app,include:['src/app'],exclude:['src/private','src/app/test']}])
+  assert.deepEqual(initialChoices(saved),choices)
+  const report={key:'app',adapter:source.adapter,commit:'abc',selected:1,tracked:3,unmatched:[],include:['src/app'],exclude:['src/app/test','src/private']}
+  const check:Check={summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[report]},settings:{...agent,maxCalls:null,parallel:1,rounds:1}}
+  assert.equal(matchesSelection(selected,check),true)
+  assert.equal(matchesSelection([app],check),false)
+  assert.equal(matchesSelection([{...selected[0],exclude:[]}],check),false)
+  check.summary.reports.push({...report,key:'api'})
+  assert.equal(matchesSelection(selected,check),false)
+})
 
 test('任务准备时分别提示仓库、解析器和连接问题，没有模型仍可在本机检查',()=>{
   const noModels={defaultModel:'',models:[]}

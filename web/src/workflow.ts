@@ -1,4 +1,4 @@
-import type {Job, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
+import type {Check, Job, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
 
 export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'
 export const current=(lib:Pick<Library,'versions'|'current'>)=>lib.versions.find(v=>v.id===lib.current)
@@ -44,4 +44,34 @@ export function jobOutcome(job:TaskResult,lib?:Pick<Library,'versions'>) {
   const version=lib?.versions.find(v=>v.id===job.buildIds?.at(-1))
   if(!version)return '解析完成'
   return (job.reused?'复用 · ':'')+version.counts.capabilities+' 项功能 · '+version.counts.journeys+' 条旅程'
+}
+
+export type TaskChoice=Pick<Source,'key'|'adapter'> & {
+  selected:boolean
+  include?:string[]
+  exclude?:string[]
+}
+
+export const initialChoices=(sources:Source[]):TaskChoice[]=>
+  sources.map(({key,path,adapter})=>({key,adapter,selected:!!path.trim()}))
+
+export function taskRange(source:Source,choice:TaskChoice) {
+  return {include:choice.include??source.include,exclude:[...(source.exclude??[]),...(choice.exclude??[])]}
+}
+
+// Rejoin the choice with the saved repository. A task draft owns no local paths or credentials.
+export function selectedSources(sources:Source[],choices:TaskChoice[]) {
+  return sources.flatMap(source=>{
+    const choice=choices.find(c=>c.key===source.key)
+    return choice?.selected?[{...source,adapter:choice.adapter,...taskRange(source,choice)}]:[]
+  })
+}
+
+export const samePaths=(a:string[]=[],b:string[]=[])=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort())
+export function matchesSelection(sources:Source[],check:Check) {
+  const reports=check.summary.reports
+  return reports.length===sources.length&&sources.every(s=>{
+    const row=reports.find(r=>r.key===s.key)
+    return row&&row.adapter===(check.settings.mode==='agent'?'source':s.adapter)&&samePaths(row.include,s.include)&&samePaths(row.exclude,s.exclude)
+  })
 }

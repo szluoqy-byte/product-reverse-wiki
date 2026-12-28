@@ -1,13 +1,11 @@
-import type {Adapter,Model,Settings} from '../../shared/domain'
-import type {SourceRow} from './Sources'
+import type {Adapter,Model,Settings,Source} from '../../shared/domain'
 import {useRef} from 'react'
 import {Plus} from 'lucide-react'
 import {Alert,Field,modes,Spinner,Status,useAction,useApp} from './core'
 import {busy,readiness,validBudget} from './workflow'
 
-export interface Form {
-  revision:number
-  sources:SourceRow[]
+interface Form {
+  sources:Source[]
   settings:Omit<Settings,'maxCalls'> & {maxCalls:number|''|null}
 }
 
@@ -48,11 +46,12 @@ function Connection({form,change,editModel}:{
   </div>
 }
 
-export function Strategy({form,update,editModel}:{
-  form:Form;update:(patch:Partial<Form>)=>void;editModel:(model?:Model)=>void
+export type TaskSettings=Form['settings']
+export function Strategy({form,onSettings,onAdapter,editModel}:{
+  form:Form;onSettings:(settings:TaskSettings)=>void;onAdapter:(key:string,adapter:Adapter)=>void;editModel:(model?:Model)=>void
 }) {
   const {settings:s,sources}=form
-  const change=(patch:Partial<Form['settings']>)=>update({settings:{...s,...patch}})
+  const change=(patch:Partial<Form['settings']>)=>onSettings({...s,...patch})
   const limit=s.maxCalls!==null
   const previousLimit=useRef<number|''>('')
   return <section className="strategy panel">
@@ -64,10 +63,10 @@ export function Strategy({form,update,editModel}:{
           <span><strong>{modes[id]}</strong><small>{description}</small></span></label>)}
     </div>
     {s.mode==='static'?<>
-      <h3>各仓库的解析器</h3>
-      {!sources.length&&<small>添加代码仓库后，为每个仓库选择一种解析器。</small>}
-      <div className="fields">{sources.map(row=><Field key={row.uid} label={row.key||'新仓库'}>
-        <select value={row.adapter} onChange={e=>update({sources:sources.map(r=>r.uid===row.uid?{...r,adapter:e.target.value as Adapter}:r)})}>
+      <h3>所选仓库的解析器</h3>
+      {!sources.length&&<small>请先勾选本次要解析的仓库。</small>}
+      <div className="fields">{sources.map(row=><Field key={row.key} label={row.key}>
+        <select value={row.adapter} onChange={e=>onAdapter(row.key,e.target.value as Adapter)}>
           <option value="source" disabled>请选择解析器</option><option value="angular">Angular 页面与路由</option><option value="openapi">OpenAPI 接口契约</option>
         </select></Field>)}</div></>:<>
       <Connection form={form} change={change} editModel={editModel}/>

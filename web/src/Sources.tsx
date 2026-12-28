@@ -172,7 +172,7 @@ export function SourceTools({rows,onChange,disabled}:SourceProps & {disabled:boo
   </>
 }
 
-export function Sources({rows,onChange,compact=false}:SourceProps & {compact?:boolean}) {
+export function Sources({rows,onChange}:SourceProps) {
   const [removing,setRemoving]=useState<SourceRow|null>(null)
   if(!rows.length)return <Empty icon={GitBranch} title="添加代码来源" actions={<AddRepo rows={rows} onChange={onChange}/>}>
     选择本机 Git 仓库，默认解析当前提交中的所有可用文件。
@@ -180,9 +180,9 @@ export function Sources({rows,onChange,compact=false}:SourceProps & {compact?:bo
   return <>
     <div className="repo-stack">{rows.map((r,index)=><RepoEditor key={r.uid} repo={r}
       update={patch=>onChange(rows.map(row=>row.uid===r.uid?{...row,...patch}:row))}
-      expanded={(!compact&&index===0)||!r.path} remove={()=>setRemoving(r)}/>)}</div>
+      expanded={index===0||!r.path} remove={()=>setRemoving(r)}/>)}</div>
     {removing&&<Dialog title="移除仓库" onClose={()=>setRemoving(null)}>
-      <p>将 {removing.key} 从下次解析中移除？代码文件和既有版本都会保留。</p>
+      <p>将 {removing.key} 从知识库移除？后续新任务将无法选择此仓库。代码文件和既有版本都会保留。</p>
       <Actions danger submit="移除" onClose={()=>setRemoving(null)} onSubmit={()=>{
         onChange(rows.filter(row=>row.uid!==removing.uid));setRemoving(null)
       }}/>

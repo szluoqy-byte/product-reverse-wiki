@@ -4,7 +4,7 @@ import { mkdirSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { ensure, find, field, now, readJSON, writeJSON, UserError, errorCode } from './util.ts';
-import { settings, sources, Repositories } from './repositories.ts';
+import { settings, sources, withAdapters, Repositories } from './repositories.ts';
 import { importSamples, publish, recoverPublication, compareVersions } from './versions.ts';
 import { Jobs, busy } from './jobs.ts';
 import { modelConfig, probe } from './models.ts';
@@ -113,7 +113,9 @@ export class Workspace {
       const update:Partial<Library>={};
       if(data.name!==undefined)update.name=field(data.name,'知识库名称');
       if(data.description!==undefined)update.description=field(data.description,'简介',400,true,true);
-      if(data.sources!==undefined)update.sources=sources(data.sources);
+      if(data.sources!==undefined||data.adapters!==undefined){
+        update.sources=withAdapters(data.sources===undefined?lib.sources:sources(data.sources),data.adapters);
+      }
       // Omission keeps a saved budget. Only an explicit null clears it.
       if(data.settings!==undefined)update.settings=settings({...lib.settings,...data.settings});
       Object.assign(lib,update);
