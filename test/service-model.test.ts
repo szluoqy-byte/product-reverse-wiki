@@ -262,6 +262,10 @@ test('有修订时只转换终稿，按需补齐先前草稿和逐轮对比，�
   const v=await w.publish(lib,to,'复查版');
   assert.equal(v.current,to);
   assert.equal(v.versions.find((r:Wiki.Payload)=>r.id===from).label,undefined);
+  await w.api('jobs/'+done.id+'/delete',{},409);
+  await w.api('jobs/'+job.id+'/delete',{});
+  assert.equal((await w.api('jobs/'+done.id)).comparisonId,undefined);
+  assert.deepEqual(await w.api('libraries/'+lib.id+'/compare',{from,to}),diff);
 });
 
 test('转换只接收正文，测试设计隔离，有效产品知识按原格式入库，持续越界不建版本',async t=>{

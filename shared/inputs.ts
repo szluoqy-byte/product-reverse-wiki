@@ -41,5 +41,6 @@ export const inputs={
     headers:z.record(text,text.nullable()).optional()}),
   testNew:z.object({...connection,headers:z.record(text,text).optional()}).strict(),
   test:z.object({...revision,stream:flag.optional()}).strict(),
-  default:z.object(revision),remove:z.object(revision),retry:z.object({resume:flag.optional()}),cancel:empty,history:empty
+  default:z.object(revision),remove:z.object(revision),retry:z.object({resume:flag.optional()}),
+  pause:empty,resume:empty,deleteJob:empty,cancel:empty,history:empty
 } satisfies Record<WriteRoute,z.ZodType>

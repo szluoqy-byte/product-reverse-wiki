@@ -46,11 +46,15 @@ function validateAnswer(message:Message,turn:Turn,toolsAvailable:boolean){
   catch {throw new FormatError('复查补丁格式或行号无效')}
 }
 
+export class ModelPaused extends Error {}
+export type SessionControl=Pick<Progress,'calls'|'knownTokens'|'missingUsage'> & {flag:Int32Array}
+
 // The budget belongs to the entire job. Rate limiting has its own backoff;
 // the smaller cap still applies to ambiguous network failures and timeouts.
 export function modelSession(connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
-  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
-  let calls=0,knownTokens=0,missingUsage=0,active=0
+  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl){
+  let {calls=0,knownTokens=0,missingUsage=0}=control??{}
+  let active=0
   let resumeAt=0,gate:Promise<void>|undefined,drained:(()=>void)|undefined
   let stalledMapping:{group:string;remaining:number}|undefined
 
@@ -72,8 +76,7 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
 
   async function send(turn:Turn,target:Model,messages:Message[],tools:Turn['tools']){
     ensure(settings.maxCalls==null||calls<settings.maxCalls,budgetMessage)
-    emit({...turn.progress,calls:++calls,tokens:null,retryAt:null})
-    active++
+    emit({...turn.progress,calls:++calls,inFlight:++active,tokens:null,retryAt:null})
     let used:number|undefined
     try{
       return await complete(target,access,messages,tools,n=>{used=n})
@@ -82,7 +85,7 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
       else knownTokens+=used
       active--
       if(!active){drained?.();drained=undefined}
-      emit({knownTokens,missingUsage,tokens:active||missingUsage?null:knownTokens})
+      emit({knownTokens,missingUsage,inFlight:active,tokens:active||missingUsage?null:knownTokens})
     }
   }
   return async function exchange(turn:Turn){
@@ -123,6 +126,9 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
     let remaining=mapping&&stalledMapping?.group===mapping.group?stalledMapping.remaining:connection.timeout*2000
     for(let retries=0;;retries++){
       while(gate)await gate
+      // Check at the last synchronous boundary before spending, including
+      // retries. The batch waits for all other lanes to save their answers.
+      if(control&&Atomics.load(control.flag,0))throw new ModelPaused()
       const timeout=Math.min(connection.timeout,Math.floor(remaining/1000))
       const started=performance.now()
       try{

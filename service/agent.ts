@@ -13,7 +13,7 @@ import {planGroup} from '../src/production/discovery.ts'
 import {nonemptyLines,type Generate,type Reading} from '../src/production/author.ts'
 import {conversionProgress} from './conversion-progress.ts'
 import {tool} from './models.ts'
-import {modelSession} from './model-session.ts'
+import {modelSession,type SessionControl} from './model-session.ts'
 import {AgentContext,toolBatch,toolGroupSize,type Batch,type Page} from './agent-context.ts'
 import type {Checkpoints} from './checkpoints.ts'
 import {ensure,errorMessage} from './util.ts'
@@ -145,8 +145,8 @@ function sourceAccess(project:Project,indexed:boolean,scoped:boolean,trace:boole
 // Transport only. Each call starts a fresh conversation. The workflow controls
 // which previous texts are visible. Mapping calls receive no source tools.
 export function createRuntime(project:Project,connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
-  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
-  const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate)
+  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl){
+  const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate,control)
   const version=checkpoints?.promptVersion??promptVersion
   const checklist=version===promptVersion||version===inventoryPromptVersion
   const passages=checklist||version===passagePromptVersion

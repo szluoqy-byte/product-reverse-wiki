@@ -74,13 +74,14 @@ export interface Progress {
   stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null
   phase?:TaskPhase; conversion?:ConversionProgress
   writing?:{targets:number[];lines:number[]}
-  knownTokens?:number; missingUsage?:number
+  knownTokens?:number; missingUsage?:number; inFlight?:number
   authorEnd?:Checkpoint; reviewEdits?:number[]
   retryAt?: number | null; rateUntil?: number
   checkpoint?: Checkpoint; restored?: number; rejectedMapping?: boolean
 }
 export interface Job extends Id, Progress {
-  status: 'running' | 'queued' | 'cancelled' | 'interrupted' | 'done' | 'failed'
+  pausedAt?: string; pausedMs?: number
+  status: 'running' | 'paused' | 'queued' | 'cancelled' | 'interrupted' | 'done' | 'failed'
   createdAt: string; startedAt?: string; endedAt?: string; library: string; input: JobInput
   retryOf?: string; resumeAt?: number; events: {stage: string; at: string}[]; error?: string; reused?: boolean
   buildIds?: string[]; reviews?: Review[]
@@ -88,6 +89,7 @@ export interface Job extends Id, Progress {
 }
 export type JobSummary = Omit<Job,'input'|'events'> & {mode: Mode; modelName?: string; files: number; comparisonOf?:string}
 export interface State {
+  modelCooldowns?: Record<string,number>
   format: 1; libraries: Library[]; models: Model[]; defaultModel: string; jobs: Job[]; grants: string[]
 }
 export type WorkspaceInfo = Omit<State,'jobs'> & {roots: string[]; canPick: boolean; jobs: JobSummary[]}

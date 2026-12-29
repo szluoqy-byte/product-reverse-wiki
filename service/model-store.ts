@@ -142,7 +142,7 @@ export class ModelStore {
 
   async test(model:Model,stream=!!model.stream){
     ensure(model.enabled,'请先启用此连接')
-    const running=this.db.state.jobs.find(j=>j.status==='running'&&j.input.model?.id===model.id)
+    const running=this.db.state.jobs.find(j=>(j.status==='running'||j.status==='paused'&&j.inFlight)&&j.input.model?.id===model.id)
     const count=this.probes.get(model.id)??0
     const reserved=running?Math.min(running.input.settings.parallel,model.parallel):0
     ensure(count+reserved<model.parallel,'该模型已达到并发上限，请稍后再测试',429)

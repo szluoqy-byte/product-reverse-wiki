@@ -1,14 +1,15 @@
 import type {Check,Library,Model} from '../../shared/domain'
 import {useEffect,useState} from 'react'
+import {useQuery} from '@tanstack/react-query'
 import {useLocation,useSearchParams} from 'react-router'
 import {ArrowLeft,ChevronRight,FileUp,GitBranch,Plus,ScanSearch,Search} from 'lucide-react'
-import {Actions,Alert,api,busy,Dialog,Empty,libUrl,Link,Mark,modes,requestLimit,setupUrl,Spinner,Status,useAction,useApp} from './core'
+import {Actions,Alert,api,Dialog,Empty,libUrl,Link,Mark,modes,requestLimit,setupUrl,short,Spinner,Status,useAction,useApp} from './core'
 import {LibraryDialog} from './Libraries'
 import {ModelDialog} from './ModelForm'
 import {Snapshot} from './Snapshot'
 import {Strategy,type TaskSettings} from './Strategy'
 import {TaskScope} from './TaskScope'
-import {initialChoices,matchesSelection,readiness,selectedSources,type TaskChoice,validBudget} from './workflow'
+import {copyOptions,initialChoices,libraryQueue,matchesSelection,readiness,selectedSources,type TaskChoice,validBudget} from './workflow'
 
 type Modal={type:'confirm';data:Check}|{type:'model';model?:Model}
 
@@ -24,6 +25,7 @@ function Confirmation({lib,check,partial,onClose,addModel,recheck,onStarted}:{
     onStarted()
     go('/tasks/'+task.id)
   })
+  const ahead=libraryQueue(info.jobs,lib.id)
   const needModel=blocked&&!info.models.length
   return <Dialog wide title={blocked?'代码范围检查结果':'确认下发解析任务'} onClose={onClose} busy={pending}>
     <div className="split"><strong className="wrap">{lib.name}</strong><Status tone="blue">{modes[settings.mode]}</Status></div>
@@ -35,9 +37,10 @@ function Confirmation({lib,check,partial,onClose,addModel,recheck,onStarted}:{
       <Alert tone="warn">将向上述模型发送入选文件的路径、源码片段和提取结果。请核对敏感内容。短暂故障会自动重试，超时的请求可能仍会计费。</Alert>
     </>:<p>在本机静态提取，不调用模型。</p>}
     <p className="subtle">只读以上提交，忽略未提交的改动。新结果存为草稿，相同构建将复用，已发布版本不变。</p>
+    {!!ahead.length&&ticket&&<Alert tone="info">本库已有 {ahead.length} 个任务，完成或取消后将按顺序开始。排队期间代码提交和解析参数保持不变。</Alert>}
     <Alert message={error}/>
     <Actions onClose={onClose} cancel="返回修改" busy={pending}
-      submit={error?'重新检查':ticket?'确认下发':needModel?'添加模型配置':null}
+      submit={error?'重新检查':ticket?ahead.length?'加入队列':'确认下发':needModel?'添加模型配置':null}
       onSubmit={error?recheck:ticket?start:addModel}/>
   </Dialog>
 }
@@ -69,7 +72,7 @@ export function TaskSetup() {
         <button className="primary" onClick={()=>setDialog('new')}><Plus/>新建知识库</button>
       </div>}
     </div>
-    {lib?<TaskForm key={lib.id} lib={lib}/>:<>
+    {lib?<SetupForm key={lib.id+params.get('copy')} lib={lib} copy={params.get('copy')}/>:<>
       {id&&<Alert tone="warn">该知识库不存在或已归档，请重新选择。</Alert>}
       {libs.length?<section className="panel choose-library">
         <div className="split"><h2>选择要解析的知识库</h2>
@@ -77,11 +80,11 @@ export function TaskSetup() {
             value={query} onChange={e=>search(e.target.value)}/></label>
         </div>
         {matches.map(l=>{
-          const job=info.jobs.find(j=>j.library===l.id&&busy(j))
+          const ahead=libraryQueue(info.jobs,l.id)
           const ready=l.sources.some(s=>s.path.trim())
-          return <Link key={l.id} className="library-option" to={job?'/tasks/'+job.id:ready?setupUrl(l):libUrl(l)}>
+          return <Link key={l.id} className="library-option" to={ready?setupUrl(l):libUrl(l)}>
             <Mark lib={l}/><span><strong>{l.name}</strong><small>{l.sources.length} 个仓库</small></span>
-            {job?<Status tone="blue">查看进行中的任务</Status>:<small>{ready?'选择解析范围':'去知识库添加仓库'}</small>}<ChevronRight/>
+            <small>{!ready?'去知识库添加仓库':ahead.length?'选择范围 · 下发后排队':'选择解析范围'}</small><ChevronRight/>
           </Link>
         })}
         {!matches.length&&<Empty title="没有匹配的知识库" icon={Search} actions={<button onClick={()=>search('')}>清除搜索</button>}/>}
@@ -105,18 +108,31 @@ function restore(lib:Library,cache:string,entry:string):Draft|null {
   } catch {return null}
 }
 
-function TaskForm({lib}:{lib:Library}) {
+function SetupForm({lib,copy}:{lib:Library;copy:string|null}) {
+  const source=useQuery({
+    queryKey:['copy-task',copy],enabled:!!copy,
+    queryFn:({signal})=>api('job',{id:copy!},signal)
+  })
+  if(!copy)return <TaskForm lib={lib}/>
+  if(source.isPending)return <div className="loading"><Spinner/>读取原任务配置</div>
+  const initial=source.data&&copyOptions(lib,source.data)
+  if(!initial)return <Alert tone="warn">{source.error?.message??'原任务与当前代码来源不匹配，无法直接复制。'} <Link to={setupUrl(lib)}>重新选择解析范围</Link></Alert>
+  return <TaskForm lib={lib} initial={initial} copy={copy}/>
+}
+
+function TaskForm({lib,initial,copy}:{lib:Library;initial?:Draft;copy?:string}) {
   const {info,mutate}=useApp()
   const {key:entry}=useLocation()
   const cache='wiki-task:'+lib.id
-  const [edit,setEdit]=useState(()=>restore(lib,cache,entry))
+  const [edit,setEdit]=useState(()=>restore(lib,cache,entry)??initial??null)
   const [modal,set]=useState<Modal|null>(null)
   const {run,pending,error,setError}=useAction()
   const base=newTask(lib)
   const draft=edit??base
   const {settings:s,choices}=draft
   const stale=draft.revision!==lib.revision
-  const task=info.jobs.find(job=>job.library===lib.id&&busy(job))
+  const ahead=libraryQueue(info.jobs,lib.id)
+  const task=ahead[0]
   const locked=pending||stale
   const close=()=>set(null)
   const editModel=(model?:Model)=>set({type:'model',model})
@@ -173,6 +189,7 @@ function TaskForm({lib}:{lib:Library}) {
     在「代码来源」中添加仓库并保存后，即可选择本次解析范围。
   </Empty>
   return <>
+    {copy&&edit&&!stale&&<Alert tone="info">已复制任务 {short(copy)} 的配置。检查时会读取当前 Git 提交，请核对本次范围。</Alert>}
     {stale&&<Alert tone="warn">知识库已更新，请重新选择本次范围。<button className="text" onClick={reset}>载入最新配置</button></Alert>}
     <div className="setup-layout">
       <fieldset disabled={locked} className="config">
@@ -192,12 +209,12 @@ function TaskForm({lib}:{lib:Library}) {
           </>:<><dt>运行位置</dt><dd>本机，无模型请求</dd></>}
           <dt>任务产出</dt><dd>生成草稿，手动发布</dd>
         </dl>
-        {task?<Alert tone="info">这个库已有任务在执行。</Alert>:warning&&<Alert tone="warn">{warning}{warning===connectionIssue?'，仍可先检查范围。':''}</Alert>}
+        {task&&<Alert tone="info">本库还有 {ahead.length} 个任务，确认后按顺序排队。 <Link to={'/tasks/'+task.id}>{task.status==='paused'?'查看暂停任务':'查看当前任务'}</Link></Alert>}
+        {warning&&<Alert tone="warn">{warning}{warning===connectionIssue?'，仍可先检查范围。':''}</Alert>}
         <Alert message={error}/>
         <small>{partial&&sources.length?'草稿仅包含本次所选范围。':''}检查在本机完成，确认后才下发。</small>
-        {task?<Link className="btn primary" to={'/tasks/'+task.id}>查看当前任务</Link>:
-          <button className="primary" disabled={locked||!sources.length||!!parserIssue||!!invalid||relaxingPolicy} onClick={check}>
-            {pending?<Spinner/>:<ScanSearch/>}检查范围</button>}
+        <button className="primary" disabled={locked||!sources.length||!!parserIssue||!!invalid||relaxingPolicy} onClick={check}>
+          {pending?<Spinner/>:<ScanSearch/>}检查范围</button>
         {edit&&!stale&&<div className="tool-row">
           <button className="text" disabled={pending} onClick={reset}>撤销更改</button>
           {optionsChanged&&<button disabled={locked||!sources.length||!!invalid||!!parserIssue} onClick={()=>run(saveDefaults)}>设为本库默认</button>}

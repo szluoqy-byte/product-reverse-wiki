@@ -11,6 +11,18 @@
 .cancel-task.text {color:var(--muted);font-weight:500;min-height:2rem;position:relative;padding-left:.92rem}
 .cancel-task:before {content:"";position:absolute;inset:.42rem auto .42rem 0;border-left:1px solid var(--line)}
 .cancel-task.text:hover {color:var(--red)}
+.pause-note {display:flex;align-items:baseline;gap:.25rem .7rem;flex-wrap:wrap;color:var(--amber);
+  background:#fff7e9;border:1px solid #f3dcb4;border-radius:var(--r);margin-top:.9rem;padding:.62rem .86rem;font-size:.92rem}
+.pause-note strong {color:inherit}
+.task-detail:has(.pause-note) .execution-steps .current {background:#fff7e9;color:var(--amber)}
+.task-detail:has(.pause-note) .current .step-mark {background:var(--amber);box-shadow:0 0 0 4px #fff3dc}
+.task-detail:has(.pause-note) :is(.current strong,.current small,.current .step-state) {color:var(--amber)}
+.task-options {display:flex;align-items:center;justify-content:space-between;gap:.56rem;flex-wrap:wrap}
+.task-options:not(:empty) {margin-top:.85rem;border-top:1px solid var(--line);padding-top:.8rem}
+.task-options>:is(a,button) {display:inline-flex;align-items:center;font-size:.92rem;gap:.36rem;min-height:2rem}
+.delete-task.text {color:var(--muted);font-weight:500;min-height:2rem}
+.delete-task.text:hover {color:var(--red)}
+.action-error {font-size:.9rem;color:var(--red);white-space:normal;overflow-wrap:anywhere}
 .phase-rail,.execution-steps {list-style:none;padding:0}
 .phase-rail {display:flex;justify-content:space-between;gap:.7rem;margin-top:1.35rem}
 .phase-rail li {display:flex;gap:.6rem;min-width:0;align-items:flex-start}

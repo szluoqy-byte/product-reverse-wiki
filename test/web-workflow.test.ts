@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import type {Check,JobInput,Model,Source,Version} from '../shared/domain.ts'
-import {completedStage,duration,taskProgress} from '../web/src/task-progress.ts'
+import type {Check,Job,JobInput,Library,Model,Source,Version} from '../shared/domain.ts'
+import {completedStage,duration,stageDuration,taskProgress} from '../web/src/task-progress.ts'
 import {scopeFilter} from '../shared/scope.ts'
-import {busy,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
+import {busy,canPause,copyOptions,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
 
 const source:Source={key:'app',path:'/app',repository:'app',adapter:'source',github:false,include:[]}
 const agent={mode:'agent',modelId:'',localOnly:false} as const
@@ -160,4 +160,36 @@ test('任务显示零进度、续跑机会和最后一轮产出',()=>{
   assert.match(jobOutcome({status:'failed',stage:'失败',error:'超时',checkpoint}),/断点.*超时/)
   assert.equal(jobOutcome({status:'done',stage:'完成',buildIds:['first','last'],reused:true},
     {versions:[version('last','2026-07-02')]}),'复用 · 5 项功能 · 1 条旅程')
+})
+
+test('暂停保留进行中的阶段和批次信息，静态解析和待启动任务没有暂停入口',()=>{
+  const job={status:'paused',phase:'write',stage:'归纳产品知识',total:3,completed:2} as const
+  const at=(ms:number)=>new Date(ms).toISOString()
+  const events=[{stage:'暂停模型请求',at:at(500)},{stage:'继续模型请求',at:at(3000)}]
+  assert.equal(stageDuration({events},at(100),at(4500)),1900)
+  assert.equal(stageDuration({events},at(1000),at(4000)),1000)
+  assert.ok(busy(job))
+  assert.equal(jobOutcome(job),'归纳产品知识 · 已完成 2 / 3 批')
+  assert.equal(taskProgress({...job,input:taskInput(0),events:[]}).phase,'write')
+  assert.equal(canPause({status:'running'},'static'),false)
+  assert.equal(canPause({status:'queued'},'agent'),false)
+  assert.equal(canPause({status:'running',phase:'validate'},'agent'),false)
+  assert.equal(canPause({status:'running',phase:'map'},'agent'),true)
+})
+
+test('复制只选原有仓库和范围，保留新的排除与本机限制，路径变化后拒绝套用',()=>{
+  const input=taskInput(2)
+  input.config.repos.app={...source,commit:'old',include:['src/widgets'],exclude:['src/internal','src/widgets/test']}
+  const lib={id:'lib',revision:4,settings:{...input.settings,localOnly:true},sources:[
+    {...source,include:['src'],exclude:['src/internal','src/secret']},{...source,key:'new'}
+  ]} as Library
+  const job={library:'lib',input} as Job
+  const copied=copyOptions(lib,job)!
+  assert.ok(copied.settings.localOnly)
+  assert.equal(copied.settings.rounds,2)
+  assert.deepEqual(selectedSources(lib.sources,copied.choices),[
+    {...source,include:['src/widgets'],exclude:['src/internal','src/secret','src/widgets/test']}
+  ])
+  assert.equal(copyOptions({...lib,sources:[{...source,path:'/other'}]},job),undefined)
+  assert.equal(copyOptions({...lib,sources:[{...source,include:['src/other']}]},job),undefined)
 })

@@ -10,6 +10,7 @@ import { inspect, loadSnapshot } from './repositories.ts';
 import { describeBuild } from './versions.ts';
 import { createRuntime,legacyPromptVersion } from './agent.ts';
 import type {Document} from '../src/production/document.ts';
+import { ModelPaused } from './model-session.ts';
 import { Checkpoints } from './checkpoints.ts';
 import { ensure, writeJSON, errorCode, errorMessage } from './util.ts';
 
@@ -24,7 +25,7 @@ function waitForRate(until:number){
     send({waitUntil:until});
   });
 }
-async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTask):Promise<RunResult> {
+async function run({input,roots,grants,dir,id,access,history=[],canYield,control}:RunTask):Promise<RunResult> {
   const {config,settings,model,summary}=input;
   emit({phase:'snapshot',stage:'核对代码快照'});
   const project=loadSnapshot(config,roots,grants);
@@ -43,7 +44,7 @@ async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTas
     ensure(model,"请先选择模型连接");
     const checkpoints=new Checkpoints(dir,id,input,history,emit);
     if(checkpoints.replaying)emit({phase:'restore',stage:'恢复原快照与读码证据'});
-    const runtime=createRuntime(project,model,access,settings,emit,checkpoints,canYield?waitForRate:undefined);
+    const runtime=createRuntime(project,model,access,settings,emit,checkpoints,canYield?waitForRate:undefined,control);
     const result=await runProduction(project,dir,{
       project,...runtime,rounds:settings.rounds,
       projection:input.promptVersion===legacyPromptVersion?undefined:input.comparison?'earlier':'final',
@@ -67,8 +68,14 @@ async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTas
 }
 
 try {
-  const result=workerData.check?inspect(workerData.config,workerData.roots,workerData.grants):await run(workerData);
-  send({result});
+  if(workerData.check)send({result:inspect(workerData.config,workerData.roots,workerData.grants)});
+  else {
+    try {send({result:await run(workerData)});}
+    catch(error){
+      if(!(error instanceof ModelPaused))throw error;
+      send({result:{paused:true}});
+    }
+  }
 } catch(error) {
   // A parser or Git subprocess may print source lines and user paths.
   let message=errorMessage(error)||'解析失败';

@@ -2,8 +2,8 @@ import {QueryClient,QueryClientProvider} from '@tanstack/react-query'
 import {BrowserRouter,Navigate,Routes,Route,useParams} from 'react-router'
 import {useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {BookOpen, Check, LibraryBig, ListChecks, Plug, Settings2} from 'lucide-react'
-import {Alert, AppContext, busy, Empty, libUrl, Link, setupUrl, Spinner, useApp, useWorkspace} from './core'
+import {BookOpen, Check, LibraryBig, ListChecks, PauseCircle, Plug, Settings2} from 'lucide-react'
+import {Alert, AppContext, Empty, libUrl, Link, setupUrl, Spinner, useApp, useWorkspace} from './core'
 import {Libraries} from './Libraries'
 import {Manage} from './Manage'
 import {TaskSetup} from './TaskSetup'
@@ -20,11 +20,15 @@ const navigation=[
   ['models','模型配置','/models',Settings2]
 ] as const
 
-function Header({section,running}:{section:string;running:number}) {
+function Header({section,running,paused,queued}:{section:string;running:number;paused:number;queued:number}) {
   return <>
     <header className="top">
       <Link className="brand" to="/"><BookOpen/>产品知识库</Link>
-      {running>0&&<Link className="queue" to="/tasks?filter=active"><Spinner/>{running} 个任务进行中</Link>}
+      {(running+paused+queued)>0&&<div className="queue">
+        {running>0&&<Link to="/tasks?filter=active"><Spinner/>解析中 {running}</Link>}
+        {queued>0&&<Link to="/tasks?filter=queued"><ListChecks/>排队中 {queued}</Link>}
+        {paused>0&&<Link to="/tasks?filter=paused"><PauseCircle/>已暂停 {paused}</Link>}
+      </div>}
     </header>
     <nav className="sidebar" aria-label="主导航">{navigation.map(([id,label,url,Icon])=>
       <Link key={id} to={url} aria-current={section===id?'page':undefined}><Icon/>{label}</Link>)}</nav>
@@ -49,7 +53,8 @@ function App() {
     info?.libraries.find(l=>l.id===id)?.name??navigation.find(n=>n[0]===section)?.[1]??'知识库'
   useEffect(()=>{document.title=title+' · 产品知识库'},[title])
   return <>
-    <Header section={section} running={info?.jobs.filter(busy).length??0}/>
+    <Header section={section} running={info?.jobs.filter(j=>j.status==='running').length??0}
+      paused={info?.jobs.filter(j=>j.status==='paused').length??0} queued={info?.jobs.filter(j=>j.status==='queued').length??0}/>
     <main>
       {app.error&&<Alert message={app.error}><button className="text" onClick={app.refresh}>重试</button></Alert>}
       {info?<AppContext.Provider value={{...app,info}}>

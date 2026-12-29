@@ -1,9 +1,10 @@
 import type {Job,Id,Library,TaskPhase} from '../../shared/domain'
 import {useEffect, useRef, useState} from 'react'
-import {useLocation} from 'react-router'
-import {ArrowLeft, CircleCheck, Layers, LibraryBig, Plus, RefreshCcw, Search} from 'lucide-react'
+import {useLocation,useNavigate} from 'react-router'
+import {ArrowLeft, CircleCheck, Copy, Layers, LibraryBig, Plus, RefreshCcw, Search} from 'lucide-react'
 import {Actions, Alert, api, busy, Dialog, Empty, JobStatus, libUrl, Link, modes, ReaderLink, requestLimit, setupUrl, short, Spinner, Tabs, time, useAction, useApp, useListParams, usePage} from './core'
-import {jobOutcome} from './workflow'
+import {jobOutcome,libraryQueue} from './workflow'
+import {DeleteTask,ModelToggle} from './TaskActions'
 import {Snapshot} from './Snapshot'
 import {ExecutionLog,PastStage,PhaseRail,StageDetail} from './TaskProgress'
 import {completedStage,phaseNames,taskProgress} from './task-progress'
@@ -14,13 +15,14 @@ export function Tasks({lib}:{lib?:Library}) {
   const {info}=useApp()
   const {params,update}=useListParams()
   const location=useLocation()
-  const filter=(['all','active','done','failed','cancelled'] as const).find(f=>f===params.get('filter'))??'all'
+  const filter=(['all','active','queued','paused','done','failed','cancelled'] as const).find(f=>f===params.get('filter'))??'all'
   const mode=params.get('mode')??''
   const query=params.get('q')??''
   const term=query.trim().toLowerCase()
   const libraries=new Map(info.libraries.map(l=>[l.id,l]))
   const list=info.jobs.filter(j=>!lib||lib.id===j.library)
-  const groups={all:list,active:list.filter(busy),done:list.filter(j=>j.status==='done'),
+  const groups={all:list,active:list.filter(j=>j.status==='running'),queued:list.filter(j=>j.status==='queued'),
+    paused:list.filter(j=>j.status==='paused'),done:list.filter(j=>j.status==='done'),
     failed:list.filter(j=>j.status==='failed'||j.status==='interrupted'),cancelled:list.filter(j=>j.status==='cancelled')}
   const rows=groups[filter].filter(j=>(!mode||j.mode===mode)&&
     [libraries.get(j.library)?.name,j.id,j.modelName].join(' ').toLowerCase().includes(term))
@@ -30,7 +32,8 @@ export function Tasks({lib}:{lib?:Library}) {
     {!lib&&<div className="title-line"><h1>解析任务</h1>
       <Link className="btn primary" to={setupUrl()}><Plus/>新建任务</Link>
     </div>}
-    {list.length>0&&<Tabs label="任务筛选" items={[['all','全部',list.length],['active','进行中',groups.active.length],
+    {list.length>0&&<Tabs label="任务筛选" items={[['all','全部',list.length],['active','解析中',groups.active.length],
+      ['queued','排队中',groups.queued.length],['paused','已暂停',groups.paused.length],
       ['done','已完成',groups.done.length],['failed','异常',groups.failed.length],['cancelled','已取消',groups.cancelled.length]]}
       value={filter} onChange={value=>update({filter:value==='all'?'':value})}>
       <div className="task-filters">
@@ -48,18 +51,21 @@ export function Tasks({lib}:{lib?:Library}) {
       <thead><tr><th>{lib?'任务编号':'知识库 / 任务编号'}</th><th>解析方式</th><th>状态与结果</th><th>创建时间</th><th>操作</th></tr></thead>
       <tbody>{visible.map(job=>{
         const owner=libraries.get(job.library)
-        const outcome=jobOutcome(job,owner)
+        const waiting=job.status==='queued'&&!job.startedAt
+        const position=waiting?libraryQueue(info.jobs,job.library).findIndex(j=>j.id===job.id):0
+        const outcome=position>0?'前面还有 '+position+' 个同库任务':jobOutcome(job,owner)
         const version=owner?.versions.find(v=>v.id===job.buildIds?.at(-1))
         const back={from:location.pathname+location.search,library:!!lib,libraryList:location.state?.libraryList}
         return <tr key={job.id}>
           <td><Link className="record" to={taskUrl(job)} state={back}>{lib?short(job.id):owner?.name??job.library}</Link>
             <small>{!lib&&short(job.id)+' · '}{job.files.toLocaleString()} 个文件</small></td>
-          <td data-label="解析方式">{job.comparisonOf?'复查对比':modes[job.mode]}{job.modelName&&<small>{job.modelName} · {job.calls} 次请求</small>}</td>
-          <td data-label="状态与结果"><JobStatus job={job}/><small className="truncate" title={outcome}>{outcome}</small></td>
+          <td data-label="解析方式">{job.comparisonOf?'复查对比':modes[job.mode]}{job.modelName&&<small>{job.modelName} · <span className="model-count">{job.calls} 次请求</span></small>}</td>
+          <td data-label="状态与结果"><JobStatus job={job}/><small className={busy(job)?'task-progress-text':'truncate'} title={outcome}>{outcome}</small></td>
           <td data-label="创建时间"><time dateTime={job.createdAt}>{time(job.createdAt,true)}</time></td>
           <td className="ops"><div className="row-actions">
             <Link to={taskUrl(job)} state={back}>{busy(job)?'查看进度':'详情'}</Link>
             {owner&&version&&<ReaderLink lib={owner} version={version}/>}
+            {busy(job)?<ModelToggle job={job} mode={job.mode} compact/>:<DeleteTask job={job} compact/>}
           </div></td>
         </tr>
       })}</tbody>
@@ -70,6 +76,7 @@ export function Tasks({lib}:{lib?:Library}) {
 export function Task({id}:Id) {
   const {info,mutate,go}=useApp()
   const {state}=useLocation()
+  const navigate=useNavigate()
   const {params,update}=useListParams()
   const selectedButton=useRef<HTMLButtonElement>(null)
   const [job,setJob]=useState<Job|null>(null)
@@ -79,6 +86,7 @@ export function Task({id}:Id) {
   const {pending,error,run,setError}=useAction()
   const row=info.jobs.find(j=>j.id===id)
   useEffect(()=>{
+    if(!row){setLoadError('任务已删除或不存在');return}
     const controller=new AbortController()
     api('job',{id},controller.signal).then(data=>{
       setJob(data)
@@ -116,8 +124,9 @@ export function Task({id}:Id) {
   })
   const finished=job.status==='done'
   const deferred=finished&&!comparison&&job.reviewEdits?.some(Boolean)
-  const active=info.jobs.find(j=>j.library===lib.id&&busy(j))
-  const canRetry=!busy(job)&&!finished&&!lib.archived&&!active
+  const ahead=libraryQueue(info.jobs,lib.id)
+  const canRetry=!busy(job)&&!finished&&!lib.archived
+  const copyUrl=setupUrl(lib)+'&copy='+job.id
   const queued=job.status==='queued'&&!job.startedAt
   const {phase}=taskProgress(job)
   const record=completedStage(job,params.get('phase'))
@@ -181,10 +190,10 @@ export function Task({id}:Id) {
         {job.rejectedMapping&&<p>{point?'最后一轮转换未生成可入库的知识，续跑时会重新执行该轮。':
           comparison?'早期草稿缺少可用引证，终稿不受影响。':'正文缺少可用引证，重试会从头解析原快照。'}</p>}
         {point&&<small>已保存 {point.turns} 次模型结果，续跑可复用通过校验的部分。</small>}
-        {active&&<p>该知识库已有任务在执行，结束后可重试。<Link to={taskUrl(active)}>查看当前任务</Link></p>}
+        {!!ahead.length&&<p>重试任务将排在本库现有的 {ahead.length} 个任务之后。 <Link to={taskUrl(ahead[0])}>查看当前任务</Link></p>}
       </div>
       {canRetry&&<div className="tools">
-        {!comparison&&<Link to={setupUrl(lib)}>重新配置任务</Link>}
+        {!comparison&&<Link to={copyUrl}>重新配置任务</Link>}
         <button className="primary" onClick={()=>{setRestart(false);setDialog('retry')}}><RefreshCcw/>{retryTitle}</button>
       </div>}
     </section>}
@@ -214,7 +223,7 @@ export function Task({id}:Id) {
             {job.restored!=null&&<><dt>断点复用</dt><dd>{job.restored} 次模型结果</dd></>}
           </>}
         </dl>
-        <details className="task-disclosure"><summary>仓库与文件范围</summary><Snapshot summary={summary}/></details>
+        {(!queued||!!job.retryAt)&&<details className="task-disclosure"><summary>仓库与文件范围</summary><Snapshot summary={summary}/></details>}
         <details className="task-disclosure"><summary>{model?'执行参数与编号':'任务与快照编号'}</summary>
           {model&&<dl className="facts">
             <dt>模型地址</dt><dd>{model.endpoint}</dd>
@@ -225,25 +234,32 @@ export function Task({id}:Id) {
           <small>任务编号</small><code className="block wrap">{job.id}</code>
           <small>快照编号</small><code className="block wrap">{summary.snapshot_id}</code>
         </details>
+        <div className="task-options">
+          {!comparison&&!lib.archived&&!canRetry&&<Link to={copyUrl}><Copy/>复制配置新建</Link>}
+          {!busy(job)&&<DeleteTask job={job} after={()=>navigate(state?.from??'/tasks',{replace:true})}/>}
+        </div>
       </aside>
     </div>
     {dialog==='history'&&<Dialog title="生成复查对比" busy={pending} onClose={close}>
       <p>将复用已保存的正文、复查结果和终稿，只转换先前的草稿。已发布版本不变。</p>
+      {!!ahead.length&&<p>本库还有 {ahead.length} 个任务，确认后按顺序排队。</p>}
       {model&&<Alert tone="warn">将向 {model.endpoint} 发送早期草稿及相关索引，产生额外的模型用量。{requestLimit(settings.maxCalls)}。</Alert>}
       <Alert message={error}/>
       <Actions submit="确认生成" cancel="返回" onClose={close} busy={pending} onSubmit={act}/>
     </Dialog>}
     {dialog&&dialog!=='history'&&<Dialog title={dialog==='retry'?(resume?'按原快照续跑':'按原快照重试'):queued?'取消排队？':'取消当前任务？'} busy={pending} onClose={close}>
       {dialog==='retry'?<><p>使用原任务的代码提交和解析参数创建新任务。当前分支和已发布版本不受影响。</p>
+        {!!ahead.length&&<p>本库还有 {ahead.length} 个任务，确认后按顺序排队。</p>}
         {point&&<div className="retry-options">
           <label className="check"><input type="radio" name="retry" checked={!restart} onChange={()=>setRestart(false)}/>从断点继续</label>
           <label className="check"><input type="radio" name="retry" checked={restart} onChange={()=>setRestart(true)}/>{comparison?'重新转换早期草稿':'从头解析原快照'}</label>
         </div>}
         {resume&&<p>校验通过后复用已保存的 {point.turns} 次模型结果，从未完成的请求继续。复用部分不计入本次用量。</p>}
         {model&&<Alert tone="warn">新请求会向 {model.endpoint} 发送{comparison?'早期草稿及相关索引':'所选源码片段'}，单次超时 {connection?.timeout??model.timeout} 秒，{requestLimit(settings.maxCalls)}。</Alert>}</>:
-        <p>{queued?'将从队列中移除「'+lib.name+'」的这次任务。':'将停止「'+lib.name+'」的本次解析。'}{point?'保留已保存的断点，可稍后续跑。':'已发布版本不受影响。'}</p>}
+        <p>{queued?'将从队列中移除「'+lib.name+'」的这次任务。':'将停止「'+lib.name+'」的本次解析。'}{point?'保留已保存的断点，可稍后续跑。':'已发布版本不受影响。'}
+          {ahead[0]?.id===id&&ahead.length>1&&'本库下一条任务将自动开始。'}</p>}
       <Alert message={error}/>
-      <Actions submit={dialog==='retry'?(resume?'确认续跑':'确认重试'):'确认取消'} cancel={dialog==='cancel'?(queued?'继续等待':'继续解析'):'返回'} danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>
+      <Actions submit={dialog==='retry'?(resume?'确认续跑':'确认重试'):'确认取消'} cancel={dialog==='cancel'?(queued?'继续等待':job.status==='paused'?'保持暂停':'继续解析'):'返回'} danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>
     </Dialog>}
   </div>
 }

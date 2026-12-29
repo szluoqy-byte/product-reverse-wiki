@@ -17,7 +17,7 @@ export function useApp(){
   return app
 }
 export const short=(id?:string|null)=>id?.replace(/^B-/,'').slice(0,8)
-export const taskStatuses={running:'解析中',queued:'等待中',cancelled:'已取消',interrupted:'已中断',done:'已完成',failed:'失败'}
+export const taskStatuses={running:'解析中',paused:'已暂停',queued:'排队中',cancelled:'已取消',interrupted:'已中断',done:'已完成',failed:'失败'}
 export const modes={static:'静态提取',agent:'全产品解析'}
 export const requestLimit=(limit:number|null)=>limit==null?'请求次数不限':'最多 '+limit+' 次请求'
 export function scopeLabel({include=[],exclude=[]}:Partial<Scope>) {
@@ -75,7 +75,7 @@ export function Status({tone='',children}:React.PropsWithChildren<{tone?:string}
   return <span className={'status '+tone}>{children}</span>
 }
 export function JobStatus({job}:{job:Pick<Job,'status'>}) {
-  const tone={done:'green',failed:'red',interrupted:'red',running:'blue',queued:'amber',cancelled:''}[job.status]
+  const tone={done:'green',failed:'red',interrupted:'red',running:'blue',paused:'amber',queued:'amber',cancelled:''}[job.status]
   return <Status tone={tone}>{taskStatuses[job.status]}</Status>
 }
 export function Spinner() {return <LoaderCircle className="spin" aria-label="处理中"/>}

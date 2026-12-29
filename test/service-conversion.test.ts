@@ -256,3 +256,32 @@ test('并发限流使用最长等待时间，所有在途请求完成后才交�
   assert.equal(done.missingUsage,2)
   assert.equal(done.knownTokens,(done.calls-2)*13)
 })
+
+test('并行转换暂停后收齐在途结果，不再派发新批次，继续时不重复计费',async t=>{
+  const {w,lib,intercept,names}=await setup(t,116,2,2)
+  const release:(()=>void)[]=[]
+  intercept((name,prompt,res)=>{
+    if(!name.startsWith('ownership')||release.length>=2)return
+    release.push(()=>answer(res,acceptOwners({name,prompt})!))
+    return true
+  })
+  const {id}=await w.run(lib,await w.check(lib))
+  const path='jobs/'+id
+  for(let i=0;i<250&&release.length<2;i++)await delay(30)
+  assert.equal(release.length,2)
+  const before=names()
+  await w.api(path+'/pause',{})
+  assert.equal((await w.wait(id,'paused')).inFlight,2)
+  release[1]()
+  release[0]()
+  for(let i=0;i<100&&(await w.api(path)).checkpoint?.turns!==before.length;i++)await delay(20)
+  assert.equal((await w.wait(id,'paused')).tokens,before.length*13)
+  assert.deepEqual(names(),before)
+  await w.api(path+'/resume',{})
+  const done=await w.wait(id)
+  assert.ok(done.calls>before.length)
+  assert.equal(done.calls,names().length)
+  assert.equal(done.tokens,done.calls*13)
+  assert.ok(names().slice(before.length).every(name=>!before.includes(name)))
+  assert.equal(done.conversion.batches.ownership.completed,done.conversion.batches.ownership.total)
+})

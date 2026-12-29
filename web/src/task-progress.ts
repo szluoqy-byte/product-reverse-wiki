@@ -57,6 +57,21 @@ export function completedStage(job:JobProgress&Pick<Job,'endedAt'>,requested:str
   return {phase,start:job.events[first].at,end}
 }
 
+// The task clock and the historical phase view both exclude manual pauses.
+export function stageDuration(job:Pick<Job,'events'>,start:string,end:string){
+  const from=Date.parse(start),to=Date.parse(end)
+  let total=to-from,pausedAt:number|undefined
+  for(const event of job.events){
+    if(event.stage==='暂停模型请求')pausedAt=Date.parse(event.at)
+    if(event.stage==='继续模型请求'&&pausedAt!=null){
+      total-=Math.max(0,Math.min(to,Date.parse(event.at))-Math.max(from,pausedAt))
+      pausedAt=undefined
+    }
+  }
+  if(pausedAt!=null)total-=Math.max(0,to-Math.max(from,pausedAt))
+  return total
+}
+
 export function duration(ms:number){
   const seconds=Math.max(0,Math.floor(ms/1000))
   if(seconds===0&&ms>0)return '不到 1 秒'

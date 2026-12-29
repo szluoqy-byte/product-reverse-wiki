@@ -42,7 +42,7 @@ export function Manage({lib,tab}:{lib:Library;tab:string}) {
   const stale=!!edit&&edit.revision!==lib.revision
   const locked=pending||stale
   const jobs=info.jobs.filter(j=>j.library===lib.id)
-  const task=jobs.find(busy)
+  const task=jobs.findLast(busy)
   const close=()=>set(null)
   const config=!lib.archived&&tab==='sources'
   const tabs:Tab[]=lib.archived?[['versions','版本管理']]:[
@@ -73,8 +73,7 @@ export function Manage({lib,tab}:{lib:Library;tab:string}) {
     }
   })
   const ready=rows.some(r=>r.path.trim())
-  const primary=task?<Link className="btn primary" to={'/tasks/'+task.id}>查看当前任务</Link>:
-    edit&&config&&ready?<button className="primary" disabled={locked} onClick={()=>saveSources(true)}><Plus/>保存并新建任务</button>:
+  const primary=edit&&config&&ready?<button className="primary" disabled={locked} onClick={()=>saveSources(true)}><Plus/>保存并新建任务</button>:
     !edit&&ready?<Link className="btn primary" to={setupUrl(lib)}><Plus/>新建任务</Link>:
     !config?<Link className="btn primary" to={libUrl(lib)}>{edit?'查看来源修改':'配置代码来源'}</Link>:null
   return <>
@@ -86,6 +85,7 @@ export function Manage({lib,tab}:{lib:Library;tab:string}) {
       <div className="tools">
         {lib.archived?<button className="primary" onClick={()=>set('archive')}>恢复知识库</button>:<>
           {recent(lib)&&tab!=='versions'&&<ReaderLink lib={lib} version={recent(lib)} className="btn"/>}
+          {task&&<Link to={'/tasks/'+task.id}>{task.status==='paused'?'查看暂停任务':'查看当前任务'}</Link>}
           {primary}
         </>}
       </div>

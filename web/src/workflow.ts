@@ -1,7 +1,16 @@
-import type {Check, Job, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
+import type {Check, Job, JobSummary, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
+import {scopeFilter} from '../../shared/scope.ts'
 import {stepNames} from './task-progress.ts'
 
-export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'
+export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'||job?.status==='paused'
+
+// Workspace rows are newest first, while the scheduler takes the oldest job.
+export const libraryQueue=(jobs:JobSummary[],library:string)=>
+  jobs.filter(j=>j.library===library&&busy(j)).reverse()
+
+export function canPause(job:Pick<Job,'status'|'phase'|'startedAt'>,mode:Settings['mode']){
+  return mode==='agent'&&job.phase!=='validate'&&(job.status==='running'||job.status==='queued'&&!!job.startedAt)
+}
 export const current=(lib:Pick<Library,'versions'|'current'>)=>lib.versions.find(v=>v.id===lib.current)
 export const recent=(lib:Library)=>current(lib)??lib.versions[0]
 export function pendingVersion(lib:Pick<Library,'versions'|'current'|'history'>) {
@@ -37,7 +46,7 @@ export function readiness(sources:Source[],settings:Pick<Settings,'mode'|'localO
 type TaskResult=Pick<Job,'status'|'stage'|'phase'|'conversion'|'retryAt'|'total'|'completed'|'error'|'checkpoint'|'buildIds'|'reused'>
 
 export function jobOutcome(job:TaskResult,lib?:Pick<Library,'versions'>) {
-  if(job.status==='running'&&!job.retryAt){
+  if((job.status==='running'||job.status==='paused')&&!job.retryAt){
     const {phase,conversion,completed,total}=job
     if(phase==='map'&&conversion){
       const count=conversion.batches[conversion.step]
@@ -64,6 +73,30 @@ export type TaskChoice=Pick<Source,'key'|'adapter'> & {
 
 export const initialChoices=(sources:Source[]):TaskChoice[]=>
   sources.map(({key,path,adapter})=>({key,adapter,selected:!!path.trim()}))
+
+// Only carry over task choices. Never overwrite a library path, loosen its
+// exclusions, or implicitly select a repository added since the original run.
+export function copyOptions(lib:Library,job:Job) {
+  if(job.library!==lib.id||job.input.comparison)return
+  const {settings,config:{repos}}=job.input
+  const choices=initialChoices(lib.sources)
+  for(const choice of choices)choice.selected=false
+  for(const [key,repo] of Object.entries(repos)){
+    const row=lib.sources.find(r=>r.key===key)
+    const choice=choices.find(c=>c.key===key)
+    if(!choice||!row||row.path!==repo.path||row.repository!==repo.repository)return
+    if(!repo.include.length&&row.include.length)return
+    choice.selected=true
+    if(settings.mode==='static')choice.adapter=repo.adapter
+    if(!samePaths(repo.include,row.include)){
+      if(!repo.include.every(scopeFilter(row).allows))return
+      choice.include=repo.include
+    }
+    const extra=repo.exclude?.filter(path=>!row.exclude?.includes(path))
+    if(extra?.length)choice.exclude=extra
+  }
+  return {revision:lib.revision,choices,settings:{...settings,localOnly:lib.settings.localOnly||settings.localOnly}}
+}
 
 export function taskRange(source:Source,choice:TaskChoice) {
   return {include:choice.include??source.include,exclude:[...(source.exclude??[]),...(choice.exclude??[])]}

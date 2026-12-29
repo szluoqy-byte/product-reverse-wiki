@@ -129,7 +129,7 @@ function Row({lib,latest,open,showDraft}:{lib:Library;showDraft:boolean;latest?:
     <td className="updated" data-label="最近更新">
       <time dateTime={lib.updatedAt}>{time(lib.updatedAt)}</time>
       {latest&&<Link to={'/tasks/'+latest.id} className="task-hint" title={latest.error||latest.stage}>
-        最近解析 <JobStatus job={latest}/></Link>}
+        {active?'当前任务':'最近解析'} <JobStatus job={latest}/></Link>}
     </td>
     <td className="ops"><div className="row-actions">
       {v&&<ReaderLink lib={lib} version={v}/>}
@@ -137,7 +137,7 @@ function Row({lib,latest,open,showDraft}:{lib:Library;showDraft:boolean;latest?:
         <button className="small" onClick={()=>open('archive',lib)}>恢复</button></>:
       <>
       <Link to={libUrl(lib)} className="btn small">{missing?'去配置':'管理'}</Link>
-      {active&&latest?<Link to={'/tasks/'+latest.id}>看进度</Link>:!missing&&<Link to={setupUrl(lib)}>新建任务</Link>}
+      {!missing&&<Link to={setupUrl(lib)}>新建任务</Link>}
       <div className="menu-wrap" ref={ref} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)}}>
         <button className="icon-btn" aria-label={'更多操作 '+lib.name} aria-expanded={menu} onClick={e=>{
           const rect=e.currentTarget.getBoundingClientRect()
@@ -203,7 +203,7 @@ export function Libraries() {
       <thead><tr><th>知识库名称</th><th>代码来源</th><th>版本状态</th>
         <th aria-sort={desc?'descending':'ascending'}><button className="sort" onClick={()=>update({sort:desc?'asc':''})}>最近更新{desc?<ArrowDown/>:<ArrowUp/>}</button></th>
         <th>操作</th></tr></thead>
-      <tbody>{visible.map(lib=><Row key={lib.id} showDraft={scope==='draft'} lib={lib} latest={info.jobs.find(j=>j.library===lib.id)} open={open}/>)}</tbody>
+      <tbody>{visible.map(lib=><Row key={lib.id} showDraft={scope==='draft'} lib={lib} latest={info.jobs.findLast(j=>j.library===lib.id&&busy(j))??info.jobs.find(j=>j.library===lib.id)} open={open}/>)}</tbody>
     </table>{pager}</div>:q?<Empty title="没有匹配的知识库" icon={Search} actions={<button onClick={()=>setTerm('')}>清除搜索</button>}/>
     :<Empty title={{all:'创建第一个知识库',archived:'没有已归档的知识库',published:'还没有已发布的知识库',draft:'没有待发布的知识库'}[scope]}
       actions={scope==='all'?<button onClick={()=>open('import')}>从项目清单导入</button>:<button onClick={()=>setScope('all')}>查看全部</button>}>

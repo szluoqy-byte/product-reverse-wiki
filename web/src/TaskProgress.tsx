@@ -3,8 +3,9 @@ import {useEffect,useState,type ReactNode,type Ref} from 'react'
 import {Check,Clock3,Undo2,X} from 'lucide-react'
 import {Alert,busy,Link,Spinner,Status,taskStatuses,time,useApp} from './core'
 import {Snapshot} from './Snapshot'
-import {duration,phaseNames,stepNames,taskProgress,type StageRecord} from './task-progress'
-import {jobOutcome} from './workflow'
+import {duration,stageDuration,phaseNames,stepNames,taskProgress,type StageRecord} from './task-progress'
+import {jobOutcome,libraryQueue} from './workflow'
+import {ModelToggle} from './TaskActions'
 
 type State='past'|'current'|'future'|'stopped'
 const stateOf=(job:Job,index:number,current:number):State=>
@@ -15,7 +16,7 @@ function Marker({value,state}:{value:number;state:State}) {
 }
 
 function Elapsed({job}:{job:Job}){
-  const active=busy(job)
+  const active=busy(job)&&!job.pausedAt
   const [now,tick]=useState(Date.now)
   useEffect(()=>{
     if(!active)return
@@ -23,8 +24,9 @@ function Elapsed({job}:{job:Job}){
     return ()=>clearInterval(timer)
   },[active])
   const since=Date.parse(job.startedAt??job.createdAt)
-  return <span className="task-elapsed"><Clock3/>{active?job.startedAt?'已运行':'已等待':job.startedAt?'用时':'等待'}
-    {' '}{duration((job.endedAt?Date.parse(job.endedAt):now)-since)}</span>
+  const end=job.pausedAt??job.endedAt
+  return <span className="task-elapsed"><Clock3/>{busy(job)?job.startedAt?'已运行':'已等待':job.startedAt?'用时':'等待'}
+    {' '}{duration((end?Date.parse(end):now)-since-(job.pausedMs??0))}</span>
 }
 
 function phaseStatus(job:Job,phase:TaskPhase,state:State){
@@ -35,6 +37,7 @@ function phaseStatus(job:Job,phase:TaskPhase,state:State){
   }
   if(state==='stopped')return taskStatuses[job.status]
   if(state==='current'){
+    if(job.status==='paused')return '已暂停'
     if(job.status==='queued'||job.retryAt)return '等待中'
     if(phase==='write'&&job.total&&job.completed!=null)return '第 '+Math.min(job.completed+1,job.total)+' / '+job.total+' 批'
     if(phase==='review'&&job.total&&job.completed!=null)return '第 '+Math.min(job.total,job.completed+1)+' 轮'
@@ -66,9 +69,14 @@ export function PhaseRail({job,selected,selectedButton,onSelect,onCancel}:{
       </div>
       <div className="inline">
         <Elapsed job={job}/>
+        <ModelToggle job={job} mode={job.input.settings.mode}/>
         {busy(job)&&<button className="text cancel-task" onClick={onCancel}>{job.status==='queued'&&!job.startedAt?'取消排队':'取消任务'}</button>}
       </div>
     </div>
+    {job.status==='paused'&&<div className="pause-note" role="status">
+      <strong>已暂停新的模型请求</strong>
+      <span>{job.inFlight?job.inFlight+' 个已发出的请求仍在处理，可能产生用量。':'继续后沿用当前进度和剩余请求额度。'}</span>
+    </div>}
     <ol className="phase-rail">{phases.map((phase,i)=>{
       const state=stateOf(job,i,index)
       const pressed=phase===selected
@@ -101,7 +109,7 @@ function Steps({job,items,current}:{job:Job;items:Step[];current:number}){
   return <ol className="execution-steps">{items.map(({label,detail,count},i)=>{
     const state=stateOf(job,i,current)
     const running=state==='current'&&job.status==='running'&&!job.retryAt
-    const status=state==='past'?'已完成':state==='future'?(busy(job)?'待处理':'未执行'):state==='stopped'?taskStatuses[job.status]:running?'进行中':'等待中'
+    const status=state==='past'?'已完成':state==='future'?(busy(job)?'待处理':'未执行'):state==='stopped'||job.status==='paused'?taskStatuses[job.status]:running?'进行中':'等待中'
     return <li key={label} className={state} aria-current={state==='current'?'step':undefined}>
       <Marker value={i+1} state={state}/>
       <span className="step-title">{label}{detail&&<small>{detail}</small>}</span>
@@ -141,14 +149,25 @@ function Writing({job,complete=false}:{job:Job;complete?:boolean}){
 
 function Waiting({job}:{job:Job}){
   const {info}=useApp()
-  const ahead=info.jobs.find(other=>other.status==='running'&&other.id!==job.id)
+  const queue=libraryQueue(info.jobs,job.library)
+  const position=queue.findIndex(j=>j.id===job.id)
+  const ahead=position>0?queue[0]:info.jobs.findLast(j=>j.id!==job.id&&j.status==='running')
   const limit=job.status==='queued'||job.retryAt&&job.rateUntil&&job.rateUntil>=job.retryAt
   if(job.retryAt)return <Alert tone="warn">
     <strong>{limit?'模型服务限流':'模型请求暂时失败'}</strong> · 最早于 {time(new Date(job.retryAt).toISOString(),true)} 自动重试。已保存的进度会保留。
   </Alert>
-  return <><h2>排队中</h2>
-    <p className="subtle">{ahead?<>当前有其他任务正在执行，轮到本任务时会自动开始。 <Link to={'/tasks/'+ahead.id}>查看正在执行的任务</Link></>:
-      '正在等待可用的执行资源，准备好后会自动开始。'}</p></>
+  return <>
+    <div className="split step-heading">
+      <h2>{position>0?'前面还有 '+position+' 个同库任务':'排队中'}</h2>
+      {position>0&&<strong>本库顺序 {position+1} / {queue.length}</strong>}
+    </div>
+    <p className="subtle">
+      {ahead?.status==='paused'?'队首任务已暂停。等它结束或取消后，后续任务将依次开始。':'轮到本任务时将自动开始，排队期间不会调用模型。'}
+      {ahead&&<> <Link to={'/tasks/'+ahead.id}>{ahead.status==='paused'?'查看暂停任务':'查看前面的任务'}</Link></>}
+    </p>
+    <Snapshot summary={job.input.summary}/>
+    <p className="background-hint">已锁定以上代码提交。关闭页面不影响排队。</p>
+  </>
 }
 
 const explanation:Record<TaskPhase,string>={
@@ -161,23 +180,23 @@ const explanation:Record<TaskPhase,string>={
 
 export function StageDetail({job}:{job:Job}){
   const {phase}=taskProgress(job)
-  const waiting=job.status==='queued'&&!phase
+  const waiting=job.status==='queued'&&!job.retryAt
   const reviewing=phase==='review'&&job.total&&job.completed!=null
   const stopped=!busy(job)
   if(stopped&&!(phase==='map'&&job.conversion||phase==='write'&&job.total||reviewing))return null
   return <section className="panel stage-detail">
-    {busy(job)&&(waiting||!!job.retryAt)&&<Waiting job={job}/>}
+    {(waiting||job.status!=='paused'&&busy(job)&&!!job.retryAt)&&<Waiting job={job}/>}
     {!waiting&&(phase==='map'&&job.conversion?<Conversion job={job}/>:
       phase==='write'&&job.total?<Writing job={job}/>:
       <>
         <div className="split step-heading"><h2>{phase?phaseNames[phase]:'准备解析'}</h2>
           {reviewing&&<strong>第 {Math.min(job.completed!+1,job.total!)} 轮 · 最多 {job.total} 轮</strong>}
         </div>
-        {!stopped&&phase&&<p className="subtle">{explanation[phase]}</p>}
+        {!stopped&&job.status!=='paused'&&phase&&<p className="subtle">{explanation[phase]}</p>}
         {reviewing&&<Steps job={job} current={job.completed!} items={Array.from({length:job.total!},(_,i)=>({label:'第 '+(i+1)+' 轮'}))}/>}
         {!phase&&<p className="subtle">{job.stage}</p>}
       </>)}
-    {busy(job)&&!job.retryAt&&<p className="background-hint">{phase==='map'&&job.conversion?
+    {job.status==='running'&&!job.retryAt&&<p className="background-hint">{phase==='map'&&job.conversion?
       '各步的批次数随处理结果更新。关闭页面后任务仍会继续。':'关闭页面后，任务仍会在后台执行。'}</p>}
   </section>
 }
@@ -227,7 +246,7 @@ export function PastStage({job,record,version,reviewContent,onReturn}:{
   job:Job;record:StageRecord;version?:Version;reviewContent:ReactNode;onReturn:()=>void
 }){
   const {phase,start,end}=record
-  const elapsed=start&&end?Date.parse(end)-Date.parse(start):undefined
+  const elapsed=start&&end?stageDuration(job,start,end):undefined
   const active=busy(job)
   const label=active?'回到当前阶段':job.status==='done'?'收起详情':job.status==='failed'?'回到失败阶段':'回到停止位置'
   return <section className="panel stage-detail past-detail" aria-label={phaseNames[phase]+'详情'}>
@@ -240,7 +259,7 @@ export function PastStage({job,record,version,reviewContent,onReturn}:{
       <button type="button" className="text" onClick={onReturn}>{job.status==='done'?<X/>:<Undo2/>}{label}</button>
     </div>
     <PhaseResult job={job} phase={phase} version={version} reviewContent={reviewContent}/>
-    {active&&(job.retryAt?<Waiting job={job}/>:<p className="background-hint live-stage">
+    {active&&job.status!=='paused'&&(job.retryAt?<Waiting job={job}/>:<p className="background-hint live-stage">
       <Spinner/>正在执行<span>{jobOutcome(job)}</span>
     </p>)}
   </section>
