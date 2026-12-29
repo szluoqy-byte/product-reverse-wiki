@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {directory,noteProgress,readingGuide} from '../service/agent-index.ts'
-import {finalPromptVersion,journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,promptVersion} from '../service/agent.ts'
+import {finalPromptVersion,journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion} from '../service/agent.ts'
 import {AgentContext} from '../service/agent-context.ts'
 import type {Payload} from '../shared/knowledge.ts'
 import {provider} from './model-fixture.ts'
@@ -112,7 +112,7 @@ test('按文件号查阅和路径查找受快照限制，重启后复用规划�
   ]}
   peer.fail='write'
   const first=await w.parse(lib,'failed')
-  assert.equal(first.input.promptVersion,promptVersion)
+  assert.equal(first.input.promptVersion,'general-author.v2/typed-projection.v2.4/final.v1/index.v9')
   assert.equal(first.checkpoint.turns,2)
   const tools=peer.requests[1].body.messages.filter((m:Payload)=>m.role==='tool').map((m:Payload)=>JSON.parse(m.content))
   assert.deepEqual(tools[0].files.map((f:Payload)=>f.key),['F1'])
@@ -157,7 +157,7 @@ test('升级前的终稿任务重试沿用旧目录、工具定义和提示，�
   assert.deepEqual(peer.requests[0].body,expected)
 })
 
-for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,promptVersion]){
+for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion]){
   test('复查按原版本供给证据，重启后从转换继续 '+version.split('/').at(-1),async t=>{
     const {w,peer}=await setup(t)
     w.write('src/items.py','@router.get("/items")\ndef items():\n    return list_items()\n')
@@ -177,7 +177,7 @@ for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptV
     const review=peer.requests.find(r=>r.phase==='review')!
     assert.equal(JSON.parse(review.body.messages[1].content).input.includes('return list_items()'),version!==journeyPromptVersion)
     const supplied=peer.requests.some(r=>r.phase==='write'&&JSON.parse(r.body.messages[1].content).input.includes('return list_items()'))
-    assert.equal(supplied,version===promptVersion||version===inventoryPromptVersion)
+    assert.equal(supplied,version===journeyRepairPromptVersion||version===inventoryPromptVersion)
     assert.doesNotMatch(JSON.stringify(review.body),/never-send-/)
     const expected=peer.requests.at(-1)!.body
     w.write('src/items.py','return replacement()\n')

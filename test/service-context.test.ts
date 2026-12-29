@@ -26,6 +26,17 @@ async function setup(t:TestContext,row='x'.repeat(1000)){
   return {peer,runtime,requests}
 }
 
+test('默认运行时使用 v9 的分段复查、阅读清单与旅程纠正',async t=>{
+  const {runtime,peer}=await setup(t,'item')
+  const {reading}=runtime()
+  assert.equal(reading.passages,true)
+  assert.equal(typeof reading.reviewEvidence,'function')
+  assert.ok(reading.inventory)
+  assert.equal(reading.focusJourneys,true)
+  assert.equal(reading.repairJourneys,true)
+  assert.equal(peer.requests.length,0)
+})
+
 function responses(messages:Message[]){
   const result=[]
   for(let i=2;i<messages.length;i++){

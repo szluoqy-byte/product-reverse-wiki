@@ -1,8 +1,12 @@
 # 产品知识逆向对照实验
 
-**当前回归基准**　固定使用 [mall 三仓](MALL.md)。运行 `pnpm bench mall-recall` 离线复算[同一份入库知识的两版 MCP 检索对照](runs/mall-12/README.md)，核对 531 项业务事实、整题保留率、返回量和 Token 用量。历史结果包括[入库重绑](runs/mall-11/README.md)、[知识归属](runs/mall-10/README.md)、[原稿提取](runs/mall-09/README.md)和[旧版评分](runs/mall-08/README.md)。
+**生产算法基线**　新建解析任务采用 [index.v9](SOURCE-BLIND.md#v9-原稿基线)。独立源码盲评记录原稿覆盖率、深度、可核实率和跨计划稳定性。
+
+**入库与 MCP 回归基准**　固定使用 [mall 三仓](MALL.md)。运行 `pnpm bench mall-recall` 离线复算[同一份入库知识的两版 MCP 检索对照](runs/mall-12/README.md)，核对 531 项业务事实、整题保留率、返回量和 Token 用量。历史结果包括[入库重绑](runs/mall-11/README.md)、[知识归属](runs/mall-10/README.md)、[原稿提取](runs/mall-09/README.md)和[旧版评分](runs/mall-08/README.md)。
 
 [新版四组成绩及同首稿消融](runs/microblog-05/README.md) · [解读](runs/microblog-05/discussion.md) · [协议](PAIRED.md) · [校准](runs/microblog-05/calibration.md) · [离线报告](../../out/comparison/microblog-05/report.html) · [结果包与三份 Wiki 预览](../../out/comparison/microblog-05/microblog-05-results.zip) · [轻量提取使用说明](../../docs/23-lightweight-knowledge.md)
+
+[独立源码题库与原稿盲评](SOURCE-BLIND.md)支持双版本、多组配对、反向抽查和离线复算。
 
 本页以下内容描述最初的四组和全量语义提交流程。复测沿用源码和评委协议，新增轻量入口与同首稿对照，见新版协议。
 

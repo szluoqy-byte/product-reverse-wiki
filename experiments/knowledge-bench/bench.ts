@@ -17,6 +17,7 @@ case undefined:case 'help':case '--help':
   console.log([
     'Product knowledge comparison · run from the project root',
     'Read locally',
+    '  pnpm bench source-blind DIR [REPOSITORY]',
     '  pnpm bench mall-recall [--json] [--full] [--export=DIR]',
     '  pnpm bench mall-lineage [--json] [--full]',
     '  pnpm bench mall-ownership [--json] [--full]',
@@ -37,6 +38,7 @@ case undefined:case 'help':case '--help':
     '  pnpm bench judge RUN [classify|coverage|accuracy|focus|evidence]',
     'See README.md for partial runs, first-stage calibration, controls and costs.'
   ].join('\n'));break;
+case 'source-blind':await import('./scripts/replay-source.ts');break;
 case 'mall-recall':await import('./scripts/replay-recall.ts');break;
 case 'mall-lineage':
 case 'mall-ownership':await import('./scripts/replay-ownership.ts');break;

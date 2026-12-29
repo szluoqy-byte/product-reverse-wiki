@@ -31,8 +31,10 @@ export const handoffPromptVersion=finalPromptVersion+'/index.v5'
 export const journeyPromptVersion=finalPromptVersion+'/index.v6'
 export const passagePromptVersion=finalPromptVersion+'/index.v7'
 export const inventoryPromptVersion=finalPromptVersion+'/index.v8'
-export const promptVersion=finalPromptVersion+'/index.v9'
-export const supportedPrompts=[promptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
+export const journeyRepairPromptVersion=finalPromptVersion+'/index.v9'
+// New jobs use the accepted baseline. Resumed jobs use their pinned version.
+export const promptVersion=journeyRepairPromptVersion
+export const supportedPrompts=[journeyRepairPromptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
   tool('list_files','按页列出快照中的文件号和路径。start 从 1 开始，每页最多 80 个',{start:num},[]),
@@ -148,7 +150,8 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl){
   const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate,control)
   const version=checkpoints?.promptVersion??promptVersion
-  const checklist=version===promptVersion||version===inventoryPromptVersion
+  const repairJourneys=version===journeyRepairPromptVersion
+  const checklist=repairJourneys||version===inventoryPromptVersion
   const passages=checklist||version===passagePromptVersion
   const focus=passages||version===journeyPromptVersion
   const trace=focus||version===handoffPromptVersion
@@ -159,7 +162,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
   reading.binding=stable
   if(passages)reading.reviewEvidence=supply
   if(checklist)reading.inventory=inventory()
-  reading.repairJourneys=version===promptVersion
+  reading.repairJourneys=repairJourneys
   reading.focusJourneys=focus
   reading.passages=passages
   const observe=conversionProgress(stable,emit,()=>!!checkpoints?.replaying)
