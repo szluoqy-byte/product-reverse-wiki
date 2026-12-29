@@ -12,7 +12,7 @@
 
 ### 默认知识生产引擎
 
-Web 全产品解析采用[通用 Agent 归纳](docs/24-production-engine.md)。按用户目标跨仓归纳，依据索引和正文引文提示复查可能遗漏的条件、反馈与交接，再把有出处的内容转换成现有知识格式，默认只将终稿构建为待发布草稿。可在任务详情按需生成复查对比。查询仍使用已发布版本。结构转换按稳定的原文编号绑定出处，只补缺失的位置。归属核实后，再从已确认动作和原文证据中整理跨功能影响、接口协作及多步旅程。见 [mall 三仓同稿入库对比](experiments/knowledge-bench/runs/mall-05/README.md) 和 [上一轮提取、入库及 MCP 逐题验证](experiments/knowledge-bench/runs/mall-03/README.md)。
+Web 全产品解析采用[通用 Agent 归纳](docs/24-production-engine.md)。按用户目标跨仓归纳，自动找出值得核对的源码位置，区分未读、已读未引与已引未入索引，复查时补读此前遗漏的接口入口和交接源码，再把有出处的内容转换成现有知识格式，默认只将终稿构建为待发布草稿。可在任务详情按需生成复查对比。查询仍使用已发布版本。结构转换按稳定的原文编号绑定出处，只补缺失的位置。归属核实后，再从已确认动作和原文证据中整理跨功能影响、接口协作及多步旅程。字段约束、反馈和数据来源按原文片段提取，并核对其所属操作。见 [mall 三仓同稿入库对比](experiments/knowledge-bench/runs/mall-05/README.md) 和 [上一轮提取、入库及 MCP 逐题验证](experiments/knowledge-bench/runs/mall-03/README.md)。
 
 ### 当前输出边界
 

@@ -17,6 +17,8 @@ import {modelSession} from './model-session.ts'
 import {AgentContext,toolBatch,toolGroupSize,type Batch,type Page} from './agent-context.ts'
 import type {Checkpoints} from './checkpoints.ts'
 import {ensure,errorMessage} from './util.ts'
+import {coverageReading} from './coverage-reading.ts'
+import {reviewEvidence} from './review-evidence.ts'
 import {handoffHints} from './agent-handoffs.ts'
 import {directory,noteProgress,readingGuide} from './agent-index.ts'
 
@@ -26,7 +28,11 @@ export const indexPromptVersion=finalPromptVersion+'/index.v1'
 export const scopedPromptVersion=finalPromptVersion+'/index.v2'
 export const bindingPromptVersion=finalPromptVersion+'/index.v4'
 export const handoffPromptVersion=finalPromptVersion+'/index.v5'
-export const promptVersion=finalPromptVersion+'/index.v6'
+export const journeyPromptVersion=finalPromptVersion+'/index.v6'
+export const passagePromptVersion=finalPromptVersion+'/index.v7'
+export const inventoryPromptVersion=finalPromptVersion+'/index.v8'
+export const promptVersion=finalPromptVersion+'/index.v9'
+export const supportedPrompts=[promptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
   tool('list_files','按页列出快照中的文件号和路径。start 从 1 开始，每页最多 80 个',{start:num},[]),
@@ -132,7 +138,8 @@ function sourceAccess(project:Project,indexed:boolean,scoped:boolean,trace:boole
       if(!text.startsWith('…')&&!text.endsWith('…'))remember(key,line,text)
     }
   }
-  return {reading,invoke,accept}
+  return {reading,invoke,accept,inventory:()=>coverageReading(project,files,seen,reading.visible,accept),
+    supply:(plan:string,lines:string[])=>reviewEvidence(project,files,seen,plan,lines,accept)}
 }
 
 // Transport only. Each call starts a fresh conversation. The workflow controls
@@ -141,13 +148,20 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
   const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate)
   const version=checkpoints?.promptVersion??promptVersion
-  const trace=version===promptVersion||version===handoffPromptVersion
+  const checklist=version===promptVersion||version===inventoryPromptVersion
+  const passages=checklist||version===passagePromptVersion
+  const focus=passages||version===journeyPromptVersion
+  const trace=focus||version===handoffPromptVersion
   const stable=trace||version===bindingPromptVersion
   const scoped=stable||version===scopedPromptVersion
   const indexed=scoped||version===indexPromptVersion
-  const {reading,invoke,accept}=sourceAccess(project,indexed,scoped,trace)
+  const {reading,invoke,accept,supply,inventory}=sourceAccess(project,indexed,scoped,trace)
   reading.binding=stable
-  reading.focusJourneys=version===promptVersion
+  if(passages)reading.reviewEvidence=supply
+  if(checklist)reading.inventory=inventory()
+  reading.repairJourneys=version===promptVersion
+  reading.focusJourneys=focus
+  reading.passages=passages
   const observe=conversionProgress(stable,emit,()=>!!checkpoints?.replaying)
   const targets=[0,0,0],lines:number[]=[]
   const single:Generate=async({phase,name,prompt},support)=>{

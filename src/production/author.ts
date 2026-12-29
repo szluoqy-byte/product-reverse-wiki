@@ -23,35 +23,44 @@ export async function author(reading:Reading,generate:Generate,rounds:number):Pr
     return text
   }
   const plan=reading.guide?await ask('plan','plan',indexedDiscovery,1400):await ask('plan','plan',discovery,3000)
+  reading.inventory?.prepare(plan)
   const shared='\n内部计划索引，只供定位，须回源核实。计划不交付，事实要在正文独立写明。\n'+numbered(nonemptyLines(plan))
   const handoffs=reading.guide?'\n'+connections:''
   let lines:string[]=[]
   for(let n=1;n<=3;n++){
+    const packet=reading.inventory?.pick(n,lines)
+    const evidence=packet?.text??''
     const work=reading.scoped?assignment(plan,lines,n):undefined
     if(work&&reading.guide){
-      const goal=writing+handoffs+work+
+      const goal=writing+handoffs+work+evidence+
         (n===3?'\n如发现未分配的入口，仅补充此前没有写过的路径，不要汇编全稿。':'')
       const index=reading.guide(plan,n)+'\n'+reading.context
       const text=await ask('write','part-'+n,goal,3800,{index})
+      packet?.delivered()
       for(const line of nonemptyLines(text))lines.push(line)
       continue
     }
     const prior=lines.length?'\n前批正文（序号仅供核对，勿重发）\n'+numbered(lines):''
     const goal='\n交付三批中的第 '+n+' 批。按计划负责本批全部目标，跨仓读完每条业务路径。'+
-      (n===3?'结合前文补齐跨批交接和未分配的入口。':'兼顾其他批次会使用的结果和条件。')+'\n'+writing+handoffs
+      (n===3?'结合前文补齐跨批交接和未分配的入口。':'兼顾其他批次会使用的结果和条件。')+'\n'+writing+handoffs+evidence
     const task=shared+prior+coverageHints(reading,plan,lines,n)+goal
     const text=await ask('write','part-'+n,task,3800,{compactTask:shared+prior+goal,index:reading.guide?.(plan,n)})
+    packet?.delivered()
     for(const line of nonemptyLines(text))lines.push(line)
   }
   const revisions:DocumentRevision[]=[{round:0,lines,edits:0}]
   for(let round=1;round<=rounds;round++){
     const draft='\n三批正文，行号仅用于本轮修改。\n'+numbered(lines)
-    const trace=reading.followups?'\n'+traceTransfers+reading.followups(lines):''
-    const goal='\n'+inspection+handoffs+trace+'\n'+lineGuide
+    const gaps=reading.inventory?.pick('review',lines)
+    const extra=reading.reviewEvidence?.(plan,lines)
+    const trace=extra?'\n'+traceTransfers+'\n'+extra.text:reading.followups?'\n'+traceTransfers+reading.followups(lines):''
+    const goal='\n'+inspection+handoffs+trace+(gaps?.text??'')+'\n'+lineGuide
     const task=shared+draft+coverageHints(reading,plan,lines)+goal
     const edit=patch(lines,await ask('review',round===1?'review':'review-'+round,task,3200,{
       compactTask:draft+goal,index:reading.guide?.(plan),validate:text=>{patch(lines,text)}
     }))
+    extra?.delivered()
+    gaps?.delivered()
     revisions.push({round,...edit})
     if(!edit.edits)break
     lines=edit.lines

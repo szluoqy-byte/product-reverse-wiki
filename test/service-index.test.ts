@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {directory,noteProgress,readingGuide} from '../service/agent-index.ts'
-import {finalPromptVersion,promptVersion} from '../service/agent.ts'
+import {finalPromptVersion,journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,promptVersion} from '../service/agent.ts'
 import {AgentContext} from '../service/agent-context.ts'
 import type {Payload} from '../shared/knowledge.ts'
 import {provider} from './model-fixture.ts'
@@ -156,3 +156,38 @@ test('升级前的终稿任务重试沿用旧目录、工具定义和提示，�
   assert.equal(done.restored,2)
   assert.deepEqual(peer.requests[0].body,expected)
 })
+
+for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,promptVersion]){
+  test('复查按原版本供给证据，重启后从转换继续 '+version.split('/').at(-1),async t=>{
+    const {w,peer}=await setup(t)
+    w.write('src/items.py','@router.get("/items")\ndef items():\n    return list_items()\n')
+    w.commit()
+    const lib=await w.create({name:'复查',sources:[{...w.source,include:['src/index.js','src/items.py']}],
+      settings:{mode:'agent',rounds:1}})
+    peer.fail='plan'
+    const empty=await w.parse(lib,'failed')
+    await w.restart(()=>{
+      const path=join(w.storage,'workspace.json')
+      const state=JSON.parse(readFileSync(path,'utf8'))
+      state.jobs.find((j:Payload)=>j.id===empty.id).input.promptVersion=version
+      writeFileSync(path,JSON.stringify(state))
+    })
+    peer.fail='map'
+    const first=await w.wait((await w.api('jobs/'+empty.id+'/retry',{})).id,'failed')
+    const review=peer.requests.find(r=>r.phase==='review')!
+    assert.equal(JSON.parse(review.body.messages[1].content).input.includes('return list_items()'),version!==journeyPromptVersion)
+    const supplied=peer.requests.some(r=>r.phase==='write'&&JSON.parse(r.body.messages[1].content).input.includes('return list_items()'))
+    assert.equal(supplied,version===promptVersion||version===inventoryPromptVersion)
+    assert.doesNotMatch(JSON.stringify(review.body),/never-send-/)
+    const expected=peer.requests.at(-1)!.body
+    w.write('src/items.py','return replacement()\n')
+    w.commit()
+    await w.restart()
+    peer.fail=null
+    peer.requests.length=0
+    const done=await w.wait((await w.api('jobs/'+first.id+'/retry',{})).id)
+    assert.equal(done.restored,first.checkpoint.turns)
+    assert.deepEqual(peer.requests[0].body,expected)
+    assert.ok(peer.requests.every(r=>r.phase==='map'))
+  })
+}

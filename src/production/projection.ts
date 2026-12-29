@@ -35,9 +35,9 @@ export async function projectDocument(project:Project,reading:Reading,revision:D
   const ownership={initial:screened.audit,repaired:checked.audit}
   const final=closeGeneration(project,revision,checked.rows,checked.output)
   if(keys)step('journeys')
-  const links=keys?await linkHandoffs(project,revision,eligible,keys,final.current,final.output,generate,reading.focusJourneys):undefined
+  const links=keys?await linkHandoffs(project,revision,eligible,keys,final.current,final.output,generate,reading.focusJourneys,reading.passages,reading.repairJourneys):undefined
   step('fields')
-  const {output:{suite,...output},fields}=await exposeFields(project,revision,links?.current??final.current,links?.output??final.output,generate)
+  const {output:{suite,...output},fields}=await exposeFields(project,revision,links?.current??final.current,links?.output??final.output,generate,reading.passages)
   const retained=new Set(output.accepted.flatMap(row=>output.converted[row.n-1].origins))
   const indexed=new Set(output.accepted.filter(r=>r.mode==='indexed').flatMap(row=>output.converted[row.n-1].origins))
   // Keep diagnostics addressable, outside the live symbol table. A held
@@ -51,7 +51,8 @@ export async function projectDocument(project:Project,reading:Reading,revision:D
     const current=final.current.findIndex(r=>r.origins[0]===origin&&r.cells[0]==='R'&&r.cells[1]==='-')
     if(original&&current>=0)output.adjustments.push({...original,n:current+1})
   }
-  const report={version:projectionRelease,...links&&{handoffs:links.audit},lineage:{...lineage,withdrawn:final.retired},ownership,fields,...input,...output,attempts,alignment,properties,
+  const coverage=reading.inventory?.audit(revision.lines,[...indexed])
+  const report={version:projectionRelease,...coverage&&{coverage},...links&&{handoffs:links.audit},lineage:{...lineage,withdrawn:final.retired},ownership,fields,...input,...output,attempts,alignment,properties,
     initial:{input_digest:first.input_digest,proposals:first.converted.length,issues:first.issues,accepted:first.accepted.length},
     unmapped:input.cited.filter(n=>!retained.has(n)),indexed:[...indexed].sort((a,b)=>a-b)}
   return {candidates:suite,report}

@@ -118,7 +118,14 @@ const linkReview=[
   '片段真实但位置不对、缺少任一步、把可能当必然、忽略前提或失败分支、拿受理当完成、将两个备选串联、原文说明未核实的均不能保留。明确支持选 Y，矛盾选 N，证据不足选 U。'
 ].join('\n')
 
-export async function checkLinks(revision:DocumentRevision,items:{row:Proposal;actions:string[]}[],generate:Generate,journeys=false){
+const linkGuides={
+  general:linkReview,
+  journeys:linkReview+'\n完整照抄每项的随机 key，不要简写、改号或用顺序代替。',
+  transfers:linkReview+'\n接口中实际请求必须由发起方传向接收方，双方须明确。仅地址、页面跳转、数据库写入或角色倒置选 N。每步交接必须直接通向下一动作。保留完整随机 key，不简写。'
+}
+
+export async function checkLinks(revision:DocumentRevision,items:{row:Proposal;actions:string[]}[],generate:Generate,mode:keyof typeof linkGuides='general'){
+  const focused=mode!=='general'
   const units=items.map(({row,actions})=>({
     key:digest(row),source:row.origins.map(n=>businessText(revision.lines[n-1])),
     target:JSON.stringify({record:row.cells,actions})
@@ -133,9 +140,8 @@ export async function checkLinks(revision:DocumentRevision,items:{row:Proposal;a
       size+=cost
       batch.push(units[i++])
     }
-    const guide=journeys?linkReview+'\n完整照抄每项的随机 key，不要简写、改号或用顺序代替。':linkReview
-    const item=prepare(batch,journeys,guide)
-    requests.add(item,{name:(journeys?'verify-journeys-':'verify-links-')+revision.round+'-'+i,prompt:item.prompt,target:1200})
+    const item=prepare(batch,focused,linkGuides[mode])
+    requests.add(item,{name:(focused?'verify-journeys-':'verify-links-')+revision.round+'-'+i,prompt:item.prompt,target:1200})
   }
   const decisions=new Map<string,Decision>()
   for(const {item,raw} of await requests.run(generate))confirm(item,raw,decisions)

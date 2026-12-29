@@ -30,6 +30,21 @@ export interface Generate {
   batch?:(requests:Generation[])=>Promise<string[]>
   observe?:(event:ProjectionEvent)=>void
 }
+interface SuppliedEvidence {text:string;delivered:()=>void}
+export interface SourceReceipt {
+  key:string
+  rows:number[]
+  status:'unread'|'uncited'|'unindexed'|'indexed'
+}
+interface Inventory {
+  prepare:(plan:string)=>void
+  pick:(part:number|'review',lines:string[])=>SuppliedEvidence|undefined
+  audit:(lines:string[],indexed:number[])=>{
+    matched:number
+    entries:(SourceReceipt&{line:number;kind:string;part:number;planned:boolean;supplied:boolean})[]
+    goals:{row:number;part:number;positions:(SourceReceipt&{first?:number;last?:number})[]}[]
+  }
+}
 export interface Reading {
   mode:'inline'|'tools'
   snapshot:string
@@ -41,7 +56,11 @@ export interface Reading {
   // Use revision-local source identifiers and verify links after binding.
   binding?:boolean
   focusJourneys?:boolean
+  passages?:boolean
+  repairJourneys?:boolean
   followups?:(lines:string[])=>string
+  reviewEvidence?:(plan:string,lines:string[])=>SuppliedEvidence|undefined
+  inventory?:Inventory
   // Only locations actually supplied by this runtime may reach the compiler.
   visible:(ref:string)=>boolean
 }

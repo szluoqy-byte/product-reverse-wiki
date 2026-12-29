@@ -40,7 +40,7 @@ function clues(lines:string[],seen:Seen){
   return selected.sort((a,b)=>b.priority-a.priority).slice(0,48)
 }
 
-export function handoffHints(project:Project,files:File[],seen:Seen,lines:string[]){
+export function handoffHints(project:Project,files:File[],seen:Seen,lines:string[],candidate?:(hit:Hit&{row:number})=>void){
   const queue=clues(lines,seen)
   if(!queue.length)return ''
   // Scan the already selected snapshot once, bounding retained hits for
@@ -78,6 +78,7 @@ export function handoffHints(project:Project,files:File[],seen:Seen,lines:string
     const best=[...targets.values()].sort((a,b)=>b.score+b.matches.size-a.score-a.matches.size).slice(0,2)
     if(!best.length)continue
     notes.push('正文 '+row+' → '+best.map(({hit,term})=>{
+      candidate?.({...hit,row})
       used.add(hit.key)
       return term+' '+hit.key+' 第 '+hit.line+' 行附近'
     }).join('，'))

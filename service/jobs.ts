@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { ensure, now, find, UserError, errorMessage } from './util.ts';
 import { selectModel } from './models.ts';
 import { settings as validateSettings, taskSources, withAdapters } from './repositories.ts';
-import { bindingPromptVersion,finalPromptVersion,handoffPromptVersion,indexPromptVersion,legacyPromptVersion,promptVersion,scopedPromptVersion } from './agent.ts';
+import { promptVersion,supportedPrompts } from './agent.ts';
 import { recoverProgress,type Segment } from './checkpoints.ts';
 
 type Access={roots:string[];grants:string[]};
@@ -169,7 +169,7 @@ export class Jobs {
   verify(input:JobInput,lib:Library) {
     const model=selectModel(this.db.state,input.settings);
     ensure(!model || (model.id===input.model?.id && model.revision===input.model.revision &&
-      [promptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion].includes(input.promptVersion??'')),'模型连接或解析策略已更新，请重新检查',409);
+      supportedPrompts.includes(input.promptVersion??'')),'模型连接或解析策略已更新，请重新检查',409);
     ensure(!model || !lib.settings.localOnly || model.local,'本库现仅允许使用本机模型');
   }
   enqueue(lib:Library,input:JobInput,prior?:Job,resume=false) {
