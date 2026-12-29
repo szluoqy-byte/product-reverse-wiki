@@ -5,7 +5,8 @@ import {existsSync,readFileSync,readdirSync,statSync,writeFileSync} from 'node:f
 import {join} from 'node:path'
 import {setTimeout as delay} from 'node:timers/promises'
 import {workspace} from './workspace-fixture.ts'
-import {provider} from './model-fixture.ts'
+import {firstNumber,provider} from './model-fixture.ts'
+import {legacyPromptVersion} from '../service/agent.ts'
 import type {Payload} from '../shared/knowledge.ts'
 
 const key='pinned-private-api-key'
@@ -87,7 +88,7 @@ test('服务在第二个转换批次中断，重启恢复已落盘进度并跳�
   let blocked=true
   peer.intercept=(_:string,res:ServerResponse)=>{
     if(names().at(-1)!=='map-0-2')return
-    if(!blocked)res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'33|K|目录/详情|查看详情|showItems'}}]}))
+    if(!blocked)res.end(JSON.stringify({choices:[{message:{role:'assistant',content:firstNumber(JSON.parse(peer.requests.at(-1)!.body.messages[1].content).input)+'|K|目录/详情|查看详情|showItems'}}]}))
     return true
   }
   const {id}=await w.run(lib,await w.check(lib))
@@ -218,12 +219,12 @@ test('整轮转换被拒绝时回到该轮之前，多次中断也不复用已�
   assert.equal(rejected.rejectedMapping,true)
   assert.equal(rejected.checkpoint.name,'part-3')
   await w.restart()
-  peer.map='1|K|目录/商品展示|查看名称|showItems'
+  peer.map=(prompt:string)=>firstNumber(prompt)+'|K|目录/商品展示|查看名称|showItems'
   failAt('map-0-2')
   const again=await retry(rejected,'failed')
   assert.deepEqual(names(),['map-0-1','map-0-2'])
   peer.intercept=null
-  peer.map='33|K|目录/详情|查看详情|showItems'
+  peer.map=(prompt:string)=>firstNumber(prompt)+'|K|目录/详情|查看详情|showItems'
   const done=await retry(again)
   assert.deepEqual(names(),['map-0-2','ownership-0-initial-1'])
   assert.equal(done.restored,first.checkpoint.turns)
@@ -242,10 +243,45 @@ test('缺少可见引证时不自动扣费，明确从头重试后重新读码',
   assert.equal((await retry(bad,'done',{resume:false})).calls,8)
 })
 
+test('终稿已损坏时停止对比，不重新读码或扣除早期转换请求',async t=>{
+  const {w,peer,lib,dir}=await setup(t,{rounds:1})
+  peer.revise=true
+  const original=await w.parse(lib)
+  peer.requests.length=0
+  writeFileSync(join(dir,'builds',original.buildIds[0],'knowledge.json'),'{}')
+  const history=await w.wait((await w.api('jobs/'+original.id+'/history',{})).id,'failed')
+  assert.equal(history.calls,0)
+  assert.equal(peer.requests.length,0)
+})
+
+test('旧策略任务仍逐版转换，重启后续跑跳过已经完成的早期版本',async t=>{
+  const {w,peer,lib,retry,names,failAt}=await setup(t,{rounds:1})
+  peer.revise=true
+  failAt('plan')
+  const empty=await w.parse(lib,'failed')
+  await w.restart(()=>{
+    const path=join(w.storage,'workspace.json')
+    const state=JSON.parse(readFileSync(path,'utf8'))
+    state.jobs[0].input.promptVersion=legacyPromptVersion
+    writeFileSync(path,JSON.stringify(state))
+  })
+  failAt('map-1-1')
+  const old=await retry(empty,'failed')
+  assert.deepEqual(names().slice(-3),['map-0-1','ownership-0-initial-1','map-1-1'])
+  await w.restart()
+  peer.intercept=null
+  const done=await retry(old)
+  assert.deepEqual(names(),['map-1-1','ownership-1-initial-1'])
+  assert.equal(done.buildIds.length,2)
+  await w.api('jobs/'+done.id+'/history',{},409)
+})
+
 test('完成所有转换后服务中断，复原多轮草稿不发模型请求也不自动发布',async t=>{
   const {w,peer,lib,retry}=await setup(t,{rounds:3})
   peer.revise=true
-  const before=await w.parse(lib)
+  const original=await w.parse(lib)
+  assert.equal(original.buildIds.length,1)
+  const before=await w.wait((await w.api('jobs/'+original.id+'/history',{})).id)
   assert.equal(before.buildIds.length,2)
   await w.restart(()=>{
     // The worker wrote all its files. Simulate a stop before the catalog commit.
@@ -262,7 +298,7 @@ test('完成所有转换后服务中断，复原多轮草稿不发模型请求�
   const after=await retry(before)
   assert.equal(after.calls,0)
   assert.equal(after.tokens,0)
-  assert.equal(after.restored,before.calls)
+  assert.equal(after.restored,before.calls+before.restored)
   assert.deepEqual(after.reviews,before.reviews)
   assert.deepEqual(after.buildIds,before.buildIds)
   assert.equal((await w.current(lib)).current,null)

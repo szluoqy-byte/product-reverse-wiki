@@ -11,12 +11,27 @@ export interface Generation {
 export interface GenerationSupport {
   compact?:string
   validate?:(text:string)=>void
+  mapping?:{group:string; eligible:number; depth:number}
 }
-export type Generate=(request:Generation,support?:GenerationSupport)=>Promise<string>
+// A host may request a smaller *primary* mapping batch. Only the projector
+// knows which original line numbers, declarations and citations are legal.
+export class SplitMapping extends Error {}
+export interface Generate {
+  (request:Generation,support?:GenerationSupport):Promise<string>
+  batch?:(requests:Generation[])=>Promise<string[]>
+}
 export interface Reading {
   mode:'inline'|'tools'
   snapshot:string
   context:string
+  // Interactive hosts can provide a smaller view after discovery. It must
+  // not grant evidence rights to paths or to text from the plan.
+  guide?:(plan:string,part?:number)=>string
+  scoped?:boolean
+  // Use revision-local source identifiers and verify links after binding.
+  binding?:boolean
+  focusJourneys?:boolean
+  followups?:(lines:string[])=>string
   // Only locations actually supplied by this runtime may reach the compiler.
   visible:(ref:string)=>boolean
 }

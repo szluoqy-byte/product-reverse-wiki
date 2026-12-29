@@ -40,6 +40,8 @@ test('复查后的首次转换在读取响应体时超时，仅重发该请求�
   const lib=await create(),job=await w.parse(lib)
   assert.equal(job.calls,9)
   assert.equal(job.tokens,null)
+  assert.equal(job.knownTokens,8*13)
+  assert.equal(job.missingUsage,1)
   assert.equal(job.buildIds.length,1)
   assert.equal((await w.current(lib)).current,null)
   assert.deepEqual(peer.requests.map(r=>r.phase),['plan','plan','write','write','write','review','map','map','map'])
@@ -60,6 +62,8 @@ test('限流遵守 Retry-After，再遇网关故障时退避，同一复查只�
   }
   const job=await w.parse(await create(10))
   assert.equal(job.calls,10)
+  assert.equal(job.knownTokens,8*13)
+  assert.equal(job.missingUsage,2)
   assert.equal(job.reviews.length,1)
   assert.equal(at.length,3)
   assert.ok(at[1]-at[0]>=1950&&at[2]-at[1]>=1950)

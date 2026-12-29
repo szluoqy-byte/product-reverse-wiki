@@ -108,7 +108,8 @@ function checkpoint(assistant:Message,pages:Page[]){
     if('files' in page)return page.files.length?'目录 '+page.files[0].key+'–'+page.files.at(-1)!.key+next:''
     const args=JSON.parse(assistant.tool_calls![i].function.arguments)
     if('lines' in page)return page.lines.length?
-      page.key+':'+page.lines[0][0]+'-'+page.lines.at(-1)![0]+' '+args.repo+'/'+args.path.slice(-120)+next:''
+      page.key+':'+page.lines[0][0]+'-'+page.lines.at(-1)![0]+
+        (typeof args.path==='string'?' '+args.repo+'/'+args.path.slice(-120):'')+next:''
     return '检索 '+args.term.slice(0,64)+' '+page.matches.map(m=>m.key+':'+m.line).join(' ')+next
   })
   if(typeof assistant.content==='string')notes.push(assistant.content.slice(0,1600))
@@ -124,7 +125,9 @@ export class AgentContext {
   private readonly turns:Turn[]=[]
   private readonly notes:string[]=[]
   private limit=360000
-  constructor(fixed:Message[],compact?:Message[]){
+  private readonly historyLimit:number
+  constructor(fixed:Message[],compact?:Message[],historyLimit=Infinity){
+    this.historyLimit=historyLimit
     this.fixed=fixed
     this.base=JSON.stringify(fixed).length
     if(compact&&JSON.stringify(compact).length<this.base)this.compact=compact
@@ -166,10 +169,13 @@ export class AgentContext {
     const reserve=Math.min(24000,Math.floor(space/8))
     const latest=prepare(pending,space-(this.turns.length||this.notes.length?reserve:0))
     let history=this.turns.reduce((total,t)=>total+t.size,0)
-    if(history+latest.size+(this.notes.length?cost(memo(this.notes)):0)>space){
+    // Fold old planning observations early. Do not shrink the latest tool
+    // results or change the provider's rejection/retry boundary.
+    const window=Math.min(space,Math.max(this.historyLimit,latest.size*3))
+    if(history+latest.size>window||history+latest.size+(this.notes.length?cost(memo(this.notes)):0)>space){
       // Reclaim a window at a time, never orphan a tool response. Keep the
       // current batch and a suffix of the most recent complete exchanges.
-      while(this.turns.length&&history+latest.size>space/2){
+      while(this.turns.length&&history+latest.size>window/2){
         const old=this.turns.shift()!
         history-=old.size
         this.notes.push(...old.notes)

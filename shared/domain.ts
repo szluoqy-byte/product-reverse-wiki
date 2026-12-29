@@ -57,6 +57,7 @@ export interface Pinned {
 }
 export interface JobInput {
   config: Pinned; settings: Settings; summary: Summary; model: Model | null; promptVersion: string | null
+  comparison?: {source:string; build:string; edits:number[]}
 }
 export interface Review {
   round: number; before: string; after: string; edits: number; cleared: number; raised: number; remaining: number
@@ -64,6 +65,8 @@ export interface Review {
 export interface Checkpoint {turns:number; batches:number; stage:string; name:string; reading:boolean}
 export interface Progress {
   stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null
+  knownTokens?:number; missingUsage?:number
+  authorEnd?:Checkpoint; reviewEdits?:number[]
   retryAt?: number | null; rateUntil?: number
   checkpoint?: Checkpoint; restored?: number; rejectedMapping?: boolean
 }
@@ -72,8 +75,9 @@ export interface Job extends Id, Progress {
   createdAt: string; startedAt?: string; endedAt?: string; library: string; input: JobInput
   retryOf?: string; resumeAt?: number; events: {stage: string; at: string}[]; error?: string; reused?: boolean
   buildIds?: string[]; reviews?: Review[]
+  comparisonId?:string
 }
-export type JobSummary = Omit<Job,'input'|'events'> & {mode: Mode; modelName?: string; files: number}
+export type JobSummary = Omit<Job,'input'|'events'> & {mode: Mode; modelName?: string; files: number; comparisonOf?:string}
 export interface State {
   format: 1; libraries: Library[]; models: Model[]; defaultModel: string; jobs: Job[]; grants: string[]
 }

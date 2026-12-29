@@ -14,6 +14,11 @@ const answer=(value:unknown)=>({content:JSON.stringify(value)});
 const source={repo:'app',path:'src/index.js'};
 const text=(content:string)=>({content});
 
+export function firstNumber(prompt:string) {
+  const text=prompt.split('本批原稿，行号带 * 的标题或空缺不得引用').at(-1)!;
+  return /^(\d+)\|/m.exec(text)?.[1]??'1';
+}
+
 export async function provider(t:import('node:test').TestContext,port:number=0) {
   const requests:Wiki.Payload[]=[];
   const control:Wiki.Payload & {requests:Wiki.Payload[]}={requests};
@@ -50,7 +55,7 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
       else if(phase==='review')message=text(control.revise&&name==='review'?
         '=1 商品目录 showItems 查看商品名称 F1:1':'OK');
       else if(phase==='map')message=control.illegalTool?calls(call('read_source',source)):
-        text(acceptOwners({name,prompt:input})??control.map??'1|K|目录/商品展示|查看商品名称|'+(input.includes('商品目录 showItems')?'商品目录 showItems':'showItems'));
+        text(acceptOwners({name,prompt:input})??(typeof control.map==='function'?control.map(input):control.map)??firstNumber(input)+'|K|目录/商品展示|查看商品名称|'+(input.includes('商品目录 showItems')?'商品目录 showItems':'showItems'));
       else throw Error('Unexpected model phase '+phase);
     }
     const result:Wiki.Payload={choices:[{message:{role:'assistant',...message}}],usage:{total_tokens:13}};

@@ -1,3 +1,4 @@
+import {Batches} from './batches.ts'
 import {nonemptyLines,type Generate} from './author.ts'
 import type {Proposal} from './mapping.ts'
 
@@ -28,6 +29,7 @@ export async function confirmPlacement(round:number,candidates:Candidate[],gener
       return '候选 '+id+' '+[kind,...fields].join(' · ')
     }).join('\n')}))
   let examined=0
+  const requests=new Batches<Set<number>>()
   for(let i=0;i<blocks.length;){
     const ids=new Set<number>()
     let text=''
@@ -39,7 +41,9 @@ export async function confirmPlacement(round:number,candidates:Candidate[],gener
       i++
     }
     examined+=ids.size
-    const raw=await generate({phase:'map',name:'placement-'+round+'-'+[...ids][0],prompt:brief+'\n'+text,target:2200})
+    requests.add(ids,{name:'placement-'+round+'-'+[...ids][0],prompt:brief+'\n'+text,target:2200})
+  }
+  for(const {item:ids,raw} of await requests.run(generate)){
     const lines=nonemptyLines(raw)
     if(lines.length!==1||!/^KEEP\s*\|\s*\d+(?:\s*[,，]\s*\d+)*$/.test(lines[0]))continue
     for(const id of lines[0].split('|')[1].split(/[,，]/).map(Number))if(ids.has(id))retained.add(id)

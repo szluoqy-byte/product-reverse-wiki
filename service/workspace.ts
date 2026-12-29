@@ -70,7 +70,7 @@ export class Workspace {
   info():WorkspaceInfo {
     return {roots:this.access.roots,canPick:!!this.picker,...this.state,
       jobs:this.state.jobs.map(({input,events,...job})=>({...job,mode:input.settings.mode,
-        modelName:input.model?.name,files:input.summary.files}))};
+        modelName:input.model?.name,files:input.summary.files,comparisonOf:input.comparison?.source}))};
   }
   async choose() {
     ensure(this.picker,'本机未提供系统选择器。请通过 WIKI_REPO_ROOTS 配置目录');

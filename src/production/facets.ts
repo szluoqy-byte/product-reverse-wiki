@@ -1,3 +1,4 @@
+import {Batches} from './batches.ts'
 import type {Project} from '../../shared/knowledge.ts'
 import {assertFacts} from '../boundary.ts'
 import {digest} from '../source.ts'
@@ -61,6 +62,7 @@ export async function exposeFields(project:Project,revision:DocumentRevision,row
       units.push({n,row,entry,body,offer,message})
     }
   }
+  const requests=new Batches<Map<string,Unit>>()
   for(let i=0;i<units.length;){
     const batch=new Map<string,Unit>()
     let text=''
@@ -71,8 +73,10 @@ export async function exposeFields(project:Project,revision:DocumentRevision,row
       batch.set(String(unit.n),unit)
       i++
     }
-    const raw=await generate({phase:'map',name:'fields-'+revision.round+'-'+units[i-batch.size].n,
+    requests.add(batch,{name:'fields-'+revision.round+'-'+units[i-batch.size].n,
       prompt:instructions+'\n'+text,target:6800})
+  }
+  for(const {item:batch,raw} of await requests.run(generate)){
     const counts=new Map<string,number>(),seen=new Set<string>()
     for(const line of nonemptyLines(raw)){
       const [n,...values]=line.split('|').map(v=>v.trim())

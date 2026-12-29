@@ -14,6 +14,8 @@ export class TemporaryModelError extends UserError {
 }
 
 export class RateLimitError extends TemporaryModelError {}
+export class ResponseTimeoutError extends TemporaryModelError {}
+export class GatewayTimeoutError extends TemporaryModelError {}
 export class OutputLimitError extends UserError {
   constructor(){super('模型输出达到长度限制，请增加服务端输出上限或减小任务范围')}
 }
@@ -76,7 +78,11 @@ export function modelFailure(response:Response,value?:unknown):UserError{
     if(!rate&&wait>300000)return new UserError(label+'服务要求等待超过 5 分钟，请稍后重试')
     const detail=status===200?'':'（HTTP '+status+'）'
     if(rate)return new RateLimitError('模型服务限流'+detail,wait)
-    return new TemporaryModelError(([408,504,524].includes(status)?'网关或上游请求超时':'模型服务暂时不可用')+detail,wait)
+    if(/TLS handshake[ :]+(?:EOF|timeout|failed)/i.test(message))
+      return new TemporaryModelError('网关连接上游时 TLS 握手失败'+detail,wait)
+    if([408,504,524].includes(status)||has('timeout','request_timeout'))
+      return new GatewayTimeoutError('网关或上游请求超时'+detail,wait)
+    return new TemporaryModelError('模型服务暂时不可用'+detail,wait)
   }
   return new UserError(label+(explanation[status]??'请检查模型服务配置'))
 }
@@ -84,17 +90,24 @@ export function modelFailure(response:Response,value?:unknown):UserError{
 export async function httpFailure(response:Response):Promise<UserError>{
   // Only parse bounded error bodies for ambiguous statuses. In particular,
   // don't let a stalled error stream turn an authentication failure into a retry.
-  if(!response.body||![400,422,429].includes(response.status)){
+  if(!response.body||![400,422,429,500,502,504].includes(response.status)){
     await response.body?.cancel().catch(()=>{})
     return modelFailure(response)
   }
   let value:unknown
+  const reader=response.body.getReader()
+  // The status is already known. Don't wait a full generation timeout for
+  // a gateway that has stopped sending its optional error detail.
+  const cancel=()=>{void reader.cancel().catch(()=>{})}
+  const timer=setTimeout(cancel,1000)
   try{
     const chunks=[]
     let bytes=0
-    for await(const chunk of response.body){
+    for(;;){
+      const {value:chunk,done}=await reader.read()
+      if(done)break
       bytes+=chunk.length
-      if(bytes>16384)return modelFailure(response)
+      if(bytes>16384){cancel();return modelFailure(response)}
       chunks.push(chunk)
     }
     const raw=Buffer.concat(chunks).toString()
@@ -103,12 +116,14 @@ export async function httpFailure(response:Response):Promise<UserError>{
       value=body?.error??body
     }catch {value=raw}
   }catch{ /* Use status and headers even if the body was incomplete. */ }
+  finally{clearTimeout(timer);reader.releaseLock()}
   return modelFailure(response,value)
 }
 
-export function transportFailure(error:unknown,signal:AbortSignal,seconds:number):UserError{
+export function transportFailure(error:unknown,signal:AbortSignal,seconds:number,headersReceived=false):UserError{
   if(error instanceof UserError)return error
-  if(signal.aborted)return new TemporaryModelError('模型响应超时（单次 '+seconds+' 秒），请检查服务或调大超时时间')
+  if(signal.aborted)return new ResponseTimeoutError('模型响应超时（单次 '+seconds+' 秒，'+
+    (headersReceived?'接收正文未完成':'等待响应头')+'），请检查服务或调大超时时间')
   const code=errorCode(error instanceof Error?error.cause:null)??errorCode(error)
   if(typeof code==='string'){
     if(['ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT'].includes(code))

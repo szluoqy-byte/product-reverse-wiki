@@ -243,9 +243,9 @@ test('流式复查断开只重试本次请求，超出设置后从旧断点恢�
   await w.api('jobs/'+first.id+'/retry',{},409)
 })
 
-test('已保存连接测试和解析任务共用并发上限，测试结束可唤醒等待的任务',async t=>{
+for(const parallel of [1,2])test('解析预留 '+parallel+' 个并发位置，连接测试结束可唤醒等待的任务',async t=>{
   const w=await workspace(t),peer=await provider(t)
-  const m=await w.api('models',{model:'fixture',endpoint:peer.endpoint,parallel:1})
+  const m=await w.api('models',{model:'fixture',endpoint:peer.endpoint,parallel})
   const path='models/'+m.id+'/test'
   await w.api(path,{revision:1})
   const lib=await w.create({sources:[w.source],settings:{mode:'agent',localOnly:true}})
@@ -259,7 +259,7 @@ test('已保存连接测试和解析任务共用并发上限，测试结束可�
   }
   const test=w.api(path,{revision:1})
   await peer.until('probe')
-  await w.api(path,{revision:1},429)
+  if(parallel===1)await w.api(path,{revision:1},429)
   const {id}=await w.run(lib,checked)
   assert.equal((await w.api('jobs/'+id)).status,'queued')
   assert.equal(peer.requests.length,1)
@@ -268,4 +268,20 @@ test('已保存连接测试和解析任务共用并发上限，测试结束可�
   await test
   assert.equal((await w.wait(id)).status,'done')
   assert.deepEqual(peer.requests.slice(0,3).map(r=>r.phase),['probe','probe','plan'])
+})
+
+test('已运行的并行解析与连接测试共用上限，只允许使用预留外的空位',async t=>{
+  const w=await workspace(t),peer=await provider(t)
+  const m=await w.api('models',{model:'fixture',endpoint:peer.endpoint,parallel:2})
+  const path='models/'+m.id+'/test'
+  await w.api(path,{revision:1})
+  peer.pause='plan'
+  for(const parallel of [1,2]){
+    const lib=await w.create({sources:[w.source],settings:{mode:'agent',parallel}})
+    peer.requests.length=0
+    const {id}=await w.run(lib,await w.check(lib))
+    await peer.until('plan')
+    await w.api(path,{revision:1},parallel===1?200:429)
+    await w.api('jobs/'+id+'/cancel',{})
+  }
 })

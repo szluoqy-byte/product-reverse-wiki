@@ -4,6 +4,7 @@ import type {DocumentRevision,Generate} from './document.ts'
 import type {Proposal} from './mapping.ts'
 import {businessText,linkAnnotations} from './linker.ts'
 import {rebind} from './rebind.ts'
+import type {Addresses} from './addresses.ts'
 
 type Output=ReturnType<typeof linkAnnotations>
 
@@ -115,18 +116,18 @@ function isolatedActions(revision:DocumentRevision,rows:Proposal[],output:Output
 }
 
 export async function rebindLive(project:Project,revision:DocumentRevision,eligible:number[],proposals:Proposal[],
-  initial:Output,generate:Generate){
+  initial:Output,generate:Generate,keys?:Addresses,expected?:Set<number>){
   const aligned=await rebind(project,revision,[],proposals,initial,generate)
   const live=closeGeneration(project,revision,aligned.current,aligned.output)
   const pinned=pinNames(project,revision,live)
   const excluded=new Set(initial.issues.filter(r=>r.reason.includes('系统知识边界')).flatMap(r=>proposals[r.n-1].origins))
   const allowed=eligible.filter(n=>!excluded.has(n))
-  const bound=await rebind(project,revision,allowed,pinned.current,pinned.output,generate)
+  const bound=await rebind(project,revision,allowed,pinned.current,pinned.output,generate,{keys,expected})
   const uncertain=isolatedActions(revision,pinned.current,pinned.output)
   // One limited recovery for compound sentences that could not be encoded
   // and for isolated actions. Never offer new evidence or let a retry change
   // an already approved dependent. A failed replacement rolls back.
-  const missing=bound.attempts.filter(a=>a.status==='unchanged'&&
+  const missing=keys?[]:bound.attempts.filter(a=>a.status==='unchanged'&&
     /[，,；;。!?！？]\s*\S/u.test(revision.lines[a.origin-1])).map(a=>a.origin)
   const retry=[...new Set([...missing,...uncertain.keys()])].filter(n=>allowed.includes(n))
   const recovery:typeof bound.attempts=[]
@@ -139,11 +140,12 @@ export async function rebindLive(project:Project,revision:DocumentRevision,eligi
     const safe=digest(stable(bound.output,replacing))===digest(stable(prior,replacing))
     const targets=safe?retry:missing
     const revised=await rebind(project,revision,targets,safe?candidates:bound.current,safe?prior:bound.output,async job=>{
-      const labels=[...uncertain].filter(([n])=>targets.includes(n)&&job.prompt.includes('\n'+n+'|'))
+      const labels=[...uncertain].filter(([n])=>targets.includes(n)).map(([n,label])=>[keys?keys.key(n):n,label])
+        .filter(([key])=>job.prompt.includes('\n'+key+'|'))
       const note='原句中的限制、无实际作用的入口、数据组成与依赖也可以是产品事实。明确约束用 R，对象属性用 O。不要为凑齐动作虚构角色或条件。'
         +'附有旧位置的行，仅在原句和旧位置确属不同业务时给出新位置。同义或无法判断必须 SKIP。旧位置仅作识别，不能作为证据。'
       return generate({...job,name:'recover-'+job.name,prompt:note+'\n旧位置 '+JSON.stringify(labels)+'\n'+job.prompt})
-    })
+    },{keys,expected})
     recovery.push(...revised.attempts)
     const changed=new Set(recovery.filter(a=>a.status==='indexed').map(a=>a.origin))
     const restore=safe?bound.current.filter(r=>uncertain.has(r.origins[0])&&!changed.has(r.origins[0])):[]

@@ -8,7 +8,8 @@ import {ensure,readJSON,UserError,writeJSON} from './util.ts'
 // Each attempt owns only the new suffix. Ancestors are read-only, so retrying
 // an older job creates an independent branch, including after another restart.
 export interface Segment {id:string;through:number}
-export type Adjustment='shrink'|'compact'|'brief'|'format'|'finish'
+const adjustments=['shrink','compact','brief','format','finish','coverage'] as const
+export type Adjustment=typeof adjustments[number]
 interface Entry {
   checkpoint:Checkpoint
   request:string
@@ -58,6 +59,7 @@ export function assistantReply(message:Message):Message{
 }
 
 export class Checkpoints {
+  readonly promptVersion:JobInput['promptVersion']
   private readonly dir:string
   private readonly id:string
   private readonly history:Segment[]
@@ -68,6 +70,7 @@ export class Checkpoints {
   private pendingReview?:Entry
 
   constructor(dir:string,id:string,input:JobInput,history:Segment[],emit:(p:Partial<Progress>)=>void){
+    this.promptVersion=input.promptVersion
     this.dir=dir
     this.id=id
     this.history=history
@@ -76,7 +79,25 @@ export class Checkpoints {
   }
 
   private get turns(){return this.last?.turns??0}
+  get current(){return this.last}
+  get nextName(){
+    if(!this.replaying)return
+    const n=this.turns+1
+    return load(this.dir,this.history.find(s=>s.through>=n)!.id,n).entry.checkpoint.name
+  }
   get replaying(){return this.turns<(this.history.at(-1)?.through??0)}
+
+  // A split is a routing decision, not an accepted model reply. Persist it
+  // before either child runs, without advancing the chain or the token count.
+  private splitPath(id:string,request:string){
+    return join(this.dir,'jobs',id,'checkpoints','split-'+digest([this.previous,request])+'.json')
+  }
+  recordSplit(request:string){
+    writeJSON(this.splitPath(this.id,request),{request})
+  }
+  wasSplit(request:string){
+    return this.history.some(segment=>segment.through>=this.turns&&existsSync(this.splitPath(segment.id,request)))
+  }
 
   restore(stage:string,name:string,request:(changes:Adjustment[])=>string){
     if(!this.replaying)return
@@ -88,7 +109,7 @@ export class Checkpoints {
     const legacy=typeof shrinks==='number'&&Number.isInteger(shrinks)&&shrinks>=0&&shrinks<=3
     const changes=entry.adjustments??(legacy?Array<Adjustment>(shrinks).fill('shrink'):undefined)
     ensure(checkpoint.turns===turn&&checkpoint.stage===stage&&checkpoint.name===name&&
-      Array.isArray(changes)&&changes.length<=6&&changes.every(c=>['shrink','compact','brief','format','finish'].includes(c))&&
+      Array.isArray(changes)&&changes.length<=6&&changes.every(c=>adjustments.includes(c))&&
       entry.request===request(changes),invalid)
     this.previous=hash
     this.last=checkpoint

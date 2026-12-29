@@ -2,9 +2,9 @@ import type {AccessInput} from './model-options.ts'
 import {setTimeout as delay} from 'node:timers/promises'
 import {digest} from '../src/source.ts'
 import type {Model,Progress,Settings} from '../shared/domain.ts'
-import type {GenerationSupport} from '../src/production/document.ts'
+import {SplitMapping,type GenerationSupport} from '../src/production/document.ts'
 import {complete,type Message,type tool} from './models.ts'
-import {ContextLimitError,OutputLimitError,RateLimitError,retryDelay,TemporaryModelError} from './model-errors.ts'
+import {ContextLimitError,GatewayTimeoutError,OutputLimitError,RateLimitError,ResponseTimeoutError,retryDelay,TemporaryModelError} from './model-errors.ts'
 import {assistantReply,type Adjustment,type Checkpoints} from './checkpoints.ts'
 import type {AgentContext,Batch} from './agent-context.ts'
 import {ensure,UserError} from './util.ts'
@@ -13,9 +13,15 @@ const budgetMessage='已达到模型请求上限，可按原快照续跑，或�
 const corrections={
   brief:'上次回答达到输出上限，内容已作废。请精简措辞，按原格式重新完整交付，勿续写残片。需要读码时只提出少量调用。',
   format:'上次回答不符合交付格式，已作废。请依据原文按规定格式重新完整交付，不调用工具，不输出解释或围栏。',
+  coverage:'上次整批跳过。请逐条核对有编号且未标 * 的业务陈述，保留有据记录，不得补造缺失字段。确无可用记录才返回 SKIP。',
   finish:'连续读码没有获得新内容。请停止调用工具，只据已经看到的材料按原格式交付。没有证据的内容不得断言。'
 }
 class FormatError extends UserError {}
+
+function isWholeBatchSkip(text:string){
+  const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('```'))
+  return lines.length>0&&lines.every(s=>/^(?:\d+\s*\|\s*)?SKIP$/i.test(s))
+}
 
 interface Turn {
   name:string
@@ -25,6 +31,7 @@ interface Turn {
   pending?:Batch
   finish:boolean
   validate?:GenerationSupport['validate']
+  mapping?:GenerationSupport['mapping']
   review:boolean
 }
 
@@ -43,13 +50,50 @@ function validateAnswer(message:Message,turn:Turn,toolsAvailable:boolean){
 // the smaller cap still applies to ambiguous network failures and timeouts.
 export function modelSession(connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
-  let calls=0,tokens:number|null=0
+  let calls=0,knownTokens=0,missingUsage=0,active=0
+  let resumeAt=0,gate:Promise<void>|undefined,drained:(()=>void)|undefined
+  let stalledMapping:{group:string;remaining:number}|undefined
+
+  // One worker can only yield its queue slot once. Drain existing requests
+  // before parking; all lanes honor the latest rate-limit deadline.
+  function block(until:number){
+    resumeAt=Math.max(resumeAt,until)
+    emit({rateUntil:resumeAt,retryAt:resumeAt})
+    gate??=(async()=>{
+      if(active)await new Promise<void>(resolve=>{drained=resolve})
+      while(resumeAt){
+        const at=resumeAt
+        if(waitForRate)await waitForRate(at)
+        else await delay(Math.max(0,at-Date.now()))
+        if(resumeAt===at)resumeAt=0
+      }
+    })().finally(()=>{gate=undefined})
+  }
+
+  async function send(turn:Turn,target:Model,messages:Message[],tools:Turn['tools']){
+    ensure(settings.maxCalls==null||calls<settings.maxCalls,budgetMessage)
+    emit({...turn.progress,calls:++calls,tokens:null,retryAt:null})
+    active++
+    let used:number|undefined
+    try{
+      return await complete(target,access,messages,tools,n=>{used=n})
+    }finally{
+      if(used==null)missingUsage++
+      else knownTokens+=used
+      active--
+      if(!active){drained?.();drained=undefined}
+      emit({knownTokens,missingUsage,tokens:active||missingUsage?null:knownTokens})
+    }
+  }
   return async function exchange(turn:Turn){
     const {context,pending,name,progress:{stage}}=turn
     const location=stage+'（'+name+'）'
     const adjustments:Adjustment[]=[]
     let request=context.request(pending),tools=turn.tools,instruction='',shrinks=0
     const signature=()=>digest([request.messages,tools])
+    const mapping=turn.mapping
+    const splitKey=mapping&&mapping.eligible>1&&mapping.depth<2?signature():undefined
+    if(splitKey&&checkpoints?.wasSplit(splitKey))throw new SplitMapping()
     function adjust(action:Adjustment){
       adjustments.push(action)
       if(action==='shrink')context.shrink(request.messages,++shrinks)
@@ -74,37 +118,59 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
     }
     const maxRetries=connection.maxRetries??2
     let transient=0,rate=0,repaired=false
+    // Splitting a serial primary batch must not multiply the time spent on
+    // an unresponsive gateway. A successful child ends the failure streak.
+    let remaining=mapping&&stalledMapping?.group===mapping.group?stalledMapping.remaining:connection.timeout*2000
     for(let retries=0;;retries++){
-      ensure(settings.maxCalls==null||calls<settings.maxCalls,budgetMessage)
-      emit({...turn.progress,calls:++calls,tokens:null,retryAt:null})
+      while(gate)await gate
+      const timeout=Math.min(connection.timeout,Math.floor(remaining/1000))
+      const started=performance.now()
       try{
-        const result=await complete(connection,access,request.messages,tools)
-        tokens=tokens===null||result.tokens===null?null:tokens+result.tokens
+        const result=await send(turn,{...connection,timeout},request.messages,tools)
+        if(mapping)stalledMapping=undefined
         const message=assistantReply(result.message)
         validateAnswer(message,turn,!!tools.length)
+        if(mapping&&mapping.eligible>1&&isWholeBatchSkip(message.content!)){
+          if(!repaired&&maxRetries>0&&retries<Math.max(3,maxRetries)&&(settings.maxCalls==null||calls<settings.maxCalls)){
+            repaired=true
+            adjust('coverage')
+            emit({stage:location+' · 整批跳过，重新核对可引用原文'})
+            continue
+          }
+          emit({stage:location+' · 整批未返回业务记录，交由缺失行补绑'})
+        }
         checkpoints?.save(stage,name,signature(),adjustments,message,turn.review)
         const pages=request.accept()
-        emit({calls,tokens})
         return {message,pages,restored:false}
       }catch(error){
         if(!(error instanceof UserError))throw error
         const cause=location+(retries?'已重试 '+retries+' 次，':'')+error.message
         const limited=error instanceof RateLimitError
         if(limited&&error.retryAfterMs)emit({rateUntil:Date.now()+error.retryAfterMs})
+        if(error instanceof TemporaryModelError&&!limited){
+          remaining-=performance.now()-started
+          ensure(remaining>=1000,cause+'。累计等待已达到两次请求时限，可按原快照继续')
+          if(mapping)stalledMapping={group:mapping.group,remaining}
+        }
+        if(splitKey&&mapping&&mapping.depth<maxRetries&&
+          (error instanceof ResponseTimeoutError||error instanceof GatewayTimeoutError&&transient>0&&!error.retryAfterMs||
+           error instanceof OutputLimitError||error instanceof ContextLimitError&&!context.canCompact)){
+          checkpoints?.recordSplit(splitKey)
+          emit({stage:location+' · '+error.message.split('，请')[0]+'，按原行号拆分本批'})
+          throw new SplitMapping()
+        }
         const retry=limited?rate<5:error instanceof TemporaryModelError&&transient<maxRetries
         const resize=error instanceof ContextLimitError&&(context.canCompact||!!pending&&shrinks<3)
         const repair=!repaired&&(error instanceof OutputLimitError||error instanceof FormatError&&!turn.finish)
         if(retries>=(limited||rate?5:Math.max(3,maxRetries))||!(retry||resize||repair))throw new UserError(cause)
         if(settings.maxCalls!=null&&calls>=settings.maxCalls)throw new UserError(cause+'。'+budgetMessage)
         const next='第 '+(retries+1)+' 次重试'
-        // A lost response can have been billed without returning usage.
-        if(!(error instanceof FormatError))tokens=null
         if(error instanceof TemporaryModelError){
           const ms=retryDelay(error,limited?++rate:++transient)
           const retryAt=Date.now()+ms
-          emit({stage:location+' · '+error.message.split('，')[0]+' · '+(ms/1000).toFixed(1)+' 秒后'+next,
+          emit({stage:location+' · '+error.message.split('，请')[0]+' · '+(ms/1000).toFixed(1)+' 秒后'+next,
             retryAt,...limited&&{rateUntil:retryAt}})
-          if(limited&&waitForRate)await waitForRate(retryAt)
+          if(limited)block(retryAt)
           else await delay(ms)
         }else if(resize){
           const previous=signature()

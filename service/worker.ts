@@ -8,7 +8,8 @@ import {readBuild as loadBuild} from './engine.ts';
 import { runProduction } from '../src/production/preview.ts';
 import { inspect, loadSnapshot } from './repositories.ts';
 import { describeBuild } from './versions.ts';
-import { createRuntime } from './agent.ts';
+import { createRuntime,legacyPromptVersion } from './agent.ts';
+import type {Document} from '../src/production/document.ts';
 import { Checkpoints } from './checkpoints.ts';
 import { ensure, writeJSON, errorCode, errorMessage } from './util.ts';
 
@@ -45,11 +46,16 @@ async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTas
     const runtime=createRuntime(project,model,access,settings,emit,checkpoints,canYield?waitForRate:undefined);
     const result=await runProduction(project,dir,{
       project,...runtime,rounds:settings.rounds,
+      projection:input.promptVersion===legacyPromptVersion?undefined:input.comparison?'earlier':'final',
       trace:(name,data,status)=>{
         checkpoints.artifact(status);
         writeJSON(join(work,name+'.json'),data);
+        if(name==='document'&&input.promptVersion!==legacyPromptVersion){
+          const reviewEdits=(data as Document).revisions.slice(1).map(r=>r.edits);
+          emit({authorEnd:checkpoints.current,reviewEdits});
+        }
       }
-    });
+    },undefined,input.comparison);
     checkpoints.finish();
     ids=result.previews;
     reviews=result.reviews;

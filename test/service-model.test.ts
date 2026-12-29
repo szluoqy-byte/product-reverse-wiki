@@ -227,12 +227,27 @@ test('长文件截断后，未返回的行和未读到的锚点均不能作为�
   assert.match((await w.parse(lib,'failed')).error,/read_source/);
 });
 
-test('复查修改形成第二份草稿，无变更时停止，按轮记录差异并允许审阅发布',async t=>{
+test('有修订时只转换终稿，按需补齐先前草稿和逐轮对比，不重复调用终稿或读码',async t=>{
   const {w,peer,test,agent}=await setup(t);
   peer.revise=true;
   await test();
   const lib=await agent({rounds:3});
-  const job=await w.parse(lib);
+  const done=await w.parse(lib);
+  assert.equal(done.buildIds.length,1);
+  assert.deepEqual(done.reviewEdits,[1,0]);
+  const names=()=>peer.requests.filter(r=>r.phase==='map').map(r=>JSON.parse(r.body.messages[1].content).name);
+  assert.deepEqual(names(),['map-1-1','ownership-1-initial-1']);
+  peer.requests.length=0;
+  const path='jobs/'+done.id+'/history';
+  const history=await w.api(path,{});
+  const job=await w.wait(history.id);
+  assert.equal(job.restored,done.authorEnd.turns);
+  assert.equal(job.calls,2);
+  assert.deepEqual(names(),['map-0-1','ownership-0-initial-1']);
+  assert.equal(job.buildIds.at(-1),done.buildIds[0]);
+  assert.deepEqual(await w.api(path,{}),history);
+  assert.equal((await w.api('jobs/'+done.id)).comparisonId,job.id);
+  await w.api('jobs/'+job.id+'/history',{},409);
   assert.equal(job.buildIds.length,2);
   assert.deepEqual(job.reviews.map((r:Wiki.Payload)=>r.edits),[1,0]);
   const [from,to]=job.buildIds;

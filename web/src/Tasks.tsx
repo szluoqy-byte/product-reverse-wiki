@@ -51,7 +51,7 @@ export function Tasks({lib}:{lib?:Library}) {
         return <tr key={job.id}>
           <td><Link className="record" to={taskUrl(job)} state={back}>{lib?short(job.id):owner?.name??job.library}</Link>
             <small>{!lib&&short(job.id)+' · '}{job.files.toLocaleString()} 个文件</small></td>
-          <td data-label="解析方式">{modes[job.mode]}{job.modelName&&<small>{job.modelName} · {job.calls} 次请求</small>}</td>
+          <td data-label="解析方式">{job.comparisonOf?'复查对比':modes[job.mode]}{job.modelName&&<small>{job.modelName} · {job.calls} 次请求</small>}</td>
           <td data-label="状态与结果"><JobStatus job={job}/><small className="truncate" title={outcome}>{outcome}</small></td>
           <td data-label="创建时间"><time dateTime={job.createdAt}>{time(job.createdAt,true)}</time></td>
           <td className="ops"><div className="row-actions">
@@ -68,7 +68,7 @@ export function Task({id}:Id) {
   const {info,mutate,go}=useApp()
   const {state}=useLocation()
   const [job,setJob]=useState<Job|null>(null)
-  const [dialog,setDialog]=useState<'cancel'|'retry'|null>(null)
+  const [dialog,setDialog]=useState<'cancel'|'retry'|'history'|null>(null)
   const [restart,setRestart]=useState(false)
   const [loadError,setLoadError]=useState('')
   const {pending,error,run}=useAction()
@@ -85,14 +85,18 @@ export function Task({id}:Id) {
   const lib=info.libraries.find(l=>l.id===job.library)
   if(!lib)return <Empty title="未找到知识库" actions={<Link to="/tasks">返回任务列表</Link>}/>
   const v=lib.versions.find(v=>v.id===job.buildIds?.at(-1))
-  const {model,settings,summary}=job.input
+  const {model,settings,summary,comparison}=job.input
   const point=job.checkpoint
-  const retryTitle=point?'按原快照续跑':'按原快照重试'
+  const retryTitle=point?'按原快照续跑':comparison?'重新生成对比':'按原快照重试'
   const resume=!!point&&!restart
   const connection=info.models.find(m=>m.id===model?.id)
   const close=()=>setDialog(null)
   const act=()=>run(async()=>{
-    if(dialog==='retry'){
+    if(dialog==='history'){
+      const response=await mutate('history',{id,body:{}},'已创建复查对比任务')
+      close()
+      go(taskUrl(response))
+    }else if(dialog==='retry'){
       const response=await mutate('retry',{id,body:{resume}},resume?'已创建续跑任务':'已按原快照创建新任务')
       close()
       go(taskUrl(response))
@@ -102,12 +106,13 @@ export function Task({id}:Id) {
     }
   })
   const finished=job.status==='done'
+  const deferred=finished&&!comparison&&job.reviewEdits?.some(Boolean)
   const canRetry=!busy(job)&&!finished&&!lib.archived&&!info.jobs.some(j=>j.library===lib.id&&busy(j))
   return <>
     <Link className="back" to={state?.from??'/tasks'}><ArrowLeft/>{state?.library?'返回库内解析记录':'返回解析任务'}</Link>
     <div className="title-line internal">
       <div className="inline">
-        <h1>{lib.name}</h1><JobStatus job={job}/></div>
+        <h1>{lib.name}{comparison?' · 复查对比':''}</h1><JobStatus job={job}/></div>
       <div className="tools">
         {busy(job)&&<button onClick={()=>setDialog('cancel')}><Square/>取消解析</button>}
         {canRetry&&<button onClick={()=>{setRestart(false);setDialog('retry')}}><RefreshCcw/>{retryTitle}</button>}
@@ -122,7 +127,8 @@ export function Task({id}:Id) {
     </p>
     {job.retryOf&&<Link to={'/tasks/'+job.retryOf}>查看原任务</Link>}
     {job.error&&<Alert message={job.error}/>}
-    {job.rejectedMapping&&<p>{point?'最后一轮转换未生成可入库的知识，续跑时会重新执行该轮。':'正文缺少可用引证，重试会从头解析原快照。'}</p>}
+    {job.rejectedMapping&&<p>{point?'最后一轮转换未生成可入库的知识，续跑时会重新执行该轮。':
+      comparison?'早期草稿缺少可用引证，终稿不受影响。':'正文缺少可用引证，重试会从头解析原快照。'}</p>}
     {!finished&&point&&<p className="subtle wrap">已保存 {point.turns} 次模型结果
       {point.name&&<> · 已完成 {point.batches} 批 · {point.stage}（{point.name}）{point.reading?'读码中':'已完成'}</>}</p>}
     {job.restored!=null&&<p>已从原快照复用 {job.restored} 次模型结果，本次新增 {job.calls} 次请求。</p>}
@@ -145,7 +151,11 @@ export function Task({id}:Id) {
               <ReaderLink lib={lib} version={previous}/></div>
           })}
         </>}
-        {job.reviews&&job.reviews.length>0&&<><h3>复查结果</h3>
+        {deferred?<><h3>复查结果</h3>
+          {job.reviewEdits?.map((n,i)=><p key={i} className="subtle">第 {i+1} 轮 · {n?'修订 '+n+' 条记录':'未提出新修订'}</p>)}
+          {job.comparisonId?<Link to={taskUrl({id:job.comparisonId})}>查看复查对比任务</Link>:
+            !lib.archived&&<button onClick={()=>setDialog('history')}>生成复查对比</button>}
+        </>:job.reviews&&job.reviews.length>0&&<><h3>复查结果</h3>
             {job.reviews.map(r=><p key={r.round} className="subtle">第 {r.round} 轮 · {r.edits?'修订 '+r.edits+' 条记录':'未提出新修订'}<br/>
               复查线索减少 {r.cleared} 条，新增 {r.raised} 条，保留 {r.remaining} 条</p>)}
         </>}
@@ -158,7 +168,10 @@ export function Task({id}:Id) {
             <dt>模型服务</dt><dd>{model.name}{model.name!==model.model?' · '+model.model:''}<small>{model.endpoint}</small></dd>
             <dt>模型配置</dt><dd>第 {model.revision} 版 · {model.stream?'流式':'非流式'} · {job.input.promptVersion}</dd>
             <dt>执行参数</dt><dd>单次超时 {model.timeout} 秒 · 临时故障重试 {model.maxRetries??2} 次{model.maxTokens?' · 输出上限 '+model.maxTokens+' Token':''} · 并行 {Math.min(settings.parallel,model.parallel)} · 复查上限 {settings.rounds} 轮</dd>
-            <dt>请求用量</dt><dd>{settings.maxCalls==null?job.calls+' 次（不限）':job.calls+' / '+settings.maxCalls+' 次'} · {job.tokens==null?'Token 用量未知':job.tokens+' tokens'}</dd>
+            <dt>请求用量</dt><dd>{settings.maxCalls==null?job.calls+' 次（不限）':job.calls+' / '+settings.maxCalls+' 次'} · {
+              job.tokens!=null?job.tokens.toLocaleString()+' Token':job.knownTokens!=null?
+                '已知 '+job.knownTokens.toLocaleString()+' Token':'Token 用量未知'}
+              {!!job.missingUsage&&<small>{job.missingUsage} 次请求未返回用量</small>}</dd>
           </>}
         </dl>
         <Snapshot summary={summary}/>
@@ -167,14 +180,20 @@ export function Task({id}:Id) {
         </details>
       </section>
     </div>
-    {dialog&&<Dialog title={dialog==='retry'?(resume?'按原快照续跑':'按原快照重试'):'取消解析'} busy={pending} onClose={close}>
+    {dialog==='history'&&<Dialog title="生成复查对比" busy={pending} onClose={close}>
+      <p>将复用已保存的正文、复查结果和终稿，只转换先前的草稿。已发布版本不变。</p>
+      {model&&<Alert tone="warn">将向 {model.endpoint} 发送早期草稿及相关索引，产生额外的模型用量。{requestLimit(settings.maxCalls)}。</Alert>}
+      <Alert message={error}/>
+      <Actions submit="确认生成" cancel="返回" onClose={close} busy={pending} onSubmit={act}/>
+    </Dialog>}
+    {dialog&&dialog!=='history'&&<Dialog title={dialog==='retry'?(resume?'按原快照续跑':'按原快照重试'):'取消解析'} busy={pending} onClose={close}>
       {dialog==='retry'?<><p>使用原任务的代码提交和解析参数创建新任务。当前分支和已发布版本不受影响。</p>
         {point&&<div className="retry-options">
           <label className="check"><input type="radio" name="retry" checked={!restart} onChange={()=>setRestart(false)}/>从断点继续</label>
-          <label className="check"><input type="radio" name="retry" checked={restart} onChange={()=>setRestart(true)}/>从头解析原快照</label>
+          <label className="check"><input type="radio" name="retry" checked={restart} onChange={()=>setRestart(true)}/>{comparison?'重新转换早期草稿':'从头解析原快照'}</label>
         </div>}
         {resume&&<p>校验通过后复用已保存的 {point.turns} 次模型结果，从未完成的请求继续。复用部分不计入本次用量。</p>}
-        {model&&<Alert tone="warn">新请求会向 {model.endpoint} 发送所选源码片段，单次超时 {connection?.timeout??model.timeout} 秒，{requestLimit(settings.maxCalls)}。</Alert>}</>:
+        {model&&<Alert tone="warn">新请求会向 {model.endpoint} 发送{comparison?'早期草稿及相关索引':'所选源码片段'}，单次超时 {connection?.timeout??model.timeout} 秒，{requestLimit(settings.maxCalls)}。</Alert>}</>:
         <p>将停止这次任务。保留已保存的断点，已发布版本不受影响。</p>}
       <Alert message={error}/>
       <Actions submit={dialog==='retry'?(resume?'确认续跑':'确认重试'):'停止解析'} cancel="返回" danger={dialog==='cancel'} onClose={close} busy={pending} onSubmit={act}/>

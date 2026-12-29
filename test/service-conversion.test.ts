@@ -1,0 +1,239 @@
+import {test,type TestContext} from 'node:test'
+import {setTimeout as delay} from 'node:timers/promises'
+import type {ServerResponse} from 'node:http'
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import assert from 'node:assert/strict'
+import {provider} from './model-fixture.ts'
+import {workspace} from './workspace-fixture.ts'
+import {acceptOwners} from './owner-fixture.ts'
+import type {Payload} from '../shared/knowledge.ts'
+
+async function setup(t:TestContext,rows=2,parallel=2,connectionLimit=2,maxCalls?:number){
+  const w=await workspace(t),peer=await provider(t)
+  const model=await w.api('models',{name:'转换',endpoint:peer.endpoint,model:'fixture',parallel:connectionLimit,timeout:5})
+  await w.api('models/'+model.id+'/test',{revision:model.revision})
+  peer.requests.length=0
+  peer.write=Array.from({length:rows},(_,i)=>'showItems 查看商品名称'+(i+1)+' F1:1').join('\n')
+  const lib=await w.create({sources:[w.source],settings:{mode:'agent',rounds:0,parallel,maxCalls}})
+  const inputs=()=>peer.requests.map(p=>JSON.parse(p.body.messages[1].content))
+  const names=()=>inputs().map(q=>q.name)
+  const report=(job:Payload)=>JSON.parse(readFileSync(join(w.storage,'libraries',lib.id,'jobs',job.id,'mapping-0.json'),'utf8'))
+  const retry=async (job:Payload,status='done')=>{
+    peer.requests.length=0
+    return w.wait((await w.api('jobs/'+job.id+'/retry',{})).id,status)
+  }
+  function intercept(fn:(name:string,prompt:string,res:ServerResponse)=>boolean|void){
+    peer.intercept=(phase:string,res:ServerResponse)=>{
+      if(phase!=='map')return
+      const {name,input}=inputs().at(-1)
+      if(fn(name,input,res))return true
+      if(name.startsWith('map-'))return answer(res,primary(input))
+    }
+  }
+  return {w,peer,lib,inputs,names,report,retry,intercept}
+}
+function primary(prompt:string){
+  return [...prompt.split('本批原稿，行号带 * 的标题或空缺不得引用').at(-1)!.matchAll(/^(\d+)\|showItems 查看商品名称(\d+)/gm)]
+    .map(([,n,item])=>n+'|K|目录/商品展示|查看商品名称'+item+'|showItems').join('\n')
+}
+function answer(res:ServerResponse,content:string,finish_reason='stop'){
+  res.end(JSON.stringify({choices:[{finish_reason,message:{role:'assistant',content}}],usage:{total_tokens:13}}))
+  return true
+}
+function fail(res:ServerResponse){
+  res.writeHead(401)
+  res.end('private')
+  return true
+}
+
+test('主映射整批跳过仅纠正一次，续跑复用纠正结果且保留所有已知用量',async t=>{
+  const {w,peer,lib,names,report,retry,intercept}=await setup(t)
+  let attempts=0
+  intercept((name,_,res)=>{
+    if(name==='map-0-1'&&++attempts===1)return answer(res,'SKIP')
+    if(name.startsWith('ownership-'))return fail(res)
+  })
+  const first=await w.parse(lib,'failed')
+  assert.equal(attempts,2)
+  assert.match(peer.requests[6].body.messages[0].content,/整批跳过/)
+  assert.equal(first.knownTokens,7*13)
+  assert.equal(first.missingUsage,1)
+  assert.equal(first.checkpoint.name,'map-0-1')
+  await w.restart()
+  intercept(()=>{})
+  const done=await retry(first)
+  assert.deepEqual(names(),['ownership-0-initial-1'])
+  assert.deepEqual(report(done).indexed,[1,2])
+  assert.equal(done.tokens,13)
+})
+
+test('主映射重复 SKIP 仍交给缺失行补绑，补绑和字段结果不触发整批纠正',async t=>{
+  const {w,lib,names,intercept}=await setup(t)
+  intercept((_,__,res)=>answer(res,'SKIP'))
+  const job=await w.parse(lib,'failed')
+  assert.equal(job.rejectedMapping,true)
+  assert.deepEqual(names().slice(5),['map-0-1','map-0-1','bind-0-1'])
+  assert.equal(job.checkpoint.name,'part-3')
+})
+
+test('有多个可用行时，非流式响应体超时拆批。跨两次中断按原行号衔接，保留已成功子批',async t=>{
+  const {w,lib,names,report,retry,intercept,inputs}=await setup(t,4)
+  intercept((name,_,res)=>{
+    if(name==='map-0-1'){
+      res.writeHead(200)
+      res.write('{"choices":[')
+      return true
+    }
+    if(name==='map-0-1a')return fail(res)
+  })
+  const first=await w.parse(lib,'failed')
+  assert.deepEqual(names().slice(5),['map-0-1','map-0-1a'])
+  assert.match(JSON.stringify(first.events),/接收正文未完成.*拆分本批/)
+  assert.equal(first.checkpoint.name,'part-3')
+  await w.restart()
+  intercept((name,prompt,res)=>{
+    if(name==='map-0-1b'){
+      const prior=inputs().find(x=>x.name==='map-0-1a').input as string
+      const ticket=prior.match(/^(\d+)\|showItems 查看商品名称1/m)![1]
+      assert.ok(!prompt.includes('@'+ticket+' K 查看商品名称1'))
+      assert.ok(!prompt.includes('\n'+ticket+'|showItems'))
+      return fail(res)
+    }
+  })
+  const second=await retry(first,'failed')
+  assert.deepEqual(names(),['map-0-1a','map-0-1b'])
+  assert.equal(second.checkpoint.name,'map-0-1a')
+  await w.restart()
+  intercept((name,prompt,res)=>{
+    if(name==='map-0-1b')return answer(res,primary(prompt)+'\n1|K|越界|错误声明|入口')
+  })
+  const done=await retry(second)
+  assert.deepEqual(names(),['map-0-1b','ownership-0-initial-1'])
+  assert.deepEqual(report(done).indexed,[1,2,3,4])
+  assert.equal(report(done).rejected.length,1)
+  assert.equal(done.restored,6)
+})
+
+test('输出超限按有效原文分批，有效行以外的标题不产生空请求',async t=>{
+  const {w,lib,peer,names,report,intercept}=await setup(t)
+  peer.write='showItems 查看商品名称1 F1:1\n# 说明\n# 说明\nshowItems 查看商品名称4 F1:1'
+  intercept((name,_,res)=>{
+    if(name==='map-0-1')return answer(res,'1|K|不完整','length')
+  })
+  const done=await w.parse(lib)
+  assert.deepEqual(names().slice(5),['map-0-1','map-0-1a','map-0-1b','ownership-0-initial-1'])
+  assert.equal(done.tokens,done.calls*13)
+  assert.deepEqual(report(done).indexed,[1,4])
+})
+
+test('网关完全无响应时父子批共用等待额度，恢复后不重发父批',async t=>{
+  const {w,lib,names,retry,intercept}=await setup(t,8)
+  intercept(()=>true)
+  const first=await w.parse(lib,'failed')
+  assert.deepEqual(names().slice(5),['map-0-1','map-0-1a'])
+  assert.match(first.error,/等待响应头.*两次请求时限/)
+  assert.equal(first.missingUsage,2)
+  intercept(()=>{})
+  await retry(first)
+  assert.deepEqual(names(),['map-0-1a','map-0-1b','ownership-0-initial-1'])
+})
+
+test('重复网关超时拆批，TLS 握手失败只重试，不展示上游原始错误',async t=>{
+  const {w,lib,names,intercept}=await setup(t,4)
+  let attempt=0
+  intercept((name,_,res)=>{
+    if(name==='map-0-1'){
+      res.writeHead(504)
+      res.end()
+      return true
+    }
+    if(name==='map-0-1a'&&!attempt++){
+      res.writeHead(500)
+      res.end(JSON.stringify({error:{message:'private TLS handshake: EOF'}}))
+      return true
+    }
+  })
+  const done=await w.parse(lib)
+  assert.deepEqual(names().slice(5),['map-0-1','map-0-1','map-0-1a','map-0-1a','map-0-1b','ownership-0-initial-1'])
+  assert.match(JSON.stringify(done.events),/TLS 握手失败/)
+  assert.doesNotMatch(JSON.stringify(done),/private TLS/)
+  assert.equal(done.missingUsage,3)
+})
+
+test('并发核对后一个批次先成功，前一个失败。重启后只请求缺失批次，按原始顺序合并',async t=>{
+  const {w,lib,intercept,names,retry,report}=await setup(t,62)
+  let first:ServerResponse|undefined
+  intercept((name,prompt,res)=>{
+    if(name==='ownership-0-initial-1'){first=res;return true}
+    if(name==='ownership-0-initial-2'){
+      assert.ok(first)
+      answer(res,acceptOwners({name,prompt})!)
+      setTimeout(()=>fail(first!),120)
+      return true
+    }
+  })
+  const partial=await w.parse(lib,'failed')
+  assert.equal(partial.checkpoint.name,'ownership-0-initial-2')
+  assert.equal(partial.knownTokens,8*13)
+  assert.equal(partial.missingUsage,1)
+  await w.restart()
+  intercept(()=>{})
+  const done=await retry(partial)
+  assert.deepEqual(names(),['ownership-0-initial-1'])
+  assert.equal(done.restored,8)
+  assert.deepEqual(report(done).indexed,Array.from({length:62},(_,i)=>i+1))
+  const again=await w.parse(lib)
+  assert.deepEqual(again.buildIds,done.buildIds)
+})
+
+test('连接和任务并行上限取小值，依赖声明的主映射始终串行',async t=>{
+  for(const [requested,limit] of [[1,3],[3,1],[3,2]]){
+    const {w,lib,intercept}=await setup(t,116,requested,limit)
+    let inflight=0,owners=0,maps=0
+    intercept((name,prompt,res)=>{
+      if(!/^(ownership|map)-/.test(name))return
+      inflight++
+      if(name.startsWith('map-'))maps=Math.max(maps,inflight)
+      else owners=Math.max(owners,inflight)
+      setTimeout(()=>{inflight--;answer(res,acceptOwners({name,prompt})??primary(prompt))},90)
+      return true
+    })
+    await w.parse(lib)
+    assert.equal(maps,1)
+    assert.equal(owners,Math.min(requested,limit))
+  }
+})
+
+test('同一并发组共用请求预算，恢复时跳过预算耗尽前成功的请求',async t=>{
+  const {w,lib,intercept,names,retry}=await setup(t,62,2,2,8)
+  intercept(()=>{})
+  const partial=await w.parse(lib,'failed')
+  assert.equal(partial.calls,8)
+  assert.equal(names().length,8)
+  assert.match(partial.error,/请求上限/)
+  const done=await retry(partial)
+  assert.equal(done.calls,1)
+  assert.deepEqual(names(),['ownership-0-initial-2'])
+})
+
+test('并发限流使用最长等待时间，所有在途请求完成后才交还队列',async t=>{
+  const {w,lib,intercept}=await setup(t,116)
+  const start=Date.now(),messages:number[]=[]
+  intercept((name,_,res)=>{
+    if(!name.startsWith('ownership'))return
+    messages.push(Date.now()-start)
+    if(messages.length<=2){
+      res.writeHead(429,{'retry-after-ms':messages.length===1?'100':'2400'})
+      res.end()
+      return true
+    }
+  })
+  const job=await w.run(lib,await w.check(lib))
+  await delay(200)
+  const done=await w.wait(job.id)
+  assert.equal(messages.length,5)
+  assert.ok(messages[2]-messages[1]>=2350)
+  assert.equal(done.missingUsage,2)
+  assert.equal(done.knownTokens,(done.calls-2)*13)
+})

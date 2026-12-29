@@ -46,7 +46,8 @@ function modelAgent(url:string) {
 
 // Do not return the upstream response body on error. Proxies sometimes include
 // authorization headers or a copy of the submitted source in their error pages.
-export async function complete(connection:Model,access:AccessInput,messages:Message[],tools:ReturnType<typeof tool>[]) {
+export async function complete(connection:Model,access:AccessInput,messages:Message[],tools:ReturnType<typeof tool>[],
+  usage?:(tokens:number)=>void) {
   const url=connection.endpoint+'/chat/completions';
   const headers:Record<string,string>={'content-type':'application/json'};
   const {key,headers:overrides,requestParameters}=typeof access==='string'?{...emptyAccess(),key:access}:access;
@@ -55,13 +56,18 @@ export async function complete(connection:Model,access:AccessInput,messages:Mess
   if(stream)headers.accept='text/event-stream';
   for(const [name,value] of Object.entries(overrides))headers[name.toLowerCase()]=value;
   const signal=AbortSignal.timeout(connection.timeout*1000);
+  let headersReceived=false;
   try {
     const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
       dispatcher:modelAgent(url),
       body:JSON.stringify({...requestParameters,model:connection.model,messages,...tools.length&&{tools},
         ...connection.maxTokens&&{max_tokens:connection.maxTokens},stream,...stream&&{stream_options:{include_usage:true}}})});
+    headersReceived=true;
     if(!response.ok) throw await httpFailure(response);
     const result=await readChatReply(response,stream);
+    const total=result?.usage?.total_tokens;
+    const tokens=typeof total==='number'&&Number.isSafeInteger(total)&&total>=0?total:null;
+    if(tokens!=null)usage?.(tokens);
     if(result?.error)throw modelFailure(response,result.error);
     ensure(Array.isArray(result?.choices),'接口未返回 Chat Completions 消息，请检查服务地址');
     const item=result.choices[0];
@@ -84,10 +90,9 @@ export async function complete(connection:Model,access:AccessInput,messages:Mess
       throw new TemporaryModelError('模型返回了重复的工具调用编号');
     if(!tool_calls?.length&&(content==null||typeof content==='string'&&!content.trim()))
       throw new TemporaryModelError('模型未交付有效正文');
-    const total=result?.usage?.total_tokens;
-    return {message:item.message, tokens:typeof total==="number"&&Number.isSafeInteger(total)&&total>=0?total:null};
+    return {message:item.message, tokens};
   } catch(error) {
-    throw transportFailure(error,signal,connection.timeout);
+    throw transportFailure(error,signal,connection.timeout,headersReceived);
   }
 }
 

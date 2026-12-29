@@ -1,3 +1,4 @@
+import {Batches} from './batches.ts'
 import type {Project} from '../../shared/knowledge.ts'
 import {assertFacts} from '../boundary.ts'
 import {digest,unique} from '../source.ts'
@@ -57,12 +58,15 @@ export async function normalizeProperties(project:Project,revision:DocumentRevis
     const label=type==='O'?'第一候选 '+c[1]+(rename?' 第二候选 '+c[2]:''):'主题 '+c[2]+' 生效处 '+c[3]
     pending.push({n,body,rename,message:n+' '+type+' '+label+'\n原句 '+body})
   }
+  const requests=new Batches<Pending[]>()
   for(let i=0;i<pending.length;){
     const batch=pending.slice(i,i+24)
     while(batch.length>1&&batch.reduce((s,x)=>s+x.message.length,0)>5000)batch.pop()
     i+=batch.length
-    const raw=await generate({phase:'map',name:'properties-'+revision.round+'-'+batch[0].n,
+    requests.add(batch,{name:'properties-'+revision.round+'-'+batch[0].n,
       prompt:brief+'\n'+batch.map(x=>x.message).join('\n'),target:1600})
+  }
+  for(const {item:batch,raw} of await requests.run(generate)){
     const answers=Map.groupBy(nonemptyLines(raw).map(x=>x.split('|').map(v=>v.trim())),x=>x[0])
     for(const {n,body,rename} of batch){
       const matches=answers.get(String(n)),c=patches.get(n)!

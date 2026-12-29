@@ -1,3 +1,8 @@
+import {addresses} from '../src/production/addresses.ts'
+import {collectAnnotations} from '../src/production/mapping.ts'
+import {SplitMapping} from '../src/production/document.ts'
+import {handoffHints} from '../service/agent-handoffs.ts'
+import {noteIndex} from '../src/notes.ts'
 import {acceptOwners,assignments} from './owner-fixture.ts'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
@@ -95,6 +100,38 @@ test('原稿修改按初始行号原子执行，越界拒绝，零轮关闭复�
   assert.deepEqual(doc.revisions[0].lines,texts.slice(1,4))
   await assert.rejects(collect(produce({project,generate,rounds:1,reading:{...reading,snapshot:'other'}})),/快照/)
   assert.equal(calls,4)
+})
+
+test('按批交付只给出负责的目标、前文主题和可查目录，最终复查仍核对完整原稿',async()=>{
+  const sent:Generation[]=[]
+  const plan=['1|创建人|提交申请|F1:1','2｜审批人｜核实金额｜F2:1','3|查询人|读取流水|F3:1','2|复核人|核对批次|F4:1'].join('\n')
+  const replies=[plan,'## 新建\n提交后得到编号 F1:1','## 核对\n复核后通知 F2:1','查看流水 F3:1','OK']
+  const doc=await author({mode:'tools',snapshot:'S',context:'F9=unplanned.js',scoped:true,visible:()=>true,
+    guide:(_,n)=>'本次索引 '+n},async q=>{sent.push(q);return replies[sent.length-1]},1)
+  const [,first,second,third,review]=sent.map(q=>q.prompt)
+  for(const text of [first,second,third])assert.match(text,/F9=unplanned.js/)
+  assert.match(first,/提交申请/)
+  assert.doesNotMatch(first,/核实金额|读取流水/)
+  assert.match(second,/索引第 2 行 审批人｜核实金额/)
+  assert.match(second,/索引第 4 行 复核人\|核对批次/)
+  assert.match(third,/本次索引 3/)
+  assert.match(third,/读取流水/)
+  assert.match(third,/新建 \/ 核对/)
+  assert.doesNotMatch(third,/提交申请|提交后得到编号|复核后通知/)
+  assert.match(review,/2\|提交后得到编号 F1:1/)
+  assert.match(review,/4\|复核后通知 F2:1/)
+  assert.match(review,/5\|查看流水 F3:1/)
+  assert.equal(doc.revisions[1].edits,0)
+})
+
+test('规划没有可识别的批号时仍交付三批，并保留先前正文供定位',async()=>{
+  const prompts:string[]=[]
+  const replies=['没有分批的目录 F1','操作后的反馈 F1:1','# 第二批','# 第三批']
+  await author({mode:'tools',snapshot:'S',context:'目录',scoped:true,visible:()=>true,guide:()=>''},
+    async q=>{prompts.push(q.prompt);return replies[prompts.length-1]},0)
+  assert.equal(prompts.length,4)
+  assert.match(prompts[3],/没有分批的目录 F1/)
+  assert.match(prompts[3],/操作后的反馈 F1:1/)
 })
 
 test('预览端可直接接受替换引擎，拒绝非产品提交及错版候选，绝不自动切换版本',async t=>{
@@ -628,4 +665,263 @@ test('不同语言的译名缺少共同片段时只触发审查，不能直接�
   assert.equal(inspected,1)
   assert.deepEqual(report.indexed,[1,2])
   assert.match(JSON.stringify(candidates),/Read the stored data/)
+})
+
+test('原文编号在拆批前后唯一且稳定，拒绝误重排、越界、未声明和跨批挪用',async()=>{
+  const p=fixture(),reading={...inlineReading(p),binding:true}
+  const rev={round:0,edits:0,lines:['# 范围','提交名称 F1:1','遗漏 F1:100','读取明细 F2:2','提交名称 F1:1']}
+  const keys=addresses(rev)
+  const [a,b,c]=[2,4,5].map(keys.key)
+  assert.notEqual(a,c)
+  assert.notEqual(a,addresses({...rev,round:1}).key(2))
+  const result=await collectAnnotations(reading,rev,async g=>{
+    if(g.name==='map-0-1'){
+      assert.ok(g.prompt.includes(a+'|提交名称'))
+      throw new SplitMapping()
+    }
+    if(g.name==='map-0-1a'){
+      assert.ok(g.prompt.includes(a+'|提交名称'))
+      assert.ok(!g.prompt.includes(b+'|读取明细'))
+      return [a+'|O|条目|名称',b+'|K|错误|越界|页面','2|K|错误|重排|页面'].join('\n')
+    }
+    assert.ok(!g.prompt.includes('@'+a+' O 条目'))
+    return [b+'|A|目录|读取|用户|条目|名称|列表|已提交|读取',
+      a+'|K|错误|跨批|入口',keys.key(3)+'|K|错误|隐藏|入口',
+      '3|A|目录|提交|用户|@2|列表|已登录|提交|^',
+      b+','+c+'|L|@'+a+'|@'+b+'|错误',c+'|R|名称|表单|提交时'].join('\n')
+  })
+  assert.deepEqual(result.proposals.map(r=>r.origins),[[2],[4],[4],[5]])
+  assert.equal(result.proposals[2].cells[4],'@4')
+  assert.deepEqual(result.rejected.length,6)
+  assert.deepEqual(result.unavailable,[3])
+})
+
+test('重绑仅将少栏条目改用命名字段，未授权的旧编号和主动跳过行不参与恢复',async()=>{
+  const p=fixture(),rev={round:1,edits:1,lines:['用户从编辑页提交名称，得到编号 F1:1 F2:1','用户查看已保存条目 F1:2','无可确认的额外信息 F2:2']}
+  const [a,b,c]=[1,2,3].map(addresses(rev).key)
+  const recovery:string[]=[]
+  const {report,candidates}=await projectDocument(p,{...inlineReading(p),binding:true},rev,async g=>{
+    if(g.name.startsWith('map-'))return [b+'|K|目录|查看条目|详情',a+'|A|目录|保存|用户|条目|编辑页|填写名称|提交',c+'|SKIP'].join('\n')
+    if(g.name.startsWith('ownership-'))return acceptOwners(g)!
+    if(g.name.startsWith('bind-')){
+      recovery.push(g.prompt)
+      assert.ok(g.prompt.includes(a+'|用户'))
+      assert.ok(!g.prompt.includes(b+'|用户')&&!g.prompt.includes(c+'|无可'))
+      return [b,c,'1',a].map(编号=>JSON.stringify({编号,类型:'A',领域:'目录',动作:'保存',
+        主体:'用户',对象:'条目',区分依据:'编号',入口:'编辑页',前提:'填写名称',输入:'提交名称'})).join('\n')
+    }
+    return 'SKIP'
+  })
+  assert.equal(recovery.length,1)
+  assert.deepEqual(report.attempts,[{origin:1,status:'indexed'}])
+  assert.deepEqual(report.unmapped,[3])
+  assert.deepEqual(report.skipped,[3])
+  const {knowledge}=await analyze(p,'B-recovered',candidates!)
+  assert.equal(knowledge.behaviors.length,1)
+  assert.match(knowledge.behaviors[0].after,/得到编号/)
+})
+
+test('只在真实动作重绑并核定后连接传递、影响和回查，拒绝未见引文、自环和失效目标',async()=>{
+  const p=fixture(),rev={round:0,edits:0,lines:[
+    '成员在编辑页输入名称，保存条目后返回编号 F1:1 F2:1',
+    '成员在详情页按编号读取条目，显示对应记录和名称 F1:2 F2:2',
+    '编辑页将名称提交给保存服务，服务返回编号，保存成功后用编号打开详情页，显示对应记录 F1:1-2 F2:1-2',
+    '看不见的传递 F1:100']}
+  const [a,b,c,d]=[1,2,3,4].map(addresses(rev).key)
+  let checked=0
+  const {report,candidates}=await projectDocument(p,{...inlineReading(p),binding:true},rev,async g=>{
+    if(g.name.startsWith('map-'))return [
+      a+'|A|目录|错误动作|成员|条目|编号|错误入口|填名称|提交',
+      b+'|A|目录|查看详情|成员|条目|编号|详情页|已保存|按编号读取',
+      c+'|R|编号|保存服务|保存后'].join('\n')
+    if(g.name.startsWith('ownership-'))return assignments(g.prompt).map(x=>x.key+(x.target.includes('错误动作')?'|N':'|Y')).join('\n')
+    if(g.name.startsWith('bind-'))return JSON.stringify({编号:a,类型:'A',领域:'目录',动作:'保存条目',主体:'成员',对象:'条目',区分依据:'编号',入口:'编辑页',前提:'已填写名称',输入:'提交名称'})
+    if(g.name.startsWith('handoffs-')){
+      assert.ok(g.prompt.includes('@'+a+' 保存条目'))
+      assert.doesNotMatch(g.prompt,/错误动作|看不见的传递/)
+      return [
+        c+'|L|@'+a+'|@'+b+'|“保存成功后用编号打开详情页”',
+        c+'|I|@'+a+'|编辑页|保存服务|保存条目|sync|将名称提交给保存服务|服务返回编号',
+        c+'|J|保存并查看|@'+a+'|“保存成功后用编号打开详情页”{编号}|@'+b+'|“显示对应记录和名称”',
+        c+'|J|终点错用前序动作|@'+a+'|保存成功后用编号打开详情页|@'+b+'|保存条目后返回编号',
+        c+'|L|@'+a+'|@'+b+'|“保存后必定自动打开详情页”',
+        c+'|J|自环|@'+a+'|保存成功后用编号打开详情页|@'+a+'|显示对应记录',
+        c+'|L|@'+a+'|@'+b+'|没有这段原文',
+        c+'|L|@'+a+'|@'+d+'|显示对应记录',
+        d+'|I|@'+a+'|编辑页|保存服务|保存|sync|看不见|传递',
+        c+'|L|@'+b+'|@'+a+'|显示对应记录'
+      ].join('\n')
+    }
+    if(g.name.startsWith('verify-links-')){
+      const items=assignments(g.prompt)
+      checked+=items.length
+      assert.equal(items.length,4)
+      assert.doesNotMatch(JSON.stringify(items),/错误动作|看不见的传递/)
+      return items.map((x,i)=>x.key+(i===3?'|N':'|Y')).join('\n')
+    }
+    return 'SKIP'
+  })
+  assert.equal(checked,4)
+  assert.deepEqual(report.handoffs!.selected.map(s=>s.kind),['L','I','J'])
+  const {knowledge:k,evidence:e}=await analyze(p,'B-links',candidates!)
+  assert.equal(k.relations.length,1)
+  assert.equal(k.interactions.length,1)
+  assert.equal(k.journeys.length,1)
+  assert.equal(k.journeys[0].steps.length,2)
+  assert.equal(k.journeys[0].start,'编辑页')
+  assert.equal(k.journeys[0].end,'显示对应记录和名称')
+  assert.deepEqual(k.journeys[0].steps[0].carry,['编号'])
+  assert.deepEqual(e.semantic?.flows[0].steps[1].needs,['编号'])
+  assert.doesNotMatch(JSON.stringify(k),/错误动作|看不见的传递|自环/)
+  assert.deepEqual(new Set(e.evidence.map(x=>x.repo)),new Set(['ui','api']))
+})
+
+test('查找跨仓同名符号只提供已读引文的未读位置，保留 CRLF 行号且不解锁源码',()=>{
+  const p=fixture()
+  p.sources.ui.files.set('edit.js','sendReceipt(value)\nuntouched(input)\n')
+  p.sources.api.files.set('main.py','first()\r\ndef sendReceipt(value): private_body()\r\nuntouched(input)')
+  const seen=new Map([['F1',new Map([[1,'sendReceipt(value)']])]])
+  const lines=['保存后交给回调，尚未核实接收方 F1:1','未知交接 F1:2']
+  const text=handoffHints(p,noteIndex(p).files,seen,lines)
+  assert.match(text,/正文 1 → sendReceipt F2 第 2 行/)
+  assert.doesNotMatch(text,/private_body|untouched|F2:2/)
+  assert.equal(seen.has('F2'),false)
+  seen.set('F2',new Map([[2,'def sendReceipt(value): private_body()']]))
+  assert.equal(handoffHints(p,noteIndex(p).files,seen,lines),'')
+})
+
+test('交接线索只参加启用后的复查，不改变前三批原稿，也不授予未读位置的引证权限',async()=>{
+  const p=fixture(),reading=inlineReading(p)
+  let lookups=0
+  const prefix:string[]=[],review:string[]=[]
+  const followups=(lines:string[])=>{
+    lookups++
+    assert.equal(lines.length,3)
+    return '\n正文 2 → saved F7 第 12 行附近'
+  }
+  for(const rounds of [0,1]){
+    let i=0
+    const doc=await author({...reading,followups},async q=>{
+      if(q.phase==='review')review.push(q.prompt)
+      else prefix.push(q.prompt)
+      return texts[i++]
+    },rounds)
+    assert.deepEqual(doc.revisions[0].lines,texts.slice(1,4))
+  }
+  assert.equal(lookups,1)
+  assert.deepEqual(prefix.slice(0,4),prefix.slice(4))
+  assert.doesNotMatch(prefix.join('\n'),/saved F7/)
+  assert.match(review[0],/saved F7 第 12 行附近/)
+  assert.equal(reading.visible('F7:12'),false)
+})
+
+test('跨功能关系复核忽略重复、漏答和越组的确认，已核实的动作仍可独立入库',async()=>{
+  const p=fixture(),rev={round:0,edits:0,lines:[
+    '成员保存条目，保存后可凭编号查看 F1:1 F2:1',
+    '按编号显示名称 F1:2 F2:2']}
+  const [a,b]=[1,2].map(addresses(rev).key)
+  const {report,candidates}=await projectDocument(p,{...inlineReading(p),binding:true},rev,async g=>{
+    if(g.name.startsWith('map-'))return [
+      a+'|A|目录|保存|成员|条目|编号|编辑页|已填写|提交',
+      b+'|A|目录|查看|成员|条目|编号|详情页|已有编号|查询'].join('\n')
+    if(g.name.startsWith('ownership-'))return acceptOwners(g)!
+    if(g.name.startsWith('handoffs-'))return [
+      a+'|L|@'+a+'|@'+b+'|保存后可凭编号查看',
+      a+'|J|保存后查看|@'+a+'|保存后可凭编号查看|@'+b+'|显示名称'].join('\n')
+    if(g.name.startsWith('verify-links-')){
+      const [x]=assignments(g.prompt)
+      return [x.key+'|Y',x.key+'|Y','outside|Y'].join('\n')
+    }
+    return 'SKIP'
+  })
+  assert.equal(report.handoffs!.grounded,2)
+  assert.equal(report.handoffs!.confirmed,0)
+  assert.deepEqual(report.indexed,[1,2])
+  const {knowledge:k}=await analyze(p,'B-no-links',candidates!)
+  assert.equal(k.behaviors.length,2)
+  assert.equal(k.journeys.length+k.relations.length,0)
+})
+
+test('接口返回值允许独立原句，但必须逐字唯一、有源码重合并同时通过核对',async()=>{
+  for(const mode of ['overlap','unrelated','ambiguous']){
+    const project=fixture()
+    const reply='保存服务返回写入的条目编号'
+    const lines=['编辑页向保存服务提交名称 F1:1 F2:1','保存接口的结果为'+reply+' '+(mode==='unrelated'?'F2:2':'F2:1-2')]
+    if(mode==='ambiguous')lines.push('另一个页面也显示'+reply+' F2:1')
+    const revision={round:0,edits:0,lines},key=addresses(revision).key
+    const {report,candidates}=await projectDocument(project,{...inlineReading(project),binding:true},revision,async g=>{
+      if(g.name.startsWith('map-'))return [key(1)+'|A|编辑|保存条目|成员|条目|名称|编辑页|已填写|提交名称',
+        ...lines.slice(1).map((_,i)=>key(i+2)+'|R|保存|编辑页|请求成功')].join('\n')
+      if(g.name.startsWith('ownership-'))return acceptOwners(g)!
+      if(g.name.startsWith('handoffs-'))return [
+        key(1)+'|I|@'+key(1)+'|编辑页|保存服务|保存条目|unknown|提交名称|“'+reply+'”',
+        key(1)+'|I|@'+key(1)+'|编辑页|保存服务|保存条目|unknown|提交名称|捏造的结果'
+      ].join('\n')
+      if(g.name.startsWith('verify-links-')){
+        assert.equal(mode,'overlap')
+        const items=assignments(g.prompt)
+        assert.equal(items.length,1)
+        assert.equal(items[0].source.length,2)
+        return items[0].key+'|Y'
+      }
+      return 'SKIP'
+    })
+    const {knowledge}=await analyze(project,'B-'+mode,candidates!)
+    const ok=mode==='overlap'
+    assert.equal(knowledge.interactions.length,ok?1:0)
+    if(ok){
+      assert.deepEqual(report.handoffs!.selected[0].origins,[1,2])
+      assert.equal(knowledge.interactions[0].result,reply)
+      assert.ok(report.accepted.find(r=>r.type==='I')!.refs.includes('F2:1-2'))
+    }
+  }
+})
+
+test('整批未提旅程时只补查一次，按相交引文隔离动作，不重复审议已有关系',async()=>{
+  for(const mode of ['ok','unconfirmed','disjoint','proposed','legacy']){
+    const project=fixture(),revision={round:0,edits:0,lines:[
+      '在编辑页输入名称并保存条目，返回编号 F1:1 F2:1',
+      '成员到详情页用编号打开条目，显示对应名称 F1:2 F2:2',
+      '保存成功后用编号打开详情页，显示对应名称 '+(mode==='disjoint'?'F1:1 F2:1':'F1:1-2 F2:1-2'),
+      '成员从设置页查看配置，显示配置名称 F3:1']}
+    const [a,b,c,d]=[1,2,3,4].map(addresses(revision).key)
+    const journey=c+'|J|回查已保存条目|@'+a+'|保存成功后用编号打开详情页{编号}|@'+b+'|显示对应名称'
+    let focused=0,normal=0,verified=0
+    const {report,candidates}=await projectDocument(project,
+      {...inlineReading(project),binding:true,focusJourneys:mode!=='legacy'},revision,async g=>{
+        if(g.name.startsWith('map-'))return [
+          a+'|A|目录|保存|成员|条目|编号|编辑页|已填写|提交',
+          b+'|A|目录|查看|成员|条目|编号|详情页|已保存|查询',
+          c+'|R|保存后回查|详情页|保存成功',
+          d+'|A|设置|查看配置|成员|配置|名称|设置页|已进入|查看'].join('\n')
+        if(g.name.startsWith('ownership-'))return acceptOwners(g)!
+        if(g.name.startsWith('handoffs-'))return c+'|L|@'+a+'|@'+b+'|保存成功后用编号打开详情页'+
+          (mode==='proposed'?'\n'+journey:'')
+        if(g.name.startsWith('verify-links-')){
+          normal++
+          return assignments(g.prompt).map((item,i)=>item.key+(i?'|N':'|Y')).join('\n')
+        }
+        if(g.name.startsWith('journeys-')){
+          focused++
+          assert.ok(g.prompt.includes('@'+a)&&g.prompt.includes('@'+b))
+          assert.ok(!g.prompt.includes('@'+d)&&!g.prompt.includes('查看配置'))
+          return [journey,journey.replace('@'+a,'@'+d),journey.replace('显示对应名称','编造结果'),
+            c+'|L|@'+b+'|@'+a+'|显示对应名称'].join('\n')
+        }
+        if(g.name.startsWith('verify-journeys-')){
+          verified++
+          const checks=assignments(g.prompt)
+          assert.equal(checks.length,1)
+          return mode==='unconfirmed'?'k1|Y':checks[0].key+'|Y'
+        }
+        return 'SKIP'
+      })
+    assert.equal(normal,1)
+    assert.equal(focused,['ok','unconfirmed'].includes(mode)?1:0)
+    assert.equal(verified,focused)
+    assert.deepEqual(report.handoffs?.selected.map(x=>x.kind),mode==='ok'?['L','J']:['L'])
+    const {knowledge}=await analyze(project,'B-separate',candidates!)
+    assert.equal(knowledge.relations.length,1)
+    assert.equal(knowledge.journeys.length,mode==='ok'?1:0)
+  }
 })

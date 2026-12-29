@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { ensure, now, find, UserError, errorMessage } from './util.ts';
 import { selectModel } from './models.ts';
 import { settings as validateSettings, taskSources, withAdapters } from './repositories.ts';
-import { promptVersion } from './agent.ts';
+import { bindingPromptVersion,finalPromptVersion,handoffPromptVersion,indexPromptVersion,legacyPromptVersion,promptVersion,scopedPromptVersion } from './agent.ts';
 import { recoverProgress,type Segment } from './checkpoints.ts';
 
 type Access={roots:string[];grants:string[]};
@@ -117,9 +117,22 @@ export class Jobs {
   }
   retry(job:Job,resume=true) {
     ensure(['failed','interrupted','cancelled'].includes(job.status),'只有失败、中断或取消的任务能直接重试');
+    if(job.input.comparison&&!resume)return this.compareDrafts(find(this.db.state.jobs,job.input.comparison.source,'原任务'));
     const lib=this.db.library(job.library);
     if(resume)recoverProgress(this.db.dir(lib),job);
     ensure(!(resume&&job.rejectedMapping&&!job.checkpoint),'正文没有可用引证，请选择从头解析原快照',409);
+    return this.enqueue(lib,this.currentInput(job),job,resume);
+  }
+  compareDrafts(source:Job) {
+    const lib=this.db.library(source.library),build=source.buildIds?.at(-1);
+    ensure(source.status==='done'&&!source.input.comparison&&source.authorEnd&&source.reviewEdits&&source.reviewEdits.some(Boolean)&&build,
+      '原任务没有待生成的复查对比',409);
+    const existing=this.db.state.jobs.find(j=>j.input.comparison?.source===source.id&&(busy(j)||j.status==='done'));
+    if(existing)return {id:existing.id};
+    const comparison={source:source.id,build,edits:source.reviewEdits};
+    return this.enqueue(lib,{...this.currentInput(source),comparison},{...source,checkpoint:source.authorEnd},true);
+  }
+  private currentInput(job:Job) {
     let input=job.input;
     const model=selectModel(this.db.state,input.settings);
     const old=input.model;
@@ -131,7 +144,7 @@ export class Jobs {
         '模型连接已更新，请重新检查',409);
       input={...input,model:{...model}};
     }
-    return this.enqueue(lib,input,job,resume);
+    return input;
   }
   private history(job:Job) {
     const segments:Segment[]=[];
@@ -146,7 +159,9 @@ export class Jobs {
       // A rejected conversion can roll back across an earlier interruption.
       // Never bring its rejected suffix back on a subsequent retry.
       through=Math.min(through,job.resumeAt);
-      if(through>(parent.resumeAt??0))segments.unshift({id:parent.id,through});
+      // An interrupted attempt may have recorded a split before saving its
+      // first child, without advancing the number of completed turns.
+      if(through>=(parent.resumeAt??0))segments.unshift({id:parent.id,through});
       job=parent;
     }
     return segments;
@@ -154,7 +169,7 @@ export class Jobs {
   verify(input:JobInput,lib:Library) {
     const model=selectModel(this.db.state,input.settings);
     ensure(!model || (model.id===input.model?.id && model.revision===input.model.revision &&
-      input.promptVersion===promptVersion),'模型连接或解析策略已更新，请重新检查',409);
+      [promptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion].includes(input.promptVersion??'')),'模型连接或解析策略已更新，请重新检查',409);
     ensure(!model || !lib.settings.localOnly || model.local,'本库现仅允许使用本机模型');
   }
   enqueue(lib:Library,input:JobInput,prior?:Job,resume=false) {
@@ -166,8 +181,15 @@ export class Jobs {
     const job:Job={id,stage:'',library:lib.id,createdAt:now(),status:'queued',calls:0,tokens:null,events:[],input,
       retryOf:prior?.id,...checkpoint&&{resumeAt:checkpoint.turns,checkpoint}};
     record(job,'等待解析');
+    const source=input.comparison&&find(this.db.state.jobs,input.comparison.source,'原任务');
+    const previous=source?.comparisonId;
+    if(source)source.comparisonId=id;
     this.db.state.jobs.unshift(job);
-    try { this.persist(); } catch(error) { this.db.state.jobs.shift(); throw error; }
+    try { this.persist(); } catch(error) {
+      this.db.state.jobs.shift();
+      if(source)source.comparisonId=previous;
+      throw error;
+    }
     this.pump();
     return {id};
   }
@@ -199,7 +221,7 @@ export class Jobs {
     }
     let wake=Infinity;
     const job=jobs.findLast(j=>{
-      if(j.status!=='queued'||j.input.model&&this.db.models.probeFull(j.input.model))return false;
+      if(j.status!=='queued'||j.input.model&&this.db.models.probesBlock(j.input.model,j.input.settings.parallel))return false;
       const until=limits.get(j.input.model?.id??'');
       if(!until)return true;
       wake=Math.min(wake,until);
@@ -257,8 +279,13 @@ export class Jobs {
       job.reused=reused||lib.versions.some(v=>v.id===versions.at(-1)?.id);
       job.buildIds=versions.map(v=>v.id);
       job.reviews=reviews;
+      const terminal=lib.versions.findIndex(v=>v.id===input.comparison?.build);
       for(const v of versions){
-        if(!lib.versions.some(old=>old.id===v.id))lib.versions.unshift({...v,jobId:id});
+        if(lib.versions.some(old=>old.id===v.id))continue;
+        // A late comparison must not displace a newer draft or look like
+        // fresh work after the original final version has been published.
+        if(terminal>=0)lib.versions.splice(terminal+1,0,{...v,createdAt:lib.versions[terminal].createdAt,jobId:id});
+        else lib.versions.unshift({...v,jobId:id});
       }
       lib.updatedAt=now();
       finish(job,'done','解析完成');

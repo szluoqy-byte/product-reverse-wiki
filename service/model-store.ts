@@ -134,15 +134,18 @@ export class ModelStore {
     return {...result,testReceipt:this.receipt(config,access)}
   }
 
-  probeFull(model:Model){
-    return (this.probes.get(model.id)??0)>=model.parallel
+  // Reserve the worker's maximum number of simultaneous requests before
+  // launching it. A probe runs in this thread, outside the worker's queue.
+  probesBlock(model:Model,parallel:number){
+    return (this.probes.get(model.id)??0)+Math.min(model.parallel,parallel)>model.parallel
   }
 
   async test(model:Model,stream=!!model.stream){
     ensure(model.enabled,'请先启用此连接')
-    const running=this.db.state.jobs.some(j=>j.status==='running'&&j.input.model?.id===model.id)
+    const running=this.db.state.jobs.find(j=>j.status==='running'&&j.input.model?.id===model.id)
     const count=this.probes.get(model.id)??0
-    ensure(count+Number(running)<model.parallel,'该模型已达到并发上限，请稍后再测试',429)
+    const reserved=running?Math.min(running.input.settings.parallel,model.parallel):0
+    ensure(count+reserved<model.parallel,'该模型已达到并发上限，请稍后再测试',429)
     const access=this.access(model)
     const config={...model,stream}
     const alternate=stream!==!!model.stream

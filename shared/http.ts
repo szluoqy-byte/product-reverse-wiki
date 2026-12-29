@@ -11,7 +11,7 @@ export const routes = {
   publish: 'libraries/:id/publish', compare: 'libraries/:id/compare',
   saveModel: 'models', model: 'models/:id', testNew: 'models/test', test: 'models/:id/test',
   default: 'models/:id/default', remove: 'models/:id/remove',
-  job: 'jobs/:id', cancel: 'jobs/:id/cancel', retry: 'jobs/:id/retry'
+  job: 'jobs/:id', cancel: 'jobs/:id/cancel', retry: 'jobs/:id/retry', history:'jobs/:id/history'
 } as const
 export type Route = keyof typeof routes
 export type ReadRoute = 'workspace' | 'guide' | 'job' | 'model'
@@ -30,5 +30,5 @@ export interface Responses {
   refs: {path: string; refs: string[]; pins: {ref: string; commit: string}[]}; tree: Tree
   create: Library; edit: Library; check: Check; run: Id; publish: Library; compare: Comparison
   saveModel: Model; model: ModelDetail; test: ConnectionTest; testNew: ConnectionTest; default: Ok; remove: Ok
-  job: Job; cancel: Ok; retry: Id
+  job: Job; cancel: Ok; retry: Id; history: Id
 }

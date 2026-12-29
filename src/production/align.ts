@@ -1,3 +1,4 @@
+import {Batches} from './batches.ts'
 import {businessText,linkAnnotations} from './linker.ts'
 import {narrative,type Kind,type Proposal} from './mapping.ts'
 import {nonemptyLines,type DocumentRevision,type Generate} from './author.ts'
@@ -58,6 +59,7 @@ export async function alignColumns(revision:DocumentRevision,proposals:Proposal[
     pending.push({n,body,proposal,steps,message:n+' '+message+'\n原句 '+body})
   }
   const changes=new Map<number,Proposal>()
+  const requests=new Batches<Map<number,Request>>()
   for(let i=0;i<pending.length;){
     const batch=new Map<number,Request>()
     let text=''
@@ -68,7 +70,9 @@ export async function alignColumns(revision:DocumentRevision,proposals:Proposal[
       batch.set(r.n,r)
       i++
     }
-    const raw=await generate({phase:'map',name:'align-'+revision.round+'-'+[...batch.keys()][0],prompt:instructions+'\n'+text,target:2600})
+    requests.add(batch,{name:'align-'+revision.round+'-'+[...batch.keys()][0],prompt:instructions+'\n'+text,target:2600})
+  }
+  for(const {item:batch,raw} of await requests.run(generate)){
     const grouped=Map.groupBy(nonemptyLines(raw).map(v=>v.split('|').map(s=>s.trim())),fields=>fields[0])
     for(const [n,r] of batch){
       const options=grouped.get(String(n))

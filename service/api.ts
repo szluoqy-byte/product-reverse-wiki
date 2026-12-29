@@ -109,4 +109,5 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
   app.get<Params>(path('job'),(req):Responses['job']=>job(req.params.id));
   post('cancel',async(_,id)=>{await db.jobs.cancel(job(id));return {ok:true};});
   post('retry',({resume},id)=>db.jobs.retry(job(id),resume));
+  post('history',(_,id)=>db.jobs.compareDrafts(job(id)));
 }
