@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import type {Check,JobInput,Model,Source,Version} from '../shared/domain.ts'
-import {duration,taskProgress} from '../web/src/task-progress.ts'
+import {completedStage,duration,taskProgress} from '../web/src/task-progress.ts'
 import {scopeFilter} from '../shared/scope.ts'
 import {busy,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
 
@@ -10,10 +10,13 @@ const agent={mode:'agent',modelId:'',localOnly:false} as const
 const model:Model={id:'a',name:'A',model:'local',endpoint:'http://localhost',local:true,enabled:true,
   revision:1,hasKey:false,parallel:2,timeout:300,testedAt:'2026-07-01'}
 const info={defaultModel:model.id,models:[model]}
+const taskInput=(rounds:number):JobInput=>({
+  config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
+  settings:{...agent,rounds,parallel:1,maxCalls:null},model,promptVersion:null
+})
 
 test('进度按解析方式、复查轮数、续跑和对比任务区分实际阶段',()=>{
-  const input:JobInput={config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
-    settings:{...agent,rounds:0,parallel:1,maxCalls:null},model,promptVersion:null}
+  const input=taskInput(0)
   const job={input,events:[],stage:'等待解析',status:'queued' as const}
   assert.deepEqual(taskProgress(job),{phases:['snapshot','plan','write','map','validate'],index:-1,phase:undefined,completed:0})
   input.settings.rounds=3
@@ -31,8 +34,7 @@ test('进度按解析方式、复查轮数、续跑和对比任务区分实际�
 })
 
 test('历史失败记录只推断最后阶段，列表区分正文批次、复查上限和当前转换步骤',()=>{
-  const input:JobInput={config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
-    settings:{...agent,rounds:2,parallel:1,maxCalls:null},model,promptVersion:null}
+  const input=taskInput(2)
   const events=['核对代码快照','转换知识结构（map-0-1） · 重试','解析失败'].map(stage=>({stage,at:''}))
   const old=taskProgress({input,status:'failed',stage:'解析失败',events})
   assert.equal(old.phase,'map')
@@ -43,6 +45,35 @@ test('历史失败记录只推断最后阶段，列表区分正文批次、复�
   assert.equal(jobOutcome({...job,phase:'map',conversion:{document:1,documents:1,step:'ownership',
     steps:['extract','ownership'],batches:{extract:{completed:8,total:8},ownership:{completed:1,total:2}}}}),
     '转换知识结构 · 核对条目归属 1 / 2 批')
+})
+
+test('回看归纳沿用阶段起止时间，不受重试、转换推进或任务结束影响',()=>{
+  const input=taskInput(2)
+  const events=['自主发现与规划','归纳产品知识','归纳产品知识（part-2） · 重试','归纳产品知识','自主复查正文','转换知识结构']
+    .map((stage,i)=>({stage,at:new Date(i*1000).toISOString()}))
+  const job={input,events,status:'running',phase:'map',stage:'转换知识结构'} as const
+  const writing={phase:'write',start:events[1].at,end:events[4].at}
+  assert.deepEqual(completedStage(job,'write'),writing)
+  assert.equal(taskProgress(job).phase,'map')
+  for(const key of [null,'map','validate','static','restore','unknown'])assert.equal(completedStage(job,key),undefined)
+  const validate={stage:'校验页面与证据',at:new Date(8000).toISOString()}
+  const ended={...job,phase:'validate' as const,status:'done' as const,events:[...events,validate],endedAt:new Date(9000).toISOString()}
+  assert.deepEqual(completedStage(ended,'write'),writing)
+  assert.deepEqual(completedStage(ended,'map'),{phase:'map',start:events[5].at,end:validate.at})
+  assert.deepEqual(completedStage(ended,'validate'),{phase:'validate',start:validate.at,end:ended.endedAt})
+})
+
+test('中断和断点恢复任务只开放已完成的阶段，跳过的阶段不编造用时',()=>{
+  const input=taskInput(0)
+  const events=['核对代码快照','恢复原快照与读码证据','已恢复 5 次模型结果','转换知识结构','服务中断']
+    .map((stage,i)=>({stage,at:new Date(i*1000).toISOString()}))
+  const job={input,events,status:'interrupted',stage:'服务中断',resumeAt:5} as const
+  assert.deepEqual(completedStage(job,'write'),{phase:'write'})
+  assert.deepEqual(completedStage(job,'restore'),{phase:'restore',start:events[1].at,end:events[3].at})
+  for(const key of ['review','map','validate'])assert.equal(completedStage(job,key),undefined)
+  assert.equal(completedStage({...job,events:[],status:'queued',stage:'等待解析'},'snapshot'),undefined)
+  input.comparison={source:'source',build:'final',edits:[1,0]}
+  assert.equal(completedStage(job,'write'),undefined)
 })
 
 test('任务只能进入允许范围的父目录，不能全选父目录或被排除的子树',()=>{

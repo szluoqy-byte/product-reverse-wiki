@@ -6,6 +6,7 @@
 .task-meta>*+* {padding-left:.8rem;border-left:1px solid var(--line)}
 .phase-panel {container-type:inline-size}
 .phase-head {font-size:.92rem;color:var(--muted);row-gap:.25rem}
+.phase-hint {padding-left:.8rem;border-left:1px solid var(--line);font-size:.87rem}
 .task-elapsed {display:inline-flex;align-items:center;gap:.36rem}
 .cancel-task.text {color:var(--muted);font-weight:500;min-height:2rem;position:relative;padding-left:.92rem}
 .cancel-task:before {content:"";position:absolute;inset:.42rem auto .42rem 0;border-left:1px solid var(--line)}
@@ -16,18 +17,25 @@
 .phase-rail li:not(:last-child) {flex:1 0 auto}
 .phase-rail li:not(:last-child):after {content:"";flex:1;height:2px;background:var(--line);margin-top:.85rem}
 .phase-rail li.past:after {background:#a2d5c9}
+.phase-rail .phase-node {display:flex;gap:inherit;align-items:inherit;flex-direction:inherit;text-align:inherit;
+  min-width:0;min-height:0;white-space:normal;padding:.38rem .28rem;margin:-.38rem -.28rem;
+  border:0;border-radius:var(--r);background:none;line-height:inherit}
+.phase-rail button.phase-node:not([aria-expanded=true]):hover {background:var(--subtle);box-shadow:0 0 0 1px var(--line)}
+.phase-rail button.phase-node:hover strong {text-decoration:underline;text-underline-offset:3px}
+.phase-rail button.phase-node[aria-expanded=true] {background:#effaf6;box-shadow:0 0 0 1px #78bca9}
+.phase-rail button.phase-node[aria-expanded=true] :is(strong,small) {color:#10634e}
 .phase-rail strong {font-size:.98rem;line-height:1.7rem;display:block}
 .phase-rail small {margin-top:.18rem;font-size:.86rem}
 .step-mark {display:inline-grid;place-items:center;width:1.72rem;aspect-ratio:1;flex:none;border-radius:50%;
   color:var(--sub);background:var(--subtle);border:1px solid var(--line);font-size:.88rem;font-weight:600}
 .step-mark svg {width:1.1em;height:1.1em;stroke-width:2.7}
-.past>.step-mark {background:#e1f5ef;color:#13715c;border-color:transparent}
-.current>.step-mark {color:white;background:var(--accent);border-color:transparent}
+.past>.step-mark,.phase-rail .past .step-mark {background:#e1f5ef;color:#13715c;border-color:transparent}
+.current>.step-mark,.phase-rail .current .step-mark {color:white;background:var(--accent);border-color:transparent}
 .phase-rail .current .step-mark {box-shadow:0 0 0 4px var(--tint)}
 .phase-rail .future strong {color:var(--sub);font-weight:500}
 .phase-rail .current :is(strong,small),.execution-steps .current {color:var(--dark)}
 .phase-rail .stopped :is(strong,small),.execution-steps .stopped {color:var(--red)}
-.stopped>.step-mark {background:#feeceb;color:var(--red);border-color:transparent}
+.stopped>.step-mark,.phase-rail .stopped .step-mark {background:#feeceb;color:var(--red);border-color:transparent}
 .task-columns {display:grid;align-items:start;grid-template-columns:minmax(0,1fr) clamp(19.5rem,26vw,25rem);
   margin-top:var(--space);gap:var(--space)}
 .task-main {display:grid;gap:var(--space);grid-template-columns:minmax(0,1fr)}
@@ -35,6 +43,17 @@
 .step-heading>small,.step-heading>strong {color:var(--dark);font-weight:600;font-size:.94rem}
 .stage-detail .alert {margin:0}
 .stage-detail .alert+.step-heading {margin-top:1rem}
+.phase-context {margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:.9rem;gap:.48rem}
+.phase-context button {gap:.36rem;font-size:.94rem;min-height:2rem}
+.phase-targets {display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+.phase-targets dt {color:var(--muted);font-size:.9rem}
+.phase-targets dd {font-weight:600;margin-top:.26rem}
+.past-detail .facts {grid-template-columns:1fr}
+.past-detail .facts>div {display:flex;gap:.7rem;justify-content:space-between;overflow-wrap:anywhere}
+.past-detail .alert {margin-top:1rem}
+.live-stage {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.live-stage svg,.live-stage span {color:var(--dark)}
 .execution-steps {margin:1rem -.56rem 0}
 .execution-steps li {display:flex;align-items:center;gap:.78rem;min-height:2.98rem;padding:.52rem .64rem;border-radius:var(--r)}
 .execution-steps .step-mark {width:1.48rem;font-size:.81rem}
@@ -128,7 +147,10 @@
 @media(max-width:560px) {
   .task-detail .task-meta {font-size:.84rem;column-gap:.48rem}
   .task-meta>*+* {padding-left:.48rem}
-  .phase-head>.inline {justify-content:space-between;width:100%}
+  .phase-head>.inline {justify-content:space-between;width:100%;row-gap:.45rem}
+  .phase-hint {width:100%;padding:0;border:0}
+  .phase-context .inline {gap:.38rem .6rem;flex-wrap:wrap}
+  .phase-context button {margin-left:auto}
   .cancel-task:before {display:none}
   .task-disclosure .events li {flex-wrap:wrap}
   .task-disclosure .events li time {margin:0}

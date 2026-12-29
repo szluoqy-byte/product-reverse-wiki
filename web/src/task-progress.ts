@@ -15,7 +15,10 @@ const historical:Record<string,TaskPhase>={
   '核对代码快照':'snapshot','恢复原快照与读码证据':'restore','静态提取入口与规则':'static',
   '自主发现与规划':'plan','归纳产品知识':'write','自主复查正文':'review','转换知识结构':'map','校验页面与证据':'validate'
 }
-export function taskProgress(job:Pick<Job,'input'|'events'|'status'|'stage'|'phase'|'resumeAt'>){
+const lookup=(stage:string)=>historical[stage.split(/[（ ·]/)[0]]
+type JobProgress=Pick<Job,'input'|'events'|'status'|'stage'|'phase'|'resumeAt'>
+
+export function taskProgress(job:JobProgress){
   const {settings,comparison}=job.input
   const phases:TaskPhase[]=['snapshot']
   if(job.resumeAt||comparison)phases.push('restore')
@@ -28,10 +31,30 @@ export function taskProgress(job:Pick<Job,'input'|'events'|'status'|'stage'|'pha
     phases.push('map')
   }
   phases.push('validate')
-  const lookup=(stage:string)=>historical[stage.split(/[（ ·]/)[0]]
   const last=job.phase??lookup(job.stage)??job.events.map(e=>lookup(e.stage)).findLast(Boolean)
   const index=job.status==='done'?phases.length:phases.indexOf(last)
   return {phases,index,phase:phases[index] as TaskPhase|undefined,completed:Math.max(0,index)}
+}
+
+export type StageRecord={phase:TaskPhase;start?:string;end?:string}
+
+// The displayed phase can stay fixed while the worker moves on. A retry
+// within a phase is not the end of that phase. Restored work may have no
+// event of its own, so never substitute the start time of the whole task.
+export function completedStage(job:JobProgress&Pick<Job,'endedAt'>,requested:string|null):StageRecord|undefined {
+  if(!requested)return
+  const {phases,completed}=taskProgress(job)
+  const phase=phases.slice(0,completed).find(p=>p===requested)
+  if(!phase)return
+  const first=job.events.findIndex(e=>lookup(e.stage)===phase)
+  if(first===-1)return {phase}
+  const next=job.events.find((event,i)=>{
+    if(i<=first)return false
+    const other=lookup(event.stage)
+    return other&&other!==phase
+  })
+  const end=next?.at??(phase==='validate'&&job.status==='done'?job.endedAt:undefined)
+  return {phase,start:job.events[first].at,end}
 }
 
 export function duration(ms:number){

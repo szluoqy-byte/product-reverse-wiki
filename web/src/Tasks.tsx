@@ -1,12 +1,12 @@
-import type {Job,Id,Library} from '../../shared/domain'
-import {useEffect, useState} from 'react'
+import type {Job,Id,Library,TaskPhase} from '../../shared/domain'
+import {useEffect, useRef, useState} from 'react'
 import {useLocation} from 'react-router'
 import {ArrowLeft, CircleCheck, Layers, LibraryBig, Plus, RefreshCcw, Search} from 'lucide-react'
 import {Actions, Alert, api, busy, Dialog, Empty, JobStatus, libUrl, Link, modes, ReaderLink, requestLimit, setupUrl, short, Spinner, Tabs, time, useAction, useApp, useListParams, usePage} from './core'
 import {jobOutcome} from './workflow'
 import {Snapshot} from './Snapshot'
-import {ExecutionLog,PhaseRail,StageDetail} from './TaskProgress'
-import {phaseNames,taskProgress} from './task-progress'
+import {ExecutionLog,PastStage,PhaseRail,StageDetail} from './TaskProgress'
+import {completedStage,phaseNames,taskProgress} from './task-progress'
 import './task-detail.css'
 
 const taskUrl=(job:Id)=>'/tasks/'+job.id
@@ -70,6 +70,8 @@ export function Tasks({lib}:{lib?:Library}) {
 export function Task({id}:Id) {
   const {info,mutate,go}=useApp()
   const {state}=useLocation()
+  const {params,update}=useListParams()
+  const selectedButton=useRef<HTMLButtonElement>(null)
   const [job,setJob]=useState<Job|null>(null)
   const [dialog,setDialog]=useState<'cancel'|'retry'|'history'|null>(null)
   const [restart,setRestart]=useState(false)
@@ -118,8 +120,29 @@ export function Task({id}:Id) {
   const canRetry=!busy(job)&&!finished&&!lib.archived&&!active
   const queued=job.status==='queued'&&!job.startedAt
   const {phase}=taskProgress(job)
+  const record=completedStage(job,params.get('phase'))
+  const selectPhase=(phase?:TaskPhase)=>{
+    if(!phase)selectedButton.current?.focus({preventScroll:true})
+    update({phase:phase??''})
+  }
   const cancelled=job.status==='cancelled'
   const returning=job.retryOf||comparison?.source
+  const reviewContent=finished&&(deferred||!!job.reviews?.length||!!job.buildIds&&job.buildIds.length>1)&&<>
+    {deferred?<>{job.reviewEdits?.map((n,i)=><p key={i} className="subtle">第 {i+1} 轮 · {n?'修订 '+n+' 条记录':'未提出新修订'}</p>)}
+      {job.comparisonId?<Link to={taskUrl({id:job.comparisonId})}>查看复查对比任务</Link>:
+        !lib.archived&&<button onClick={()=>setDialog('history')}>生成复查对比</button>}</>:
+      job.reviews?.map(r=><p key={r.round} className="subtle">第 {r.round} 轮 · {r.edits?'修订 '+r.edits+' 条记录':'未提出新修订'}<br/>
+        复查线索减少 {r.cleared} 条，新增 {r.raised} 条，保留 {r.remaining} 条</p>)}
+    {job.buildIds&&job.buildIds.length>1&&<>
+      <h3>之前的构建</h3>
+      {job.buildIds.slice(0,-1).map((build,n)=>{
+        const previous=lib.versions.find(v=>v.id===build)
+        return previous&&<div key={build+n} className="split compact">
+          <span>{n?'复查 '+n:'首轮'} · {previous.counts.capabilities} 项功能 · {previous.counts.journeys} 条旅程</span>
+          <ReaderLink lib={lib} version={previous}/></div>
+      })}
+    </>}
+  </>
   return <div className="task-detail">
     <nav className="detail-nav split" aria-label="任务导航">
       <Link className="back" to={state?.from??'/tasks'}><ArrowLeft/>{state?.library?'返回库内解析记录':'返回解析任务'}</Link>
@@ -165,26 +188,15 @@ export function Task({id}:Id) {
         <button className="primary" onClick={()=>{setRestart(false);setDialog('retry')}}><RefreshCcw/>{retryTitle}</button>
       </div>}
     </section>}
-    <PhaseRail job={job} onCancel={()=>setDialog('cancel')}/>
+    <PhaseRail job={job} selected={record?.phase} selectedButton={selectedButton}
+      onSelect={selectPhase} onCancel={()=>setDialog('cancel')}/>
     <div className="task-columns">
-      <div className="task-main">
-        {!finished&&<StageDetail job={job}/>}
-        {finished&&(deferred||!!job.reviews?.length||!!job.buildIds&&job.buildIds.length>1)&&<section className="panel review-results">
+      <div className="task-main" id="phase-detail">
+        {record?<PastStage key={record.phase} job={job} record={record} version={v}
+          reviewContent={reviewContent} onReturn={()=>selectPhase()}/>:!finished&&<StageDetail job={job}/>}
+        {record?.phase!=='review'&&reviewContent&&<section className="panel review-results">
           <h2>复查结果</h2>
-          {deferred?<>{job.reviewEdits?.map((n,i)=><p key={i} className="subtle">第 {i+1} 轮 · {n?'修订 '+n+' 条记录':'未提出新修订'}</p>)}
-            {job.comparisonId?<Link to={taskUrl({id:job.comparisonId})}>查看复查对比任务</Link>:
-              !lib.archived&&<button onClick={()=>setDialog('history')}>生成复查对比</button>}</>:
-            job.reviews?.map(r=><p key={r.round} className="subtle">第 {r.round} 轮 · {r.edits?'修订 '+r.edits+' 条记录':'未提出新修订'}<br/>
-              复查线索减少 {r.cleared} 条，新增 {r.raised} 条，保留 {r.remaining} 条</p>)}
-          {job.buildIds&&job.buildIds.length>1&&<>
-            <h3>之前的构建</h3>
-            {job.buildIds.slice(0,-1).map((build,n)=>{
-              const previous=lib.versions.find(v=>v.id===build)
-              return previous&&<div key={build+n} className="split compact">
-                <span>{n?'复查 '+n:'首轮'} · {previous.counts.capabilities} 项功能 · {previous.counts.journeys} 条旅程</span>
-                <ReaderLink lib={lib} version={previous}/></div>
-            })}
-          </>}
+          {reviewContent}
         </section>}
         <ExecutionLog job={job}/>
       </div>

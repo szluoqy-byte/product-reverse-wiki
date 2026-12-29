@@ -1,8 +1,9 @@
-import type {Job,TaskPhase} from '../../shared/domain'
-import {useEffect,useState} from 'react'
-import {Check,Clock3,X} from 'lucide-react'
-import {Alert,busy,Link,Spinner,taskStatuses,time,useApp} from './core'
-import {duration,phaseNames,stepNames,taskProgress} from './task-progress'
+import type {Job,TaskPhase,Version} from '../../shared/domain'
+import {useEffect,useState,type ReactNode,type Ref} from 'react'
+import {Check,Clock3,Undo2,X} from 'lucide-react'
+import {Alert,busy,Link,Spinner,Status,taskStatuses,time,useApp} from './core'
+import {Snapshot} from './Snapshot'
+import {duration,phaseNames,stepNames,taskProgress,type StageRecord} from './task-progress'
 import {jobOutcome} from './workflow'
 
 type State='past'|'current'|'future'|'stopped'
@@ -50,12 +51,19 @@ function phaseStatus(job:Job,phase:TaskPhase,state:State){
   return '已完成'
 }
 
-export function PhaseRail({job,onCancel}:{job:Job;onCancel:()=>void}) {
+export function PhaseRail({job,selected,selectedButton,onSelect,onCancel}:{
+  job:Job;selected?:TaskPhase;selectedButton:Ref<HTMLButtonElement>;onSelect:(phase?:TaskPhase)=>void;onCancel:()=>void
+}) {
   const {phases,index,completed}=taskProgress(job)
   return <section className="panel phase-panel" aria-label="执行进度">
     <span className="sr-only" role="status">{taskStatuses[job.status]}{busy(job)&&'，'+jobOutcome(job)}</span>
     <div className="split phase-head">
-      <div className="inline"><h2>执行进度</h2><span>已完成 {completed} / {phases.length} 个阶段</span></div>
+      <div className="inline">
+        <h2>执行进度</h2><span>已完成 {completed} / {phases.length} 个阶段</span>
+        {completed>0&&<small className="phase-hint" aria-live="polite">
+          {selected?'正在回看「'+phaseNames[selected]+'」':'点击已完成阶段查看详情'}
+        </small>}
+      </div>
       <div className="inline">
         <Elapsed job={job}/>
         {busy(job)&&<button className="text cancel-task" onClick={onCancel}>{job.status==='queued'&&!job.startedAt?'取消排队':'取消任务'}</button>}
@@ -63,9 +71,19 @@ export function PhaseRail({job,onCancel}:{job:Job;onCancel:()=>void}) {
     </div>
     <ol className="phase-rail">{phases.map((phase,i)=>{
       const state=stateOf(job,i,index)
-      return <li key={phase} className={state} aria-current={state==='current'?'step':undefined}>
+      const pressed=phase===selected
+      const target=state==='past'&&!pressed?phase:undefined
+      const label=<>
         <Marker value={i+1} state={state}/>
         <span><strong>{phaseNames[phase]}</strong><small>{phaseStatus(job,phase,state)}</small></span>
+      </>
+      return <li key={phase} className={state} aria-current={state==='current'?'step':undefined}>
+        {state==='past'||(selected&&i===index)?
+          <button type="button" ref={pressed?selectedButton:undefined} className="phase-node" aria-controls="phase-detail"
+            aria-expanded={state==='past'?pressed:undefined}
+            title={target?'查看「'+phaseNames[phase]+'」详情':pressed?'收起阶段详情':'返回任务进度'}
+            onClick={()=>onSelect(target)}>{label}</button>:
+          <span className="phase-node">{label}</span>}
       </li>
     })}</ol>
   </section>
@@ -109,12 +127,13 @@ function Writing({job,complete=false}:{job:Job;complete?:boolean}){
   const total=complete?job.writing!.lines.length:job.total!,completed=complete?total:job.completed??0
   const items=Array.from({length:total},(_,i)=>{
     const targets=job.writing?.targets[i],lines=job.writing?.lines[i]
-    const detail=[targets?targets+' 组目标':'',lines?'归纳 '+lines+' 行正文':''].filter(Boolean).join(' · ')
+    const detail=[targets?targets+' 组目标':'',lines===0?'无新增正文':lines?'归纳 '+lines+' 行正文':''].filter(Boolean).join(' · ')
     return {label:'第 '+(i+1)+' 批',detail}
   })
   return <>
     <div className="split step-heading">
-      <h2>归纳产品知识</h2>{complete?<small>共 {total} 批</small>:<BatchMeter label="归纳产品知识" completed={completed} total={total}/>}
+      <h2>归纳产品知识</h2>{complete?<small>共 {total} 批 · {job.writing!.lines.reduce((a,b)=>a+b,0).toLocaleString()} 行正文</small>:
+        <BatchMeter label="归纳产品知识" completed={completed} total={total}/>}
     </div>
     <Steps job={job} items={items} current={completed}/>
   </>
@@ -160,6 +179,70 @@ export function StageDetail({job}:{job:Job}){
       </>)}
     {busy(job)&&!job.retryAt&&<p className="background-hint">{phase==='map'&&job.conversion?
       '各步的批次数随处理结果更新。关闭页面后任务仍会继续。':'关闭页面后，任务仍会在后台执行。'}</p>}
+  </section>
+}
+
+function PhaseResult({job,phase,version,reviewContent}:{
+  job:Job;phase:TaskPhase;version?:Version;reviewContent:ReactNode
+}){
+  if(phase==='write'&&job.writing?.lines.length)return <Writing job={job} complete/>
+  if(phase==='map'&&job.conversion)return <Conversion job={job} complete/>
+  const heading=<h2>{phaseNames[phase]}</h2>
+  const {summary}=job.input
+  if(phase==='snapshot')return <>{heading}<Snapshot summary={summary}/></>
+  if(phase==='restore'&&job.restored)return <>{heading}
+    <p className="subtle">从原快照复用 {job.restored} 次模型结果，复用部分不计入本次请求用量。</p>
+  </>
+  if(phase==='plan'){
+    const targets=job.writing?.targets
+    if(targets?.some(Boolean))return <>
+      <div className="split step-heading">{heading}<small>共 {targets.reduce((a,b)=>a+b,0)} 组目标</small></div>
+      <dl className="phase-targets">{targets.map((n,i)=><div key={i}><dt>第 {i+1} 批</dt><dd>{n?n+' 组目标':'未单独列出'}</dd></div>)}</dl>
+    </>
+  }
+  if(phase==='review'){
+    const rounds=job.reviewEdits?.length?job.reviewEdits.map((edits,i)=>({round:i+1,edits})):job.reviews
+    if(rounds?.length)return <>
+      <div className="split step-heading">{heading}<small>实际 {rounds.length} 轮 · 上限 {job.input.settings.rounds} 轮</small></div>
+      {reviewContent||<Steps job={job} current={rounds.length} items={rounds.map(({round,edits})=>({
+        label:'第 '+round+' 轮',detail:edits?'修订 '+edits+' 条记录':'未提出新修订'
+      }))}/>}
+    </>
+    if(reviewContent)return <>{heading}{reviewContent}</>
+  }
+  if(phase==='static')return <>{heading}
+    <p className="subtle">已从 {summary.reports.length} 个仓库的 {summary.files.toLocaleString()} 个文件提取入口与规则。</p>
+    <dl className="facts">{summary.reports.map(r=><div key={r.key}>
+      <dt>{r.key}</dt><dd>{r.adapter==='angular'?'Angular':r.adapter==='openapi'?'OpenAPI':'源码'} · {r.selected} 个文件</dd>
+    </div>)}</dl>
+  </>
+  if(phase==='validate')return <>{heading}
+    <p className="subtle">生成的页面与代码证据已通过校验。{version&&Number.isFinite(version.cited)&&
+      <>本次产出包含 {version.counts.capabilities} 项功能，引用 {version.cited} 个文件。</>}</p>
+  </>
+  return <>{heading}<p className="subtle">本次任务没有保存该阶段的详细数据。</p></>
+}
+
+export function PastStage({job,record,version,reviewContent,onReturn}:{
+  job:Job;record:StageRecord;version?:Version;reviewContent:ReactNode;onReturn:()=>void
+}){
+  const {phase,start,end}=record
+  const elapsed=start&&end?Date.parse(end)-Date.parse(start):undefined
+  const active=busy(job)
+  const label=active?'回到当前阶段':job.status==='done'?'收起详情':job.status==='failed'?'回到失败阶段':'回到停止位置'
+  return <section className="panel stage-detail past-detail" aria-label={phaseNames[phase]+'详情'}>
+    <div className="split phase-context">
+      <div className="inline">
+        <Status tone="green">已完成</Status>
+        {start?<time dateTime={start}>{time(start,true)} 开始</time>:!!job.restored&&<span>沿用原任务记录</span>}
+        {elapsed!=null&&elapsed>=0&&<span>用时 {duration(elapsed)}</span>}
+      </div>
+      <button type="button" className="text" onClick={onReturn}>{job.status==='done'?<X/>:<Undo2/>}{label}</button>
+    </div>
+    <PhaseResult job={job} phase={phase} version={version} reviewContent={reviewContent}/>
+    {active&&(job.retryAt?<Waiting job={job}/>:<p className="background-hint live-stage">
+      <Spinner/>正在执行<span>{jobOutcome(job)}</span>
+    </p>)}
   </section>
 }
 
