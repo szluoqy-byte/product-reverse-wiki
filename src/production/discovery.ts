@@ -2,6 +2,8 @@ import {parseLocation} from './reading.ts'
 import type {Reading} from './document.ts'
 import {nonemptyLines,refsOf} from './document.ts'
 
+export const planGroup=(row:string)=>/^\s*([123])\s*[|｜]\s*(.+)$/.exec(row)
+
 // Planning notes are only discovery hints. No part of a plan (including an
 // apparently valid citation) is copied into the document or its evidence.
 export const discovery = [
@@ -28,7 +30,7 @@ export const connections=[
 export function assignment(plan:string,lines:string[],part:number){
   const work:string[]=[],other:string[]=[]
   for(const [i,row] of nonemptyLines(plan).entries()){
-    const m=/^\s*([123])\s*[|｜]\s*(.+)$/.exec(row)
+    const m=planGroup(row)
     if(!m)continue
     if(Number(m[1])===part)work.push('索引第 '+(i+1)+' 行 '+m[2])
     else other.push(m[2].split(/[|｜]/)[0].slice(0,32))

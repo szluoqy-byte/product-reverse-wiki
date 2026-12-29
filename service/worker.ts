@@ -26,7 +26,7 @@ function waitForRate(until:number){
 }
 async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTask):Promise<RunResult> {
   const {config,settings,model,summary}=input;
-  emit({stage:'核对代码快照'});
+  emit({phase:'snapshot',stage:'核对代码快照'});
   const project=loadSnapshot(config,roots,grants);
   ensure(project.snapshot.snapshot_id===summary.snapshot_id,'快照已变化，请重新检查代码来源');
   const work=join(dir,'jobs',id);
@@ -35,14 +35,14 @@ async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTas
   writeJSON(file,config);
   let ids:string[],reused=false,reviews:Review[]=[];
   if(settings.mode==='static') {
-    emit({stage:'静态提取入口与规则'});
+    emit({phase:'static',stage:'静态提取入口与规则'});
     const result=await build(project,dir,{previewOnly:true});
     ids=[result.build_id];
     reused=result.reused;
   } else {
     ensure(model,"请先选择模型连接");
     const checkpoints=new Checkpoints(dir,id,input,history,emit);
-    if(checkpoints.replaying)emit({stage:'恢复原快照与读码证据'});
+    if(checkpoints.replaying)emit({phase:'restore',stage:'恢复原快照与读码证据'});
     const runtime=createRuntime(project,model,access,settings,emit,checkpoints,canYield?waitForRate:undefined);
     const result=await runProduction(project,dir,{
       project,...runtime,rounds:settings.rounds,
@@ -61,7 +61,7 @@ async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTas
     reviews=result.reviews;
     reused=result.reused;
   }
-  emit({stage:'校验页面与证据',completed:null,total:null});
+  emit({phase:'validate',stage:'校验页面与证据',completed:null,total:null});
   const versions=ids.map(buildId=>describeBuild(loadBuild(dir,buildId,{project,checkPages:true})));
   return {versions,reused,reviews};
 }

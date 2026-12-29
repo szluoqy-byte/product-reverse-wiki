@@ -1,4 +1,5 @@
 import type {Project} from '../../shared/knowledge.ts'
+import type {ConversionStep} from '../../shared/domain.ts'
 import type {DocumentRevision,Generate,Reading} from './author.ts'
 import {collectAnnotations,projectionVersion} from './mapping.ts'
 import {linkAnnotations} from './linker.ts'
@@ -15,19 +16,27 @@ export const projectionRelease=projectionVersion+'.4'
 // source, change a revision, read a benchmark or use the retrieval layer.
 export async function projectDocument(project:Project,reading:Reading,revision:DocumentRevision,generate:Generate){
   if(reading.snapshot!==project.snapshot.snapshot_id)throw Error('正文与目标快照不符')
+  const step=(step:ConversionStep)=>generate.observe?.({type:'step',step})
+  step('extract')
   const {proposals,...input}=await collectAnnotations(reading,revision,generate)
   const keys=reading.binding?addresses(revision):undefined
   const first=linkAnnotations(project,revision.lines,proposals)
   const eligible=input.cited.filter(n=>!input.unavailable.includes(n)&&!input.blocked.includes(n)&&!input.skipped?.includes(n))
   const verify=ownershipCheck(project,revision,generate)
+  step('ownership')
   const screened=await verify('initial',proposals,first)
   const expected=reading.binding?new Set(proposals.filter(p=>p.cells[0]==='A'||p.cells[0]==='B').map(p=>p.origins[0])):undefined
+  step('bind')
   const {output:bound,current,attempts,alignment,lineage,diagnostics}=await rebindLive(project,revision,eligible,screened.rows,screened.output,generate,keys,expected)
+  step('properties')
   const {output:normalized,rows,properties}=await normalizeProperties(project,revision,current,bound,generate)
+  step('verify')
   const checked=await verify('repaired',rows,normalized)
   const ownership={initial:screened.audit,repaired:checked.audit}
   const final=closeGeneration(project,revision,checked.rows,checked.output)
+  if(keys)step('journeys')
   const links=keys?await linkHandoffs(project,revision,eligible,keys,final.current,final.output,generate,reading.focusJourneys):undefined
+  step('fields')
   const {output:{suite,...output},fields}=await exposeFields(project,revision,links?.current??final.current,links?.output??final.output,generate)
   const retained=new Set(output.accepted.flatMap(row=>output.converted[row.n-1].origins))
   const indexed=new Set(output.accepted.filter(r=>r.mode==='indexed').flatMap(row=>output.converted[row.n-1].origins))

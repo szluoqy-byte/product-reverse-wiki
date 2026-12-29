@@ -1,3 +1,5 @@
+import type {ConversionStep} from '../../shared/domain.ts'
+
 /** The unconstrained author produces a document. Schema mapping happens later.
  * No build, store, benchmark references or reviewer feedback enter this module. */
 export interface Generation {
@@ -16,9 +18,17 @@ export interface GenerationSupport {
 // A host may request a smaller *primary* mapping batch. Only the projector
 // knows which original line numbers, declarations and citations are legal.
 export class SplitMapping extends Error {}
+// Progress is independent of the request and checkpoint formats. Offline hosts
+// and historical replays can ignore it without changing the generated input.
+export type ProjectionEvent=
+  | {type:'document';document:number;documents:number}
+  | {type:'step';step:ConversionStep}
+  | {type:'batches';count:number}
+  | {type:'completed'}
 export interface Generate {
   (request:Generation,support?:GenerationSupport):Promise<string>
   batch?:(requests:Generation[])=>Promise<string[]>
+  observe?:(event:ProjectionEvent)=>void
 }
 export interface Reading {
   mode:'inline'|'tools'

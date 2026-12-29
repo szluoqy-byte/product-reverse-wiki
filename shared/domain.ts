@@ -63,8 +63,17 @@ export interface Review {
   round: number; before: string; after: string; edits: number; cleared: number; raised: number; remaining: number
 }
 export interface Checkpoint {turns:number; batches:number; stage:string; name:string; reading:boolean}
+export type TaskPhase='snapshot'|'restore'|'static'|'plan'|'write'|'review'|'map'|'validate'
+export type ConversionStep='extract'|'ownership'|'bind'|'properties'|'verify'|'journeys'|'fields'
+export interface ConversionProgress {
+  document:number; documents:number
+  steps:ConversionStep[]; step:ConversionStep
+  batches:Partial<Record<ConversionStep,{completed:number;total:number}>>
+}
 export interface Progress {
   stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null
+  phase?:TaskPhase; conversion?:ConversionProgress
+  writing?:{targets:number[];lines:number[]}
   knownTokens?:number; missingUsage?:number
   authorEnd?:Checkpoint; reviewEdits?:number[]
   retryAt?: number | null; rateUntil?: number

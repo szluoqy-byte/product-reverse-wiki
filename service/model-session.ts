@@ -25,7 +25,7 @@ function isWholeBatchSkip(text:string){
 
 interface Turn {
   name:string
-  progress:Pick<Progress,'stage'|'completed'|'total'>
+  progress:Pick<Progress,'stage'|'phase'|'completed'|'total'|'writing'>
   tools:ReturnType<typeof tool>[]
   context:AgentContext
   pending?:Batch

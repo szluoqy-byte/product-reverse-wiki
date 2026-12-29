@@ -47,6 +47,16 @@ function fail(res:ServerResponse){
   return true
 }
 
+test('转换进度排除整组标题，保留请求原编号和正在执行的批次',async t=>{
+  const {w,lib,peer,intercept,names}=await setup(t,34)
+  peer.write=('# 小节\n').repeat(32)+peer.write
+  intercept((name,_,res)=>name==='map-0-3'&&fail(res))
+  const failed=await w.parse(lib,'failed')
+  assert.deepEqual(names().slice(5),['map-0-2','map-0-3'])
+  assert.deepEqual(failed.conversion.batches.extract,{completed:1,total:2})
+  assert.deepEqual([failed.completed,failed.total],[1,2])
+})
+
 test('主映射整批跳过仅纠正一次，续跑复用纠正结果且保留所有已知用量',async t=>{
   const {w,peer,lib,names,report,retry,intercept}=await setup(t)
   let attempts=0
@@ -104,6 +114,8 @@ test('有多个可用行时，非流式响应体超时拆批。跨两次中断�
   const second=await retry(first,'failed')
   assert.deepEqual(names(),['map-0-1a','map-0-1b'])
   assert.equal(second.checkpoint.name,'map-0-1a')
+  assert.equal(second.phase,'map')
+  assert.deepEqual(second.conversion.batches.extract,{completed:0,total:1})
   await w.restart()
   intercept((name,prompt,res)=>{
     if(name==='map-0-1b')return answer(res,primary(prompt)+'\n1|K|越界|错误声明|入口')
@@ -113,6 +125,7 @@ test('有多个可用行时，非流式响应体超时拆批。跨两次中断�
   assert.deepEqual(report(done).indexed,[1,2,3,4])
   assert.equal(report(done).rejected.length,1)
   assert.equal(done.restored,6)
+  assert.deepEqual(done.conversion.batches.extract,{completed:1,total:1})
 })
 
 test('输出超限按有效原文分批，有效行以外的标题不产生空请求',async t=>{
@@ -175,6 +188,9 @@ test('并发核对后一个批次先成功，前一个失败。重启后只请�
   })
   const partial=await w.parse(lib,'failed')
   assert.equal(partial.checkpoint.name,'ownership-0-initial-2')
+  assert.equal(partial.conversion.step,'ownership')
+  assert.deepEqual(partial.conversion.batches.extract,{completed:2,total:2})
+  assert.deepEqual(partial.conversion.batches.ownership,{completed:1,total:2})
   assert.equal(partial.knownTokens,8*13)
   assert.equal(partial.missingUsage,1)
   await w.restart()
@@ -182,6 +198,9 @@ test('并发核对后一个批次先成功，前一个失败。重启后只请�
   const done=await retry(partial)
   assert.deepEqual(names(),['ownership-0-initial-1'])
   assert.equal(done.restored,8)
+  assert.equal(done.phase,'validate')
+  assert.deepEqual(done.conversion.batches.ownership,{completed:2,total:2})
+  assert.deepEqual(done.conversion.steps,['extract','ownership','bind','properties','verify','journeys','fields'])
   assert.deepEqual(report(done).indexed,Array.from({length:62},(_,i)=>i+1))
   const again=await w.parse(lib)
   assert.deepEqual(again.buildIds,done.buildIds)

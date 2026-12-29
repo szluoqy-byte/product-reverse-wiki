@@ -38,6 +38,8 @@ test('正文和转换连续失败后跨任务续跑，只计新增请求，仍�
   assert.equal(first.checkpoint.turns,3)
   assert.equal(first.checkpoint.batches,2)
   assert.equal(first.checkpoint.name,'part-1')
+  assert.deepEqual([first.phase,first.completed,first.total],['write',1,3])
+  assert.deepEqual(first.writing.lines,[1])
   const files=readdirSync(records(first))
   assert.equal(files.length,3)
   for(const f of files){
@@ -58,6 +60,8 @@ test('正文和转换连续失败后跨任务续跑，只计新增请求，仍�
   assert.deepEqual(names(),['part-2','part-3','review','map-0-1'])
   assert.equal(second.restored,3)
   assert.equal(second.checkpoint.turns,6)
+  assert.deepEqual([second.phase,second.completed,second.total],['map',0,1])
+  assert.deepEqual(second.writing.lines,[1,0,0])
   assert.equal(second.calls,4)
   assert.deepEqual(readdirSync(records(second)).sort(),['4.json','5.json','6.json'])
   await w.restart()
@@ -65,6 +69,8 @@ test('正文和转换连续失败后跨任务续跑，只计新增请求，仍�
   const last=await retry(second)
   assert.equal(last.retryOf,second.id)
   assert.equal(last.restored,6)
+  assert.deepEqual(last.writing,second.writing)
+  assert.deepEqual(last.conversion.steps,['extract','ownership','bind','properties','verify','journeys','fields'])
   assert.deepEqual(names(),['map-0-1','ownership-0-initial-1'])
   assert.equal(last.calls,2)
   assert.equal(last.tokens,26)
@@ -94,6 +100,9 @@ test('服务在第二个转换批次中断，重启恢复已落盘进度并跳�
   const {id}=await w.run(lib,await w.check(lib))
   for(let i=0;i<200&&!names().includes('map-0-2');i++)await delay(25)
   assert.equal(names().at(-1),'map-0-2')
+  const running=await w.api('jobs/'+id)
+  assert.deepEqual(running.conversion.batches.extract,{completed:1,total:2})
+  assert.deepEqual((await w.api('workspace')).jobs[0].conversion,running.conversion)
   const lastRequest=peer.requests.at(-1)!.body
   await w.restart(()=>{
     const file=join(w.storage,'workspace.json')
@@ -148,14 +157,21 @@ test('读码会话中断时重建窗口缩减及工具调用配对，失败请�
 })
 
 test('复查补丁未通过校验时，保留前面正文，下次从复查开始',async t=>{
-  const {w,peer,lib,retry,names}=await setup(t)
+  const {w,peer,lib,retry,names}=await setup(t,{rounds:3})
   peer.intercept=(phase:string,res:ServerResponse)=>{
+    if(phase==='plan'&&peer.requests.at(-1)!.body.messages.some((m:Payload)=>m.role==='tool')){
+      res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'1|只用于定位的内部目标\n1｜分类\n2|搜索\n3|查看'}}]}))
+      return true
+    }
     if(phase!=='review')return
     res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'无效补丁'}}]}))
     return true
   }
   const bad=await w.parse(lib,'failed')
   assert.match(bad.error,/复查/)
+  assert.deepEqual(bad.writing.targets,[2,1,1])
+  assert.ok(!JSON.stringify(bad).includes('只用于定位的内部目标'))
+  assert.deepEqual([bad.phase,bad.completed,bad.total],['review',0,3])
   assert.equal(bad.checkpoint.name,'part-3')
   peer.intercept=null
   const resumed=await retry(bad)
@@ -267,6 +283,8 @@ test('旧策略任务仍逐版转换，重启后续跑跳过已经完成的早�
   })
   failAt('map-1-1')
   const old=await retry(empty,'failed')
+  assert.deepEqual([old.conversion.document,old.conversion.documents],[2,2])
+  assert.deepEqual(old.conversion.batches,{extract:{completed:0,total:1}})
   assert.deepEqual(names().slice(-3),['map-0-1','ownership-0-initial-1','map-1-1'])
   await w.restart()
   peer.intercept=null

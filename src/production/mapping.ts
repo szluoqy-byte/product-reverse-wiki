@@ -139,6 +139,13 @@ export async function collectAnnotations(reading:Reading,revision:DocumentRevisi
     }
     for(const n of eligible)proposals.push(...assigned.get(n)??[])
   }
-  for(const [index,ids] of groups(lines).entries())await convert(ids,index+1)
+  // Keep the original group numbers for replay. An empty group schedules no
+  // work, and a split is complete only when both children have returned.
+  const batches=[...groups(lines).entries()].filter(([,ids])=>ids.some(n=>permitted.has(n)))
+  if(batches.length)generate.observe?.({type:'batches',count:batches.length})
+  for(const [index,ids] of batches){
+    await convert(ids,index+1)
+    generate.observe?.({type:'completed'})
+  }
   return {round,proposals,rejected,cited,blocked,...reading.binding&&{skipped},unavailable:cited.filter(n=>!permitted.has(n)&&!blocked.includes(n))}
 }

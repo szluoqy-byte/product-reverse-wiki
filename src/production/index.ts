@@ -33,12 +33,15 @@ export const withProjector=(projector:Projector,write:typeof author=author):Prod
   let prior:Payload|undefined
   const effective=document.revisions.filter(r=>!r.round||r.edits)
   const selected=projection==='final'?effective.slice(-1):projection==='earlier'?effective.slice(0,-1):document.revisions
+  const documents=selected.filter(r=>!r.round||r.edits).length
+  let documentNumber=0
   for(const revision of selected){
     const {round,edits}=revision
     if(round&&prior&&!edits){
       yield {round,edits,candidates:prior}
       break
     }
+    generate.observe?.({type:'document',document:++documentNumber,documents})
     const {candidates,report}=await projector(project,reading,revision,generate)
     const rejected=!candidates&&revision===selected.at(-1)
     trace?.('mapping-'+round,report,rejected?'rejected':undefined)

@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import type {Check,Model,Source,Version} from '../shared/domain.ts'
+import type {Check,JobInput,Model,Source,Version} from '../shared/domain.ts'
+import {duration,taskProgress} from '../web/src/task-progress.ts'
 import {scopeFilter} from '../shared/scope.ts'
 import {busy,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
 
@@ -9,6 +10,40 @@ const agent={mode:'agent',modelId:'',localOnly:false} as const
 const model:Model={id:'a',name:'A',model:'local',endpoint:'http://localhost',local:true,enabled:true,
   revision:1,hasKey:false,parallel:2,timeout:300,testedAt:'2026-07-01'}
 const info={defaultModel:model.id,models:[model]}
+
+test('进度按解析方式、复查轮数、续跑和对比任务区分实际阶段',()=>{
+  const input:JobInput={config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
+    settings:{...agent,rounds:0,parallel:1,maxCalls:null},model,promptVersion:null}
+  const job={input,events:[],stage:'等待解析',status:'queued' as const}
+  assert.deepEqual(taskProgress(job),{phases:['snapshot','plan','write','map','validate'],index:-1,phase:undefined,completed:0})
+  input.settings.rounds=3
+  assert.deepEqual(taskProgress({...job,resumeAt:4,phase:'restore'}).phases,
+    ['snapshot','restore','plan','write','review','map','validate'])
+  input.comparison={source:'original',build:'final',edits:[2,0]}
+  assert.deepEqual(taskProgress({...job,resumeAt:2}).phases,['snapshot','restore','map','validate'])
+  delete input.comparison
+  input.settings.mode='static'
+  const done=taskProgress({...job,status:'done'})
+  assert.deepEqual(done.phases,['snapshot','static','validate'])
+  assert.equal(done.completed,3)
+  assert.equal(done.phase,undefined)
+  assert.equal(duration(61900),'1 分 1 秒')
+})
+
+test('历史失败记录只推断最后阶段，列表区分正文批次、复查上限和当前转换步骤',()=>{
+  const input:JobInput={config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
+    settings:{...agent,rounds:2,parallel:1,maxCalls:null},model,promptVersion:null}
+  const events=['核对代码快照','转换知识结构（map-0-1） · 重试','解析失败'].map(stage=>({stage,at:''}))
+  const old=taskProgress({input,status:'failed',stage:'解析失败',events})
+  assert.equal(old.phase,'map')
+  assert.equal(old.completed,4)
+  const job={status:'running' as const,stage:'归纳产品知识',completed:1,total:3}
+  assert.equal(jobOutcome({...job,phase:'write'}),'归纳产品知识 · 已完成 1 / 3 批')
+  assert.equal(jobOutcome({...job,phase:'review'}),'复查正文 · 第 2 轮，最多 3 轮')
+  assert.equal(jobOutcome({...job,phase:'map',conversion:{document:1,documents:1,step:'ownership',
+    steps:['extract','ownership'],batches:{extract:{completed:8,total:8},ownership:{completed:1,total:2}}}}),
+    '转换知识结构 · 核对条目归属 1 / 2 批')
+})
 
 test('任务只能进入允许范围的父目录，不能全选父目录或被排除的子树',()=>{
   const {visible,allows}=scopeFilter({include:['src/app','src/main.ts'],exclude:['src/app/config']})

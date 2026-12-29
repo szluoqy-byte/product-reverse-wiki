@@ -1,4 +1,5 @@
 import type {Check, Job, Library, Model, Settings, Source, WorkspaceInfo} from '../../shared/domain'
+import {stepNames} from './task-progress.ts'
 
 export const busy=(job?:Pick<Job,'status'>)=>job?.status==='running'||job?.status==='queued'
 export const current=(lib:Pick<Library,'versions'|'current'>)=>lib.versions.find(v=>v.id===lib.current)
@@ -33,9 +34,18 @@ export function readiness(sources:Source[],settings:Pick<Settings,'mode'|'localO
   return {model,sourceIssue,parserIssue,connectionIssue}
 }
 
-type TaskResult=Pick<Job,'status'|'stage'|'total'|'completed'|'error'|'checkpoint'|'buildIds'|'reused'>
+type TaskResult=Pick<Job,'status'|'stage'|'phase'|'conversion'|'retryAt'|'total'|'completed'|'error'|'checkpoint'|'buildIds'|'reused'>
 
 export function jobOutcome(job:TaskResult,lib?:Pick<Library,'versions'>) {
+  if(job.status==='running'&&!job.retryAt){
+    const {phase,conversion,completed,total}=job
+    if(phase==='map'&&conversion){
+      const count=conversion.batches[conversion.step]
+      return '转换知识结构 · '+stepNames[conversion.step]+(count?' '+count.completed+' / '+count.total+' 批':'')
+    }
+    if(phase==='write'&&total&&completed!=null)return '归纳产品知识 · 已完成 '+completed+' / '+total+' 批'
+    if(phase==='review'&&total&&completed!=null)return '复查正文 · 第 '+Math.min(total,completed+1)+' 轮，最多 '+total+' 轮'
+  }
   if(busy(job))return job.stage+(job.total&&job.completed!=null?' · '+job.completed+' / '+job.total:'')
   if(job.status!=='done'){
     if(job.checkpoint)return '可从断点继续'+(job.error?' · '+job.error:'')

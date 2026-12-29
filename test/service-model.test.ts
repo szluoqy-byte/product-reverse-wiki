@@ -235,6 +235,7 @@ test('有修订时只转换终稿，按需补齐先前草稿和逐轮对比，�
   const done=await w.parse(lib);
   assert.equal(done.buildIds.length,1);
   assert.deepEqual(done.reviewEdits,[1,0]);
+  assert.deepEqual([done.conversion.document,done.conversion.documents],[1,1]);
   const names=()=>peer.requests.filter(r=>r.phase==='map').map(r=>JSON.parse(r.body.messages[1].content).name);
   assert.deepEqual(names(),['map-1-1','ownership-1-initial-1']);
   peer.requests.length=0;
@@ -242,6 +243,8 @@ test('有修订时只转换终稿，按需补齐先前草稿和逐轮对比，�
   const history=await w.api(path,{});
   const job=await w.wait(history.id);
   assert.equal(job.restored,done.authorEnd.turns);
+  assert.deepEqual([job.conversion.document,job.conversion.documents],[1,1]);
+  assert.deepEqual(job.conversion.batches.extract,{completed:1,total:1});
   assert.equal(job.calls,2);
   assert.deepEqual(names(),['map-0-1','ownership-0-initial-1']);
   assert.equal(job.buildIds.at(-1),done.buildIds[0]);
