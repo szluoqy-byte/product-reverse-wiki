@@ -9,10 +9,11 @@ import {validateBundle} from './validate.ts';
 import {renderWiki} from './views.ts';
 import {bindStatements} from './statements.ts';
 import {contract} from './boundary.ts';
+import {retryLocal} from './local-io.ts';
 
 const home=fileURLToPath(new URL('../',import.meta.url));
 const json=(data:unknown)=>JSON.stringify(data,null,2)+'\n';
-const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
+const read=<T>(path:string):T=>JSON.parse(retryLocal(()=>readFileSync(path,'utf8')));
 const counts=(k:Knowledge)=>Object.fromEntries(dimensions.map(d=>[d,k[d].length])) as Manifest['counts'];
 const buildName=(input:BuildInput)=>'B-'+digest(input).slice(0,24);
 
@@ -140,8 +141,10 @@ export function selectBuild(root:string,id:string) {
   return {build_id:id,snapshot_id:manifest.input.snapshot_id};
 }
 
-export async function build(config:string,out:string,{candidates,suite,previewOnly=false}:{candidates?:Payload;suite?:string;previewOnly?:boolean}={}) {
-  const project=readProject(config), root=resolve(out);
+export async function build(config:string|Project,out:string,{candidates,suite,previewOnly=false}:{candidates?:Payload;suite?:string;previewOnly?:boolean}={}) {
+  // Long-running service jobs already own an authorized, immutable snapshot.
+  // CLI builds continue to load the supplied manifest at their entry point.
+  const project=typeof config==='string'?readProject(config):config, root=resolve(out);
   if(suite!==undefined) {
     if(candidates!==undefined) throw Error('不能同时指定 --suite 和 --candidates');
     const {readSuite}=await import('./product.ts');
@@ -165,13 +168,13 @@ export async function build(config:string,out:string,{candidates,suite,previewOn
     const staging=mkdtempSync(join(dirname(path),'.building-'));
     try {
       for (const [name,data] of Object.entries({'manifest.json':manifest,'knowledge.json':k,'evidence.json':e}))
-        writeFileSync(join(staging,name),json(data));
+        retryLocal(()=>writeFileSync(join(staging,name),json(data)));
       for (const [name,body] of pages) {
         const target=join(staging,'wiki',name);
-        mkdirSync(dirname(target),{recursive:true});
-        writeFileSync(target,body);
+        retryLocal(()=>mkdirSync(dirname(target),{recursive:true}));
+        retryLocal(()=>writeFileSync(target,body));
       }
-      renameSync(staging,path);
+      retryLocal(()=>renameSync(staging,path));
     } finally { rmSync(staging,{recursive:true,force:true}); }
   }
   const {manifest,knowledge}=loadBuild(root,id,{project,checkPages:true});

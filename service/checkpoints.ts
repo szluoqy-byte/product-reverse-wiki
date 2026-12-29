@@ -8,10 +8,12 @@ import {ensure,readJSON,UserError,writeJSON} from './util.ts'
 // Each attempt owns only the new suffix. Ancestors are read-only, so retrying
 // an older job creates an independent branch, including after another restart.
 export interface Segment {id:string;through:number}
+export type Adjustment='shrink'|'compact'|'brief'|'format'|'finish'
 interface Entry {
   checkpoint:Checkpoint
   request:string
-  shrinks:number
+  shrinks?:number // Original v1 files only recorded window reductions.
+  adjustments?:Adjustment[]
   message:Message
 }
 interface RecordFile {entry:Entry;hash:string}
@@ -76,25 +78,28 @@ export class Checkpoints {
   private get turns(){return this.last?.turns??0}
   get replaying(){return this.turns<(this.history.at(-1)?.through??0)}
 
-  restore(stage:string,name:string,request:(shrinks:number)=>string){
+  restore(stage:string,name:string,request:(changes:Adjustment[])=>string){
     if(!this.replaying)return
     const turn=this.turns+1
     const owner=this.history.find(s=>s.through>=turn)!
     const {entry,hash}=load(this.dir,owner.id,turn)
     ensure(entry&&hash===digest([this.previous,owner.id,entry]),invalid)
     const {checkpoint,shrinks,message}=entry
+    const legacy=typeof shrinks==='number'&&Number.isInteger(shrinks)&&shrinks>=0&&shrinks<=3
+    const changes=entry.adjustments??(legacy?Array<Adjustment>(shrinks).fill('shrink'):undefined)
     ensure(checkpoint.turns===turn&&checkpoint.stage===stage&&checkpoint.name===name&&
-      Number.isInteger(shrinks)&&shrinks>=0&&shrinks<=3&&entry.request===request(shrinks),invalid)
+      Array.isArray(changes)&&changes.length<=6&&changes.every(c=>['shrink','compact','brief','format','finish'].includes(c))&&
+      entry.request===request(changes),invalid)
     this.previous=hash
     this.last=checkpoint
     if(!this.replaying)this.emit({checkpoint,restored:turn,tokens:0,stage:'已恢复 '+turn+' 次模型结果'})
     return message
   }
 
-  save(stage:string,name:string,request:string,shrinks:number,message:Message,review:boolean){
+  save(stage:string,name:string,request:string,adjustments:Adjustment[],message:Message,review:boolean){
     const reading=!!message.tool_calls?.length
     const checkpoint={turns:this.turns+1,batches:(this.last?.batches??0)+(reading?0:1),stage,name,reading}
-    const entry={checkpoint,request,shrinks,message}
+    const entry={checkpoint,request,adjustments,message}
     // The author validates the line patch synchronously before starting the
     // next batch or sealing the document. Never replay a rejected patch.
     if(review&&!reading)this.pendingReview=entry

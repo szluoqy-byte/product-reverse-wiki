@@ -143,12 +143,16 @@ test('任务取消后使用固定快照重试。重启中断未完成任务，�
 test('新库默认不限模型请求次数，超过 80 次仍可完成解析并记录用量',async t=>{
   const {w,peer,test,agent}=await setup(t);
   await test();
+  // Each turn makes real progress. A loop reading the same row forever is
+  // covered separately by the no-progress guard.
+  w.write('src/index.js',Array.from({length:81},(_,i)=>'showItems 行 '+(i+1)).join('\n'));
+  w.commit();
   const lib=await agent();
   assert.equal(lib.settings.maxCalls,null);
   let reads=0;
   peer.plan=()=>reads===81?{content:'按商品目录自主梳理'}:{content:null,tool_calls:[
     {id:'call-'+(++reads),type:'function',function:{name:'read_source',
-      arguments:JSON.stringify({repo:'app',path:'src/index.js',limit:1})}}
+      arguments:JSON.stringify({repo:'app',path:'src/index.js',start:reads,limit:1})}}
   ]};
   const job=await w.parse(lib);
   assert.equal(job.input.settings.maxCalls,null);

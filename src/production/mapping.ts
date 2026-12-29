@@ -63,11 +63,13 @@ export async function collectAnnotations(reading:Reading,{round,lines}:DocumentR
     const batch=index+1
     if(!ids.some(n=>permitted.has(n)))continue
     const visible=labels.slice(-160).map(x=>x.slice(0,120)).join('\n')
-    const prompt=instructions+'\n前批声明，仅供引用，不提供新证据\n'+visible+
-      '\n本批原稿，行号带 * 的标题或空缺不得引用\n'+
+    const rows='\n本批原稿，行号带 * 的标题或空缺不得引用\n'+
       ids.map(n=>permitted.has(n)?n+'|'+lines[n-1]:
         n+'*|'+(!refs[n-1].length&&/^#{1,6}\s/.test(lines[n-1])?lines[n-1]:'')).join('\n')
-    const answer=await generate({phase:'map',name:'map-'+round+'-'+batch,prompt,target:4800})
+    const head=instructions+'\n前批声明，仅供引用，不提供新证据\n'
+    const prompt=head+visible+rows
+    const compact=head+visible.split('\n').slice(-12).join('\n')+rows
+    const answer=await generate({phase:'map',name:'map-'+round+'-'+batch,prompt,target:4800},{compact})
     if(!answer.trim())throw Error('结构化转换未返回内容')
     for(const [i,raw] of nonemptyLines(answer).entries()){
       const line=raw.trim()

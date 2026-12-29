@@ -11,20 +11,27 @@ import { recoverProgress,type Segment } from './checkpoints.ts';
 
 type Access={roots:string[];grants:string[]};
 export type CheckTask=Access & {check:true;config:Pinned};
-export type RunTask=Access & {check?:false;input:JobInput;dir:string;id:string;key:string;history?:Segment[]};
+export type RunTask=Access & {check?:false;input:JobInput;dir:string;id:string;key:string;history?:Segment[];canYield?:boolean};
 export type RunResult={versions:Version[];reviews:Review[];reused:boolean};
-export type WorkerMessage={result:Summary|RunResult}|{patch:Partial<Progress>}|{error:string};
+export type WorkerMessage={result:Summary|RunResult}|{patch:Partial<Progress>}|{error:string}|{waitUntil:number};
 
 export const busy = (j:Pick<Job,"status">)=>j.status==='queued'||j.status==='running';
 
 function spawn(data:CheckTask):{worker:Worker;promise:Promise<Summary>};
-function spawn(data:RunTask,onProgress:(patch:Partial<Progress>)=>void):{worker:Worker;promise:Promise<RunResult>};
-function spawn(data:CheckTask|RunTask,onProgress:(patch:Partial<Progress>)=>void=()=>{}) {
+function spawn(data:RunTask,onProgress:(patch:Partial<Progress>)=>void,onWait:(until:number)=>void):{worker:Worker;promise:Promise<RunResult>};
+function spawn(data:CheckTask|RunTask,onProgress:(patch:Partial<Progress>)=>void=()=>{},onWait:(until:number)=>void=()=>{}) {
   const worker=new Worker(new URL('./worker.ts',import.meta.url),{workerData:data});
   const promise=new Promise<Summary|RunResult>((resolve,reject)=>{
     worker.on('message',(message:WorkerMessage)=>{
       if('error' in message) reject(new UserError(message.error));
-      else if('patch' in message) onProgress(message.patch);
+      else if('patch' in message||'waitUntil' in message) {
+        // This callback runs outside the promise executor. An uncaught disk
+        // error here would bring down the whole management service.
+        try {
+          if('patch' in message)onProgress(message.patch);
+          else onWait(message.waitUntil);
+        } catch(error) { reject(error); }
+      }
       else resolve(message.result);
     });
     worker.once('error',()=>reject(new UserError('后台进程异常退出，请检查服务环境后重试')));
@@ -51,6 +58,10 @@ export class Jobs {
   private readonly tickets:Map<string,{library:string; revision:number; input:JobInput; expires:number}>;
   private readonly checks:Set<Worker>;
   private running:{id:string; worker:Worker}|null;
+  // One additional snapshot may wait in memory. Its model session is paused,
+  // so an unrelated library can use the queue without losing in-flight state.
+  private parked?:{id:string;worker:Worker};
+  private wake?:NodeJS.Timeout;
   closed:boolean;
   constructor(db:Workspace) {
     this.db=db;
@@ -155,43 +166,93 @@ export class Jobs {
       retryOf:prior?.id,...checkpoint&&{resumeAt:checkpoint.turns,checkpoint}};
     record(job,'等待解析');
     this.db.state.jobs.unshift(job);
-    this.db.save();
+    try { this.persist(); } catch(error) { this.db.state.jobs.shift(); throw error; }
     this.pump();
     return {id};
+  }
+  private persist() {
+    try { this.db.save(); }
+    catch { throw new UserError('保存任务进度失败，请检查工作区空间和写入权限，修复后按原快照继续',503); }
   }
   async cancel(job:Job) {
     ensure(busy(job),'任务已经结束');
     finish(job,'cancelled','已取消');
-    this.db.save();
-    if(this.running?.id===job.id) {
-      await this.running.worker.terminate();
+    const worker=this.workerFor(job.id);
+    if(worker) {
+      await worker.terminate();
       recoverProgress(this.db.dir(this.db.library(job.library)),job);
-      this.db.save();
     }
+    this.persist();
+    this.pump();
+  }
+  private workerFor(id:string) {
+    return this.running?.id===id?this.running.worker:this.parked?.id===id?this.parked.worker:undefined;
+  }
+  private next(){
+    clearTimeout(this.wake);
+    const jobs=this.db.state.jobs;
+    const nowMs=Date.now(),limits=new Map<string,number>();
+    for(const j of jobs){
+      const id=j.input.model?.id;
+      if(id&&j.rateUntil&&j.rateUntil>nowMs)limits.set(id,Math.max(j.rateUntil,limits.get(id)??0));
+    }
+    let wake=Infinity;
+    const job=jobs.findLast(j=>{
+      if(j.status!=='queued')return false;
+      const until=limits.get(j.input.model?.id??'');
+      if(!until)return true;
+      wake=Math.min(wake,until);
+      if(j.id!==this.parked?.id&&j.retryAt!==until){
+        j.retryAt=until;
+        record(j,'等待模型连接解除限流');
+      }
+      return false;
+    });
+    if(!job&&Number.isFinite(wake))this.wake=setTimeout(()=>this.pump(),Math.min(300000,wake-nowMs));
+    return job;
   }
   async pump() {
     if(this.closed||this.running)return;
-    const {state}=this.db;
-    const job=state.jobs.findLast(busy);
+    const job=this.next();
     if(!job)return;
     const {id,input}=job;
+    if(this.parked?.id===id){
+      this.running=this.parked;
+      this.parked=undefined;
+      job.status='running';
+      this.running.worker.postMessage('continue');
+      return;
+    }
     const lib=this.db.library(job.library);
     try {
       this.verify(input,lib);
-      const key=input.model?this.db.key(input.model):'';
+      let key:string;
+      try { key=input.model?this.db.key(input.model):''; }
+      catch { throw new UserError('无法读取模型凭据，请检查模型连接与工作区权限'); }
       const {roots,grants}=this.db.access;
-      const {worker,promise}=spawn({input,roots,grants,dir:this.db.dir(lib),id,key,history:this.history(job)},patch=>{
+      job.status='running';
+      job.startedAt=now();
+      this.persist();
+      const {worker,promise}=spawn({input,roots,grants,dir:this.db.dir(lib),id,key,history:this.history(job),canYield:!this.parked},patch=>{
         if(!busy(job)) return;
         if(patch.stage)record(job,patch.stage);
         Object.assign(job,patch);
-        this.db.save();
+        this.persist();
+      },until=>{
+        if(!busy(job)||this.running?.id!==id||this.closed)return;
+        job.rateUntil=until;
+        job.status='queued';
+        this.persist();
+        this.parked=this.running;
+        this.running=null;
+        setImmediate(()=>this.pump());
       });
       this.running={id,worker};
-      job.status='running';
-      job.startedAt=now();
-      this.db.save();
       const {versions,reused,reviews}=await promise;
       if(!busy(job))return;
+      const before=lib.versions,updatedAt=lib.updatedAt;
+      const previous={...job,events:[...job.events]};
+      lib.versions=before.slice();
       job.reused=reused||lib.versions.some(v=>v.id===versions.at(-1)?.id);
       job.buildIds=versions.map(v=>v.id);
       job.reviews=reviews;
@@ -200,26 +261,43 @@ export class Jobs {
       }
       lib.updatedAt=now();
       finish(job,'done','解析完成');
+      try { this.persist(); }
+      catch(error){
+        lib.versions=before;
+        lib.updatedAt=updatedAt;
+        delete job.buildIds;
+        delete job.reused;
+        delete job.reviews;
+        delete job.endedAt;
+        Object.assign(job,previous);
+        throw error;
+      }
     } catch(error) {
-      if(busy(job))finish(job,'failed','解析失败',errorMessage(error));
+      if(busy(job)){
+        finish(job,'failed','解析失败',error instanceof UserError?errorMessage(error):'解析进程异常，请检查服务环境');
+        await this.workerFor(id)?.terminate();
+        recoverProgress(this.db.dir(lib),job);
+        try {this.persist();} catch {console.error('无法保存解析状态，已停止当前任务');}
+      }
     } finally {
-      this.running=null;
-      this.db.save();
+      if(this.running?.id===id)this.running=null;
+      if(this.parked?.id===id)this.parked=undefined;
       if(!this.closed)setImmediate(()=>this.pump());
     }
   }
   async close() {
     this.closed=true;
-    if(this.running) {
-      const job=find(this.db.state.jobs,this.running.id,'任务');
+    clearTimeout(this.wake);
+    for(const active of [this.running,this.parked]){
+      if(!active)continue;
+      const job=find(this.db.state.jobs,active.id,'任务');
       if(busy(job)) finish(job,'interrupted','服务中断','服务已停止，可以按原快照继续解析');
-      this.db.save();
-      await this.running.worker.terminate();
+      await active.worker.terminate();
       if(job.status==='interrupted'){
         recoverProgress(this.db.dir(this.db.library(job.library)),job);
-        this.db.save();
       }
     }
     await Promise.all([...this.checks].map(worker=>worker.terminate()));
+    try {this.persist();} catch {console.error('关闭服务时无法保存解析状态，下次启动将检查断点');}
   }
 }

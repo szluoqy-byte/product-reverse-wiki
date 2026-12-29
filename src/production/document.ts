@@ -6,7 +6,13 @@ export interface Generation {
   prompt:string
   target:number
 }
-export type Generate=(request:Generation)=>Promise<string>
+// Hints for hosts with window limits. Normal generation and offline engines
+// still receive the original prompt and can ignore these optional controls.
+export interface GenerationSupport {
+  compact?:string
+  validate?:(text:string)=>void
+}
+export type Generate=(request:Generation,support?:GenerationSupport)=>Promise<string>
 export interface Reading {
   mode:'inline'|'tools'
   snapshot:string

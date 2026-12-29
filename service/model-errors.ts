@@ -13,6 +13,11 @@ export class TemporaryModelError extends UserError {
   }
 }
 
+export class RateLimitError extends TemporaryModelError {}
+export class OutputLimitError extends UserError {
+  constructor(){super('模型输出达到长度限制，请增加服务端输出上限或减小任务范围')}
+}
+
 // A server may send delay seconds or an HTTP date. Never retry earlier than
 // requested. Release the single local queue if the requested wait is too long.
 function retryAfter(header:string|null){
@@ -23,52 +28,82 @@ function retryAfter(header:string|null){
 }
 
 export function retryDelay(error:TemporaryModelError,attempt:number){
-  const backoff=1000*2**(attempt-1)
+  const backoff=(error instanceof RateLimitError?2000:1000)*2**(attempt-1)
   return Math.max(error.retryAfterMs,backoff+Math.floor(Math.random()*backoff/4))
 }
 
-// Read only bounded error payloads. Proxy errors may contain credentials and
-// excerpts of the prompt. Do not forward them to the job, model or UI.
-async function rejection(response:Response){
-  if(!response.body||![400,422,429].includes(response.status)){
-    await response.body?.cancel()
-    return
+// Some gateways use milliseconds, or return a reset duration for the
+// exhausted bucket. Ignore reset headers for buckets with capacity remaining.
+function waitHint(headers:Response['headers']){
+  let wait=retryAfter(headers.get('retry-after'))
+  for(const key of ['retry-after-ms','x-ms-retry-after-ms']){
+    const ms=headers.get(key)
+    if(ms&&/^\d+(?:\.\d+)?$/.test(ms))wait=Math.max(wait,Math.ceil(Number(ms)))
   }
+  for(const bucket of ['requests','tokens']){
+    if(headers.get('x-ratelimit-remaining-'+bucket)!=='0')continue
+    const value=headers.get('x-ratelimit-reset-'+bucket)
+    const m=value&&/^(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?(?:(\d+)ms)?$/.exec(value)
+    if(m)wait=Math.max(wait,Math.ceil(Number(m[1]??0)*60000+Number(m[2]??0)*1000+Number(m[3]??0)))
+  }
+  return wait
+}
+
+// Classify only known signals. Never copy provider messages or request data
+// into the task, including "error" envelopes returned under HTTP 200.
+export function modelFailure(response:Response,value?:unknown):UserError{
+  const info=value&&typeof value==='object'?value as Record<string,unknown>:{}
+  const message=typeof value==='string'?value:typeof info.message==='string'?info.message:''
+  const codes=[info.code,info.type,info.status].map(v=>typeof v==='number'||typeof v==='string'?String(v).toLowerCase():'')
+  const has=(...known:string[])=>codes.some(c=>known.includes(c))
+  const status=response.ok?Number(codes.find(c=>/^[45]\d\d$/.test(c))??200):response.status
+  const label=status===200?'模型服务返回错误，':'模型请求失败（HTTP '+status+'），'
+  const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',
+    404:'请检查地址前缀与模型名称',422:'请检查模型和请求参数是否兼容'}
+  if([401,403,404].includes(status))return new UserError(label+explanation[status])
+  if(has('insufficient_quota','billing_hard_limit_reached','insufficient_balance','quota_exceeded','402')||
+    /insufficient (?:quota|balance)|exceeded your current quota|余额不足|额度已用尽/i.test(message))
+    return new UserError(label+'可用额度不足，请检查模型服务余额和配额')
+  if(status===413||has('context_length_exceeded','context_window_exceeded','context_size_exceeded','input_too_long','prompt_too_long')||
+    /maximum context length|exceeds? (?:the )?(?:available |maximum )?context (?:window|length|size)|context (?:window|length) (?:is )?(?:too (?:small|long)|exceeded)|(?:input|prompt) (?:is )?too long|超出(?:模型)?上下文(?:长度|窗口)|上下文(?:长度)?超(?:长|限|出)|输入(?:长度)?过长/i.test(message))
+    return new ContextLimitError()
+  const rate=status===429||has('rate_limit_exceeded','rate_limit_error','too_many_requests','throttling')||
+    /rate[_ ]limit(?:ed|[_ ]exceeded)|too many requests|请求过于频繁/i.test(message)
+  if(rate||[408,425,500,502,503,504,520,521,522,523,524,529].includes(status)||
+    has('server_error','overloaded_error','service_unavailable','timeout','request_timeout')){
+    const wait=waitHint(response.headers)
+    if(rate&&wait>3600000)return new UserError(label+'服务要求等待超过 1 小时，请稍后按原快照继续')
+    if(!rate&&wait>300000)return new UserError(label+'服务要求等待超过 5 分钟，请稍后重试')
+    const detail=status===200?'':'（HTTP '+status+'）'
+    if(rate)return new RateLimitError('模型服务限流'+detail,wait)
+    return new TemporaryModelError(([408,504,524].includes(status)?'网关或上游请求超时':'模型服务暂时不可用')+detail,wait)
+  }
+  return new UserError(label+(explanation[status]??'请检查模型服务配置'))
+}
+
+export async function httpFailure(response:Response):Promise<UserError>{
+  // Only parse bounded error bodies for ambiguous statuses. In particular,
+  // don't let a stalled error stream turn an authentication failure into a retry.
+  if(!response.body||![400,422,429].includes(response.status)){
+    await response.body?.cancel().catch(()=>{})
+    return modelFailure(response)
+  }
+  let value:unknown
   try{
     const chunks=[]
     let bytes=0
     for await(const chunk of response.body){
       bytes+=chunk.length
-      if(bytes>16384)return
+      if(bytes>16384)return modelFailure(response)
       chunks.push(chunk)
     }
-    const body=JSON.parse(Buffer.concat(chunks).toString())
-    const error=body?.error??body
-    const message=typeof error==='string'?error:error?.message
-    const codes=[error?.code,error?.type]
-    if(response.status===429){
-      if(codes.some(c=>['insufficient_quota','billing_hard_limit_reached','insufficient_balance'].includes(c))||
-        typeof message==='string'&&/insufficient (?:quota|balance)|exceeded your current quota|余额不足|额度已用尽/i.test(message))return 'quota'
-    }else if(codes.some(c=>['context_length_exceeded','context_window_exceeded','context_size_exceeded'].includes(c))||
-      typeof message==='string'&&/maximum context length|exceeds? (?:the )?(?:available |maximum )?context (?:window|length|size)|context (?:window|length) (?:is )?(?:too (?:small|long)|exceeded)|超出(?:模型)?上下文(?:长度|窗口)/i.test(message))return 'context'
-  }catch{ /* Fall back to status alone. */ }
-}
-
-export async function httpFailure(response:Response):Promise<UserError>{
-  const {status}=response
-  const kind=await rejection(response)
-  if(status===413||kind==='context')return new ContextLimitError()
-  const label='模型请求失败（HTTP '+status+'），'
-  if(kind==='quota')return new UserError(label+'可用额度不足，请检查模型服务余额和配额')
-  if([408,429,500,502,503,504,529].includes(status)){
-    const wait=retryAfter(response.headers.get('retry-after'))
-    if(wait>300000)return new UserError(label+'服务要求等待超过 5 分钟，请稍后重试')
-    const reason=status===429?'模型服务限流':status===408||status===504?'网关或上游请求超时':'模型服务暂时不可用'
-    return new TemporaryModelError(reason+'（HTTP '+status+'）',wait)
-  }
-  const explanation:Record<number,string>={400:'请检查模型是否支持工具调用',401:'请检查 API Key',403:'请检查模型权限',
-    404:'请检查地址前缀与模型名称',422:'请检查模型和请求参数是否兼容'}
-  return new UserError(label+(explanation[status]??'请检查模型服务配置'))
+    const raw=Buffer.concat(chunks).toString()
+    try {
+      const body=JSON.parse(raw)
+      value=body?.error??body
+    }catch {value=raw}
+  }catch{ /* Use status and headers even if the body was incomplete. */ }
+  return modelFailure(response,value)
 }
 
 export function transportFailure(error:unknown,signal:AbortSignal,seconds:number):UserError{
@@ -78,7 +113,8 @@ export function transportFailure(error:unknown,signal:AbortSignal,seconds:number
   if(typeof code==='string'){
     if(['ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT'].includes(code))
       return new TemporaryModelError('模型服务连接或传输超时，请检查服务与网络')
-    if(['ECONNRESET','ECONNREFUSED','EPIPE','EAI_AGAIN','ENETUNREACH','EHOSTUNREACH','UND_ERR_SOCKET','UND_ERR_RES_CONTENT_LENGTH_MISMATCH'].includes(code))
+    if(['ECONNRESET','ECONNREFUSED','ECONNABORTED','EPIPE','EAI_AGAIN','ENETUNREACH','EHOSTUNREACH',
+      'UND_ERR_SOCKET','UND_ERR_RES_CONTENT_LENGTH_MISMATCH','ERR_STREAM_PREMATURE_CLOSE','Z_BUF_ERROR','Z_DATA_ERROR'].includes(code))
       return new TemporaryModelError('模型服务连接中断或暂时不可达，请检查服务与网络')
     if(code==='ERR_TLS_CERT_ALTNAME_INVALID')return new UserError('模型地址与证书中的主机名不匹配，请核对服务地址')
     if(code==='CERT_HAS_EXPIRED'||code==='CERT_NOT_YET_VALID')return new UserError('模型服务证书不在有效期内，请检查证书和系统时间')

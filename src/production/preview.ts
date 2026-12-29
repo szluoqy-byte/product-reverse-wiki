@@ -1,12 +1,13 @@
 import type {Review} from '../../shared/domain.ts'
-import type {Bundle} from '../../shared/knowledge.ts'
+import type {Bundle,Project} from '../../shared/knowledge.ts'
 import {build,loadBuild} from '../build.ts'
 import {summarizeRevision} from '../revise.ts'
 import {produce,type ProductionEngine,type ProductionInput} from './index.ts'
 
 // Only this adapter can write previews. The engine cannot publish or choose
 // the user's baseline. All consumers continue reading ordinary product.v1 builds.
-export async function runProduction(file:string,out:string,input:ProductionInput,engine:ProductionEngine=produce){
+export async function runProduction(file:string|Project,out:string,input:ProductionInput,engine:ProductionEngine=produce){
+  if(typeof file!=='string'&&file!==input.project)throw Error('预览与解析必须使用同一快照')
   const previews:string[]=[],reviews:Review[]=[]
   let previous:Bundle|undefined,reused=false
   for await(const {round,edits,candidates} of engine(input)){

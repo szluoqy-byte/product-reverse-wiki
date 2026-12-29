@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import * as tls from 'node:tls';
 import { Agent, fetch } from 'undici';
 import { ensure, field, number, UserError } from './util.ts';
-import { httpFailure, TemporaryModelError, transportFailure } from './model-errors.ts';
+import { httpFailure, modelFailure, OutputLimitError, TemporaryModelError, transportFailure } from './model-errors.ts';
 export { ContextLimitError } from './model-errors.ts';
 
 export interface Message {
@@ -94,19 +94,29 @@ export async function complete(connection:Model,key:string,messages:Message[],to
       ensure(bytes<=8*1024*1024,'模型单次响应过大，请缩小任务范围');
       chunks.push(chunk);
     }
-    let result:{choices?:{message?:Message;finish_reason?:string}[];usage?:{total_tokens?:number}};
-    try { result=JSON.parse(Buffer.concat(chunks).toString()); }
+    let result:{error?:unknown;choices?:{message?:Message;finish_reason?:string}[];usage?:{total_tokens?:number}};
+    try { result=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(Buffer.concat(chunks))); }
     catch { throw new TemporaryModelError('模型响应为空或不是有效的 JSON，请检查接口协议'); }
+    if(result?.error)throw modelFailure(response,result.error);
     ensure(Array.isArray(result?.choices),'接口未返回 Chat Completions 消息，请检查服务地址');
     const item=result.choices[0];
-    ensure(item?.finish_reason!=='length','模型输出达到长度限制，请减小读取范围或增加服务端输出上限');
+    if(item?.finish_reason==='length'||item?.finish_reason==='max_tokens')throw new OutputLimitError();
     ensure(item?.finish_reason!=='content_filter'&&!item?.message?.refusal,'模型服务拒绝交付内容，请核查输入范围和模型服务设置');
     if(!item?.message||item.finish_reason==='error')throw new TemporaryModelError('模型服务未交付完整消息');
-    const {tool_calls,content}=item.message;
+    const {tool_calls}=item.message;
+    const parts:unknown=item.message.content;
+    if(Array.isArray(parts)){
+      ensure(!parts.some(p=>p?.type==='refusal'),'模型服务拒绝交付内容，请核查输入范围和模型服务设置');
+      if(parts.some(p=>p?.type!=='text'||typeof p.text!=='string'))throw new TemporaryModelError('模型返回了无法识别的正文片段');
+      item.message.content=parts.map(p=>p.text).join('');
+    }else if(parts!=null&&typeof parts!=='string')throw new TemporaryModelError('模型返回的正文格式无效');
+    const {content}=item.message;
     if(item.finish_reason==='tool_calls'&&!tool_calls?.length)throw new TemporaryModelError('模型未交付工具调用');
     if(tool_calls!=null&&(!Array.isArray(tool_calls)||tool_calls.some(c=>typeof c?.id!=='string'||!c.id||
       typeof c.function?.name!=='string'||!c.function.name||typeof c.function.arguments!=='string')))
       throw new TemporaryModelError('模型返回的工具调用不完整');
+    if(tool_calls?.length&&new Set(tool_calls.map(c=>c.id)).size!==tool_calls.length)
+      throw new TemporaryModelError('模型返回了重复的工具调用编号');
     if(!tool_calls?.length&&(content==null||typeof content==='string'&&!content.trim()))
       throw new TemporaryModelError('模型未交付有效正文');
     const total=result?.usage?.total_tokens;

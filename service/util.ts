@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import {retryLocal} from '../src/local-io.ts';
 
 export class UserError extends Error {
   readonly status:number;
@@ -29,16 +30,20 @@ export function find<T extends {id:string}>(rows:readonly T[], id:unknown, name:
   return item;
 }
 export const now = () => new Date().toISOString();
-export function readJSON<T=unknown>(file:string):T { return JSON.parse(readFileSync(file,'utf8')); }
+export function readJSON<T=unknown>(file:string):T { return JSON.parse(retryLocal(()=>readFileSync(file,'utf8'))); }
 export function writeJSON(file:string, value:unknown) {
-  mkdirSync(dirname(file), {recursive:true,mode:0o700});
-  const tmp = file+'.'+randomUUID()+'.tmp';
-  try {
-    writeFileSync(tmp, JSON.stringify(value,null,2)+'\n', {mode:0o600,flag:'wx'});
-    renameSync(tmp,file);
-  } finally {
-    rmSync(tmp,{force:true});
-  }
+  const body=JSON.stringify(value,null,2)+'\n';
+  retryLocal(()=>{
+    mkdirSync(dirname(file), {recursive:true,mode:0o700});
+    const tmp=file+'.'+randomUUID()+'.tmp';
+    try {
+      writeFileSync(tmp,body,{mode:0o600,flag:'wx'});
+      renameSync(tmp,file);
+    } catch(error) {
+      try {rmSync(tmp,{force:true});} catch { /* Preserve the original error. */ }
+      throw error;
+    }
+  });
 }
 
 export const errorMessage=(error:unknown)=>error instanceof Error?error.message:String(error);

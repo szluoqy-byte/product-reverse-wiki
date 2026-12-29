@@ -56,6 +56,7 @@ export interface Review {
 export interface Checkpoint {turns:number; batches:number; stage:string; name:string; reading:boolean}
 export interface Progress {
   stage: string; calls: number; tokens: number | null; completed?: number | null; total?: number | null
+  retryAt?: number | null; rateUntil?: number
   checkpoint?: Checkpoint; restored?: number; rejectedMapping?: boolean
 }
 export interface Job extends Id, Progress {

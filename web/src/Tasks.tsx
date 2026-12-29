@@ -128,7 +128,9 @@ export function Task({id}:Id) {
     {job.restored!=null&&<p>已从原快照复用 {job.restored} 次模型结果，本次新增 {job.calls} 次请求。</p>}
     {finished&&v&&<Alert tone="success">{job.reused?'已复用相同构建':'已通过结构与证据校验'} · {v.counts.capabilities} 项功能 · {v.counts.objects} 个对象 · {v.counts.journeys} 条旅程。
       {v.label?'已发布为「'+v.label+'」。':'请预览草稿，核对后再发布。'}</Alert>}
-    {busy(job)&&<Alert tone="info"><strong>{jobOutcome(job)}</strong>　任务在后台执行，可关闭页面，稍后从解析任务中查看。</Alert>}
+    {busy(job)&&<Alert tone="info"><strong>{jobOutcome(job)}</strong>　{job.retryAt?
+      <>预计最早于 {time(new Date(job.retryAt).toISOString(),true)} 继续，等待期间可取消任务。</>:
+      '任务在后台执行，可关闭页面，稍后从解析任务中查看。'}</Alert>}
     <div className="task-columns">
       <section><h2>执行进度</h2>
         <ol className="events">{job.events.map((e,i)=><li key={i}><span>{e.stage}

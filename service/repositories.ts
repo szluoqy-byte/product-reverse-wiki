@@ -244,12 +244,16 @@ export class Repositories {
   }
 }
 
-export function inspect(config:Pinned, roots:string[], grants:string[]=[]):Summary {
+export function loadSnapshot(config:Pinned, roots:string[], grants:string[]=[]) {
   const access=new Repositories(roots,grants);
   for(const entry of Object.values(config.repos)) {
     ensure(access.repository(entry.path)===entry.path,'仓库地址已变化，请重新检查');
   }
-  const project=readProjectConfig(config,roots[0]);
+  return readProjectConfig(config,roots[0]);
+}
+
+export function inspect(config:Pinned, roots:string[], grants:string[]=[]):Summary {
+  const project=loadSnapshot(config,roots,grants);
   const {snapshot_id,files,lines,chunks}=survey(project);
   const reports=Object.entries(project.sources).map(([key,{meta,coverage}])=>({
     key,commit:meta.commit,adapter:meta.adapter,include:meta.include,exclude:meta.exclude??[],...coverage

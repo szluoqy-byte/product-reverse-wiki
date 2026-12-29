@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import {retryLocal} from './local-io.ts';
 
 export const digest = (value:unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export const unique = <T>(values:Iterable<T>) => [...new Set(values)];
@@ -18,8 +19,8 @@ function git(dir:string, args:string[], input?:string) {
   const env:NodeJS.ProcessEnv = { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' };
   for (const key of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_COMMON_DIR'])
     delete env[key];
-  return execFileSync('git', ['--no-replace-objects','-C',dir,...args],
-    { env, input, maxBuffer, stdio: ['pipe','pipe','pipe'] });
+  return retryLocal(()=>execFileSync('git', ['--no-replace-objects','-C',dir,...args],
+    { env, input, maxBuffer, timeout:120000, killSignal:'SIGKILL', stdio: ['pipe','pipe','pipe'] }));
 }
 
 function checkKeys(obj:unknown, allowed:string[]) {
