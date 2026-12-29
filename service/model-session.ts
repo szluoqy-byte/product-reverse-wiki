@@ -1,3 +1,4 @@
+import type {AccessInput} from './model-options.ts'
 import {setTimeout as delay} from 'node:timers/promises'
 import {digest} from '../src/source.ts'
 import type {Model,Progress,Settings} from '../shared/domain.ts'
@@ -40,7 +41,7 @@ function validateAnswer(message:Message,turn:Turn,toolsAvailable:boolean){
 
 // The budget belongs to the entire job. Rate limiting has its own backoff;
 // the smaller cap still applies to ambiguous network failures and timeouts.
-export function modelSession(connection:Model,key:string,settings:Settings,emit:(p:Partial<Progress>)=>void,
+export function modelSession(connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
   let calls=0,tokens:number|null=0
   return async function exchange(turn:Turn){
@@ -71,12 +72,13 @@ export function modelSession(connection:Model,key:string,settings:Settings,emit:
       emit({stage:location+' · 多轮读取无新内容，结束读码并整理已有证据'})
       adjust('finish')
     }
+    const maxRetries=connection.maxRetries??2
     let transient=0,rate=0,repaired=false
     for(let retries=0;;retries++){
       ensure(settings.maxCalls==null||calls<settings.maxCalls,budgetMessage)
       emit({...turn.progress,calls:++calls,tokens:null,retryAt:null})
       try{
-        const result=await complete(connection,key,request.messages,tools)
+        const result=await complete(connection,access,request.messages,tools)
         tokens=tokens===null||result.tokens===null?null:tokens+result.tokens
         const message=assistantReply(result.message)
         validateAnswer(message,turn,!!tools.length)
@@ -89,10 +91,10 @@ export function modelSession(connection:Model,key:string,settings:Settings,emit:
         const cause=location+(retries?'已重试 '+retries+' 次，':'')+error.message
         const limited=error instanceof RateLimitError
         if(limited&&error.retryAfterMs)emit({rateUntil:Date.now()+error.retryAfterMs})
-        const retry=limited?rate<5:error instanceof TemporaryModelError&&transient<2
+        const retry=limited?rate<5:error instanceof TemporaryModelError&&transient<maxRetries
         const resize=error instanceof ContextLimitError&&(context.canCompact||!!pending&&shrinks<3)
         const repair=!repaired&&(error instanceof OutputLimitError||error instanceof FormatError&&!turn.finish)
-        if(retries>=(limited||rate?5:3)||!(retry||resize||repair))throw new UserError(cause)
+        if(retries>=(limited||rate?5:Math.max(3,maxRetries))||!(retry||resize||repair))throw new UserError(cause)
         if(settings.maxCalls!=null&&calls>=settings.maxCalls)throw new UserError(cause+'。'+budgetMessage)
         const next='第 '+(retries+1)+' 次重试'
         // A lost response can have been billed without returning usage.

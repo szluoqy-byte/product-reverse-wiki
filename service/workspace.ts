@@ -1,4 +1,4 @@
-import type {State,WorkspaceInfo,Library,Model,Id} from '../shared/domain.ts';
+import type {State,WorkspaceInfo,Library,Id} from '../shared/domain.ts';
 import type {Body} from '../shared/http.ts';
 import { mkdirSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,11 +7,11 @@ import { ensure, find, field, now, readJSON, writeJSON, UserError, errorCode } f
 import { settings, sources, withAdapters, Repositories } from './repositories.ts';
 import { importSamples, publish, recoverPublication, compareVersions } from './versions.ts';
 import { Jobs, busy } from './jobs.ts';
-import { modelConfig, probe } from './models.ts';
+import { ModelStore,type EnvironmentModel } from './model-store.ts';
 import { nativePicker } from './folder.ts';
 
 export type Picker=(()=>Promise<string|null>)|null;
-export interface WorkspaceOptions {root:string; storage:string; roots:string[]; samples:boolean; picker?:Picker}
+export interface WorkspaceOptions {root:string; storage:string; roots:string[]; samples:boolean; picker?:Picker; environmentModel?:EnvironmentModel}
 
 function ownWorkspace(storage:string) {
   const lock=join(storage,'service.lock');
@@ -40,8 +40,9 @@ export class Workspace {
   readonly release:()=>void;
   readonly state:State;
   readonly jobs:Jobs;
+  readonly models=new ModelStore(this);
   private choosing=false;
-  constructor({root,storage,roots,samples,picker=nativePicker}:WorkspaceOptions) {
+  constructor({root,storage,roots,samples,picker=nativePicker,environmentModel}:WorkspaceOptions) {
     this.access=new Repositories(roots);
     this.picker=picker;
     this.storage=storage;
@@ -52,6 +53,7 @@ export class Workspace {
         format:1,libraries:samples?importSamples(root,storage):[],models:[],defaultModel:'',jobs:[],grants:[]
       };
       ensure(this.state.format===1,'工作区格式无法识别');
+      this.models.initialize(environmentModel);
       this.access.grants=this.state.grants??=[];
       for(const lib of this.state.libraries) {
         // Only change future checks. Preserve the exact commits in jobs and builds.
@@ -134,56 +136,6 @@ export class Workspace {
     find(lib.versions,from,'原版本');
     find(lib.versions,to,'目标版本');
     return compareVersions(this.dir(lib),from,to);
-  }
-  keyPath(id:string) { return join(this.storage,'credentials',id+'.json'); }
-  key(model:Model) {
-    return model.hasKey?readJSON<{key:string}>(this.keyPath(model.id)).key:'';
-  }
-  updateModel(data:Body<"saveModel">) {
-    const old=data.id?find(this.state.models,data.id,'模型连接'):null;
-    ensure(!old || old.revision===data.revision,'连接配置已变更，请刷新后重试',409);
-    ensure(!old || !this.state.jobs.some(j=>busy(j)&&j.input.model?.id===old.id),'正在使用该连接，请先取消任务或等待完成');
-    const {config,apiKey}=modelConfig(data,old);
-    ensure(!this.state.models.some(m=>m.name===config.name&&m.id!==config.id),'连接名称已存在');
-    if(apiKey)writeJSON(this.keyPath(config.id),{key:apiKey});
-    if(!config.hasKey && old?.hasKey)rmSync(this.keyPath(config.id),{force:true});
-    if(old)this.state.models.splice(this.state.models.indexOf(old),1,config);
-    else this.state.models.push(config);
-    if(!config.enabled && this.state.defaultModel===config.id)this.state.defaultModel='';
-    if(config.enabled && (!this.state.defaultModel || data.makeDefault))this.state.defaultModel=config.id;
-    this.save();
-    return config;
-  }
-  async testModel(model:Model) {
-    ensure(model.enabled,'请先启用此连接');
-    let result;
-    try { result=await probe(model,this.key(model)); }
-    catch(error) {
-      if(this.state.models.includes(model)){
-        delete model.testedAt;
-        this.save();
-      }
-      throw error;
-    }
-    ensure(this.state.models.includes(model),'连接已更改，请重新测试',409);
-    model.testedAt=now();
-    this.save();
-    return result;
-  }
-  defaultModel(model:Model) {
-    ensure(model.enabled,'请先启用此连接');
-    this.state.defaultModel=model.id;
-    this.save();
-    return {ok:true};
-  }
-  removeModel(model:Model) {
-    ensure(!this.state.libraries.some(l=>l.settings.modelId===model.id),'已有库选择了这个连接，请先更换模型或停用连接');
-    ensure(!this.state.jobs.some(j=>busy(j)&&j.input.model?.id===model.id),'模型正在使用，请先等待解析完成');
-    this.state.models=this.state.models.filter(m=>m!==model);
-    if(this.state.defaultModel===model.id)this.state.defaultModel='';
-    this.save();
-    rmSync(this.keyPath(model.id),{force:true});
-    return {ok:true};
   }
   async close() {
     try { await this.jobs.close(); }

@@ -21,6 +21,11 @@ const source=z.object({
 }).partial().required({key:true})
 const library={name:text,description:text.optional(),sources:z.array(source).optional(),settings:settings.optional()}
 const empty=z.object({})
+const connection={
+  name:text.optional(),model:text,endpoint:text,apiKey:text.optional(),stream:flag.optional(),
+  requestParameters:z.record(text,z.unknown()).optional(),
+  parallel:num.optional(),timeout:num.optional(),maxRetries:num.optional(),maxTokens:num.nullable().optional()
+}
 export const inputs={
   probe:z.object({library_id:text,terms:z.array(text).optional(),kind:text.optional()}),
   choose:empty,revoke:z.object(path),manifest:z.object(path),refs:z.object(path),
@@ -31,8 +36,10 @@ export const inputs={
   run:z.object({ticket:text.optional()}),
   publish:z.object({id:text,label:text.optional(),expected:text.nullable(),release:num}),
   compare:z.object({from:text,to:text}),
-  saveModel:z.object({id:text.optional(),revision:num.optional(),name:text,model:text,endpoint:text,
-    apiKey:text.optional(),enabled:flag.optional(),clearKey:flag.optional(),makeDefault:flag.optional(),
-    parallel:num.optional(),timeout:num.optional()}),
-  test:z.object(revision),default:z.object(revision),remove:z.object(revision),retry:z.object({resume:flag.optional()}),cancel:empty
+  saveModel:z.object({...connection,id:text.optional(),revision:num.optional(),enabled:flag.optional(),
+    clearKey:flag.optional(),makeDefault:flag.optional(),testReceipt:text.optional(),
+    headers:z.record(text,text.nullable()).optional()}),
+  testNew:z.object({...connection,headers:z.record(text,text).optional()}).strict(),
+  test:z.object({...revision,stream:flag.optional()}).strict(),
+  default:z.object(revision),remove:z.object(revision),retry:z.object({resume:flag.optional()}),cancel:empty
 } satisfies Record<WriteRoute,z.ZodType>

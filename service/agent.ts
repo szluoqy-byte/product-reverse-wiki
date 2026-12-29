@@ -1,3 +1,4 @@
+import type {AccessInput} from './model-options.ts'
 import type {Model,Progress,Settings} from '../shared/domain.ts'
 import type {Project} from '../shared/knowledge.ts'
 import {packet} from '../src/host.ts'
@@ -109,9 +110,9 @@ function sourceAccess(project:Project){
 
 // Transport only. Each call starts a fresh conversation. The workflow controls
 // which previous texts are visible. Mapping calls receive no source tools.
-export function createRuntime(project:Project,connection:Model,key:string,settings:Settings,emit:(p:Partial<Progress>)=>void,
+export function createRuntime(project:Project,connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>){
-  const exchange=modelSession(connection,key,settings,emit,checkpoints,waitForRate)
+  const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate)
   const {reading,invoke,accept}=sourceAccess(project)
   const generate:Generate=async({phase,name,prompt},support)=>{
     const stage={plan:'自主发现与规划',write:'归纳产品知识',review:'自主复查正文',map:'转换知识结构'}[phase]

@@ -4,7 +4,7 @@ import {useLocation,useSearchParams} from 'react-router'
 import {ArrowLeft,ChevronRight,FileUp,GitBranch,Plus,ScanSearch,Search} from 'lucide-react'
 import {Actions,Alert,api,busy,Dialog,Empty,libUrl,Link,Mark,modes,requestLimit,setupUrl,Spinner,Status,useAction,useApp} from './core'
 import {LibraryDialog} from './Libraries'
-import {ModelDialog} from './Models'
+import {ModelDialog} from './ModelForm'
 import {Snapshot} from './Snapshot'
 import {Strategy,type TaskSettings} from './Strategy'
 import {TaskScope} from './TaskScope'
@@ -30,14 +30,14 @@ function Confirmation({lib,check,partial,onClose,addModel,recheck,onStarted}:{
     <Snapshot summary={summary}/>
     {partial&&<Alert tone="info">本次只解析部分范围。生成的草稿仅包含所选内容，不会自动合并旧版本。</Alert>}
     {blocked?<Alert tone="warn" message={blocked}/>:model?<><h3>模型连接 · {model.name}</h3>
-      <p className="wrap">{model.model} · {model.endpoint}</p>
-      <p className="subtle">单次超时 {model.timeout} 秒 · {requestLimit(settings.maxCalls)} · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
+      <p className="wrap">{model.name!==model.model?model.model+' · ':''}{model.endpoint}</p>
+      <p className="subtle">{model.stream?'流式':'非流式'} · 单次超时 {model.timeout} 秒 · {requestLimit(settings.maxCalls)} · 并行 {Math.min(model.parallel,settings.parallel)} · 复查 {settings.rounds} 轮</p>
       <Alert tone="warn">将向上述模型发送入选文件的路径、源码片段和提取结果。请核对敏感内容。短暂故障会自动重试，超时的请求可能仍会计费。</Alert>
     </>:<p>在本机静态提取，不调用模型。</p>}
     <p className="subtle">只读以上提交，忽略未提交的改动。新结果存为草稿，相同构建将复用，已发布版本不变。</p>
     <Alert message={error}/>
     <Actions onClose={onClose} cancel="返回修改" busy={pending}
-      submit={error?'重新检查':ticket?'确认下发':needModel?'添加模型连接':null}
+      submit={error?'重新检查':ticket?'确认下发':needModel?'添加模型配置':null}
       onSubmit={error?recheck:ticket?start:addModel}/>
   </Dialog>
 }

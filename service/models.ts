@@ -1,46 +1,16 @@
-import { modelTimeoutSeconds, type Model, type Settings, type State } from '../shared/domain.ts';
-import type {Body} from '../shared/http.ts';
-import { randomUUID } from 'node:crypto';
+import type {Model,Settings,State} from '../shared/domain.ts';
+import {emptyAccess,type AccessInput} from './model-options.ts';
+import {readChatReply} from './model-stream.ts';
+export {modelConfig} from './model-options.ts';
 import * as tls from 'node:tls';
 import { Agent, fetch } from 'undici';
-import { ensure, field, number, UserError } from './util.ts';
+import { ensure } from './util.ts';
 import { httpFailure, modelFailure, OutputLimitError, TemporaryModelError, transportFailure } from './model-errors.ts';
 export { ContextLimitError } from './model-errors.ts';
 
 export interface Message {
   role:string; content?:string|null; tool_call_id?:string; refusal?:string|null
   tool_calls?: {id:string;function:{name:string;arguments:string}}[]
-}
-
-function parseURL(raw:string) {
-  let url;
-  try { url=new URL(raw); } catch { throw new UserError('请输入完整的模型服务地址，包含协议和接口前缀'); }
-  const local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
-  ensure(url.protocol==='https:' || url.protocol==='http:','模型服务地址仅支持 HTTP 或 HTTPS');
-  ensure(!url.username && !url.password && !url.search && !url.hash, '请勿在模型服务地址中携带密码、参数或片段');
-  return {local,endpoint:url.href.replace(/\/+$/,'').replace(/\/chat\/completions$/,'')};
-}
-
-export function modelConfig(data:Body<"saveModel">, old:Model|null) {
-  const {endpoint,local}=parseURL(field(data.endpoint,'模型服务地址',1024));
-  const name=field(data.name,'连接名称');
-  const model=field(data.model,'模型名称',200);
-  const apiKey=field(data.apiKey,'API Key',4096,true);
-  ensure(!apiKey || /^[\x21-\x7e]+$/.test(apiKey),'请检查 API Key，不能含空格或换行');
-  const hasKey=!!apiKey || (!!old?.hasKey && !data.clearKey);
-  if(old && old.endpoint!==endpoint && hasKey) {
-    ensure(apiKey,'服务地址已变更，请重新输入 API Key 或选择清除凭据');
-  }
-  const config:Model={id:old?.id??randomUUID(),name,endpoint,local,model,hasKey,
-    revision:(old?.revision??0)+1,enabled:data.enabled!==false,
-    timeout:number(data.timeout??old?.timeout??modelTimeoutSeconds.default,modelTimeoutSeconds.min,modelTimeoutSeconds.max,'请求超时'),
-    parallel:number(data.parallel??2,1,8,'连接并发上限')};
-  if(old && !apiKey && old.hasKey===hasKey && old.model===model && old.endpoint===endpoint) {
-    config.testedAt=old.testedAt;
-    if(old.name===config.name && old.enabled===config.enabled && old.parallel===config.parallel)
-      config.resumeRevision=old.resumeRevision??old.revision;
-  }
-  return {config,apiKey};
 }
 
 export function selectModel(state:State, settings:Settings) {
@@ -76,27 +46,22 @@ function modelAgent(url:string) {
 
 // Do not return the upstream response body on error. Proxies sometimes include
 // authorization headers or a copy of the submitted source in their error pages.
-export async function complete(connection:Model,key:string,messages:Message[],tools:ReturnType<typeof tool>[]) {
+export async function complete(connection:Model,access:AccessInput,messages:Message[],tools:ReturnType<typeof tool>[]) {
   const url=connection.endpoint+'/chat/completions';
   const headers:Record<string,string>={'content-type':'application/json'};
-  if(key) headers.authorization='Bearer '+key;
+  const {key,headers:overrides,requestParameters}=typeof access==='string'?{...emptyAccess(),key:access}:access;
+  const stream=!!connection.stream;
+  if(key)headers.authorization='Bearer '+key;
+  if(stream)headers.accept='text/event-stream';
+  for(const [name,value] of Object.entries(overrides))headers[name.toLowerCase()]=value;
   const signal=AbortSignal.timeout(connection.timeout*1000);
   try {
     const response=await fetch(url,{method:'POST',redirect:'error',signal,headers,
       dispatcher:modelAgent(url),
-      body:JSON.stringify({model:connection.model,messages,...tools.length&&{tools},stream:false})});
+      body:JSON.stringify({...requestParameters,model:connection.model,messages,...tools.length&&{tools},
+        ...connection.maxTokens&&{max_tokens:connection.maxTokens},stream,...stream&&{stream_options:{include_usage:true}}})});
     if(!response.ok) throw await httpFailure(response);
-    const chunks=[];
-    let bytes=0;
-    if(!response.body)throw new TemporaryModelError('模型服务返回了空响应');
-    for await (const chunk of response.body) {
-      bytes+=chunk.length;
-      ensure(bytes<=8*1024*1024,'模型单次响应过大，请缩小任务范围');
-      chunks.push(chunk);
-    }
-    let result:{error?:unknown;choices?:{message?:Message;finish_reason?:string}[];usage?:{total_tokens?:number}};
-    try { result=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(Buffer.concat(chunks))); }
-    catch { throw new TemporaryModelError('模型响应为空或不是有效的 JSON，请检查接口协议'); }
+    const result=await readChatReply(response,stream);
     if(result?.error)throw modelFailure(response,result.error);
     ensure(Array.isArray(result?.choices),'接口未返回 Chat Completions 消息，请检查服务地址');
     const item=result.choices[0];
@@ -126,17 +91,19 @@ export async function complete(connection:Model,key:string,messages:Message[],to
   }
 }
 
-export async function probe(connection:Model,key:string) {
+export async function probe(connection:Model,access:AccessInput) {
+  // An interactive protocol check has a shorter deadline than a full extraction.
+  const target={...connection,timeout:Math.min(25,connection.timeout)};
   const tools=[tool('check_connection','请将 status 填为 ok',{status:{type:'string',enum:['ok']}})];
   const messages:Message[]=[{role:'user',content:'Call check_connection once with status "ok". After receiving its reply, output only the JSON object {"ok":true}.'}];
-  const first=await complete(connection,key,messages,tools);
+  const first=await complete(target,access,messages,tools);
   const calls=first.message.tool_calls??[];
   let valid=false;
   try { valid=calls.length===1 && !!calls[0].id && calls[0].function.name==='check_connection' &&
     JSON.parse(calls[0].function.arguments).status==='ok'; } catch {}
   ensure(valid,'模型可达，但工具调用未通过。请选用支持 Chat Completions 工具调用的模型');
   messages.push(first.message,{role:'tool',tool_call_id:calls[0].id,content:'{"status":"ok"}'});
-  const second=await complete(connection,key,messages,tools);
+  const second=await complete(target,access,messages,tools);
   try { valid=parseJSON<{ok:boolean}>(second.message.content).ok===true; } catch { valid=false; }
   ensure(valid,'工具调用成功，但模型未按要求返回 JSON');
   return {tokens:first.tokens==null||second.tokens==null?null:first.tokens+second.tokens};

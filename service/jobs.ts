@@ -1,3 +1,4 @@
+import {emptyAccess,type ModelAccess} from './model-options.ts';
 import type {Workspace} from './workspace.ts';
 import type {Body} from '../shared/http.ts';
 import type {Job,JobInput,Library,Summary,Version,Review,Check,Pinned,Progress} from '../shared/domain.ts';
@@ -11,7 +12,7 @@ import { recoverProgress,type Segment } from './checkpoints.ts';
 
 type Access={roots:string[];grants:string[]};
 export type CheckTask=Access & {check:true;config:Pinned};
-export type RunTask=Access & {check?:false;input:JobInput;dir:string;id:string;key:string;history?:Segment[];canYield?:boolean};
+export type RunTask=Access & {check?:false;input:JobInput;dir:string;id:string;access:ModelAccess;history?:Segment[];canYield?:boolean};
 export type RunResult={versions:Version[];reviews:Review[];reused:boolean};
 export type WorkerMessage={result:Summary|RunResult}|{patch:Partial<Progress>}|{error:string}|{waitUntil:number};
 
@@ -198,7 +199,7 @@ export class Jobs {
     }
     let wake=Infinity;
     const job=jobs.findLast(j=>{
-      if(j.status!=='queued')return false;
+      if(j.status!=='queued'||j.input.model&&this.db.models.probeFull(j.input.model))return false;
       const until=limits.get(j.input.model?.id??'');
       if(!until)return true;
       wake=Math.min(wake,until);
@@ -226,14 +227,14 @@ export class Jobs {
     const lib=this.db.library(job.library);
     try {
       this.verify(input,lib);
-      let key:string;
-      try { key=input.model?this.db.key(input.model):''; }
+      let access:ModelAccess;
+      try { access=input.model?this.db.models.access(input.model):emptyAccess(); }
       catch { throw new UserError('无法读取模型凭据，请检查模型连接与工作区权限'); }
       const {roots,grants}=this.db.access;
       job.status='running';
       job.startedAt=now();
       this.persist();
-      const {worker,promise}=spawn({input,roots,grants,dir:this.db.dir(lib),id,key,history:this.history(job),canYield:!this.parked},patch=>{
+      const {worker,promise}=spawn({input,roots,grants,dir:this.db.dir(lib),id,access,history:this.history(job),canYield:!this.parked},patch=>{
         if(!busy(job)) return;
         if(patch.stage)record(job,patch.stage);
         Object.assign(job,patch);

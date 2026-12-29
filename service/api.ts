@@ -98,10 +98,12 @@ export function api(app:FastifyInstance, db:Workspace, root:string, terms:Return
     ensure(model.revision===revision,'连接已更新，请刷新后再操作',409);
     return model;
   };
-  post('saveModel',data=>db.updateModel(data));
-  post('test',({revision},id)=>db.testModel(connection(id,revision)));
-  post('default',({revision},id)=>db.defaultModel(connection(id,revision)));
-  post('remove',({revision},id)=>db.removeModel(connection(id,revision)));
+  app.get<Params>(path('model'),(req):Responses['model']=>db.models.detail(find(db.state.models,req.params.id,'连接')));
+  post('saveModel',data=>db.models.save(data));
+  post('testNew',data=>db.models.testNew(data));
+  post('test',({revision,stream},id)=>db.models.test(connection(id,revision),stream));
+  post('default',({revision},id)=>db.models.setDefault(connection(id,revision)));
+  post('remove',({revision},id)=>db.models.remove(connection(id,revision)));
 
   const job=(id:string)=>find(db.state.jobs,id,'任务');
   app.get<Params>(path('job'),(req):Responses['job']=>job(req.params.id));

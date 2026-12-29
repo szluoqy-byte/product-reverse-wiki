@@ -11,12 +11,13 @@ import {Models} from './Models'
 import {AgentAccess} from './AgentAccess'
 import {Task, Tasks} from './Tasks'
 import './style.css'
+import './models.css'
 
 const navigation=[
   ['libraries','知识库','/',LibraryBig],
   ['tasks','解析任务','/tasks',ListChecks],
   ['agent','Agent 接入','/agent',Plug],
-  ['models','模型连接','/models',Settings2]
+  ['models','模型配置','/models',Settings2]
 ] as const
 
 function Header({section,running}:{section:string;running:number}) {

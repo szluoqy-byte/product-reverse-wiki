@@ -24,12 +24,20 @@ export interface Library extends Template, Id {
   history: {at: string; id: string; previous: string | null; restore: boolean}[]
 }
 export const modelTimeoutSeconds={min:5,default:300,max:600} as const
+export const environmentModelId='environment'
+export const modelRuntime={
+  parallel:{min:1,max:16,default:2},maxRetries:{min:0,max:5,default:2},
+  timeout:modelTimeoutSeconds,maxTokens:{min:1024,max:131072,default:null}
+} as const
 export interface Model extends Id {
   name: string; model: string; endpoint: string; revision: number; enabled: boolean; local: boolean
   hasKey: boolean; testedAt?: string; timeout: number; parallel: number
+  stream?: boolean; maxRetries?: number; maxTokens?: number
+  hasHeaders?: boolean; parameterCount?: number; accessRevision?: number
   // Stable across edits to the request timeout only.
   resumeRevision?: number
 }
+export type ModelDetail=Model & {headers:Record<string,string|null>;requestParameters:Record<string,unknown>}
 export interface FileItem {name: string; file: boolean}
 export interface Directory {path: string; parent: string | null; items: FileItem[]; git: boolean}
 export interface Tree {commit: string; items: FileItem[]}

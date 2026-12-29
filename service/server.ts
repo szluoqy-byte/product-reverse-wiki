@@ -4,6 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join,resolve,delimiter} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {Workspace,type Picker} from './workspace.ts';
+import type {EnvironmentModel} from './model-store.ts';
 import {ensure,find,number,UserError,errorCode,errorMessage} from './util.ts';
 import {loadBuild} from '../src/build.ts';
 import {renderReader} from '../scripts/reader.ts';
@@ -87,14 +88,15 @@ function pages(app:FastifyInstance, db:Workspace, dist:string) {
 
 interface Options {
   host?:string; port?:number; storage?:string; roots?:string[]; samples?:boolean; dist?:string; picker?:Picker; termsFile?:string
+  environmentModel?:EnvironmentModel
   rank?:Discovery
 }
 export async function startServer({host='127.0.0.1',port=4180,storage=join(root,'.local','workspace'),roots=defaultRoots,
-  samples=true,dist=join(root,'web','dist'),picker,termsFile,rank}:Options={}) {
+  samples=true,dist=join(root,'web','dist'),picker,termsFile,rank,environmentModel}:Options={}) {
   ensure(host==='127.0.0.1'||host==='0.0.0.0','HOST 仅支持 127.0.0.1 或 0.0.0.0');
   const terms=glossary(termsFile);
   const app=Fastify({logger:false,bodyLimit:1024*1024,forceCloseConnections:true});
-  const db=new Workspace({root,storage,roots,samples,picker});
+  const db=new Workspace({root,storage,roots,samples,picker,environmentModel});
   try {
     app.addHook('onClose',async()=>db.close());
     transport(app,host);
@@ -109,6 +111,9 @@ export async function main() {
   const env=process.env;
   const opts:Options={host:env.HOST,port:number(Number(env.PORT??4180),1,65535,'端口'),samples:env.WIKI_SAMPLES!=='0'};
   if(env.WIKI_HOME) opts.storage=resolve(env.WIKI_HOME);
+  if(env.WIKI_MODEL&&env.OPENAI_BASE_URL)opts.environmentModel={
+    endpoint:env.OPENAI_BASE_URL,model:env.WIKI_MODEL,apiKey:env.OPENAI_API_KEY,stream:env.WIKI_MODEL_STREAM?.toLowerCase()==='true'
+  };
   if(env.WIKI_TERMS) opts.termsFile=resolve(env.WIKI_TERMS);
   if(env.WIKI_REPO_ROOTS) opts.roots=[...defaultRoots,...env.WIKI_REPO_ROOTS.split(delimiter).filter(Boolean)];
   try {

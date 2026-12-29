@@ -23,7 +23,7 @@ function waitForRate(until:number){
     send({waitUntil:until});
   });
 }
-async function run({input,roots,grants,dir,id,key,history=[],canYield}:RunTask):Promise<RunResult> {
+async function run({input,roots,grants,dir,id,access,history=[],canYield}:RunTask):Promise<RunResult> {
   const {config,settings,model,summary}=input;
   emit({stage:'核对代码快照'});
   const project=loadSnapshot(config,roots,grants);
@@ -42,7 +42,7 @@ async function run({input,roots,grants,dir,id,key,history=[],canYield}:RunTask):
     ensure(model,"请先选择模型连接");
     const checkpoints=new Checkpoints(dir,id,input,history,emit);
     if(checkpoints.replaying)emit({stage:'恢复原快照与读码证据'});
-    const runtime=createRuntime(project,model,key,settings,emit,checkpoints,canYield?waitForRate:undefined);
+    const runtime=createRuntime(project,model,access,settings,emit,checkpoints,canYield?waitForRate:undefined);
     const result=await runProduction(project,dir,{
       project,...runtime,rounds:settings.rounds,
       trace:(name,data,status)=>{
@@ -66,7 +66,10 @@ try {
 } catch(error) {
   // A parser or Git subprocess may print source lines and user paths.
   let message=errorMessage(error)||'解析失败';
-  if(!workerData.check && workerData.key)message=message.replaceAll(workerData.key,'[已隐藏]');
+  if(!workerData.check){
+    const {key,headers}=workerData.access;
+    for(const secret of [key,...Object.values(headers)])if(secret)message=message.replaceAll(secret,'[已隐藏]');
+  }
   const code=errorCode(error);
   if(code==='ENOSPC'||code==='EDQUOT')message='工作区磁盘空间或配额不足，请清理空间后按原快照继续';
   else if(code==='ETIMEDOUT')message='读取 Git 快照超时，请检查仓库所在磁盘或挂载状态后重试';

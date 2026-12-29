@@ -1,0 +1,52 @@
+/* The model settings page and its shared dialog follow the diagnostics workbench. */
+.panel.model-settings{padding:0;margin-top:1.1rem;font-size:clamp(15px,.92rem,16px)}
+.model-settings-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px}
+.model-settings-heading p,.model-connection dt,.model-connection-details>p,.model-settings-empty{color:var(--muted)}
+.model-settings-empty{padding:42px 20px;text-align:center;border-top:1px solid var(--line)}
+.model-connections{list-style:none;padding:0}
+.model-connection{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:18px 20px;border-top:1px solid var(--line)}
+.model-connection-details{min-width:0;flex:1}
+.model-connection-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.model-connection-title h2{font-size:1.13em;overflow-wrap:anywhere}
+.model-connection-title .status{font-size:.86em}
+.model-connection dl{display:grid;grid-template-columns:repeat(2,max-content minmax(0,1fr));gap:8px 18px;margin-top:14px;line-height:1.55}
+.model-connection dt,.model-connection-details>p,.model-runtime-summary summary,.model-connection-actions button{font-size:.94em}
+.model-connection-details>p{margin:8px 0 0}
+.row-actions.model-connection-actions{flex-shrink:0;gap:8px}
+.model-connection-actions .small{font-size:.94em;min-height:32px;padding:4px 12px}
+.model-actions-menu .menu{position:fixed;right:auto;top:auto;z-index:6;width:max-content}
+.model-actions-menu .model-delete{color:var(--red)}
+.model-runtime-summary{margin-top:10px}
+.model-runtime-summary summary,.model-extra summary{cursor:pointer;width:fit-content;color:var(--accent)}
+.model-runtime-fields{min-width:0;margin:6px 0 0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:6px}
+.model-runtime-fields legend{padding-inline:6px;font-weight:600}
+.runtime-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.runtime-settings-grid input[type=number]{width:100%}
+.runtime-settings-grid label{font-size:14px}
+.model-configuration-form .runtime-settings-grid small,.model-help{font-size:13px;line-height:1.5;color:var(--muted)}
+.model-configuration-form{display:grid;gap:10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 22px}
+.model-configuration-form label:not(.check,.model-radio){display:grid;gap:5px}
+.model-configuration-form :is(input:not([type=checkbox],[type=radio]),textarea){
+  min-width:0;min-height:34px;padding:6px 9px;border:1px solid var(--edge);border-radius:5px;background:#fff;color:var(--body);font:inherit
+}
+.model-configuration-form textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+dialog:has(.model-configuration-form)[open]{display:flex;flex-direction:column;width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 40px);overflow:hidden;padding:0;font-size:15px}
+dialog:has(.model-configuration-form)>form{display:flex;flex-direction:column;min-height:0}
+dialog:has(.model-configuration-form) :is(.dialog-head,.actions){flex-shrink:0;padding:16px 22px}
+dialog:has(.model-configuration-form) .actions{margin-top:10px}
+.model-stream-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.model-stream-mode legend{margin:0 0 5px;padding:0}
+.model-stream-mode .model-help{grid-column:1/-1}
+.model-stream-mode .model-radio{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid #dfe4ed;
+  border-radius:6px;background:#fbfcfe;color:#45516a;font-size:14px;line-height:1.5;cursor:pointer}
+.model-radio:has(input:checked){border-color:#b9c5ed;background:#f3f5ff;color:#354dab}
+.model-radio>input{width:16px;height:16px}
+.model-extra{min-width:0;padding-block:8px;border-top:1px solid var(--line)}
+.model-extra>label:not(.check){margin-block:10px 4px}
+.model-configuration-form .check{font-size:14px}
+.model-form-test{gap:8px 14px}
+.model-configuration-form .model-error,.model-connection-details>.model-error{color:var(--red)}
+.model-configuration-form .model-success,.model-connection-details>.model-success{color:#11694d}
+@media(max-width:1100px){.model-connection dl{grid-template-columns:max-content minmax(0,1fr)}}
+@media(max-width:740px){.model-connection{flex-direction:column;gap:12px}}
+@media(max-width:520px){.runtime-settings-grid{grid-template-columns:1fr}.model-settings-heading,.model-connection{padding:14px}}

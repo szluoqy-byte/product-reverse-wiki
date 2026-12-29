@@ -16,7 +16,7 @@ function Connection({form,change,editModel}:{
   const {model,connectionIssue}=readiness(form.sources,form.settings,info)
   const {modelId,localOnly}=form.settings
   const defaultModel=info.models.find(m=>m.id===info.defaultModel)
-  const describe=(m:Model)=>m.name+' · '+m.model+(!m.enabled?'（已停用）':localOnly&&!m.local?'（非本机）':'')
+  const describe=(m:Model)=>m.name+(m.model===m.name?'':' · '+m.model)+(!m.enabled?'（已停用）':localOnly&&!m.local?'（非本机）':'')
   const test=useAction()
   const canTest=model?.enabled&&(!localOnly||model.local)
   const inUse=model&&info.jobs.some(j=>busy(j)&&j.modelName===model.name)
@@ -32,7 +32,7 @@ function Connection({form,change,editModel}:{
         {info.models.map(m=><option key={m.id} value={m.id} disabled={!m.enabled||localOnly&&!m.local}>{describe(m)}</option>)}
       </select>:<span className="subtle">尚未添加模型，连接通过测试后即可下发。</span>}
       {model&&<button disabled={test.pending||inUse} title={inUse?'任务正在使用该连接':undefined} onClick={()=>editModel(model)}>编辑</button>}
-      <button onClick={()=>editModel()} disabled={test.pending}><Plus/>添加连接</button>
+      <button onClick={()=>editModel()} disabled={test.pending}><Plus/>添加模型配置</button>
     </div>
     {model&&<div className="inline model-meta">
       {connectionIssue?<Status tone="amber">{connectionIssue}</Status>:<Status tone="green">已通过测试</Status>}

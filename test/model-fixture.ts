@@ -24,7 +24,7 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
     const body=JSON.parse(raw);
     const {tools,messages}=body;
     const phase=tools?.[0]?.function.name==='check_connection'?'probe':JSON.parse(messages[1].content).phase;
-    requests.push({phase,body,auth:req.headers.authorization,path:req.url});
+    requests.push({phase,body,auth:req.headers.authorization,path:req.url,headers:req.headers});
     if(control.intercept?.(phase,res))return;
     if(control.pause===phase)return;
     if(control.fail===phase){
@@ -55,6 +55,26 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
     }
     const result:Wiki.Payload={choices:[{message:{role:'assistant',...message}}],usage:{total_tokens:13}};
     if(control.noUsage===phase)delete result.usage;
+    if(body.stream){
+      res.writeHead(200,{'content-type':'text/event-stream'});
+      const send=(data:unknown)=>res.write('data: '+JSON.stringify(data)+'\r\n\r\n');
+      const delta=(part:unknown,finish_reason:string|null=null)=>send({choices:[{index:0,delta:part,finish_reason}]});
+      const {tool_calls,content}=result.choices[0].message;
+      delta({role:'assistant',content:null});
+      if(tool_calls){
+        delta({tool_calls:tool_calls.map((c:Wiki.Payload,index:number)=>({index,id:c.id,type:'function',
+          function:{name:c.function.name.slice(0,3),arguments:c.function.arguments.slice(0,4)}}))});
+        delta({tool_calls:tool_calls.map((c:Wiki.Payload,index:number)=>({index,
+          function:{name:c.function.name.slice(3),arguments:c.function.arguments.slice(4)}})).reverse()});
+      }else{
+        delta({content:content.slice(0,3)});
+        delta({content:content.slice(3)});
+      }
+      delta({},tool_calls?'tool_calls':'stop');
+      if(result.usage)send({choices:[],usage:result.usage});
+      res.end('data: [DONE]\n\n');
+      return;
+    }
     res.writeHead(200,{'content-type':'application/json'});
     res.end(JSON.stringify(result));
   });
