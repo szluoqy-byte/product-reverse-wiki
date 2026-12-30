@@ -3,7 +3,8 @@ import {packet} from '../src/host.ts'
 import {refsOf,type Reading} from '../src/production/document.ts'
 import {parseLocation} from '../src/production/reading.ts'
 import {literalSecret,type File,type Page,type Seen} from './review-evidence.ts'
-import {allocateTargets,discoverTargets,coverageIndex} from './source-inventory.ts'
+import {allocateTargets,discoverTargets,coverageIndex,plannedFiles} from './source-inventory.ts'
+import type {Schedule} from './exploration.ts'
 
 type Cue={file:File;line:number;reason:string}
 const instruction=[
@@ -62,14 +63,14 @@ function missingBounds(files:File[],seen:Seen,lines:string[],visible:Reading['vi
   return cues
 }
 
-export function coverageReading(project:Project,files:File[],seen:Seen,visible:Reading['visible'],accept:(p:Page)=>void):NonNullable<Reading['inventory']>{
+export function coverageReading(project:Project,files:File[],seen:Seen,visible:Reading['visible'],accept:(p:Page)=>void,schedule?:Schedule,evidenceOnly=false):NonNullable<Reading['inventory']>{
   let targets:ReturnType<typeof allocateTargets>=[],matched=0,plan=''
-  const supplied=new Set<string>()
+  const supplied=schedule?.supplied??new Set<string>()
   return {
     prepare(value){
       plan=value
       supplied.clear()
-      const result=discoverTargets(project,files)
+      const result=discoverTargets(project,files,schedule?.signals)
       matched=result.matched
       targets=allocateTargets(files,result.targets,plan)
     },
@@ -99,8 +100,8 @@ export function coverageReading(project:Project,files:File[],seen:Seen,visible:R
       }
       if(!text&&!locators.length)return
       const pointers=locators.length?'\n其他候选，必须另行读码才能引用。\n'+locators.slice(0,28).join(' / '):''
-      return {text:'\n'+instruction+'\n'+text+pointers+
-        '\n以上带行号片段等同于已交付的 read_source 原文。把多个缺口合在同轮并行补读，按需取短窗口，查清上下文、对端和结果就交付。不要整页重读或逐文件穷举。小功能、异常路径和结果页也要核实。\n',
+      return {text:'\n'+instruction+'\n'+text+(evidenceOnly?'':pointers+
+        '\n以上带行号片段等同于已交付的 read_source 原文。把多个缺口合在同轮并行补读，按需取短窗口，查清上下文、对端和结果就交付。不要整页重读或逐文件穷举。小功能、异常路径和结果页也要核实。\n'),
         delivered(){
           for(const page of pages){
             accept(page)
@@ -110,7 +111,12 @@ export function coverageReading(project:Project,files:File[],seen:Seen,visible:R
     },
     audit(lines,indexed){
       const index=coverageIndex(seen,visible,lines,indexed)
-      const entries=index.entries(targets).map(t=>({...t,supplied:supplied.has(t.key+':'+t.line)}))
+      // The limited review list is not the universe for the adaptive audit.
+      // Zero denotes a cue never scheduled, even if discovered via a tool.
+      const planned=schedule&&plannedFiles(files,plan)
+      const scope=schedule?schedule.signals.map(t=>({...t,part:schedule.first.get(t.file.key)??0,
+        planned:planned!.has(t.file.key)})):targets
+      const entries=index.entries(scope).map(t=>({...t,supplied:supplied.has(t.key+':'+t.line)}))
       return {matched,entries,goals:index.goals(files,plan)}
     }
   }

@@ -113,3 +113,29 @@ test('封存包复核每份匿名材料、同组计划、原稿编号、源码�
   s.runs[0].scores['D01-1'][0].votes[0].cited=[99]
   assert.throws(()=>verify(p),/citation/)
 })
+
+test('同题同事实判读交付，后段新增不能抵消前段丢失，MCP 只接受本题返回行',async()=>{
+  const {deliverySummary}=await import('../lib/source-delivery.ts')
+  const e=exam(),focus=e.questions.map(q=>q.id)
+  const digest=(value:unknown)=>hash(JSON.stringify(value))
+  const study:Study={baseline:'old',current:'new',examHash:verifyExam(e),
+    runs:['A','B','C'].flatMap(k=>[run(k,'old',[0,1]),run(k,'new',[])])}
+  const queries=e.questions.map(({id,q})=>({id,q,terms:['问题']}))
+  const cards=[{n:1,body:'共同的依据'}]
+  const stage=<T>(cards:T,hit:number[])=>({cards,digest:digest(cards),scores:run('dummy','test',hit).scores})
+  const d={examHash:study.examHash,queries,focus,runs:study.runs.map(({arm,pair,digest})=>({
+    arm,pair,draft:digest,build:'fixed',stored:stage(cards,[1,2]),
+    mcp:stage(Object.fromEntries(focus.map(id=>[id,cards])),[1])
+  }))}
+  const protocol={focus,queries:digest(queries)}
+  const result=deliverySummary(e,study,d,protocol)[0]
+  assert.equal(result.before.toStorage.facts.retention,.5)
+  assert.equal(result.before.toStorage.facts.added,24)
+  assert.equal(result.after.toStorage.facts.retention,null)
+  assert.equal(result.before.endToEnd.facts.kept,24)
+  assert.throws(()=>deliverySummary(e,study,d,{...protocol,focus:focus.slice(1)}),/drift/)
+  const mcp=d.runs[0].mcp
+  mcp.cards[focus[0]]=[{n:2,body:'另一行'}]
+  mcp.digest=digest(mcp.cards)
+  assert.throws(()=>deliverySummary(e,study,d,protocol),/outside question/)
+})

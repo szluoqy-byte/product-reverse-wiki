@@ -3,7 +3,7 @@ import {useEffect,useState,type ReactNode,type Ref} from 'react'
 import {Check,Clock3,Undo2,X} from 'lucide-react'
 import {Alert,busy,Link,Spinner,Status,taskStatuses,time,useApp} from './core'
 import {Snapshot} from './Snapshot'
-import {duration,stageDuration,phaseNames,stepNames,taskProgress,type StageRecord} from './task-progress'
+import {duration,stageDuration,phaseNames,stepNames,surveyProgress,taskProgress,type StageRecord} from './task-progress'
 import {jobOutcome,libraryQueue} from './workflow'
 import {ModelToggle} from './TaskActions'
 
@@ -133,14 +133,17 @@ function Conversion({job,complete=false}:{job:Job;complete?:boolean}){
 
 function Writing({job,complete=false}:{job:Job;complete?:boolean}){
   const total=complete?job.writing!.lines.length:job.total!,completed=complete?total:job.completed??0
-  const items=Array.from({length:total},(_,i)=>{
+  const survey=surveyProgress(job)
+  const items=survey?.items??Array.from({length:total},(_,i)=>{
     const targets=job.writing?.targets[i],lines=job.writing?.lines[i]
     const detail=[targets?targets+' 组目标':'',lines===0?'无新增正文':lines?'归纳 '+lines+' 行正文':''].filter(Boolean).join(' · ')
     return {label:'第 '+(i+1)+' 批',detail}
   })
   return <>
     <div className="split step-heading">
-      <h2>归纳产品知识</h2>{complete?<small>共 {total} 批 · {job.writing!.lines.reduce((a,b)=>a+b,0).toLocaleString()} 行正文</small>:
+      <h2>归纳产品知识</h2>{complete?<small>共 {total} 批 · {survey?
+        survey.notes.toLocaleString()+' 条调查笔记 · '+survey.edited.toLocaleString()+' 条合稿记录':
+        job.writing!.lines.reduce((a,b)=>a+b,0).toLocaleString()+' 行正文'}</small>:
         <BatchMeter label="归纳产品知识" completed={completed} total={total}/>}
     </div>
     <Steps job={job} items={items} current={completed}/>
@@ -213,6 +216,8 @@ function PhaseResult({job,phase,version,reviewContent}:{
     <p className="subtle">从原快照复用 {job.restored} 次模型结果，复用部分不计入本次请求用量。</p>
   </>
   if(phase==='plan'){
+    const survey=surveyProgress(job)
+    if(survey)return <>{heading}<p className="subtle">源码分为 {survey.groups} 组，每组进行三次独立调查和一次合稿。</p></>
     const targets=job.writing?.targets
     if(targets?.some(Boolean))return <>
       <div className="split step-heading">{heading}<small>共 {targets.reduce((a,b)=>a+b,0)} 组目标</small></div>

@@ -15,11 +15,11 @@ const signals=[
 ] as const
 type Kind=typeof signals[number][0]
 export interface Target {file:File;line:number;kind:Kind;score:number}
-const generated=/(?:^|\/)(?:__pycache__|\.venv|snapshots?|docs?|locales?|licenses?|generated|coverage|benchmarks?)(?:\/|$)|(?:^|\/)(?:test_[^/]*|[^/]*_test)\.[^/]+$|\.(?:lock|md|mdx|patch|map|svg|css|scss|rst)$|\.min\.[^/]+$/i
+export const generated=/(?:^|\/)(?:__pycache__|\.venv|snapshots?|docs?|locales?|licenses?|generated|coverage|benchmarks?)(?:\/|$)|(?:^|\/)(?:test_[^/]*|[^/]*_test)\.[^/]+$|\.(?:lock|md|mdx|patch|map|svg|css|scss|rst)$|\.min\.[^/]+$/i
 const count=(n:number)=>{let k=0;for(;n;n&=n-1)k++;return k}
 const userText=/[\u3400-\u9fff]{2}|["'][A-Z][\w -]{4,}\s\w+/
 const branch=/\b(?:if|case|else|when|except|throw|raise|unless|catch)\b|\?|&&|\|\|/
-function strongest(file:File,body:string){
+function strongest(file:File,body:string,alternates?:Target[]){
   const lines=body.split(/\r\n?|\n/)
   const rows:{i:number;mask:number;words:boolean;decision:boolean}[]=[]
   for(const [i,s] of lines.entries()){
@@ -40,16 +40,18 @@ function strongest(file:File,body:string){
     // identical controls. Preserve isolated route and command declarations.
     const score=4*count(mask)+Math.min(nearby,5)+Number(row.decision)*3+Number(row.words)*3+
       (row.mask&1?6:row.mask&4?3:row.mask&8?2:1)
-    if(best&&best.score>=score)continue
+    if(!alternates&&best&&best.score>=score)continue
     const kind=signals.find((_,j)=>!!(row.mask&(1<<j)))![0]
-    best={file,kind,line:row.i+1,score}
+    const target={file,kind,line:row.i+1,score}
+    if(!best||score>best.score)best=target
+    alternates?.push(target)
   }
   return best
 }
 
 // Interleave repositories first, then independent areas within each one.
 // No extra weight for an early filename or a large vendor folder.
-function fair<T>(items:T[],key:(item:T)=>string){
+export function fair<T>(items:T[],key:(item:T)=>string){
   const groups=Array.from(Map.groupBy(items,key).values())
   const result:T[]=[]
   let active=groups
@@ -60,7 +62,7 @@ function fair<T>(items:T[],key:(item:T)=>string){
   return result
 }
 function area(f:File){return f.repo+'/'+f.path.slice(0,f.path.lastIndexOf('/')+1)}
-export function discoverTargets(project:Project,files:File[]){
+export function scanTargets(project:Project,files:File[]){
   const matches:Target[]=[]
   for(const file of files){
     if(secondary.test(file.path)||generated.test(file.path))continue
@@ -75,13 +77,23 @@ export function discoverTargets(project:Project,files:File[]){
     const selected=new Set(heads)
     return [...heads,...group.filter(t=>!selected.has(t))]
   })
-  return {matched:matches.length,targets:fair(queues,t=>t.file.repo).slice(0,108)}
+  return fair(queues,t=>t.file.repo)
+}
+
+export function discoverTargets(project:Project,files:File[],matches=scanTargets(project,files)){
+  return {matched:matches.length,targets:matches.slice(0,108)}
+}
+
+export function otherPositions(file:File,body:string){
+  const positions:Target[]=[]
+  strongest(file,body,positions)
+  return positions.sort((a,b)=>b.score-a.score)
 }
 
 // An F range is a plan hint, never a line reference or a visibility grant.
 // Ignore reversed, out-of-snapshot and cross-repository ranges.
 type Position={key:string;first?:number;last?:number}
-function planPositions(files:File[],plan:string){
+export function planPositions(files:File[],plan:string){
   const goals=[]
   for(const [index,row] of nonemptyLines(plan).entries()){
     const match=planGroup(row)

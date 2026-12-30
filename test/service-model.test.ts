@@ -1,3 +1,4 @@
+import {useV9Author} from './v9-fixture.ts'
 import type * as Wiki from '../shared/knowledge.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -46,10 +47,10 @@ test('模型协议、限域读取、自主归纳、复查、转换、引证、�
   assert.equal(peer.requests.length,2);
   assert.ok(!JSON.stringify(peer.requests).includes('src/index.js'));
   const job=await w.parse(lib);
-  assert.equal(job.calls,8);
-  assert.equal(job.tokens,8*13);
+  assert.equal(job.calls,9);
+  assert.equal(job.tokens,9*13);
   assert.equal(job.input.model.id,model.id);
-  assert.deepEqual(peer.requests.map(r=>r.phase),['probe','probe','plan','plan','write','write','write','review','map','map']);
+  assert.deepEqual(peer.requests.map(r=>r.phase),['probe','probe','plan','plan','write','write','write','write','review','map','map']);
   assert.ok(peer.requests.every(r=>r.auth==='Bearer '+key&&r.path==='/v1/chat/completions'));
   const sent=JSON.stringify(peer.requests.map(r=>r.body));
   assert.match(sent,/showItems/);
@@ -68,7 +69,7 @@ test('模型协议、限域读取、自主归纳、复查、转换、引证、�
   await w.api('models',{...model,enabled:false});
   assert.equal((await fetch(w.url+'/read/'+lib.id)).status,200);
   assert.ok(JSON.stringify(await w.api('libraries/'+lib.id+'/query?term='+encodeURIComponent('查看商品名称'))).includes('host.notes.k.'));
-  assert.equal(peer.requests.length,10);
+  assert.equal(peer.requests.length,11);
 });
 
 test('凭据隔离、地址变更与测试失败保护，既有检查不能静默改用另一连接',async t=>{
@@ -156,7 +157,7 @@ test('新库默认不限模型请求次数，超过 80 次仍可完成解析并�
   ]};
   const job=await w.parse(lib);
   assert.equal(job.input.settings.maxCalls,null);
-  assert.equal(job.calls,88);
+  assert.equal(job.calls,89);
   assert.equal(job.tokens,job.calls*13);
   assert.equal(job.buildIds.length,1);
 });
@@ -187,7 +188,8 @@ test('保留历史请求上限，支持清空和持久化，原快照重试保�
   assert.ok(fresh.calls>1);
 });
 
-test('到达请求上限、没有实际读取引证行以及上游报错都不会发布',async t=>{
+test('v9 兼容性 · 到达请求上限、没有实际读取引证行以及上游报错都不会发布',async t=>{
+  useV9Author(t)
   const {w,peer,test,agent}=await setup(t);
   await test();
   const lib=await agent({maxCalls:1});
@@ -207,7 +209,8 @@ test('到达请求上限、没有实际读取引证行以及上游报错都不�
   assert.equal((await w.current(normal)).current,null);
 });
 
-test('长文件截断后，未返回的行和未读到的锚点均不能作为引证',async t=>{
+test('v9 兼容性 · 长文件截断后，未返回的行和未读到的锚点均不能作为引证',async t=>{
+  useV9Author(t)
   const {w,peer,test,agent}=await setup(t);
   w.write('src/index.js',('x'.repeat(1400)+'hiddenTail\n').repeat(50));
   w.commit();

@@ -11,7 +11,10 @@ export interface Generation {
 // Hints for hosts with window limits. Normal generation and offline engines
 // still receive the original prompt and can ignore these optional controls.
 export interface GenerationSupport {
+  evidenceOnly?:boolean
   compact?:string
+  work?:{targets:number[];packetOnly:boolean}
+  moreInRound?:boolean
   validate?:(text:string)=>void
   mapping?:{group:string; eligible:number; depth:number}
 }
@@ -28,9 +31,10 @@ export type ProjectionEvent=
 export interface Generate {
   (request:Generation,support?:GenerationSupport):Promise<string>
   batch?:(requests:Generation[])=>Promise<string[]>
+  written?:(added:number)=>void
   observe?:(event:ProjectionEvent)=>void
 }
-interface SuppliedEvidence {text:string;delivered:()=>void}
+export interface SuppliedEvidence {text:string;delivered:()=>void}
 export interface SourceReceipt {
   key:string
   rows:number[]
@@ -61,11 +65,12 @@ export interface Reading {
   followups?:(lines:string[])=>string
   reviewEvidence?:(plan:string,lines:string[])=>SuppliedEvidence|undefined
   inventory?:Inventory
+  exploration?:import('./adaptive.ts').Exploration|import('./inquiry.ts').Inquiry
   // Only locations actually supplied by this runtime may reach the compiler.
   visible:(ref:string)=>boolean
 }
 export interface DocumentRevision {round:number; lines:string[]; edits:number}
-export interface Document {plan:string; revisions:DocumentRevision[]}
+export interface Document {plan:string; revisions:DocumentRevision[]; exploration?:import('./adaptive.ts').ExplorationReport}
 
 export const dimensions=[
   ['能力与入口','独立目标和可用渠道','入口可见性、不同选项或同一目标多个途径的差异'],

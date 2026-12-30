@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import type {Check,Job,JobInput,Library,Model,Source,Version} from '../shared/domain.ts'
-import {completedStage,duration,stageDuration,taskProgress} from '../web/src/task-progress.ts'
+import {completedStage,duration,stageDuration,surveyProgress,taskProgress} from '../web/src/task-progress.ts'
 import {scopeFilter} from '../shared/scope.ts'
 import {busy,canPause,copyOptions,current,initialChoices,jobOutcome,matchesSelection,pendingVersion,readiness,selectedSources,validBudget} from '../web/src/workflow.ts'
 
@@ -13,6 +13,20 @@ const info={defaultModel:model.id,models:[model]}
 const taskInput=(rounds:number):JobInput=>({
   config:{product:'x',repos:{}},summary:{snapshot_id:'s',files:1,lines:1,chunks:1,reports:[]},
   settings:{...agent,rounds,parallel:1,maxCalls:null},model,promptVersion:null
+})
+
+test('三视角任务区分分组、调查笔记和合稿记录，保留旧版目标计数',()=>{
+  const input=taskInput(1),writing={targets:Array(8).fill(1),lines:[2,0,3,4,1]}
+  input.promptVersion='general-author.v2/typed-projection.v2.4/final.v1/index.v9'
+  assert.equal(surveyProgress({input,writing}),undefined)
+  input.promptVersion='general-author.v2/typed-projection.v2.4/final.v1/index.v12.views'
+  assert.equal(surveyProgress({input}),undefined)
+  const progress=surveyProgress({input,writing})!
+  assert.deepEqual([progress.groups,progress.notes,progress.edited],[2,6,4])
+  assert.equal(progress.items[1].detail,'0 条调查笔记')
+  assert.deepEqual(progress.items[3],{label:'第 1 组 · 合稿',detail:'4 条合稿记录'})
+  assert.equal(progress.items[4].label,'第 2 组 · 操作与反馈')
+  assert.equal(progress.items[5].detail,undefined)
 })
 
 test('进度按解析方式、复查轮数、续跑和对比任务区分实际阶段',()=>{

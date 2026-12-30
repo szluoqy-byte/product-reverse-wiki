@@ -1,5 +1,22 @@
 import type {ConversionStep,Job,TaskPhase} from '../../shared/domain'
 
+// Each source group has three independent sets of notes and one editorial pass.
+// These counters precede deduplication and review, so none is a Wiki fact count.
+const surveyPasses=['操作与反馈','对象与规则','协作与旅程','合稿']
+export function surveyProgress({input,writing}:Pick<Job,'input'|'writing'>){
+  const width=surveyPasses.length
+  if(!input.promptVersion?.endsWith('/index.v12.views')||!writing?.targets.length||writing.targets.length%width)return
+  let notes=0,edited=0
+  const items=writing.targets.map((_,i)=>{
+    const count=writing.lines[i],edit=i%width===width-1
+    if(edit)edited+=count??0
+    else notes+=count??0
+    return {label:'第 '+(Math.floor(i/width)+1)+' 组 · '+surveyPasses[i%width],
+      detail:count===undefined?undefined:count+(edit?' 条合稿记录':' 条调查笔记')}
+  })
+  return {groups:items.length/width,notes,edited,items}
+}
+
 export const phaseNames:Record<TaskPhase,string>={
   snapshot:'核对快照',restore:'恢复断点',static:'静态提取',plan:'发现与规划',write:'归纳产品知识',
   review:'复查正文',map:'转换知识结构',validate:'校验页面与证据'

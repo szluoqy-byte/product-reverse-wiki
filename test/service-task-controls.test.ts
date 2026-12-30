@@ -15,8 +15,8 @@ async function setup(t:import('node:test').TestContext,maxCalls=40) {
   const lib=await w.create({sources:[w.source],settings:{mode:'agent',parallel:3,rounds:0,maxCalls}})
   let release:(()=>void)|undefined
   peer.intercept=(phase:string,res:ServerResponse)=>{
-    if(phase!=='write'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!=='part-2')return
-    release=()=>res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'# part-2'}}],usage:{total_tokens:13}}))
+    if(phase!=='write'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!=='part-2-state')return
+    release=()=>res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'OK'}}],usage:{total_tokens:13}}))
     return true
   }
   const {id}=await w.run(lib,await w.check(lib))

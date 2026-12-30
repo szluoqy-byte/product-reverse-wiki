@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {directory,noteProgress,readingGuide} from '../service/agent-index.ts'
-import {finalPromptVersion,journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion} from '../service/agent.ts'
+import {finalPromptVersion,journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion,adaptivePromptVersion,breadthPromptVersion,investigationVersions} from '../service/agent.ts'
 import {AgentContext} from '../service/agent-context.ts'
 import type {Payload} from '../shared/knowledge.ts'
 import {provider} from './model-fixture.ts'
@@ -112,7 +112,7 @@ test('按文件号查阅和路径查找受快照限制，重启后复用规划�
   ]}
   peer.fail='write'
   const first=await w.parse(lib,'failed')
-  assert.equal(first.input.promptVersion,'general-author.v2/typed-projection.v2.4/final.v1/index.v9')
+  assert.equal(first.input.promptVersion,'general-author.v2/typed-projection.v2.4/final.v1/index.v12.views')
   assert.equal(first.checkpoint.turns,2)
   const tools=peer.requests[1].body.messages.filter((m:Payload)=>m.role==='tool').map((m:Payload)=>JSON.parse(m.content))
   assert.deepEqual(tools[0].files.map((f:Payload)=>f.key),['F1'])
@@ -120,8 +120,9 @@ test('按文件号查阅和路径查找受快照限制，重启后复用规划�
   assert.ok(tools.slice(2).every((p:Payload)=>p.error))
   const expected=peer.requests.at(-1)!.body
   const input=JSON.parse(expected.messages[1].content).input
-  assert.match(input,/F1:1 export function showItems/)
-  assert.doesNotMatch(input,/unread-tail|never-send/)
+  assert.match(input,/1 export function showItems/)
+  assert.match(input,/2 \/\/ unread-tail/)
+  assert.doesNotMatch(input,/never-send/)
   await w.restart()
   peer.fail=null
   peer.requests.length=0
@@ -130,6 +131,53 @@ test('按文件号查阅和路径查找受快照限制，重启后复用规划�
   assert.equal(done.restored,2)
   assert.ok(peer.requests.every(r=>r.phase!=='plan'))
   assert.ok(peer.requests.filter(r=>r.phase==='map').every(r=>!r.body.tools))
+})
+
+test('新任务三次独立调查，合稿中断后重启只重发合稿，结构转换只看成稿',async t=>{
+  const {w,peer,lib}=await setup(t)
+  const steps=['part-1-actions','part-2-state','part-3-flows','part-4-edit']
+  const markers=['调查甲','调查乙','调查丙']
+  peer.writer=({name}:Payload)=>({content:(markers[steps.indexOf(name)]??'合稿')+' showItems 查看商品名称 F1:1'})
+  peer.intercept=(phase:string,res:import('node:http').ServerResponse)=>{
+    if(phase!=='write'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!==steps.at(-1))return
+    res.writeHead(401)
+    res.end()
+    return true
+  }
+  const failed=await w.parse(lib,'failed')
+  assert.equal(failed.input.promptVersion,investigationVersions.views)
+  const bodies=peer.requests.filter(r=>r.phase==='write').map(r=>r.body)
+  assert.deepEqual(bodies.map(b=>JSON.parse(b.messages[1].content).name),steps)
+  for(const b of bodies.slice(0,3)){
+    assert.ok(b.tools?.length)
+    assert.doesNotMatch(JSON.stringify(b.messages),/调查[甲乙丙]/)
+  }
+  const edit=bodies[3]
+  assert.equal(edit.tools,undefined)
+  for(const marker of markers)assert.ok(edit.messages[1].content.includes(marker))
+  await w.restart()
+  peer.intercept=undefined
+  peer.requests.length=0
+  const done=await w.wait((await w.api('jobs/'+failed.id+'/retry',{})).id)
+  assert.equal(done.restored,5)
+  assert.deepEqual(peer.requests.filter(r=>r.phase!=='map').map(r=>r.body),[edit])
+  assert.deepEqual(done.writing.lines,[1,1,1,1])
+  const maps=JSON.stringify(peer.requests.filter(r=>r.phase==='map'))
+  assert.match(maps,/合稿 showItems/)
+  assert.doesNotMatch(maps,/调查[甲乙丙]/)
+  const path=join(w.storage,'libraries',lib.id,'jobs',done.id,'document.json')
+  const {investigation}=JSON.parse(readFileSync(path,'utf8')).exploration
+  assert.equal(investigation.mode,'views')
+  assert.deepEqual(Object.keys(investigation).sort(),['mode','passes'])
+})
+
+test('新任务的调查和合稿均无法引用快照外的行，无可回源事实时停止在转换之前',async t=>{
+  const {w,peer,lib}=await setup(t)
+  peer.write='showItems 查看商品名称 F1:99'
+  const failed=await w.parse(lib,'failed')
+  assert.match(failed.error,/没有可回源的产品事实/)
+  assert.ok(!peer.requests.some(r=>r.phase==='map'))
+  assert.equal(failed.buildIds,undefined)
 })
 
 test('升级前的终稿任务重试沿用旧目录、工具定义和提示，复用校验通过的断点',async t=>{
@@ -157,7 +205,7 @@ test('升级前的终稿任务重试沿用旧目录、工具定义和提示，�
   assert.deepEqual(peer.requests[0].body,expected)
 })
 
-for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion]){
+for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptVersion,journeyRepairPromptVersion,adaptivePromptVersion,breadthPromptVersion]){
   test('复查按原版本供给证据，重启后从转换继续 '+version.split('/').at(-1),async t=>{
     const {w,peer}=await setup(t)
     w.write('src/items.py','@router.get("/items")\ndef items():\n    return list_items()\n')
@@ -175,9 +223,16 @@ for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptV
     peer.fail='map'
     const first=await w.wait((await w.api('jobs/'+empty.id+'/retry',{})).id,'failed')
     const review=peer.requests.find(r=>r.phase==='review')!
-    assert.equal(JSON.parse(review.body.messages[1].content).input.includes('return list_items()'),version!==journeyPromptVersion)
+    if(version===adaptivePromptVersion||version===breadthPromptVersion){
+      const packet=peer.requests.find(r=>r.phase==='write')!
+      assert.ok(!packet.body.tools)
+      if(version===breadthPromptVersion){
+        assert.ok(!review.body.tools)
+        assert.match(JSON.parse(review.body.messages[1].content).input,/仅依据所附片段/)
+      }else assert.match(JSON.parse(review.body.messages[1].content).input,/独立审查各批事实/)
+    }else assert.equal(JSON.parse(review.body.messages[1].content).input.includes('return list_items()'),version!==journeyPromptVersion)
     const supplied=peer.requests.some(r=>r.phase==='write'&&JSON.parse(r.body.messages[1].content).input.includes('return list_items()'))
-    assert.equal(supplied,version===journeyRepairPromptVersion||version===inventoryPromptVersion)
+    assert.equal(supplied,[breadthPromptVersion,adaptivePromptVersion,journeyRepairPromptVersion,inventoryPromptVersion].includes(version))
     assert.doesNotMatch(JSON.stringify(review.body),/never-send-/)
     const expected=peer.requests.at(-1)!.body
     w.write('src/items.py','return replacement()\n')
@@ -191,3 +246,186 @@ for(const version of [journeyPromptVersion,passagePromptVersion,inventoryPromptV
     assert.ok(peer.requests.every(r=>r.phase==='map'))
   })
 }
+
+test('动态批次中断后按原快照恢复，只统计实际接纳的正文和新排入的补查',async t=>{
+  const {w,peer}=await setup(t)
+  const include=['src/index.js']
+  for(let i=1;i<=35;i++){
+    const path='src/view'+i+'.js'
+    w.write(path,'<button onClick={change}>Change '+i+'</button>\n')
+    include.push(path)
+  }
+  w.commit()
+  const lib=await w.create({name:'动态分工',sources:[{...w.source,include}],settings:{mode:'agent',rounds:0}})
+  peer.fail='plan'
+  const seed=await w.parse(lib,'failed')
+  await w.restart(()=>{
+    const path=join(w.storage,'workspace.json')
+    const state=JSON.parse(readFileSync(path,'utf8'))
+    state.jobs.find((j:Payload)=>j.id===seed.id).input.promptVersion=adaptivePromptVersion
+    writeFileSync(path,JSON.stringify(state))
+  })
+  peer.fail=null
+  peer.write='showItems 查看商品名称 F1:1\n- showItems 查看商品名称 F1:1\n未知操作 F9999:1\n? 补查后续影响'
+  let written=0
+  peer.intercept=(phase:string,res:import('node:http').ServerResponse)=>{
+    if(phase!=='write'||++written!==2)return
+    res.writeHead(401);res.end()
+    return true
+  }
+  const interrupted=await w.wait((await w.api('jobs/'+seed.id+'/retry',{})).id,'failed')
+  const expected=peer.requests.at(-1)!.body
+  assert.equal(JSON.parse(expected.messages[1].content).name,'part-2')
+  assert.equal(interrupted.writing.targets.length,4)
+  assert.deepEqual(interrupted.writing.lines,[1])
+  w.write(include[1],'<div>replacement</div>')
+  w.commit()
+  await w.restart()
+  peer.requests.length=0
+  const done=await w.wait((await w.api('jobs/'+interrupted.id+'/retry',{})).id)
+  assert.equal(done.restored,interrupted.checkpoint.turns)
+  assert.deepEqual(peer.requests[0].body,expected)
+  assert.deepEqual(done.writing.lines,[1,0,0,0,0])
+  assert.equal(done.writing.targets.length,5)
+  const calls=peer.requests.filter(r=>r.phase==='write')
+  assert.deepEqual(calls.map(r=>!!r.body.tools),[false,false,false,true])
+  assert.doesNotMatch(JSON.stringify(done.writing),/补查后续影响|showItems/)
+})
+
+test('定向补查中断时锁定原快照及检索词，续跑不重写首批、不重放工具历史',async t=>{
+  const {w,peer}=await setup(t)
+  w.write('src/trigger.js','<button onClick={showItems}>查看</button>')
+  w.write('src/result.py','def showItems():\n    return lookup()')
+  w.commit()
+  const include=['src/index.js','src/result.py','src/trigger.js']
+  const lib=await w.create({name:'定向补查',sources:[{...w.source,include}],settings:{mode:'agent',rounds:1}})
+  peer.fail='plan'
+  const seed=await w.parse(lib,'failed')
+  await w.restart(()=>{
+    const path=join(w.storage,'workspace.json')
+    const state=JSON.parse(readFileSync(path,'utf8'))
+    state.jobs.find((j:Payload)=>j.id===seed.id).input.promptVersion=breadthPromptVersion
+    writeFileSync(path,JSON.stringify(state))
+  })
+  peer.fail=null
+  peer.write='showItems 查看商品名称 F1:1\n? F3:1 `showItems` 调用后去向'
+  let attempts=0
+  peer.intercept=(phase:string,res:import('node:http').ServerResponse)=>{
+    if(phase!=='write'||++attempts!==2)return
+    res.writeHead(401);res.end()
+    return true
+  }
+  const failed=await w.wait((await w.api('jobs/'+seed.id+'/retry',{})).id,'failed')
+  const request=peer.requests.at(-1)!.body
+  const {name,input}=JSON.parse(request.messages[1].content)
+  assert.equal(name,'part-2')
+  assert.match(input,/return lookup\(\)/)
+  assert.match(input,/onClick=\{showItems\}/)
+  assert.ok(!request.tools)
+  w.write('src/result.py','return replacement()')
+  w.commit()
+  await w.restart()
+  peer.requests.length=0
+  const done=await w.wait((await w.api('jobs/'+failed.id+'/retry',{})).id)
+  assert.equal(done.restored,failed.checkpoint.turns)
+  assert.deepEqual(peer.requests[0].body,request)
+  assert.deepEqual(done.writing.lines,[1,0])
+  assert.ok(peer.requests.every(r=>!r.body.tools))
+  assert.equal(peer.requests.filter(r=>r.phase==='write').length,1)
+})
+
+test('共享查漏从新问题继续，保留旧快照、独立调用和合稿，隐藏源码不能从工具检索绕过',async t=>{
+  const {w,peer}=await setup(t)
+  const body=['export function showItems(items) { return items.map(item => item.name) }',
+    'password = "withheld-value"','const prefix = "'+'z'.repeat(1290)+'"','showItems(store)'].join('\n')
+  w.write('src/index.js',body)
+  w.commit()
+  const lib=await w.create({name:'工作区',sources:[{...w.source,include:['src/index.js']}],
+    settings:{mode:'agent',rounds:1}})
+  peer.fail='plan'
+  const seed=await w.parse(lib,'failed')
+  await w.restart(()=>{
+    const path=join(w.storage,'workspace.json')
+    const state=JSON.parse(readFileSync(path,'utf8'))
+    state.jobs.find((j:Payload)=>j.id===seed.id).input.promptVersion=investigationVersions.workspace
+    writeFileSync(path,JSON.stringify(state))
+  })
+  peer.fail=null
+  peer.skipRead=true
+  peer.writer=({name,messages}:Payload)=>{
+    if(name==='part-1-actions'&&!messages.some((m:Payload)=>m.role==='tool')){
+      return {content:null,tool_calls:[call('read_source',{key:'F1'},'r1'),call('search_source',{term:'prefix'},'r2')]}
+    }
+    if(name.endsWith('-audit'))return {content:'? F1:4 从哪里调用商品名称展示'}
+    if(name.endsWith('-trace1'))return {content:'OK'}
+    return {content:'showItems 查看商品名称 F1:1'}
+  }
+  peer.intercept=(phase:string,res:import('node:http').ServerResponse)=>{
+    if(phase!=='write'||!JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name.endsWith('-trace1'))return
+    res.writeHead(401);res.end()
+    return true
+  }
+  const interrupted=await w.wait((await w.api('jobs/'+seed.id+'/retry',{})).id,'failed')
+  const expected=peer.requests.at(-1)!.body
+  assert.equal(JSON.parse(expected.messages[1].content).name,'part-6-trace1')
+  const writes=peer.requests.filter(r=>r.phase==='write').map(r=>r.body)
+  assert.deepEqual(writes.map(b=>!!b.tools),[true,true,true,true,false,true,true])
+  assert.match(JSON.stringify(writes[1].messages),/showItems\(store\)/)
+  assert.doesNotMatch(JSON.stringify(writes),/withheld-value|zzzzzzzz/)
+  assert.equal(writes.filter(b=>b.messages.some((m:Payload)=>m.role==='tool')).length,1)
+  w.write('src/index.js','replacement()')
+  w.commit()
+  await w.restart()
+  peer.requests.length=0
+  peer.intercept=null
+  const done=await w.wait((await w.api('jobs/'+interrupted.id+'/retry',{})).id)
+  assert.equal(done.restored,interrupted.checkpoint.turns)
+  assert.deepEqual(peer.requests[0].body,expected)
+  assert.equal(peer.requests.filter(r=>r.phase==='write').length,1)
+  assert.equal(done.writing.targets.length,6)
+  assert.ok(peer.requests.some(r=>r.phase==='review'))
+  assert.ok(peer.requests.some(r=>r.phase==='map'))
+  assert.doesNotMatch(JSON.stringify(done.writing),/展示|showItems/)
+})
+
+test('定向证据核对中断时重建同一份原稿和证据包，复用三个视角、合稿和已读源码',async t=>{
+  const {w,peer}=await setup(t)
+  w.write('src/index.js','export function showItems(items) { return items.map(item => item.name) }\nshowItems(readSelection())')
+  w.commit()
+  const lib=await w.create({name:'补全依据',sources:[{...w.source,include:['src/index.js']}],settings:{mode:'agent',rounds:1}})
+  peer.fail='plan'
+  const seed=await w.parse(lib,'failed')
+  await w.restart(()=>{
+    const path=join(w.storage,'workspace.json')
+    const state=JSON.parse(readFileSync(path,'utf8'))
+    state.jobs.find((j:Payload)=>j.id===seed.id).input.promptVersion=investigationVersions.focused
+    writeFileSync(path,JSON.stringify(state))
+  })
+  peer.fail=null
+  peer.skipRead=true
+  peer.writer=({name}:Payload)=>{
+    if(name.endsWith('-edit'))return {content:'showItems 查看商品名称【证1】'}
+    if(name.endsWith('-focus'))return {content:'=1 showItems 查看商品名称 F1:1 F1:2'}
+    return {content:'showItems 查看商品名称 F1:1\n? F1:1 readSelection 从哪儿取值'}
+  }
+  peer.intercept=(phase:string,res:import('node:http').ServerResponse)=>{
+    if(phase!=='write'||!JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name.endsWith('-focus'))return
+    res.writeHead(401);res.end()
+    return true
+  }
+  const failed=await w.wait((await w.api('jobs/'+seed.id+'/retry',{})).id,'failed')
+  const expected=peer.requests.at(-1)!.body
+  assert.equal(JSON.parse(expected.messages[1].content).name,'part-5-focus')
+  assert.ok(!expected.tools)
+  w.write('src/index.js','otherVersion()')
+  w.commit()
+  await w.restart()
+  peer.intercept=null
+  peer.requests.length=0
+  const done=await w.wait((await w.api('jobs/'+failed.id+'/retry',{})).id)
+  assert.equal(done.restored,failed.checkpoint.turns)
+  assert.deepEqual(peer.requests[0].body,expected)
+  assert.equal(peer.requests.filter(r=>r.phase==='write').length,1)
+  assert.deepEqual(done.writing.lines,[1,1,1,1,0])
+  assert.doesNotMatch(JSON.stringify(done.writing),/readSelection/)
+})

@@ -50,7 +50,8 @@ export async function provider(t:import('node:test').TestContext,port:number=0) 
         call('list_files',{},3));
     }else{
       const {name,input}=JSON.parse(messages[1].content);
-      if(phase==='write')message=text(name==='part-1'?
+      if(phase==='write'&&control.writer)message=control.writer({name,input,messages})
+      else if(phase==='write')message=text(['part-1','part-1-actions','part-4-edit'].includes(name)?
         control.write??'showItems 查看商品名称 F1:1':'# '+name);
       else if(phase==='review')message=text(control.revise&&name==='review'?
         '=1 商品目录 showItems 查看商品名称 F1:1':'OK');

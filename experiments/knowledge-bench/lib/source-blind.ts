@@ -58,11 +58,10 @@ export function decision(v:string[]){
   requireValid(v.every(s=>['S','X','U'].includes(s))&&v.length===(v[0]===v[1]?2:3),'invalid accuracy votes')
   return v.find(s=>v.filter(t=>s===t).length>=2)??'U'
 }
-function validate(run:Run,questions:Question[]){
-  requireValid(run.pair&&run.arm&&/^[\da-f]{64}$/.test(run.digest)&&Number.isSafeInteger(run.tokens)&&run.tokens>0,'bad run')
-  requireValid(Object.keys(run.scores).length===questions.length,'incomplete ballot')
+export function validateScores(scores:Scores,questions:Question[]){
+  requireValid(Object.keys(scores).length===questions.length,'incomplete ballot')
   for(const x of questions){
-    const got=run.scores[x.id]
+    const got=scores[x.id]
     requireValid(Array.isArray(got)&&got.length===3,'missing '+x.id)
     for(const cell of got){
       requireValid(cell.votes.every(v=>['M','H','X'].includes(v.status)&&Array.isArray(v.cited)&&
@@ -70,6 +69,10 @@ function validate(run:Run,questions:Question[]){
       requireValid(resolve(cell.votes).status===cell.status,'mismatched tally')
     }
   }
+}
+function validate(run:Run,questions:Question[]){
+  requireValid(run.pair&&run.arm&&/^[\da-f]{64}$/.test(run.digest)&&Number.isSafeInteger(run.tokens)&&run.tokens>0,'bad run')
+  validateScores(run.scores,questions)
   requireValid(run.audit.length&&new Set(run.audit.map(a=>a.id)).size===run.audit.length,'missing or duplicate accuracy sample')
   for(const a of run.audit)requireValid(axes.includes(a.axis)&&decision(a.votes)===a.status,'invalid accuracy sample')
 }

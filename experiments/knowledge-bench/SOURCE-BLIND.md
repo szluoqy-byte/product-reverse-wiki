@@ -4,7 +4,7 @@
 
 ## v9 原稿基线
 
-新建任务使用 `general-author.v2/typed-projection.v2.4/final.v1/index.v9`。该版本启用分段阅读、复查取证、阅读清单和重复动作旅程纠正。版本标识随任务保存。后续替换默认算法时，保留已有版本的能力组合和断点语义。
+当前默认算法见 [C 组 index.v12.views](../../docs/27-discovery-workspace.md)。以下保留历史对比。当时新建任务使用 `general-author.v2/typed-projection.v2.4/final.v1/index.v9`。该版本启用分段阅读、复查取证、阅读清单和重复动作旅程纠正。版本标识随任务保存。后续替换默认算法时，保留已有版本的能力组合和断点语义。
 
 本次基准使用引擎提交 `2651a9d` 和同一产品快照，比较 `index.v7` 与 `index.v9`。共 40 个业务范围、168 道题、504 项参照事实，三组配对中两组复用历史真实模型原稿，一组重新生成，全部重新匿名判分。试卷摘要为 `c83c2ea8e36abc368e66e5e4404e8cea78bab869953ed7d47e5a84a5c712314a`。下表均为 v7 → v9。
 
@@ -52,3 +52,37 @@ pnpm run test:bench
 交付可审计的复核包时，同时提供 `protocol.json`、`lock.json` 和 `proofs.json`。[source-proof.ts](lib/source-proof.ts) 核实同组计划、匿名正文、逐票引用和抽查片段。缺少其中一部分时不能当成完整封存包。哈希用于检测漂移，无法证明模型语义判断正确。保留抽样明细、争议、已知用量及超时未返回的调用数，便于复核。
 
 试卷、业务摘要和原稿均按项目资料管理，保存在本地独立目录。评测目录不可加入被测快照或接入知识生成服务。反复用同一试卷调优后，应在新产品或未参与调优的独立题组上再次验证。
+
+## 按同一事实核对结构入库与 MCP
+
+同一条命令还可以复算交付环节。可选的 `delivery.json` 遵循 [Delivery 类型](lib/source-delivery.ts)。省略时沿用原来的原稿评审。把 `focus` 的题号列表和 `queries` 的完整 JSON 数组摘要写入事先冻结的 `protocol.json`。题号必须覆盖八维，每个检索词必须逐字出现在对应题干中。基线与候选使用同一份检索词和调用流程。不得从参照答案补词。
+
+1. 从相同快照、相同分组的原稿取得唯一摘要。用正常构建产物回读所有产品陈述，交给评审的是已入库正文。禁止从映射提案、计划或源码补齐。
+2. 使用 [measureMcp](lib/delivery.ts) 在临时知识库发布该次构建，执行冻结的搜索、展开和关联读取。答案正文来自 [readerPaper](lib/delivery-panel.ts) 处理的实际返回，保留实体别名和关系。题目之间不得借用证据。
+3. 两阶段均复用 [原子事实判读](lib/atomic-panel.ts)。保存匿名正文、摘要和位置票据，复算匹配、票数、题目范围和命中引用。离线校验能发现票据与材料不一致，不能代替再读源码或重新发起 MCP 请求。
+4. 按版本、重复组、题号、事实序号对齐。深度以全部第 2、3 项为分母。事实保留率以同批上游已经命中的事实为分母，整题保留率仅以上游三项全部命中的题次为分母。后段新增与上游丢失单列，分母为零时返回空值。跨环节差异包含判读波动，不能将票数差直接解释为算法丢失。
+
+[动态分批实验](../../docs/25-adaptive-production.md)沿用旧原稿判分和三份配对计划。严审子集的交付抽查、全卷原稿对比和回源抽查分别汇报。
+
+## 多个方案共用同一对照组
+
+先在每份封存目录上运行 `pnpm bench source-blind DIR REPOSITORY` 核对提交、来源、票据和交付材料。随后按实验顺序传入至少两个目录，每个目录都应含有同一对照组与一个不同候选。
+
+```bash
+node --experimental-strip-types experiments/knowledge-bench/scripts/compare-source-arms.ts base-vs-open base-vs-views base-vs-workspace
+```
+
+脚本只读取已封存的盲评结果。要求协议和试卷摘要一致、公共对照的三份规划和分数一致、各组交付材料齐备情况一致。按方案、批次和维度展示原有指标，额外列出三次并集覆盖度和同题同事实的保留、新增、丢失、均未命中数量。不同方案即使净增为零，也可能在不同位置出现退步。脚本不重新调用模型，不替换原评分。示例见[多视角调查与共享查漏](../../docs/27-discovery-workspace.md)。
+
+## 区分原稿变化和判读波动
+
+在已通过 `source-blind` 校验的配对目录执行。第一条命令统计每个维度新增或丢失的事实中，有多少仍能在另一稿逐字找到所有肯定票引用的行。第二条仅适用于原稿完全固定、独立调用评审模型的重复实验。
+
+```sh
+node --experimental-strip-types experiments/knowledge-bench/scripts/compare-source-judgments.ts comparison
+node --experimental-strip-types experiments/knowledge-bench/scripts/compare-source-judgments.ts rerated --repeat
+```
+
+重复实验需附 `sample-evidence.json`。第一层键是匿名文章编号，第二层键是抽样陈述编号，值为该条抽样材料及证据的 SHA-256。封存时应从不可变快照和逐条抽样输入生成摘要，核对证据材料与原稿独立不变。脚本同时要求原稿摘要、规划、原始 Token、抽样行号、维度和文字一致。对比前应排除两次评审共用模型回复缓存的情况。
+
+`flipRate` 统计是否命中或是否得到支持的改变比例。`changedVerdicts` 还包括两种不同的非命中判定之间的变化。该分析不改变主票据，不以复评结果替换原分，也不能用一次复评给出普适的误差上界。见[首稿证据与定向查漏](../../docs/28-evidence-first.md)。
