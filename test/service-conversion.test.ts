@@ -1,4 +1,4 @@
-import {useV9Author} from './v9-fixture.ts'
+import {useV9Author} from './author-fixture.ts'
 import {test,type TestContext} from 'node:test'
 import {setTimeout as delay} from 'node:timers/promises'
 import type {ServerResponse} from 'node:http'
@@ -68,8 +68,8 @@ test('主映射整批跳过仅纠正一次，续跑复用纠正结果且保留�
   })
   const first=await w.parse(lib,'failed')
   assert.equal(attempts,2)
-  assert.match(peer.requests[7].body.messages[0].content,/整批跳过/)
-  assert.equal(first.knownTokens,8*13)
+  assert.match(peer.requests[4].body.messages[0].content,/整批跳过/)
+  assert.equal(first.knownTokens,5*13)
   assert.equal(first.missingUsage,1)
   assert.equal(first.checkpoint.name,'map-0-1')
   await w.restart()
@@ -85,8 +85,8 @@ test('主映射重复 SKIP 仍交给缺失行补绑，补绑和字段结果不�
   intercept((_,__,res)=>answer(res,'SKIP'))
   const job=await w.parse(lib,'failed')
   assert.equal(job.rejectedMapping,true)
-  assert.deepEqual(names().slice(6),['map-0-1','map-0-1','bind-0-1'])
-  assert.equal(job.checkpoint.name,'part-4-edit')
+  assert.deepEqual(names().slice(3),['map-0-1','map-0-1','bind-0-1'])
+  assert.equal(job.checkpoint.name,'part-1-scan')
 })
 
 test('有多个可用行时，非流式响应体超时拆批。跨两次中断按原行号衔接，保留已成功子批',async t=>{
@@ -100,9 +100,9 @@ test('有多个可用行时，非流式响应体超时拆批。跨两次中断�
     if(name==='map-0-1a')return fail(res)
   })
   const first=await w.parse(lib,'failed')
-  assert.deepEqual(names().slice(6),['map-0-1','map-0-1a'])
+  assert.deepEqual(names().slice(3),['map-0-1','map-0-1a'])
   assert.match(JSON.stringify(first.events),/接收正文未完成.*拆分本批/)
-  assert.equal(first.checkpoint.name,'part-4-edit')
+  assert.equal(first.checkpoint.name,'part-1-scan')
   await w.restart()
   intercept((name,prompt,res)=>{
     if(name==='map-0-1b'){
@@ -126,7 +126,7 @@ test('有多个可用行时，非流式响应体超时拆批。跨两次中断�
   assert.deepEqual(names(),['map-0-1b','ownership-0-initial-1'])
   assert.deepEqual(report(done).indexed,[1,2,3,4])
   assert.equal(report(done).rejected.length,1)
-  assert.equal(done.restored,7)
+  assert.equal(done.restored,4)
   assert.deepEqual(done.conversion.batches.extract,{completed:1,total:1})
 })
 
@@ -147,7 +147,7 @@ test('网关完全无响应时父子批共用等待额度，恢复后不重发�
   const {w,lib,names,retry,intercept}=await setup(t,8)
   intercept(()=>true)
   const first=await w.parse(lib,'failed')
-  assert.deepEqual(names().slice(6),['map-0-1','map-0-1a'])
+  assert.deepEqual(names().slice(3),['map-0-1','map-0-1a'])
   assert.match(first.error,/等待响应头.*两次请求时限/)
   assert.equal(first.missingUsage,2)
   intercept(()=>{})
@@ -171,7 +171,7 @@ test('重复网关超时拆批，TLS 握手失败只重试，不展示上游原�
     }
   })
   const done=await w.parse(lib)
-  assert.deepEqual(names().slice(6),['map-0-1','map-0-1','map-0-1a','map-0-1a','map-0-1b','ownership-0-initial-1'])
+  assert.deepEqual(names().slice(3),['map-0-1','map-0-1','map-0-1a','map-0-1a','map-0-1b','ownership-0-initial-1'])
   assert.match(JSON.stringify(done.events),/TLS 握手失败/)
   assert.doesNotMatch(JSON.stringify(done),/private TLS/)
   assert.equal(done.missingUsage,3)
@@ -194,13 +194,13 @@ test('并发核对后一个批次先成功，前一个失败。重启后只请�
   assert.equal(partial.conversion.step,'ownership')
   assert.deepEqual(partial.conversion.batches.extract,{completed:2,total:2})
   assert.deepEqual(partial.conversion.batches.ownership,{completed:1,total:2})
-  assert.equal(partial.knownTokens,9*13)
+  assert.equal(partial.knownTokens,6*13)
   assert.equal(partial.missingUsage,1)
   await w.restart()
   intercept(()=>{})
   const done=await retry(partial)
   assert.deepEqual(names(),['ownership-0-initial-1'])
-  assert.equal(done.restored,9)
+  assert.equal(done.restored,6)
   assert.equal(done.phase,'validate')
   assert.deepEqual(done.conversion.batches.ownership,{completed:2,total:2})
   assert.deepEqual(done.conversion.steps,['extract','ownership','bind','properties','verify','journeys','fields'])
@@ -228,11 +228,11 @@ test('连接和任务并行上限取小值，依赖声明的主映射始终串�
 })
 
 test('同一并发组共用请求预算，恢复时跳过预算耗尽前成功的请求',async t=>{
-  const {w,lib,intercept,names,retry}=await setup(t,62,2,2,9)
+  const {w,lib,intercept,names,retry}=await setup(t,62,2,2,6)
   intercept(()=>{})
   const partial=await w.parse(lib,'failed')
-  assert.equal(partial.calls,9)
-  assert.equal(names().length,9)
+  assert.equal(partial.calls,6)
+  assert.equal(names().length,6)
   assert.match(partial.error,/请求上限/)
   const done=await retry(partial)
   assert.equal(done.calls,1)

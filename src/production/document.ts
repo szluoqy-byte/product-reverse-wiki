@@ -30,6 +30,9 @@ export type ProjectionEvent=
   | {type:'completed'}
 export interface Generate {
   (request:Generation,support?:GenerationSupport):Promise<string>
+  // Closed, immutable source packets. Commit replies in input order even
+  // if the host finishes the stored requests in another order.
+  packets?:(requests:Generation[],accept:(index:number,text:string)=>void)=>Promise<void>
   batch?:(requests:Generation[])=>Promise<string[]>
   written?:(added:number)=>void
   observe?:(event:ProjectionEvent)=>void

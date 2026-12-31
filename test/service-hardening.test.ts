@@ -1,3 +1,4 @@
+import {useHAuthor} from './author-fixture.ts'
 import {test,type TestContext} from 'node:test'
 import assert from 'node:assert/strict'
 import type {ServerResponse} from 'node:http'
@@ -134,11 +135,12 @@ test('限流期间重启，按原快照续跑仍遵守等待截止时间并跳�
   const done=await w.wait(id)
   assert.equal(received[0].phase,'review')
   assert.ok(received[0].at>=until)
-  assert.equal(done.restored,6)
+  assert.equal(done.restored,3)
   assert.equal(done.calls,3)
 })
 
-test('复查固定输入过长、错误补丁和转换输出截断连续出现，成功修复后可跨重启复用',async t=>{
+test('H 兼容性 · 复查固定输入过长、错误补丁和转换输出截断连续出现，成功修复后可跨重启复用',async t=>{
+  useHAuthor(t)
   const {w,peer,lib,inputs}=await setup(t)
   let review=0,map=0
   peer.intercept=(phase:string,res:ServerResponse)=>{
@@ -153,12 +155,12 @@ test('复查固定输入过长、错误补丁和转换输出截断连续出现�
   }
   const job=await w.parse(lib,'failed')
   assert.equal(job.checkpoint.name,'map-0-1')
-  const drafts=inputs().filter(p=>p.phase==='review')
+  const drafts=inputs().filter(p=>p.phase==='review'&&p.name==='review')
   assert.equal(drafts.length,3)
   assert.ok(drafts[1].input.length<drafts[0].input.length)
   for(const p of drafts)assert.match(p.input,/1\|showItems 查看商品名称 F1:1/)
   assert.match(peer.requests[8].body.messages[0].content,/交付格式/)
-  assert.match(peer.requests[10].body.messages[0].content,/输出上限/)
+  assert.match(peer.requests.filter(r=>r.phase==='map')[1].body.messages[0].content,/输出上限/)
   const last=peer.requests.at(-1)!.body
   await w.restart()
   peer.intercept=null
@@ -166,7 +168,7 @@ test('复查固定输入过长、错误补丁和转换输出截断连续出现�
   const after=await w.wait((await w.api('jobs/'+job.id+'/retry',{})).id)
   assert.equal(after.calls,1)
   assert.deepEqual(peer.requests[0].body,last)
-  assert.equal(after.restored,8)
+  assert.equal(after.restored,11)
   assert.ok(!JSON.stringify(after).includes(secret))
 })
 
@@ -236,8 +238,8 @@ test('单个工具消息比整个窗口还大时要求重新交付，避免产�
   }
   const done=await w.parse(lib)
   assert.equal(n,3)
-  assert.equal(done.calls,10)
-  assert.equal(done.checkpoint.turns,9)
+  assert.equal(done.calls,7)
+  assert.equal(done.checkpoint.turns,6)
   assert.match(peer.requests[1].body.messages[0].content,/输出上限/)
   assert.ok(peer.requests.every(r=>JSON.stringify(r.body.messages).length<=360000))
 })

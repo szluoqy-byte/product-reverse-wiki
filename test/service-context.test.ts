@@ -26,11 +26,12 @@ async function setup(t:TestContext,row='x'.repeat(1000)){
   return {peer,runtime,requests}
 }
 
-test('默认运行时使用 C 组独立调查，保留分段复查、阅读清单与旅程纠正',async t=>{
+test('默认运行时使用 K 组单次读码和集中补查，保留分段复查、阅读清单与旅程纠正',async t=>{
   const {runtime,peer}=await setup(t,'item')
   const {reading}=runtime()
   assert.ok(reading.exploration&&'mode'in reading.exploration)
-  assert.equal(reading.exploration.mode,'views')
+  assert.equal(reading.exploration.mode,'bridge')
+  assert.ok(reading.exploration.sources)
   assert.equal(reading.passages,true)
   assert.equal(typeof reading.reviewEvidence,'function')
   assert.ok(reading.inventory)

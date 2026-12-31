@@ -43,10 +43,15 @@ export const investigationVersions={
   views:finalPromptVersion+'/index.v12.views',
   workspace:finalPromptVersion+'/index.v12.workspace',
   grounded:finalPromptVersion+'/index.v13.grounded',
-  focused:finalPromptVersion+'/index.v13.focused'
+  focused:finalPromptVersion+'/index.v13.focused',
+  verified:finalPromptVersion+'/index.v14.verified',
+  completion:finalPromptVersion+'/index.v15.completion',
+  outcomes:finalPromptVersion+'/index.v16.outcomes',
+  scan:finalPromptVersion+'/index.v17.scan',
+  bridge:finalPromptVersion+'/index.v17.bridge'
 } as const
 // New jobs use the accepted baseline. Resumed jobs use their pinned version.
-export const promptVersion=investigationVersions.views
+export const promptVersion=investigationVersions.bridge
 export const supportedPrompts=[...Object.values(investigationVersions),breadthPromptVersion,adaptivePromptVersion,journeyRepairPromptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
@@ -194,6 +199,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
   reading.passages=passages
   const observe=conversionProgress(stable,emit,()=>!!checkpoints?.replaying)
   const targets=[0,0,0],lines:number[]=[]
+  const closed=mode==='scan'||mode==='bridge'
   function written(added:number){
     const completed=lines.push(added)
     if(!checkpoints?.replaying||completed===targets.length)emit({writing:{targets:[...targets],lines:[...lines]},
@@ -205,7 +211,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
     const batch=phase==='write'||phase==='review'?Number(name.split('-')[1]??1):null
     checkpoints?.flushReview()
     // Parallel conversion requests must not reset one another's batch counters.
-    const progress=phase==='map'?{stage,phase}:{stage,phase,completed:batch?batch-1:null,
+    const progress=phase==='map'?{stage,phase}:{stage,phase,completed:closed&&phase==='write'?lines.length:batch?batch-1:null,
       total:phase==='review'?settings.rounds:phase==='write'?targets.length:null,
       ...(phase==='write'&&{writing:{targets:[...targets],lines:[...lines]}})}
     if(phase!=='map'&&!checkpoints?.replaying)emit(progress)
@@ -220,7 +226,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
     const observations=new Set<string>()
     let pending:Batch|undefined,stale=0
     for(;;){
-      const {message,pages,restored}=await exchange({name,progress,context,pending,tools,review:phase==='review',
+      const {message,pages,restored}=await exchange({name,progress,context,pending,tools,review:phase==='review'&&!closed,
         mapping:support?.mapping,validate:support?.validate,finish:stale>=5})
       if(pending){
         const before=observations.size
@@ -266,6 +272,47 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
   }
   generate.observe=observe
   if(discover||mode)generate.written=written
+  if(closed)generate.packets=async(tasks,consume)=>{
+    if(!tasks.length)return
+    const phase=tasks[0].phase
+    const pending=new Map(tasks.map((task,i)=>[task.name,i]))
+    ensure((phase==='write'||phase==='review')&&tasks.every(t=>t.phase===phase)&&pending.size===tasks.length,
+      '独立读码批次无效')
+    const work=phase==='write'?{targets:tasks.map(()=>1),packetOnly:true}:undefined
+    const replies=new Map<number,string>()
+    let next=0
+    const deliver=async(i:number)=>{
+      const text=await single(tasks[i],{work,evidenceOnly:true,moreInRound:true})
+      replies.set(i,text)
+      while(replies.has(next)){
+        consume(next,replies.get(next)!)
+        replies.delete(next++)
+      }
+    }
+    // These are complete additions, never review patches. Each successful
+    // reply is independently durable before any other lane can fail.
+    while(pending.size&&checkpoints?.replaying){
+      const name=checkpoints.nextName!,i=pending.get(name)
+      ensure(i!==undefined,'续跑断点与独立读码批次不匹配，请从头解析原快照')
+      await deliver(i)
+      pending.delete(name)
+    }
+    const queue=pending.values()
+    let failed=false
+    const lane=async()=>{
+      while(!failed){
+        const item=queue.next()
+        if(item.done)return
+        try{await deliver(item.value)}
+        catch(error){failed=true;throw error}
+      }
+    }
+    const count=Math.min(pending.size,connection.parallel??1,settings.parallel??1)
+    const done=await Promise.allSettled(Array.from({length:count},lane))
+    const failure=done.find(r=>r.status==='rejected')
+    if(failure)throw failure.reason
+    if(phase==='review'&&!checkpoints?.replaying)emit({completed:Number(tasks[0].name.split('-')[1]),total:settings.rounds})
+  }
   // Independent groups are checkpointed in completion order. On resume,
   // consume exactly that order, validating every saved request, then dispatch
   // missing tasks. Always return replies in the projector's original order.

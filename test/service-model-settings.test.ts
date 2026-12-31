@@ -37,10 +37,10 @@ test('新配置先测试不落盘，保存后直接解析，流式工具分片�
   await w.restart()
   const lib=await w.create({sources:[w.source],settings:{mode:'agent',localOnly:true}})
   const job=await w.parse(lib)
-  assert.equal(job.tokens,9*13)
-  assert.equal(job.calls,9)
+  assert.equal(job.tokens,6*13)
+  assert.equal(job.calls,6)
   assert.equal(job.buildIds.length,1)
-  assert.equal(peer.requests.length,11)
+  assert.equal(peer.requests.length,8)
   for(const {headers,body,path} of peer.requests){
     assert.equal(path,'/v1/chat/completions')
     assert.equal(headers.authorization,secret)
@@ -228,14 +228,14 @@ test('流式复查断开只重试本次请求，超出设置后从旧断点恢�
     return true
   }
   const first=await w.parse(lib,'failed')
-  assert.equal(first.calls,8)
-  assert.equal(first.checkpoint.turns,6)
+  assert.equal(first.calls,5)
+  assert.equal(first.checkpoint.turns,3)
   assert.match(first.error,/流式响应提前中断/)
   assert.deepEqual(peer.requests.at(-1)?.body,peer.requests.at(-2)?.body)
   await w.restart()
   peer.intercept=undefined
   const retried=await w.wait((await w.api('jobs/'+first.id+'/retry',{})).id)
-  assert.equal(retried.restored,6)
+  assert.equal(retried.restored,3)
   assert.equal(retried.calls,3)
   const test=await w.api(path,{revision:m.revision,stream:false})
   const next=await w.api('models',{...m,stream:false,testReceipt:test.testReceipt})

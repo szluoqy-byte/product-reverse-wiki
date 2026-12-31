@@ -12,7 +12,7 @@
 
 ### 默认知识生产引擎
 
-Web 新建全产品模型解析任务默认采用 [C 组三视角独立调查](docs/27-discovery-workspace.md)（`index.v12.views`）。规划提供业务线索，系统按源码分组。每组分别从操作与反馈、对象与规则、协作与旅程三个视角独立读码，再合稿和复查。[知识生产引擎](docs/24-production-engine.md)默认只将终稿构建为待发布草稿。可在任务详情按需生成复查对比。查询仍使用已发布版本。结构转换按稳定的原文编号绑定出处，只补缺失的位置。归属核实后，再从已确认动作和原文证据中整理跨功能影响、接口协作及多步旅程。字段约束、反馈和数据来源按原文片段提取，并核对其所属操作。见 [mall 三仓同稿入库对比](experiments/knowledge-bench/runs/mall-05/README.md) 和 [上一轮提取、入库及 MCP 逐题验证](experiments/knowledge-bench/runs/mall-03/README.md)。
+Web 新建全产品模型解析任务默认采用 [K 组单次读码与集中补查](docs/31-lightweight-production.md)（`index.v17.bridge`）。规划提供业务线索，每组在一次读码中核对操作与反馈、对象与规则、协作与旅程。默认复查一轮，仅对有源码依据的缺口集中补查。复查轮数为零时直接使用首轮原稿。历史任务续跑沿用原版。[知识生产引擎](docs/24-production-engine.md)默认只将终稿构建为待发布草稿。可在任务详情按需生成复查对比。查询仍使用已发布版本。结构转换按稳定的原文编号绑定出处，只补缺失的位置。归属核实后，再从已确认动作和原文证据中整理跨功能影响、接口协作及多步旅程。字段约束、反馈和数据来源按原文片段提取，并核对其所属操作。见 [mall 三仓同稿入库对比](experiments/knowledge-bench/runs/mall-05/README.md) 和 [上一轮提取、入库及 MCP 逐题验证](experiments/knowledge-bench/runs/mall-03/README.md)。
 
 历史任务按原版本继续，静态解析和已发布 Wiki 不受影响。三视角调查增加模型用量。在 `agent-trace-diagnostics` 的三次盲测中，每次全流程平均已知用量约 882 万 Token，实际用量随代码规模和追查次数变化。设置了请求次数上限的任务仍按该上限执行。
 

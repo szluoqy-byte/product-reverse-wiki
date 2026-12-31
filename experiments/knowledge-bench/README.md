@@ -1,6 +1,6 @@
 # 产品知识逆向对照实验
 
-**生产算法基线**　新建模型解析任务采用 [C 组 index.v12.views](../../docs/27-discovery-workspace.md)。保留 [v9 历史基线](SOURCE-BLIND.md#v9-原稿基线)及 [v13 对照](../../docs/28-evidence-first.md)。独立源码盲评记录原稿覆盖率、深度、可核实率和跨计划稳定性。
+**生产算法基线**　新建模型解析任务采用 [K 组 index.v17.bridge](../../docs/31-lightweight-production.md)。保留 [v9 历史基线](SOURCE-BLIND.md#v9-原稿基线)及 [v13 对照](../../docs/28-evidence-first.md)。独立源码盲评记录原稿覆盖率、深度、可核实率和跨计划稳定性。
 
 **入库与 MCP 回归基准**　固定使用 [mall 三仓](MALL.md)。运行 `pnpm bench mall-recall` 离线复算[同一份入库知识的两版 MCP 检索对照](runs/mall-12/README.md)，核对 531 项业务事实、整题保留率、返回量和 Token 用量。历史结果包括[入库重绑](runs/mall-11/README.md)、[知识归属](runs/mall-10/README.md)、[原稿提取](runs/mall-09/README.md)和[旧版评分](runs/mall-08/README.md)。
 

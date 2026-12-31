@@ -1,6 +1,6 @@
 # v11 的知识发现、定向补查与复查
 
-`index.v11` 是知识生产引擎内部的实验版本。本轮试验时新任务使用 `index.v9`。当前默认版本见 [C 组](27-discovery-workspace.md)，续跑按任务记录的版本执行。对比实验创建独立任务时使用 [breadthPromptVersion](../service/agent.ts)。没有增加前端选项。结构转换、知识存储、检索、MCP 和评分规则沿用 [v10 实验](25-adaptive-production.md) 的版本。
+`index.v11` 是知识生产引擎内部的实验版本。本轮试验时新任务使用 `index.v9`。当前默认版本见 [K 组](31-lightweight-production.md)，续跑按任务记录的版本执行。对比实验创建独立任务时使用 [breadthPromptVersion](../service/agent.ts)。没有增加前端选项。结构转换、知识存储、检索、MCP 和评分规则沿用 [v10 实验](25-adaptive-production.md) 的版本。
 
 目标是让测试人员和测试设计 Agent 更完整地查到现有产品能力。原稿只写能从当前快照查证的入口、条件、行为、结果和操作路径。新增需求、历史用例和测试设计留在下游。
 

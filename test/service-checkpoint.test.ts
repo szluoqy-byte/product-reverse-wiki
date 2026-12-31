@@ -1,4 +1,4 @@
-import {useV9Author} from './v9-fixture.ts'
+import {useHAuthor,useV9Author} from './author-fixture.ts'
 import {test,type TestContext} from 'node:test'
 import type {ServerResponse} from 'node:http'
 import assert from 'node:assert/strict'
@@ -32,7 +32,8 @@ async function setup(t:TestContext,settings:Payload={}){
   return {w,peer,model,lib,dir,records,retry,names,failAt}
 }
 
-test('正文和转换连续失败后跨任务续跑，只计新增请求，仍使用原 Git 提交和原证据',async t=>{
+test('H 兼容性 · 正文和转换连续失败后跨任务续跑，只计新增请求，仍使用原 Git 提交和原证据',async t=>{
+  useHAuthor(t)
   const {w,peer,model,lib,dir,records,retry,names,failAt}=await setup(t)
   failAt('part-2-state')
   const first=await w.parse(lib,'failed')
@@ -58,18 +59,19 @@ test('正文和转换连续失败后跨任务续跑，只计新增请求，仍�
   failAt('map-0-1')
   const second=await retry(first,'failed')
   assert.equal(second.input.model.timeout,600)
-  assert.deepEqual(names(),['part-2-state','part-3-flows','part-4-edit','review','map-0-1'])
+  assert.deepEqual(names(),['part-2-state','part-3-flows','part-4-edit','review',
+    'review-1-inventory-1','review-1-support-1','review-1-trace-1','map-0-1'])
   assert.equal(second.restored,3)
-  assert.equal(second.checkpoint.turns,7)
+  assert.equal(second.checkpoint.turns,10)
   assert.deepEqual([second.phase,second.completed,second.total],['map',0,1])
   assert.deepEqual(second.writing.lines,[1,0,0,1])
-  assert.equal(second.calls,5)
-  assert.deepEqual(readdirSync(records(second)).sort(),['4.json','5.json','6.json','7.json'])
+  assert.equal(second.calls,8)
+  assert.deepEqual(readdirSync(records(second)).sort(),['10.json','4.json','5.json','6.json','7.json','8.json','9.json'])
   await w.restart()
   peer.intercept=null
   const last=await retry(second)
   assert.equal(last.retryOf,second.id)
-  assert.equal(last.restored,7)
+  assert.equal(last.restored,10)
   assert.deepEqual(last.writing,second.writing)
   assert.deepEqual(last.conversion.steps,['extract','ownership','bind','properties','verify','journeys','fields'])
   assert.deepEqual(names(),['map-0-1','ownership-0-initial-1'])
@@ -86,7 +88,7 @@ test('正文和转换连续失败后跨任务续跑，只计新增请求，仍�
   assert.deepEqual(branch.buildIds,last.buildIds)
   const fresh=await w.parse(lib)
   assert.equal(fresh.restored,undefined)
-  assert.equal(fresh.calls,9)
+  assert.equal(fresh.calls,12)
 })
 
 test('v9 兼容性 · 服务在第二个转换批次中断，重启恢复已落盘进度并跳过第一个转换批次',async t=>{
@@ -159,7 +161,8 @@ test('v9 兼容性 · 读码会话中断时重建窗口缩减及工具调用配�
   assert.match((await retry(before,'failed')).error,/read_source/)
 })
 
-test('复查补丁未通过校验时，保留前面正文，下次从复查开始',async t=>{
+test('H 兼容性 · 复查补丁未通过校验时，保留前面正文，下次从复查开始',async t=>{
+  useHAuthor(t)
   const {w,peer,lib,retry,names}=await setup(t,{rounds:3})
   peer.intercept=(phase:string,res:ServerResponse)=>{
     if(phase==='plan'&&peer.requests.at(-1)!.body.messages.some((m:Payload)=>m.role==='tool')){
@@ -205,7 +208,7 @@ test('一次返回超过 32 个读码调用后中断，续跑还原各组应答�
 })
 
 test('用户取消后沿用原请求上限，每次确认只对新增请求计数',async t=>{
-  const {w,peer,lib,retry,names}=await setup(t,{maxCalls:4})
+  const {w,peer,lib,retry,names}=await setup(t,{maxCalls:3})
   peer.pause='write'
   const {id}=await w.run(lib,await w.check(lib))
   await peer.until('write')
@@ -216,13 +219,13 @@ test('用户取消后沿用原请求上限，每次确认只对新增请求计�
   const limited=await retry(cancelled,'failed')
   assert.match(limited.error,/上限/)
   assert.equal(limited.restored,2)
-  assert.equal(limited.calls,4)
-  assert.deepEqual(names(),['part-1-actions','part-2-state','part-3-flows','part-4-edit'])
+  assert.equal(limited.calls,3)
+  assert.deepEqual(names(),['part-1-scan','review-1-bridge-1','map-0-1'])
   const done=await retry(limited)
-  assert.equal(done.restored,6)
-  assert.equal(done.calls,3)
-  assert.equal(done.input.settings.maxCalls,4)
-  assert.deepEqual(names(),['review','map-0-1','ownership-0-initial-1'])
+  assert.equal(done.restored,5)
+  assert.equal(done.calls,1)
+  assert.equal(done.input.settings.maxCalls,3)
+  assert.deepEqual(names(),['ownership-0-initial-1'])
 })
 
 test('v9 兼容性 · 整轮转换被拒绝时回到该轮之前，多次中断也不复用已判无效的结果',async t=>{
@@ -264,7 +267,8 @@ test('v9 兼容性 · 缺少可见引证时不自动扣费，明确从头重试�
   assert.equal((await retry(bad,'done',{resume:false})).calls,8)
 })
 
-test('终稿已损坏时停止对比，不重新读码或扣除早期转换请求',async t=>{
+test('H 兼容性 · 终稿已损坏时停止对比，不重新读码或扣除早期转换请求',async t=>{
+  useHAuthor(t)
   const {w,peer,lib,dir}=await setup(t,{rounds:1})
   peer.revise=true
   const original=await w.parse(lib)
@@ -299,7 +303,8 @@ test('旧策略任务仍逐版转换，重启后续跑跳过已经完成的早�
   await w.api('jobs/'+done.id+'/history',{},409)
 })
 
-test('完成所有转换后服务中断，复原多轮草稿不发模型请求也不自动发布',async t=>{
+test('H 兼容性 · 完成所有转换后服务中断，复原多轮草稿不发模型请求也不自动发布',async t=>{
+  useHAuthor(t)
   const {w,peer,lib,retry}=await setup(t,{rounds:3})
   peer.revise=true
   const original=await w.parse(lib)
@@ -329,7 +334,7 @@ test('完成所有转换后服务中断，复原多轮草稿不发模型请求�
 
 test('损坏的断点不自动重发，允许显式从头重试，模型或凭据变化不能沿用旧结果',async t=>{
   const {w,peer,lib,model,retry,failAt,records}=await setup(t)
-  failAt('review')
+  failAt('review-1-bridge-1')
   const first=await w.parse(lib,'failed')
   const path=join(records(first),'2.json')
   const modified=JSON.parse(readFileSync(path,'utf8'))
@@ -342,7 +347,7 @@ test('损坏的断点不自动重发，允许显式从头重试，模型或凭�
   assert.equal(failed.calls,0)
   assert.equal((await w.current(lib)).versions.length,0)
   const fresh=await retry(failed,'done',{resume:false})
-  assert.equal(fresh.calls,9)
+  assert.equal(fresh.calls,6)
   assert.equal(fresh.resumeAt,undefined)
   assert.ok(existsSync(join(records(fresh),'1.json')))
   const changed=await w.api('models',{...model,apiKey:'replaced-key'})

@@ -15,8 +15,8 @@ async function setup(t:import('node:test').TestContext,maxCalls=40) {
   const lib=await w.create({sources:[w.source],settings:{mode:'agent',parallel:3,rounds:0,maxCalls}})
   let release:(()=>void)|undefined
   peer.intercept=(phase:string,res:ServerResponse)=>{
-    if(phase!=='write'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!=='part-2-state')return
-    release=()=>res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'OK'}}],usage:{total_tokens:13}}))
+    if(phase!=='write'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!=='part-1-scan')return
+    release=()=>res.end(JSON.stringify({choices:[{message:{role:'assistant',content:'showItems 查看商品名称 F1:1'}}],usage:{total_tokens:13}}))
     return true
   }
   const {id}=await w.run(lib,await w.check(lib))
@@ -83,7 +83,7 @@ test('重启不会唤醒暂停任务，手动继续时复用已完成的结果�
   assert.equal(peer.requests.length,paused.calls)
   await w.api(path+'/resume',{})
   const done=await w.wait(id)
-  assert.equal(peer.requests[paused.calls].phase,'write')
+  assert.equal(peer.requests[paused.calls].phase,'map')
   assert.equal(done.calls,peer.requests.length)
   assert.equal(done.tokens,done.calls*13)
 })
@@ -117,15 +117,15 @@ test('已暂停任务能取消。先保护被续跑复用的断点，删除后�
 })
 
 test('暂停期间已返回的请求也算入本次上限，继续不重新发放预算',async t=>{
-  const {w,peer,id,path,pause}=await setup(t,4)
+  const {w,peer,id,path,pause}=await setup(t,3)
   const paused=await pause()
-  assert.equal(paused.calls,4)
+  assert.equal(paused.calls,3)
   await w.api(path+'/resume',{})
   const failed=await w.wait(id,'failed')
   assert.match(failed.error,/请求上限/)
-  assert.equal(failed.calls,4)
-  assert.equal(peer.requests.length,4)
-  assert.equal(failed.tokens,52)
+  assert.equal(failed.calls,3)
+  assert.equal(peer.requests.length,3)
+  assert.equal(failed.tokens,39)
 })
 
 test('任务删除以目录索引写入为准，服务恢复只清理已提交删除的文件',async t=>{

@@ -1,6 +1,6 @@
 # 从一次规划到可补查的产品知识提取
 
-本文描述 `index.v10` 候选算法。本轮试验时新任务使用 `index.v9`。当前默认版本见 [C 组](27-discovery-workspace.md)。实验和断点通过内部版本号选择算法，用户沿用原来的全产品解析入口。
+本文描述 `index.v10` 候选算法。本轮试验时新任务使用 `index.v9`。当前默认版本见 [K 组](31-lightweight-production.md)。实验和断点通过内部版本号选择算法，用户沿用原来的全产品解析入口。
 
 内部复现时，在独立实验目录为新任务的 `JobInput.promptVersion` 指定 [adaptivePromptVersion](../service/agent.ts)，使用该输入创建 [Checkpoints](../service/checkpoints.ts)，再交给 `createRuntime`。不修改运行中任务、旧断点或用户发布版本。配对实验只复用同一快照的发现计划，在回放时核对每轮请求和工具声明。若发现提示或工具定义变化，不能复用旧计划做同计划对比。
 

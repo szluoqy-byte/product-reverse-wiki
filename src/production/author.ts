@@ -4,6 +4,10 @@ import {explore,relatedFacts,reviewSlices,semanticReview,type Ask,type Explorati
 import {investigateProduct} from './inquiry.ts'
 import {checkedReview,groundedReview} from './grounding.ts'
 export * from './document.ts'
+import {verifyStatements} from './verification.ts'
+import {completeProduct} from './completion.ts'
+import {discoverOutcomes} from './outcomes.ts'
+import {scanProduct} from './scan.ts'
 
 const evidenceReview='\n本次仅依据所附片段核对缺口，其他原稿保留。对照各段已交付的事实，核实同一对象的动作衔接，能闭合的交接与多步路径单独成行，保留各步直接引文。不得根据未展示的代码补写，不因缺少原片段删去已有引文。不调用工具。'
 
@@ -34,10 +38,12 @@ export async function author(reading:Reading,generate:Generate,rounds:number):Pr
   }
   const plan=reading.guide?await ask('plan','plan',indexedDiscovery,1400):await ask('plan','plan',discovery,3000)
   reading.inventory?.prepare(plan)
+  if(research&&(work.mode==='scan'||work.mode==='bridge'))
+    return scanProduct(reading,work,generate,plan,rounds,prefix.replace(transport.tools,transport.inline))
   const shared='\n内部计划索引，只供定位，须回源核实。计划不交付，事实要在正文独立写明。\n'+numbered(nonemptyLines(plan))
   const handoffs=reading.guide?'\n'+connections:''
   const write:Ask=(name,goal,target,support,index)=>ask('write',name,goal,target,{index,work:support.work})
-  const adaptive:{lines:string[];report:ExplorationReport}|undefined=research?await investigateProduct(reading,plan,work,write,generate.written):
+  const adaptive:{lines:string[];report:ExplorationReport;chapters?:import('./inquiry.ts').Chapter[]}|undefined=research?await investigateProduct(reading,plan,work,write,generate.written):
     work?await explore(reading,plan,work,write,generate.written):undefined
   let lines:string[]=adaptive?.lines??[]
   for(let n=1;!adaptive&&n<=3;n++){
@@ -84,7 +90,7 @@ export async function author(reading:Reading,generate:Generate,rounds:number):Pr
       if(proof&&research)work.begin()
       const changes=await ask('review',name,task,3200,{
         compactTask:draft+goal,evidenceOnly:bounded,index:bounded?'按本轮编号返回改动即可。':reading.guide?.(plan),validate:text=>{patch(section,text)},
-        moreInRound:i+1<slices.length
+        moreInRound:i+1<slices.length||research&&(work.mode==='verified'||work.mode==='completion')&&round===rounds
       })
       // A host may not call support.validate. Do not grant evidence rights
       // until the returned patch has actually passed the transport check.
@@ -100,6 +106,32 @@ export async function author(reading:Reading,generate:Generate,rounds:number):Pr
     revisions.push(next)
     if(!next.edits)break
     lines=next.lines
+  }
+  // Finish the original review before local verification. A zero-round job
+  // still delivers the unreviewed draft. Do not change the revision protocol.
+  if(rounds&&research&&work.mode==='verified'){
+    const stats=adaptive?.report.investigation
+    if(!work.sources||!stats)throw Error('终稿核实缺少快照或调查记录')
+    const final=revisions.at(-1)!
+    const verified=await verifyStatements(final.lines,work.sources,generate,final.round)
+    final.lines=verified.lines
+    final.edits+=verified.edits
+    stats.verification=verified.report
+  }
+  if(rounds&&research&&(work.mode==='completion'||work.mode==='outcomes')){
+    const stats=adaptive?.report.investigation
+    if(!work.sources||!stats||!adaptive?.chapters)throw Error('查漏缺少调查材料或快照')
+    const final=revisions.at(-1)!
+    const result=await completeProduct(final.lines,adaptive.chapters,work,work.sources,generate,final.round,reading.visible)
+    final.lines=result.lines
+    final.edits+=result.edits
+    stats.completion=result.report
+    if(work.mode==='outcomes'){
+      const detail=await discoverOutcomes(final.lines,adaptive.chapters,work,work.sources,generate,final.round,reading.visible)
+      final.lines=detail.lines
+      final.edits+=detail.edits
+      stats.outcomes=detail.report
+    }
   }
   return {plan,revisions,...adaptive&&{exploration:adaptive.report}}
 }

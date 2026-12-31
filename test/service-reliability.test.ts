@@ -38,14 +38,15 @@ test('复查后的首次转换在读取响应体时超时，仅重发该请求�
     return true
   }
   const lib=await create(),job=await w.parse(lib)
-  assert.equal(job.calls,10)
+  assert.equal(job.calls,7)
   assert.equal(job.tokens,null)
-  assert.equal(job.knownTokens,9*13)
+  assert.equal(job.knownTokens,6*13)
   assert.equal(job.missingUsage,1)
   assert.equal(job.buildIds.length,1)
   assert.equal((await w.current(lib)).current,null)
-  assert.deepEqual(peer.requests.map(r=>r.phase),['plan','plan','write','write','write','write','review','map','map','map'])
-  assert.deepEqual(peer.requests[7].body,peer.requests[8].body)
+  assert.deepEqual(peer.requests.map(r=>r.phase),['plan','plan','write','review','map','map','map'])
+  const maps=peer.requests.filter(r=>r.phase==='map')
+  assert.deepEqual(maps[0].body,maps[1].body)
   assert.match(JSON.stringify(job.events),/转换知识结构.*map-0-1.*超时.*5 秒.*第 1 次重试/)
 })
 
@@ -53,16 +54,16 @@ test('限流遵守 Retry-After，再遇网关故障时退避，同一复查只�
   const {peer,w,create}=await setup(t)
   const at:number[]=[]
   peer.intercept=(phase:string,res:ServerResponse)=>{
-    if(phase!=='review')return
+    if(phase!=='review'||JSON.parse(peer.requests.at(-1)!.body.messages[1].content).name!=='review-1-bridge-1')return
     at.push(Date.now())
     if(at.length>2)return
     res.writeHead(at.length===1?429:503,{'Retry-After':'2'})
     res.end(JSON.stringify({error:{message:hidden}}))
     return true
   }
-  const job=await w.parse(await create(11))
-  assert.equal(job.calls,11)
-  assert.equal(job.knownTokens,9*13)
+  const job=await w.parse(await create(8))
+  assert.equal(job.calls,8)
+  assert.equal(job.knownTokens,6*13)
   assert.equal(job.missingUsage,2)
   assert.equal(job.reviews.length,1)
   assert.equal(at.length,3)
@@ -98,8 +99,8 @@ test('持续故障最多重试两次，达到预算立即停止，取消等待�
   await w.api('jobs/'+run.id+'/cancel',{})
   peer.intercept=null
   assert.equal((await w.wait(run.id,'cancelled')).calls,1)
-  assert.equal((await w.parse(lib)).calls,9)
-  assert.equal(peer.requests.length,3+1+1+9)
+  assert.equal((await w.parse(lib)).calls,6)
+  assert.equal(peer.requests.length,3+1+1+6)
 })
 
 test('辨别临时 HTTP 故障、明确欠费和永久配置错误，只传递安全的错误提示',async()=>{

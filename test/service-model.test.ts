@@ -1,4 +1,4 @@
-import {useV9Author} from './v9-fixture.ts'
+import {useHAuthor,useV9Author} from './author-fixture.ts'
 import type * as Wiki from '../shared/knowledge.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,10 +47,10 @@ test('模型协议、限域读取、自主归纳、复查、转换、引证、�
   assert.equal(peer.requests.length,2);
   assert.ok(!JSON.stringify(peer.requests).includes('src/index.js'));
   const job=await w.parse(lib);
-  assert.equal(job.calls,9);
-  assert.equal(job.tokens,9*13);
+  assert.equal(job.calls,6);
+  assert.equal(job.tokens,6*13);
   assert.equal(job.input.model.id,model.id);
-  assert.deepEqual(peer.requests.map(r=>r.phase),['probe','probe','plan','plan','write','write','write','write','review','map','map']);
+  assert.deepEqual(peer.requests.map(r=>r.phase),['probe','probe','plan','plan','write','review','map','map']);
   assert.ok(peer.requests.every(r=>r.auth==='Bearer '+key&&r.path==='/v1/chat/completions'));
   const sent=JSON.stringify(peer.requests.map(r=>r.body));
   assert.match(sent,/showItems/);
@@ -69,7 +69,7 @@ test('模型协议、限域读取、自主归纳、复查、转换、引证、�
   await w.api('models',{...model,enabled:false});
   assert.equal((await fetch(w.url+'/read/'+lib.id)).status,200);
   assert.ok(JSON.stringify(await w.api('libraries/'+lib.id+'/query?term='+encodeURIComponent('查看商品名称'))).includes('host.notes.k.'));
-  assert.equal(peer.requests.length,11);
+  assert.equal(peer.requests.length,8);
 });
 
 test('凭据隔离、地址变更与测试失败保护，既有检查不能静默改用另一连接',async t=>{
@@ -157,7 +157,7 @@ test('新库默认不限模型请求次数，超过 80 次仍可完成解析并�
   ]};
   const job=await w.parse(lib);
   assert.equal(job.input.settings.maxCalls,null);
-  assert.equal(job.calls,89);
+  assert.equal(job.calls,86);
   assert.equal(job.tokens,job.calls*13);
   assert.equal(job.buildIds.length,1);
 });
@@ -230,7 +230,8 @@ test('v9 兼容性 · 长文件截断后，未返回的行和未读到的锚点�
   assert.match((await w.parse(lib,'failed')).error,/read_source/);
 });
 
-test('有修订时只转换终稿，按需补齐先前草稿和逐轮对比，不重复调用终稿或读码',async t=>{
+test('H 兼容性 · 有修订时只转换终稿，按需补齐先前草稿和逐轮对比，不重复调用终稿或读码',async t=>{
+  useHAuthor(t)
   const {w,peer,test,agent}=await setup(t);
   peer.revise=true;
   await test();
@@ -297,7 +298,8 @@ test('转换只接收正文，测试设计隔离，有效产品知识按原格�
   assert.equal((await w.current(second)).versions.length,0);
 });
 
-test('复查仅获得原稿与快照工具，无查漏线索或结构要求。转换拒绝访问源码',async t=>{
+test('H 兼容性 · 复查仅获得原稿与快照工具，无查漏线索或结构要求。转换拒绝访问源码',async t=>{
+  useHAuthor(t)
   const {w,peer,test,agent}=await setup(t);
   await test();
   const lib=await agent({rounds:1});

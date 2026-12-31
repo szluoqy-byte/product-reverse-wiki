@@ -6,7 +6,7 @@ import {authorEvidence,grounding,type Sources} from './grounding.ts'
 import {closeGaps,type FocusStats} from './focus.ts'
 
 // Research is private to the author. Projection still receives ordinary prose.
-export type Mode='open'|'views'|'workspace'|'grounded'|'focused'
+export type Mode='open'|'views'|'workspace'|'grounded'|'focused'|'verified'|'completion'|'outcomes'|'scan'|'bridge'
 export interface Dossier {
   keys:string[]
   contains:(key:string,line:number)=>boolean
@@ -14,6 +14,7 @@ export interface Dossier {
   related:number[]
   cues:string[]
   source:SuppliedEvidence
+  sections?:()=>import('./grounding.ts').SourceRow[][]
 }
 export interface Inquiry {
   mode:Mode
@@ -49,6 +50,10 @@ export interface InvestigationStats {
   workspace?:import('./workspace.ts').LedgerReport
   grounding?:{offered:number;resolved:number;invalid:number;missing:number;rejectedReviews:number}
   focus?:FocusStats
+  verification?:import('./verification.ts').Verification
+  completion?:import('./completion.ts').CompletionReport
+  outcomes?:import('./outcomes.ts').OutcomesReport
+  bridges?:import('./scan.ts').BridgeReport[]
 }
 
 const lenses=[
@@ -171,5 +176,7 @@ export async function investigateProduct(reading:Reading,plan:string,queue:Inqui
   if(!lines.length)throw Error('没有可回源的产品事实，请检查快照范围和模型引用')
   report.leads=stats.workspace?.unresolved??[...new Set(chapters.flatMap(g=>g.questions))]
   report.pending=report.leads.length
-  return {lines,report}
+  // Accessible to the author of this draft only. Never serialize the reader
+  // notes or production windows into the document or the projection prompt.
+  return {lines,report,...(queue.mode==='completion'||queue.mode==='outcomes')&&{chapters}}
 }

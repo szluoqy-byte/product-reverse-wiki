@@ -134,7 +134,7 @@ export function survey(project:Project,files:File[],accept:(p:Page)=>void,mode:M
   }
   return {
     mode,schedule:{signals,first,supplied},packetFollowups:false,
-    ...((mode==='grounded'||mode==='focused')&&{sources:sourceWitness(project,eligible,accept,printable)}),
+    ...((mode==='grounded'||mode==='focused'||mode==='verified'||mode==='completion'||mode==='outcomes'||mode==='bridge')&&{sources:sourceWitness(project,eligible,accept,printable)}),
     get active(){return active},
     permitted:(key,n)=>scope.has(key)&&(n===undefined||!blocked.has(key+':'+n)),
     observe,
@@ -179,7 +179,9 @@ export function survey(project:Project,files:File[],accept:(p:Page)=>void,mode:M
         const cues=packet.leaves.flatMap(leaf=>leaf.anchors.map(v=>leaf.file.key+':'+v.split(' ')[1]+' '+v.split(' ')[0]))
         const contains=(key:string,n:number)=>packet.leaves.some(l=>l.file.key===key&&
           l.rows[0][0]<=n&&l.rows.at(-1)![0]>=n&&l.rows.some(([line])=>line===n))
-        return {keys,contains,context,related,cues,source}
+        return {keys,contains,context,related,cues,source,...(mode==='completion'||mode==='outcomes')&&{
+          sections:()=>packet.leaves.map(({file,rows})=>rows.map(([n,text])=>({key:file.key,n,text})))
+        }}
       })
     }
   }
