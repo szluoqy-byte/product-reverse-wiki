@@ -1,4 +1,4 @@
-import {useV9Author} from './author-fixture.ts'
+import {useV9Author,useCompactProjection,useSerialK} from './author-fixture.ts'
 import {test,type TestContext} from 'node:test'
 import {setTimeout as delay} from 'node:timers/promises'
 import type {ServerResponse} from 'node:http'
@@ -143,7 +143,8 @@ test('v9 兼容性 · 输出超限按有效原文分批，有效行以外的标�
   assert.deepEqual(report(done).indexed,[1,4])
 })
 
-test('网关完全无响应时父子批共用等待额度，恢复后不重发父批',async t=>{
+test('历史 K · 网关完全无响应时父子批共用等待额度，恢复后不重发父批',async t=>{
+  useSerialK(t)
   const {w,lib,names,retry,intercept}=await setup(t,8)
   intercept(()=>true)
   const first=await w.parse(lib,'failed')
@@ -209,7 +210,8 @@ test('并发核对后一个批次先成功，前一个失败。重启后只请�
   assert.deepEqual(again.buildIds,done.buildIds)
 })
 
-test('连接和任务并行上限取小值，依赖声明的主映射始终串行',async t=>{
+test('历史 K · 连接和任务并行上限取小值，主映射始终串行',async t=>{
+  useSerialK(t)
   for(const [requested,limit] of [[1,3],[3,1],[3,2]]){
     const {w,lib,intercept}=await setup(t,116,requested,limit)
     let inflight=0,owners=0,maps=0
@@ -287,4 +289,109 @@ test('并行转换暂停后收齐在途结果，不再派发新批次，继续�
   assert.equal(done.tokens,done.calls*13)
   assert.ok(names().slice(before.length).every(name=>!before.includes(name)))
   assert.equal(done.conversion.batches.ownership.completed,done.conversion.batches.ownership.total)
+})
+
+test('独立主映射按连接和任务中的较小上限调度，支持两路以上，按来源次序入库',async t=>{
+  for(const [requested,limit] of [[1,3],[3,1],[3,3]]){
+    const {w,lib,intercept,report}=await setup(t,103,requested,limit)
+    let active=0,peak=0
+    const order:string[]=[]
+    intercept((name,prompt,res)=>{
+      if(!name.startsWith('map-'))return
+      peak=Math.max(peak,++active)
+      setTimeout(()=>{active--;order.push(name);answer(res,primary(prompt))},name==='map-0-1'?170:20)
+      return true
+    })
+    const done=await w.parse(lib)
+    assert.equal(peak,Math.min(requested,limit))
+    assert.equal(order.length,4)
+    if(peak>1)assert.notEqual(order[0],'map-0-1')
+    assert.deepEqual(report(done).accepted.map((r:Payload)=>r.n),Array.from({length:103},(_,i)=>i+1))
+    assert.deepEqual(done.conversion.batches.extract,{completed:4,total:4})
+  }
+})
+
+test('并行主映射的拆分和另一组回执交错落盘，重启后只请求失败的右子批',async t=>{
+  useCompactProjection(t)
+  const {w,lib,intercept,retry,report,names}=await setup(t,62)
+  let other:(()=>void)|undefined
+  intercept((name,prompt,res)=>{
+    if(name==='map-0-1'){
+      setTimeout(()=>answer(res,'无效','length'),60)
+      return true
+    }
+    if(name==='map-0-2'){other=()=>answer(res,primary(prompt));return true}
+    if(name==='map-0-1a'){
+      assert.ok(other)
+      other()
+      setTimeout(()=>answer(res,primary(prompt)),90)
+      return true
+    }
+    if(name==='map-0-1b')return fail(res)
+  })
+  const partial=await w.parse(lib,'failed')
+  assert.equal(partial.checkpoint.name,'map-0-1a')
+  assert.deepEqual(partial.conversion.batches.extract,{completed:1,total:2})
+  await w.restart()
+  intercept(()=>{})
+  const done=await retry(partial)
+  assert.equal(names()[0],'map-0-1b')
+  assert.deepEqual(names().filter(s=>s.startsWith('map-')),['map-0-1b'])
+  assert.equal(done.restored,5)
+  assert.deepEqual(done.conversion.batches.extract,{completed:2,total:2})
+  assert.deepEqual(report(done).indexed,Array.from({length:62},(_,i)=>i+1))
+})
+
+test('连续超时只恢复当前子批，另一条通道的成功不能重置超时计数',async t=>{
+  const {w,lib,intercept,names}=await setup(t,92)
+  let child=0
+  intercept((name,prompt,res)=>{
+    if(name==='map-0-1'||name==='map-0-1a'&&!child++)return true
+    if(name==='map-0-2'||name==='map-0-3'){
+      setTimeout(()=>answer(res,primary(prompt)),3600)
+      return true
+    }
+  })
+  const task=await w.run(lib,await w.check(lib))
+  await delay(6000)
+  const done=await w.wait(task.id)
+  assert.equal(done.missingUsage,2)
+  assert.match(JSON.stringify(done.events),/连续超时.*自动恢复/)
+  assert.deepEqual(names().filter(s=>s.startsWith('map-0-1')),['map-0-1','map-0-1a','map-0-1a','map-0-1b'])
+  assert.deepEqual(done.conversion.batches.extract,{completed:3,total:3})
+})
+
+test('交接与字段使用同一已核准动作集合，字段先保存时重启只补交接，入库与串行相同',async t=>{
+  const {w,lib,peer,intercept,names,retry,report}=await setup(t,1,3,2)
+  peer.write='成员在目录新增条目，提交名称后返回编号。 F1:1'
+  const mapping='1|A|目录|新增条目|成员|条目|编号|目录|打开目录|提交名称'
+  let other:ServerResponse|undefined
+  intercept((name,_prompt,res)=>{
+    if(name.startsWith('map-'))return answer(res,mapping)
+    if(name.startsWith('handoffs-')){other=res;return true}
+    if(name.startsWith('fields-')){
+      answer(res,'SKIP')
+      if(other)setTimeout(()=>fail(other!),70)
+      return true
+    }
+  })
+  const partial=await w.parse(lib,'failed')
+  assert.ok(other)
+  assert.match(partial.checkpoint.name,/^fields-/)
+  assert.deepEqual(partial.conversion.batches.fields,{completed:1,total:1})
+  assert.deepEqual(partial.conversion.batches.journeys,{completed:0,total:1})
+  await w.restart()
+  const normal=(name:string,_prompt:string,res:ServerResponse)=>{
+    if(name.startsWith('map-'))return answer(res,mapping)
+    if(!name.startsWith('ownership-'))return answer(res,'SKIP')
+  }
+  intercept(normal)
+  const resumed=await retry(partial)
+  assert.ok(names().includes('handoffs-0-1'))
+  assert.ok(!names().some(name=>name.startsWith('fields-')))
+  assert.deepEqual(resumed.conversion.batches.fields,{completed:1,total:1})
+  const serial=await w.create({sources:[w.source],settings:{mode:'agent',rounds:0,parallel:1}})
+  const direct=await w.parse(serial)
+  const otherReport=JSON.parse(readFileSync(join(w.storage,'libraries',serial.id,'jobs',direct.id,'mapping-0.json'),'utf8'))
+  assert.deepEqual(report(resumed),otherReport)
 })

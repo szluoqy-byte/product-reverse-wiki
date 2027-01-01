@@ -113,7 +113,7 @@ test('按文件号查阅和路径查找受快照限制，重启后复用规划�
   ]}
   peer.fail='write'
   const first=await w.parse(lib,'failed')
-  assert.equal(first.input.promptVersion,'general-author.v2/typed-projection.v2.4/final.v1/index.v17.bridge')
+  assert.equal(first.input.promptVersion,'general-author.v2/typed-projection.v2.4/final.v1/index.v17.bridge/parallel.v2')
   assert.equal(first.checkpoint.turns,2)
   const tools=peer.requests[1].body.messages.filter((m:Payload)=>m.role==='tool').map((m:Payload)=>JSON.parse(m.content))
   assert.deepEqual(tools[0].files.map((f:Payload)=>f.key),['F1'])

@@ -21,19 +21,31 @@ export interface GenerationSupport {
 // A host may request a smaller *primary* mapping batch. Only the projector
 // knows which original line numbers, declarations and citations are legal.
 export class SplitMapping extends Error {}
+// Only independent mapping groups can be scheduled out of order. A split
+// replaces a request with its two children, never with an accepted reply.
+export interface PrimaryBatch {
+  name:string
+  run:()=>Promise<void|[PrimaryBatch,PrimaryBatch]>
+}
 // Progress is independent of the request and checkpoint formats. Offline hosts
 // and historical replays can ignore it without changing the generated input.
 export type ProjectionEvent=
   | {type:'document';document:number;documents:number}
   | {type:'step';step:ConversionStep}
-  | {type:'batches';count:number}
-  | {type:'completed'}
+  | {type:'batches';count:number;step?:ConversionStep}
+  | {type:'completed';step?:ConversionStep}
 export interface Generate {
   (request:Generation,support?:GenerationSupport):Promise<string>
   // Closed, immutable source packets. Commit replies in input order even
   // if the host finishes the stored requests in another order.
   packets?:(requests:Generation[],accept:(index:number,text:string)=>void)=>Promise<void>
   batch?:(requests:Generation[])=>Promise<string[]>
+  primary?:(groups:PrimaryBatch[])=>Promise<void>
+  // Both branches use the same bounded queue, including nested forks.
+  fork?<A,B>(first:ConversionStep,a:(host:Generate)=>Promise<A>,
+    second:ConversionStep,b:(host:Generate)=>Promise<B>):Promise<[A,B]>
+  // Internal conversion protocol, pinned by the job. Never sent to the author.
+  projection?:{deduplicateSources?:boolean;compactMenu?:boolean;repairLinks?:boolean}
   written?:(added:number)=>void
   observe?:(event:ProjectionEvent)=>void
 }

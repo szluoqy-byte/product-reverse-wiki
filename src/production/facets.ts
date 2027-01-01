@@ -107,7 +107,7 @@ function selfContained({cells}:Proposal){
   return true
 }
 
-export async function exposeFields(project:Project,revision:DocumentRevision,rows:Proposal[],prior:Output,generate:Generate,select=false){
+export async function prepareFields(project:Project,revision:DocumentRevision,rows:Proposal[],prior:Output,generate:Generate,select=false){
   const units:Unit[]=[],candidates:{row:Proposal;message:string}[]=[]
   const owners=Map.groupBy(prior.accepted.filter(r=>r.ids.length),r=>rows[r.n-1].origins[0])
   for(const [line,group] of owners){
@@ -172,10 +172,14 @@ export async function exposeFields(project:Project,revision:DocumentRevision,row
   const {examined,accepted}=await confirmPlacement(revision.round,candidates,generate)
   const normalized=select?accepted.map(separateTrigger):accepted
   const proposals=select?normalized.filter(selfContained):accepted
-  const next=proposals.length?linkAnnotations(project,revision.lines,[...rows,...proposals]):prior
-  const safe=digest(prior.accepted)===digest(next.accepted.filter(r=>r.n<=rows.length))
-  const output=safe?next:prior
-  return {output,fields:{asked:units.map(u=>u.n),proposed:candidates.length,examined,confirmed:accepted.length,
-    ...select&&{incomplete:accepted.length-proposals.length,separated:normalized.filter((r,i)=>r!==accepted[i]).length},
-    selected:output.accepted.filter(r=>r.n>rows.length&&r.ids.length).map(r=>r.n)}}
+  // In passage mode only K/D/F/R are offered. L/I/J results cannot change
+  // those questions, but must have been committed before the final safety check.
+  return (current:Proposal[],base:Output)=>{
+    const next=proposals.length?linkAnnotations(project,revision.lines,[...current,...proposals]):base
+    const safe=digest(base.accepted)===digest(next.accepted.filter(r=>r.n<=current.length))
+    const output=safe?next:base
+    return {output,fields:{asked:units.map(u=>u.n),proposed:candidates.length,examined,confirmed:accepted.length,
+      ...select&&{incomplete:accepted.length-proposals.length,separated:normalized.filter((r,i)=>r!==accepted[i]).length},
+      selected:output.accepted.filter(r=>r.n>current.length&&r.ids.length).map(r=>r.n)}}
+  }
 }

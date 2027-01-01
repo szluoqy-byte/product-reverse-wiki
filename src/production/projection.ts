@@ -3,7 +3,7 @@ import type {ConversionStep} from '../../shared/domain.ts'
 import type {DocumentRevision,Generate,Reading} from './author.ts'
 import {collectAnnotations,projectionVersion} from './mapping.ts'
 import {linkAnnotations} from './linker.ts'
-import {exposeFields} from './facets.ts'
+import {prepareFields} from './facets.ts'
 import {normalizeProperties} from './properties.ts'
 import {closeGeneration,rebindLive} from './lineage.ts'
 import {addresses} from './addresses.ts'
@@ -35,9 +35,21 @@ export async function projectDocument(project:Project,reading:Reading,revision:D
   const ownership={initial:screened.audit,repaired:checked.audit}
   const final=closeGeneration(project,revision,checked.rows,checked.output)
   if(keys)step('journeys')
-  const links=keys?await linkHandoffs(project,revision,eligible,keys,final.current,final.output,generate,reading.focusJourneys,reading.passages,reading.repairJourneys):undefined
-  step('fields')
-  const {output:{suite,...output},fields}=await exposeFields(project,revision,links?.current??final.current,links?.output??final.output,generate,reading.passages)
+  async function handoffs(host:Generate){
+    const links=keys?await linkHandoffs(project,revision,eligible,keys,final.current,final.output,host,reading.focusJourneys,reading.passages,reading.repairJourneys):undefined
+    step('fields')
+    return links
+  }
+  const prepare=(host:Generate,state:Pick<typeof final,'current'|'output'>)=>
+    prepareFields(project,revision,state.current,state.output,host,reading.passages)
+  async function tail(){
+    if(keys&&reading.passages&&generate.fork)
+      return generate.fork('journeys',handoffs,'fields',host=>prepare(host,final))
+    const links=await handoffs(generate)
+    return [links,await prepare(generate,links??final)] as const
+  }
+  const [links,apply]=await tail()
+  const {output:{suite,...output},fields}=apply(links?.current??final.current,links?.output??final.output)
   const retained=new Set(output.accepted.flatMap(row=>output.converted[row.n-1].origins))
   const indexed=new Set(output.accepted.filter(r=>r.mode==='indexed').flatMap(row=>output.converted[row.n-1].origins))
   // Keep diagnostics addressable, outside the live symbol table. A held

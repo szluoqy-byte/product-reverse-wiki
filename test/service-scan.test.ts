@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import type {ServerResponse} from 'node:http'
 import type {Payload} from '../shared/knowledge.ts'
-import {investigationVersions} from '../service/agent.ts'
+import {scheduledVersion} from '../service/agent.ts'
 import {provider} from './model-fixture.ts'
 import {workspace} from './workspace-fixture.ts'
 
@@ -41,7 +41,7 @@ test('新任务默认使用 K，独立读码和补查按完成顺序保存、按
     return w.wait((await w.api('jobs/'+job.id+'/retry',{})).id,status)
   }
   const first=await w.parse(lib,'failed')
-  assert.equal(first.input.promptVersion,investigationVersions.bridge)
+  assert.equal(first.input.promptVersion,scheduledVersion)
   assert.equal(first.checkpoint.name,'part-2-scan')
   assert.equal(first.checkpoint.turns,3)
   const firstRequest=peer.requests.find(r=>r.phase==='write'&&JSON.parse(r.body.messages[1].content).name===fail)!.body
@@ -58,7 +58,7 @@ test('新任务默认使用 K，独立读码和补查按完成顺序保存、按
   await w.restart()
   fail=''
   const done=await retry(second,'done')
-  assert.equal(done.input.promptVersion,investigationVersions.bridge)
+  assert.equal(done.input.promptVersion,scheduledVersion)
   assert.equal(done.restored,5)
   assert.equal(done.authorEnd.turns,6)
   assert.deepEqual(calls().filter(n=>n.startsWith('review')||n.startsWith('part')),['review-1-bridge-1'])
@@ -92,7 +92,7 @@ test('K 只转换补查后的终稿。重启后按需生成初稿对比，不重
       .map(([,n,text])=>n+(text.startsWith('showItems')?'|K|商品目录|查看商品名称|showItems':'|K|商品字段|名称来源|name')).join('\n')
   }
   const task=await w.parse(lib)
-  assert.equal(task.input.promptVersion,investigationVersions.bridge)
+  assert.equal(task.input.promptVersion,scheduledVersion)
   assert.deepEqual(names(),['plan','plan','part-1-scan','review-1-bridge-1','map-1-1','ownership-1-initial-1'])
   assert.deepEqual(task.reviewEdits,[1])
   assert.equal(task.buildIds.length,1)

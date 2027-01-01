@@ -31,26 +31,39 @@ function claims(proposals:Proposal[],out:Output,lines:string[]){
   })
 }
 
-function prepare(batch:Unit[],retry:boolean,guide=instructions){
+function prepare(batch:Unit[],retry:boolean,guide=instructions,compact=false,reissue=false){
   const tokens=new Map<string,string>()
   const input=batch.map(({key,source,target},i)=>{
     // On a retry omit the ordinal. Copying a number from one line and a
     // suffix from the next is especially error-prone in long runs of Y.
-    let ticket=retry?'r'+key.slice(0,5):'k'+(i+1)+'_'+key.slice(0,5)
+    let ticket=reissue?'v'+key.slice(0,7):retry?'r'+key.slice(0,5):'k'+(i+1)+'_'+key.slice(0,5)
     while(tokens.has(ticket))ticket+=key[ticket.length-1]
     tokens.set(ticket,key)
-    return JSON.stringify({key:ticket,source,target})
+    return {key:ticket,source,target}
   })
-  return {batch,tokens,prompt:guide+'\n'+input.join('\n')}
+  // Deduplicate only the exact ordered source array within this request.
+  // Object and action bindings still need separate, independently signed votes.
+  if(compact){
+    const groups=Map.groupBy(input,row=>JSON.stringify(row.source))
+    if(groups.size<input.length){
+      const rows=[...groups.values()].map(group=>JSON.stringify(group.length===1?group[0]:{
+        source:group[0].source,items:group.map(({key,target})=>({key,target}))
+      }))
+      const note='同一行 items 中每个 key 和 target 只使用本行的 source。每个 key 分别判定，一项成立不能代替其他项。'
+      return {batch,tokens,prompt:[guide,note,...rows].join('\n')}
+    }
+  }
+  return {batch,tokens,prompt:guide+'\n'+input.map(row=>JSON.stringify(row)).join('\n')}
 }
 
-function confirm({batch,tokens}:ReturnType<typeof prepare>,answer:string,cache:Map<string,Decision>){
+function confirm({batch,tokens}:ReturnType<typeof prepare>,answer:string,cache:Map<string,Decision>,veto?:Set<string>){
   const entries=new Map<string,Decision>()
   for(const line of answer.split(/\r?\n/)){
     const [ticket,code,...extra]=line.trim().split('|').map(s=>s.trim())
     const key=tokens.get(ticket)
     if(!key)continue
     const result=code==='Y'?'keep':code==='N'?'mismatch':code==='U'?'uncertain':'invalid'
+    if(result==='mismatch'||result==='uncertain')veto?.add(key)
     entries.set(key,entries.has(key)||extra.length?'invalid':result)
   }
   // A partial response cannot approve a different candidate by position.
@@ -77,7 +90,7 @@ export function ownershipCheck(project:Project,revision:DocumentRevision,generat
           batch.push(unit);size+=cost;i++
         }
         const name='ownership-'+revision.round+'-'+pass+'-'+(retry?'retry-':'')+(++calls)
-        const item=prepare(batch,retry)
+        const item=prepare(batch,retry,instructions,generate.projection?.deduplicateSources)
         requests.add(item,{name,prompt:item.prompt,target:2000})
       }
       for(const {item,raw} of await requests.run(generate))confirm(item,raw,cache)
@@ -130,20 +143,31 @@ export async function checkLinks(revision:DocumentRevision,items:{row:Proposal;a
     key:digest(row),source:row.origins.map(n=>businessText(revision.lines[n-1])),
     target:JSON.stringify({record:row.cells,actions})
   }))
-  const requests=new Batches<ReturnType<typeof prepare>>()
-  for(let i=0;i<units.length;){
-    let size=0
-    const batch:Unit[]=[]
-    while(i<units.length&&batch.length<24){
-      const cost=JSON.stringify(units[i]).length
-      if(batch.length&&size+cost>15000)break
-      size+=cost
-      batch.push(units[i++])
-    }
-    const item=prepare(batch,focused,linkGuides[mode])
-    requests.add(item,{name:(focused?'verify-journeys-':'verify-links-')+revision.round+'-'+i,prompt:item.prompt,target:1200})
-  }
   const decisions=new Map<string,Decision>()
-  for(const {item,raw} of await requests.run(generate))confirm(item,raw,decisions)
+  const veto=new Set<string>()
+  async function review(pending:Unit[],retry:boolean){
+    const requests=new Batches<ReturnType<typeof prepare>>()
+    const guide=linkGuides[mode]+(retry?'\n上次未取得有效编号。逐项完整照抄本批 v 开头的 key，不用旧编号或序号。':'')
+    for(let i=0;i<pending.length;){
+      let size=0
+      const batch:Unit[]=[]
+      while(i<pending.length&&batch.length<(retry?12:24)){
+        const cost=JSON.stringify(pending[i]).length
+        if(batch.length&&size+cost>15000)break
+        batch.push(pending[i++])
+        size+=cost
+      }
+      const item=prepare(batch,focused,guide,false,retry)
+      const name=(focused?'verify-journeys-':'verify-links-')+revision.round+'-'+(retry?'retry-':'')+i
+      requests.add(item,{name,prompt:item.prompt,target:1200})
+    }
+    for(const {item,raw} of await requests.run(generate))confirm(item,raw,decisions,veto)
+  }
+  await review(units,false)
+  // Only transport/format loss is recoverable. Never guess a shortened
+  // ticket by position, or seek a different answer to a semantic rejection.
+  if(generate.projection?.repairLinks){
+    await review(units.filter(u=>decisions.get(u.key)==='invalid'&&!veto.has(u.key)),true)
+  }
   return items.filter((_,i)=>decisions.get(units[i].key)==='keep')
 }

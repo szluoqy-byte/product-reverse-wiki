@@ -12,6 +12,8 @@ import {parseLocation} from '../src/production/reading.ts'
 import {planGroup} from '../src/production/discovery.ts'
 import {nonemptyLines,type Generate,type Reading} from '../src/production/author.ts'
 import {conversionProgress} from './conversion-progress.ts'
+import {projectionPool} from './projection-pool.ts'
+import {mapPrimary,runLanes} from './primary-mapping.ts'
 import {tool} from './models.ts'
 import {modelSession,type SessionControl} from './model-session.ts'
 import {AgentContext,toolBatch,toolGroupSize,type Batch,type Page} from './agent-context.ts'
@@ -50,9 +52,14 @@ export const investigationVersions={
   scan:finalPromptVersion+'/index.v17.scan',
   bridge:finalPromptVersion+'/index.v17.bridge'
 } as const
-// New jobs use the accepted baseline. Resumed jobs use their pinned version.
-export const promptVersion=investigationVersions.bridge
-export const supportedPrompts=[...Object.values(investigationVersions),breadthPromptVersion,adaptivePromptVersion,journeyRepairPromptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
+// The K author is identical across these protocols. Keep old jobs replayable.
+export const parallelProjectionVersion=investigationVersions.bridge+'/parallel.v1'
+export const compactProjectionVersion=investigationVersions.bridge+'/projection.v1'
+export const scheduledVersion=investigationVersions.bridge+'/parallel.v2'
+// Offline comparison inputs only. There is no user-facing strategy setting.
+export const projectionTrials={sources:scheduledVersion+'/sources',menu:scheduledVersion+'/menu',both:scheduledVersion+'/both'}
+export const promptVersion=scheduledVersion
+export const supportedPrompts=[scheduledVersion,...Object.values(projectionTrials),parallelProjectionVersion,compactProjectionVersion,...Object.values(investigationVersions),breadthPromptVersion,adaptivePromptVersion,journeyRepairPromptVersion,inventoryPromptVersion,passagePromptVersion,journeyPromptVersion,handoffPromptVersion,bindingPromptVersion,scopedPromptVersion,indexPromptVersion,finalPromptVersion,legacyPromptVersion]
 const str={type:'string'},num={type:'integer',minimum:1}
 const sourceTools=[
   tool('list_files','按页列出快照中的文件号和路径。start 从 1 开始，每页最多 80 个',{start:num},[]),
@@ -177,9 +184,12 @@ function sourceAccess(project:Project,indexed:boolean,scoped:boolean,trace:boole
 // which previous texts are visible. Mapping calls receive no source tools.
 export function createRuntime(project:Project,connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
   checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl){
-  const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate,control)
   const version=checkpoints?.promptVersion??promptVersion
-  const mode=(Object.keys(investigationVersions) as Mode[]).find(k=>investigationVersions[k]===version)
+  const scheduled=version===scheduledVersion||Object.values(projectionTrials).includes(version)
+  const compactProjection=version===compactProjectionVersion
+  const parallelProjection=scheduled||compactProjection||version===parallelProjectionVersion
+  const exchange=modelSession(connection,access,settings,emit,checkpoints,waitForRate,control,parallelProjection)
+  const mode=parallelProjection?'bridge':(Object.keys(investigationVersions) as Mode[]).find(k=>investigationVersions[k]===version)
   const discover=version===breadthPromptVersion?breadthExploration:
     version===adaptivePromptVersion?exploration:undefined
   const repairJourneys=!!mode||!!discover||version===journeyRepairPromptVersion
@@ -271,6 +281,14 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
     return auxiliary(task,support)
   }
   generate.observe=observe
+  const parallel=Math.min(connection.parallel??1,settings.parallel??1)
+  if(parallelProjection){
+    const both=compactProjection||version===projectionTrials.both
+    generate.projection={deduplicateSources:both||version===projectionTrials.sources,
+      compactMenu:both||version===projectionTrials.menu,repairLinks:scheduled}
+    if(scheduled)generate.fork=projectionPool(parallel,single,observe,generate.projection,checkpoints)
+    generate.primary=groups=>mapPrimary(groups,scheduled?parallel:Math.min(2,parallel),()=>observe({type:'completed'}),checkpoints)
+  }
   if(discover||mode)generate.written=written
   if(closed)generate.packets=async(tasks,consume)=>{
     if(!tasks.length)return
@@ -297,20 +315,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
       await deliver(i)
       pending.delete(name)
     }
-    const queue=pending.values()
-    let failed=false
-    const lane=async()=>{
-      while(!failed){
-        const item=queue.next()
-        if(item.done)return
-        try{await deliver(item.value)}
-        catch(error){failed=true;throw error}
-      }
-    }
-    const count=Math.min(pending.size,connection.parallel??1,settings.parallel??1)
-    const done=await Promise.allSettled(Array.from({length:count},lane))
-    const failure=done.find(r=>r.status==='rejected')
-    if(failure)throw failure.reason
+    await runLanes([...pending.values()],parallel,deliver)
     if(phase==='review'&&!checkpoints?.replaying)emit({completed:Number(tasks[0].name.split('-')[1]),total:settings.rounds})
   }
   // Independent groups are checkpointed in completion order. On resume,
@@ -327,21 +332,7 @@ export function createRuntime(project:Project,connection:Model,access:AccessInpu
       replies[i]=await auxiliary(tasks[i])
       pending.delete(name)
     }
-    const queue=pending.values()
-    let failed=false
-    const run=async()=>{
-      while(!failed){
-        const item=queue.next()
-        if(item.done)return
-        const i=item.value
-        try{replies[i]=await auxiliary(tasks[i])}
-        catch(error){failed=true;throw error}
-      }
-    }
-    const count=Math.min(pending.size,connection.parallel??1,settings.parallel??1)
-    const result=await Promise.allSettled(Array.from({length:count},run))
-    const failure=result.find(r=>r.status==='rejected')
-    if(failure)throw failure.reason
+    await runLanes([...pending.values()],parallel,async i=>{replies[i]=await auxiliary(tasks[i])})
     return replies
   }
   return {reading,generate}

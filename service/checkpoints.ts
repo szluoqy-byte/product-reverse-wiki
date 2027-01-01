@@ -65,6 +65,7 @@ export class Checkpoints {
   private readonly history:Segment[]
   private readonly emit:(patch:Partial<Progress>)=>void
   private previous:string
+  private primaryStart?:{hash:string;turns:number}
   private last?:Checkpoint
   private beforeMapping?:Checkpoint
   private pendingReview?:Entry
@@ -89,14 +90,19 @@ export class Checkpoints {
 
   // A split is a routing decision, not an accepted model reply. Persist it
   // before either child runs, without advancing the chain or the token count.
+  // Parallel siblings can append a reply between splitting and accepting a
+  // child. Pin routing to the validated prefix before this conversion step.
+  beginPrimary(){
+    this.primaryStart={hash:this.previous,turns:this.turns}
+  }
   private splitPath(id:string,request:string){
-    return join(this.dir,'jobs',id,'checkpoints','split-'+digest([this.previous,request])+'.json')
+    return join(this.dir,'jobs',id,'checkpoints','split-'+digest([this.primaryStart?.hash??this.previous,request])+'.json')
   }
   recordSplit(request:string){
     writeJSON(this.splitPath(this.id,request),{request})
   }
   wasSplit(request:string){
-    return this.history.some(segment=>segment.through>=this.turns&&existsSync(this.splitPath(segment.id,request)))
+    return this.history.some(segment=>segment.through>=(this.primaryStart?.turns??this.turns)&&existsSync(this.splitPath(segment.id,request)))
   }
 
   restore(stage:string,name:string,request:(changes:Adjustment[])=>string){

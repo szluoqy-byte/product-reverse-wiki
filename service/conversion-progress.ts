@@ -17,7 +17,7 @@ export function conversionProgress(binding:boolean,emit:(patch:Partial<Progress>
     if(!current)return
     if(event?.type==='step')current={...current,step:event.step}
     else if(event){
-      const {step,batches}=current
+      const {batches}=current,step=event.step??current.step
       const count=batches[step]??{completed:0,total:0}
       const next=event.type==='batches'?{...count,total:count.total+event.count}:{...count,completed:count.completed+1}
       current={...current,batches:{...batches,[step]:next}}

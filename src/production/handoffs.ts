@@ -9,6 +9,7 @@ import {checkLinks} from './ownership.ts'
 import {passages} from './passages.ts'
 import {hasTransferData,interfaceGroups,interfaceGuide,interfaceLine,journeyGuide,journeyLine,onlySelfLinks,type Action,type Batch} from './transfer-passages.ts'
 import {parseLocation} from './reading.ts'
+import {actionMenu} from './action-menu.ts'
 
 type Output=ReturnType<typeof linkAnnotations>
 const instructions=[
@@ -177,6 +178,23 @@ function journeyGroups(revision:DocumentRevision,eligible:number[],keys:Addresse
 export async function linkHandoffs(project:Project,revision:DocumentRevision,eligible:number[],keys:Addresses,
   rows:Proposal[],prior:Output,generate:Generate,focusJourneys=false,usePassages=false,repairJourneys=false){
   const items=catalog(rows,prior)
+  const select=generate.projection?.compactMenu&&items.length>80?actionMenu(revision,items):undefined
+  const expand=new Map<Batch,{start:number;end:number}>()
+  function nearby(start:number,end:number){
+    const distance=(a:Action)=>Math.max(0,start-a.origin,a.origin-end)
+    return items.slice().sort((a,b)=>distance(a)-distance(b))
+  }
+  function directory(list:Action[]){
+    const actions=new Map<string,Action>()
+    let menu=''
+    for(const action of list){
+      const ticket='@'+keys.key(action.origin)+action.suffix,row='\n'+ticket+' '+action.label.slice(0,120)
+      if(menu.length+row.length>9500)break
+      actions.set(ticket,action)
+      menu+=row
+    }
+    return {menu,actions}
+  }
   const requests=new Batches<Batch>()
   for(let i=0;items.length&&i<eligible.length;){
     const sources=new Map<string,number>()
@@ -189,17 +207,14 @@ export async function linkHandoffs(project:Project,revision:DocumentRevision,eli
       text+=next
       i++
     }
-    const distance=(a:Action)=>Math.max(0,start-a.origin,a.origin-eligible[i-1])
-    const actions=new Map<string,Action>()
-    let menu=''
-    for(const action of items.slice().sort((a,b)=>distance(a)-distance(b))){
-      const ticket='@'+keys.key(action.origin)+action.suffix,row='\n'+ticket+' '+action.label.slice(0,120)
-      if(menu.length+row.length>9500)break
-      actions.set(ticket,action)
-      menu+=row
-    }
-    requests.add({sources,actions},{name:'handoffs-'+revision.round+'-'+start,target:3000,
-      prompt:instructions+'\n已确认动作目录，仅作定位'+menu+'\n本批原文'+text})
+    const end=eligible[i-1],nearest=nearby(start,end)
+    const {menu,actions}=directory(select?.(nearest,sources,text)??nearest)
+    const batch={sources,actions}
+    const reduced=select&&actions.size<nearest.length
+    if(reduced)expand.set(batch,{start,end})
+    const hint=reduced?'\n仅当原文明确写出完整交接、但缺少必要的目录动作时，单独写 原文编号|MORE 请求补读。':''
+    requests.add(batch,{name:'handoffs-'+revision.round+'-'+start,target:3000,
+      prompt:instructions+hint+'\n已确认动作目录，仅作定位'+menu+'\n本批原文'+text})
   }
   let proposed=0,journeyProposed=false,focused=0
   const seen=new Set<string>()
@@ -213,16 +228,43 @@ export async function linkHandoffs(project:Project,revision:DocumentRevision,eli
     seen.add(id)
     pending.push(candidate)
   }
+  const extra=new Batches<Batch>()
   for(const {item,raw} of await requests.run(generate)){
+    const missing=new Map<string,number>()
+    for(const line of nonemptyLines(raw)){
+      if(line.trim()==='SKIP'||line.startsWith('```'))continue
+      const key=/^(\d+)\s*\|\s*MORE\s*$/.exec(line.trim())?.[1]
+      if(key&&expand.has(item)&&item.sources.has(key)){
+        missing.set(key,item.sources.get(key)!)
+        continue
+      }
+      if(line.split('|')[1]?.trim()==='J')journeyProposed=true
+      propose(line,item)
+    }
+    // A single bounded reread for explicit omissions only. Never merge
+    // arbitrary ids or re-open rejected links. Keep original evidence bounds.
+    if(missing.size){
+      const {start,end}=expand.get(item)!
+      const {menu,actions}=directory(nearby(start,end))
+      if(![...actions.keys()].some(key=>!item.actions.has(key)))continue
+      const text=[...missing].map(([key,n])=>'\n'+key+'|'+businessText(revision.lines[n-1])).join('')
+      extra.add({sources:missing,actions},{name:'expand-handoffs-'+revision.round+'-'+start,target:3000,
+        prompt:instructions+'\n已确认动作目录，仅作定位'+menu+'\n本批原文'+text})
+    }
+  }
+  for(const {item,raw} of await extra.run(generate)){
     for(const line of nonemptyLines(raw)){
       if(line.trim()==='SKIP'||line.startsWith('```'))continue
       if(line.split('|')[1]?.trim()==='J')journeyProposed=true
       propose(line,item)
     }
   }
-  const confirmed=await checkLinks(revision,pending,generate)
+  // Follow-up selection uses grounded rows, never the verifier's answers.
+  // Freeze the first set before independent follow-ups append to pending.
+  const initial=pending.slice()
+  const verify=(host:Generate)=>checkLinks(revision,initial,host)
   let interfaces=0
-  if(usePassages&&items.length){
+  async function followups(generate:Generate){
     const before=pending.length
     // Don't ask a second time about an already grounded proposal, including
     // a link the independent verifier rejected or could not confirm.
@@ -263,8 +305,14 @@ export async function linkHandoffs(project:Project,revision:DocumentRevision,eli
         }
       }
     }
-    confirmed.push(...await checkLinks(revision,pending.slice(before),generate,'transfers'))
-  }else if(focusJourneys&&!journeyProposed&&items.length>1){
+    return checkLinks(revision,pending.slice(before),generate,'transfers')
+  }
+  const supplement=usePassages&&items.length>0
+  const [confirmed,more]=supplement&&generate.fork
+    ?await generate.fork('journeys',verify,'journeys',followups)
+    :[await verify(generate),supplement?await followups(generate):[]]
+  confirmed.push(...more)
+  if(!supplement&&focusJourneys&&!journeyProposed&&items.length>1){
     const {groups,prompt}=journeyGroups(revision,eligible,keys,items)
     if(groups.size){
       const before=pending.length

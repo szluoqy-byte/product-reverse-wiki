@@ -52,11 +52,12 @@ export type SessionControl=Pick<Progress,'calls'|'knownTokens'|'missingUsage'> &
 // The budget belongs to the entire job. Rate limiting has its own backoff;
 // the smaller cap still applies to ambiguous network failures and timeouts.
 export function modelSession(connection:Model,access:AccessInput,settings:Settings,emit:(p:Partial<Progress>)=>void,
-  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl){
+  checkpoints?:Checkpoints,waitForRate?:(until:number)=>Promise<void>,control?:SessionControl,recoverMapping=false){
   let {calls=0,knownTokens=0,missingUsage=0}=control??{}
   let active=0
   let resumeAt=0,gate:Promise<void>|undefined,drained:(()=>void)|undefined
-  let stalledMapping:{group:string;remaining:number}|undefined
+  const stalled=new Map<string,number>()
+  const recovered=new Set<string>()
 
   // One worker can only yield its queue slot once. Drain existing requests
   // before parking; all lanes honor the latest rate-limit deadline.
@@ -121,9 +122,10 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
     }
     const maxRetries=connection.maxRetries??2
     let transient=0,rate=0,repaired=false
-    // Splitting a serial primary batch must not multiply the time spent on
-    // an unresponsive gateway. A successful child ends the failure streak.
-    let remaining=mapping&&stalledMapping?.group===mapping.group?stalledMapping.remaining:connection.timeout*2000
+    // Siblings share a group budget. Success on another lane cannot reset it.
+    let remaining=(mapping&&stalled.get(mapping.group))??connection.timeout*2000
+    const recoveryGroup=recoverMapping&&turn.progress.phase==='map'?mapping?.group??name:undefined
+    let finalProbe=false
     for(let retries=0;;retries++){
       while(gate)await gate
       // Check at the last synchronous boundary before spending, including
@@ -133,7 +135,7 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
       const started=performance.now()
       try{
         const result=await send(turn,{...connection,timeout},request.messages,tools)
-        if(mapping)stalledMapping=undefined
+        if(mapping)stalled.delete(mapping.group)
         const message=assistantReply(result.message)
         validateAnswer(message,turn,!!tools.length)
         if(mapping&&mapping.eligible>1&&isWholeBatchSkip(message.content!)){
@@ -155,14 +157,30 @@ export function modelSession(connection:Model,access:AccessInput,settings:Settin
         if(limited&&error.retryAfterMs)emit({rateUntil:Date.now()+error.retryAfterMs})
         if(error instanceof TemporaryModelError&&!limited){
           remaining-=performance.now()-started
-          ensure(remaining>=1000,cause+'。累计等待已达到两次请求时限，可按原快照继续')
-          if(mapping)stalledMapping={group:mapping.group,remaining}
+          if(remaining<1000&&recoveryGroup&&!recovered.has(recoveryGroup)&&
+            (error instanceof ResponseTimeoutError||error instanceof GatewayTimeoutError)&&
+            transient+(mapping?.depth??0)<maxRetries&&(settings.maxCalls==null||calls<settings.maxCalls)){
+            // One final probe of the unfinished child after a cooling-off
+            // period. Never replay the parent or grant another split budget.
+            recovered.add(recoveryGroup)
+            remaining=connection.timeout*1000
+            if(mapping)stalled.set(mapping.group,remaining)
+            const ms=retryDelay(error,Math.max(2,transient+(mapping?.depth??0)+1))
+            emit({stage:location+' · 连续超时，退避后自动恢复当前批次',retryAt:Date.now()+ms})
+            await delay(ms)
+            transient=maxRetries
+            finalProbe=true
+            continue
+          }
+          ensure(remaining>=1000,cause+(finalProbe?'。自动恢复仍超时':'。累计等待已达到两次请求时限')+'，可按原快照继续')
+          if(mapping)stalled.set(mapping.group,remaining)
         }
-        if(splitKey&&mapping&&mapping.depth<maxRetries&&
+        if(splitKey&&mapping&&mapping.depth<maxRetries&&!finalProbe&&
           (error instanceof ResponseTimeoutError||error instanceof GatewayTimeoutError&&transient>0&&!error.retryAfterMs||
            error instanceof OutputLimitError||error instanceof ContextLimitError&&!context.canCompact)){
           checkpoints?.recordSplit(splitKey)
           emit({stage:location+' · '+error.message.split('，请')[0]+'，按原行号拆分本批'})
+          if(recoverMapping&&error instanceof TemporaryModelError)await delay(retryDelay(error,1))
           throw new SplitMapping()
         }
         const retry=limited?rate<5:error instanceof TemporaryModelError&&transient<maxRetries

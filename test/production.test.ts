@@ -925,3 +925,69 @@ test('整批未提旅程时只补查一次，按相交引文隔离动作，不�
     assert.equal(knowledge.journeys.length,mode==='ok'?1:0)
   }
 })
+
+test('归属压缩仅共享本批原文。对象和动作有独立凭据，缺失动作票单独重发',async()=>{
+  const p=fixture(),revision={round:0,edits:0,lines:['成员在编辑页保存条目并收到编号 F1:1']}
+  const key='1'
+  let first='',retry=0
+  const generate=Object.assign(async(g:Generation)=>{
+    if(g.name.startsWith('map-'))return key+'|A|目录|保存条目|成员|条目|编号|编辑页|填入名称|提交名称'
+    if(g.name.startsWith('ownership-0-initial-retry')){
+      retry++
+      const [unit]=assignments(g.prompt)
+      assert.match(unit.target,/保存条目/)
+      assert.notEqual(unit.key,first)
+      return first+'|Y\n'+unit.key+'|N'
+    }
+    if(g.name.startsWith('ownership-0-initial-')){
+      const records=g.prompt.split('\n').filter(s=>s.startsWith('{')).map(s=>JSON.parse(s))
+      assert.equal(records.length,1)
+      assert.equal(records[0].items.length,2)
+      assert.deepEqual(records[0].source,['成员在编辑页保存条目并收到编号'])
+      const [object,action]=records[0].items
+      assert.notEqual(object.key,action.key)
+      first=object.key
+      return object.key+'|Y'
+    }
+    return 'SKIP'
+  },{projection:{deduplicateSources:true}})
+  const {report}=await projectDocument(p,{...inlineReading(p),binding:true},revision,generate)
+  assert.equal(retry,1)
+  assert.equal(report.ownership.initial.retried,1)
+  assert.deepEqual(report.ownership.initial.rejected.map(r=>[r.candidate,r.decision]),[[2,'mismatch']])
+})
+
+test('动作目录优先保留远端关联，只补读本批缺失的交接原文，不接受越界与循环补读',async()=>{
+  const p=fixture()
+  const revision={round:0,edits:0,lines:Array.from({length:110},(_,i)=>
+    (i===0?'提交后通过远端凭单定位历史凭据':'成员办理事项'+i)+' F1:1')}
+  const keys=addresses(revision)
+  let extra=0,omitted=0
+  const generate=Object.assign(async(g:Generation)=>{
+    if(g.name.startsWith('map-'))return [...g.prompt.matchAll(/^(\d+)\|.+ F1:1$/gm)].map(([,v])=>{
+      const n=keys.origin(v)!
+      return v+'|A|办事|'+(n===110?'远端凭单定位历史凭据':'办理事项'+n)+'|成员|事项'+n+'|编号|工作台|填入名称|确认'
+    }).join('\n')
+    if(g.name.startsWith('ownership-'))return g.prompt.split('\n').filter(s=>s.startsWith('{')).flatMap(s=>{
+      const row=JSON.parse(s)
+      return (row.items??[row]).map((v:{key:string})=>v.key+'|Y')
+    }).join('\n')
+    if(g.name==='handoffs-0-1'){
+      assert.match(g.prompt,/原文编号\|MORE/)
+      assert.ok(g.prompt.includes('@'+keys.key(110)+' '))
+      omitted=Array.from({length:49},(_,i)=>i+61).find(n=>!g.prompt.includes('@'+keys.key(n)+' '))??0
+      assert.ok(omitted)
+      return keys.key(1)+'|MORE\n'+keys.key(1)+'|MORE\n'+keys.key(110)+'|MORE'
+    }
+    if(g.name.startsWith('expand-handoffs-')){
+      extra++
+      assert.ok(g.prompt.includes('@'+keys.key(omitted)+' '))
+      assert.equal(g.prompt.split('本批原文').at(-1)!.trim(),keys.key(1)+'|提交后通过远端凭单定位历史凭据')
+      return keys.key(1)+'|MORE\n'+keys.key(2)+'|L|@'+keys.key(1)+'|@'+keys.key(omitted)+'|成员办理事项1'
+    }
+    return 'SKIP'
+  },{projection:{compactMenu:true}})
+  const {report}=await projectDocument(p,{...inlineReading(p),binding:true},revision,generate)
+  assert.equal(extra,1)
+  assert.equal(report.handoffs!.grounded,0)
+})

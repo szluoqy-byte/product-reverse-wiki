@@ -1,7 +1,7 @@
 import {layouts} from '../notes.ts'
 import {assertFacts} from '../boundary.ts'
 import {addresses,bindSentence} from './addresses.ts'
-import {nonemptyLines,refsOf,SplitMapping,type DocumentRevision,type Generate,type Reading} from './author.ts'
+import {nonemptyLines,refsOf,SplitMapping,type DocumentRevision,type Generate,type Reading,type PrimaryBatch} from './author.ts'
 
 // The author is intentionally unaware of this protocol. An index annotation
 // designates a typed field for the *one* cited assertion on its own line.
@@ -77,7 +77,13 @@ export async function collectAnnotations(reading:Reading,revision:DocumentRevisi
   }
   const keys=reading.binding&&permitted.size>1?addresses(revision):undefined
   const key=(n:number)=>keys?keys.key(n):String(n)
-  async function convert(ids:number[],batch:number,suffix=''){
+  type Collected={proposals:Proposal[];rejected:Rejected[];skipped:number[]}
+  function part(ids:number[],batch:number,suffix:string,out:Collected):PrimaryBatch{
+    const group='map-'+round+'-'+batch
+    return {name:group+suffix,run:()=>convert(ids,batch,suffix,out,group)}
+  }
+  async function convert(ids:number[],batch:number,suffix:string,out:Collected,group:string):ReturnType<PrimaryBatch['run']>{
+    const {proposals,rejected,skipped}=out
     const eligible=ids.filter(n=>permitted.has(n))
     if(!eligible.length)return
     const visible=labels.slice(-160).map(x=>x.slice(0,120)).join('\n')
@@ -87,7 +93,6 @@ export async function collectAnnotations(reading:Reading,revision:DocumentRevisi
     const head=reading.binding?identified:instructions+'\n前批声明，仅供引用，不提供新证据\n'
     const prompt=head+visible+rows
     const compact=head+visible.split('\n').slice(-12).join('\n')+rows
-    const group='map-'+round+'-'+batch
     let answer:string
     try{
       answer=await generate({phase:'map',name:group+suffix,prompt,target:4800},
@@ -95,10 +100,7 @@ export async function collectAnnotations(reading:Reading,revision:DocumentRevisi
     }catch(error){
       if(!(error instanceof SplitMapping)||eligible.length<2||suffix.length>=2)throw error
       const mid=ids.indexOf(eligible[Math.floor(eligible.length/2)])
-      // The right side sees declarations accepted from the left, never its evidence.
-      await convert(ids.slice(0,mid),batch,suffix+'a')
-      await convert(ids.slice(mid),batch,suffix+'b')
-      return
+      return [part(ids.slice(0,mid),batch,suffix+'a',out),part(ids.slice(mid),batch,suffix+'b',out)]
     }
     if(!answer.trim())throw Error('结构化转换未返回内容')
     const assigned=new Map<number,Proposal[]|null>()
@@ -143,9 +145,26 @@ export async function collectAnnotations(reading:Reading,revision:DocumentRevisi
   // work, and a split is complete only when both children have returned.
   const batches=[...groups(lines).entries()].filter(([,ids])=>ids.some(n=>permitted.has(n)))
   if(batches.length)generate.observe?.({type:'batches',count:batches.length})
-  for(const [index,ids] of batches){
-    await convert(ids,index+1)
-    generate.observe?.({type:'completed'})
+  if(reading.binding&&generate.primary){
+    // The identified protocol never uses labels from earlier groups. Isolate
+    // diagnostics and candidates too: the linker assigns ids in source order.
+    const results:Collected[]=batches.map(()=>({proposals:[],rejected:[],skipped:[]}))
+    await generate.primary(batches.map(([i,ids],j)=>part(ids,i+1,'',results[j])))
+    for(const out of results){
+      proposals.push(...out.proposals)
+      rejected.push(...out.rejected)
+      skipped.push(...out.skipped)
+    }
+  }else{
+    // Earlier protocols can refer to declarations in previous groups.
+    async function serial(item:PrimaryBatch){
+      const children=await item.run()
+      if(children)for(const child of children)await serial(child)
+    }
+    for(const [index,ids] of batches){
+      await serial(part(ids,index+1,'',{proposals,rejected,skipped}))
+      generate.observe?.({type:'completed'})
+    }
   }
   return {round,proposals,rejected,cited,blocked,...reading.binding&&{skipped},unavailable:cited.filter(n=>!permitted.has(n)&&!blocked.includes(n))}
 }
